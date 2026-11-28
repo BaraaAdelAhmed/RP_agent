@@ -73,6 +73,12 @@ All the skills follow `docs/paper-standards.md`, which covers:
 `rp.py layout` finds overflowing equations and tables from the LaTeX log (or an Overleaf `main.log`). `rp.py render`
 turns pages and figures into images so Claude can look at them.
 
+## Using the skills in another repository
+
+Install the toolkit into any repository with `python3 scripts/install_toolkit.py <path-to-repo>`, and re-run the
+same command to update it. Step-by-step instructions are in
+[`docs/INSTALL_IN_ANOTHER_REPO.md`](docs/INSTALL_IN_ANOTHER_REPO.md).
+
 ## Standalone web app (needs an Anthropic API key)
 
 ### What it does
