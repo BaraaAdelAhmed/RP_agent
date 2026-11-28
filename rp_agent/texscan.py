@@ -65,6 +65,8 @@ def collect(root: Path, main: str = "main.tex") -> list[TexLine]:
     out: list[TexLine] = []
     seen: set[Path] = set()
 
+    base = (root / main).parent  # \input paths are relative to the compiled file's folder
+
     def walk(f: Path) -> None:
         if f in seen or not f.exists():
             return
@@ -78,7 +80,7 @@ def collect(root: Path, main: str = "main.tex") -> list[TexLine]:
             depth = max(0, depth + opens - closes)
             out.append(TexLine(str(f.relative_to(root)), i, line, in_disp))
             for inc in re.findall(r"\\(?:input|include)\{([^}]+)\}", line):
-                walk(root / (inc if inc.endswith(".tex") else inc + ".tex"))
+                walk(base / (inc if inc.endswith(".tex") else inc + ".tex"))
 
     walk(root / main)
     return out
@@ -327,6 +329,11 @@ NOT_ACRONYMS = {"I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI
                 "RHS", "MHz", "GHz", "kHz", "MPa", "GPa", "kPa", "DC", "AC"}
 
 
+def _guide_points_file(f: str) -> bool:
+    """The paper's Introduction and Abstract are guide points; a thesis chapter (under chapter/) is all prose."""
+    return not f.startswith("chapter/") and ("introduction.tex" in f or "abstract.tex" in f)
+
+
 def style_check(lines: list[TexLine]) -> dict:
     r = {"paragraph_titles": [], "emphasis": [], "theorem_envs": [], "citation_wording": [], "crossref_mix": [],
          "acronyms": [], "roadmap_openers": [], "short_paragraphs": [], "bridging_words": []}
@@ -341,7 +348,7 @@ def style_check(lines: list[TexLine]) -> dict:
             r["theorem_envs"].append(f"{loc}: {m.group(1)}")
     for tl in body:
         loc = f"{tl.file}:{tl.lineno}"
-        if "introduction.tex" in tl.file or "abstract.tex" in tl.file:
+        if _guide_points_file(tl.file):
             continue  # guide points
         for em in re.findall(r"\\(?:textbf|textit|emph|textsl|underline)\{[^}]{0,40}|\{\\(?:bf|it|em|sl)\s[^}]{0,40}", tl.text):
             r["emphasis"].append(f"{loc}: {em}")
@@ -360,7 +367,7 @@ def style_check(lines: list[TexLine]) -> dict:
     # Bridging words that must come with a justification (candidates; the reader judges each one).
     strong = BRIDGING_PHRASES[:-3]
     for tl in body:
-        if "introduction.tex" in tl.file or "abstract.tex" in tl.file:
+        if _guide_points_file(tl.file):
             continue
         low = tl.text.lower()
         for ph in strong:
@@ -417,7 +424,7 @@ def style_check(lines: list[TexLine]) -> dict:
     for tl in lines_list + [TexLine("", 0, "", False)]:
         if tl.text.strip() == "" or re.match(r"\s*\\(?:sub)*section|\\begin\{(?:figure|table)", tl.text):
             words = len(_words(" ".join(x.text for x in para if not x.in_display)))
-            if para and 0 < words < 60 and not any(s in para[0].file for s in ("introduction", "abstract", "main.tex")) \
+            if para and 0 < words < 60 and not _guide_points_file(para[0].file) and not para[0].file.endswith("main.tex") \
                     and not re.match(r"\s*\\(?:end|caption|label|includegraphics|centering)", para[0].text):
                 r["short_paragraphs"].append(f"{para[0].file}:{para[0].lineno}: {words} words")
             para = []

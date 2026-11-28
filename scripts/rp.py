@@ -24,6 +24,10 @@
   python3 scripts/rp.py figures <project>      # every figure: label, files, panels, caption, where cited, script
   python3 scripts/rp.py cites <project>        # every reference: where cited (file:line, section), context; uncited
 
+  paper-to-chapter skill:
+  python3 scripts/rp.py chapter-init <project>  # chapter/ with standalone wrapper, macros.tex, sections/, figs/
+  (then add --main chapter/main_chapter.tex to check, compile, symbols, lint, layout, render, figures, cites)
+
   Layout and figures (all skills):
   python3 scripts/rp.py layout <project> [--log main.log]  # overfull equations/tables from the LaTeX log + static estimate
   python3 scripts/rp.py render <project> [--pages 1-4] [--figures]  # PNGs of PDF pages / figure files to look at
@@ -176,17 +180,23 @@ def _strip_comments(tex: str) -> str:
     return re.sub(r"(?<!\\)%.*", "", tex)
 
 
-def run_check(p: Project) -> int:
-    main = p.root / "main.tex"
+def main_rel(a) -> str:
+    """The document to work on: main.tex (the paper) or e.g. chapter/main_chapter.tex (--main)."""
+    return getattr(a, "main", None) or "main.tex"
+
+
+def run_check(p: Project, main_file: str = "main.tex") -> int:
+    main = p.root / main_file
     if not main.exists():
-        die("main.tex does not exist yet.")
+        die(f"{main_file} does not exist yet.")
+    base = main.parent
     tex_files, queue = [], [main]
     problems = []
     while queue:
         f = queue.pop()
         tex_files.append(f)
         for inc in re.findall(r"\\(?:input|include)\{([^}]+)\}", _strip_comments(f.read_text(errors="replace"))):
-            g = p.root / (inc if inc.endswith(".tex") else inc + ".tex")
+            g = base / (inc if inc.endswith(".tex") else inc + ".tex")
             if g.exists():
                 queue.append(g)
             else:
@@ -197,7 +207,7 @@ def run_check(p: Project) -> int:
     bib_keys = set(literature.bib_keys(bib.read_text())) if bib.exists() else set()
     cites = set()
     for group in re.findall(r"\\(?:cite|citep|citet|citealp|citeauthor|citeyear)\*?(?:\[[^\]]*\]){0,2}\{([^}]+)\}", src):
-        cites.update(k.strip() for k in group.split(",") if k.strip())
+        cites.update(k.strip() for k in group.split(",") if k.strip() and "#" not in k)
     for k in sorted(cites - bib_keys):
         problems.append(f"\\cite key not in references.bib: {k}")
     unused = sorted(bib_keys - cites)
@@ -212,8 +222,10 @@ def run_check(p: Project) -> int:
                        if re.findall(r"\\label\{([^}]+)\}", src).count(l) > 1}):
         problems.append(f"duplicate label: {dup}")
 
+    gp = re.search(r"\\graphicspath\{(.*)\}", src)
+    gpaths = [base] + [(base / d).resolve() for d in re.findall(r"\{([^{}]+)\}", gp.group(1) if gp else "")]
     for g in re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", src):
-        cands = [p.root / g] + [p.root / (g + ext) for ext in (".pdf", ".png", ".jpg", ".eps")]
+        cands = [d / (g + ext) for d in gpaths for ext in ("", ".pdf", ".png", ".jpg", ".eps")]
         if not any(c.exists() for c in cands):
             problems.append(f"missing figure file: {g} (use \\figplaceholder until it exists)")
 
@@ -236,36 +248,33 @@ def run_check(p: Project) -> int:
 
 
 def cmd_check(a):
-    sys.exit(run_check(existing(a.project)))
+    sys.exit(run_check(existing(a.project), main_rel(a)))
 
 
 def cmd_compile(a):
     p = existing(a.project)
+    mf = p.root / main_rel(a)
+    cwd, name, stem = mf.parent, mf.name, mf.stem
     if shutil.which("latexmk"):
-        cmds = [["latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error", "main.tex"]]
+        cmds = [["latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error", name]]
     elif shutil.which("pdflatex"):
-        pdf = ["pdflatex", "-interaction=nonstopmode", "-halt-on-error", "main.tex"]
-        cmds = [pdf, ["bibtex", "main"], pdf, pdf]
+        pdf = ["pdflatex", "-interaction=nonstopmode", "-halt-on-error", name]
+        cmds = [pdf, ["bibtex", stem], pdf, pdf]
     else:
         print("No LaTeX installation found; running static checks only. (Compile on Overleaf to get the PDF.)")
-        sys.exit(run_check(p))
+        sys.exit(run_check(p, main_rel(a)))
     for c in cmds:
-        proc = subprocess.run(c, cwd=p.root, capture_output=True, text=True, timeout=300)
+        proc = subprocess.run(c, cwd=cwd, capture_output=True, text=True, timeout=600)
         if proc.returncode != 0 and c[0] != "bibtex":
             print(f"{c[0]} FAILED")
             break
-    log = (p.root / "main.log").read_text(errors="replace") if (p.root / "main.log").exists() else ""
+    log = (cwd / f"{stem}.log").read_text(errors="replace") if (cwd / f"{stem}.log").exists() else ""
     issues = [l for l in log.splitlines() if l.startswith("!") or "undefined" in l.lower()]
     print("\n".join(dict.fromkeys(issues)) or "No LaTeX errors or undefined references.")
-    print("PDF:", "papers/" + p.name + "/main.pdf" if (p.root / "main.pdf").exists() else "not produced")
+    print("PDF:", str((cwd / f"{stem}.pdf").relative_to(ROOT)) if (cwd / f"{stem}.pdf").exists() else "not produced")
     overfull = texscan.overfull_from_log(log)
     print("Overfull boxes / oversized floats:\n  " + "\n  ".join(overfull) if overfull else "No overfull boxes.")
-    sys.exit(run_check(p))
-
-
-# ------------------------------------------------------------------ 1st-draft skill
-
-SOURCE_SUFFIXES = {".tex", ".bib", ".bst", ".cls", ".sty"}
+    sys.exit(run_check(p, main_rel(a)))
 
 
 def _sources(p: Project) -> list[str]:
@@ -302,14 +311,14 @@ def cmd_draft1_done(a):
 
 def cmd_symbols(a):
     p = existing(a.project)
-    lines = texscan.collect(p.root)
+    lines = texscan.collect(p.root, main_rel(a))
     table = texscan.symbols(lines)
     print(f"{len(table)} distinct math tokens, in order of first appearance "
           f"(token | first use | count | sections). Macros defined in main.tex are listed by name.")
     for tok, e in table.items():
         print(f"{tok:28s} {e['first']:40s} {e['count']:4d}  {' / '.join(s[:30] for s in e['sections'])}")
     defs = re.findall(r"\\(?:newcommand|renewcommand|DeclareMathOperator)\*?\{?(\\[A-Za-z]+)\}?(?:\[\d\])?\{(.+)\}",
-                      (p.root / "main.tex").read_text(errors="replace"))
+                      (p.root / main_rel(a)).read_text(errors="replace"))
     if defs:
         print("\nUser macros (main.tex):")
         for name, body in defs:
@@ -318,7 +327,7 @@ def cmd_symbols(a):
 
 def cmd_lint(a):
     p = existing(a.project)
-    r = texscan.lint(texscan.collect(p.root))
+    r = texscan.lint(texscan.collect(p.root, main_rel(a)))
     st = r["stats"]
     print(f"Main sections: {st.get('main_sections')} (target 6-7)")
     for s in r["sections"]:
@@ -336,7 +345,7 @@ def cmd_lint(a):
     block("Very long sentences (>50 words)", r["long_sentences"])
     block("Labels never referenced", r["unreferenced_labels"])
     block("Figure citation order", r["figure_order"])
-    sc = texscan.style_check(texscan.collect(p.root))
+    sc = texscan.style_check(texscan.collect(p.root, main_rel(a)))
     block("House style: titled paragraphs or bold lead-ins (fold into running prose)", sc["paragraph_titles"])
     block("House style: italic/bold in the text", sc["emphasis"])
     block("House style: remark/lemma/proposition/definition environments (discuss in prose; heavy maths to an appendix)",
@@ -400,12 +409,13 @@ def cmd_diff(a):
 
 def cmd_layout(a):
     p = existing(a.project)
-    main_tex = (p.root / "main.tex").read_text(errors="replace")
-    log_path = Path(a.log) if a.log else p.root / "main.log"
+    mf = p.root / main_rel(a)
+    main_tex = mf.read_text(errors="replace")
+    log_path = Path(a.log) if a.log else mf.with_suffix(".log")
     if not log_path.is_absolute():
         log_path = p.root / log_path
     if log_path.exists():
-        stale = (p.root / "main.pdf").exists() is False or any(
+        stale = mf.with_suffix(".pdf").exists() is False or any(
             (p.root / f).stat().st_mtime > log_path.stat().st_mtime for f in _sources(p))
         print(f"From {log_path.name}{' (OLDER than the sources: recompile for current results)' if stale else ''}:")
         issues = texscan.overfull_from_log(log_path.read_text(errors="replace"))
@@ -413,7 +423,7 @@ def cmd_layout(a):
     else:
         print("No LaTeX log found. Compile (rp.py compile) or export main.log from Overleaf "
               "(Logs and output files -> Other logs) into the project and pass --log.")
-    r = texscan.layout_static(texscan.collect(p.root), main_tex)
+    r = texscan.layout_static(texscan.collect(p.root, main_rel(a)), main_tex)
     print(f"\nStatic estimate ({'two-column' if r['two_column'] else 'one-column'}, ~{r['column_capacity']} "
           f"math characters per line; candidates only, confirm on the PDF):")
     for title, key in (("Equation rows that may overflow", "wide_equations"),
@@ -436,9 +446,9 @@ def cmd_render(a):
             subprocess.run(["pdftoppm", "-png", "-r", "110", "-singlefile", str(f), str(out / f.stem)], check=False)
             made.append(out / (f.stem + ".png"))
     else:
-        pdf = p.root / "main.pdf"
+        pdf = (p.root / main_rel(a)).with_suffix(".pdf")
         if not pdf.exists():
-            die("main.pdf not found; compile first.")
+            die(f"{pdf.name} not found; compile first.")
         first, _, last = (a.pages or "1-50").partition("-")
         subprocess.run(["pdftoppm", "-png", "-r", "70", "-f", first, "-l", last or first, str(pdf), str(out / "page")],
                        check=False)
@@ -466,7 +476,7 @@ def cmd_snapshot(a):
 
 def cmd_figures(a):
     p = existing(a.project)
-    figs = texscan.figure_inventory(p.root, texscan.collect(p.root))
+    figs = texscan.figure_inventory(p.root, texscan.collect(p.root, main_rel(a)))
     print(f"{len(figs)} figures")
     for i, f in enumerate(figs, 1):
         print(f"\n[{i}] {f['label']}  {'(full width)' if f['wide'] else ''}  at {f['at']}")
@@ -480,7 +490,7 @@ def cmd_cites(a):
     p = existing(a.project)
     bib = p.root / "references.bib"
     keys = literature.bib_keys(bib.read_text()) if bib.exists() else []
-    cm = texscan.citation_map(texscan.collect(p.root), keys)
+    cm = texscan.citation_map(texscan.collect(p.root, main_rel(a)), keys)
     for k in keys:
         uses = cm["uses"].get(k, [])
         print(f"\n{k}: {len(uses)} citation(s)" + ("  <-- UNCITED" if not uses else ""))
@@ -489,6 +499,70 @@ def cmd_cites(a):
     missing = [k for k in cm["uses"] if k not in keys]
     if missing:
         print("\nCited but not in references.bib: " + ", ".join(missing))
+
+
+CHAPTER_WRAPPER = r"""% Standalone wrapper for the thesis chapter. To use the chapter in a thesis, copy macros.tex into the
+% thesis preamble (and the packages below that the thesis lacks), then \include{chapter} and put figs/ beside it.
+\documentclass[11pt,a4paper,oneside]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{graphicx}
+\usepackage{booktabs,longtable,array,multirow}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+
+\providecommand{\onlinecite}[1]{\citealp{#1}}
+\input{macros}
+% Findings are not highlighted in the thesis.
+\providecommand{\finding}[1]{#1}
+\renewcommand{\finding}[1]{#1}
+% Short concept boxes for key definitions (teaching style).
+\newtcolorbox{conceptbox}[1]{breakable,colback=gray!4,colframe=gray!55,fonttitle=\bfseries,title=#1}
+
+\graphicspath{{./}{../}}   % chapter figures in figs/, the paper's figures in ../figures/
+
+\begin{document}
+\include{chapter}
+\bibliographystyle{unsrtnat}
+\bibliography{../references}
+\end{document}
+"""
+
+
+def cmd_chapter_init(a):
+    p = existing(a.project)
+    paper_main = p.root / "main.tex"
+    if not paper_main.exists():
+        die("main.tex does not exist; the chapter is built from a finished paper.")
+    ch = p.root / "chapter"
+    (ch / "sections").mkdir(parents=True, exist_ok=True)
+    (ch / "figs").mkdir(exist_ok=True)
+    wrapper = ch / "main_chapter.tex"
+    if wrapper.exists() and not a.force:
+        die("chapter/main_chapter.tex already exists (use --force to rewrite the wrapper and macros).")
+    preamble = paper_main.read_text(errors="replace").split("\\begin{document}")[0]
+    keep = []
+    for line in preamble.splitlines():
+        line_nc = re.sub(r"(?<!\\)%.*", "", line).strip()
+        if re.match(r"\\(newcommand|renewcommand|providecommand|DeclareMathOperator|DeclareUnicodeCharacter|newif)", line_nc) \
+                and line_nc.count("{") == line_nc.count("}") and "finding" not in line_nc \
+                and "showfindings" not in line_nc:
+            keep.append(line_nc)
+    (ch / "macros.tex").write_text("% Notation macros copied from the paper's main.tex (single-line definitions only;\n"
+                                   "% check the paper's preamble for anything multi-line).\n" + "\n".join(keep) + "\n")
+    wrapper.write_text(CHAPTER_WRAPPER)
+    print(f"Created papers/{p.name}/chapter/: main_chapter.tex (standalone wrapper), macros.tex ({len(keep)} macros), "
+          "sections/, figs/.\nWrite chapter.tex (\\chapter{...} + \\input{sections/...}). Check with "
+          f"--main chapter/main_chapter.tex on check, compile, symbols, lint, layout, render, figures, cites.")
 
 
 def main():
@@ -507,24 +581,29 @@ def main():
     s.add_argument("--quote", required=True); s.set_defaults(f=cmd_approve)
     s = sub.add_parser("stage"); s.add_argument("project"); s.add_argument("stage", choices=STAGES)
     s.add_argument("--title"); s.add_argument("--verdict"); s.set_defaults(f=cmd_stage)
-    s = sub.add_parser("check"); s.add_argument("project"); s.set_defaults(f=cmd_check)
-    s = sub.add_parser("compile"); s.add_argument("project"); s.set_defaults(f=cmd_compile)
+    s = sub.add_parser("check"); s.add_argument("project"); s.add_argument("--main"); s.set_defaults(f=cmd_check)
+    s = sub.add_parser("compile"); s.add_argument("project"); s.add_argument("--main"); s.set_defaults(f=cmd_compile)
     s = sub.add_parser("draft1-start"); s.add_argument("project"); s.set_defaults(f=cmd_draft1_start)
     s = sub.add_parser("draft1-done"); s.add_argument("project"); s.set_defaults(f=cmd_draft1_done)
-    s = sub.add_parser("symbols"); s.add_argument("project"); s.set_defaults(f=cmd_symbols)
-    s = sub.add_parser("lint"); s.add_argument("project"); s.set_defaults(f=cmd_lint)
+    s = sub.add_parser("symbols"); s.add_argument("project"); s.add_argument("--main"); s.set_defaults(f=cmd_symbols)
+    s = sub.add_parser("lint"); s.add_argument("project"); s.add_argument("--main"); s.set_defaults(f=cmd_lint)
     s = sub.add_parser("diff"); s.add_argument("project"); s.add_argument("--from", dest="from_")
     s.set_defaults(f=cmd_diff)
-    s = sub.add_parser("layout"); s.add_argument("project"); s.add_argument("--log"); s.set_defaults(f=cmd_layout)
-    s = sub.add_parser("render"); s.add_argument("project"); s.add_argument("--pages"); s.add_argument("--figures",
+    s = sub.add_parser("layout"); s.add_argument("project"); s.add_argument("--main"); s.add_argument("--log"); s.set_defaults(f=cmd_layout)
+    s = sub.add_parser("render"); s.add_argument("project"); s.add_argument("--main"); s.add_argument("--pages"); s.add_argument("--figures",
                                                                                                     action="store_true")
     s.set_defaults(f=cmd_render)
     s = sub.add_parser("snapshot"); s.add_argument("project"); s.set_defaults(f=cmd_snapshot)
-    s = sub.add_parser("figures"); s.add_argument("project"); s.set_defaults(f=cmd_figures)
-    s = sub.add_parser("cites"); s.add_argument("project"); s.set_defaults(f=cmd_cites)
+    s = sub.add_parser("figures"); s.add_argument("project"); s.add_argument("--main"); s.set_defaults(f=cmd_figures)
+    s = sub.add_parser("cites"); s.add_argument("project"); s.add_argument("--main"); s.set_defaults(f=cmd_cites)
+    s = sub.add_parser("chapter-init"); s.add_argument("project"); s.add_argument("--force", action="store_true")
+    s.set_defaults(f=cmd_chapter_init)
     a = ap.parse_args()
     a.f(a)
 
 
 if __name__ == "__main__":
+    import signal
+    if hasattr(signal, "SIGPIPE"):
+        signal.signal(signal.SIGPIPE, signal.SIG_DFL)  # quiet when piped into head
     main()

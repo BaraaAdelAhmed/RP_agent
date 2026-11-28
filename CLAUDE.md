@@ -8,6 +8,8 @@ This repository helps an academic author turn a research idea into a structured 
   `1st-draft-paper` skill (`.claude/skills/1st-draft-paper/SKILL.md`).
 - When the user wants a second draft or a referee-level revision, use the `2nd-draft-paper` skill
   (`.claude/skills/2nd-draft-paper/SKILL.md`).
+- When the user wants to turn a finished paper into a thesis chapter, use the `paper-to-chapter` skill
+  (`.claude/skills/paper-to-chapter/SKILL.md`); the chapter lives in `papers/<slug>/chapter/`.
 - Papers live in `papers/<slug>/`. When resuming, run `python3 scripts/rp.py status <slug>` first.
 - `app.py` + `rp_agent/agent.py` are an alternative standalone web app that needs an Anthropic API key; the skill
   doesn't use them (it reuses only `rp_agent/literature.py` and `rp_agent/project.py`).

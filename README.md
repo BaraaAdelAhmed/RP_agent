@@ -50,6 +50,19 @@ The Introduction stays as guide points for you to write.
 - it audits where every reference is cited;
 - it moves non-essential mathematics to appendices.
 
+### Thesis chapter
+
+`/paper-to-chapter <project>` expands the finished paper into a thesis chapter in `papers/<project>/chapter/`. It
+compiles on its own (`main_chapter.tex`) and can be `\include`d in a thesis. The chapter contains:
+- a declaration, a chapter overview with learning outcomes, and a nomenclature;
+- an Introduction with a step-by-step literature evolution, a physical-concepts and insights subsection, and an
+  overview of the methods;
+- a teaching-level Mathematical Method section with a fully worked warm-up problem;
+- a detailed Formulation: coordinate systems and the relations between them, the meaning and history of each boundary
+  condition, a Buckingham-Π analysis, and a table of realistic parameter values;
+- an Analysis with an algorithm flowchart and pseudo-code;
+- systematic Results and Discussion, Applications, a summary, future work and appendices.
+
 All the skills follow `docs/paper-standards.md`, which covers:
 - the applied-mathematics standard, with long derivations moved to appendices in full;
 - equations and tables that fit their column, with crowded equation blocks split;
