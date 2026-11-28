@@ -1,0 +1,126 @@
+\section*{Nomenclature}
+\addcontentsline{toc}{section}{Nomenclature}
+Symbols are listed with their meaning, SI units (``--'' for dimensionless quantities) and the place where they are
+defined. After \cref{sec:ch-bvp} lengths are scaled by $b$, velocities by $U$, stresses by $\mu U/b$ and forces by $\mu bU$,
+and the same symbols denote the dimensionless quantities.
+
+{\small
+\begin{longtable}{p{0.17\linewidth}p{0.47\linewidth}p{0.10\linewidth}p{0.15\linewidth}}
+\toprule
+Symbol & Meaning & Units & Defined\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Units & Defined\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{4}{l}{Latin symbols}\\
+\midrule
+$a$ & radius of the impermeable core & m & \cref{sec:ch-config}\\
+$\mathsf A$ & interface coefficient matrix & -- & \eqref{eq:ch-interface-system}\\
+$b$ & outer radius of the particle & m & \cref{sec:ch-config}\\
+$B,\ C$ & scattered potential and vortical dipole strengths & -- & \eqref{eq:ch-fields}\\
+$c_1,\ c_2,\ c_3$ & pressure coefficients of the potential parts & -- & \eqref{eq:ch-pressures}\\
+$D$ & amplitude of the incident regular vortical dipole & -- & \eqref{eq:ch-fields}\\
+$\mathcal D_\mu,\ \mathcal D_{\rm Darcy},\ \mathcal D_{\rm slip}$ & viscous, Darcy and slip dissipation rates & W & \eqref{eq:ch-energy}\\
+$\be$ & unit vector of the direction of oscillation & -- & \cref{sec:ch-config}\\
+$\be_x,\be_y,\be_z$ & Cartesian unit vectors & -- & \cref{sec:ch-coords}\\
+$\be_r,\be_\theta,\be_\varphi$ & spherical unit vectors & -- & \eqref{eq:ch-unitvectors}\\
+$E_1,E_2,G_1,G_2$ & amplitudes of the shell fields & -- & \eqref{eq:ch-fields}\\
+$\mathsf E$ & rate-of-strain tensor & s$^{-1}$ & \cref{app:ch-energy}\\
+$f$ & frequency, $\omega/(2\pi)$ & Hz & \eqref{eq:ch-freq}\\
+$F$ & force amplitude on the particle along $\be$ & N & \eqref{eq:ch-force-amplitudes}\\
+$F_\infty,\ F_{\rm int}$ & unbounded force and wall-induced interaction force & N & \cref{sec:ch-bvp}\\
+$\hat F$ & dimensionless force, $F/(\mu bU)$ & -- & \cref{sec:ch-dimanalysis}\\
+$g$ & radial kernel of a vortical field & m$^{-1}$ & \eqref{eq:ch-vort-radial}\\
+$\mathcal G$ & geometric factor of the potential image & -- & \cref{app:ch-transparency}\\
+$h$ & height of the particle centre above the layer & m & \cref{sec:ch-config}\\
+$i$ & imaginary unit & -- & \cref{sec:ch-ingredients}\\
+$\mathsf I,\ \bI$ & identity matrix and identity tensor & -- & \eqref{eq:ch-closure}, \cref{sec:ch-governing}\\
+$\mathcal I,\ \mathcal K$ & regular and decaying radial kernels & m$^{-1}$ & \eqref{eq:ch-kernels}\\
+$i_l,\ k_l$ & modified spherical Bessel functions of degree $l$ & -- & \cref{sec:ch-ingredients}\\
+$\bk,\ k$ & horizontal wavevector and its magnitude & m$^{-1}$ & \cref{sec:ch-ingredients}\\
+$k_s,\ k_p$ & Darcy permeabilities of the shell and the layer & m$^2$ & \cref{sec:ch-config}\\
+$l$ & degree of a spherical harmonic & -- & \cref{sec:ch-ingredients}\\
+$\ell_c$ & Navier slip length of the core & m & \eqref{eq:ch-bc-core}\\
+$m_{\rm int}$ & wall-induced added mass & kg & \eqref{eq:ch-observables}\\
+$m_f$ & mass of fluid displaced by the particle, $\tfrac43\pi\rho b^3$ & kg & \eqref{eq:ch-observables}\\
+$M^*$ & effective mass of a probe on a cantilever & kg & \cref{sec:ch-bvp}\\
+$\bM$ & reflection matrix & -- & \eqref{eq:ch-reflection-matrix}\\
+$\bn$ & outward unit normal & -- & \eqref{eq:ch-bc-core}\\
+$N_k,\ N_\theta$ & numbers of radial and angular quadrature nodes & -- & \cref{sec:ch-an-reflection}\\
+$O$ & origin of the Cartesian system & -- & \cref{sec:ch-coords}\\
+$p$ & pressure amplitude & Pa & \eqref{eq:ch-governing}\\
+$q,\ q_p$ & vertical vortical decay rates in fluid and layer & m$^{-1}$ & \eqref{eq:ch-weyl-pair}, \eqref{eq:ch-modes}\\
+$r,\theta,\varphi$ & spherical coordinates centred at the particle & m, rad & \eqref{eq:ch-sph}\\
+$R_\Phi,R_{\rm pol},R_{\rm tor}$ & reflected mode amplitudes & -- & \eqref{eq:ch-interface-system}\\
+$\bm s_U,\ \mathsf S_{\rm inc}$ & scattering vector and scattering matrix of the particle & -- & \eqref{eq:ch-response}\\
+$\mathcal S_{rr},\ \mathcal S_{r\theta}$ & normal and tangential traction amplitudes & Pa & \eqref{eq:ch-tractions}\\
+$t$ & time & s & \cref{sec:ch-ingredients}\\
+$T_\Phi,T_{\rm pol},T_{\rm tor}$ & transmitted mode amplitudes & -- & \eqref{eq:ch-interface-system}\\
+$\bu$ & velocity amplitude & m\,s$^{-1}$ & \eqref{eq:ch-governing}\\
+$U$ & velocity amplitude of the particle & m\,s$^{-1}$ & \cref{sec:ch-config}\\
+$U_p,\ w_0$ & centre values of the incident potential and vortical flows & -- & \eqref{eq:ch-centre-values}\\
+$\mathcal U,\mathcal V,\mathcal P$ & radial amplitudes of $u_r$, $u_\theta$ and $p$ & -- & \cref{sec:ch-an-particle}\\
+$\bm w$ & vortical part of the velocity & m\,s$^{-1}$ & \eqref{eq:ch-decomposition}\\
+$\bx,\ \bx_\parallel$ & position vector and its horizontal part & m & \cref{sec:ch-ingredients}\\
+$\bx_0$ & particle centre, $h\be_z$ & m & \cref{sec:ch-coords}\\
+$x,y,z$ & Cartesian coordinates & m & \cref{sec:ch-coords}\\
+$x$ (in error estimates) & radius-to-height ratio $b/h$ & -- & \cref{sec:ch-an-closure}\\
+$Z_U$ & unbounded impedance, $F_\infty=Z_UU$ & -- & \eqref{eq:ch-response}\\
+$Z_p,\ Z_w$ & force coefficients of the incident potential and vortical flows & -- & \eqref{eq:ch-response}\\
+\midrule
+\multicolumn{4}{l}{Greek symbols}\\
+\midrule
+$\beta_s,\ \beta_p$ & stress-jump coefficients of the shell and the layer & -- & \eqref{eq:ch-bc-shell}, \eqref{eq:ch-bc-plane}\\
+$\gamma_{\rm int}$ & wall-induced damping coefficient & kg\,s$^{-1}$ & \eqref{eq:ch-observables}\\
+$\hat\gamma_{\rm int}$ & dimensionless wall-induced damping & -- & \eqref{eq:ch-observables}\\
+$\Gamma_1,\ \Gamma_2,\ \eta$ & terms of the high-frequency expansion & -- & \cref{app:ch-transparency}\\
+$\delta_v$ & viscous penetration depth, $\sqrt{2\mu/(\rho\omega)}$ & m & \eqref{eq:ch-lambda}\\
+$\varepsilon$ & dimensionless gap, $(h-b)/b$ & -- & \cref{sec:ch-config}\\
+$\kappa$ & core ratio, $a/b$ & -- & \cref{sec:ch-config}\\
+$\lambda,\ \lambda_f,\ \lambda_s,\ \lambda_p$ & screening parameters (fluid, shell, layer) & m$^{-1}$ & \eqref{eq:ch-lambdas}\\
+$\mu$ & dynamic viscosity of the liquid & Pa\,s & \cref{sec:ch-config}\\
+$\mu_s,\ \mu_p$ & Brinkman effective viscosities of shell and layer & Pa\,s & \cref{sec:ch-config}\\
+$\nu$ & kinematic viscosity, $\mu/\rho$ & m$^2$\,s$^{-1}$ & \cref{sec:ch-applications}\\
+$\bm\Pi$ & tangential projector, $\bI-\bn\bn$ & -- & \eqref{eq:ch-bc-core}\\
+$\rho$ & density of the liquid & kg\,m$^{-3}$ & \cref{sec:ch-config}\\
+$\bsig$ & stress tensor & Pa & \cref{sec:ch-governing}\\
+$\phi$ & phase of the total resistance, $\arg(-F/U)$ & rad & \cref{sec:ch-bvp}\\
+$\Phi$ & harmonic potential of the irrotational part & m$^2$\,s$^{-1}$ & \eqref{eq:ch-pressures}\\
+$\hat\chi_{\rm int}$ & reactive coefficient, $\omega m_{\rm int}/(6\pi\mu b)$ & -- & \eqref{eq:ch-observables}\\
+$\psi$ & direction of the wavevector & rad & \cref{sec:ch-coords}\\
+$\omega$ & angular frequency & rad\,s$^{-1}$ & \cref{sec:ch-config}\\
+$\Omega$ & unbounded drag ratio, $F_\infty/F_\infty^{\rm rigid}$ & -- & \eqref{eq:ch-dbb}, \cref{sec:ch-res-soft}\\
+\midrule
+\multicolumn{4}{l}{Subscripts and superscripts}\\
+\midrule
+$(1),(2),(3)$ & clear fluid, shell, layer & & \cref{sec:ch-governing}\\
+inc, $R$, $T$ & incident, reflected, transmitted & & \cref{sec:ch-an-reflection}\\
+int & wall-induced (interaction) part & & \cref{sec:ch-bvp}\\
+rig, rigid & rigid-body part; impermeable particle & & \cref{sec:ch-an-decomp}, \cref{sec:ch-res-soft}\\
+$\tau$ & tangential component on the layer surface ($x$ or $y$) & & \eqref{eq:ch-bc-plane}\\
+$\uparrow,\ \downarrow$ & upward and downward crossover & & \cref{sec:ch-bvp}\\
+$\hat{\ }$ & complex amplitude, Fourier transform or dimensionless quantity & & \cref{sec:ch-ingredients}\\
+\midrule
+\multicolumn{4}{l}{Dimensionless groups}\\
+\midrule
+$\Wo$ & Womersley number, $b\sqrt{\rho\omega/\mu}$ & -- & \eqref{eq:ch-groups}\\
+$\Wo_c$ & crossover Womersley number near a rigid wall & -- & \cref{sec:ch-bvp}\\
+$\Wo_c^{\uparrow},\ \Wo_c^{\downarrow}$ & upward and downward crossover Womersley numbers & -- & \cref{sec:ch-bvp}\\
+$\alpha_s,\ \alpha_p$ & Darcy numbers, $b/\sqrt{k_s}$ and $b/\sqrt{k_p}$ & -- & \eqref{eq:ch-groups}\\
+$\hat\ell_c$ & dimensionless slip length, $\ell_c/b$ & -- & \eqref{eq:ch-groups}\\
+$\mathrm{Re}$ & Reynolds number, $\rho Ub/\mu$ & -- & \eqref{eq:ch-groups}\\
+\midrule
+\multicolumn{4}{l}{Abbreviations}\\
+\midrule
+AFM & atomic force microscopy & & \cref{sec:ch-intro}\\
+CTC & circulating tumour cell & & \cref{sec:ch-res-acoustic}\\
+DBB & Debye--Bueche--Brinkman & & \cref{sec:ch-validation}\\
+FEM & finite-element method & & \cref{sec:ch-validation}\\
+PEG & polyethylene glycol & & \cref{sec:ch-app-mucus}\\
+WBC & white blood cell & & \cref{fig:acoustic}\\
+\end{longtable}
+}

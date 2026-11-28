@@ -1,0 +1,106 @@
+\section{Applications}\label{sec:ch-applications}
+
+The dimensionless results become useful once they are turned into numbers for real systems. Four settings are
+considered: colloidal-probe atomic force microscopy
+(AFM) next to a hydrogel layer, acoustofluidic handling of cells, drug carriers near mucus, and cells near the endothelial
+glycocalyx. All examples use water at room temperature, $\rho=10^3$\,kg\,m$^{-3}$ and $\mu=10^{-3}$\,Pa\,s, so that the
+kinematic viscosity is $\nu=\mu/\rho=10^{-6}$\,m$^2$\,s$^{-1}$ and the frequency belonging to a Womersley number is
+\begin{equation}
+  f=\frac{\omega}{2\pi}=\frac{\nu\,\Wo^2}{2\pi b^2}.
+  \label{eq:ch-freq}
+\end{equation}
+For each setting the discussion also states what the model can and cannot describe.
+
+\subsection{Colloidal-probe AFM near a hydrogel layer}\label{sec:ch-app-afm}
+In colloidal-probe AFM a microsphere glued to a cantilever is driven, or driven by thermal noise, close to a surface, and
+the change of the cantilever's resonance frequency and damping is recorded as the gap is
+varied~\cite{butt2005force}. Zhang et al.~\cite{zhang2023unsteady} used this technique near a rigid wall and observed that
+the frequency shift changes sign at an intermediate frequency. The chapter's results explain the sign change and predict
+how a permeable layer modifies it.
+
+Consider a probe of radius $b=10\,\mu$m at a gap equal to its radius ($\varepsilon=1$, $h=20\,\mu$m). Near a rigid wall the
+crossover $\Wo_c=2.92$ in normal oscillation gives, by \cref{eq:ch-freq}, $f\approx14$\,kHz, and the parallel crossover
+$\Wo_c=0.955$ gives $f\approx1.5$\,kHz. Below these frequencies the wall reduces the effective mass of the probe, so the
+resonance shifts up; above them it increases the mass and the resonance shifts down. At high frequency the added mass
+tends to the image value \eqref{eq:ch-inviscid}, $m_{\rm int}=0.0234\,m_f$ in normal motion, where
+$m_f=\tfrac43\pi\rho b^3=4.2\times10^{-12}$\,kg, so $m_{\rm int}\approx1.0\times10^{-13}$\,kg; the relative resonance shift
+$-m_{\rm int}/(2M^*)$ is this mass compared with the effective mass $M^*$ of the cantilever and probe, which sets the
+resolution a measurement needs.
+
+Now let the wall be a mucus-like hydrogel with Darcy length $\sqrt{k_p}=0.5\,\mu$m, so that $\alpha_p=b/\sqrt{k_p}=20$. The
+lower crossover moves to $\Wo_c^{\uparrow}=3.06$, or $f\approx15$\,kHz, a shift of about $1$\,kHz from the rigid wall that
+an AFM frequency sweep can resolve. The upper crossover follows from the transparency law, $\Wo_c^{\downarrow}\approx46$,
+or $f\approx3.4$\,MHz, in the range of ultrasonic excitation. The law can also be used in reverse. Suppose a sweep finds
+the downward crossover at $3.4$\,MHz with the same probe. Then $\Wo_c^{\downarrow}=b\sqrt{2\pi f/\nu}\approx46$,
+\cref{eq:ch-transparency} gives $\alpha_p=\sqrt{6\sqrt2\,\Wo_c^{\downarrow}}\approx19.8$, and
+$\sqrt{k_p}=b/\alpha_p\approx0.51\,\mu$m, without any knowledge of the gap. The gap independence matters in practice,
+because the distance between a probe and a soft, hydrated surface is the quantity that is hardest to measure.
+
+The example also shows the limits of the approach. The transparency law holds for $\alpha_p\gg1$ and $\Wo\gg\alpha_p$; the
+computed crossovers are within $2\%$ of it for $\alpha_p\ge12$. For a less permeable layer the upper crossover moves
+quadratically to higher frequency: for $\alpha_p=100$ it lies at $\Wo\approx1200$, or about $2$\,GHz, out of reach, and only
+the lower crossover carries the permeability signature, which is sensitive only for $\alpha_p\lesssim30$. At the
+megahertz frequencies of the upper crossover the penetration depth is $\delta_v=\sqrt2\,b/\Wo\approx0.3\,\mu$m, so the
+oscillation amplitude must stay well below $0.3\,\mu$m for the linear theory to hold; larger amplitudes drive a steady
+streaming flow that the model does not include. The model also treats the hydrogel as a rigid matrix of uniform
+permeability that is thicker than both its screening length and the gap, and it is accurate for $\varepsilon\ge1$; a probe
+pressed into the gel is outside its scope.
+
+\subsection{Acoustofluidic handling of cells}\label{sec:ch-app-acoustic}
+Acoustofluidic devices move and separate cells with ultrasound, typically at frequencies of 1--10\,MHz, and the
+separation depends on the size, density and compressibility of the cells and on their hydrodynamic
+resistance~\cite{bruus2012acoustofluidics,wu2019acoustofluidic,hossein2023review}. Many devices operate near channel
+walls, which may be coated with soft layers.
+
+For a cell of radius $b=5\,\mu$m, \cref{eq:ch-freq} gives $\Wo=12.5$ at 1\,MHz and $\Wo=40$ at 10\,MHz. In this range
+\cref{sec:ch-res-acoustic} shows that the wall-induced force is a small part of the total, $|F_{\rm int}|/|F_\infty|=0.04$
+at $\Wo=10$ and $\varepsilon=1$, so the contrast between a stiffer CTC-like and a softer leukocyte-like particle comes
+mainly from their unbounded resistance. Near-wall sorting by softness is most effective at $\Wo$ of order one, where the
+phase of the resistance differs by up to $13^\circ$ (near $\Wo\approx3$) and the wall-induced force differs by a factor
+$1.4$--$2.7$; for a $5\,\mu$m cell, $\Wo=1$ and $3$ correspond to $6.4$ and $57$\,kHz. Such frequencies arise in the
+slow translational motion that the acoustic radiation force or a low-frequency vibration imposes on a cell, rather than
+in the megahertz carrier itself. The comparison with the literature is therefore qualitative: the model gives the
+resistance of a particle of given softness near a soft wall, but predicting trajectories in a device requires coupling it
+to a model of the acoustic radiation force and of the channel, and the particle parameters of \cref{tab:params} are
+representative, not fitted to specific cell lines.
+
+\subsection{Drug carriers near mucus}\label{sec:ch-app-mucus}
+Mucus lines the airways and other epithelia and traps inhaled particles; drug carriers are often coated with dense
+polyethylene glycol (PEG) brushes so that they cross mucus instead of adhering to
+it~\cite{pangeni2023airway,lai2009micro}. Mucus is a porous gel with median pore sizes of 110--930\,nm in
+cystic-fibrosis sputum~\cite{duncan2016microstructural} and estimates of 60--300\,nm in earlier
+work~\cite{suk2009penetration}.
+
+The chapter's model applies to carriers larger than the mesh that move near the mucus surface without entering it: for a
+carrier of radius $5\,\mu$m and a Darcy length $\sqrt{k_p}$ between about $0.05$ and $0.5\,\mu$m, below the measured pore
+sizes, $\alpha_p$ lies between about $10$ and
+$100$, within the range computed. For such a carrier a soft shell reduces the near-wall damping approximately as
+$\Omega^2$. With $\kappa=0.7$ and $\alpha_s=5$, for example, the steady wall-induced damping is $0.58$ of that of an
+impermeable carrier of the same size (\cref{sec:ch-res-soft}), and the shell stress jump changes it by a further $-31\%$
+to $+17\%$ for $\beta_s=\pm0.5$ (\cref{tab:sensitivity}). A soft shell therefore lowers the hydrodynamic resistance a carrier
+meets close to a mucus layer. Nanoparticles smaller than the pores, which are the usual mucus-penetrating carriers, are
+outside the model: they enter the gel, and their motion is governed by the mesh rather than by a continuum layer.
+
+\subsection{Cells near the endothelial glycocalyx}\label{sec:ch-app-glycocalyx}
+The endothelial glycocalyx is a brush of glycoproteins and proteoglycans on the inner
+wall of blood vessels~\cite{weinbaum2007structure}. Near-wall particle-image velocimetry by Smith et
+al.~\cite{smith2003near} showed that it retards the blood flow next to the vessel wall over a sub-micrometre layer, so it is
+hydrodynamically relevant. Sugihara-Seki et al.~\cite{sugiharaseki2008flow} model it as an array of fibres of 6\,nm radius
+at 8\,nm spacing, so its Darcy length is of nanometre order.
+
+For a micrometre-sized cell this gives $\alpha_p\gtrsim10^3$, and the transparency crossover
+$\Wo_c^{\downarrow}=\alpha_p^2/(6\sqrt2)\gtrsim10^5$ is far beyond any frequency of interest. The glycocalyx then acts on a
+cell, hydrodynamically, as an almost rigid wall, and the rigid-wall results apply: the memory removal at low frequency and
+the crossover $\Wo_c$ near $3$ (normal) and $1$ (parallel). Values of $\alpha_p$ near those of \cref{fig:woc_ap} would
+require particles of nanometre size, for which $\Wo\ll1$ at accessible frequencies; the relevant signature is then the
+low-frequency removal of the memory force. The model also omits the elasticity of the glycocalyx, whose deformation by
+an oscillating particle produces an elasto-inertial force of its own, studied by Batalha et al.~\cite{batalha2026elasto},
+and the finite thickness of the layer, which for the glycocalyx is comparable with the gap.
+
+\subsection{What the applications have in common}\label{sec:ch-app-common}
+In all four settings the useful quantity is a ratio of lengths: the particle radius to the Darcy length of the layer,
+$\alpha_p$, and the particle radius to the penetration depth, $\Wo$. The layer is seen as transparent when the penetration
+depth falls well below its Darcy length on the scale set by \cref{eq:ch-transparency}, as rigid when the Darcy length is
+tiny compared with the particle, and as permeable in between. The chapter's results are most useful in the intermediate
+window, $\alpha_p$ between about $10$ and $30$ and $\Wo$ of order one to fifty, which for micrometre probes corresponds to
+mucus-like hydrogels and to kilohertz-to-megahertz frequencies.

@@ -1,0 +1,194 @@
+\section{Introduction}\label{sec:ch-intro}
+
+\subsection{Background and motivation}\label{sec:ch-background}
+Many of the surfaces that particles meet in the body are not hard walls. The inner wall of every blood vessel is lined
+by the endothelial glycocalyx, a brush of membrane-bound glycoproteins and proteoglycans a fraction of a micrometre
+thick, which near-wall micro-particle image velocimetry ($\mu$-PIV) measurements have shown to be hydrodynamically
+relevant: the flowing plasma does not see the cell membrane but the outer edge of this layer, as reported by Smith et
+al.~\cite{smith2003near} and reviewed by Weinbaum et al.~\cite{weinbaum2007structure}. The airways and the intestine are
+covered by mucus, a cross-linked gel of mucin fibres whose mesh lets small particles through and traps larger ones, a
+property that drug carriers are designed to exploit~\cite{lai2009micro,pangeni2023airway}. In both cases the surface is a
+water-saturated porous layer: fluid can flow into it, slowly, and the layer resists that flow through the drag of its
+fibres.
+
+Particles near these layers are often driven back and forth rather than pushed steadily. In colloidal-probe atomic force
+microscopy (AFM), a micrometre-sized sphere glued to a cantilever oscillates near a surface, either thermally or under
+forcing, and the shift of the cantilever's resonance and the broadening of its peak reveal the hydrodynamic force on the
+sphere~\cite{butt2005force,zhang2023unsteady}. In acoustofluidic devices, an ultrasonic standing wave at megahertz
+frequencies makes cells oscillate and pushes them towards the pressure nodes with a radiation force that depends on their
+size and mechanical contrast~\cite{bruus2012acoustofluidics,wu2019acoustofluidic}; such devices are used to separate
+circulating tumour cells (CTCs) from white blood cells~\cite{hossein2023review}. Cells, liposomes and polymer-coated drug
+carriers are themselves hydrodynamically soft: a permeable polymer or glycocalyx-like shell surrounds a less permeable
+core, a picture borrowed from the electrokinetics of soft particles reviewed by Ohshima~\cite{ohshima2009theory}.
+
+The force on an oscillating particle has two parts that respond differently to a nearby surface. One part, in phase with
+the velocity, dissipates energy and appears as damping; the other, in phase with the acceleration, acts as if the
+particle carried an extra mass of fluid with it. Near a rigid wall both parts change, and Zhang et al.~\cite{zhang2023unsteady}
+showed experimentally and numerically that the change in the inertial part even reverses sign as the frequency increases.
+What a permeable layer does to these two parts, and what a permeable particle does, had not been worked out. Since the
+permeability of the glycocalyx and of mucus changes with disease, and since the softness of a cell changes with its type,
+the question has a practical side: could the frequency dependence of the near-wall force serve as a non-contact probe of
+layer permeability or of particle softness? This chapter answers that question for a core--shell particle oscillating
+near a semi-infinite porous layer.
+
+\subsection{Literature background: from Stokes to permeable walls}\label{sec:ch-literature}
+The theory of oscillating particles begins with Stokes, who in 1851 computed the force on a sphere oscillating in a
+viscous fluid in order to correct the period of pendulums~\cite{happel1983low}; Basset~\cite{basset1888iii} extended the analysis in 1888 to
+arbitrary unsteady motion and found, besides the steady drag and the added mass, a third force that depends on the whole
+past history of the acceleration. This Basset history force, or memory force, arises because vorticity created at the
+particle surface diffuses slowly into the fluid, so that the flow, and hence the force, remembers earlier motion. For
+time-harmonic motion the three contributions combine into a single complex drag, $-6\pi\mu bU(1+\lambda b+\lambda^2b^2/9)$,
+whose derivation is the second warm-up problem of \cref{sec:ch-warmup}. Maxey and Riley~\cite{maxey1983equation} later
+assembled these forces into the equation of motion of a small sphere in a non-uniform flow, which is still the starting
+point of most particle-tracking models; the steady theory of particles at low Reynolds number is collected in the
+monograph of Happel and Brenner~\cite{happel1983low}.
+
+Walls were the next step. Faxén~\cite{faxen1922der} computed in 1922 the resistance of a sphere moving between two parallel
+walls with a method of successive reflections, in which the flow of the sphere is reflected by each wall, the reflected
+flow acts back on the sphere, and so on. Brenner~\cite{brenner1961slow} obtained in 1961 the exact steady resistance of a
+sphere approaching a plane wall using bispherical coordinates, and Goldman, Cox and Brenner~\cite{goldman1967slow} treated
+motion parallel to the wall in 1967. These results remain the benchmarks against which approximate methods are tested,
+including the one of this chapter. The unsteady problem near a wall is harder, because the wall interacts with the
+diffusing vorticity as well as with the instantaneous potential flow. Mazur and Bedeaux~\cite{mazur1974generalization}
+generalised Faxén's theorem, which gives the force on a sphere in a prescribed ambient flow, to unsteady motion in 1974;
+Felderhof~\cite{felderhof2005effect} showed in 2005 that a wall changes the long-time tail of the velocity autocorrelation
+of a Brownian sphere, the stochastic counterpart of the memory force, and Mo, Simha and Raizen~\cite{mo2015broadband}
+measured this effect with optical tweezers. Simha, Mo and Morrison~\cite{simha2018unsteady} then formulated the
+point-particle approximation and the method of reflections for unsteady Stokes flow near boundaries. Zhang et
+al.~\cite{zhang2023unsteady} combined colloidal-probe AFM, finite-element simulations and asymptotics for a rigid sphere
+oscillating normal to a rigid wall in 2023, and found that the resonance-frequency shift of the probe changes from
+positive to negative as the frequency increases. Recent extensions have replaced the rigid wall by an elastic one, studied
+by Batalha et al.~\cite{batalha2026elasto} in the lubrication regime, by a slip wall~\cite{elsapa2022force}, or by an
+interface between two fluids, studied by Faltas et al.~\cite{faltas2024oscillations}.
+
+Porous walls came from a different tradition. Darcy's law states that the flow through a porous medium is proportional to
+the pressure gradient, with a proportionality constant set by the permeability; Brinkman~\cite{brinkman1949calculation}
+added a viscous term to it in 1949, so that the flow inside the porous medium can satisfy the same continuity conditions
+as a viscous fluid, and used the resulting equation to compute the drag on a dense swarm of particles. The boundary
+between a porous medium and a clear fluid was studied experimentally by Beavers and Joseph~\cite{beavers1967boundary} in
+1967, who found that the fluid slips along the porous surface with a velocity proportional to the shear rate; Saffman~\cite{saffman1971boundary}
+justified and simplified their slip condition in 1971. Ochoa-Tapia and Whitaker~\cite{ochoatapia1995momentum,ochoatapia1995momentuma}
+derived in 1995, by volume averaging, an interface condition for the Brinkman equation in which the tangential stress
+jumps across the interface by an amount proportional to the velocity, with a coefficient that they fitted to experiments;
+this stress-jump condition is the one used in this chapter. Unsteady flow next to an oscillating porous wall, without a
+particle, was analysed by Sherwood~\cite{sherwood2020unsteady} in 2020. Steady motion of a particle near a porous interface
+was treated by Richardson and Power~\cite{richardson1996low} and, with a stress jump and a slip sphere, by Faltas et
+al.~\cite{faltas2021axisymmetric}, and the Green's functions of the Brinkman equation near walls were obtained by
+Daddi-Moussa-Ider and co-workers~\cite{daddimoussaider2023axisymmetric,daddimoussaider2026asymptotic}.
+
+Permeable particles followed the same path. Brinkman's model also describes flow through a porous sphere, whose steady drag
+is reduced by the flow through it, and oscillating porous spheres in an unbounded fluid were studied by Prakash and Raja
+Sekhar~\cite{prakash2011arbitrary} and by Ollila, Ala-Nissila and Denniston~\cite{ollila2012hydrodynamic}, who compared their
+analytical results with lattice-Boltzmann simulations. Oscillating spheres in a Brinkman medium were considered by
+Algatheem et al.~\cite{algatheem2025interaction}, and the thermocapillary migration of a Brinkman porous sphere with
+Beavers--Joseph slip by El Sayed et al.~\cite{elsayed2026effect}. Most recently, Faltas et al.~\cite{faltas2026rectilinear}
+studied rectilinear and rotary oscillations of a homogeneous porous sphere near a Brinkman half-space with a stress jump.
+
+What remained open is the sign structure of the wall-induced added mass near a permeable layer: where it changes sign,
+how these crossovers depend on the permeability of the layer and on the softness of the particle, and why. The steady
+theories miss inertia altogether, the rigid-wall unsteady theories miss permeability, and the porous-sphere studies treat
+a homogeneous particle. This chapter fills that gap for a core--shell particle with a slip core oscillating normal or
+parallel to a semi-infinite Brinkman layer with a stress jump.
+
+\subsection{Physical concepts and key insights}\label{sec:ch-concepts}
+This subsection explains the physical ideas used throughout the chapter; the reader may return to it when the
+mathematics becomes dense.
+
+\begin{conceptbox}{Damping and added mass}
+A particle that oscillates with velocity $\operatorname{Re}[Ue^{-i\omega t}]$ feels a force that can be split into a part
+proportional to the velocity and a part proportional to the acceleration $-i\omega U$. The first part, with coefficient
+$\gamma$, removes energy from the particle and appears as damping; the second, with coefficient $m$, acts as if the
+particle were heavier by the mass $m$ of fluid that it accelerates. For a sphere in an inviscid fluid, $m$ is half the
+mass of the displaced fluid.
+\end{conceptbox}
+
+The added mass is not a fixed property of the particle. A wall changes it, because the fluid squeezed between particle and
+wall must move faster than in free space; for an ideal fluid and a sphere near a plane wall this increases the added mass,
+for motion both normal and parallel to the wall. The viscous problem is
+richer. When the particle starts to move, vorticity is created at its surface and diffuses outwards; the force at a given
+instant then depends on how the vorticity created earlier has spread, which is the Basset memory force. For harmonic
+motion the memory force has a part in phase with the acceleration, so it contributes to the apparent mass.
+
+\begin{conceptbox}{Viscous penetration depth and Womersley number}
+In an oscillating viscous flow, vorticity diffuses a distance $\delta_v=\sqrt{2\mu/(\rho\omega)}$ during one period,
+where $\mu$ is the dynamic viscosity and $\rho$ the density. For water ($\mu=10^{-3}$\,Pa\,s, $\rho=10^3$\,kg\,m$^{-3}$),
+$\delta_v\approx18\,\mu$m at 1\,kHz and $0.56\,\mu$m at 1\,MHz. The Womersley number $\Wo=b\sqrt{\rho\omega/\mu}$
+compares the particle radius $b$ with this depth: viscous effects fill the surroundings when $\Wo\ll1$, and they are
+confined to thin Stokes layers on the surfaces when $\Wo\gg1$.
+\end{conceptbox}
+
+The penetration depth is the key to the first insight of this chapter. When $\delta_v$ is larger than the particle--wall
+gap, the vorticity reaches the wall and is stopped there, so part of the memory force disappears; this missing part shows
+up as a negative wall-induced added mass at low frequency. When $\delta_v$ is much smaller than the gap, the vorticity never
+reaches the wall, and the wall acts only through the inviscid image of the particle, which gives a positive added mass.
+Between the two regimes the wall-induced added mass changes sign at a crossover Womersley number.
+
+\begin{conceptbox}{Darcy and Brinkman flow}
+In a porous medium of permeability $k$ (units m$^2$), Darcy's law states that the mean velocity is $-(k/\mu)\nabla p$,
+where $p$ is the pressure: the fibres resist the flow with a drag $\mu/k$ per unit velocity and volume. Brinkman added a
+viscous term $\mu_{\rm eff}\nabla^2\bu$ with an effective viscosity $\mu_{\rm eff}$, so that velocities can be matched at
+an interface with a clear fluid. The Brinkman screening length $\sqrt{k\mu_{\rm eff}/\mu}$ is the distance over which a
+shear flow penetrates the medium; the Darcy number $\alpha=b/\sqrt k$ compares the particle size with $\sqrt k$.
+\end{conceptbox}
+
+A porous layer differs from a rigid wall in two ways that matter here. At low frequency it lets fluid escape into the pores,
+so the steady wall effect is weaker. At high frequency the fluid inertia overtakes the Darcy drag inside the layer, and the
+layer behaves more and more like the fluid itself: it no longer reflects the image of the particle, it becomes
+hydrodynamically transparent. This is the origin of the second crossover studied in this chapter, at which the positive
+image added mass is lost again.
+
+\begin{conceptbox}{Stress-jump interface condition}
+At the surface of a porous medium the velocity and the normal stress are continuous, but the tangential stress may jump
+because the fibres in a thin transition zone exert a force on the fluid. Ochoa-Tapia and Whitaker wrote this jump as
+$\beta\mu u_\tau/\sqrt k$, where $u_\tau$ is the tangential velocity and $\beta$ a dimensionless coefficient of order one
+whose value depends on the structure of the surface.
+\end{conceptbox}
+
+A soft particle in this chapter is a particle with a permeable shell, not an elastic one: the fluid can flow through the
+shell, which weakens the disturbance the particle creates. Since the wall effect is a disturbance that is reflected and
+then felt by the particle, a weaker disturbance means a weaker wall effect, roughly in proportion to the square of the
+particle's own drag.
+
+These pictures lead to the physical insights that the chapter establishes. First, the negative wall-induced added mass at
+low frequency is the part of the Basset memory force that the wall removes, and it tends to the full memory term as the
+frequency vanishes (\cref{sec:ch-res-spectra}). Second, a permeable layer becomes transparent above the crossover
+$\Wo_c^{\downarrow}=\alpha_p^2/(6\sqrt2)$, which does not depend on the gap (\cref{sec:ch-res-map}). Third, the window of
+positive added mass between the two crossovers closes when the layer is permeable enough, and in parallel oscillation it
+can split into two windows (\cref{sec:ch-res-map}). Fourth, particle softness reduces the near-wall damping approximately as
+the square of the particle's drag ratio $\Omega$ (\cref{sec:ch-res-soft}).
+
+\subsection{Mathematical models and methods}\label{sec:ch-models}
+The fluid is modelled by the unsteady Stokes equations, the linearised Navier--Stokes equations that keep the local
+acceleration of the fluid but neglect the convective term; this is accurate when the oscillation amplitude is small
+compared with the particle and the gap, which holds for AFM probes and for acoustically driven cells. Both porous regions,
+the particle shell and the layer, are modelled by the unsteady Brinkman equation, which is the simplest model that keeps
+viscous stresses, Darcy drag and inertia together and can be matched to the clear fluid; the interfaces use the
+Ochoa-Tapia--Whitaker stress jump, which contains the no-jump case and, in a Darcy-dominated layer, reduces to a slip
+condition of Beavers--Joseph type. More detailed models, such as poroelastic or charged layers, would add parameters
+that are poorly known for biological surfaces without changing the mechanisms studied here.
+
+The solution method has to cope with two geometries at once: the particle is a sphere, the layer is a plane. Bispherical
+coordinates solve the steady problem of a sphere and a rigid wall exactly, as Brenner did, but they cannot accommodate the
+Brinkman layer or the unsteady screening. A fully numerical method, such as finite elements, can, but it gives no insight
+into the structure of the solution and is expensive for parameter sweeps. This chapter uses a hybrid semi-analytical
+method instead: the particle is solved exactly in spherical harmonics, the layer exactly in Fourier space, and the two are
+coupled through the dipolar moments of the flow, which are the only moments that the net force depends on. All orders of
+reflection between particle and layer are summed in the dipolar sector, and the method is validated against Brenner's
+exact solution, inviscid limits and an independent finite-element computation.
+
+\subsection{Contributions and outline of the chapter}\label{sec:ch-contrib}
+The chapter makes five contributions. It derives the gap-independent transparency law
+$\Wo_c^{\downarrow}=\alpha_p^2/(6\sqrt2)\approx0.118\,\alpha_p^2$, at which a permeable layer stops reflecting the
+disturbance, and confirms it numerically. It shows that the negative added mass at low frequency is the Basset memory force
+removed by the wall. It maps the crossovers of the wall-induced added mass against layer permeability, showing that the
+positive window closes below a threshold permeability and splits in parallel oscillation. It shows that particle softness
+reduces near-wall damping approximately as $\Omega^2$ and quantifies the roles of surface slip and shell stress jump. And
+it provides a validated semi-analytical method, together with an energy argument that restricts the admissible sign of
+the stress-jump coefficient.
+
+\Cref{sec:ch-method} introduces the mathematical tools and solves two classical warm-up problems with them.
+\Cref{sec:ch-formulation} formulates the problem: geometry, coordinate systems, equations, interface conditions and
+dimensional analysis. \Cref{sec:ch-analysis} builds the solution and validates it. \Cref{sec:ch-results} discusses the
+results figure by figure, \cref{sec:ch-applications} applies them to atomic force microscopy, acoustofluidics and mucus,
+and \cref{sec:ch-summary,sec:ch-future} summarise the chapter and list open problems. The appendices collect the
+mathematical background, the long derivations and the numerical details.

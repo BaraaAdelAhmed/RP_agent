@@ -1,0 +1,474 @@
+\section{Analysis}\label{sec:ch-analysis}
+
+The aim now is to solve the boundary-value problem of \cref{sec:ch-bvp} with the method of \cref{sec:ch-method}. The solution
+is built in three steps, each in the coordinates natural to one boundary: the response of the core--shell particle to an
+arbitrary incident flow, in spherical harmonics; the reflection of the particle's flow at the porous layer, in Fourier
+modes; and the self-consistent coupling of the two, which sums all reflections. The section then gives the closed-form
+limits that anchor the solution, the algorithm, and the evidence that the solution is accurate. All quantities are
+dimensionless as in \cref{sec:ch-bvp}, so that $b=1$, and $\lambda\equiv\lambda_fb=e^{-i\pi/4}\Wo$ denotes the screening
+parameter of the clear fluid.
+
+\subsection{Decomposition of the flow in each region}\label{sec:ch-an-decomp}
+The first step generalises the potential--vortical decomposition of \cref{sec:ch-ingredients} to the three regions. Taking
+the divergence of each equation in \eqref{eq:ch-bvp} and using $\nabla\cdot\bu^{(j)}=0$ gives $\nabla^2p^{(j)}=0$ in every
+region, because the Darcy terms are proportional to the velocity (or, in the shell, to the velocity minus the constant
+vector $\be$) and their divergence vanishes. The pressure is therefore harmonic everywhere.
+
+In the shell the constant forcing $\alpha_s^2\be$ needs a particular solution. A rigid translation $\bu=\be$ makes the
+Darcy term vanish, and the inertia term $-i\Wo^2\be$ that remains is balanced by the pressure gradient of $p=i\Wo^2\be\cdot\bx$,
+where $\bx$ is the position vector measured from the particle centre. With this particular solution set aside, the
+pressure in each region can be written in terms of a harmonic potential $\Phi^{(j)}$ as
+\begin{equation}
+  \begin{gathered}
+  p^{(1)}=c_1\Phi^{(1)},\qquad p^{(2)}=i\Wo^2\,\be\cdot\bx+c_2\Phi^{(2)},\qquad p^{(3)}=c_3\Phi^{(3)},\\
+  c_1=i\Wo^2,\qquad c_2=i\Wo^2-\alpha_s^2,\qquad c_3=i\Wo^2-\alpha_p^2 .
+  \end{gathered}
+  \label{eq:ch-pressures}
+\end{equation}
+The coefficients $c_j$ are chosen so that the velocity $\nabla\Phi^{(j)}$ satisfies the momentum equation of region $j$ by
+itself: in region 3, for example, $-i\Wo^2\nabla\Phi=-c_3\nabla\Phi+\nabla^2\nabla\Phi-\alpha_p^2\nabla\Phi$ holds because
+$\nabla^2\nabla\Phi=\nabla\nabla^2\Phi=\bm0$ and $c_3=i\Wo^2-\alpha_p^2$. All three coefficients are non-zero for $\Wo>0$.
+Subtracting the rigid part $\bu_{\rm rig}$ (equal to $\be$ in the shell and zero elsewhere) and the potential part
+$\nabla\Phi^{(j)}$ from the velocity leaves the remainder
+\begin{equation}
+  \bm w^{(j)}=\bu^{(j)}-\bu_{\rm rig}-\nabla\Phi^{(j)},\qquad \nabla\cdot\bm w^{(j)}=0,\qquad
+  \left(\nabla^2-\lambda_j^2\right)\bm w^{(j)}=\bm0,
+  \label{eq:ch-decomposition}
+\end{equation}
+which carries no pressure and obeys the vector modified Helmholtz equation with the screening parameter $\lambda_j$ of
+\cref{eq:ch-lambdas-nd}. In every region, therefore, the flow is a rigid part, an irrotational part that carries the
+pressure and the inertia of an ideal fluid, and a vortical part confined within a distance of order $1/|\lambda_j|$ of
+the boundary that generates it. The rest of the analysis uses this split in each region.
+
+\subsection{Response of the core--shell particle}\label{sec:ch-an-particle}
+The particle is spherically symmetric, so a flow incident on it, expanded in spherical harmonics about its centre
+$\bx_0$, excites a response in each harmonic degree $l$ separately. Only the degree $l=1$ matters for the force. The
+reason is that the force is the integral of the traction over the sphere, which picks out the component of the traction
+proportional to $\cos\theta$ or $\sin\theta$, that is $l=1$; of the $l=1$ fields, the toroidal one is a rigid rotation,
+which produces a torque but no force. The regular incident fields of degree $l\ge2$ vanish at the centre as $r^{l-1}$ and
+produce no net force on a sphere.
+
+The incident flow $\bu_{\rm inc}$ is the flow reflected by the layer, which is regular near the particle and has a
+potential part $\nabla\Phi_{\rm inc}$ and a vortical part $\bm w_{\rm inc}$. Its $l=1$ poloidal content consists of a
+uniform potential flow and a regular vortical dipole. These two are independent because $\nabla^2\nabla\Phi_{\rm
+inc}=\bm 0$ while $\nabla^2\bm w_{\rm inc}=\lambda^2\bm w_{\rm inc}$, and their amplitudes are fixed by the centre values
+\begin{equation}
+  U_p=\be\cdot\nabla\Phi_{\rm inc}(\bx_0),\qquad w_0=\be\cdot\bm w_{\rm inc}(\bx_0).
+  \label{eq:ch-centre-values}
+\end{equation}
+This is the unsteady form of Faxén's observation: the force on a sphere depends on the surrounding flow only through two
+numbers evaluated at its centre. Mazur and Bedeaux~\cite{mazur1974generalization} expressed the same fact as surface and
+volume averages of the incident flow over the sphere.
+
+The particle's response is built from the same building blocks as the warm-up of \cref{sec:ch-warmup}, now with regular
+kernels added where the region does not extend to infinity. In the clear fluid the field is the incident flow plus the
+decaying disturbance scattered by the particle; in the shell $\kappa<r<1$, which contains neither the origin nor infinity,
+both regular and decaying fields are kept:
+\begin{subequations}\label{eq:ch-fields}
+\begin{align}
+  \bu^{(1)}&=U_p\,\be+D\,\curl\curl(\be\,\mathcal I_f)
+  +B\,\nabla\!\left(\be\cdot\nabla\tfrac1r\right)+C\,\curl\curl(\be\,\mathcal K_f),\\
+  \bu^{(2)}&=\be+E_1\be+E_2\,\nabla\!\left(\be\cdot\nabla\tfrac1r\right)
+  +G_1\,\curl\curl(\be\,\mathcal I_s)+G_2\,\curl\curl(\be\,\mathcal K_s).
+\end{align}
+\end{subequations}
+Here $\mathcal I_j=\sinh(\lambda_jr)/r$ and $\mathcal K_j=e^{-\lambda_jr}/r$ for $j\in\{f,s\}$ are the kernels
+\eqref{eq:ch-kernels} with the screening parameters of the fluid and the shell, $D$ is the amplitude of the incident
+vortical dipole, $B$ and $C$ are the potential and vortical dipole strengths scattered by the particle, and $E_1$, $E_2$,
+$G_1$, $G_2$ are the shell amplitudes. The incident amplitude $D$ is related to the centre value $w_0$ by expanding
+$\mathcal I_f=\lambda+\lambda^3r^2/6+O(r^4)$ in \cref{eq:ch-vort-radial}: at $r=0$, $g''-\lambda^2g=\lambda^3/3-\lambda^3$
+and $\lambda^2g-g'/r=\lambda^3-\lambda^3/3$, so that $\bu=-\tfrac23\lambda^3D\,\be$ at the centre and $w_0=-\tfrac23\lambda^3D$.
+
+Each field in \eqref{eq:ch-fields} has the angular form $u_r=\mathcal U(r)\cos\theta$, $u_\theta=\mathcal V(r)\sin\theta$,
+$p=\mathcal P(r)\cos\theta$, with radial amplitudes listed in \cref{app:ch-particle}. The traction on a sphere $r=$
+constant then has the amplitudes
+\begin{equation}
+  \mathcal S_{rr}=-\mathcal P+2\mu_j\,\mathcal U',\qquad \mathcal S_{r\theta}=\mu_j\left(\mathcal V'-\frac{\mathcal V}{r}-\frac{\mathcal U}{r}\right),
+  \label{eq:ch-tractions}
+\end{equation}
+with $\mu_j$ in units of $\mu$, and, exactly as in the warm-up, the force on the particle is
+\begin{equation}
+  F=\frac{4\pi}{3}\left[\mathcal S^{(1)}_{rr}(1)-2\,\mathcal S^{(1)}_{r\theta}(1)\right].
+  \label{eq:ch-force-amplitudes}
+\end{equation}
+The six unknowns $B$, $C$, $E_1$, $E_2$, $G_1$, $G_2$ are fixed by six scalar conditions: the two core conditions
+\eqref{eq:ch-bc-core} at $r=\kappa$ (no penetration and Navier slip) and the four shell conditions \eqref{eq:ch-bc-shell} at
+$r=1$ (two velocity components, normal stress and stress jump). Each condition, after the angular factor is removed, is
+one linear equation, so the particle problem is a $6\times6$ linear system, written out in \cref{app:ch-particle}. Its
+right-hand side depends linearly on the three inputs $U$, $U_p$ and $w_0$. Two special cases reduce its size: a
+homogeneous porous sphere ($\kappa=0$) has no core, so regularity at the origin removes $E_2$ and $G_2$ together with the
+core conditions; an impermeable sphere ($\kappa=1$) has no shell, and the two slip conditions on $r=1$ fix $B$ and $C$
+directly.
+
+Because the system is linear, its solution can be written once and for all as
+\begin{equation}
+  \begin{pmatrix}B\\ C\end{pmatrix}=\bm s_U\,U+\mathsf S_{\rm inc}\begin{pmatrix}U_p\\ w_0\end{pmatrix},
+  \qquad
+  F=Z_U\,U+\bm z_{\rm inc}^{\mathsf T}\begin{pmatrix}U_p\\ w_0\end{pmatrix},
+  \label{eq:ch-response}
+\end{equation}
+where the scattering vector $\bm s_U$ gives the dipoles the particle sheds when it moves through still fluid, the
+$2\times2$ scattering matrix $\mathsf S_{\rm inc}$ gives the dipoles it sheds when an incident flow passes it, the unbounded
+impedance $Z_U$ gives the force in an unbounded fluid, $F_\infty=Z_UU$, and the vector $\bm z_{\rm inc}=(Z_p,Z_w)^{\mathsf
+T}$ gives the force exerted by the incident potential and vortical flows. These quantities depend only on $\Wo$ and on
+the particle, $(\kappa,\alpha_s,\beta_s,\hat\ell_c,\mu_s/\mu)$; they are computed by solving the system three times, with
+one input equal to one and the others zero.
+
+For the impermeable no-slip sphere the system can be solved by hand. With $U_p=w_0=0$ it is the warm-up problem, whose
+solution \eqref{eq:ch-warmup-BC} and force \eqref{eq:ch-warmup-force} give $\bm s_U$ and $Z_U$. Repeating the calculation
+with the incident flows as input gives the remaining coefficients,
+\begin{equation}
+  \begin{gathered}
+  B=\frac{3+3\lambda+\lambda^2}{2\lambda^2}\,U,\qquad C=-\frac{3e^{\lambda}}{2\lambda^2}\,U,\qquad
+  Z_U=-6\pi\Bigl(1+\lambda+\frac{\lambda^2}{9}\Bigr),\\
+  Z_p=6\pi\Bigl(1+\lambda+\frac{\lambda^2}{3}\Bigr),\qquad Z_w=6\pi e^{\lambda}.
+  \end{gathered}
+  \label{eq:ch-rigid-closed}
+\end{equation}
+The derivation of $Z_p$ and $Z_w$ is given in \cref{app:ch-rigid}. These closed forms show the two limits of the
+particle response. As $\lambda\to0$ the parts of $B$ and $C$ of order $\lambda^{-2}$ combine into the steady Stokeslet and
+$B+C\to-\tfrac14$ gives the steady Stokes dipole. As $|\lambda|\to\infty$, $B\to\tfrac12$, the dipole of a sphere in an
+ideal fluid, while the vortical field $C\mathcal K_f\propto e^{-\lambda(r-1)}$ is confined to a boundary layer of
+thickness of order $|\lambda|^{-1}$. The term $\tfrac13\lambda^2$ in $Z_p$ contains the Froude--Krylov force
+$6\pi\cdot\tfrac29\lambda^2$, the force exerted by the pressure gradient that accelerates the incident flow, which acts on
+the volume of fluid the particle displaces.
+
+\subsection{Reflection at the porous layer}\label{sec:ch-an-reflection}
+The second step computes the flow that the layer sends back to the particle when the particle sheds the dipoles $B$ and
+$C$. The layer is invariant under horizontal translations, so each horizontal Fourier mode is reflected independently.
+
+The first task is to write the dipoles as Fourier modes. The Weyl identity \eqref{eq:ch-weyl} and its limit $\lambda=0$
+give, below the particle ($z<h$),
+\begin{equation}
+  \widehat{1/r}=\frac{2\pi}{k}\,e^{k(z-h)},\qquad \widehat{\mathcal K_f}=\frac{2\pi}{q}\,e^{q(z-h)},\qquad
+  q=\sqrt{k^2+\lambda^2},\quad\operatorname{Re}q>0,
+  \label{eq:ch-weyl-pair}
+\end{equation}
+where the hat denotes the horizontal Fourier transform. A horizontal derivative becomes multiplication by $ik_x$ or
+$ik_y$, and a vertical derivative becomes multiplication by $k$ or $q$. Applying the operators of
+\eqref{eq:ch-fields} therefore turns the scattered dipoles into plane modes travelling towards the layer,
+\begin{equation}
+  \widehat{\nabla\Phi}_{\rm sc}=B\,\bm g_k(\bm g_k\cdot\be)\frac{2\pi}{k}e^{k(z-h)},\qquad
+  \widehat{\bm w}_{\rm sc}=C\left[\bm g_q(\bm g_q\cdot\be)-\lambda^2\be\right]\frac{2\pi}{q}e^{q(z-h)},
+  \label{eq:ch-incident-fourier}
+\end{equation}
+with $\bm g_k=(ik_x,ik_y,k)$ and $\bm g_q=(ik_x,ik_y,q)$. The vortical mode decays towards the layer at the rate
+$\operatorname{Re}q\ge\operatorname{Re}\lambda$, which is why vorticity shed by the particle reaches the layer only when
+the gap is not much larger than the penetration depth.
+
+At each wavevector the reflected and transmitted fields are built from the same three types of mode as the incident
+field. By the decomposition of \cref{sec:ch-an-decomp}, a solenoidal
+solution proportional to $e^{i\bk\cdot\bx_\parallel}$ is a combination of a potential mode, a poloidal vortical mode and a toroidal vortical mode, the last being a horizontal
+swirl with no vertical velocity. Decay away from the interface selects
+\begin{equation}
+  \begin{aligned}
+  z>0:&\quad \left\{\nabla e^{-kz},\ \curl\curl(\be_ze^{-qz}),\ \curl(\be_ze^{-qz})\right\},\\
+  z<0:&\quad \left\{\nabla e^{kz},\ \curl\curl(\be_ze^{q_pz}),\ \curl(\be_ze^{q_pz})\right\},
+  \end{aligned}
+  \label{eq:ch-modes}
+\end{equation}
+each multiplied by $e^{i\bk\cdot\bx_\parallel}$. The reflected modes have the amplitudes $(R_\Phi,R_{\rm pol},R_{\rm tor})$
+and the transmitted modes the amplitudes $(T_\Phi,T_{\rm pol},T_{\rm tor})$;
+the decay rate in the layer is $q_p=\sqrt{k^2+\lambda_p^2}$, with $\operatorname{Re}q_p>0$.
+The potential modes in the two regions decay at the same rate $k$, because a harmonic function does not feel the medium;
+the media enter through the pressure coefficients $c_1$ and $c_3$ of \cref{eq:ch-pressures} and through the vortical
+decay rates $q$ and $q_p$. The six interface conditions \eqref{eq:ch-bc-plane} at $z=0$ (three velocity components,
+normal stress and two tangential stress jumps) give a $6\times6$ system at each wavevector,
+\begin{equation}
+  \mathsf A(\bk;\Wo,\alpha_p,\beta_p,\mu_p/\mu)\,\bm x(\bk)=\bm r(\bk),\qquad
+  \bm x=(R_\Phi,R_{\rm pol},R_{\rm tor},T_\Phi,T_{\rm pol},T_{\rm tor})^{\mathsf T},
+  \label{eq:ch-interface-system}
+\end{equation}
+where the right-hand side $\bm r$ holds the velocity and traction of the incident modes \eqref{eq:ch-incident-fourier} at
+$z=0$; the rows are listed in \cref{app:ch-interface}.
+
+The reflected flow is then carried back to the particle. Let $R^{(n)}_\Phi$, $R^{(n)}_{\rm pol}$ and $R^{(n)}_{\rm tor}$
+be the reflected amplitudes produced by a unit potential dipole ($n=1$: $B=1$, $C=0$) or a unit vortical dipole ($n=2$:
+$B=0$, $C=1$). Evaluating the inverse Fourier transform of the reflected potential and vortical velocities at the centre
+$\bx_0=(0,0,h)$, where $e^{i\bk\cdot\bx_\parallel}=1$, and projecting onto $\be$ gives the centre values
+\eqref{eq:ch-centre-values} in terms of the dipoles,
+\begin{equation}
+  \begin{pmatrix}U_p\\ w_0\end{pmatrix}=\bM\begin{pmatrix}B\\ C\end{pmatrix},\qquad
+  \bM=\int\!\frac{\dd^2k}{(2\pi)^2}
+  \begin{pmatrix}
+    \be\cdot\bm g_k^-\,R^{(1)}_\Phi\,e^{-kh} & \be\cdot\bm g_k^-\,R^{(2)}_\Phi\,e^{-kh}\\[2pt]
+    \be\cdot\bm v^{(1)}\,e^{-qh} & \be\cdot\bm v^{(2)}\,e^{-qh}
+  \end{pmatrix},
+  \label{eq:ch-reflection-matrix}
+\end{equation}
+where $\bm v^{(n)}=R^{(n)}_{\rm pol}\bm p_q^-+R^{(n)}_{\rm tor}\bm t$ is the reflected vortical velocity, with
+$\bm g_k^-=(ik_x,ik_y,-k)$, $\bm p_q^-=(-iqk_x,-iqk_y,k^2)$ and $\bm t=(ik_y,-ik_x,0)$ the velocity vectors of the reflected
+potential, poloidal and toroidal modes. The factors $e^{-kh}$ and $e^{-qh}$ come from the travel from the interface back to
+the particle; combined with the factors $e^{-kh}$ and $e^{-qh}$ of the incident modes they make the integrand decay at
+least as $e^{-2kh}$. The $2\times2$ reflection matrix $\bM$ depends only on the layer, the height and the frequency, not on
+the particle, so one evaluation serves every particle in a parametric study.
+
+Two limits check the reflection. For a layer identical to the fluid ($\mu_p=\mu$, $\beta_p=0$, $\alpha_p=0$), the
+transmitted modes coincide with the incident ones, the stress jump vanishes, and zero reflection satisfies
+\eqref{eq:ch-interface-system}; by uniqueness $\bM=\mathsf0$ and the particle feels no wall. For an impermeable layer,
+$\alpha_p\to\infty$, both $q_p\sim\alpha_p$ and $c_3\sim-\alpha_p^2$ diverge; bounded tractions at $z=0$ then require the
+transmitted velocities to vanish as $\alpha_p^{-1}$, the conditions reduce to no slip, $\hat\bu^{(1)}(\bk,0)=\bm0$, and $\bM$
+tends to the rigid-wall matrix.
+
+The integral in \eqref{eq:ch-reflection-matrix} is evaluated numerically. For both directions of oscillation the
+integrand is a trigonometric polynomial of degree at most two in the angle $\psi$ of $\bk$, so the angular integral is
+exact with $N_\theta=8$ equally spaced nodes (the trapezoidal rule integrates trigonometric polynomials of degree below
+$N_\theta$ exactly). The radial integral is truncated at $kh=50$, where the factor $e^{-2kh}$ has fallen to $e^{-100}$, and
+evaluated with composite 64-point Gauss--Legendre panels, with panel breaks near $k\sim|\lambda|$ and $k\sim|\lambda_p|$,
+where the integrand changes character, and geometric grading towards $k=0$; about $N_k\approx2000$ radial nodes are used.
+Doubling $N_\theta$ or $N_k$ changes $\bM$ by less than $10^{-13}$ relative.
+
+\subsection{Self-consistent closure}\label{sec:ch-an-closure}
+The third step couples particle and layer. Substituting the centre values \eqref{eq:ch-reflection-matrix} into the particle
+response \eqref{eq:ch-response} eliminates $U_p$ and $w_0$:
+\begin{equation}
+  \left(\mathsf I-\mathsf S_{\rm inc}\bM\right)\begin{pmatrix}B\\ C\end{pmatrix}=\bm s_U\,U,
+  \qquad
+  F_{\rm int}=\bm z_{\rm inc}^{\mathsf T}\bM\left(\mathsf I-\mathsf S_{\rm inc}\bM\right)^{-1}\bm s_U\,U,
+  \label{eq:ch-closure}
+\end{equation}
+where $\mathsf I$ is the $2\times2$ identity. The meaning of \eqref{eq:ch-closure} is clearest in its Neumann series
+(\cref{app:ch-neumann}),
+\begin{equation}
+  F_{\rm int}=\bm z_{\rm inc}^{\mathsf T}\bM\bm s_UU+\bm z_{\rm inc}^{\mathsf T}\bM\mathsf S_{\rm inc}\bM\bm s_UU
+  +\bm z_{\rm inc}^{\mathsf T}\bM(\mathsf S_{\rm inc}\bM)^2\bm s_UU+\dots,
+  \label{eq:ch-neumann-series}
+\end{equation}
+which converges when the spectral radius of $\mathsf S_{\rm inc}\bM$ is below one. Read from right to left, the first term
+says: the moving particle sheds dipoles $\bm s_UU$, the layer reflects them ($\bM$), and the reflected flow pushes on the
+particle ($\bm z_{\rm inc}^{\mathsf T}$). The second term adds one round trip: the particle responds to the reflected flow
+by shedding new dipoles ($\mathsf S_{\rm inc}$), which the layer reflects again. This is the unsteady method of reflections
+of Simha et al.~\cite{simha2018unsteady}, restricted to the dipolar sector and summed to all orders by solving a
+$2\times2$ system. The spectral radius stays below $0.50$ at $\varepsilon=1$ for every particle, layer and frequency
+sampled, and reaches $0.69$ at $\varepsilon=0.25$, so the series converges throughout.
+
+The series also shows the one approximation of the method. Every dipolar reflection is summed exactly, but the reflected
+flow also contains multipoles of degree $l\ge2$ at the particle. They exert no force themselves, but the particle's
+response to them would be reflected back by the layer and would change the dipoles at the next round trip. Near a rigid
+wall in the steady limit, the closure therefore agrees with the classical reflection series through order $x^3$, where
+$x=1/h$ is the radius-to-height ratio, and differs from it at order $x^4$. The size of this error is measured in
+\cref{sec:ch-validation}.
+
+\subsection{Limits of the solution}\label{sec:ch-an-limits}
+Three limits connect the solution with known physics and are used to interpret the results.
+
+At high frequency near a rigid wall ($\Wo\to\infty$ at fixed $h$, impermeable no-slip sphere), the vortical fields of the
+particle and of the wall are confined to Stokes layers, and their contribution at the particle centre is of order
+$e^{-|\lambda|h}$. Only the potential dipole $B\to\tfrac12$ and its image remain. No penetration at $z=0$ requires a mirror
+dipole at $-h\be_z$, with the opposite sign for normal motion and the same sign for parallel motion, and at the distance
+$2h$ this image induces $U_p=-B/(4h^3)$ (normal) or $-B/(8h^3)$ (parallel). With $Z_p\to2\pi\lambda^2$ the force is
+$F_{\rm int}=Z_pU_p$, and \cref{eq:ch-observables} gives the image added mass
+\begin{equation}
+  \frac{m_{\rm int}}{m_f}\to\frac{3}{16h^3}\quad(\be=\be_z),\qquad
+  \frac{m_{\rm int}}{m_f}\to\frac{3}{32h^3}\quad(\be=\be_x),
+  \label{eq:ch-inviscid}
+\end{equation}
+the leading image corrections to the unbounded added-mass coefficient $\tfrac12$. These positive values are the
+added mass of a sphere approaching or sliding along a wall in an ideal fluid.
+
+At low frequency ($\Wo\to0$) the closure reduces to the steady translation of a slip or porous sphere near a Brinkman
+layer with stress jump, solved for normal motion by Faltas et al.~\cite{faltas2021axisymmetric}. Direct evaluation at
+$\Wo\lesssim10^{-3}$ loses accuracy because the terms of order $\lambda^{-2}$ in $B$ and $C$ cancel, so steady values are
+obtained by Richardson extrapolation from $\Wo=0.01$ and $0.02$. The extrapolation removes the leading correction, which
+is linear in $\lambda$ and therefore in $\Wo$.
+
+At high frequency near a permeable layer ($\mu_p=\mu$, $\beta_p=0$, $\Wo\gg\alpha_p\gg1$), \cref{eq:ch-lambdas-nd} gives
+$\lambda_p\to\lambda_f$: inertia dominates the Darcy drag in the layer, which then differs from the fluid only slightly.
+The reflection then tends to zero and the layer becomes transparent. The way it does so is worked out in
+\cref{app:ch-transparency}. The reflected vorticity is again exponentially small, and for the potential mode the normal
+velocity and normal stress conditions, with viscous stresses neglected against pressure, give $1-R_\Phi=T_\Phi$ and
+$c_1(1+R_\Phi)=c_3T_\Phi$, so that
+\begin{equation}
+  R_\Phi=\frac{c_3-c_1}{c_3+c_1}=\frac{-\alpha_p^2}{2i\Wo^2-\alpha_p^2}
+  =\frac{i\alpha_p^2}{2\Wo^2}+\frac{\alpha_p^4}{4\Wo^4}+O\!\left(\frac{\alpha_p^6}{\Wo^6}\right).
+  \label{eq:ch-RPhi}
+\end{equation}
+The imaginary part of $R_\Phi$ is a reflection out of phase with the incident flow, produced by the Darcy drag; the real
+part is a weak in-phase image. Combined with the boundary-layer correction of the particle's response,
+$Z_pB=-i\pi\Wo^2[1+3\sqrt2(1+i)/\Wo+\dots]$, the out-of-phase part gives a negative added mass and the in-phase part a
+positive one. They balance at
+\begin{equation}
+  \Wo_c^{\downarrow}=\frac{\alpha_p^2}{6\sqrt2}\approx0.1179\,\alpha_p^2,
+  \label{eq:ch-transparency}
+\end{equation}
+the transparency law. The image geometry multiplies both parts by the same factor, so the crossover does not depend on the
+gap and, at this order, not on the direction of oscillation. In dimensional form it corresponds to
+$\omega\approx\mu b^2/(72\rho k_p^2)$.
+
+\subsection{Implementation}\label{sec:ch-an-impl}
+\Cref{fig:ch-flowchart} shows the structure of the computation and \cref{alg:ch-force} lists its steps. The particle and
+the layer are handled by independent modules that meet only in the $2\times2$ closure. In a frequency sweep the layer
+module is called once per frequency and gap and its result reused for every particle, while the particle module costs a
+single $6\times6$ solve.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=7mm and 6mm,
+  box/.style={draw, rounded corners=2pt, align=center, font=\small, minimum height=9mm, text width=40mm, fill=gray!6},
+  io/.style={draw, align=center, font=\small, minimum height=8mm, text width=40mm, fill=blue!5},
+  arr/.style={-{Stealth[length=2.2mm]}, thick}]
+  \node[io] (in) {Inputs: $\Wo$, $\varepsilon$, $\be$;\\ particle $(\kappa,\alpha_s,\beta_s,\hat\ell_c)$; layer $(\alpha_p,\beta_p)$};
+  \node[box, below left=of in, xshift=14mm] (part) {Particle module\\ $6\times6$ system\\ (\cref{app:ch-particle})\\ $\to\bm s_U,\ \mathsf S_{\rm inc},\ Z_U,\ \bm z_{\rm inc}$};
+  \node[box, below right=of in, xshift=-14mm] (layer) {Layer module\\ $6\times6$ system per $\bk$ \eqref{eq:ch-interface-system}\\ quadrature $\to\bM$ \eqref{eq:ch-reflection-matrix}};
+  \node[box, below=34mm of in] (clos) {Closure \eqref{eq:ch-closure}\\ $2\times2$ solve $\to B,\ C,\ F_{\rm int}$};
+  \node[io, below=of clos] (out) {Outputs \eqref{eq:ch-observables}: $\hat\gamma_{\rm int}$, $\hat\chi_{\rm int}$, $m_{\rm int}/m_f$, $\phi$};
+  \node[box, below=of out] (root) {Sweep over $\Wo$: bracket sign changes of $\hat\chi_{\rm int}$, refine by Brent's method $\to$ crossovers};
+  \draw[arr] (in) -- (part);
+  \draw[arr] (in) -- (layer);
+  \draw[arr] (part) -- (clos);
+  \draw[arr] (layer) -- (clos);
+  \draw[arr] (clos) -- (out);
+  \draw[arr] (out) -- (root);
+\end{tikzpicture}
+\caption{Flowchart of the solution. The particle module (spherical harmonics) and the layer module (Fourier modes) are
+independent; the layer module does not depend on the particle and is reused across particles. They meet in the
+$2\times2$ closure, which sums all dipolar reflections.}
+\label{fig:ch-flowchart}
+\end{figure}
+
+\begin{algorithm}[t]
+\caption{Interaction force on an oscillating core--shell particle near a Brinkman layer.}
+\label{alg:ch-force}
+\begin{algorithmic}[1]
+\Require $\Wo,\varepsilon,\be$; particle $(\kappa,\alpha_s,\beta_s,\hat\ell_c,\mu_s/\mu)$; layer $(\alpha_p,\beta_p,\mu_p/\mu)$
+\State Solve the particle system (\cref{app:ch-particle}) for unit $U$, $U_p$, $w_0$ $\to$ $\bm s_U,\mathsf S_{\rm inc},Z_U,\bm z_{\rm inc}$
+\For{each quadrature node $\bk$} \Comment{independent of the particle; vectorised}
+  \State Solve \eqref{eq:ch-interface-system} for $(B,C)=(1,0)$ and $(0,1)$
+  \State Accumulate the reflected centre velocities into $\bM$
+\EndFor
+\State Solve \eqref{eq:ch-closure} for $(B,C)$; evaluate $F_{\rm int}$ and $F=Z_UU+F_{\rm int}$
+\State \Return $\hat\gamma_{\rm int}$, $\hat\chi_{\rm int}$, $m_{\rm int}/m_f$ and $\phi$ from \eqref{eq:ch-observables}
+\end{algorithmic}
+\end{algorithm}
+
+One evaluation of $\bM$ needs about $1.6\times10^4$ solutions of the $6\times6$ interface system, which take about
+$0.05$\,s in vectorised form on one laptop core; the particle response costs a negligible amount. Crossover Womersley
+numbers are located by bracketing the sign changes of $\hat\chi_{\rm int}$ on a logarithmic grid of 70 values of $\Wo$ and
+refining each root by Brent's method. Two numerical precautions are needed. The kernels grow or decay exponentially with
+$\lambda_jr$, so they are evaluated in rescaled forms, such as $\mathcal K_s(r)e^{\lambda_s\kappa}$ and $\mathcal
+I_s(r)e^{-\lambda_s}$, whose scale factors are removed from the coefficients afterwards; and the columns of the interface
+matrix $\mathsf A$ are normalised, because the mode vectors become nearly parallel as $k\to0$. \Cref{app:ch-numerics}
+gives the remaining details. All computations use $\mu_s/\mu=\mu_p/\mu=1$ and, unless stated otherwise, $\varepsilon=1$
+and $\hat\ell_c=\beta_s=0$; \cref{tab:params} lists the parameters of each figure.
+
+\begin{table}[!htbp]
+\caption{Parameters of the computations. The circulating tumour cell (CTC)-like and leukocyte-like particles are
+representative, not fitted to specific cell lines.}
+\label{tab:params}
+\centering\small
+\begin{tabular}{lll}
+\toprule
+Quantity & Values & Used in\\
+\midrule
+$\Wo$ & $0.05$--$50$ (46 log-spaced values) & \cref{fig:spectra,fig:soft}\\
+$\varepsilon$ & $0.25$--$5$ & \cref{fig:validation,fig:steady,fig:acoustic}\\
+$\alpha_p$ & $3$--$100$ (11 log-spaced); $5,10,20,50,\infty$ & \cref{fig:woc_ap,fig:spectra}\\
+$\beta_p$ & $-0.5,\ 0,\ 0.5$ & \cref{fig:woc_ap,fig:steady}\\
+$\kappa$ & $0,\ 0.5,\ 0.7,\ 0.8,\ 0.95,\ 1$ & \cref{fig:soft}, \cref{tab:sensitivity}\\
+$\alpha_s$ & $1$--$50$ & \cref{fig:soft}\\
+CTC-like particle & $\kappa=0.9$, $\alpha_s=20$ & \cref{fig:acoustic}\\
+leukocyte-like particle & $\kappa=0.7$, $\alpha_s=5$ & \cref{fig:acoustic}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Convergence and validation}\label{sec:ch-validation}
+A semi-analytical method needs two kinds of evidence: that the numerical parts have converged, and that the one
+approximation, the dipolar closure, is accurate enough for the conclusions drawn from it. \Cref{fig:errors} gives the
+first. The Gauss--Legendre quadrature of $\bM$ converges exponentially with the number of nodes per panel, down to
+round-off; doubling both $N_k$ and $N_\theta$ changes $\bM$ by at most $9\times10^{-15}$ relative over five test cases that
+span the parameter space (listed in \cref{app:ch-numerics}), and crossovers recomputed on a 120-point frequency grid with
+doubled quadrature coincide with those reported in \cref{sec:ch-results}.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.85\linewidth]{figures/fig9_error_analysis.pdf}
+  \caption{Error analysis. (a) Maximum relative change of the reflection matrix $\bM$ against the number of
+  Gauss--Legendre nodes per panel, relative to a reference with 128 nodes per panel and $N_\theta=16$, for three
+  representative cases; convergence is exponential down to round-off ($10^{-15}$). (b) Relative error of the steady
+  dipolar closure against Brenner's exact wall correction~\cite{brenner1961slow} for normal motion, against $x=b/h$; the
+  dashed line has slope 4, the order of the first neglected reflection.}
+  \label{fig:errors}
+\end{figure}
+
+The particle module is exact, as \cref{tab:validation} shows. It reproduces the unsteady drag \eqref{eq:ch-rigid-closed}
+of an impermeable sphere to all printed digits and recovers the steady drag ratio $\Omega=\hat F_\infty/(-6\pi)$ of a
+homogeneous porous sphere, given by the Debye--Bueche--Brinkman (DBB) formula~\cite{brinkman1949calculation}
+\begin{equation}
+  \Omega=\frac{2\alpha_s^2\left(1-\alpha_s^{-1}\tanh\alpha_s\right)}{2\alpha_s^2+3\left(1-\alpha_s^{-1}\tanh\alpha_s\right)},
+  \label{eq:ch-dbb}
+\end{equation}
+to within $10^{-4}$ at $\Wo=10^{-4}$, where the residual is the unsteady correction of order $\Wo$. The layer module
+reproduces the two limits of \cref{sec:ch-an-reflection}: for the transparent layer the computed interaction satisfies
+$|F_{\rm int}/F_\infty|<10^{-14}$, and a layer with $\alpha_p=10^5$ matches the rigid-wall reflection matrix to four
+significant digits.
+
+\begin{table}[!htbp]
+\caption{Validation. Top: unbounded fluid; $\hat F_\infty$ for an impermeable sphere at $\Wo=2$ against
+\cref{eq:ch-rigid-closed}, and the drag ratio $\Omega$ of a homogeneous porous sphere at $\Wo=10^{-4}$ against the DBB
+formula \eqref{eq:ch-dbb}. Bottom: steady wall correction $F/F_\infty$ for an impermeable sphere near a rigid wall,
+against Brenner's exact solution (normal) and Faxén's series (parallel).}
+\label{tab:validation}
+\centering\small
+\begin{tabular}{lcc}
+\toprule
+Case & Present & Reference\\
+\midrule
+Impermeable, $\Wo=2$: $\hat F_\infty$ & $-45.5069+35.0349i$ & $-45.5069+35.0349i$\\
+Porous, $\alpha_s=1$: $\Omega$ & $0.17561$ & $0.17561$ (DBB)\\
+Porous, $\alpha_s=5$: $\Omega$ & $0.76342$ & $0.76338$ (DBB)\\
+Porous, $\alpha_s=20$: $\Omega$ & $0.94669$ & $0.94663$ (DBB)\\
+\midrule
+ & normal: present / Brenner~\cite{brenner1961slow} & parallel: present / Faxén series\\
+$\varepsilon=0.5$ & $2.639$ / $3.205$ & $1.530$ / $1.615$\\
+$\varepsilon=1$ & $2.018$ / $2.126$ & $1.365$ / $1.386$\\
+$\varepsilon=2$ & $1.555$ / $1.569$ & $1.224$ / $1.227$\\
+$\varepsilon=3$ & $1.377$ / $1.380$ & $1.161$ / $1.162$\\
+$\varepsilon=4$ & $1.284$ / $1.285$ & $1.125$ / $1.126$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The accuracy of the closure is tested at both ends of the frequency range in \cref{fig:validation}. In the steady limit,
+Brenner's bispherical-coordinate solution~\cite{brenner1961slow} is exact for normal motion. The closure underestimates the
+wall correction by $5.1\%$ at $\varepsilon=1$, $0.9\%$ at $\varepsilon=2$ and less than $0.3\%$ for $\varepsilon\ge3$, and
+follows the classical series $1/(1-\tfrac98x+\tfrac12x^3)$ with a difference of order $x^4$, as expected from
+\cref{sec:ch-an-closure}; \cref{fig:errors}(b) shows the slope 4 directly. Parallel motion is more accurate, within
+$1.5\%$ of Faxén's series to order $x^5$ at $\varepsilon=1$, because the first neglected multipole has a smaller
+coefficient. At $\varepsilon=0.5$ the error of normal motion grows to $18\%$: near contact, lubrication requires higher
+multipoles. All results of the chapter are therefore for $\varepsilon\ge1$. At high frequency, \cref{fig:validation}(b)
+shows that $m_{\rm int}/m_f$ at $\varepsilon=1$ decreases monotonically towards the image values \eqref{eq:ch-inviscid},
+$3/(16h^3)=0.0234$ (normal) and $3/(32h^3)=0.0117$ (parallel). At $\Wo=160$ the computed values are $0.0246$ and $0.0122$;
+the remaining $5\%$ comes from the higher-order dipolar images retained by the closure and from viscous boundary layers of
+relative size $\Wo^{-1}$.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig2_validation.pdf}
+  \caption{Validation for an impermeable sphere near a rigid wall. (a) Steady wall correction $F/F_\infty$ against the
+  gap $\varepsilon$, compared with Brenner's exact solution~\cite{brenner1961slow} and the classical reflection series
+  $1/(1-\tfrac98x+\tfrac12x^3)$, $x=b/h$ (normal), and with Faxén's series to $O(x^5)$ (parallel). (b) Wall-induced
+  added mass $m_{\rm int}/m_f$ against $\Wo$ at $\varepsilon=1$, approaching the inviscid image values of
+  \cref{eq:ch-inviscid} (dotted); markers show the values quoted in the text.}
+  \label{fig:validation}
+\end{figure}
+
+The tests so far bracket the frequency range, but the crossovers of the added mass occur at intermediate $\Wo$, where
+neither limit applies. To check that the neglected multipoles do not shift them, an independent axisymmetric
+finite-element method (FEM) computation was carried out for normal oscillation of an impermeable sphere at $\varepsilon=1$.
+It solves the unsteady Stokes and Brinkman equations as one domain with Taylor--Hood elements (quadratic velocity, linear
+pressure) on a mesh with curved, second-order elements that follow the sphere exactly, of size $0.02b$ at the sphere and the
+interface, in a domain of radius $30b$ (127\,330 unknowns); halving the mesh size or doubling the domain changes
+$\hat\gamma_{\rm int}$ by less than $0.001$. The interaction force is the difference between the force with and without
+the layer on the same mesh, so that discretisation errors common to both cancel. The FEM gives a rigid-wall crossover
+$\Wo_c=3.04$, against $2.92$ from the closure; for a layer with $\alpha_p=20$ and $\beta_p=0$ it gives an upward crossover
+$\Wo_c^{\uparrow}=3.16$, against $3.06$, and a damping $\hat\gamma_{\rm int}=0.284$ at $\Wo=3$, against $0.281$. The closure
+therefore places the crossovers about $4\%$ low at $\varepsilon=1$ and reproduces the damping to $1\%$, consistent with the
+steady error above; the script, mesh parameters and outputs are in the repository (\cref{app:ch-numerics}).
+
+Finally, every computed configuration is physically admissible. The wall-induced damping $\hat\gamma_{\rm int}$ is
+positive in every spectrum reported (minimum $0.035$), and the total damping $-\operatorname{Re}(F/U)$ is positive
+throughout, including for $\beta_p=0.5$ over $0.05\le\Wo\le250$ and $3\le\alpha_p\le100$ (minimum $1.26$) and for the soft
+particle of \cref{tab:sensitivity} with $\beta_s=0.5$ (minimum $1.08$). This check matters because, as shown in
+\cref{sec:ch-bcs}, a positive stress-jump coefficient can act as an energy source.

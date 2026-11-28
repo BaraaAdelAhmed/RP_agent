@@ -1,0 +1,53 @@
+\section{Algorithm and numerical details}\label{app:ch-numerics}
+
+This appendix lists the numerical parameters and the codes, so that every number in the chapter can be regenerated.
+
+\subsection{Quadrature and root finding}\label{app:ch-quadrature}
+The reflection matrix \eqref{eq:ch-reflection-matrix} is computed in polar coordinates $(k,\psi)$. The angular integral
+uses $N_\theta=8$ equally spaced nodes, which is exact because the integrand is a trigonometric polynomial of degree at
+most two in $\psi$ (\cref{app:ch-weyl}). The radial integral is truncated at $kh=50$ and split into panels: a geometric
+sequence of panels towards $k=0$, where the potential modes vary on the scale $k$, panel breaks near $k\sim|\lambda|$ and
+$k\sim|\lambda_p|$, where the vortical decay rates $q$ and $q_p$ change from $k$-dominated to $\lambda$-dominated, and
+uniform panels beyond. Each panel uses 64 Gauss--Legendre nodes, about $N_k\approx2000$ nodes in total. The convergence
+was tested on five cases that cover the parameter space: the steady rigid wall ($\Wo=0.05$, $\varepsilon=1$, normal);
+$\Wo=3$, $\varepsilon=1$, $\alpha_p=10$ (parallel); $\Wo=30$, $\varepsilon=1$, $\alpha_p=20$ (normal); $\Wo=3$,
+$\varepsilon=0.25$, rigid wall; and $\Wo=10$, $\varepsilon=4$, $\alpha_p=50$ (parallel). Doubling both $N_k$ and
+$N_\theta$ changes $\bM$ by at most $9\times10^{-15}$ relative in these cases.
+
+The spectral radius of $\mathsf S_{\rm inc}\bM$ is largest for an impermeable sphere near a rigid wall at low $\Wo$, where it
+reaches $0.49$ at $\varepsilon=1$, $0.62$ at $\varepsilon=0.5$ and $0.69$ at $\varepsilon=0.25$; it never exceeds $0.50$ at
+$\varepsilon=1$ over all particles, layers and frequencies sampled. Steady values are obtained by Richardson
+extrapolation: because the leading unsteady correction is linear in $\Wo$, $F(0)\approx2F(\Wo_1)-F(2\Wo_1)$ with
+$\Wo_1=0.01$. In the steady rigid-wall limit the difference between the closure and the reflection series
+$1/(1-\tfrac98x+\tfrac12x^3)$ is $1.8\times10^{-2}$, $1.4\times10^{-3}$ and $5.7\times10^{-5}$ at $x=1/2$, $1/3$ and
+$1/5$, that is $(0.29,\,0.11,\,0.04)\,x^4$; for $\varepsilon\gtrsim9$ the comparison is limited by the extrapolation, whose
+error grows with $\Wo\,h$. Crossovers are bracketed on a logarithmic grid of 70 values of $\Wo$ and refined by Brent's
+method to an absolute tolerance of $10^{-4}$ in $\Wo$; recomputing them on a 120-point grid with doubled quadrature leaves them
+unchanged.
+
+\subsection{Finite-element check}\label{app:ch-fem}
+The finite-element computation of \cref{sec:ch-validation} solves the axisymmetric unsteady Stokes equation in $z>0$ and the
+unsteady Brinkman equation ($\mu_p=\mu$, $\beta_p=0$) in $z<0$ as a single domain, with the Darcy term switched on below
+$z=0$; a rigid wall is modelled by zero velocity on $z\le0$. The weak form carries the weight $r$ of cylindrical
+coordinates and uses Taylor--Hood elements, quadratic for velocity and linear for pressure, on an isoparametric
+second-order triangular mesh, whose curved edges follow the sphere; straight-edged elements reduce the convergence to first
+order because their edge midpoints lie off the sphere. The mesh has size $0.02b$ at the sphere and the interface, graded to
+$0.4b$ at a distance of $1.5b$, in a domain $r\le30b$, $|z|\le30b$ (127\,330 unknowns). The force is the reaction at the
+velocity degrees of freedom on the sphere, and the interaction force is $F_{\rm int}=F(\text{layer or wall})-F(\alpha_p=0)$ on
+the same mesh. On this mesh the unbounded force matches $-6\pi(1+\lambda+\lambda^2/9)$ to $10^{-4}$; halving the mesh size
+changes $\hat\gamma_{\rm int}$ by less than $0.001$, and enlarging the domain from $30b$ to $60b$ changes $\hat\gamma_{\rm int}$
+by less than $0.001$ and $\hat\chi_{\rm int}$ by less than $2\times10^{-4}$. The computation was carried out with the open
+libraries scikit-fem and gmsh.
+
+\subsection{Codes}\label{app:ch-codes}
+{\sloppy All codes are in the \texttt{code/} folder of the project. The semi-analytical solver is \texttt{osc\_solver.py}: the class
+\texttt{Sphere} builds the particle system of \cref{app:ch-particle}, \texttt{reflection\_matrix} computes $\bM$, and
+\texttt{force\_M} solves the closure. The parameter sweeps behind the figures are \texttt{make\_results.py} to
+\texttt{make\_results5.py} (the last for the regime map and the error analysis), and \texttt{flow\_fields.py} computes the
+flow fields of \cref{fig:flow}. The supporting computations quoted in the text are \texttt{gap\_independence.py},
+\texttt{damping\_peak.py}, \texttt{basset\_fraction.py}, \texttt{soft\_scaling.py}, \texttt{convergence\_table.py},
+\texttt{admissibility.py}, \texttt{reactive\_decomposition.py} and \texttt{figure\_physics\_checks.py}. The finite-element
+check is in \texttt{code/fem/}: \texttt{fem\_axisym.py} (mesh and solver), \texttt{sweep\_low.py} (the crossover and
+damping values), \texttt{refine\_study.py} (mesh refinement) and a description of the runs in \texttt{README.md}. The
+paper's figures are produced by \texttt{figures/make\_figures.py}, and the chapter's conceptual figures by the scripts in
+\texttt{code/chapter/}.\par}

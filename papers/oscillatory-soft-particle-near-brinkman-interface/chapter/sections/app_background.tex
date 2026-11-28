@@ -1,0 +1,109 @@
+\section{Mathematical background}\label{app:ch-background}
+
+This appendix collects the mathematical facts used in the chapter, each with a short derivation, so that the main text
+can be followed without other sources.
+
+\subsection{Vector identities}\label{app:ch-vector}
+For smooth vector fields $\bm A$ and scalar fields $g$ the chapter uses
+\begin{equation}
+  \curl\curl\bm A=\nabla(\nabla\cdot\bm A)-\nabla^2\bm A,\qquad \nabla\cdot(\curl\bm A)=0,\qquad
+  \curl\nabla g=\bm0,\qquad \nabla^2\nabla g=\nabla\nabla^2g,
+  \label{eq:ch-vector-ids}
+\end{equation}
+each of which follows by writing the components in Cartesian coordinates and exchanging the order of partial
+derivatives. With $\bm A=\be g$ for a constant unit vector $\be$, $\nabla\cdot\bm A=\be\cdot\nabla g$, so
+$\curl\curl(\be g)=\nabla(\be\cdot\nabla g)-\be\nabla^2g$, which for $\nabla^2g=\lambda^2g$ is the double-curl formula of
+\cref{sec:ch-ingredients}. The field $\curl\curl(\be g)$ is divergence-free by the second identity, and it satisfies
+$(\nabla^2-\lambda^2)\curl\curl(\be g)=\curl\curl[\be(\nabla^2-\lambda^2)g]=\bm0$ because the operators commute. The
+divergence theorem, $\int_V\nabla\cdot\bm A\,\dd V=\oint_{\partial V}\bm A\cdot\bn\,\dd S$, with $\bn$ the outward normal, is
+used in the energy identity of \cref{app:ch-energy}.
+
+To obtain the radial and polar components \eqref{eq:ch-vort-radial}, let $g=g(r)$ and $\be\cdot\bx=r\cos\theta$. Then
+$\nabla g=g'\,\bx/r$ and $\be\cdot\nabla g=g'\cos\theta$. The gradient of $g'(r)\cos\theta$ has the radial component
+$g''\cos\theta$ and the polar component $(1/r)\partial_\theta(g'\cos\theta)=-(g'/r)\sin\theta$, while
+$\be=\cos\theta\,\be_r-\sin\theta\,\be_\theta$. Subtracting $\lambda^2\be g$ gives $u_r=(g''-\lambda^2g)\cos\theta$ and
+$u_\theta=(\lambda^2g-g'/r)\sin\theta$.
+
+\subsection{Complex notation for time-harmonic fields}\label{app:ch-complex}
+A real quantity oscillating at angular frequency $\omega$ is written $a(t)=\operatorname{Re}[\hat ae^{-i\omega t}]$ with a
+complex amplitude $\hat a=|\hat a|e^{i\arg\hat a}$, so that $a(t)=|\hat a|\cos(\omega t-\arg\hat a)$. The rules used in
+the chapter are the following. Differentiation in time is multiplication, $\dot a=\operatorname{Re}[-i\omega\hat
+ae^{-i\omega t}]$. Linear operations with real coefficients act on the amplitudes. The average over one period of a product
+of two such quantities is
+\begin{equation}
+  \overline{a(t)b(t)}=\tfrac12\operatorname{Re}\bigl(\hat a\,\bar{\hat b}\bigr),
+  \label{eq:ch-time-average}
+\end{equation}
+because the terms in $e^{\mp2i\omega t}$ average to zero. For a force $F=(-\gamma+i\omega m)U$ acting on a body moving with
+velocity $U$, the mean power delivered by the body to the fluid is $\tfrac12\operatorname{Re}(-F\bar U)=\tfrac12\gamma|U|^2$,
+so only $\gamma$ dissipates energy; the part $i\omega mU=-m(-i\omega U)$ is minus a mass times the acceleration, which is
+why $m$ is an added mass. The square root of $-i$ with positive real part is $e^{-i\pi/4}=(1-i)/\sqrt2$, which gives
+$\lambda=(1-i)/\delta_v$ in \cref{eq:ch-lambda}; the root with positive real part is the one for which $e^{-\lambda r}$
+decays.
+
+\subsection{Modified spherical Bessel functions}\label{app:ch-bessel}
+For a function $g(r)$ of the radius only, the Laplacian is $\nabla^2g=r^{-2}(r^2g')'=r^{-1}(rg)''$, so the equation
+$\nabla^2g=\lambda^2g$ becomes $(rg)''=\lambda^2(rg)$, whose solutions are $rg=e^{\pm\lambda r}$. The decaying combination
+and the combination regular at $r=0$ are
+\begin{equation}
+  \mathcal K(r)=\frac{e^{-\lambda r}}{r},\qquad \mathcal I(r)=\frac{\sinh\lambda r}{r}
+  =\lambda+\frac{\lambda^3r^2}{6}+\frac{\lambda^5r^4}{120}+\dots,
+  \label{eq:ch-bessel-kernels}
+\end{equation}
+which are, up to constant factors, the modified spherical Bessel functions $k_0(\lambda r)$ and $i_0(\lambda r)$. For
+$\lambda\to0$ they reduce to the harmonic functions $1/r$ and the constant. Their derivatives, which enter the radial
+amplitudes $\mathcal U$ and $\mathcal V$ and the tractions, are
+\begin{align}
+  \mathcal K'&=-\frac{(1+\lambda r)e^{-\lambda r}}{r^2}, &
+  \mathcal I'&=\frac{\lambda r\cosh\lambda r-\sinh\lambda r}{r^2},\nonumber\\
+  \mathcal K''&=\frac{(2+2\lambda r+\lambda^2r^2)e^{-\lambda r}}{r^3}, &
+  \mathcal I''&=\frac{(\lambda^2r^2+2)\sinh\lambda r-2\lambda r\cosh\lambda r}{r^3},\label{eq:ch-bessel-derivs}\\
+  \mathcal K'''&=-\frac{(6+6\lambda r+3\lambda^2r^2+\lambda^3r^3)e^{-\lambda r}}{r^4}, &
+  \mathcal I'''&=\frac{(\lambda^3r^3+6\lambda r)\cosh\lambda r-(3\lambda^2r^2+6)\sinh\lambda r}{r^4}.\nonumber
+\end{align}
+Each line follows from the previous one by the quotient rule, and the results can be checked against the equation
+$g''+2g'/r=\lambda^2g$. The kernels of higher degree $l$, which the chapter does not need, follow from the recurrence
+$k_{l+1}(x)=-x^l\,\dd[x^{-l}k_l(x)]/\dd x$ and its analogue for $i_l$.
+
+\subsection{Two-dimensional Fourier transform and the Weyl identity}\label{app:ch-weyl}
+The horizontal Fourier transform and its inverse are
+\begin{equation}
+  \hat f(\bk,z)=\int f(\bx)\,e^{-i\bk\cdot\bx_\parallel}\,\dd^2x_\parallel,\qquad
+  f(\bx)=\int\hat f(\bk,z)\,e^{i\bk\cdot\bx_\parallel}\,\frac{\dd^2k}{(2\pi)^2}.
+  \label{eq:ch-fourier}
+\end{equation}
+The Weyl identity \eqref{eq:ch-weyl} is derived from the three-dimensional Fourier representation of the Green's function
+of the modified Helmholtz operator. In three dimensions,
+\begin{equation}
+  \frac{e^{-\lambda R}}{4\pi R}=\int\frac{e^{i\bm K\cdot\bm X}}{K^2+\lambda^2}\,\frac{\dd^3K}{(2\pi)^3},
+  \label{eq:ch-green3d}
+\end{equation}
+where $\bm X=(\bx_\parallel,z-h)$, $R=|\bm X|$, and $\bm K=(\bk,K_z)$; this holds because applying $\lambda^2-\nabla^2$ to
+both sides gives the delta function, and the left-hand side is the solution that decays. Splitting $K^2=k^2+K_z^2$ and
+writing $q^2=k^2+\lambda^2$, the integral over $K_z$ is evaluated by closing the contour in the upper half-plane for
+$z>h$ (or the lower one for $z<h$), which picks up the pole at $K_z=\pm iq$:
+\begin{equation}
+  \int_{-\infty}^{\infty}\frac{e^{iK_z(z-h)}}{K_z^2+q^2}\,\frac{\dd K_z}{2\pi}=\frac{e^{-q|z-h|}}{2q},\qquad\operatorname{Re}q>0.
+  \label{eq:ch-residue}
+\end{equation}
+Substituting into \eqref{eq:ch-green3d} and multiplying by $4\pi$ gives
+$e^{-\lambda R}/R=\int(2\pi/q)e^{-q|z-h|}e^{i\bk\cdot\bx_\parallel}\,\dd^2k/(2\pi)^2$, which is \eqref{eq:ch-weyl}; setting
+$\lambda=0$ gives $q=k$ and the expansion of $1/R$. Below the source, $|z-h|=h-z$, which gives the transforms
+\eqref{eq:ch-weyl-pair}. For an integrand that depends on the direction $\psi$ of $\bk$ only through $\cos\psi$ and
+$\sin\psi$, polar coordinates give $\dd^2k=k\,\dd k\,\dd\psi$, and the $\psi$ integral of a trigonometric polynomial of
+degree $d$ is computed exactly by the trapezoidal rule with more than $d$ equally spaced nodes.
+
+\subsection{The Neumann series}\label{app:ch-neumann}
+Let $\mathsf A$ be a square matrix with spectral radius $\rho(\mathsf A)<1$, the spectral radius being the largest modulus
+of its eigenvalues. Then $\mathsf I-\mathsf A$ is invertible and
+\begin{equation}
+  (\mathsf I-\mathsf A)^{-1}=\sum_{n=0}^{\infty}\mathsf A^n .
+  \label{eq:ch-neumann}
+\end{equation}
+The proof has two steps. First, Gelfand's formula $\rho(\mathsf A)=\lim_{n\to\infty}\|\mathsf A^n\|^{1/n}$, valid in any
+matrix norm, shows that for any $r$ with $\rho(\mathsf A)<r<1$ there is an $N$ such that $\|\mathsf A^n\|\le r^n$ for
+$n\ge N$, so the series converges absolutely. Second, the telescoping identity $(\mathsf I-\mathsf
+A)\sum_{n=0}^{N-1}\mathsf A^n=\mathsf I-\mathsf A^N$ and $\mathsf A^N\to\mathsf0$ show that the sum is the inverse. The
+error after $N$ terms decreases as $\rho(\mathsf A)^N$, so a spectral radius of $0.5$, the largest value met at
+$\varepsilon=1$, means that each round trip of reflections reduces the correction by about half; the closure
+\eqref{eq:ch-closure} sums all of them exactly.

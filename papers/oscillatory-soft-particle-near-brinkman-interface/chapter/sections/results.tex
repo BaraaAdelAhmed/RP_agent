@@ -1,0 +1,313 @@
+\section{Results and discussion}\label{sec:ch-results}
+
+The results answer two questions in turn. The first is whether a frequency sweep of the force on an oscillating probe can
+tell a permeable layer from a rigid wall, and measure how permeable it is. To isolate the layer, \cref{sec:ch-res-spectra}
+and \cref{sec:ch-res-map} use an impermeable no-slip sphere ($\kappa=1$, $\hat\ell_c=0$), so that every difference from
+the rigid-wall baseline is due to the layer. The second question is how the particle's own softness changes the picture;
+\cref{sec:ch-res-soft} fixes the layer and varies the particle, and \cref{sec:ch-res-acoustic} compares two cell-like
+particles. Unless stated otherwise $\varepsilon=1$, $\beta_p=0$ and $\mu_s/\mu=\mu_p/\mu=1$.
+
+Three lengths organise everything that follows, and \cref{fig:ch-lengthscales} compares them: the viscous penetration
+depth $\delta_v=\sqrt2\,b/\Wo$, which shrinks as the frequency rises; the gap $\varepsilon b$; and the Darcy length
+$\sqrt{k_p}=b/\alpha_p$ of the layer. While $\delta_v$ exceeds the gap ($\Wo<\sqrt2$ for $\varepsilon=1$), vorticity shed by
+the particle reaches the layer; the rigid-wall crossovers lie near the point where $\delta_v$ falls below the gap; the
+penetration depth crosses the Darcy length at $\Wo=\sqrt2\,\alpha_p$, which is where the damping peaks; and the
+transparency crossovers lie where $\delta_v$ has fallen well below the Darcy length. The figure is computed from the
+definitions of $\delta_v$ and $\Wo$ and from the crossovers reported below.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.75\linewidth]{figs/fig_lengthscales.pdf}
+  \caption{The length scales of the problem, in units of the particle radius $b$, against the Womersley number:
+  the viscous penetration depth $\delta_v/b=\sqrt2/\Wo$ (solid), the gap for $\varepsilon=1$ (dashed) and the Darcy
+  lengths $1/\alpha_p$ of three layers (dash-dotted). Filled markers: rigid-wall crossovers $\Wo_c=2.92$ (normal) and
+  $0.955$ (parallel); open triangles: transparency crossovers $\Wo_c^{\downarrow}=\alpha_p^2/(6\sqrt2)$ for
+  $\alpha_p=10$, $20$, $50$. Shaded: $\delta_v$ larger than the gap, where vorticity from the particle reaches the layer.}
+  \label{fig:ch-lengthscales}
+\end{figure}
+
+\subsection{Interaction spectra from viscous to inertial flow}\label{sec:ch-res-spectra}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig3_spectra.pdf}
+  \caption{Interaction spectra of an impermeable sphere at $\varepsilon=1$ and $\beta_p=0$, for a rigid wall and for
+  layers with $\alpha_p=50,20,10,5$. (a,b) Wall-induced damping $\hat\gamma_{\rm int}$ against $\Wo$. (c,d) Reactive
+  coefficient $\hat\chi_{\rm int}=\omega m_{\rm int}/(6\pi\mu b)$ against $\Wo$, on a symmetric logarithmic axis that is
+  linear for $|\hat\chi_{\rm int}|<10^{-2}$, with the Basset asymptote $-\Wo/\sqrt2$ (thick grey line); its sign is that
+  of $m_{\rm int}$. (a,c) Normal, (b,d) parallel oscillation. The negative added mass at low $\Wo$ is the Basset memory
+  force removed by the wall; near a rigid wall it changes sign once; permeable layers add a second, downward sign change
+  above which the layer is transparent; in (d) the curve for $\alpha_p=10$ has two separate positive windows.}
+  \label{fig:spectra}
+\end{figure}
+
+\Cref{fig:spectra} shows the two parts of the wall-induced force, the damping $\hat\gamma_{\rm int}$ and the reactive
+coefficient $\hat\chi_{\rm int}$, over three decades of $\Wo$ for a rigid wall and four layers. The rigid wall is
+considered first, because it sets the baseline. Its added mass, the solid black curves in \cref{fig:spectra}(c,d), is
+negative at low frequency and positive at high frequency, and changes sign once, at $\Wo_c=2.92$ in normal oscillation and
+at $\Wo_c=0.955$ in parallel oscillation. Above the crossover $m_{\rm int}$ approaches the positive image value of
+\cref{eq:ch-inviscid}, the added mass of a sphere near a wall in an ideal fluid. Below it the sign is opposite to that of
+any inviscid image, so its origin must be viscous.
+
+The viscous origin is the Basset memory force. In an unbounded fluid the term $-6\pi\lambda$ in $Z_U$ of
+\cref{eq:ch-rigid-closed} is the frequency-domain form of the Basset history force~\cite{maxey1983equation}, and with
+$\lambda=(1-i)\Wo/\sqrt2$ its reactive part is $6\pi\Wo/\sqrt2$, a positive added mass. This part of the force is carried
+by the vorticity that diffuses away from the particle over the distance $|\lambda_f|^{-1}$ during each period, which is the
+fluid the particle drags along. When $|\lambda_f|^{-1}$ exceeds the gap, this vorticity reaches the wall, where no slip
+stops it, and the fluid it would have set in motion is held still. The wall therefore removes part of the memory added
+mass, which appears as a negative $m_{\rm int}$. The computed spectra confirm the mechanism quantitatively: as $\Wo\to0$,
+$-\hat\chi_{\rm int}$ approaches the full unbounded Basset term $\Wo/\sqrt2$, with the ratio $-\hat\chi_{\rm int}/(\Wo/\sqrt2)$
+reaching $0.99$ (normal) and $0.96$ (parallel) at $\Wo=0.01$ and $\varepsilon=1$, and it decreases as $\delta_v$ shrinks
+below the gap. The negative added mass at low $\Wo$ is therefore the part of the Basset memory force that the wall removes.
+It is the frequency-domain counterpart of the change in the long-time velocity tail of a Brownian sphere near a wall,
+analysed by Felderhof~\cite{felderhof2005effect} and observed with optical tweezers by Mo et al.~\cite{mo2015broadband}.
+
+The crossover is measurable. By the resonance-shift relation of \cref{sec:ch-bvp}, the sign change of $m_{\rm int}$ is a
+sign change of the frequency shift of a probe on a cantilever, and it reproduces qualitatively the crossover of the
+frequency shift reported by Zhang et al.~\cite{zhang2023unsteady} with colloidal-probe atomic force microscopy (AFM). For a
+probe of radius $b=10\,\mu$m in water, $\Wo_c=2.92$ corresponds to a frequency $f=\omega/(2\pi)\approx14$\,kHz, within the
+operating range of colloidal-probe AFM. The rigid-wall damping in \cref{fig:spectra}(a,b) behaves differently: it falls
+from its steady value $0.98$ to a minimum of $0.31$ near $\Wo\approx3.7$, and then rises again as the Stokes layer of
+thickness $\delta_v$ on the wall thins. A thin Stokes layer has a large velocity gradient, so its dissipation grows with
+frequency, as in the first warm-up problem, where the damping coefficient per unit area $\mu/\delta_v$ grows as
+$\omega^{1/2}$.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig4_flow_fields.pdf}
+  \caption{Instantaneous flow around an impermeable sphere oscillating normal to the layer ($\varepsilon=1$, phase
+  $\omega t=0$, velocity $U\be_z$), computed from the self-consistent dipolar solution: streamlines of
+  $\operatorname{Re}\bu$ and its magnitude (colour, logarithmic and common to all panels) in the plane $y=0$, including
+  the flow transmitted into the porous layer. (a,c) Rigid wall; (b,d) permeable layer with $\alpha_p=5$; (a,b) $\Wo=0.5$,
+  where vortex rings at a distance of order $\delta_v$ are blocked by the rigid wall but cross the permeable interface;
+  (c,d) $\Wo=10$, where the potential dipole is reflected by the rigid wall but transmitted almost unchanged into the
+  permeable layer.}
+  \label{fig:flow}
+\end{figure}
+
+The flow fields in \cref{fig:flow} show these two mechanisms directly. At $\Wo=0.5$, in \cref{fig:flow}(a,b), the
+instantaneous streamlines close into vortex rings at a distance of order $\delta_v$ from the particle, the signature of
+vorticity diffusing outwards during each period. Near a rigid wall this vorticity is stopped at $z=0$, where the flow
+becomes tangential; a permeable layer with $\alpha_p=5$ lets the streamlines cross the interface and decay inside the
+porous medium over its screening length. In both cases the outward diffusion of vorticity is truncated, which is why the
+low-frequency reactive force in \cref{fig:spectra}(c,d) follows the Basset asymptote $-\Wo/\sqrt2$ for every layer. At
+$\Wo=10$, in \cref{fig:flow}(c,d), the disturbance is essentially the potential dipole of the particle. The rigid wall
+reflects it into its image, with closed streamlines between particle and wall, whereas the same dipole passes through the
+permeable layer almost undisturbed. This transparency removes the positive image added mass at high frequency, as
+quantified in \cref{sec:ch-res-map}.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig5_steady.pdf}
+  \caption{Steady ($\Wo\to0$) resistance $F/F_\infty$ of an impermeable sphere against the gap $\varepsilon$, for a
+  rigid wall and for layers with $\alpha_p=50$ and $10$ and stress jumps $\beta_p=\pm0.5$. (a) Normal, (b) parallel
+  oscillation. Steady drag changes by only a few per cent with permeability.}
+  \label{fig:steady}
+\end{figure}
+
+A permeable layer weakens the steady interaction only a little. In the steady limit fluid escapes into the porous
+half-space, which reduces the normal damping $\hat\gamma_{\rm int}(\Wo\to0)$ from $0.98$ for the rigid wall to $0.94$,
+$0.89$ and $0.78$ for $\alpha_p=20$, $10$ and $5$. The total steady resistance in \cref{fig:steady}, which recovers the
+normal-motion problem of Faltas et al.~\cite{faltas2021axisymmetric} and extends it to parallel motion, drops at
+$\varepsilon=1$ from $2.018$ (rigid wall) to $1.921$ for $\alpha_p=10$ in normal motion and from $1.365$ to $1.342$ in
+parallel motion. Varying the stress jump at $\alpha_p=10$ shifts the normal resistance to $1.867$ for $\beta_p=0.5$ and to
+$1.943$ for $\beta_p=-0.5$, and all curves merge for $\varepsilon\gtrsim4$. The reason is that in steady flow the layer is
+seen through its Brinkman screening length $\sqrt{k_p}=b/\alpha_p$, which for $\alpha_p\ge10$ is a tenth of the radius or
+less; most of the flow is turned back at the surface as at a rigid wall. Steady drag is therefore a weak probe of
+permeability.
+
+At finite frequency the layer has a much larger effect. In \cref{fig:spectra}(a,b) the damping leaves the rigid-wall curve
+and passes through a pronounced maximum at $\Wo$ of order $\alpha_p$. On an extended frequency range the peak occurs at
+$\Wo=9.8$, $29.6$ and $105$ for $\alpha_p=10$, $20$ and $50$, that is at $\Wo/\alpha_p=1.0$--$2.1$. For $\alpha_p\ge20$ the
+peak exceeds the rigid-wall damping at the same frequency, by a factor of $2.2$ for $\alpha_p=50$ ($\hat\gamma_{\rm
+int}=6.7$ against $3.1$). The maximum appears where the viscous penetration depth becomes comparable with the Brinkman
+screening length $\sqrt{k_p\mu_p/\mu}$ of the layer, which in dimensionless form is the condition $\Wo\sim\alpha_p$ seen in
+\cref{eq:ch-lambdas-nd}: the oscillatory flow then enters the layer and does work against its Darcy drag. This dissipation
+channel is absent at a rigid wall; the same mechanism governs the unsteady flow next to an oscillating porous wall studied
+by Sherwood~\cite{sherwood2020unsteady}. It is a physical interpretation consistent with the location of the peak, not a
+derived asymptotic result. In the reactive part, \cref{fig:spectra}(c,d), the most permeable layer, $\alpha_p=5$, keeps
+$m_{\rm int}$ negative at every frequency: the window of positive added mass has disappeared. The next subsection maps
+where the window exists.
+
+\subsection{Crossover map and the transparency law}\label{sec:ch-res-map}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig6_regime_map.pdf}
+  \caption{Regime map of the wall-induced added mass for an impermeable sphere at $\varepsilon=1$: sign of $m_{\rm int}$
+  over the plane of layer permeability $\alpha_p$ and Womersley number $\Wo$ (shaded: $m_{\rm int}>0$; solid line:
+  $m_{\rm int}=0$, $\beta_p=0$), with every computed crossover for $\beta_p=-0.5,0,0.5$ (filled circles: upward
+  $\Wo_c^{\uparrow}$; open triangles: downward $\Wo_c^{\downarrow}$; markers offset slightly in $\alpha_p$). Dashed: the
+  transparency law $\Wo_c^{\downarrow}=\alpha_p^2/(6\sqrt2)$ of \cref{eq:ch-transparency}; dotted: $\Wo=\alpha_p$, above
+  which inertia dominates the Darcy drag in the layer. The positive-added-mass window is bounded above by the
+  transparency law and closes below $\alpha_p\approx8$ (normal) and $\alpha_p\approx5$ (parallel). (a) Normal,
+  (b) parallel oscillation.}
+  \label{fig:woc_ap}
+\end{figure}
+
+\Cref{fig:woc_ap} collects every sign change of $m_{\rm int}$ in the plane of layer permeability and frequency. Two
+features stand out: permeability raises the lower, upward crossover $\Wo_c^{\uparrow}$, and it introduces an upper,
+downward crossover $\Wo_c^{\downarrow}$ that does not depend on the gap.
+
+The upward crossover moves slowly at first and then quickly. In normal oscillation with $\beta_p=0$, $\Wo_c^{\uparrow}$
+increases from $2.92$ for the rigid wall to $2.96$, $3.10$, $3.31$ and $4.01$ for $\alpha_p=35$, $17$, $12$ and $8.6$, so it
+is most sensitive to permeability for $\alpha_p\lesssim30$. It moves up because the layer weakens the positive image, so
+the frequency at which the image overtakes the negative memory part rises. A positive stress jump, which eases the
+transfer of tangential momentum into the layer, lowers $\Wo_c^{\uparrow}$, from $4.14$ for $\beta_p=-0.5$ to $3.64$ for
+$\beta_p=0.5$ at $\alpha_p=8.6$; its influence fades for $\alpha_p\gtrsim30$, where little flow enters the layer.
+
+Above the positive window, every finite $\alpha_p$ produces a downward crossover beyond which $m_{\rm int}$ is negative
+again. Numerically, $\Wo_c^{\downarrow}/\alpha_p^2$ stays within $0.112$--$0.116$ for $\alpha_p\ge12$ (a least-squares fit
+gives $\Wo_c^{\downarrow}\propto\alpha_p^{2.08}$), and changing the gap alters $\Wo_c^{\downarrow}$ by less than $3\%$: at
+$\alpha_p=17.3$, $\Wo_c^{\downarrow}=34.7$, $35.3$ and $35.5$ for $\varepsilon=1$, $2$ and $3$, and at $\alpha_p=24.6$ it
+equals $70.2$, $71.2$ and $71.5$. This quadratic, gap-independent law is the transparency law \eqref{eq:ch-transparency},
+derived in \cref{sec:ch-an-limits} for $\mu_p=\mu$, $\beta_p=0$ and $\Wo\gg\alpha_p\gg1$. Its physical content is as
+follows. At such frequencies the reflected vorticity is negligible at the particle and the interaction is carried by the
+potential image, whose reflection coefficient $R_\Phi$ in \cref{eq:ch-RPhi} is small because the layer differs from the
+fluid only through its Darcy drag. The imaginary part of $R_\Phi$ produces Darcy damping and, combined with the viscous
+boundary-layer phase of the particle's response, a negative added mass; its real part produces a positive added mass.
+The first decays as $\Wo^{-3}$ relative to the inertial scale and the second as $\Wo^{-4}$, so the negative part wins at
+high enough frequency, and the balance is at $\Wo_c^{\downarrow}=\alpha_p^2/(6\sqrt2)\approx0.1179\alpha_p^2$. This matches
+the numerical prefactor $0.116$ to within $2\%$. Because the image geometry enters both parts through the same factor,
+$\Wo_c^{\downarrow}$ is independent of the gap and, at leading order, of the direction of oscillation; the computed
+crossovers approach the law from below, reaching $98.5\%$ (normal) and $99.3\%$ (parallel) of it at $\alpha_p=35$. In
+dimensional form the law reads $\omega\approx\mu b^2/(72\rho k_p^2)$, and it extends to a finite particle the
+high-frequency transparency of an unsteady Brinkman wall found by Sherwood~\cite{sherwood2020unsteady}.
+
+As $\alpha_p$ decreases, the two crossovers approach and merge, and the positive window closes. In normal oscillation it
+closes between the grid points $6.1<\alpha_p<8.6$, and in parallel oscillation between $4.3<\alpha_p<6.1$; below the
+threshold $m_{\rm int}$ is negative at every frequency. A positive $\beta_p$ widens the window, raising
+$\Wo_c^{\downarrow}$ from $7.19$ to $8.40$ at $\alpha_p=8.6$. The window closes because the upward crossover rises with
+permeability while the downward one falls quadratically, so the two meet; physically, a very permeable layer never
+reflects the potential image strongly enough to outweigh the removed memory force.
+
+Near the threshold, parallel oscillation shows a feature that normal oscillation does not. For $\alpha_p=8.6$ and $10$,
+\cref{fig:spectra}(d) and \cref{fig:woc_ap}(b) show the positive window split into two separate intervals, with four sign
+changes of $m_{\rm int}$, at $\Wo\approx0.97$, $2.88$, $3.26$ and $11.3$ for $\alpha_p=10$; the feature persists unchanged
+on a 120-point grid with doubled quadrature. Its origin becomes clear when the reactive force of \eqref{eq:ch-response} is
+split into its potential-image part $Z_pU_p$ and its vortical-reflection part $Z_ww_0$. In parallel motion the reflected
+vorticity produces a positive reactive force near $\Wo\approx1$, which decays once the penetration depth becomes smaller
+than the gap, whereas the potential image is negative at low $\Wo$ and turns positive only at higher frequency. Near a
+rigid wall the image turns positive ($\Wo\approx2.6$) before the vortical part has decayed, and the sum has a single
+window. A permeable layer weakens the image and delays its sign change ($\Wo\approx3.4$ for $\alpha_p=10$), so the sum
+returns to zero in between. The split thus separates the viscous-memory and inviscid added-mass parts of the unsteady
+force~\cite{mazur1974generalization,maxey1983equation}. In normal oscillation the vortical part is weaker relative to the
+image and no split occurs.
+
+Together, the two crossovers offer a non-contact measure of permeability. A frequency sweep at fixed gap gives
+$\Wo_c^{\uparrow}$, which is sensitive for $\alpha_p\lesssim30$, and $\Wo_c^{\downarrow}$, which gives $\alpha_p$ through
+\cref{eq:ch-transparency} without any knowledge of the gap. Which crossover is accessible depends on the ratio of probe
+size to pore size, discussed with worked numbers in \cref{sec:ch-applications}.
+
+\subsection{Soft particles: shell permeability and core size}\label{sec:ch-res-soft}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig7_soft.pdf}
+  \caption{Soft core--shell particles near a permeable layer ($\alpha_p=20$, $\beta_p=0$, $\varepsilon=1$).
+  (a,b) Damping $\hat\gamma_{\rm int}$ and reactive coefficient $\hat\chi_{\rm int}$ against $\Wo$ for $\kappa=0.7$ and
+  $\alpha_s=2,5,10$, compared with an impermeable sphere (normal oscillation). (c,d) All crossover Womersley numbers
+  against $\alpha_s$ for $\kappa=0,0.5,0.8,0.95$ (circles: upward; triangles: downward); dashed: impermeable sphere.
+  (c) Normal, (d) parallel oscillation.}
+  \label{fig:soft}
+\end{figure}
+
+When the particle has a permeable shell, the momentum exchanged across its surface couples with the response of the layer.
+To isolate the role of the particle, the layer is now fixed ($\alpha_p=20$, $\beta_p=0$, $\varepsilon=1$) and the shell
+permeability $\alpha_s$, the core ratio $\kappa$ and the interface parameters are varied.
+
+A permeable shell reduces the wall-induced damping approximately as the square of the particle's own unbounded drag. In
+\cref{fig:soft}(a), for $\kappa=0.7$, the steady damping drops from $0.94$ for an impermeable sphere to $0.70$, $0.54$ and
+$0.42$ for $\alpha_s=10$, $5$ and $2$, and the minimum near $\Wo\approx3.5$ falls from $0.28$ to $0.07$. The quadratic
+reduction follows from the first term of the Neumann series \eqref{eq:ch-neumann-series}, $\bm z_{\rm inc}^{\mathsf
+T}\bM\bm s_UU$: the dipole $\bm s_UU$ shed by the particle and the force $\bm z_{\rm inc}$ it feels in the reflected flow
+both scale with its unbounded drag ratio $\Omega=F_\infty/F_\infty^{\rm rigid}$, where $F_\infty^{\rm rigid}$ is the
+unbounded force on an impermeable sphere of the same outer radius. The product, and so $\gamma_{\rm int}$, scales
+approximately as $\Omega^2$. A permeable particle both disturbs the fluid less and is pushed less by a given disturbance,
+and the wall interaction pays both factors. Writing $\gamma_{\rm int}^{\rm rigid}$ for the damping of the impermeable
+sphere, the computed steady ratio $\gamma_{\rm int}/\gamma_{\rm int}^{\rm rigid}$ equals $0.58$, $0.74$ and $0.87$ for
+$\alpha_s=5$, $10$ and $20$ ($\kappa=0.7$), close to $\Omega^2=0.64$, $0.79$ and $0.89$; $\Omega$ itself is the
+Debye--Bueche--Brinkman reduction of drag by flow through the shell~\cite{brinkman1949calculation,ollila2012hydrodynamic}.
+The reactive coefficient in \cref{fig:soft}(b) keeps its lower crossover near $\Wo\approx3$--$4$, while its positive
+maximum decreases by roughly a factor of four.
+
+The crossovers depend on the particle's architecture in a non-monotonic way and can disappear, as \cref{fig:soft}(c,d)
+shows. Thin shells ($\kappa=0.95$) behave essentially as impermeable spheres, with $\Wo_c^{\uparrow}\approx3.18$ (normal)
+and $0.99$ (parallel) for all $\alpha_s$. Homogeneous porous spheres ($\kappa=0$) have no crossover in normal oscillation
+for $\alpha_s\le8$, so their wall-induced added mass is negative at every frequency; for larger $\alpha_s$ the positive
+window reappears, with $\Wo_c^{\uparrow}=3.94$ at $\alpha_s=12$, decreasing towards the impermeable value. Intermediate
+cores give the richest behaviour: for $\kappa=0.5$ the normal crossover varies non-monotonically with $\alpha_s$, peaking
+at $4.6$ for $\alpha_s=5$, and in parallel oscillation the low crossover near $\Wo\approx1$ disappears for $\alpha_s\le5$,
+so that the first crossover jumps to $\Wo=3.4$--$4.8$. For $\kappa=0.8$ and $\alpha_s\le12$, parallel oscillation has two
+separate positive windows, by the same separation of potential and vortical parts found in \cref{sec:ch-res-map}: a
+permeable particle, like a permeable layer, weakens and delays its potential image relative to the vortical part. The
+downward crossover also drops, from $46$ for the impermeable sphere to $8$--$20$ for $\kappa=0$ and for $\kappa=0.5$ with
+$\alpha_s\ge8$. The crossover spectrum therefore carries information about the particle as well as the layer, and a
+measurement must know one to infer the other.
+
+\begin{table}[!htbp]
+\caption{Sensitivity to the slip length and the shell stress jump (normal oscillation, $\varepsilon=1$, $\alpha_p=20$,
+$\beta_p=0$). For the impermeable sphere, $\hat\ell_c$ is the slip length on $r=b$; for the soft particle
+($\kappa=0.7$, $\alpha_s=5$) it is the core slip length.}
+\label{tab:sensitivity}
+\centering\small
+\begin{tabular}{lcccc}
+\toprule
+Case & $\hat\gamma_{\rm int}(\Wo\to0)$ & $\hat\gamma_{\rm int}(\Wo=3)$ & $\hat\chi_{\rm int}(\Wo=3)$ & $\Wo_c^{\uparrow}$\\
+\midrule
+Impermeable, $\hat\ell_c=0$ & $0.937$ & $0.281$ & $-0.0051$ & $3.06$\\
+Impermeable, $\hat\ell_c=0.25$ & $0.639$ & $0.152$ & $+0.0018$ & $2.97$\\
+Impermeable, $\hat\ell_c=0.5$ & $0.544$ & $0.125$ & $+0.0104$ & $2.82$\\
+Soft, $\hat\ell_c=0$, $\beta_s=0$ & $0.539$ & $0.097$ & $-0.0228$ & $3.66$\\
+Soft, $\hat\ell_c=0.5$ & $0.495$ & $0.080$ & $-0.0240$ & $3.86$\\
+Soft, $\beta_s=-0.5$ & $0.629$ & $0.125$ & $-0.0318$ & $3.84$\\
+Soft, $\beta_s=0.5$ & $0.374$ & $0.062$ & $-0.0058$ & $3.20$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Which interface parameter matters depends on whether the particle is impermeable or soft (\cref{tab:sensitivity}). On an
+impermeable sphere a slip length $\hat\ell_c=0.5$ reduces the steady wall-induced damping by $42\%$ and lowers
+$\Wo_c^{\uparrow}$ from $3.06$ to $2.82$: slip lets the fluid move past the surface, so the particle drags less fluid and
+sheds weaker dipoles. On the core of a soft particle ($\kappa=0.7$, $\alpha_s=5$) the same slip length changes the damping
+by only $8\%$, because most of the relative flow passes through the permeable shell rather than shearing along the core.
+The shell stress jump, by contrast, has a pronounced influence: varying $\beta_s$ over $\pm0.5$ changes the steady damping
+by $-31\%$ and $+17\%$ and moves $\Wo_c^{\uparrow}$ between $3.20$ and $3.84$. A positive $\beta_s$, like a positive
+$\beta_p$, eases the exchange of tangential momentum across the porous boundary and weakens the wall interaction.
+Together, \cref{fig:soft} and \cref{tab:sensitivity} show that a permeable shell can lower near-wall damping by up to a
+factor of four and remove the positive-added-mass window entirely.
+
+\subsection{Contrast between cell-like particles}\label{sec:ch-res-acoustic}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig8_acoustic.pdf}
+  \caption{Circulating tumour cell (CTC)-like ($\kappa=0.9$, $\alpha_s=20$) and leukocyte-like (white blood cell (WBC);
+  $\kappa=0.7$, $\alpha_s=5$) particles of equal outer radius near a permeable layer ($\alpha_p=20$, $\beta_p=0$).
+  (a) Phase $\arg(-F_z/U_z)$ of the total normal resistance against $\Wo$ at $\varepsilon=1$ and $4$ (normal). (b,c)
+  Ratio $|F^{\rm CTC}_{\rm int}|/|F^{\rm WBC}_{\rm int}|$ of the wall-induced force magnitudes in the
+  $(\Wo,\varepsilon)$ plane; white contours mark $1.5$, $2$ and $2.5$. (b) Normal, (c) parallel oscillation.}
+  \label{fig:acoustic}
+\end{figure}
+
+The softness dependence of the previous subsection suggests that particles of equal size but different softness respond
+differently near a wall, which is the basis of sorting by mechanical properties in acoustofluidic
+devices~\cite{wu2019acoustofluidic,hossein2023review}. \Cref{fig:acoustic} compares a stiffer circulating tumour cell
+(CTC)-like particle ($\kappa=0.9$, $\alpha_s=20$) with a softer leukocyte-like particle ($\kappa=0.7$, $\alpha_s=5$) of the
+same outer radius near a mucus-like layer ($\alpha_p=20$, $\beta_p=0$). The phase $\phi=\arg(-F_z/U_z)$ of the total normal
+resistance, in \cref{fig:acoustic}(a), differs between the two particles by up to $13^\circ$ near $\Wo\approx3$, and by
+less than $1^\circ$ for $\Wo\lesssim0.3$, where both forces are nearly in phase with the velocity. Over the
+$(\Wo,\varepsilon)$ plane of \cref{fig:acoustic}(b,c), the wall-induced force on the CTC-like particle is $1.4$ to $2.7$
+times larger than on the leukocyte-like particle. At $\Wo=0.1$ the ratio lies between $1.45$ and $1.53$, close to the value
+$1.40$ predicted by the $\Omega^2$ scaling from the steady drag ratios $0.95$ and $0.80$, and it
+depends mainly on $\Wo$ and only weakly on $\varepsilon$, as expected because both particles see the same reflection
+matrix.
+
+The wall interaction is a large part of the total force only close to the layer and at low to moderate frequency. At
+$\varepsilon=1$, $|F_{\rm int}|/|F_\infty|$ equals $0.78$ (normal) at $\Wo=0.1$ but only $0.04$ at $\Wo=10$, so at high
+$\Wo$ most of the contrast between particles comes from their unbounded resistance. Near-wall sorting by softness is
+therefore most effective at $\Wo$ of order one, where both the phase contrast and the wall-induced force are appreciable.
+Predicting trajectories in a specific device would require coupling these resistance spectra to a model of the acoustic
+radiation force in that device.
+
+\clearpage

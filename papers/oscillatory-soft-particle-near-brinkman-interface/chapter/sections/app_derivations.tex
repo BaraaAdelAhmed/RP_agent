@@ -1,0 +1,175 @@
+\section{Derivations}\label{app:ch-derivations}
+
+This appendix gives in full the derivations that the main text summarises.
+
+\subsection{Energy identity and the sign of the stress jump}\label{app:ch-energy}
+Consider the homogeneous problem, $U=0$, of \cref{sec:ch-formulation} in dimensional form. Taking the scalar product of
+each momentum equation \eqref{eq:ch-governing} with the complex-conjugate velocity $\bar\bu^{(j)}$ and integrating over the
+region $V_j$, the divergence theorem gives
+\begin{equation}
+  \int_{V_j}\Bigl(\nabla\bar\bu^{(j)}:\bsig^{(j)}+\frac{\mu}{k_j}|\bu^{(j)}|^2-i\omega\rho|\bu^{(j)}|^2\Bigr)\dd V
+  =\oint_{\partial V_j}\bar\bu^{(j)}\cdot\bsig^{(j)}\cdot\bn\,\dd S,
+  \label{eq:ch-energy-region}
+\end{equation}
+where $\dd V$ and $\dd S$ are the volume and surface elements, $\bn$ is the outward normal of $V_j$, $1/k_1=0$ in the clear
+fluid, $k_2=k_s$ and $k_3=k_p$. Because $\nabla\cdot\bu^{(j)}=0$, the pressure drops out of the first term and its real part
+is the viscous dissipation density $2\mu_j|\mathsf E^{(j)}|^2$, where
+$\mathsf E^{(j)}=\tfrac12(\nabla\bu^{(j)}+\nabla\bu^{(j)\mathsf T})$ is the rate-of-strain tensor; the inertia term is purely
+imaginary. Summing over the three regions, the surface integrals at infinity vanish because the disturbance decays.
+Continuity of velocity and of normal stress at $r=b$ and $z=0$ cancels the normal contributions of neighbouring regions,
+and what remains are the tangential stress jumps \eqref{eq:ch-bc-shell} and \eqref{eq:ch-bc-plane} and the slip term
+\eqref{eq:ch-bc-core} on the core. Taking the real part gives
+\begin{equation}
+  \mathcal D_\mu+\mathcal D_{\rm Darcy}+\mathcal D_{\rm slip}
+  -\frac{\beta_s\mu}{\sqrt{k_s}}\oint_{r=b}\bigl|\bm\Pi\cdot\bu^{(1)}\bigr|^2\dd S
+  -\frac{\beta_p\mu}{\sqrt{k_p}}\int_{z=0}\bigl|\bu^{(1)}_\tau\bigr|^2\dd S=0,
+  \label{eq:ch-energy}
+\end{equation}
+where $\mathcal D_\mu=\sum_j\int_{V_j}2\mu_j|\mathsf E^{(j)}|^2\dd V$ is the viscous dissipation,
+$\mathcal D_{\rm Darcy}=\int_{V_2}(\mu/k_s)|\bu^{(2)}|^2\dd V+\int_{V_3}(\mu/k_p)|\bu^{(3)}|^2\dd V$ the Darcy dissipation,
+$\mathcal D_{\rm slip}=(\mu_s/\ell_c)\oint_{r=a}|\bm\Pi\cdot\bu^{(2)}|^2\dd S$ the slip dissipation on the core, and
+$\bu^{(1)}_\tau=(u^{(1)}_x,u^{(1)}_y)$ the tangential velocity on $z=0$. The first three terms are non-negative.
+
+If $\beta_s\le0$ and $\beta_p\le0$, every term in \eqref{eq:ch-energy} is non-negative and their sum vanishes, so each is
+zero; in particular $\mathcal D_\mu=0$ and the decay at infinity force $\bu^{(j)}\equiv\bm0$. The homogeneous problem then
+has only the zero solution, and the forced problem has at most one solution. If a coefficient is positive, the
+corresponding term enters with a negative sign: the stress jump then injects energy at the interface. For an isolated
+homogeneous porous particle with $\alpha_s=5$ and $\beta_s=1$ the steady dissipation becomes negative, which is not
+physical; the chapter therefore keeps $\beta_s,\beta_p\le0.5$ and checks the sign of the damping in every computation
+(\cref{sec:ch-validation}).
+
+\subsection{Linear system for the core--shell particle}\label{app:ch-particle}
+Each field in \eqref{eq:ch-fields} has the form $u_r=\mathcal U(r)\cos\theta$, $u_\theta=\mathcal V(r)\sin\theta$,
+$p=\mathcal P(r)\cos\theta$. For a vortical field with kernel $g\in\{\mathcal K_j,\mathcal I_j\}$, \cref{eq:ch-vort-radial}
+gives
+\begin{equation}
+  \mathcal U=g''-\lambda_j^2g,\quad \mathcal V=\lambda_j^2g-\frac{g'}{r},\quad \mathcal U'=g'''-\lambda_j^2g',\quad
+  \mathcal V'=\lambda_j^2g'-\frac{g''}{r}+\frac{g'}{r^2},\quad \mathcal P=0,
+  \label{eq:ch-amp-vort}
+\end{equation}
+with the derivatives of \eqref{eq:ch-bessel-derivs}. For the potential fields, with the pressure coefficients of
+\eqref{eq:ch-pressures},
+\begin{equation}
+  \be:\ \ \mathcal U=1,\ \mathcal V=-1,\ \mathcal P=c_jr;\qquad
+  \nabla\!\left(\be\cdot\nabla\tfrac1r\right):\ \ \mathcal U=\frac2{r^3},\ \mathcal V=\frac1{r^3},\ \mathcal P=-\frac{c_j}{r^2}.
+  \label{eq:ch-amp-pot}
+\end{equation}
+The second line follows from $\be\cdot\nabla(1/r)=-\cos\theta/r^2$, whose gradient has the components $2\cos\theta/r^3$ and
+$\sin\theta/r^3$. The rigid part $\be$ of the shell field carries the inertial pressure $i\Wo^2\be\cdot\bx$, so its
+amplitudes at $r=1$ are $\mathcal U=1$, $\mathcal V=-1$, $\mathcal S_{rr}=-i\Wo^2$ and $\mathcal S_{r\theta}=0$.
+
+The six conditions are obtained by removing the angular factors from the boundary conditions. Denoting by a tilde the shell
+field minus its rigid part, and computing shell tractions with $\mu_s/\mu$, the core conditions \eqref{eq:ch-bc-core} at
+$r=\kappa$ read
+\begin{equation}
+  \tilde{\mathcal U}^{(2)}(\kappa)=0,\qquad \tilde{\mathcal V}^{(2)}(\kappa)-\frac{\hat\ell_c}{\mu_s/\mu}\,\tilde{\mathcal S}^{(2)}_{r\theta}(\kappa)=0,
+  \label{eq:ch-core-rows}
+\end{equation}
+and the shell conditions \eqref{eq:ch-bc-shell} at $r=1$ read
+\begin{equation}
+  \mathcal U^{(1)}=\mathcal U^{(2)},\qquad \mathcal V^{(1)}=\mathcal V^{(2)},\qquad
+  \mathcal S^{(1)}_{rr}=\mathcal S^{(2)}_{rr},\qquad
+  \mathcal S^{(2)}_{r\theta}-\mathcal S^{(1)}_{r\theta}=\beta_s\alpha_s\bigl(\mathcal V^{(1)}+1\bigr),
+  \label{eq:ch-shell-rows}
+\end{equation}
+where the last right-hand side is the tangential slip velocity relative to the particle, $\mathcal V^{(1)}-(-1)$, because
+the particle velocity $\be$ has $\mathcal V=-1$. Each amplitude is a linear combination of the six unknowns
+$(B,C,E_1,E_2,G_1,G_2)$ and of the inputs $(U,U_p,w_0)$, so \eqref{eq:ch-core-rows} and \eqref{eq:ch-shell-rows} form a
+$6\times6$ system. Solving it for the three unit inputs gives the columns of $\bm s_U$ and $\mathsf S_{\rm inc}$, and
+\eqref{eq:ch-force-amplitudes} gives $Z_U$, $Z_p$ and $Z_w$. For $\kappa=0$ the core rows and the unknowns $E_2$, $G_2$ are
+removed. For the impermeable sphere the shell is absent and the two rows are no penetration, $\mathcal U^{(1)}(1)=1$ in
+units of $U$, and Navier slip, $\mathcal V^{(1)}(1)+1=\hat\ell_c\,\mathcal S^{(1)}_{r\theta}(1)$.
+
+\subsection{Force coefficients of the impermeable sphere}\label{app:ch-rigid}
+The coefficients $Z_U$ and $\bm s_U$ are those of the warm-up of \cref{sec:ch-warmup}. The coefficient $Z_p$ is the force on
+a fixed sphere ($U=0$) in the uniform incident flow $U_p\be$ with pressure $c_1U_p\,r\cos\theta=-\lambda^2U_pr\cos\theta$. No
+slip requires the scattered field to cancel $U_p\be$ on $r=1$, which is the warm-up problem with $U$ replaced by $-U_p$, so
+$B=-U_p(3+3\lambda+\lambda^2)/(2\lambda^2)$, $C=U_p\,3e^\lambda/(2\lambda^2)$, and the scattered field exerts the force
+$-Z_UU_p=6\pi(1+\lambda+\lambda^2/9)U_p$. The incident flow exerts its own force: its amplitudes are $\mathcal U=U_p$,
+$\mathcal V=-U_p$ and $\mathcal P=-\lambda^2U_pr$, so by \eqref{eq:ch-tractions} $\mathcal S_{rr}=\lambda^2U_p$ and
+$\mathcal S_{r\theta}=0$, and \eqref{eq:ch-force-amplitudes} gives $\tfrac43\pi\lambda^2U_p$, the Froude--Krylov force.
+Adding the two,
+\begin{equation}
+  Z_p=6\pi\Bigl(1+\lambda+\frac{\lambda^2}9\Bigr)+\frac{4\pi}{3}\lambda^2=6\pi\Bigl(1+\lambda+\frac{\lambda^2}{3}\Bigr).
+  \label{eq:ch-Zp-derivation}
+\end{equation}
+
+The coefficient $Z_w$ is the force in the regular vortical flow $D\,\curl\curl(\be\mathcal I_f)$, whose amplitudes at $r=1$
+are, by \eqref{eq:ch-amp-vort} and \eqref{eq:ch-bessel-derivs},
+$\mathcal U_{\rm inc}=2D(\sinh\lambda-\lambda\cosh\lambda)$ and
+$\mathcal V_{\rm inc}=D[(\lambda^2+1)\sinh\lambda-\lambda\cosh\lambda]$. No slip, $\mathcal U_{\rm inc}+2B+2C(1+\lambda)e^{-\lambda}=0$
+and $\mathcal V_{\rm inc}+B+C(1+\lambda+\lambda^2)e^{-\lambda}=0$, gives, with $w_0=-\tfrac23\lambda^3D$,
+\begin{equation}
+  B=-\frac{3e^{\lambda}}{2\lambda^2}\,w_0,\qquad C=\frac{3e^{\lambda}\sinh\lambda}{2\lambda^3}\,w_0 .
+  \label{eq:ch-BC-vortical}
+\end{equation}
+The vortical incident flow carries no pressure, so the pressure comes from the scattered potential dipole alone. Evaluating
+the tractions \eqref{eq:ch-tractions} of the total field at $r=1$ and inserting them in \eqref{eq:ch-force-amplitudes}, all
+hyperbolic terms combine and the force reduces to $F=6\pi e^{\lambda}w_0$, that is $Z_w=6\pi e^\lambda$. The algebra was
+checked with a computer-algebra system. The same results follow from the unsteady Faxén theorem of Mazur and
+Bedeaux~\cite{mazur1974generalization}, which expresses the force through the surface and volume averages of the incident
+flow over the sphere.
+
+\subsection{Interface system in Fourier space}\label{app:ch-interface}
+For a plane mode proportional to $e^{i\bk\cdot\bx_\parallel+sz}$ with vertical exponent $s$, velocity amplitude
+$\hat\bu=(\hat u_x,\hat u_y,\hat u_z)$ and pressure amplitude $\hat p$, the stress components on $z=0$ in a medium of
+dimensionless viscosity $\mu_j$ are
+\begin{equation}
+  \hat\sigma_{xz}=\mu_j\left(s\hat u_x+ik_x\hat u_z\right),\qquad
+  \hat\sigma_{yz}=\mu_j\left(s\hat u_y+ik_y\hat u_z\right),\qquad
+  \hat\sigma_{zz}=-\hat p+2\mu_js\hat u_z .
+  \label{eq:ch-fourier-stress}
+\end{equation}
+The potential mode has $\hat\bu=(ik_x,ik_y,s)$ and $\hat p=c_j$, with $s=-k$ (reflected) or $s=k$ (transmitted). The
+poloidal mode has $\hat\bu=(ik_xs,ik_ys,k^2)$ and the toroidal mode $\hat\bu=(ik_y,-ik_x,0)$, both with $\hat p=0$ and with
+$s=-q$ (reflected) or $s=q_p$ (transmitted). One checks directly that each is divergence-free, $ik_x\hat u_x+ik_y\hat
+u_y+s\hat u_z=0$. With superscripts inc, $R$ and $T$ for the incident, reflected and transmitted parts, the six conditions
+\eqref{eq:ch-bc-plane} at $z=0$ are
+\begin{align}
+  &\hat\bu^{R}-\hat\bu^{T}=-\hat\bu^{\rm inc}\quad(3\ \text{rows}),\qquad
+  \hat\sigma^{R}_{zz}-\hat\sigma^{T}_{zz}=-\hat\sigma^{\rm inc}_{zz},\nonumber\\
+  &\hat\sigma^{T}_{\tau z}-\hat\sigma^{R}_{\tau z}-\beta_p\alpha_p\hat u^{R}_\tau
+   =\hat\sigma^{\rm inc}_{\tau z}+\beta_p\alpha_p\hat u^{\rm inc}_\tau\quad(\tau=x,y).
+  \label{eq:ch-interface-rows}
+\end{align}
+Before solving, the columns of $\mathsf A$ are normalised to unit Euclidean norm, because the mode vectors become nearly
+parallel as $k\to0$. In the rigid-wall limit the system reduces to the three no-slip rows $\hat\bu^R=-\hat\bu^{\rm inc}$.
+
+\subsection{High-frequency limits}\label{app:ch-transparency}
+For the image added mass \eqref{eq:ch-inviscid}, let $\Wo\to\infty$ at fixed $h$ near a rigid wall. By
+\eqref{eq:ch-rigid-closed}, $B\to\tfrac12$ and $Z_p\to2\pi\lambda^2$, while the vortical fields are confined to Stokes
+layers and contribute $O(e^{-|\lambda|h})$ at the centre. No penetration on $z=0$ is satisfied by a mirror dipole at
+$-h\be_z$, which must cancel the normal velocity of the source on the plane: it has the opposite sign for $\be=\be_z$ and the
+same sign for $\be=\be_x$. At the distance $2h$ the image induces $U_p=-B/(4h^3)$ for $\be=\be_z$, from the on-axis value
+$2/(2h)^3$ of the dipole field, and $U_p=-B/(8h^3)$ for $\be=\be_x$, from the transverse value $-1/(2h)^3$. With
+$F_{\rm int}=Z_pU_p$ and $\lambda^2=-i\Wo^2$, $\operatorname{Im}\hat F_{\rm int}=\pi\Wo^2/(4h^3)$ and $\pi\Wo^2/(8h^3)$,
+and \cref{eq:ch-observables} gives \eqref{eq:ch-inviscid}.
+
+For the transparency law, let $\mu_p=\mu$, $\beta_p=0$ and $\Wo\gg\alpha_p\gg1$. The reflected vorticity is again
+exponentially small at the centre, so $F_{\rm int}\approx Z_pU_p$ with $U_p$ produced by the reflected potential mode. For
+$k=O(h^{-1})\ll\Wo$ the viscous stresses of the potential modes are smaller than their pressures by $O(k/\Wo^2)$, so the
+normal-velocity and normal-stress conditions reduce to $1-R_\Phi=T_\Phi$ and $c_1(1+R_\Phi)=c_3T_\Phi$, which give
+\eqref{eq:ch-RPhi}. Because $R_\Phi$ does not depend on $k$ at this order, the image is the rigid-wall image multiplied
+by $R_\Phi$, and $U_p=-R_\Phi B\mathcal G/h^3$ with the geometric factor $\mathcal G=\tfrac14$ (normal) or $\tfrac18$
+(parallel) found above. Expanding \eqref{eq:ch-rigid-closed} for large $|\lambda|$ gives
+$Z_pB=\pi\lambda^2(1+6/\lambda+15/\lambda^2+\dots)$, and with $\lambda=e^{-i\pi/4}\Wo$,
+\begin{equation}
+  Z_pB=-i\pi\Wo^2\Bigl[1+\frac{3\sqrt2(1+i)}{\Wo}+O(\Wo^{-2})\Bigr].
+  \label{eq:ch-ZpB}
+\end{equation}
+Write $R_\Phi=i\Gamma_1+\Gamma_2$ with $\Gamma_1=\alpha_p^2/(2\Wo^2)$ and $\Gamma_2=\alpha_p^4/(4\Wo^4)$, and
+$\eta=3\sqrt2/\Wo$. Then
+\begin{equation}
+  F_{\rm int}=-\frac{\mathcal G}{h^3}R_\Phi Z_pB=\frac{i\pi\Wo^2\mathcal G}{h^3}(i\Gamma_1+\Gamma_2)(1+\eta+i\eta)+\dots,
+  \qquad
+  \operatorname{Im}F_{\rm int}=\frac{\pi\Wo^2\mathcal G}{h^3}\bigl[\Gamma_2(1+\eta)-\Gamma_1\eta\bigr].
+  \label{eq:ch-Fint-asym}
+\end{equation}
+The positive term $\Gamma_2$ is the inviscid image weakened by the factor $\alpha_p^4/(4\Wo^4)$; the negative term
+$\Gamma_1\eta$ couples the Darcy part $\Gamma_1$ of the reflection with the boundary-layer phase $\eta$ of the particle
+response. At leading order they balance when $\Gamma_2=\Gamma_1\eta$, that is
+$\alpha_p^4/(4\Wo^4)=3\sqrt2\,\alpha_p^2/(2\Wo^3)$, which gives $\Wo=\alpha_p^2/(6\sqrt2)$, the law \eqref{eq:ch-transparency}.
+Since $\mathcal G/h^3$ multiplies both terms, the crossover is independent of the gap and of the direction of oscillation
+at this order; the omitted terms change it by relative amounts $O(\alpha_p^{-2})$ and $O(\Wo^{-1})$. The real part,
+$\operatorname{Re}F_{\rm int}\approx-(\pi\Wo^2\mathcal G/h^3)\Gamma_1$, is the Darcy damping of the image. The steps were
+checked symbolically and against the full interface system.

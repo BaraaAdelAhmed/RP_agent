@@ -1,0 +1,188 @@
+\section{Mathematical method}\label{sec:ch-method}
+
+The problem of this chapter couples a sphere to a plane, and neither boundary can be described in the natural coordinates of
+the other. The way out is an idea that treats each boundary in its own coordinates. It needs a small set of
+mathematical tools, and the reader meets each of them first on two classical problems that can be checked by hand, before
+\cref{sec:ch-analysis} applies them to the full problem.
+
+\subsection{The idea of the method and its history}\label{sec:ch-method-idea}
+The method treats each boundary in the coordinates in which it is simple. Around the sphere, the flow is expanded in
+spherical harmonics, the angular functions that separate the governing equations in spherical coordinates; near the plane,
+the flow is expanded in horizontal Fourier modes, plane waves $e^{i\bk\cdot\bx_\parallel}$ along the interface that
+separate the equations in Cartesian coordinates. The two descriptions are linked by translating the flow created by the
+sphere into Fourier modes, reflecting each mode at the plane, and translating the reflected modes back into the spherical
+description at the particle. Repeating the exchange gives a series of reflections, and summing that series gives the
+solution.
+
+The method has a long history. The idea of reflecting the flow of a particle at a wall and letting the reflected flow act
+back on the particle is Faxén's method of successive reflections~\cite{faxen1922der}, set out systematically in the
+monograph of Happel and Brenner~\cite{happel1983low}; for unsteady Stokes flow it was formulated by Simha, Mo and
+Morrison~\cite{simha2018unsteady}, who showed that the reflected flow can be computed from the Green's function of the
+wall. For walls with structure, such as porous layers, the Green's function itself is built most conveniently with
+horizontal Fourier or Hankel transforms, as in the Brinkman Green's functions of Daddi-Moussa-Ider and
+co-workers~\cite{daddimoussaider2023axisymmetric,daddimoussaider2026asymptotic} and in Sherwood's analysis of an oscillating
+porous wall~\cite{sherwood2020unsteady}. The step that makes the method efficient for a sphere is the observation, due in
+essence to Faxén and generalised to unsteady flow by Mazur and Bedeaux~\cite{mazur1974generalization}, that the net force
+on a sphere depends on the surrounding flow only through a few of its moments at the centre. Truncating the exchange at
+those moments, while keeping all orders of reflection, gives a closed $2\times2$ problem. The price is that higher moments,
+which matter only when the particle almost touches the wall, are neglected; the method is therefore accurate for gaps
+comparable to the particle radius or larger and is not a lubrication theory.
+
+\subsection{Mathematical ingredients}\label{sec:ch-ingredients}
+The first ingredient is complex notation for time-harmonic motion. When every quantity oscillates at the angular frequency
+$\omega$, the velocity can be written as $\bu(\bx,t)=\operatorname{Re}[\hat\bu(\bx)e^{-i\omega t}]$, where $\bx$ is the
+position, $t$ time, $i=\sqrt{-1}$ the imaginary unit, $\operatorname{Re}$ the real part and $\hat\bu$ a complex amplitude
+that contains both the magnitude and the phase of the oscillation. A time derivative then becomes a multiplication,
+$\partial_t\to-i\omega$, so that differential equations in time become algebraic. The time average of the product of two
+such quantities is $\tfrac12\operatorname{Re}(\hat a\bar{\hat b})$, where the bar denotes the complex conjugate; the mean
+power delivered to the fluid by a force $\hat F$ acting on a velocity $\hat U$ is therefore $\tfrac12\operatorname{Re}(-\hat
+F\bar{\hat U})$. From here on the hats are dropped and the same symbol denotes a field and its complex amplitude
+(\cref{app:ch-complex} lists the rules used).
+
+The second ingredient is the unsteady Stokes equation. For an incompressible fluid of density $\rho$ and dynamic viscosity
+$\mu$, the Navier--Stokes equations with the convective term $\rho(\bu\cdot\nabla)\bu$ removed become, in complex notation,
+\begin{equation}
+  -i\omega\rho\,\bu=-\nabla p+\mu\nabla^2\bu,\qquad\nabla\cdot\bu=0,
+  \label{eq:ch-unsteady-stokes}
+\end{equation}
+where $p$ is the pressure. Dropping the convective term is justified when the displacement amplitude $|U|/\omega$ of a body
+of size $b$ satisfies $|U|/(\omega b)\ll1$, because the ratio of convective to local acceleration is of that order. Taking the
+curl of \cref{eq:ch-unsteady-stokes} removes the pressure and gives $(\nabla^2-\lambda^2)\bm\Omega=\bm0$ for the vorticity
+$\bm\Omega=\curl\bu$, with
+\begin{equation}
+  \lambda^2=-\frac{i\omega\rho}{\mu},\qquad\lambda=e^{-i\pi/4}\sqrt{\frac{\rho\omega}{\mu}}=\frac{1-i}{\delta_v},\qquad
+  \delta_v=\sqrt{\frac{2\mu}{\rho\omega}},
+  \label{eq:ch-lambda}
+\end{equation}
+choosing the root with positive real part so that disturbances decay away from their source. The modified Helmholtz
+equation $(\nabla^2-\lambda^2)\bm\Omega=\bm0$ says that vorticity spreads by diffusion but decays over the complex length
+$1/\lambda$, whose real part sets the viscous penetration depth $\delta_v$. In a porous medium of permeability $k$ and
+effective viscosity $\mu_{\rm eff}$, the Brinkman model adds the Darcy drag $-(\mu/k)\bu$ to the right-hand side of
+\cref{eq:ch-unsteady-stokes} and replaces $\mu$ by $\mu_{\rm eff}$ in the viscous term; the vorticity then obeys the same
+equation with $\lambda^2=(\mu/k-i\omega\rho)/\mu_{\rm eff}$, so that the Darcy drag and the inertia screen vorticity
+together.
+
+The third ingredient is the potential--vortical decomposition. Because the divergence of \cref{eq:ch-unsteady-stokes} gives
+$\nabla^2p=0$, the pressure is a harmonic function, and one can write $p=i\omega\rho\Phi$ with $\nabla^2\Phi=0$. The
+velocity $\nabla\Phi$ then satisfies \cref{eq:ch-unsteady-stokes} by itself, since $\nabla^2\nabla\Phi=\bm0$ and
+$-i\omega\rho\nabla\Phi=-\nabla(i\omega\rho\Phi)$. The remainder $\bm w=\bu-\nabla\Phi$ is divergence-free and satisfies
+$(\nabla^2-\lambda^2)\bm w=\bm0$ with no pressure. Every unsteady Stokes flow is therefore the sum of an irrotational part,
+which carries the pressure and is the same as in an ideal fluid, and a vortical part, which carries no pressure and decays
+over $1/\lambda$. This split is what makes the problem tractable: the two parts satisfy simpler equations, and the
+interfaces couple them only through boundary conditions.
+
+The fourth ingredient is separation of variables in spherical coordinates $(r,\theta,\varphi)$, with radius $r$, polar
+angle $\theta$ and azimuth $\varphi$. Harmonic functions are sums of $r^lY_l^m$ and $r^{-l-1}Y_l^m$, where $Y_l^m$ are the
+spherical harmonics of degree $l$; the first family is regular at the origin and the second decays at infinity.
+Solutions of the scalar modified Helmholtz equation $(\nabla^2-\lambda^2)g=0$ are sums of $i_l(\lambda r)Y_l^m$ and
+$k_l(\lambda r)Y_l^m$, where $i_l$ and $k_l$ are the modified spherical Bessel functions, regular at the origin and decaying
+at infinity respectively. For $l=0$ these are elementary,
+\begin{equation}
+  \mathcal I(r)=\frac{\sinh\lambda r}{r},\qquad \mathcal K(r)=\frac{e^{-\lambda r}}{r},
+  \label{eq:ch-kernels}
+\end{equation}
+and their derivatives, listed in \cref{app:ch-bessel}, are all that the chapter needs. Vector fields along a fixed unit
+vector $\be$ that are solenoidal and solve the vector modified Helmholtz equation can be generated from a scalar solution $g$
+by the double curl, $\curl\curl(\be g)=\nabla(\be\cdot\nabla g)-\lambda^2\be g$, which follows from the identity
+$\curl\curl\bm A=\nabla(\nabla\cdot\bm A)-\nabla^2\bm A$ and $\nabla^2g=\lambda^2g$. With $\cos\theta=\be\cdot\bx/r$, its
+radial and polar components are
+\begin{equation}
+  u_r=\left(g''-\lambda^2g\right)\cos\theta,\qquad u_\theta=\left(\lambda^2g-\frac{g'}{r}\right)\sin\theta,
+  \label{eq:ch-vort-radial}
+\end{equation}
+where primes denote derivatives with respect to $r$. These are the $l=1$ (dipolar) fields, the only ones that exert a net
+force on a sphere, as explained in \cref{sec:ch-an-particle}.
+
+The fifth ingredient is the two-dimensional Fourier transform along a plane $z=$ constant, $f(\bx)=\int\hat f(\bk,z)
+e^{i\bk\cdot\bx_\parallel}\,\dd^2k/(2\pi)^2$, where $\bx_\parallel=(x,y)$ is the horizontal position, $\bk$ the horizontal
+wavevector and $k=|\bk|$. It turns horizontal derivatives into multiplications by $i\bk$, so that the governing equations
+become ordinary differential equations in $z$ whose solutions are exponentials $e^{\pm kz}$ (harmonic functions) and
+$e^{\pm qz}$ with $q=\sqrt{k^2+\lambda^2}$ (vortical functions). The link between the two expansions is the Weyl-type
+identity
+\begin{equation}
+  \frac{e^{-\lambda r}}{r}=\int\frac{2\pi}{q}\,e^{-q|z-h|}\,e^{i\bk\cdot\bx_\parallel}\frac{\dd^2k}{(2\pi)^2},\qquad
+  r=\sqrt{|\bx_\parallel|^2+(z-h)^2},
+  \label{eq:ch-weyl}
+\end{equation}
+which expands a spherical wave centred at height $h$ into plane waves; for $\lambda=0$ it reduces to the familiar
+expansion of $1/r$. Its derivation is given in \cref{app:ch-weyl}.
+
+The last ingredient is the method of reflections written as a linear-algebra problem. If the particle's response to an
+incident flow is a linear map $\mathsf S$ and the wall's reflection of the particle's flow is a linear map $\mathsf M$,
+the flows exchanged between them form the series $\bm s+\mathsf S\mathsf M\bm s+(\mathsf S\mathsf M)^2\bm s+\dots$, whose sum
+is $(\mathsf I-\mathsf S\mathsf M)^{-1}\bm s$ when the spectral radius of $\mathsf S\mathsf M$ is below one (the Neumann
+series, \cref{app:ch-neumann}). Solving the small linear system is then equivalent to summing infinitely many reflections.
+
+\subsection{Warm-up problems}\label{sec:ch-warmup}
+Two classical problems show these tools at work in their simplest setting.
+
+The first is Stokes' second problem: an infinite plate at $y=0$ oscillates in its own plane with velocity
+$\operatorname{Re}[Ue^{-i\omega t}]\be_x$ beneath a fluid filling $y>0$. By symmetry under translations along the plate,
+the velocity is $u(y)\be_x$ and the pressure is uniform, so \cref{eq:ch-unsteady-stokes} reduces to $u''=\lambda^2u$. The
+solution that equals $U$ at the plate and stays bounded far from it is
+\begin{equation}
+  u(y)=Ue^{-\lambda y}=Ue^{-y/\delta_v}e^{iy/\delta_v},\qquad
+  \operatorname{Re}[u\,e^{-i\omega t}]=Ue^{-y/\delta_v}\cos\!\left(\omega t-\frac{y}{\delta_v}\right),
+  \label{eq:ch-stokes2}
+\end{equation}
+taking $U$ real: a shear wave that travels away from the plate and decays over $\delta_v$. The shear stress that the fluid
+exerts on the plate per unit area is $\mu u'(0)=-\mu\lambda U=-(\mu/\delta_v)U+i(\mu/\delta_v)U$. The first term is a
+damping with coefficient $\mu/\delta_v$; the second is in phase with the acceleration $-i\omega U$ and corresponds to an
+added mass per unit area $\mu/(\omega\delta_v)=\rho\delta_v/2$. The oscillating plate thus carries with it half of the
+fluid in its Stokes layer. This is the planar version of the memory force: its magnitude grows as $\omega^{1/2}$, between
+the steady viscous drag and the inertial added mass, and it disappears if a second wall closer than $\delta_v$ stops the
+shear wave.
+
+The second warm-up is a rigid sphere of radius $b$ oscillating with velocity $U\be$ in an unbounded fluid. Lengths are
+scaled by $b$ and velocities by $U$, and $\lambda$ now stands for $\lambda b$. By the potential--vortical decomposition, and
+because the boundary condition $\bu=\be$ on $r=1$ has only an $l=1$ angular dependence ($u_r=\cos\theta$,
+$u_\theta=-\sin\theta$), the flow is the sum of the decaying potential dipole and the decaying vortical dipole,
+\begin{equation}
+  \bu=B\,\nabla\!\left(\be\cdot\nabla\frac1r\right)+C\,\curl\curl\!\left(\be\,\mathcal K\right),
+  \label{eq:ch-warmup-field}
+\end{equation}
+with constants $B$ and $C$ to be found. The potential dipole has $u_r=2B\cos\theta/r^3$ and $u_\theta=B\sin\theta/r^3$;
+the vortical dipole follows from \cref{eq:ch-vort-radial} with $g=\mathcal K$, for which at $r=1$
+$\mathcal K=e^{-\lambda}$, $\mathcal K'=-(1+\lambda)e^{-\lambda}$ and $\mathcal K''=(2+2\lambda+\lambda^2)e^{-\lambda}$.
+The no-slip conditions $u_r=\cos\theta$ and $u_\theta=-\sin\theta$ at $r=1$ give two linear equations,
+\begin{equation}
+  2B+2C(1+\lambda)e^{-\lambda}=1,\qquad B+C(1+\lambda+\lambda^2)e^{-\lambda}=-1 .
+  \label{eq:ch-warmup-bcs}
+\end{equation}
+Subtracting half the first from the second gives $C\lambda^2e^{-\lambda}=-\tfrac32$, so that
+\begin{equation}
+  C=-\frac{3e^{\lambda}}{2\lambda^2},\qquad B=\frac12-C(1+\lambda)e^{-\lambda}=\frac{3+3\lambda+\lambda^2}{2\lambda^2}.
+  \label{eq:ch-warmup-BC}
+\end{equation}
+The force follows from the surface traction. The pressure comes from the potential part only, $p=i\Wo^2\Phi$ in units of
+$\mu U/b$ with $\Phi=-B\cos\theta/r^2$ and $i\Wo^2=-\lambda^2$; writing $u_r=\mathcal U(r)\cos\theta$,
+$u_\theta=\mathcal V(r)\sin\theta$ and $p=\mathcal P(r)\cos\theta$, the normal and tangential traction amplitudes are
+$\mathcal S_{rr}=-\mathcal P+2\mathcal U'$ and $\mathcal S_{r\theta}=\mathcal V'-\mathcal V/r-\mathcal U/r$, which at $r=1$
+evaluate to
+\begin{equation}
+  \mathcal S_{rr}(1)=-\tfrac12\left(\lambda^2+3\lambda+3\right),\qquad \mathcal S_{r\theta}(1)=\tfrac32\left(1+\lambda\right).
+  \label{eq:ch-warmup-tractions}
+\end{equation}
+Projecting the traction $\mathcal S_{rr}\cos\theta\,\be_r+\mathcal S_{r\theta}\sin\theta\,\be_\theta$ onto
+$\be=\cos\theta\,\be_r-\sin\theta\,\be_\theta$ and integrating over the unit sphere, with
+$\int\cos^2\theta\,\dd S=4\pi/3$ and $\int\sin^2\theta\,\dd S=8\pi/3$, gives the force in units of $\mu bU$,
+\begin{equation}
+  F=\frac{4\pi}{3}\left[\mathcal S_{rr}(1)-2\mathcal S_{r\theta}(1)\right]=-6\pi\left(1+\lambda+\frac{\lambda^2}{9}\right).
+  \label{eq:ch-warmup-force}
+\end{equation}
+Each term has a meaning. The constant $1$ is Stokes' steady drag $-6\pi\mu bU$. The term $\lambda^2/9=-i\Wo^2/9$ gives
+$F=i\omega(\tfrac23\pi\rho b^3)U$, an added mass of half the displaced fluid, as in an ideal fluid. The term
+$\lambda=(1-i)\Wo/\sqrt2$ contributes both damping and added mass in equal parts and grows as $\omega^{1/2}$: it is the
+Basset memory force in the frequency domain, the spherical counterpart of the Stokes-layer result of the first warm-up.
+\Cref{eq:ch-warmup-force} is the classical result of Stokes and Basset~\cite{basset1888iii,happel1983low}; it will be the
+unbounded force $F_\infty$ of every impermeable particle in this chapter, and it is reproduced by the solver to machine
+precision (\cref{tab:validation}).
+
+\subsection{Implementation of the method}\label{sec:ch-method-impl}
+The full problem uses the same steps. The particle problem becomes a $6\times6$ linear system for the amplitudes of the
+dipolar fields inside and outside a permeable shell, solved once per frequency. The reflection at the porous layer becomes,
+for each Fourier wavevector, a $6\times6$ linear system for the amplitudes of three reflected and three transmitted plane
+modes, whose results are integrated over wavevectors by Gauss--Legendre quadrature into a $2\times2$ reflection matrix.
+The two are combined in a $2\times2$ system that sums all reflections. Everything is linear algebra with explicit
+coefficients, which is why a full frequency sweep takes seconds; \cref{sec:ch-analysis} gives the details and
+\cref{app:ch-numerics} the numerical parameters.

@@ -1,0 +1,254 @@
+\section{Formulation}\label{sec:ch-formulation}
+
+Before any solution can be attempted, the physical situation has to be turned into a well-posed mathematical problem:
+which regions contain which media, which equations hold in each, what happens at every boundary, and which combinations of
+parameters actually control the result. The problem is built here step by step, ending with the complete
+dimensionless boundary-value problem solved in \cref{sec:ch-analysis}.
+
+\subsection{Physical configuration}\label{sec:ch-config}
+A spherical particle of outer radius $b$ is immersed in an incompressible Newtonian liquid of density $\rho$ and dynamic
+viscosity $\mu$ above a flat porous layer (\cref{fig:schematic}). The particle has an impermeable core of radius $a=\kappa b$,
+where the core ratio $0\le\kappa\le1$ ranges from a homogeneous porous sphere ($\kappa=0$) to an impermeable sphere
+($\kappa=1$), surrounded by a porous shell of Darcy permeability $k_s$ and Brinkman effective viscosity $\mu_s$. The layer
+fills the lower half-space; it is a porous medium of permeability $k_p$ and effective viscosity $\mu_p$, saturated with the
+same liquid, and represents a mucus layer or a glycocalyx thick enough to be treated as semi-infinite. The particle centre
+lies at height $h>b$ above the layer surface, leaving the gap $h-b$, whose ratio to the radius is the dimensionless
+clearance $\varepsilon=(h-b)/b$. The particle oscillates without rotating, with velocity $\operatorname{Re}[U\be
+e^{-i\omega t}]$, either normal to the layer ($\be=\be_z$) or parallel to it ($\be=\be_x$).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.6\linewidth]{figures/fig1_schematic.pdf}
+  \caption{The configuration studied in this chapter. A core--shell particle (impermeable core of radius $a=\kappa b$,
+  porous shell of outer radius $b$, permeability $k_s$ and effective viscosity $\mu_s$) oscillates with velocity
+  $U\be\,e^{-i\omega t}$, normal ($\be=\be_z$) or parallel ($\be=\be_x$) to a porous layer of permeability $k_p$ and
+  effective viscosity $\mu_p$. Its centre lies at height $h$ above the layer surface $z=0$, leaving the gap
+  $\varepsilon b=h-b$.}
+  \label{fig:schematic}
+\end{figure}
+
+\subsection{Coordinate systems}\label{sec:ch-coords}
+Three coordinate systems are used, each because it matches one symmetry of the problem (\cref{fig:ch-coords}). The first
+is a Cartesian system $(x,y,z)$ with unit vectors $(\be_x,\be_y,\be_z)$ and origin $O$ on the layer surface directly below the
+particle centre. The origin is placed on the surface so that the layer is simply $z<0$ and the interface conditions are
+imposed at $z=0$; placing it below the centre makes the particle centre $\bx_0=h\be_z$ and makes normal oscillation
+axisymmetric about the $z$ axis. The second is a spherical system $(r,\theta,\varphi)$ centred at the particle centre, in
+which the particle surfaces are $r=a$ and $r=b$. Its polar axis is taken along the direction of oscillation $\be$, so that
+the boundary data on the particle depend on $\theta$ only through $\cos\theta$ and $\sin\theta$. With $\be=\be_z$ the
+relations to the Cartesian system are
+\begin{equation}
+  x=r\sin\theta\cos\varphi,\qquad y=r\sin\theta\sin\varphi,\qquad z=h+r\cos\theta,
+  \label{eq:ch-sph}
+\end{equation}
+and the spherical unit vectors are
+\begin{equation}
+  \be_r=\sin\theta\cos\varphi\,\be_x+\sin\theta\sin\varphi\,\be_y+\cos\theta\,\be_z,\qquad
+  \be_\theta=\cos\theta\cos\varphi\,\be_x+\cos\theta\sin\varphi\,\be_y-\sin\theta\,\be_z,
+  \label{eq:ch-unitvectors}
+\end{equation}
+with $\be_\varphi=-\sin\varphi\,\be_x+\cos\varphi\,\be_y$; for parallel oscillation the same formulas hold with the roles of
+$\be_x$ and $\be_z$ exchanged in the definition of the polar axis. Inverting \cref{eq:ch-unitvectors} at fixed $\varphi$
+gives the relation used to project forces, $\be=\cos\theta\,\be_r-\sin\theta\,\be_\theta$. The third system describes the
+layer: horizontal Fourier wavevectors $\bk=(k\cos\psi,k\sin\psi)$ with magnitude $k$ and direction $\psi$, conjugate to
+$\bx_\parallel=(x,y)$. It is chosen because the layer is invariant under horizontal translations, so that each Fourier mode
+is reflected independently of the others.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.62\linewidth]{figs/fig_coordinates.pdf}
+  \caption{Coordinate systems. The Cartesian system $(x,z)$, with origin $O$ on the layer surface below the particle,
+  describes the layer $z<0$; the spherical system $(r,\theta)$ centred at the particle centre $\bx_0=h\be_z$, with polar
+  axis along the direction of oscillation $\be$, describes the particle; the unit vectors $\be_r$ and $\be_\theta$ at a
+  point on the particle surface are shown with their relation $\be=\cos\theta\,\be_r-\sin\theta\,\be_\theta$. Horizontal
+  Fourier modes $e^{i\bk\cdot\bx_\parallel}$ travel along the interface.}
+  \label{fig:ch-coords}
+\end{figure}
+
+\subsection{Governing equations}\label{sec:ch-governing}
+The governing equations follow from conservation of mass and momentum. Mass conservation for an incompressible liquid,
+in every region, is $\nabla\cdot\bu=0$. Momentum conservation for a Newtonian liquid is the Navier--Stokes equation; the
+four assumptions below reduce it to the equations actually solved.
+
+The first assumption is a small oscillation amplitude. If the displacement amplitude $|U|/\omega$ is small compared with
+$b$ and with the gap, the convective acceleration $(\bu\cdot\nabla)\bu$ is smaller than the local acceleration
+$\partial_t\bu$ by the factor $|U|/(\omega b)$, the boundary conditions can be applied at the mean position of the particle,
+and the problem becomes linear and time-harmonic. For a colloidal probe driven by thermal noise, displacement amplitudes
+are of the order of nanometres~\cite{butt2005force}, so $|U|/(\omega b)\sim10^{-4}$ for $b=10\,\mu$m. The second assumption
+is pure translation: the particle is driven along $\be$ without rotating, as for a probe glued to a cantilever; for a particle free to rotate, translation parallel to a wall induces a torque
+whose far-field coupling coefficient is of order $(b/h)^4$, as found by Goldman, Cox and Brenner in the steady
+limit~\cite{goldman1967slow}, beyond the order $(b/h)^3$ to which the method of \cref{sec:ch-analysis} is exact. The third assumption is rigid porous matrices: the solid fibres of the shell move with the particle and
+those of the layer are at rest, so that the porous regions are permeable but not elastic; the deformation of an elastic
+wall, studied by Batalha et al.~\cite{batalha2026elasto}, is a different effect. The fourth assumption is the Brinkman
+description of the porous regions, with Darcy drag proportional to the velocity relative to the local matrix; it is the
+model used for the glycocalyx by Sugihara-Seki et al.~\cite{sugiharaseki2008flow} and for porous particles by Ollila et
+al.~\cite{ollila2012hydrodynamic}. A fifth assumption, that the layer is a half-space, holds when its thickness exceeds both
+its Brinkman screening length and $h$.
+
+With these assumptions the complex amplitudes $\bu^{(j)}$ and $p^{(j)}$ of velocity and pressure in the clear fluid
+($j=1$), the shell ($j=2$) and the layer ($j=3$) satisfy
+\begin{subequations}\label{eq:ch-governing}
+\begin{align}
+  -i\omega\rho\,\bu^{(1)}&=-\nabla p^{(1)}+\mu\nabla^2\bu^{(1)},\\
+  -i\omega\rho\,\bu^{(2)}&=-\nabla p^{(2)}+\mu_s\nabla^2\bu^{(2)}-\frac{\mu}{k_s}\left(\bu^{(2)}-U\be\right),\\
+  -i\omega\rho\,\bu^{(3)}&=-\nabla p^{(3)}+\mu_p\nabla^2\bu^{(3)}-\frac{\mu}{k_p}\,\bu^{(3)},
+\end{align}
+\end{subequations}
+together with $\nabla\cdot\bu^{(j)}=0$. The left-hand sides are the fluid inertia, the pressure gradients drive the flow,
+the Laplacians are viscous diffusion of momentum, and the last terms are the Darcy drag of the fibres, relative to the
+moving matrix in the shell. The stress tensor in region $j$ is $\bsig^{(j)}=-p^{(j)}\bI+\mu_j(\nabla\bu^{(j)}+
+\nabla\bu^{(j)\mathsf T})$, with $\bI$ the identity tensor, $\mathsf T$ the transpose and $\mu_1=\mu$, $\mu_2=\mu_s$,
+$\mu_3=\mu_p$. Taking the curl of each equation shows that the vorticity in region $j$ decays over the complex length
+$1/\lambda_j$, with
+\begin{equation}
+  \lambda_f^2=-\frac{i\omega\rho}{\mu},\qquad
+  \lambda_s^2=\frac{\mu/k_s-i\omega\rho}{\mu_s},\qquad
+  \lambda_p^2=\frac{\mu/k_p-i\omega\rho}{\mu_p},\qquad\operatorname{Re}\lambda_j>0 .
+  \label{eq:ch-lambdas}
+\end{equation}
+
+\subsection{Boundary and interface conditions}\label{sec:ch-bcs}
+Each surface brings its own condition, with its own physics and history. On the core surface $r=a$, written with the
+outward normal $\bn$ and the tangential projector $\bm\Pi=\bI-\bn\bn$, the liquid cannot enter the core but may slip along
+it,
+\begin{equation}
+  \left(\bu^{(2)}-U\be\right)\cdot\bn=0,\qquad
+  \bm\Pi\cdot\left(\bu^{(2)}-U\be\right)=\frac{\ell_c}{\mu_s}\,\bm\Pi\cdot\bsig^{(2)}\cdot\bn .
+  \label{eq:ch-bc-core}
+\end{equation}
+The second condition is the Navier slip condition, proposed by Navier in 1823 for liquids at solid walls: the slip
+velocity is proportional to the shear stress, with a slip length $\ell_c$ that is the distance below the surface at which a
+linear velocity profile would vanish. It models a hydrophobic core, and it reduces to no slip when $\ell_c=0$.
+
+On the shell surface $r=b$ the velocity and the normal stress are continuous, and the tangential stress jumps,
+\begin{equation}
+  \bu^{(1)}=\bu^{(2)},\qquad \bn\cdot\bsig^{(1)}\cdot\bn=\bn\cdot\bsig^{(2)}\cdot\bn,\qquad
+  \bm\Pi\cdot\left(\bsig^{(2)}-\bsig^{(1)}\right)\cdot\bn=\frac{\beta_s\mu}{\sqrt{k_s}}\,\bm\Pi\cdot\left(\bu^{(1)}-U\be\right).
+  \label{eq:ch-bc-shell}
+\end{equation}
+The stress jump was derived by Ochoa-Tapia and Whitaker~\cite{ochoatapia1995momentum} by averaging the flow over the thin
+transition zone in which the porosity changes from that of the medium to one: the fibres in that zone exert a force on the
+liquid proportional to its velocity relative to the matrix, which appears as a jump in tangential stress with the
+dimensionless coefficient $\beta_s$. In their comparison with experiments~\cite{ochoatapia1995momentuma}, the fitted
+coefficient was of order one and could take either sign. For an impermeable particle ($\kappa=1$) the shell is absent and
+\cref{eq:ch-bc-shell} is replaced by no penetration and Navier slip of length $\ell_c$ at $r=b$, the slip sphere studied by
+Faltas et al.~\cite{faltas2021axisymmetric}.
+
+On the layer surface $z=0$ the same continuity conditions and a stress jump with coefficient $\beta_p$ apply,
+\begin{equation}
+  \bu^{(1)}=\bu^{(3)},\qquad \sigma^{(1)}_{zz}=\sigma^{(3)}_{zz},\qquad
+  \sigma^{(3)}_{\tau z}-\sigma^{(1)}_{\tau z}=\frac{\beta_p\mu}{\sqrt{k_p}}\,u^{(1)}_\tau\quad(\tau=x,y),
+  \label{eq:ch-bc-plane}
+\end{equation}
+and all disturbances decay far from the particle. The older Beavers--Joseph condition~\cite{beavers1967boundary}, a slip
+condition imposed on the clear fluid alone with the porous medium described by Darcy's law, and its simplification by
+Saffman~\cite{saffman1971boundary}, are recovered from \cref{eq:ch-bc-plane} for a Darcy-dominated layer; the stress-jump
+form is used here because it keeps the viscous term in the layer and therefore applies also when the oscillating flow
+penetrates it. Two limits check the formulation: as $k_p\to0$ the layer velocity vanishes and \cref{eq:ch-bc-plane} becomes
+no slip on a rigid wall, the configuration of Zhang et al.~\cite{zhang2023unsteady}; for $\mu_p=\mu$, $\beta_p=0$ and
+$k_p\to\infty$ the layer is indistinguishable from the liquid and the interface disappears.
+
+The sign of the stress-jump coefficients is restricted by energy. For the homogeneous problem ($U=0$), multiplying each
+momentum equation by the complex conjugate velocity and integrating over all regions shows that the sum of the viscous,
+Darcy and slip dissipation rates minus $\beta_s$ and $\beta_p$ times positive interface integrals vanishes
+(\cref{eq:ch-energy}, derived in \cref{app:ch-energy}). For $\beta_s,\beta_p\le0$ every term has the same sign, so the
+solution of the homogeneous problem is zero and the problem has at most one solution. A positive coefficient acts as an
+interfacial energy source; for $\beta_s=1$ a homogeneous porous particle with $\alpha_s\ge5$ even has negative steady
+dissipation. The chapter therefore restricts $\beta_s,\beta_p\le0.5$, a range in which the total damping was verified to be
+positive for every configuration reported.
+
+\subsection{Dimensional analysis}\label{sec:ch-dimanalysis}
+The force amplitude $F$ on the particle depends on the thirteen dimensional quantities $U$, $\omega$, $\rho$, $\mu$, $b$,
+$a$, $h$, $k_s$, $k_p$, $\mu_s$, $\mu_p$, $\ell_c$ and on the two dimensionless coefficients $\beta_s$ and $\beta_p$. These
+fourteen dimensional quantities (including $F$) involve the three base dimensions of mass, length and time, so the
+Buckingham-$\Pi$ theorem guarantees that the relation between them can be written in terms of $14-3=11$ independent
+dimensionless groups, in addition to $\beta_s$ and $\beta_p$. Choosing $b$, $\mu$ and $U$ as repeating variables, which
+together contain all three base dimensions, gives the dimensionless force $\hat F=F/(\mu bU)$ and the ten groups
+\begin{equation}
+  \begin{gathered}
+  \Wo=b\sqrt{\frac{\rho\omega}{\mu}},\quad \varepsilon=\frac{h-b}{b},\quad \kappa=\frac ab,\quad
+  \alpha_s=\frac{b}{\sqrt{k_s}},\quad \alpha_p=\frac{b}{\sqrt{k_p}},\\ \frac{\mu_s}{\mu},\quad\frac{\mu_p}{\mu},\quad
+  \hat\ell_c=\frac{\ell_c}{b},\quad \mathrm{Re}=\frac{\rho Ub}{\mu},
+  \end{gathered}
+  \label{eq:ch-groups}
+\end{equation}
+where the tenth is the amplitude ratio $|U|/(\omega b)=\mathrm{Re}/\Wo^2$, equivalent to the Reynolds number
+$\mathrm{Re}$. The linearisation of \cref{sec:ch-governing} removes the dependence on $\mathrm{Re}$: the equations are
+linear in $\bu$, so $F$ is proportional to $U$ and $\hat F$ depends only on the other nine groups and on $\beta_s$,
+$\beta_p$.
+
+The Womersley number is named after Womersley, who introduced it in 1955 for oscillatory blood flow in arteries; it is the
+ratio of the particle radius to the viscous penetration depth (up to a factor $\sqrt2$), or equivalently the square root of
+the ratio of unsteady inertia to viscous forces. The Darcy numbers $\alpha_s$ and $\alpha_p$ compare the particle radius
+with the Darcy screening lengths $\sqrt{k}$; large values mean nearly impermeable media. In these variables the screening
+parameters \eqref{eq:ch-lambdas} become
+\begin{equation}
+  \lambda_fb=e^{-i\pi/4}\Wo,\qquad (\lambda_sb)^2=\frac{\alpha_s^2-i\Wo^2}{\mu_s/\mu},\qquad
+  (\lambda_pb)^2=\frac{\alpha_p^2-i\Wo^2}{\mu_p/\mu},
+  \label{eq:ch-lambdas-nd}
+\end{equation}
+which shows the competition that runs through the whole chapter: in the layer, inertia overtakes the Darcy drag when
+$\Wo\gtrsim\alpha_p$, and in the shell when $\Wo\gtrsim\alpha_s$.
+
+\Cref{tab:ch-values} gives typical values. For a colloidal probe of radius $10\,\mu$m in water, $\Wo$ grows from $0.8$ at
+1\,kHz to $7.9$ at 100\,kHz; for a cell of radius $5\,\mu$m in an acoustofluidic device it is $12.5$ at 1\,MHz and $40$ at
+10\,MHz. The permeability of a biological layer is harder to pin down. Median pore sizes of 110--930\,nm have been measured
+in fresh cystic-fibrosis sputum~\cite{duncan2016microstructural}, with earlier estimates of 60--300\,nm~\cite{suk2009penetration};
+since the Darcy screening length of a fibrous gel is smaller than its mesh, these values bound $\sqrt{k_p}$ from above and
+give $\alpha_p\gtrsim10$--$100$ for a $10\,\mu$m probe. The glycocalyx is far denser: Sugihara-Seki et
+al.~\cite{sugiharaseki2008flow} describe it as fibres of 6\,nm radius at 8\,nm spacing, so $\sqrt{k_p}$ is of nanometre
+order and $\alpha_p$ exceeds $10^3$ for micrometre particles, which then see an almost rigid wall. The chapter uses
+$\alpha_p=3$--$100$ for mucus-like layers.
+
+\begin{table}[!htbp]
+\caption{Dimensionless groups, their meaning, typical values and the ranges used in this chapter (water:
+$\rho=10^3$\,kg\,m$^{-3}$, $\mu=10^{-3}$\,Pa\,s).}
+\label{tab:ch-values}
+\centering\small
+\begin{tabular}{p{0.12\linewidth}p{0.26\linewidth}p{0.34\linewidth}p{0.15\linewidth}}
+\toprule
+Group & Meaning & Typical values & This chapter\\
+\midrule
+$\Wo$ & particle size / penetration depth & AFM, $b=10\,\mu$m: $0.8$ (1\,kHz) to $7.9$ (100\,kHz); cell, $b=5\,\mu$m: $12.5$ (1\,MHz) to $40$ (10\,MHz)~\cite{butt2005force,bruus2012acoustofluidics} & $0.05$--$50$\\
+$\varepsilon$ & gap / radius & from contact to free space & $1$--$5$\\
+$\kappa$ & core / outer radius & cells, liposomes: $0.5$--$0.95$ & $0$--$1$\\
+$\alpha_s$ & radius / shell Darcy length & polymer and glycocalyx-like shells & $1$--$50$\\
+$\alpha_p$ & radius / layer Darcy length & mucus, $b=10\,\mu$m: $\gtrsim10$--$100$~\cite{duncan2016microstructural,suk2009penetration}; glycocalyx: $\gtrsim10^3$~\cite{sugiharaseki2008flow} & $3$--$100$\\
+$\beta_s,\beta_p$ & stress-jump coefficients & order one, either sign~\cite{ochoatapia1995momentuma} & $-0.5$--$0.5$\\
+$\hat\ell_c$ & slip length / radius & hydrophobic cores & $0$--$0.5$\\
+$\mu_s/\mu,\ \mu_p/\mu$ & Brinkman viscosity ratios & of order one & $1$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The dimensionless boundary-value problem}\label{sec:ch-bvp}
+With lengths scaled by $b$, velocities by $U$, stresses by $\mu U/b$ and forces by $\mu bU$, and with $\mu_s/\mu=\mu_p/\mu=1$
+unless stated, the problem solved in the rest of the chapter is: find $\bu^{(j)}$ and $p^{(j)}$ such that
+\begin{subequations}\label{eq:ch-bvp}
+\begin{align}
+  -i\Wo^2\bu^{(1)}&=-\nabla p^{(1)}+\nabla^2\bu^{(1)}, && z>0,\ r>1,\\
+  -i\Wo^2\bu^{(2)}&=-\nabla p^{(2)}+\nabla^2\bu^{(2)}-\alpha_s^2\left(\bu^{(2)}-\be\right), && \kappa<r<1,\\
+  -i\Wo^2\bu^{(3)}&=-\nabla p^{(3)}+\nabla^2\bu^{(3)}-\alpha_p^2\,\bu^{(3)}, && z<0,
+\end{align}
+\end{subequations}
+with $\nabla\cdot\bu^{(j)}=0$, the core conditions \eqref{eq:ch-bc-core} at $r=\kappa$ with slip length $\hat\ell_c$, the
+shell conditions \eqref{eq:ch-bc-shell} at $r=1$ with jump coefficient $\beta_s\alpha_s$, the layer conditions
+\eqref{eq:ch-bc-plane} at $z=0$ with jump coefficient $\beta_p\alpha_p$, and decay at infinity; the particle centre is at
+$z=h=1+\varepsilon$. The output is the force $\hat F$ along $\be$, split as $\hat F=\hat F_\infty+\hat F_{\rm int}$ into the
+unbounded force and the interaction force due to the layer. The interaction force is decomposed into a dissipative part
+in phase with the velocity and an inertial part in phase with the acceleration,
+\begin{equation}
+  F_{\rm int}=\left(-\gamma_{\rm int}+i\omega m_{\rm int}\right)U,\quad
+  \hat\gamma_{\rm int}=-\frac{\operatorname{Re}\hat F_{\rm int}}{6\pi},\quad
+  \hat\chi_{\rm int}=\frac{\operatorname{Im}\hat F_{\rm int}}{6\pi}=\frac{\omega m_{\rm int}}{6\pi\mu b},\quad
+  \frac{m_{\rm int}}{m_f}=\frac92\frac{\hat\chi_{\rm int}}{\Wo^2},
+  \label{eq:ch-observables}
+\end{equation}
+where $\gamma_{\rm int}$ is the wall-induced damping, $m_{\rm int}$ the wall-induced added mass (which may be negative),
+$\hat\chi_{\rm int}$ the reactive coefficient with the sign of $m_{\rm int}$, $\operatorname{Im}$ the imaginary part and
+$m_f=\tfrac43\pi\rho b^3$ the displaced fluid mass. A positive $m_{\rm int}$ lowers the resonance frequency $\omega_0$ of a
+probe of effective mass $M^*$ on a spring by $\Delta\omega_0/\omega_0\simeq-m_{\rm int}/(2M^*)$, so the sign changes of
+$m_{\rm int}$ are what an AFM experiment sees as the sign changes of the frequency shift. The roots of $m_{\rm int}(\Wo)=0$
+are the crossover Womersley numbers: upward, $\Wo_c^{\uparrow}$, where $m_{\rm int}$ turns positive, and downward,
+$\Wo_c^{\downarrow}$, where it turns negative; near a rigid wall there is a single upward root, $\Wo_c$. The last observable is the phase
+$\phi=\arg(-F/U)$ of the total resistance, where $\arg$ denotes the complex argument; it measures how far the force lags
+behind a purely viscous drag and is the quantity that distinguishes particles in \cref{sec:ch-res-soft}.

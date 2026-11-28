@@ -137,3 +137,20 @@ Figure numbers changed: 4 flow fields (new), 5 steady, 6 regime map (replaces th
 - **Verdict:** valid.
 
 ## Fig. 3 — added Basset asymptote −Wo/√2: coincides with all curves at low Wo (check6/check8b). Valid.
+
+# Thesis chapter: conceptual figures (code/chapter/)
+
+## fig_coordinates (`code/chapter/fig_coordinates.py`)
+- **Expected:** to scale for ε = 1 (h = 2b, gap = b); origin O on z = 0 below the centre; polar axis along e = e_z;
+  e_r radial and e_θ tangential at P, pointing towards increasing θ (away from the pole, i.e. downward-outward);
+  e = cos θ e_r − sin θ e_θ consistent with the drawn vectors at θ = 50°.
+- **Shows:** all of the above; e_r ⟂ e_θ; arrow lengths equal; the gap marker spans z = 0 to z = h − b.
+- **Verdict:** valid.
+
+## fig_lengthscales (`code/chapter/fig_lengthscales.py`)
+- **Expected:** δ_v/b = √2/Wo, an exact consequence of δ_v = √(2μ/ρω) and Wo = b√(ρω/μ) (slope −1 in log–log);
+  δ_v = gap (ε = 1) at Wo = √2; δ_v = √k_p at Wo = √2 α_p, inside the computed damping-peak range Wo/α_p = 1.0–2.1;
+  rigid-wall crossovers 2.92 (normal) and 0.955 (parallel) from the paper; transparency markers at α_p²/(6√2), where
+  δ_v/b = 12/α_p², below the Darcy length 1/α_p for α_p > 12 (above it for α_p = 10, where the law is only asymptotic).
+- **Shows:** all of the above.
+- **Verdict:** valid.

@@ -1,0 +1,41 @@
+\section{Summary and key takeaways}\label{sec:ch-summary}
+
+The chapter asked how a permeable layer, and a permeable particle, change the oscillatory force on a particle near a
+wall, and whether the frequency dependence of that force can reveal the permeability of the layer. The answers can be
+stated as six takeaways.
+\begin{enumerate}
+  \item The wall-induced force has a dissipative part, the damping, and an inertial part, the added mass, and they
+        respond to a wall differently. Steady drag changes by only a few per cent when a rigid wall is replaced by a
+        permeable layer with $\alpha_p\ge10$ (\cref{sec:ch-res-spectra}); the frequency dependence of the added mass is
+        the sensitive signature.
+  \item At low frequency the wall-induced added mass is negative because the wall removes the Basset memory force:
+        $-\hat\chi_{\rm int}$ tends to the full memory term $\Wo/\sqrt2$ (ratio $0.99$ normal, $0.96$ parallel at
+        $\Wo=0.01$, $\varepsilon=1$). Near a rigid wall the added mass changes sign once, at $\Wo_c=2.92$ (normal) and
+        $0.955$ (parallel), about $14$\,kHz for a $10\,\mu$m probe in water (\cref{sec:ch-res-spectra}).
+  \item A permeable layer becomes transparent at high frequency. The added mass turns negative again above
+        $\Wo_c^{\downarrow}=\alpha_p^2/(6\sqrt2)\approx0.118\,\alpha_p^2$, a law derived asymptotically, confirmed by the
+        full computation to within $1.5\%$ and independent of the gap; it gives the permeability without a measurement
+        of the gap (\cref{sec:ch-res-map}).
+  \item The window of positive added mass closes below $\alpha_p\approx6$--$9$ (normal) and $4$--$6$ (parallel), and
+        in parallel oscillation near this threshold it splits into two windows because the vortical and potential
+        parts of the reflected flow turn positive at different frequencies. The damping peaks where the penetration
+        depth matches the Darcy length of the layer, at $\Wo/\alpha_p\approx1$--$2$ (\cref{sec:ch-res-map}).
+  \item A permeable shell reduces the near-wall damping approximately as $\Omega^2$, the square of the particle's own
+        drag ratio, and can remove the positive window altogether. Surface slip matters for impermeable particles
+        ($-42\%$ damping for $\hat\ell_c=0.5$), the shell stress jump for soft ones ($-31\%$ to $+17\%$ for
+        $\beta_s=\pm0.5$). Cell-like particles of different softness differ in near-wall force by a factor $1.4$--$2.7$
+        and in phase by up to $13^\circ$ (\cref{sec:ch-res-soft,sec:ch-res-acoustic}).
+  \item The hybrid method, exact in spherical harmonics around the particle and in Fourier modes at the layer and
+        closed in the dipolar sector, sums all orders of reflection, is accurate to $5\%$ (normal) and $1.5\%$
+        (parallel) at $\varepsilon=1$, and agrees with an independent finite-element computation on the crossovers to
+        about $4\%$ and on the damping to $1\%$ (\cref{sec:ch-validation}).
+\end{enumerate}
+
+These results rest on assumptions that limit where they apply. The dipolar closure neglects the multipoles of degree
+$l\ge2$ and is therefore restricted to gaps $\varepsilon\gtrsim1$; it is not a lubrication theory. The oscillation is
+linear, which requires displacement amplitudes small compared with the radius, the gap and, at high frequency, the
+penetration depth. The porous matrices are rigid and stationary, the layer is a uniform half-space, the particle
+translates without rotating, and the Brinkman viscosities equal that of the liquid. The stress-jump coefficients are
+restricted to $\beta_s,\beta_p\le0.5$, because the energy identity shows that positive coefficients act as interfacial
+energy sources and can make the problem non-dissipative. Within these limits the method is fast enough for complete
+parameter maps, and its results connect directly with measurable frequency shifts in colloidal-probe AFM.
