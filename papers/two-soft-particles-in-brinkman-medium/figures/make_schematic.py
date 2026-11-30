@@ -35,10 +35,14 @@ for O, a, b, k in [(O1, a1, b1, 1), (O2, a2, b2, 2)]:
     ax.text(O[0] + 0.85, O[1] + b + 0.35, f"$U_{k}$", va="center", color="#B2182B")
 
 # shell labels
-ax.text(0.0, -2.2, r"Region 1: $K_1,\ \phi_1,\ \mu_1$", ha="center", fontsize=8.5)
-ax.text(8.3, -2.2, r"Region 2: $K_2,\ \phi_2,\ \mu_2$", ha="center", fontsize=8.5)
+# region labels with leader lines pointing into the shells
+ax.annotate(r"Region 1 (shell): $K_1,\ \phi_1,\ \mu_1$", xy=(-1.05, -0.75), xytext=(-2.45, -2.3), fontsize=8.5,
+            ha="left", va="center", arrowprops=dict(arrowstyle="-", lw=0.6, color="0.2", shrinkA=0, shrinkB=0), zorder=5)
+ax.annotate(r"Region 2 (shell): $K_2,\ \phi_2,\ \mu_2$", xy=(4.75, -1.15), xytext=(2.6, -2.3), fontsize=8.5,
+            ha="left", va="center", arrowprops=dict(arrowstyle="-", lw=0.6, color="0.2", shrinkA=0, shrinkB=0), zorder=5)
+ax.plot([-1.05, 4.75], [-0.75, -1.15], "o", ms=2.0, color="0.2", zorder=5)
 # axis (z along line of centres)
-ax.add_patch(FancyArrowPatch((-2.4, 0), (9.2, 0), arrowstyle="-|>", mutation_scale=10, lw=0.7, color="k", zorder=0.5))
+ax.add_patch(FancyArrowPatch((-2.4, 0), (9.2, 0), arrowstyle="-|>", mutation_scale=10, lw=0.7, color="k", zorder=4))
 ax.text(9.15, 0.12, "$z$", fontsize=9)
 # separation h
 ax.annotate("", xy=(O2[0], -1.55), xytext=(O1[0], -1.55), arrowprops=dict(arrowstyle="<->", lw=0.7))

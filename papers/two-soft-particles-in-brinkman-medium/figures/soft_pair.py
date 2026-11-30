@@ -13,6 +13,7 @@ Used to generate every parametric figure and Table (convergence) of the paper; v
 """
 import numpy as np
 from scipy.special import kve, ive, kv, iv, eval_legendre
+from scipy.linalg import lstsq as _lstsq
 
 SHELL = ('rn', 'r1n', 'K', 'I')
 EXT = ('r1n', 'K')
@@ -144,7 +145,7 @@ def solve_pair(P, delta, N=32, oversample=1.0):
     rs = np.linalg.norm(A, axis=1); rs[rs == 0] = 1.0
     A = A/rs[:, None]; R = R/rs
     sc = np.linalg.norm(A, axis=0); sc[sc == 0] = 1.0
-    x = np.linalg.lstsq(A/sc, R, rcond=None)[0]/sc
+    x = _lstsq(A/sc, R, lapack_driver='gelsy', check_finite=False)[0]/sc
     k = 0; b1 = P.b[0]; al1 = P.al[0]
     A2, B2 = x[0]/P.b[0]**2, x[N]*P.a[0]
     a1 = P.a[0]
@@ -214,7 +215,7 @@ def W(delta, N=None, tol=1e-4, info=False, **kw):
         if len(w) > 1:
             dd = abs(w[-1]-w[-2])/max(1.0, abs(w[-1]))
             d.append(dd if np.isfinite(dd) else np.inf)
-            if d[-1] < 1e-9:
+            if d[-1] < 1e-8:
                 break
     d = np.array(d); i = int(np.argmin(d))
     val = w[i+1] if d[i] <= tol else np.nan

@@ -41,31 +41,12 @@ where $E^2$ is the axisymmetric Stokes operator in spherical coordinates,
   \label{eq:E2_def}
 \end{equation}
 The motion of the shell matrix does not appear in \cref{eq:pde12}, because it contributes only a gradient to the momentum
-equation, \cref{eq:reduced_pressure}. \Cref{tab:comparison} summarises how the exterior problem and the interface law
-differ from the clear-fluid problem of Aamer et al.~\cite{aamer2025hydrophobic}.
+equation, \cref{eq:reduced_pressure}. Compared with the clear-fluid problem of Aamer et al.~\cite{aamer2025hydrophobic},
+the exterior operator $E^4$ is replaced by $E^2(E^2-\alpha_3^2)$, the decaying Stokeslet mode $r^{-n+3}$ by the exponentially decaying
+Bessel mode $\sqrt r\,K_{n-1/2}(\alpha_3r)$, the exterior pressure is carried by the harmonic rather than the Stokeslet coefficients, and
+the Ochoa-Tapia--Whitaker jump becomes the Brinkman--Brinkman jump of \cref{eq:bc_stress}; the clear-fluid problem is recovered as
+$K_3\to\infty$.
 
-\begin{table}[t]
-  \centering
-  \caption{Clear exterior fluid (Aamer et al.~\cite{aamer2025hydrophobic}) versus Brinkman exterior medium (present
-  study): changes in Region~3 and at the interfaces $r_k=b_k$.}
-  \label{tab:comparison}
-  \small
-  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{6.4cm}@{}}
-    \toprule
-    Feature & Clear exterior fluid & Brinkman exterior medium \\
-    \midrule
-    Momentum equation & $\mu_3\nabla^2\bm{u}_3=\nabla p_3$ & $\mu_3(\nabla^2-\alpha_3^2)\bm{u}_3=\nabla p_3$ \\[3pt]
-    Stream-function equation & $E^4\psi_3=0$ & $E^2(E^2-\alpha_3^2)\psi_3=0$ \\[3pt]
-    Decaying radial modes & $r_j^{-n+1}$ and $r_j^{-n+3}$ & $r_j^{-n+1}$ and $\sqrt{r_j}\,K_{n-1/2}(\alpha_3r_j)$ \\[3pt]
-    Pressure mode & proportional to $B_{jn}^{(3)}r_j^{-n}$ & proportional to $\alpha_3^2A_{jn}^{(3)}r_j^{-n}$ \\[3pt]
-    Effective viscosity & $\mu_3=\mu_f$ ($\phi_3=1$) & $\mu_k=\mu_f/\phi_k$, $k=1,2,3$ \\[3pt]
-    Tangential stress jump at $r_k=b_k$ & Ochoa-Tapia and Whitaker: $\tau_{kr\theta}-\tau_{3r\theta}=\dfrac{\mu_f\xi}{\sqrt{K_k}}u_{k\theta}$
-      & Ahmadi et al.: $\tau_{kr\theta}-\tau_{3r\theta}=\mu_f\xi\left(\dfrac{1}{\sqrt{K_k}}-\dfrac{1}{\sqrt{K_3}}\right)u_{k\theta}$ \\[6pt]
-    Drag formula & $F_{z,k}=4\pi\mu_3B_{k2}^{(3)}$ (Stokeslet) & \cref{eq:drag_method1,eq:drag_method2} (no single-coefficient formula) \\[3pt]
-    Limiting recovery & baseline ($\alpha_3=0$, $\phi_3=1$) & clear-fluid problem as $K_3\to\infty$ ($\alpha_3\to0$, $\phi_3\to1$, $\mu_3\to\mu_f$) \\
-    \bottomrule
-  \end{tabular}
-\end{table}
 
 \subsection{General solutions in the shells and in the exterior medium}
 \label{sec:solutions}

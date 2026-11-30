@@ -33,13 +33,24 @@ def _w(args):
         return np.nan
 
 
+_CUR = {"name": None, "key": 0}
+
+
 def sweep(xs, make):
-    """make(x) -> (delta, kwargs). Parallel evaluation of W."""
+    """make(x) -> (delta, kwargs). Parallel evaluation of W, cached per curve in figures/data/."""
+    _CUR["key"] += 1
+    f = os.path.join(DATA, f"{_CUR['name']}__{_CUR['key']:02d}.npy")
+    if os.path.exists(f):
+        return np.load(f)
     with Pool(4) as p:
-        return np.array(p.map(_w, [make(x) for x in xs]))
+        y = np.array(p.map(_w, [make(x) for x in xs], chunksize=4))
+    np.save(f, y)
+    print(f"   {_CUR['name']} curve {_CUR['key']} done, nan={int(np.isnan(y).sum())}", flush=True)
+    return y
 
 
 def cached(name, compute):
+    _CUR["name"] = name; _CUR["key"] = 0
     f = os.path.join(DATA, name + ".npz")
     if os.path.exists(f):
         return dict(np.load(f, allow_pickle=True))
