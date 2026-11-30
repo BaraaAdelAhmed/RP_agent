@@ -212,44 +212,26 @@ and their ordering in $\xi$ is reversed relative to the clear fluid, again follo
 
 \begin{figure}[tbp]
   \centering
-  \includegraphics[width=\textwidth]{Fig_Streamlines_Geometry_Panel_P.pdf}
-  \caption{Streamlines in the meridional plane ($Y$ along the symmetry axis) for co-directional motion: (a) $\delta=0.4$, $U_r=1$, $\xi=-0.2$,
-  $(a_1,b_1)=(0.7,1.5)$, $(a_2,b_2)=(0.4,2)$, $(\alpha_1,\alpha_2,\alpha_3)=(15,4,10)$, $(\lambda_1,\lambda_2)=(10,1)$; (b) $\delta=0.6$, $U_r=2$, $\xi=0.2$,
-  $(a_1,b_1)=(0.5,1)$, $(a_2,b_2)=(1.2,2)$, $(\alpha_1,\alpha_2,\alpha_3)=(2,5,8)$, $(\lambda_1,\lambda_2)=(5,5)$; (c) $\delta=0.8$, $U_r=4$, $\xi=-0.2$,
-  $(a_1,b_1)=(1,2)$, $(a_2,b_2)=(0.6,1)$, $\alpha_1=\alpha_2=\alpha_3=5$, $\lambda_1=\lambda_2=1$; $\gamma_{\mathrm{KC}}=0.05$. Solid curves: exterior streamlines
-  ($\psi<0$); dashed curves: streamlines in the shells; grey disks: cores; arrows: direction of translation.}
-  \label{fig:streamlines_P}
+  \includegraphics[width=\textwidth]{Fig_Streamlines_4panel.pdf}
+  \caption{Streamlines (white) and speed $|\bm{u}|/U_1$ (colour, logarithmic scale common to all panels) in the meridional plane, in the
+  laboratory frame, for two equal particles translating co-directionally ($U_r=1$) at $\delta=0.6$: (a) solid spheres in a clear fluid;
+  (b) solid spheres in a dense matrix, $\alpha_3=20$; (c) soft particles ($a_k/b_k=0.5$, $\alpha_1=\alpha_2=2$, $\lambda_k=1$, $\xi=0$) in a clear fluid;
+  (d) the same soft particles at $\alpha_3=20$. Grey disks: cores; dashed circles: shell surfaces; arrows: direction of motion.
+  In the dense matrix the solid spheres set the surrounding medium in motion over several radii through their Darcy dipole,
+  whereas the soft particles drive their flow through the shells and leave the medium almost at rest.}
+  \label{fig:streamlines}
 \end{figure}
 
-\begin{figure}[tbp]
-  \centering
-  \includegraphics[width=\textwidth]{Fig_Streamlines_Geometry_Panel_N.pdf}
-  \caption{Streamlines for counter-directional motion, with the geometries of \cref{fig:streamlines_P}: (a) $U_r=-1$, (b) $U_r=-2$,
-  (c) $U_r=-4$; other parameters as in \cref{fig:streamlines_P}. Blue (red) curves: exterior streamlines with $\psi<0$ ($\psi>0$); dotted:
-  dividing streamline $\psi=0$; dashed: streamlines in the shells.}
-  \label{fig:streamlines_N}
-\end{figure}
-
-\begin{figure}[tbp]
-  \centering
-  \includegraphics[width=\textwidth]{Fig_Velocity_Contours_Geometry.pdf}
-  \caption{Speed $|\bm{u}|/U_1$ (colour and white iso-speed lines) and flow direction (arrows) for the counter-directional cases of
-  \cref{fig:streamlines_N}: (a) $U_r=-1$, (b) $U_r=-2$, (c) $U_r=-4$. Dashed circles: shell surfaces $r_k=b_k$; grey disks: cores;
-  black arrows: direction of translation. The colour scale is capped at $|\bm{u}|/U_1=1$ to resolve the exterior flow.}
-  \label{fig:velocity_contours}
-\end{figure}
-
-The streamline patterns, computed by the authors' earlier implementation for representative cases, explain the drag trends. In co-directional motion (\cref{fig:streamlines_P}) a single family of
-open streamlines wraps both particles: the fluid ahead of the leading particle is pushed forward, passes around and
-partly through the pair, and closes behind the trailing particle, so that each particle moves inside the other's
-co-moving flow. Inside dense shells ($\alpha_1=15$ in panel a) the dashed streamlines are nearly straight and parallel to the axis, the
-signature of fluid carried with the translating matrix, whereas in the more permeable shell of panel (b) ($\alpha_1=2$) they bend
-and the flow crosses the particle. In counter-directional motion (\cref{fig:streamlines_N}) a dividing streamline $\psi=0$ separates
-the fluid entrained by each particle; it lies closer to the slower particle, and in panel (c), where $U_r=-4$, it wraps tightly
-around the leading particle, whose disturbance dominates. The speed contours (\cref{fig:velocity_contours}) show that the
-disturbance is confined to a region of a few radii around each particle in the dense media of panels (a) and (b)
-($\alpha_3=10$ and 8), and that the gap between counter-moving particles is a region of strong shear when the particles are close
-(panel c), the origin of the steep rise of $W$ in counter-directional motion.
+\Cref{fig:streamlines} shows the flow behind the main result. In a clear fluid (panels a and c) the two pairs look alike: the
+fluid is dragged along with the particles over distances of many radii, the familiar slow decay of a Stokes disturbance,
+and the soft particles differ only in that fluid passes through their shells. In a dense matrix (panel b) the disturbance
+of the solid spheres is confined in its vortical part to a layer of thickness $\alpha_3^{-1}=0.05\,b_1$ around each sphere, but the
+streamlines outside that layer still form the closed loops of a potential dipole, and the speed decays only to about
+$0.1\,U_1$ at two radii from the axis: this is the Darcy dipole through which the two spheres remain coupled. For the soft
+particles in the same matrix (panel d) the speed outside the shells is one to two orders of magnitude smaller. The fluid
+displaced by each core circulates through its own shell, as the dense streamlines inside the dashed circles show, and
+\finding{the exterior medium, which carries the interaction, is hardly disturbed: a permeable coating turns a particle in a
+gel from a long-range source of flow into a nearly invisible one~\cite{durlofsky1987analysis}}.
 
 The model rests on assumptions that bound its range. The Brinkman description requires pore sizes small compared with the
 shell thickness and the gap, which fails as $\delta\to1$ for the thinnest gaps; the effective viscosity $\mu_f/\phi$ is one of several

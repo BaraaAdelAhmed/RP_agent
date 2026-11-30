@@ -46,21 +46,22 @@
 \subsection{Gap and contributions}
 \begin{itemize}
   \item Gap: no exact treatment of two soft particles inside a porous medium; the Brinkman--Brinkman stress jump has
-        not been applied to spherical soft particles; in a Brinkman medium the Stokes drag formula $F=4\pi\mu B$ fails
-        and no general two-particle drag formula is available.
-  \item Contribution 1: complete semi-analytical solution (overdetermined collocation, $12N+2$ unknowns) for two coaxial soft
-        particles with hydrophobic slip cores in an unbounded Brinkman medium, with the Ahmadi et al.\ stress jump at
-        both shell interfaces, the translating shell matrix and the shell pressure constants accounted for.
-  \item Contribution 2: two exact and independent closed-form drag expressions (shell coefficients; Brinkman drag
-        theorem for a two-particle system that reduces to El-Sapa et al.'s solid-sphere result), plus the exact drag
-        on an isolated soft sphere used for normalisation.
-  \item Contribution 3: validation against Stimson and Jeffery, El-Sapa et al.\ and Neale et al., with boundary residuals
-        checked everywhere on the surfaces and a convergence study up to $\delta=0.999$.
-  \item Contribution 4 (new physics): a dense matrix decouples soft particles whose shells are more permeable than the matrix,
-        whereas solid particles stay coupled through the $r^{-3}$ Darcy dipole; the stress-jump effect reverses sign with the
-        permeability contrast.
-  \item Contribution 5: parametric study (separation, matrix permeability, stress-jump coefficient, core size, size
-        ratio, core slip, viscosity ratio) for co- and counter-directional motion, with the flow structure.
+        not been applied to spherical soft particles; in a Brinkman medium the Stokeslet drag theorem fails, and it is not
+        known whether a dense matrix makes particles independent: the Brinkman far field decays like $r^{-3}$, not
+        exponentially (Durlofsky and Brady~\cite{durlofsky1987analysis}).
+  \item Realistic setting: colloids in hydrogels have $\alpha_3\sim30$--100 (gel permeabilities of White and
+        Deen~\cite{white2002agarose} and Mattern et al.~\cite{mattern2008darcy}); soft layers range from dense
+        polyelectrolyte brushes (Ohshima~\cite{ohshima2009theory}) to loose gel coronas.
+  \item Contribution 1 (main finding): permeable shells switch off the long-range coupling of particles in a dense matrix;
+        solid particles stay coupled through the Darcy dipole, $W\to1-3U_r(b/h)^3$; regime map of the decoupling.
+  \item Contribution 2: the Brinkman--Brinkman stress jump acts with the sign of the permeability contrast, changes $W$ by up
+        to 27\% and drops out exactly for matched media.
+  \item Contribution 3: an exact Brinkman drag theorem for each particle of a pair, and an independent closed form from the
+        shell coefficients.
+  \item Contribution 4: a validated solution including the translating shell matrix and the shell pressure constants
+        (overdetermined collocation, residuals below $10^{-8}$, six-digit convergence to $\delta=0.999$; Stimson--Jeffery,
+        El-Sapa et al., Neale et al.\ recovered).
+  \item Contribution 5: core hydrophobicity matters only when $\alpha_1(b_1-a_1)\lesssim1$.
 \end{itemize}
 
 \subsection{Organisation of the paper}
