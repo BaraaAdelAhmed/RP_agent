@@ -55,17 +55,20 @@ def regime():
     ax.clabel(cl, fmt=lambda v: f"{v:g}", fontsize=7)
     # matched media: K_s = K_3  <=>  alpha_s/sqrt(phi_s) = alpha_3/sqrt(phi_3) with KC closure -> alpha_s = alpha_3
     ax.plot([0.1, 100], [0.1, 100], color=COL[1], lw=1.2, ls="--")
-    ax.text(12, 6.5, "matched\nmedia", color=COL[1], fontsize=7.5, rotation=0)
+    ax.text(0.5, 0.75, "matched media", color=COL[1], fontsize=7.5, rotation=33, ha="left",
+            bbox=dict(fc="w", ec="none", alpha=0.7, pad=0.5))
     ax.set_xscale("log"); ax.set_yscale("log")
     ax.set_xlabel(r"shell screening $\alpha_1=\alpha_2$"); ax.set_ylabel(r"matrix screening $\alpha_3$")
     ax.text(0.0, 1.02, r"(a) interaction strength $1-W$, soft pair", transform=ax.transAxes, va="bottom")
-    ax.text(0.15, 40, "shells more permeable\nthan matrix:\ndecoupled", fontsize=7.5)
-    ax.text(8, 0.15, "dense shells:\nsolid-like coupling", fontsize=7.5)
+    ax.text(0.13, 30, "shells more permeable than matrix:\ndecoupled", fontsize=7.5,
+            bbox=dict(fc="w", ec="none", alpha=0.7, pad=0.5))
+    ax.text(1.2, 0.13, "dense shells: solid-like coupling", fontsize=7.5, color="w")
     ax = axs[1]
+    ax.semilogx(D["a3"], 1 - D["Ws"], color="k", lw=1.8, label="solid spheres")
     for j, s in enumerate([0.1, 1.0, 10.0, 100.0]):
         i = np.argmin(abs(D["a_s"] - s))
-        ax.semilogx(D["a3"], 1 - D["W"][:, i], color=(COL + ["#CC79A7"])[j], label=rf"soft, $\alpha_1=\alpha_2={s:g}$")
-    ax.semilogx(D["a3"], 1 - D["Ws"], color="k", lw=1.6, label="solid spheres")
+        ax.semilogx(D["a3"], 1 - D["W"][:, i], color=(COL + ["#CC79A7"])[j], ls="--" if s == 100 else "-",
+                    label=rf"soft, $\alpha_1=\alpha_2={s:g}$")
     ax.axhline(3*(0.6/2)**3, color="0.4", ls=":", lw=1.0)
     ax.text(0.12, 3*(0.3)**3 + 0.006, r"Darcy dipole $3(b/h)^3$", fontsize=7.5, color="0.3")
     ax.set_xlabel(r"$\alpha_3$"); ax.set_ylabel(r"$1-W$")

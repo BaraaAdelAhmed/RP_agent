@@ -107,12 +107,44 @@ disturbance, carried by the Bessel modes, decays like $e^{-\alpha_3r}$; the harm
 like $r^{-3}$ with an amplitude that does not vanish as $\alpha_3\to\infty$, as in the far field of the Brinkman fundamental
 solution~\cite{durlofsky1987analysis}. For a solid sphere moving with velocity $U$ in a dense matrix the dipole velocity on the axis
 at distance $h$ is $U(b/h)^3$; a second solid sphere immersed in this nearly uniform Darcy flow $V$ experiences, by
-\cref{eq:drag_general}, the force $-\tfrac23\pi\mu_3\alpha_3^2b^3(U_1-3V)$, so that $W\to1-3U_r(b/h)^3$. \Cref{tab:darcy} confirms this limit.
+\cref{eq:drag_general}, the force $-\tfrac23\pi\mu_3\alpha_3^2b^3(U_1-3V)$, so that $W\to1-3U_r(b/h)^3$. \Cref{fig:darcy_asymptote} confirms this
+limit: for two solid spheres $W$ levels off at $0.954$ ($\delta=0.5$) and $0.828$ ($\delta=0.8$) in co-directional motion as $\alpha_3\to300$,
+against $0.953$ and $0.808$ from the point dipole, the difference at $\delta=0.8$ coming from the finite size of the spheres and the multiple reflections
+that the point-dipole estimate neglects.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{Fig_Darcy_Asymptote.pdf}
+  \caption{Normalised drag $W$ on particle~1 against the matrix screening parameter $\alpha_3$ for two equal solid spheres (solid lines;
+  thin shells, no slip) and two equal soft particles (dashed; $a_k/b_k=0.5$, $\alpha_1=\alpha_2=2$, $\lambda_k=1$, $\xi=0$) at $\delta=0.5$ and $0.8$:
+  (a) $U_r=1$, (b) $U_r=-1$. Dotted lines: Darcy point-dipole limit $1-3U_r(\delta/2)^3$. Solid spheres remain coupled however dense the
+  matrix; soft particles decouple.}
+  \label{fig:darcy_asymptote}
+\end{figure}
 \finding{A soft particle whose shell is more permeable than the matrix ($\sqrt{\eta_k}\,\alpha_k<\alpha_3$) behaves differently: the fluid displaced
 by its core recirculates through the shell instead of being pushed into the matrix, so that the far-field dipole is
 suppressed (for the particles of \cref{fig:W_vs_alpha3_delta_xi} its strength falls from $4.7\,b^3U$ at $\alpha_3=1$ to $0.002\,b^3U$ at
 $\alpha_3=100$) and the interaction is truly lost.} Permeable coatings therefore decouple particles in a dense gel, whereas bare
 particles remain coupled over distances of a few radii however dense the gel.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{Fig_Regime_Map.pdf}
+  \caption{(a) Interaction strength $1-W$ of two equal soft particles ($\delta=0.6$, $U_r=1$, $a_k/b_k=0.5$, $\lambda_k=1$, $\xi=0$) in the plane of the
+  shell screening parameter $\alpha_1=\alpha_2$ and the matrix screening parameter $\alpha_3$; the dashed line marks matched media. (b) $1-W$ against
+  $\alpha_3$ for four shells and for solid spheres, with the Darcy point-dipole level $3(b/h)^3$ (dotted). The interaction vanishes in the
+  upper-left region, where the shells are more permeable than the matrix.}
+  \label{fig:regime}
+\end{figure}
+
+The regime map of \cref{fig:regime} shows how general this behaviour is. Above the matched-media line, where the shells are
+more permeable than the matrix, the interaction strength $1-W$ is about $10^{-2}$ at $\alpha_3=10$ for $\alpha_1=\alpha_2\le1$ and below $10^{-3}$ at
+$\alpha_3=100$ for $\alpha_1=\alpha_2\le10$. Below the line the particles behave increasingly like solid spheres: for $\alpha_1=\alpha_2=100$ the
+interaction follows that of solid spheres up to $\alpha_3\approx30$ and is still $0.056$ at $\alpha_3=100$, close to the dipole level $0.081$,
+because a shell much denser than the matrix cannot carry the displaced volume flux. The crossover between the two
+behaviours therefore lies along the matched-media line $\sqrt{\eta_k}\,\alpha_k=\alpha_3$, which divides the plane into a decoupled and a
+coupled regime. For colloids in hydrogels, with $\alpha_3\sim30$--100 (\cref{sec:physical_ranges}), particles with loose gel
+coronas fall in the decoupled regime and particles with dense polyelectrolyte layers in the coupled one.
 
 The stress jump modifies these curves weakly, with a sign set by the permeability contrast. By \cref{eq:xistar} the effective
 jump at each interface is proportional to $\xi(\sqrt{\eta_k}\,\alpha_k-\alpha_3)$; with $\alpha_1=\alpha_2=5$ and the Kozeny--Carman closure both contrasts

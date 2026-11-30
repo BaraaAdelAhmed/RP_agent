@@ -146,3 +146,10 @@ pressure constants c_k, rotated neighbour field, overdetermined collocation, ada
 | Darcy table | W→1−3U_r(b/h)³ for solid spheres | valid (new) |
 | Streamlines / speed contours | from the authors' earlier code (moving matrix, no c_k); qualitative only | keep; regenerate in 2nd draft |
 | Schematic | redrawn: no BC labels; axis through particles; leader lines | valid |
+
+## 2nd-draft figures
+| Figure | Expected from physics | Observed | Verdict |
+|---|---|---|---|
+| Regime map | decoupling where shells more permeable than matrix and matrix dense; solid-like coupling for dense shells approaching the Darcy-dipole level 3(b/h)³ = 0.081; crossover near matched media | 1−W < 1e-3 at α₃=100 for α_s ≤ 10; α_s=100 follows solid spheres up to α₃≈30 (0.056 at 100); contours bend along the matched line | valid |
+| Darcy asymptote | solid spheres → 1 ∓ 3(δ/2)³ as α₃ → ∞; soft (α_s=2) → 1 | 0.954 vs 0.953 (δ=0.5); 0.828 vs 0.808 (δ=0.8, finite size); soft → 1.0000 | valid |
+| 4-panel streamlines | clear fluid: slow decay, similar pairs; dense matrix: solid → dipole loops outside a thin layer, speed ~0.1 U at 2 radii; soft → exterior nearly at rest, circulation through shells | as expected; common log colour scale | valid |
