@@ -11,7 +11,9 @@ plt.rcParams.update({"font.size": 9, "mathtext.fontset": "cm", "font.family": "s
 
 fig, ax = plt.subplots(figsize=(7.0, 3.1))
 ax.set_xlim(-2.6, 9.4); ax.set_ylim(-2.6, 2.8); ax.set_aspect("equal"); ax.axis("off")
-ax.add_patch(plt.Rectangle((-2.6, -2.6), 12.0, 5.3, color="#EEF3F8", zorder=0))
+ax.add_patch(plt.Rectangle((-2.6, -2.6), 12.0, 5.4, color="#EEF3F8", zorder=0))
+plt.rcParams["hatch.linewidth"] = 0.4
+ax.add_patch(plt.Rectangle((-2.6, -2.6), 12.0, 5.4, facecolor="none", edgecolor="#D3DCE6", hatch="..", lw=0, zorder=0.2))
 ax.text(-2.45, 2.65, "Region 3: exterior Brinkman medium\n" + r"$K_3,\ \phi_3,\ \mu_3=\mu_f/\phi_3$, at rest far away",
         va="top", fontsize=8.5)
 
@@ -25,7 +27,7 @@ for O, a, b, k in [(O1, a1, b1, 1), (O2, a2, b2, 2)]:
     # radii
     t = np.deg2rad(125 if k == 1 else 35)          # a_2 on the right-hand side of core 2
     ax.annotate("", xy=O + a*np.array([np.cos(t), np.sin(t)]), xytext=O, arrowprops=dict(arrowstyle="->", lw=0.7), zorder=3)
-    off = np.array([-0.28, 0.0]) if k == 1 else np.array([0.08, -0.22])
+    off = np.array([-0.38, 0.04]) if k == 1 else np.array([0.08, -0.22])
     ax.text(*(O + 0.6*a*np.array([np.cos(t), np.sin(t)]) + off), f"$a_{k}$", fontsize=9.5, zorder=3)
     t = np.deg2rad(-40)
     ax.annotate("", xy=O + b*np.array([np.cos(t), np.sin(t)]), xytext=O, arrowprops=dict(arrowstyle="->", lw=0.7), zorder=3)
@@ -45,10 +47,12 @@ ax.annotate(r"Region 2 (shell): $K_2,\ \phi_2,\ \mu_2$", xy=R2pt, xytext=(9.3, -
 ax.plot([-1.05, R2pt[0]], [-0.75, R2pt[1]], "o", ms=2.0, color="0.2", zorder=5)
 # axis (z along line of centres)
 ax.add_patch(FancyArrowPatch((-2.4, 0), (9.2, 0), arrowstyle="-|>", mutation_scale=10, lw=0.7, color="k", zorder=4))
-ax.text(9.15, 0.12, "$z$", fontsize=9)
+ax.text(9.12, 0.12, "$z$", fontsize=12)
 # separation h
 ax.annotate("", xy=(O2[0], -1.55), xytext=(O1[0], -1.55), arrowprops=dict(arrowstyle="<->", lw=0.7))
 ax.text(3.0, -1.5, "$h$", ha="center", va="bottom")
+for O in (O1, O2):                                 # dashed drop lines from the centres to the ends of the h arrow
+    ax.plot([O[0], O[0]], [O[1], -1.55], color="0.25", lw=0.6, ls=(0, (3, 2)), zorder=4)
 # field point and local coordinates
 Pp = np.array([3.0, 2.2])
 ax.plot(*Pp, "ko", ms=2.5)
