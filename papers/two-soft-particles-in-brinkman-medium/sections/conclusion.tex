@@ -4,16 +4,20 @@
 \begin{itemize}
   \item Summary: exact semi-analytical solution for two coaxial soft particles with hydrophobic slip cores in an
         unbounded Brinkman medium, with the Brinkman--Brinkman stress jump of Ahmadi et al.\ at both shell surfaces and
-        the translating shell matrix included; collocation system of size $12N\times12N$.
+        the translating shell matrix and the shell pressure constants included; overdetermined collocation with $12N+2$ unknowns.
   \item Two exact drag formulas (shell coefficients, \cref{eq:drag_method1}; Brinkman drag theorem, \cref{eq:drag_general,eq:drag_method2})
-        that agree to eight digits and reduce to El-Sapa et al.'s solid-sphere formula; closed-form isolated-sphere drag.
-  \item Validation: Stimson--Jeffery to four digits, El-Sapa et al.\ single-sphere drag to $<6\times10^{-7}$; six-digit convergence
-        up to $\delta=0.999$ with $N\le56$ (co-directional) and $N\le72$ (counter-directional).
+        that agree to seven or more digits and reduce to El-Sapa et al.'s solid-sphere formula; closed-form isolated-sphere drag.
+  \item Validation: Stimson--Jeffery to all printed digits, El-Sapa et al.\ single-sphere drag to $<6\times10^{-7}$, Neale et al.\ porous
+        sphere to 0.1\%; boundary residuals below $10^{-8}$ on whole surfaces; six-digit convergence up to $\delta=0.999$ with $N\le56$.
   \item Key physics: a resistive matrix decouples soft particles whose shells are more permeable than the matrix (far-field
         Darcy dipole suppressed), but solid particles stay coupled through the $r^{-3}$ Darcy dipole, $W\to1-3U_r(b/h)^3$.
   \item Key physics: the stress-jump effect is sign-controlled by $\sqrt{\eta_k}\,\alpha_k-\alpha_3$, vanishes for matched media and changes $W$ by at
-        most about 20\%; core slip matters only when $\alpha_1(b_1-a_1)\lesssim1$ and the exterior is weakly resistive.
-  \item Quantitative takeaways: \TODO{two or three numbers from the final figures, after the checks of notes/figure\_review.md}.
+        most about 27\% (a positive jump always raises the drag itself; $W$, a ratio, can fall); core slip matters only when $\alpha_1(b_1-a_1)\lesssim1$ and the exterior is weakly resistive.
+  \item Quantitative takeaways: near contact $W=0.59$--$0.65$ (co-directional) and $1.35$--$1.42$ (counter-directional) for the
+        reference pair; a matrix with $\alpha_3\gtrsim30$ removes the interaction of soft particles; for solid spheres at $\delta=0.5$,
+        $W=0.955$ even at $\alpha_3=100$; perfect core slip changes $W$ by up to 14\% (clear fluid, $a_1/b_1=0.9$).
+  \item Method: shell pressure constants are needed for two-particle problems with porous shells; without them the
+        normal-stress condition fails between collocation points and the drag near contact is in error by up to 2.4\%.
   \item Limitations: rigid matrices, phenomenological $\xi$, effective-viscosity closure, Kozeny--Carman constant, continuum
         validity in thin gaps.
   \item Future work: freely moving (force-free) pairs and sedimentation; non-axisymmetric (broadside) motion and rotation;
