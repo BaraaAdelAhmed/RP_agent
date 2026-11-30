@@ -1,0 +1,442 @@
+=================== main.tex
+diff --git a/home/user/rp_agent/papers/two-soft-particles-in-brinkman-medium/versions/v1/main.tex b/home/user/rp_agent/papers/two-soft-particles-in-brinkman-medium/main.tex
+index deb6eec..6c3b619 100644
+--- a/home/user/rp_agent/papers/two-soft-particles-in-brinkman-medium/versions/v1/main.tex
++++ b/home/user/rp_agent/papers/two-soft-particles-in-brinkman-medium/main.tex
+@@ -37,6 +37,8 @@
+% ---------------------------------------------------------------------------------------------
+% Candidate titles (see notes/title_options.md); the chosen one is active below.
+{+% 0. Two soft particles in a Brinkman medium: permeable shells suppress long-range hydrodynamic+}
+{+%    coupling                                                       [CHOSEN, 2nd draft]+}
+% 1. Creeping motion of two coaxial soft particles with hydrophobic cores in an unbounded Brinkman
+%    medium with a porous--porous interfacial stress jump            [-[CHOSEN]-]{+[1st draft title]+}
+% 2. Boundary collocation and an exact Brinkman drag theorem for two interacting soft spheres in a
+%    porous medium
+@@ -48,5 +50,5 @@
+%    hydrodynamic screening
+% ---------------------------------------------------------------------------------------------
+[-\title{Creeping motion of two coaxial-]{+\title{Two+} soft particles[-with hydrophobic cores-] in[-an unbounded Brinkman medium with-] a [-porous--porous interfacial stress jump}-]{+Brinkman medium: permeable shells suppress long-range hydrodynamic coupling}+}
+\author{A. S. Aamer \and Baraa A. Ahmed \and \TODO{complete author list and affiliations}}
+\date{}
+
+=================== references.bib
+diff --git a/home/user/rp_agent/papers/two-soft-particles-in-brinkman-medium/versions/v1/references.bib b/home/user/rp_agent/papers/two-soft-particles-in-brinkman-medium/references.bib
+index 3841bfe..799462b 100644
+--- a/home/user/rp_agent/papers/two-soft-particles-in-brinkman-medium/versions/v1/references.bib
++++ b/home/user/rp_agent/papers/two-soft-particles-in-brinkman-medium/references.bib
+@@ -446,2 +446,47 @@
+  pages = {3329--3341}
+}
+
+{+@article{mattern2008darcy,+}
+{+  title = {Darcy Permeability of Agarose-Glycosaminoglycan Gels Analyzed Using Fiber-Mixture and Donnan Models},+}
+{+  volume = {95},+}
+{+  ISSN = {0006-3495},+}
+{+  url = {http://dx.doi.org/10.1529/biophysj.107.127316},+}
+{+  DOI = {10.1529/biophysj.107.127316},+}
+{+  number = {2},+}
+{+  journal = {Biophysical Journal},+}
+{+  publisher = {Elsevier BV},+}
+{+  author = {Mattern, Kristin J. and Nakornchai, Chalida and Deen, William M.},+}
+{+  year = {2008},+}
+{+  month = July,+}
+{+  pages = {648--656}+}
+{+}+}
+
+{+@article{white2002agarose,+}
+{+  title = {Agarose-Dextran Gels as Synthetic Analogs of Glomerular Basement Membrane: Water Permeability},+}
+{+  volume = {82},+}
+{+  ISSN = {0006-3495},+}
+{+  url = {http://dx.doi.org/10.1016/s0006-3495(02)75555-0},+}
+{+  DOI = {10.1016/s0006-3495(02)75555-0},+}
+{+  number = {4},+}
+{+  journal = {Biophysical Journal},+}
+{+  publisher = {Elsevier BV},+}
+{+  author = {White, Jeffrey A. and Deen, William M.},+}
+{+  year = {2002},+}
+{+  month = Apr,+}
+{+  pages = {2081--2089}+}
+{+}+}
+
+{+@article{ohshima2009theory,+}
+{+  title = {Theory of electrostatics and electrokinetics of soft particles},+}
+{+  volume = {10},+}
+{+  ISSN = {1878-5514},+}
+{+  url = {http://dx.doi.org/10.1088/1468-6996/10/6/063001},+}
+{+  DOI = {10.1088/1468-6996/10/6/063001},+}
+{+  number = {6},+}
+{+  journal = {Science and Technology of Advanced Materials},+}
+{+  publisher = {Informa UK Limited},+}
+{+  author = {Ohshima, Hiroyuki},+}
+{+  year = {2009},+}
+{+  month = Dec,+}
+{+  pages = {063001}+}
+{+}+}
+
+=================== sections/abstract.tex
+diff --git a/home/user/rp_agent/papers/two-soft-particles-in-brinkman-medium/versions/v1/sections/abstract.tex b/home/user/rp_agent/papers/two-soft-particles-in-brinkman-medium/sections/abstract.tex
+index e38c696..6acf847 100644
+--- a/home/user/rp_agent/papers/two-soft-particles-in-brinkman-medium/versions/v1/sections/abstract.tex
++++ b/home/user/rp_agent/papers/two-soft-particles-in-brinkman-medium/sections/abstract.tex
+@@ -12,9 +12,12 @@
+        translating with their cores; two exact closed-form drag formulas, including a Brinkman drag theorem for a
+        two-particle system.
+  \item Key results:[-a dense matrix decouples soft particles whose shells are more-] permeable [-than-]{+shells switch off+} the {+long-range coupling of particles in a dense+} matrix [-($W\to1$),-]{+($W\to1$; interaction+}
+{+        below $10^{-3}$ at $\alpha_3=100$),+} whereas solid particles remain coupled through the $r^{-3}$ Darcy dipole, [-$W\to1-3U_r(b/h)^3$;-]{+$W\to1-3U_r(b/h)^3$+}
+{+        ($W=0.954$ at $\delta=0.5$); the crossover follows the matched-media line $\sqrt{\eta_k}\,\alpha_k=\alpha_3$; an exact Brinkman drag theorem+}
+{+        for each particle of a pair;+} the stress jump changes
+        $W$ by up to 27\% with a sign set by the permeability contrast $\sqrt{\eta_k}\,\alpha_k-\alpha_3$ and has no effect for matched
+        media; core slip matters only when $\alpha_1(b_1-a_1)\lesssim1$; six-digit accuracy up to $\delta=0.999$.
+  \item Implication: {+for colloids in hydrogels ($\alpha_3\sim30$--100) particles with loose gel coronas move independently, particles+}
+{+        with dense polyelectrolyte layers interact;+} design and interpretation of soft-colloid transport in gels and porous media, and a benchmark for
+        numerical Brinkman--Brinkman interface solvers.
+\end{itemize}
+
+=================== sections/appendix.tex
+diff --git a/home/user/rp_agent/papers/two-soft-particles-in-brinkman-medium/versions/v1/sections/appendix.tex b/home/user/rp_agent/papers/two-soft-particles-in-brinkman-medium/sections/appendix.tex
+index 1d0a200..d6dd577 100644
+--- a/home/user/rp_agent/papers/two-soft-particles-in-brinkman-medium/versions/v1/sections/appendix.tex
++++ b/home/user/rp_agent/papers/two-soft-particles-in-brinkman-medium/sections/appendix.tex
+@@ -1,5 +1,10 @@
+[-\section{Gegenbauer-]{+\section{Identities+} and [-modified Bessel identities}-]{+stress fields}+}
+\label{app:identities}
+
+{+This appendix collects the special-function identities used to build the solution and the stress fields that follow+}
+{+from it.+}
+
+{+\subsection{Gegenbauer and modified Bessel identities}+}
+
+The derivations of \cref{sec:analysis} use standard properties of the Gegenbauer polynomials and of the
+half-integer modified Bessel functions~\cite{happel1983low}. \TODO{add Abramowitz and Stegun, Handbook of Mathematical
+@@ -57,4 +62,47 @@ Finally, the half-integer functions reduce to elementary functions,
+\end{equation}
+
+{+\subsection{Stress fields}+}
+{+\label{app:stresses}+}
+
+{+Substituting the velocities \cref{eq:ukr,eq:uktheta} and the pressure \cref{eq:pk} into the constitutive relations+}
+{+\cref{eq:constit_k}, and simplifying the Bessel terms with \cref{eq:bessel1,eq:bessel2,eq:bessel3,eq:bessel4}, gives the normal stress+}
+{+in the shells,+}
+{+\begin{equation}+}
+{+\begin{split}+}
+{+  \tau_{krr} ={}& \mu_k\sum_{n=2}^{\infty}\left[\left(4-2n-\frac{\alpha_k^2r_k^2}{n-1}\right)r_k^{n-3}A_n^{(k)}+}
+{+  + \left(2+2n+\frac{\alpha_k^2r_k^2}{n}\right)r_k^{-n-2}B_n^{(k)}\right]P_{n-1}(\zeta_k) \\+}
+{+  &- 2\mu_k\sum_{n=2}^{\infty}r_k^{-5/2}\left[(n-2)K_{n-1/2}(\alpha_kr_k) - \alpha_kr_kK_{n+1/2}(\alpha_kr_k)\right]C_n^{(k)}P_{n-1}(\zeta_k) \\+}
+{+  &- 2\mu_k\sum_{n=2}^{\infty}r_k^{-5/2}\left[(n-2)I_{n-1/2}(\alpha_kr_k) + \alpha_kr_kI_{n+1/2}(\alpha_kr_k)\right]D_n^{(k)}P_{n-1}(\zeta_k) \\+}
+{+  &- \mu_k\alpha_k^2U_k\,r_k\,P_1(\zeta_k) - c_k,+}
+{+\end{split}+}
+{+\label{eq:tau_krr}+}
+{+\end{equation}+}
+{+and the shear stress+}
+{+\begin{equation}+}
+{+\begin{split}+}
+{+  \tau_{kr\theta} ={}& \mu_k\sum_{n=2}^{\infty}\left[A_n^{(k)}n(2n-4)r_k^{n-3} + B_n^{(k)}(2n^2-2)r_k^{-n-2}\right]G_n(\zeta_k)\csc\theta_k \\+}
+{+  &+ \mu_k\sum_{n=2}^{\infty}r_k^{-5/2}\Big[C_n^{(k)}\left((2n^2-4n+\alpha_k^2r_k^2)K_{n-1/2}(\alpha_kr_k) + 2\alpha_kr_kK_{n+1/2}(\alpha_kr_k)\right) \\+}
+{+  &\qquad\qquad + D_n^{(k)}\left((2n^2-4n+\alpha_k^2r_k^2)I_{n-1/2}(\alpha_kr_k) - 2\alpha_kr_kI_{n+1/2}(\alpha_kr_k)\right)\Big]G_n(\zeta_k)\csc\theta_k .+}
+{+\end{split}+}
+{+\label{eq:tau_krtheta}+}
+{+\end{equation}+}
+{+In the exterior medium the same operations applied to \cref{eq:u3r,eq:u3theta,eq:p3} give+}
+{+\begin{equation}+}
+{+\begin{split}+}
+{+  \tau_{3rr} = \mu_3\sum_{j=1}^{2}\sum_{n=2}^{\infty}\Bigg[&\left(2+2n+\frac{\alpha_3^2r_j^2}{n}\right)r_j^{-n-2}A_{jn}^{(3)} \\+}
+{+  &- 2r_j^{-5/2}\left((n-2)K_{n-1/2}(\alpha_3r_j) - \alpha_3r_jK_{n+1/2}(\alpha_3r_j)\right)B_{jn}^{(3)}\Bigg]P_{n-1}(\zeta_j),+}
+{+\end{split}+}
+{+\label{eq:tau3rr}+}
+{+\end{equation}+}
+
+{+\begin{equation}+}
+{+\begin{split}+}
+{+  \tau_{3r\theta} = \mu_3\sum_{j=1}^{2}\sum_{n=2}^{\infty}\Bigg[&(2n^2-2)r_j^{-n-2}A_{jn}^{(3)} \\+}
+{+  &+ r_j^{-5/2}\left((2n^2-4n+\alpha_3^2r_j^2)K_{n-1/2}(\alpha_3r_j) + 2\alpha_3r_jK_{n+1/2}(\alpha_3r_j)\right)B_{jn}^{(3)}\Bigg] \\+}
+{+  &\times G_n(\zeta_j)\csc\theta_j .+}
+{+\end{split}+}
+{+\label{eq:tau3rtheta}+}
+{+\end{equation}+}
+
+\section{Fully substituted boundary conditions}
+\label{app:substituted}
+
+=================== sections/conclusion.tex
+diff --git a/home/user/rp_agent/papers/two-soft-particles-in-brinkman-medium/versions/v1/sections/conclusion.tex b/home/user/rp_agent/papers/two-soft-particles-in-brinkman-medium/sections/conclusion.tex
+index 1d0abe5..8728938 100644
+--- a/home/user/rp_agent/papers/two-soft-particles-in-brinkman-medium/versions/v1/sections/conclusion.tex
++++ b/home/user/rp_agent/papers/two-soft-particles-in-brinkman-medium/sections/conclusion.tex
+@@ -10,4 +10,9 @@
+  \item Validation: Stimson--Jeffery to all printed digits, El-Sapa et al.\ single-sphere drag to $<6\times10^{-7}$, Neale et al.\ porous
+        sphere to 0.1\%; boundary residuals below $10^{-8}$ on whole surfaces; six-digit convergence up to $\delta=0.999$ with $N\le56$.
+  {+\item Main result: the crossover between decoupled and coupled particles lies along the matched-media line+}
+{+        $\sqrt{\eta_k}\,\alpha_k=\alpha_3$ (regime map); streamlines show the exterior medium nearly at rest around soft particles but set+}
+{+        in motion by the Darcy dipole of solid ones.+}
+{+  \item Realistic systems: hydrogels give $\alpha_3\sim30$--100 for micrometre colloids; loose coronas decouple, dense+}
+{+        polyelectrolyte layers do not; results are insensitive (within 1.5\%) to the Kozeny--Carman closure constant.+}
+  \item Key physics: a resistive matrix decouples soft particles whose shells are more permeable than the matrix (far-field
+        Darcy dipole suppressed), but solid particles stay coupled through the $r^{-3}$ Darcy dipole, $W\to1-3U_r(b/h)^3$.
+
+=================== sections/introduction.tex
+diff --git a/home/user/rp_agent/papers/two-soft-particles-in-brinkman-medium/versions/v1/sections/introduction.tex b/home/user/rp_agent/papers/two-soft-particles-in-brinkman-medium/sections/introduction.tex
+index 43e7278..a7e9cda 100644
+--- a/home/user/rp_agent/papers/two-soft-particles-in-brinkman-medium/versions/v1/sections/introduction.tex
++++ b/home/user/rp_agent/papers/two-soft-particles-in-brinkman-medium/sections/introduction.tex
+@@ -47,19 +47,20 @@
+\begin{itemize}
+  \item Gap: no exact treatment of two soft particles inside a porous medium; the Brinkman--Brinkman stress jump has
+        not been applied to spherical soft particles; in a Brinkman medium the [-Stokes-]{+Stokeslet+} drag [-formula $F=4\pi\mu B$ fails-]{+theorem fails,+} and [-no general two-particle drag formula-]{+it+} is [-available.-]{+not+}
+{+        known whether a dense matrix makes particles independent: the Brinkman far field decays like $r^{-3}$, not+}
+{+        exponentially (Durlofsky and Brady~\cite{durlofsky1987analysis}).+}
+  \item [-Contribution 1: complete semi-analytical solution (overdetermined collocation, $12N+2$ unknowns) for two coaxial-]{+Realistic setting: colloids in hydrogels have $\alpha_3\sim30$--100 (gel permeabilities of White and+}
+{+        Deen~\cite{white2002agarose} and Mattern et al.~\cite{mattern2008darcy});+} soft {+layers range from dense+}
+{+        polyelectrolyte brushes (Ohshima~\cite{ohshima2009theory}) to loose gel coronas.+}
+{+  \item Contribution 1 (main finding): permeable shells switch off the long-range coupling of+} particles[-with hydrophobic slip cores-] in [-an unbounded Brinkman medium, with-]{+a dense matrix;+}
+{+        solid particles stay coupled through+} the [-Ahmadi et al.\-]{+Darcy dipole, $W\to1-3U_r(b/h)^3$; regime map of the decoupling.+}
+{+  \item Contribution 2: the Brinkman--Brinkman+} stress jump [-at-]
+[-        both shell interfaces,-]{+acts with+} the [-translating shell matrix and-]{+sign of+} the [-shell pressure constants accounted for.-]{+permeability contrast, changes $W$ by up+}
+{+        to 27\% and drops out exactly for matched media.+}
+  \item Contribution [-2: two-]{+3: an+} exact[-and independent closed-form drag expressions (shell coefficients;-] Brinkman drag theorem for {+each particle of+} a [-two-particle system that reduces to El-Sapa et al.'s solid-sphere result), plus the exact drag-]
+[-        on-]{+pair, and+} an [-isolated soft sphere used for normalisation.-]{+independent closed form from the+}
+{+        shell coefficients.+}
+  \item Contribution [-3: validation against Stimson-]{+4: a validated solution including the translating shell matrix+} and [-Jeffery,-]{+the shell pressure constants+}
+{+        (overdetermined collocation, residuals below $10^{-8}$, six-digit convergence to $\delta=0.999$; Stimson--Jeffery,+}
+        El-Sapa et [-al.\ and-]{+al.,+} Neale et [-al., with boundary residuals-]
+[-        checked everywhere on the surfaces and a convergence study up to $\delta=0.999$.-]
+[-  \item Contribution 4 (new physics): a dense matrix decouples soft particles whose shells are more permeable than the matrix,-]
+[-        whereas solid particles stay coupled through the $r^{-3}$ Darcy dipole; the stress-jump effect reverses sign with the-]
+[-        permeability contrast.-]{+al.\ recovered).+}
+  \item Contribution 5:[-parametric study (separation, matrix permeability, stress-jump coefficient, core size, size-]
+[-        ratio,-] core [-slip, viscosity ratio) for co- and counter-directional motion, with the flow structure.-]{+hydrophobicity matters only when $\alpha_1(b_1-a_1)\lesssim1$.+}
+\end{itemize}
+
+
+=================== sections/problem_formulation.tex
+diff --git a/home/user/rp_agent/papers/two-soft-particles-in-brinkman-medium/versions/v1/sections/problem_formulation.tex b/home/user/rp_agent/papers/two-soft-particles-in-brinkman-medium/sections/problem_formulation.tex
+index 2d518e4..4a155e0 100644
+--- a/home/user/rp_agent/papers/two-soft-particles-in-brinkman-medium/versions/v1/sections/problem_formulation.tex
++++ b/home/user/rp_agent/papers/two-soft-particles-in-brinkman-medium/sections/problem_formulation.tex
+@@ -276,7 +276,9 @@ and $\eta_k=1$ whenever $\hat\alpha_k=\hat\alpha_3$). Except where the viscosity
+independently, we adopt the microstructural value $\gamma_{\mathrm{KC}}=0.05$, which maps the range
+$\hat\alpha_k\in[0.01,20]$ onto porosities $\phi_k\in[0.50,1)$, typical of hydrogels and polymer
+layers. [-For-]{+The closure is a modelling choice rather than+} a [-Kozeny constant-]{+property of a specific gel: for+} $c_K=5$ [-this-]{+the+} value {+$\gamma_{\mathrm{KC}}=0.05$+}
+corresponds to[-$b_1S_0\approx9$, that is to-] grains or fibres of diameter [-$6/S_0\approx0.7\,b_1$-]
+[-if the matrix is idealised as a packing-]{+$6/S_0\approx0.7\,b_1$, and at large $\alpha_k$ it gives porosities lower than those+} of
+[-spheres. \TODO{this grain size-]{+hydrogels. Its influence on the results+} is [-not small compared with $b_1$; confirm-]{+weak, however: replacing+} $\gamma_{\mathrm{KC}}=0.05$ {+by $0.005$,+} or [-choose a smaller value (for example $0.005$)-]{+setting all porosities+}
+{+to one, changes $W$ by at most 1.5\% in+} representative {+cases+} of {+every parametric figure, because+} the [-target material, with a reference.}-]{+porosities enter only+}
+{+through the viscosity ratios $\eta_k$ and the jump groups.+}
+The symbols are collected in \cref{tab:notation}.
+
+@@ -312,4 +314,20 @@ The symbols are collected in \cref{tab:notation}.
+\end{table}
+
+{+\subsection{Physical parameter ranges}+}
+{+\label{sec:physical_ranges}+}
+
+{+The dimensionless groups map onto real systems as follows. For a particle of outer radius $b_1=1\,\mu$m in an agarose or+}
+{+agarose--dextran gel, whose Darcy permeabilities are of order $10^2$--$10^3$\,nm$^2$~\cite{white2002agarose,mattern2008darcy}, the+}
+{+screening length $\sqrt{K_3/\phi_3}$ is 10--30\,nm and $\alpha_3=b_1\sqrt{\phi_3/K_3}\approx30$--100: dense matrices are the rule rather than+}
+{+the exception for colloids in gels, whereas $\alpha_3\lesssim1$ corresponds to open fibrous media or to particles small compared+}
+{+with the screening length. The shell parameter covers a wider range. Dense polyelectrolyte layers on bacteria and+}
+{+coated latex have screening (softness) lengths of order one nanometre~\cite{ohshima2009theory}, so that $\alpha_k\gg\alpha_3$ and the+}
+{+particles behave hydrodynamically almost as solid spheres, whereas swollen gel coronas with mesh sizes comparable with+}
+{+that of the surrounding gel have $\alpha_k$ comparable with or smaller than $\alpha_3$. The continuum description requires the gap+}
+{+between the particles, $(b_1+b_2)(\delta^{-1}-1)$, and the shell thickness $b_k-a_k$ to exceed the microstructural length of the media,+}
+{+of the order of $\sqrt{K_i}$; we use gap $>3\sqrt{K_3}$ as a conservative indicator and mark the range where it fails in+}
+{+\cref{fig:W_vs_delta_lam1_alpha1}. Inertia is negligible for $\mathrm{Re}=\rho_fU_1b_1/\mu_f\ll1$, which for micrometre particles in+}
+{+water holds for velocities well above those of sedimentation or phoretic motion.+}
+
+\subsection{Statement of the problem and its difficulty}
+\label{sec:statement}
+
+=================== sections/results.tex
+diff --git a/home/user/rp_agent/papers/two-soft-particles-in-brinkman-medium/versions/v1/sections/results.tex b/home/user/rp_agent/papers/two-soft-particles-in-brinkman-medium/sections/results.tex
+index 022d3d2..a073d5c 100644
+--- a/home/user/rp_agent/papers/two-soft-particles-in-brinkman-medium/versions/v1/sections/results.tex
++++ b/home/user/rp_agent/papers/two-soft-particles-in-brinkman-medium/sections/results.tex
+@@ -108,5 +108,18 @@ like $r^{-3}$ with an amplitude that does not vanish as $\alpha_3\to\infty$, as
+solution~\cite{durlofsky1987analysis}. For a solid sphere moving with velocity $U$ in a dense matrix the dipole velocity on the axis
+at distance $h$ is $U(b/h)^3$; a second solid sphere immersed in this nearly uniform Darcy flow $V$ experiences, by
+\cref{eq:drag_general}, the force $-\tfrac23\pi\mu_3\alpha_3^2b^3(U_1-3V)$, so that $W\to1-3U_r(b/h)^3$. [-\Cref{tab:darcy}-]{+\Cref{fig:darcy_asymptote}+} confirms this
+[-limit.-]{+limit: for two solid spheres $W$ levels off at $0.954$ ($\delta=0.5$) and $0.828$ ($\delta=0.8$) in co-directional motion as $\alpha_3\to300$,+}
+{+against $0.953$ and $0.808$ from the point dipole, the difference at $\delta=0.8$ coming from the finite size of the spheres and the multiple reflections+}
+{+that the point-dipole estimate neglects.+}
+
+{+\begin{figure}[tbp]+}
+{+  \centering+}
+{+  \includegraphics[width=\textwidth]{Fig_Darcy_Asymptote.pdf}+}
+{+  \caption{Normalised drag $W$ on particle~1 against the matrix screening parameter $\alpha_3$ for two equal solid spheres (solid lines;+}
+{+  thin shells, no slip) and two equal soft particles (dashed; $a_k/b_k=0.5$, $\alpha_1=\alpha_2=2$, $\lambda_k=1$, $\xi=0$) at $\delta=0.5$ and $0.8$:+}
+{+  (a) $U_r=1$, (b) $U_r=-1$. Dotted lines: Darcy point-dipole limit $1-3U_r(\delta/2)^3$. Solid spheres remain coupled however dense the+}
+{+  matrix; soft particles decouple.}+}
+{+  \label{fig:darcy_asymptote}+}
+{+\end{figure}+}
+\finding{A soft particle whose shell is more permeable than the matrix ($\sqrt{\eta_k}\,\alpha_k<\alpha_3$) behaves differently: the fluid displaced
+by its core recirculates through the shell instead of being pushed into the matrix, so that the far-field dipole is
+@@ -115,4 +128,23 @@ $\alpha_3=100$) and the interaction is truly lost.} Permeable coatings therefore
+particles remain coupled over distances of a few radii however dense the gel.
+
+{+\begin{figure}[tbp]+}
+{+  \centering+}
+{+  \includegraphics[width=\textwidth]{Fig_Regime_Map.pdf}+}
+{+  \caption{(a) Interaction strength $1-W$ of two equal soft particles ($\delta=0.6$, $U_r=1$, $a_k/b_k=0.5$, $\lambda_k=1$, $\xi=0$) in the plane of the+}
+{+  shell screening parameter $\alpha_1=\alpha_2$ and the matrix screening parameter $\alpha_3$; the dashed line marks matched media. (b) $1-W$ against+}
+{+  $\alpha_3$ for four shells and for solid spheres, with the Darcy point-dipole level $3(b/h)^3$ (dotted). The interaction vanishes in the+}
+{+  upper-left region, where the shells are more permeable than the matrix.}+}
+{+  \label{fig:regime}+}
+{+\end{figure}+}
+
+{+The regime map of \cref{fig:regime} shows how general this behaviour is. Above the matched-media line, where the shells are+}
+{+more permeable than the matrix, the interaction strength $1-W$ is about $10^{-2}$ at $\alpha_3=10$ for $\alpha_1=\alpha_2\le1$ and below $10^{-3}$ at+}
+{+$\alpha_3=100$ for $\alpha_1=\alpha_2\le10$. Below the line the particles behave increasingly like solid spheres: for $\alpha_1=\alpha_2=100$ the+}
+{+interaction follows that of solid spheres up to $\alpha_3\approx30$ and is still $0.056$ at $\alpha_3=100$, close to the dipole level $0.081$,+}
+{+because a shell much denser than the matrix cannot carry the displaced volume flux. The crossover between the two+}
+{+behaviours therefore lies along the matched-media line $\sqrt{\eta_k}\,\alpha_k=\alpha_3$, which divides the plane into a decoupled and a+}
+{+coupled regime. For colloids in hydrogels, with $\alpha_3\sim30$--100 (\cref{sec:physical_ranges}), particles with loose gel+}
+{+coronas fall in the decoupled regime and particles with dense polyelectrolyte layers in the coupled one.+}
+
+The stress jump modifies these curves weakly, with a sign set by the permeability contrast. By \cref{eq:xistar} the effective
+jump at each interface is proportional to $\xi(\sqrt{\eta_k}\,\alpha_k-\alpha_3)$; with $\alpha_1=\alpha_2=5$ and the Kozeny--Carman closure both contrasts
+@@ -213,42 +245,24 @@ and their ordering in $\xi$ is reversed relative to the clear fluid, again follo
+\begin{figure}[tbp]
+  \centering
+  [-\includegraphics[width=\textwidth]{Fig_Streamlines_Geometry_Panel_P.pdf}-]{+\includegraphics[width=\textwidth]{Fig_Streamlines_4panel.pdf}+}
+  \caption{Streamlines {+(white) and speed $|\bm{u}|/U_1$ (colour, logarithmic scale common to all panels)+} in the meridional [-plane ($Y$ along-]{+plane, in+} the
+  [-symmetry axis)-]{+laboratory frame,+} for [-co-directional motion:-]{+two equal particles translating co-directionally ($U_r=1$) at $\delta=0.6$:+} (a) [-$\delta=0.4$, $U_r=1$, $\xi=-0.2$,-]
+[-  $(a_1,b_1)=(0.7,1.5)$, $(a_2,b_2)=(0.4,2)$, $(\alpha_1,\alpha_2,\alpha_3)=(15,4,10)$, $(\lambda_1,\lambda_2)=(10,1)$;-]{+solid spheres in a clear fluid;+}
+  (b) [-$\delta=0.6$, $U_r=2$, $\xi=0.2$,-]
+[-  $(a_1,b_1)=(0.5,1)$, $(a_2,b_2)=(1.2,2)$, $(\alpha_1,\alpha_2,\alpha_3)=(2,5,8)$, $(\lambda_1,\lambda_2)=(5,5)$;-]{+solid spheres in a dense matrix, $\alpha_3=20$;+} (c) [-$\delta=0.8$, $U_r=4$, $\xi=-0.2$,-]
+[-  $(a_1,b_1)=(1,2)$, $(a_2,b_2)=(0.6,1)$, $\alpha_1=\alpha_2=\alpha_3=5$, $\lambda_1=\lambda_2=1$; $\gamma_{\mathrm{KC}}=0.05$. Solid curves: exterior streamlines-]
+[-  ($\psi<0$); dashed curves: streamlines-]{+soft particles ($a_k/b_k=0.5$, $\alpha_1=\alpha_2=2$, $\lambda_k=1$, $\xi=0$)+} in {+a clear fluid;+}
+{+  (d)+} the [-shells; grey-]{+same soft particles at $\alpha_3=20$. Grey+} disks: cores; {+dashed circles: shell surfaces;+} arrows: direction of [-translation.}-]
+[-  \label{fig:streamlines_P}-]
+[-\end{figure}-]
+
+[-\begin{figure}[tbp]-]
+[-  \centering-]
+[-  \includegraphics[width=\textwidth]{Fig_Streamlines_Geometry_Panel_N.pdf}-]
+[-  \caption{Streamlines for counter-directional motion, with-]{+motion.+}
+{+  In+} the [-geometries of \cref{fig:streamlines_P}: (a) $U_r=-1$, (b) $U_r=-2$,-]
+[-  (c) $U_r=-4$; other parameters as in \cref{fig:streamlines_P}. Blue (red) curves: exterior streamlines with $\psi<0$ ($\psi>0$); dotted:-]
+[-  dividing streamline $\psi=0$; dashed: streamlines-]{+dense matrix the solid spheres set the surrounding medium+} in {+motion over several radii through their Darcy dipole,+}
+{+  whereas+} the [-shells.}-]
+[-  \label{fig:streamlines_N}-]
+[-\end{figure}-]
+
+[-\begin{figure}[tbp]-]
+[-  \centering-]
+[-  \includegraphics[width=\textwidth]{Fig_Velocity_Contours_Geometry.pdf}-]
+[-  \caption{Speed $|\bm{u}|/U_1$ (colour and white iso-speed lines) and-]{+soft particles drive their+} flow [-direction (arrows) for-]{+through+} the [-counter-directional cases of-]
+[-  \cref{fig:streamlines_N}: (a) $U_r=-1$, (b) $U_r=-2$, (c) $U_r=-4$. Dashed circles: shell surfaces $r_k=b_k$; grey disks: cores;-]
+[-  black arrows: direction of translation. The colour scale is capped at $|\bm{u}|/U_1=1$ to resolve-]{+shells and leave+} the [-exterior flow.}-]
+[-  \label{fig:velocity_contours}-]{+medium almost at rest.}+}
+{+  \label{fig:streamlines}+}
+\end{figure}
+
+[-The streamline patterns, computed by-]{+\Cref{fig:streamlines} shows+} the [-authors' earlier implementation for representative cases, explain-]{+flow behind+} the [-drag trends.-]{+main result.+} In[-co-directional motion (\cref{fig:streamlines_P})-] a [-single family of-]
+[-open streamlines wraps both particles: the-]{+clear+} fluid [-ahead of the leading particle is pushed forward, passes around and-]
+[-partly through the pair, and closes behind the trailing particle, so that each particle moves inside the other's-]
+[-co-moving flow. Inside dense shells ($\alpha_1=15$ in panel a) the dashed streamlines are nearly straight-]{+(panels a+} and [-parallel to-]{+c)+} the [-axis,-]{+two pairs look alike:+} the[-signature of-]
+fluid [-carried-]{+is dragged along+} with the [-translating matrix, whereas in-]{+particles over distances of many radii,+} the [-more permeable shell-]{+familiar slow decay+} of [-panel (b) ($\alpha_1=2$) they bend-]{+a Stokes disturbance,+}
+and the [-flow crosses the particle.-]{+soft particles differ only in that fluid passes through their shells.+} In[-counter-directional motion (\cref{fig:streamlines_N})-] a [-dividing streamline $\psi=0$ separates-]
+[-the fluid entrained by each particle; it lies closer to the slower particle, and in panel (c), where $U_r=-4$, it wraps tightly-]
+[-around-]{+dense matrix (panel b)+} the[-leading particle, whose-] disturbance
+[-dominates. The speed contours (\cref{fig:velocity_contours}) show that-]{+of+} the [-disturbance-]{+solid spheres+} is confined {+in its vortical part+} to a [-region-]{+layer+} of [-a few radii-]{+thickness $\alpha_3^{-1}=0.05\,b_1$+} around each [-particle in-]{+sphere, but+} the
+[-dense media-]{+streamlines outside that layer still form the closed loops+} of [-panels (a) and (b)-]
+[-($\alpha_3=10$ and 8),-]{+a potential dipole,+} and[-that-] the [-gap between counter-moving particles-]{+speed decays only to about+}
+{+$0.1\,U_1$ at two radii from the axis: this+} is[-a region of strong shear when-] the {+Darcy dipole through which the two spheres remain coupled. For the soft+}
+particles [-are close-]{+in the same matrix+} (panel [-c),-]{+d)+} the [-origin of-]{+speed outside+} the [-steep rise-]{+shells is one to two orders+} of [-$W$-]{+magnitude smaller. The fluid+}
+{+displaced by each core circulates through its own shell, as the dense streamlines inside the dashed circles show, and+}
+{+\finding{the exterior medium, which carries the interaction, is hardly disturbed: a permeable coating turns a particle+} in [-counter-directional motion.-]{+a+}
+{+gel from a long-range source of flow into a nearly invisible one~\cite{durlofsky1987analysis}}.+}
+
+The model rests on assumptions that bound its range. The Brinkman description requires pore sizes small compared with the
+
+=================== sections/solution.tex
+diff --git a/home/user/rp_agent/papers/two-soft-particles-in-brinkman-medium/versions/v1/sections/solution.tex b/home/user/rp_agent/papers/two-soft-particles-in-brinkman-medium/sections/solution.tex
+index 0576d6c..ec6de8d 100644
+--- a/home/user/rp_agent/papers/two-soft-particles-in-brinkman-medium/versions/v1/sections/solution.tex
++++ b/home/user/rp_agent/papers/two-soft-particles-in-brinkman-medium/sections/solution.tex
+@@ -105,27 +105,10 @@ non-zero mean over the sphere $r_k=b_k$, which no harmonic with $n\ge2$ can bala
+can then be met only at the collocation points and is violated between them by an amount comparable to the stresses
+themselves, and the computed drag is wrong by up to several per cent near contact (\cref{sec:validation}).
+
+Inserting \cref{eq:ukr,eq:uktheta,eq:pk} into the constitutive relations \cref{eq:constit_k}[-and simplifying the Bessel-]
+[-terms with \cref{eq:bessel1,eq:bessel2,eq:bessel3,eq:bessel4}-] gives the normal stress
+[-\begin{equation}-]
+[-\begin{split}-]
+[-  \tau_{krr} ={}& \mu_k\sum_{n=2}^{\infty}\left[\left(4-2n-\frac{\alpha_k^2r_k^2}{n-1}\right)r_k^{n-3}A_n^{(k)}-]
+[-  + \left(2+2n+\frac{\alpha_k^2r_k^2}{n}\right)r_k^{-n-2}B_n^{(k)}\right]P_{n-1}(\zeta_k) \\-]
+[-  &- 2\mu_k\sum_{n=2}^{\infty}r_k^{-5/2}\left[(n-2)K_{n-1/2}(\alpha_kr_k) - \alpha_kr_kK_{n+1/2}(\alpha_kr_k)\right]C_n^{(k)}P_{n-1}(\zeta_k) \\-]
+[-  &- 2\mu_k\sum_{n=2}^{\infty}r_k^{-5/2}\left[(n-2)I_{n-1/2}(\alpha_kr_k) + \alpha_kr_kI_{n+1/2}(\alpha_kr_k)\right]D_n^{(k)}P_{n-1}(\zeta_k) \\-]
+[-  &- \mu_k\alpha_k^2U_k\,r_k\,P_1(\zeta_k) - c_k,-]
+[-\end{split}-]
+[-\label{eq:tau_krr}-]
+[-\end{equation}-]{+$\tau_{krr}$+} and the shear stress [-\begin{equation}-]
+[-\begin{split}-]
+[-  \tau_{kr\theta} ={}& \mu_k\sum_{n=2}^{\infty}\left[A_n^{(k)}n(2n-4)r_k^{n-3} + B_n^{(k)}(2n^2-2)r_k^{-n-2}\right]G_n(\zeta_k)\csc\theta_k \\-]
+[-  &+ \mu_k\sum_{n=2}^{\infty}r_k^{-5/2}\Big[C_n^{(k)}\left((2n^2-4n+\alpha_k^2r_k^2)K_{n-1/2}(\alpha_kr_k) + 2\alpha_kr_kK_{n+1/2}(\alpha_kr_k)\right) \\-]
+[-  &\qquad\qquad + D_n^{(k)}\left((2n^2-4n+\alpha_k^2r_k^2)I_{n-1/2}(\alpha_kr_k) - 2\alpha_kr_kI_{n+1/2}(\alpha_kr_k)\right)\Big]G_n(\zeta_k)\csc\theta_k .-]
+[-\end{split}-]
+[-\label{eq:tau_krtheta}-]
+[-\end{equation}-]{+$\tau_{kr\theta}$ in the shells as series of the same modes, \cref{eq:tau_krr,eq:tau_krtheta} of+}
+{+\cref{app:stresses}.+} The [-term $-\mu_k\alpha_k^2U_kr_kP_1$-]{+normal stress contains two terms that have no counterpart+} in [-\cref{eq:tau_krr} is-]{+the clear-fluid problem:+}
+{+$-\mu_k\alpha_k^2U_kr_kP_1(\zeta_k)$,+} the normal stress produced by the Darcy drag of the translating shell matrix, and [-$-c_k$-]{+$-c_k$,+} the uniform
+part of the shell pressure.
+
+In the exterior medium the general single-sphere solution again contains $r_j^n$, $r_j^{-n+1}$, $\sqrt{r_j}\,K_{n-1/2}(\alpha_3r_j)$ and
+@@ -161,20 +144,6 @@ pressure gradient, and the harmonic modes give, as in the shells,
+\end{equation}
+so that in the Brinkman medium the pressure is carried by the harmonic coefficients $A_{jn}^{(3)}$, whereas in a clear fluid it is
+carried by the Stokeslet coefficients. The exterior stresses {+$\tau_{3rr}$ and $\tau_{3r\theta}$+} follow from [-\cref{eq:constit_k},-]
+[-\begin{equation}-]
+[-\begin{split}-]
+[-  \tau_{3rr} = \mu_3\sum_{j=1}^{2}\sum_{n=2}^{\infty}\Bigg[&\left(2+2n+\frac{\alpha_3^2r_j^2}{n}\right)r_j^{-n-2}A_{jn}^{(3)} \\-]
+[-  &- 2r_j^{-5/2}\left((n-2)K_{n-1/2}(\alpha_3r_j) - \alpha_3r_jK_{n+1/2}(\alpha_3r_j)\right)B_{jn}^{(3)}\Bigg]P_{n-1}(\zeta_j),-]
+[-\end{split}-]
+[-\label{eq:tau3rr}-]
+[-\end{equation}-]
+[-\begin{equation}-]
+[-\begin{split}-]
+[-  \tau_{3r\theta} = \mu_3\sum_{j=1}^{2}\sum_{n=2}^{\infty}\Bigg[&(2n^2-2)r_j^{-n-2}A_{jn}^{(3)} \\-]
+[-  &+ r_j^{-5/2}\left((2n^2-4n+\alpha_3^2r_j^2)K_{n-1/2}(\alpha_3r_j) + 2\alpha_3r_jK_{n+1/2}(\alpha_3r_j)\right)B_{jn}^{(3)}\Bigg] \\-]
+[-  &\times G_n(\zeta_j)\csc\theta_j .-]
+[-\end{split}-]
+[-\label{eq:tau3rtheta}-]
+[-\end{equation}-]{+\cref{eq:constit_k} in the+}
+{+same way and are listed in \cref{eq:tau3rr,eq:tau3rtheta} of \cref{app:stresses}.+}
+
+\subsection{Boundary-collocation system}
+
+=================== sections/validation.tex
+diff --git a/home/user/rp_agent/papers/two-soft-particles-in-brinkman-medium/versions/v1/sections/validation.tex b/home/user/rp_agent/papers/two-soft-particles-in-brinkman-medium/sections/validation.tex
+index 7c2b6f7..826c882 100644
+--- a/home/user/rp_agent/papers/two-soft-particles-in-brinkman-medium/versions/v1/sections/validation.tex
++++ b/home/user/rp_agent/papers/two-soft-particles-in-brinkman-medium/sections/validation.tex
+@@ -147,29 +147,4 @@ in \cref{sec:collocation}.
+\end{figure}
+
+The [-solution also answers a question that the clear-fluid problem does not raise: does a resistive matrix make two-]
+[-particles independent? \Cref{tab:darcy} gives $W$ for two equal solid spheres (thin shells, no slip, no jump) as the matrix-]
+[-becomes denser. The interaction weakens from $\alpha_3=1$ to $\alpha_3=10$ but then stops weakening, and at $\alpha_3=100$ it approaches the-]
+[-value $1\mp3(b/h)^3$ predicted by a Darcy point dipole for co- and counter-directional motion (the derivation is given in-]
+[-\cref{sec:res_alpha3}). Exponential screening therefore removes only the vortical part-]{+error budget+} of the [-interaction; the potential part-]
+[-decays algebraically, like $r^{-3}$, as for the far field of the Brinkman fundamental solution~\cite{durlofsky1987analysis}.-]
+
+[-\begin{table}[t]-]
+[-  \centering-]
+[-  \small-]
+[-  \caption{Normalised-]{+plotted+} drag [-$W$-]{+is therefore dominated by truncation, below $10^{-6}$+} for [-two equal no-slip solid spheres ($b_k/a_k=1+10^{-6}$, $\xi=0$, $\phi_k=1$) in Brinkman media of increasing-]
+[-  resistance, compared-]{+every value shown,+} with
+[-the Darcy point-dipole estimate $W_D=1-3U_r(b/h)^3=1-3U_r(\delta/2)^3$.}-]
+[-  \label{tab:darcy}-]
+[-  \begin{tabular}{@{}ccccccccc@{}}-]
+[-    \toprule-]
+[-    & \multicolumn{4}{c}{Co-directional ($U_r=1$)} & \multicolumn{4}{c}{Counter-directional ($U_r=-1$)} \\-]
+[-    \cmidrule(lr){2-5}\cmidrule(lr){6-9}-]
+[-    $\delta$ & $\alpha_3=1$ & $\alpha_3=10$ & $\alpha_3=100$ & $W_D$ & $\alpha_3=1$ & $\alpha_3=10$ & $\alpha_3=100$ & $W_D$ \\-]
+[-    \midrule-]
+[-% --- generated by figures/make_figures.py (table_darcy) ----]
+[-0.3 & 0.9749 & 0.9910 & 0.9902 & 0.9899 & 1.0265 & 1.0090 & 1.0099 & 1.0101 \\-]
+[-0.5 & 0.9070 & 0.9594 & 0.9553 & 0.9531 & 1.1230 & 1.0428 & 1.0465 & 1.0469 \\-]
+[-0.7 & 0.8277 & 0.8952 & 0.8826 & 0.8714 & 1.3690 & 1.1260 & 1.1340 & 1.1286 \\-]
+[-0.9 & 0.7650 & 0.8068 & 0.7747 & 0.7266 & 2.3867 & 1.3551 & 1.3315 & 1.2734 \\-]
+[-    \bottomrule-]
+[-  \end{tabular}-]
+[-\end{table}-]{+round-off below $10^{-12}$ and no interpolation error, since every curve is sampled at 200 or more computed points.+}
