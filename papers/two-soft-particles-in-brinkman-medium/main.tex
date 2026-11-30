@@ -29,7 +29,8 @@
 
 \newcommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}
 \newcommand{\figplaceholder}[1]{\fbox{\parbox[c][0.28\textwidth][c]{0.9\linewidth}{\centering\small #1}}}
-\newcommand{\finding}[1]{\textcolor{blue}{#1}}
+\newif\ifshowfindings \showfindingstrue   % \showfindingsfalse for submission: findings print in black
+\newcommand{\finding}[1]{\ifshowfindings\textcolor{blue}{#1}\else#1\fi}
 
 \graphicspath{{figures/}}
 

@@ -126,3 +126,23 @@ Shows "stress jump at r=b" and "slip cores at r=a" labels, which the paper stand
   α₃ = 100: 0.9991. **Author's crossing at 2.5–3 confirmed wrong (critical).**
 - Table 4: corrected model agrees with author to 3e-4 at δ = 0.4, differs by 1.8% (co) and 4.6% (counter) at δ = 0.8 —
   unresolved; the stationary-matrix model is far off, so the author's code uses the moving matrix.
+
+## Final verdicts after regeneration (1st draft, `figures/make_figures.py` + `figures/soft_pair.py`)
+
+All parametric figures were recomputed with the validated solver (shell matrix translating with the core, shell
+pressure constants c_k, rotated neighbour field, overdetermined collocation, adaptive N, exact Stokes exterior for
+α₃→0). 200+ points per curve, no failed points, second differences < 1e-4 (smooth).
+
+| Figure | Physics checks | Verdict |
+|---|---|---|
+| W vs δ | W→1 at δ→0; co < 1, counter > 1; finite at contact; slip only for α₁=1 | valid |
+| W vs α₃ | ξ curves meet exactly at α₃=5 (W=0.8700/0.9770), order reverses; W→1 as α₃→∞ (soft particles) | valid (was critical) |
+| W vs ξ | matched media α₁=α₂=α₃=5 exactly flat (0.9097/1.0906); W-ratio trends explained by F and F∞ | valid (was critical) |
+| W vs a₁/b₁ | monotone clear-fluid trend for ξ=0; jump persists as shell vanishes (acts on slip velocity) | valid |
+| W vs b₂/b₁ | W→1 for small neighbour; extremum for α₃=0.1; plateau for dense media (Darcy dipole); matched α₃=5 ξ-independent | valid |
+| W vs λ₁ | sigmoid between plateaus; largest effect for big core, clear fluid | valid |
+| W vs η₁ | α₃=5 curves meet exactly at η₁=6.25 where K₁=K₃ | valid (was critical) |
+| Error figure / Table 4 | exponential convergence; round-off ~1e-13 | valid |
+| Darcy table | W→1−3U_r(b/h)³ for solid spheres | valid (new) |
+| Streamlines / speed contours | from the authors' earlier code (moving matrix, no c_k); qualitative only | keep; regenerate in 2nd draft |
+| Schematic | redrawn: no BC labels; axis through particles; leader lines | valid |
