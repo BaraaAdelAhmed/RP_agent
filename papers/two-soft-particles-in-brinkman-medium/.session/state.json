@@ -14,7 +14,12 @@
       "gate": "structure",
       "quote": "I approve the novelty and structure, title 1, generic",
       "verified_by_hook": false
+    },
+    {
+      "gate": "draftplan",
+      "quote": "I approve the plan, option (a)",
+      "verified_by_hook": false
     }
   ],
-  "draft1_status": "audit"
+  "draft1_status": "editing"
 }

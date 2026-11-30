@@ -48,23 +48,26 @@
   \item Gap: no exact treatment of two soft particles inside a porous medium; the Brinkman--Brinkman stress jump has
         not been applied to spherical soft particles; in a Brinkman medium the Stokes drag formula $F=4\pi\mu B$ fails
         and no general two-particle drag formula is available.
-  \item Contribution 1: complete semi-analytical solution ($12N\times12N$ collocation system) for two coaxial soft
+  \item Contribution 1: complete semi-analytical solution (overdetermined collocation, $12N+2$ unknowns) for two coaxial soft
         particles with hydrophobic slip cores in an unbounded Brinkman medium, with the Ahmadi et al.\ stress jump at
-        both shell interfaces and the translating shell matrix accounted for.
+        both shell interfaces, the translating shell matrix and the shell pressure constants accounted for.
   \item Contribution 2: two exact and independent closed-form drag expressions (shell coefficients; Brinkman drag
         theorem for a two-particle system that reduces to El-Sapa et al.'s solid-sphere result), plus the exact drag
         on an isolated soft sphere used for normalisation.
-  \item Contribution 3: validation against Stimson and Jeffery, El-Sapa et al.\ and the clear-fluid limit of Aamer et
-        al., with a convergence study up to $\delta=0.999$.
-  \item Contribution 4: parametric study (separation, matrix permeability, stress-jump coefficient, core size, size
+  \item Contribution 3: validation against Stimson and Jeffery, El-Sapa et al.\ and Neale et al., with boundary residuals
+        checked everywhere on the surfaces and a convergence study up to $\delta=0.999$.
+  \item Contribution 4 (new physics): a dense matrix decouples soft particles whose shells are more permeable than the matrix,
+        whereas solid particles stay coupled through the $r^{-3}$ Darcy dipole; the stress-jump effect reverses sign with the
+        permeability contrast.
+  \item Contribution 5: parametric study (separation, matrix permeability, stress-jump coefficient, core size, size
         ratio, core slip, viscosity ratio) for co- and counter-directional motion, with the flow structure.
 \end{itemize}
 
 \subsection{Organisation of the paper}
 \begin{itemize}
-  \item \Cref{sec:formulation}: model, assumptions, boundary and interface conditions, dimensionless groups.
-  \item \Cref{sec:analysis}: general solution, collocation system, the two drag formulas, isolated sphere, limits.
-  \item \Cref{sec:results}: validation, convergence, parametric study, flow structure.
-  \item \Cref{sec:conclusion}: conclusions; appendices hold the identities, the fully substituted boundary
-        conditions, the drag derivations and the isolated-sphere system.
+  \item \Cref{sec:formulation}: model, assumptions (including the translating shell matrix), boundary and interface conditions, dimensionless groups.
+  \item \Cref{sec:analysis}: stream-function solution in two frames, shell pressure constants, overdetermined boundary collocation.
+  \item \Cref{sec:dragsec}: the two exact drag expressions (shell coefficients; Brinkman drag theorem), the isolated soft sphere and the limiting cases.
+  \item \Cref{sec:validation}: validation against Stimson--Jeffery, El-Sapa et al.\ and Neale et al.; convergence; the Darcy-dipole limit of two solid spheres.
+  \item \Cref{sec:results}: parametric study and flow structure; \cref{sec:conclusion}: conclusions; appendices: identities, fully substituted conditions, drag derivations, isolated-sphere system.
 \end{itemize}

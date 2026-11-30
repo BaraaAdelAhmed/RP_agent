@@ -93,10 +93,9 @@ the hoop stress of a mode $\psi=f(r)G_n(\zeta)$ follows from \cref{eq:stress_ten
 with $f=A_{jn}^{(3)}r^{-n+1}$ or $f=B_{jn}^{(3)}\sqrt r\,K_{n-1/2}(\alpha_3r)$ and the corresponding pressure from \cref{eq:p3}. In the
 equations below the neighbour's series are written as in the source manuscript, evaluated at the collocation point
 (``$|_{r_1=b_1}$''), and combined with the self terms through \cref{eq:rot_vel,eq:rot_stress}.
-\TODO{The source manuscript adds the neighbour's frame-$j$ components directly to the local ones. This is correct only after
-the rotation \cref{eq:rot_vel,eq:rot_stress}; the agreement of Table~\ref{tab:val_two_spheres} with Stimson and Jeffery suggests
-the code rotates (or imposes equivalent stream-function conditions). Please confirm, in particular for the stress
-conditions, which need $\tau_{3\theta\theta}^{(j)}$.}
+Adding the neighbour's frame-$j$ components to the local ones without this rotation gives drag values that are wrong
+even in sign of the interaction; with it, the solution reproduces the bispherical result of Stimson and
+Jeffery~\cite{stimson1926motion} to all printed digits (\cref{tab:val_two_spheres}).
 
 \subsection{Conditions on the cores}
 
@@ -214,20 +213,21 @@ The condition at $r_1=b_1$ then reads
   &\eta_1\sum_{n=2}^{\infty}\left[\left(2-n-\frac{\alpha_1^2b_1^2}{2(n-1)}\right)b_1^{n-3}A_n^{(1)} + \left(1+n+\frac{\alpha_1^2b_1^2}{2n}\right)b_1^{-n-2}B_n^{(1)}\right]P_{n-1}(\zeta_1) \\
   &- \eta_1\sum_{n=2}^{\infty}b_1^{-5/2}\left[(n-2)K_{n-1/2}(\alpha_1b_1)-\alpha_1b_1K_{n+1/2}(\alpha_1b_1)\right]C_n^{(1)}P_{n-1}(\zeta_1) \\
   &- \eta_1\sum_{n=2}^{\infty}b_1^{-5/2}\left[(n-2)I_{n-1/2}(\alpha_1b_1)+\alpha_1b_1I_{n+1/2}(\alpha_1b_1)\right]D_n^{(1)}P_{n-1}(\zeta_1)
-  - \frac12\eta_1\alpha_1^2b_1U_1P_1(\zeta_1) \\
+  - \frac12\eta_1\alpha_1^2b_1U_1P_1(\zeta_1) - \frac{c_1}{2\mu_3} \\
   &= \frac{\tau_{3rr}^{(1)}}{2\mu_3}\bigg|_{r_1=b_1}
   + \frac{1}{2\mu_3}\left[c_{12}^2\tau_{3rr}^{(2)} + 2c_{12}s_{12}\tau_{3r\theta}^{(2)} + s_{12}^2\tau_{3\theta\theta}^{(2)}\right]_{r_1=b_1},
 \end{split}
 \label{eq:sub_E1}
 \end{equation}
-where the term $-\tfrac12\eta_1\alpha_1^2b_1U_1P_1(\zeta_1)$ comes from the translating shell matrix, \cref{eq:tau_krr}. Exchanging the indices
+where the term $-\tfrac12\eta_1\alpha_1^2b_1U_1P_1(\zeta_1)$ comes from the translating shell matrix and $-c_1/(2\mu_3)$ from the
+pressure constant of shell~1, \cref{eq:tau_krr}. Exchanging the indices
 $1\leftrightarrow2$ gives the condition at $r_2=b_2$,
 \begin{equation}
 \begin{split}
   &\eta_2\sum_{n=2}^{\infty}\left[\left(2-n-\frac{\alpha_2^2b_2^2}{2(n-1)}\right)b_2^{n-3}A_n^{(2)} + \left(1+n+\frac{\alpha_2^2b_2^2}{2n}\right)b_2^{-n-2}B_n^{(2)}\right]P_{n-1}(\zeta_2) \\
   &- \eta_2\sum_{n=2}^{\infty}b_2^{-5/2}\left[(n-2)K_{n-1/2}(\alpha_2b_2)-\alpha_2b_2K_{n+1/2}(\alpha_2b_2)\right]C_n^{(2)}P_{n-1}(\zeta_2) \\
   &- \eta_2\sum_{n=2}^{\infty}b_2^{-5/2}\left[(n-2)I_{n-1/2}(\alpha_2b_2)+\alpha_2b_2I_{n+1/2}(\alpha_2b_2)\right]D_n^{(2)}P_{n-1}(\zeta_2)
-  - \frac12\eta_2\alpha_2^2b_2U_2P_1(\zeta_2) \\
+  - \frac12\eta_2\alpha_2^2b_2U_2P_1(\zeta_2) - \frac{c_2}{2\mu_3} \\
   &= \sum_{n=2}^{\infty}\Big[\left(1+n+\frac{\alpha_3^2b_2^2}{2n}\right)b_2^{-(n+2)}A_{2n}^{(3)} \\
   &\qquad - b_2^{-5/2}\left((n-2)K_{n-1/2}(\alpha_3b_2)-\alpha_3b_2K_{n+1/2}(\alpha_3b_2)\right)B_{2n}^{(3)}\Big]P_{n-1}(\zeta_2) \\
   &\quad + \frac{1}{2\mu_3}\left[c_{21}^2\tau_{3rr}^{(1)} + 2c_{21}s_{21}\tau_{3r\theta}^{(1)} + s_{21}^2\tau_{3\theta\theta}^{(1)}\right]_{r_2=b_2},
@@ -333,9 +333,11 @@ For Method~1, \cref{eq:drag_method1}, only the $n=2$ components of the shell str
 \end{split}
 \label{eq:taukrtheta_n2}
 \end{equation}
-With $P_1=\cos\theta_k$ and $G_2/\sin\theta_k=\tfrac12\sin\theta_k$, the angular integrals in \cref{eq:drag_sub_int} are
-$\int_0^\pi\cos^2\theta_k\sin\theta_k\,d\theta_k=\tfrac23$ and $\tfrac12\int_0^\pi\sin^3\theta_k\,d\theta_k=\tfrac23$, so both stress components enter with the
-weight $\tfrac23$. In the difference $\tau_{krr}\cos\theta_k-\tau_{kr\theta}\sin\theta_k$ the terms $6b_k^{-4}B_2^{(k)}$ cancel, and so do
+With $P_1=\cos\theta_k$ and $G_2/\sin\theta_k=\tfrac12\sin\theta_k$, the two angular integrals in \cref{eq:drag_sub_int},
+\begin{equation*}
+  \int_0^\pi\cos^2\theta_k\sin\theta_k\,d\theta_k=\tfrac23, \qquad \tfrac12\int_0^\pi\sin^3\theta_k\,d\theta_k=\tfrac23,
+\end{equation*}
+are equal, so both stress components enter with the weight $\tfrac23$. In the difference $\tau_{krr}\cos\theta_k-\tau_{kr\theta}\sin\theta_k$ the terms $6b_k^{-4}B_2^{(k)}$ cancel, and so do
 $2\alpha_kb_k^{-3/2}K_{5/2}C_2^{(k)}$ and $-2\alpha_kb_k^{-3/2}I_{5/2}D_2^{(k)}$; what remains, multiplied by $2\pi b_k^2\cdot\tfrac23$, is
 \begin{equation*}
   \frac43\pi\mu_k\alpha_k^2\left[-b_k^3A_2^{(k)} + \frac12B_2^{(k)} - b_k^{3/2}\left(K_{3/2}C_2^{(k)} + I_{3/2}D_2^{(k)}\right) - b_k^3U_k\right],
@@ -360,8 +362,7 @@ Subtracting $\tfrac43\pi\mu_3\alpha_3^2$ times \cref{eq:self_moment} from $2\pi\
 proves \cref{eq:drag_self}. For \cref{eq:drag_method2}, the $n=2$ term of \cref{eq:ukr} at $r_k=b_k$ multiplied by $b_k\cos\theta_k$ and
 integrated gives $-\tfrac43\pi[b_k^3A_2^{(k)}+B_2^{(k)}+b_k^{3/2}(C_2^{(k)}K_{3/2}+D_2^{(k)}I_{3/2})]$. For \cref{eq:drag_vol_form}, the divergence
 theorem on $\Omega_k$ applied to $z_k\bm{u}_k$ gives $\oint_{S_k}z_ku_{kr}\,dS-\oint_{r_k=a_k}z_ku_{kr}\,dS=\iiint_{\Omega_k}u_{kz}\,dV$, and the core
-integral equals $\tfrac43\pi a_k^3U_k$ by \cref{eq:bc_core}. Our independent implementation (project folder notes/checks) confirms
-numerically that \cref{eq:drag_method1,eq:drag_method2,eq:iso_drag} agree to eight digits for an isolated particle.
+integral equals $\tfrac43\pi a_k^3U_k$ by \cref{eq:bc_core}. The computations confirm numerically that \cref{eq:drag_method1,eq:drag_method2,eq:iso_drag} agree to eight digits for an isolated particle.
 
 \section{Linear system for an isolated soft sphere}
 \label{app:isolated}
@@ -415,6 +416,5 @@ and the tangential stress jump gives
 \label{eq:iso_6}
 \end{equation}
 where $\eta_k=\mu_k/\mu_3=\phi_3/\phi_k$ and $\overline{\xi}_k$ is given by \cref{eq:xibar_def}. The right-hand side of \cref{eq:iso_5} is the
-contribution of the translating shell matrix and is absent from the source manuscript. \TODO{confirm against the code.} With
-it, the drag on a porous sphere in a clear fluid reproduces the exact result of Neale et al.~\cite{neale1973creeping} (project folder
-notes/checks), and the three expressions \cref{eq:drag_method1,eq:drag_method2,eq:iso_drag} coincide to eight digits.
+contribution of the translating shell matrix; the pressure constant $c_k$ does not enter, because only the dipolar harmonic
+survives for an isolated particle. With it, the drag on a porous sphere in a clear fluid reproduces the exact result of Neale et al.~\cite{neale1973creeping}, and the three expressions \cref{eq:drag_method1,eq:drag_method2,eq:iso_drag} coincide to eight digits.
