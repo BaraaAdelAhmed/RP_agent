@@ -1,9 +1,20 @@
 {
-  "stage": "novelty",
-  "novelty_approved": false,
-  "structure_approved": false,
-  "working_title": "",
+  "stage": "review",
+  "novelty_approved": true,
+  "structure_approved": true,
+  "working_title": "Creeping motion of two coaxial soft particles with hydrophobic cores in an unbounded Brinkman medium with a porous--porous interfacial stress jump",
   "novelty_verdict": "Novel (moderate-high confidence)",
-  "approvals": [],
+  "approvals": [
+    {
+      "gate": "novelty",
+      "quote": "I approve the novelty and structure, title 1, generic",
+      "verified_by_hook": false
+    },
+    {
+      "gate": "structure",
+      "quote": "I approve the novelty and structure, title 1, generic",
+      "verified_by_hook": false
+    }
+  ],
   "draft1_status": ""
 }

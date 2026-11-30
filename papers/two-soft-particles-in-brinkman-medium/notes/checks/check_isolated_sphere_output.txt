@@ -1,0 +1,23 @@
+(i) solid no-slip sphere, b=a(1+1e-7), phi=1, xi=0:  |F|/(mu a U) vs 6pi(1+k+k^2/9)
+  alpha3=  0.1: Finf=20.755455  M1=20.755455  M2=20.755455  exact=20.755455
+  alpha3=    1: Finf=39.793506  M1=39.793506  M2=39.793506  exact=39.793507
+  alpha3=    5: Finf=165.457182  M1=165.457182  M2=165.457182  exact=165.457213
+  alpha3=   10: Finf=416.784500  M1=416.784500  M2=416.784500  exact=416.784625
+(i') slip sphere lambda=1 and lambda=1e7 (Table 3 values 24.713862 / 20.943951 at alpha3=1)
+  lam=1 alpha3=  0.1: Finf=15.192538  M1=15.192538  M2=15.192538
+  lam=1 alpha3=    1: Finf=24.713861  M1=24.713861  M2=24.713861
+  lam=1 alpha3=    5: Finf=90.058979  M1=90.058979  M2=90.058979
+  lam=1 alpha3=   10: Finf=253.870562  M1=253.870562  M2=253.870562
+  lam=1e+07 alpha3=  0.1: Finf=13.398048  M1=13.398048  M2=13.398048
+  lam=1e+07 alpha3=    1: Finf=20.943951  M1=20.943951  M2=20.943951
+  lam=1e+07 alpha3=    5: Finf=80.634198  M1=80.634199  M2=80.634194
+  lam=1e+07 alpha3=   10: Finf=241.338682  M1=241.338683  M2=241.338714
+(ii) homogeneous limit alpha_k=alpha3=5, phi_k=phi3=0.8, a=0.5, b=1, lam=1: must not depend on xi
+  xi=-0.5: Finf=-13.04811046  M1=-13.04811046  M2=-13.04811046
+  xi=+0: Finf=-13.04811046  M1=-13.04811046  M2=-13.04811046
+  xi=+0.5: Finf=-13.04811046  M1=-13.04811046  M2=-13.04811046
+  slip solid sphere radius 0.5 in same medium: -21.76962583
+(iii) generic case alpha1=2, alpha3=1 (KC phi), a=0.5,b=1, lam=1: M1 vs M2 vs Finf
+  xi=-0.5: Finf=-7.03202248  M1=-7.03202248  M2=-7.03202248
+  xi=+0: Finf=-7.22847149  M1=-7.22847149  M2=-7.22847149
+  xi=+0.5: Finf=-7.46795803  M1=-7.46795803  M2=-7.46795803
