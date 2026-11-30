@@ -16,3 +16,4 @@ papers/**/*.toc
 .claude/settings.local.json
 papers/**/*Notes.bib
 papers/**/notes/render/
+papers/**/figures/data/*__*.npy
