@@ -1,0 +1,72 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,bm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs,multirow,array}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+
+\crefname{equation}{Eq.}{Eqs.}
+\Crefname{equation}{Eq.}{Eqs.}
+\creflabelformat{equation}{(#2#1#3)}
+\crefname{figure}{Fig.}{Figs.}
+\Crefname{figure}{Fig.}{Figs.}
+\crefname{table}{Table}{Tables}
+\crefname{section}{Sec.}{Secs.}
+\Crefname{section}{Sec.}{Secs.}
+\crefname{appendix}{Appendix}{Appendices}
+\crefname{algorithm}{Algorithm}{Algorithms}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{3em}
+
+\newcommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\figplaceholder}[1]{\fbox{\parbox[c][0.28\textwidth][c]{0.9\linewidth}{\centering\small #1}}}
+\newif\ifshowfindings \showfindingstrue   % \showfindingsfalse for submission: findings print in black
+\newcommand{\finding}[1]{\ifshowfindings\textcolor{blue}{#1}\else#1\fi}
+
+\graphicspath{{figures/}}
+
+% ---------------------------------------------------------------------------------------------
+% Candidate titles (see notes/title_options.md); the chosen one is active below.
+% 1. Creeping motion of two coaxial soft particles with hydrophobic cores in an unbounded Brinkman
+%    medium with a porous--porous interfacial stress jump                                  [CHOSEN]
+% 2. Boundary collocation and an exact Brinkman drag theorem for two interacting soft spheres in a
+%    porous medium
+% 3. Matrix permeability screens the hydrodynamic interaction of two soft particles with slipping
+%    cores and Brinkman--Brinkman stress jump
+% 4. How a surrounding porous matrix modifies the interaction of two soft particles: hydrophobic
+%    cores and Brinkman--Brinkman stress jump
+% 5. Soft particle pairs in porous media: hydrophobic cores, Brinkman--Brinkman stress jump and
+%    hydrodynamic screening
+% ---------------------------------------------------------------------------------------------
+\title{Creeping motion of two coaxial soft particles with hydrophobic cores in an unbounded Brinkman medium with a porous--porous interfacial stress jump}
+\author{A. S. Aamer \and Baraa A. Ahmed \and \TODO{complete author list and affiliations}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\input{sections/abstract}
+\input{sections/introduction}
+\input{sections/problem_formulation}
+\input{sections/solution}
+\input{sections/drag}
+\input{sections/validation}
+\input{sections/results}
+\input{sections/conclusion}
+
+\appendix
+\input{sections/appendix}
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

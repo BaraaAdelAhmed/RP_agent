@@ -275,9 +275,11 @@ This closure preserves the clear-fluid limit ($\phi_3\to1$ as $\hat\alpha_3\to0$
 and $\eta_k=1$ whenever $\hat\alpha_k=\hat\alpha_3$). Except where the viscosity ratio $\eta_1=\phi_3/\phi_1$ is varied
 independently, we adopt the microstructural value $\gamma_{\mathrm{KC}}=0.05$, which maps the range
 $\hat\alpha_k\in[0.01,20]$ onto porosities $\phi_k\in[0.50,1)$, typical of hydrogels and polymer
-layers. For a Kozeny constant $c_K=5$ this value corresponds to $b_1S_0\approx9$, that is to grains or fibres of diameter $6/S_0\approx0.7\,b_1$
-if the matrix is idealised as a packing of spheres. \TODO{this grain size is not small compared with $b_1$; confirm $\gamma_{\mathrm{KC}}=0.05$ or
-choose a smaller value (for example $0.005$) representative of the target material, with a reference.}
+layers. The closure is a modelling choice rather than a property of a specific gel: for $c_K=5$ the value $\gamma_{\mathrm{KC}}=0.05$
+corresponds to grains or fibres of diameter $6/S_0\approx0.7\,b_1$, and at large $\alpha_k$ it gives porosities lower than those of
+hydrogels. Its influence on the results is weak, however: replacing $\gamma_{\mathrm{KC}}=0.05$ by $0.005$, or setting all porosities
+to one, changes $W$ by at most 1.5\% in representative cases of every parametric figure, because the porosities enter only
+through the viscosity ratios $\eta_k$ and the jump groups.
 The symbols are collected in \cref{tab:notation}.
 
 \begin{table}[t]
@@ -310,6 +312,22 @@ The symbols are collected in \cref{tab:notation}.
     \bottomrule
   \end{tabular}
 \end{table}
+
+\subsection{Physical parameter ranges}
+\label{sec:physical_ranges}
+
+The dimensionless groups map onto real systems as follows. For a particle of outer radius $b_1=1\,\mu$m in an agarose or
+agarose--dextran gel, whose Darcy permeabilities are of order $10^2$--$10^3$\,nm$^2$~\cite{white2002agarose,mattern2008darcy}, the
+screening length $\sqrt{K_3/\phi_3}$ is 10--30\,nm and $\alpha_3=b_1\sqrt{\phi_3/K_3}\approx30$--100: dense matrices are the rule rather than
+the exception for colloids in gels, whereas $\alpha_3\lesssim1$ corresponds to very open fibrous media or to particles small compared
+with the screening length. The shell parameter covers a wider range. Dense polyelectrolyte layers on bacteria and
+coated latex have screening (softness) lengths of order one nanometre~\cite{ohshima2009theory}, so that $\alpha_k\gg\alpha_3$ and the
+particles behave hydrodynamically almost as solid spheres, whereas swollen gel coronas with mesh sizes comparable with
+that of the surrounding gel have $\alpha_k$ comparable with or smaller than $\alpha_3$. The continuum description requires the gap
+between the particles, $(b_1+b_2)(\delta^{-1}-1)$, and the shell thickness $b_k-a_k$ to exceed the microstructural length of the media,
+of the order of $\sqrt{K_i}$; we use gap $>3\sqrt{K_3}$ as a conservative indicator and mark the range where it fails in
+\cref{fig:W_vs_delta_lam1_alpha1}. Inertia is negligible for $\mathrm{Re}=\rho_fU_1b_1/\mu_f\ll1$, which for micrometre particles in
+water holds for velocities well above those of sedimentation or phoretic motion.
 
 \subsection{Statement of the problem and its difficulty}
 \label{sec:statement}

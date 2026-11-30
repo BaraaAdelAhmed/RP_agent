@@ -1,5 +1,10 @@
-\section{Gegenbauer and modified Bessel identities}
+\section{Identities and stress fields}
 \label{app:identities}
+
+This appendix collects the special-function identities used to build the solution and the stress fields that follow
+from it.
+
+\subsection{Gegenbauer and modified Bessel identities}
 
 The derivations of \cref{sec:analysis} use standard properties of the Gegenbauer polynomials and of the
 half-integer modified Bessel functions~\cite{happel1983low}. \TODO{add Abramowitz and Stegun, Handbook of Mathematical
@@ -54,6 +59,49 @@ Finally, the half-integer functions reduce to elementary functions,
   I_{5/2}(z) &= \sqrt{\frac{2}{\pi z}}\left[\left(1+\frac{3}{z^2}\right)\sinh z-\frac3z\cosh z\right].
 \end{aligned}
 \label{eq:iso_bessel_elem}
+\end{equation}
+
+\subsection{Stress fields}
+\label{app:stresses}
+
+Substituting the velocities \cref{eq:ukr,eq:uktheta} and the pressure \cref{eq:pk} into the constitutive relations
+\cref{eq:constit_k}, and simplifying the Bessel terms with \cref{eq:bessel1,eq:bessel2,eq:bessel3,eq:bessel4}, gives the normal stress
+in the shells,
+\begin{equation}
+\begin{split}
+  \tau_{krr} ={}& \mu_k\sum_{n=2}^{\infty}\left[\left(4-2n-\frac{\alpha_k^2r_k^2}{n-1}\right)r_k^{n-3}A_n^{(k)}
+  + \left(2+2n+\frac{\alpha_k^2r_k^2}{n}\right)r_k^{-n-2}B_n^{(k)}\right]P_{n-1}(\zeta_k) \\
+  &- 2\mu_k\sum_{n=2}^{\infty}r_k^{-5/2}\left[(n-2)K_{n-1/2}(\alpha_kr_k) - \alpha_kr_kK_{n+1/2}(\alpha_kr_k)\right]C_n^{(k)}P_{n-1}(\zeta_k) \\
+  &- 2\mu_k\sum_{n=2}^{\infty}r_k^{-5/2}\left[(n-2)I_{n-1/2}(\alpha_kr_k) + \alpha_kr_kI_{n+1/2}(\alpha_kr_k)\right]D_n^{(k)}P_{n-1}(\zeta_k) \\
+  &- \mu_k\alpha_k^2U_k\,r_k\,P_1(\zeta_k) - c_k,
+\end{split}
+\label{eq:tau_krr}
+\end{equation}
+and the shear stress
+\begin{equation}
+\begin{split}
+  \tau_{kr\theta} ={}& \mu_k\sum_{n=2}^{\infty}\left[A_n^{(k)}n(2n-4)r_k^{n-3} + B_n^{(k)}(2n^2-2)r_k^{-n-2}\right]G_n(\zeta_k)\csc\theta_k \\
+  &+ \mu_k\sum_{n=2}^{\infty}r_k^{-5/2}\Big[C_n^{(k)}\left((2n^2-4n+\alpha_k^2r_k^2)K_{n-1/2}(\alpha_kr_k) + 2\alpha_kr_kK_{n+1/2}(\alpha_kr_k)\right) \\
+  &\qquad\qquad + D_n^{(k)}\left((2n^2-4n+\alpha_k^2r_k^2)I_{n-1/2}(\alpha_kr_k) - 2\alpha_kr_kI_{n+1/2}(\alpha_kr_k)\right)\Big]G_n(\zeta_k)\csc\theta_k .
+\end{split}
+\label{eq:tau_krtheta}
+\end{equation}
+In the exterior medium the same operations applied to \cref{eq:u3r,eq:u3theta,eq:p3} give
+\begin{equation}
+\begin{split}
+  \tau_{3rr} = \mu_3\sum_{j=1}^{2}\sum_{n=2}^{\infty}\Bigg[&\left(2+2n+\frac{\alpha_3^2r_j^2}{n}\right)r_j^{-n-2}A_{jn}^{(3)} \\
+  &- 2r_j^{-5/2}\left((n-2)K_{n-1/2}(\alpha_3r_j) - \alpha_3r_jK_{n+1/2}(\alpha_3r_j)\right)B_{jn}^{(3)}\Bigg]P_{n-1}(\zeta_j),
+\end{split}
+\label{eq:tau3rr}
+\end{equation}
+
+\begin{equation}
+\begin{split}
+  \tau_{3r\theta} = \mu_3\sum_{j=1}^{2}\sum_{n=2}^{\infty}\Bigg[&(2n^2-2)r_j^{-n-2}A_{jn}^{(3)} \\
+  &+ r_j^{-5/2}\left((2n^2-4n+\alpha_3^2r_j^2)K_{n-1/2}(\alpha_3r_j) + 2\alpha_3r_jK_{n+1/2}(\alpha_3r_j)\right)B_{jn}^{(3)}\Bigg] \\
+  &\times G_n(\zeta_j)\csc\theta_j .
+\end{split}
+\label{eq:tau3rtheta}
 \end{equation}
 
 \section{Fully substituted boundary conditions}

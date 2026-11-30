@@ -104,29 +104,12 @@ condition contains only the dipolar harmonic $P_1$ and $c_k=0$; with a neighbour
 non-zero mean over the sphere $r_k=b_k$, which no harmonic with $n\ge2$ can balance. Without $c_k$ the normal-stress condition
 can then be met only at the collocation points and is violated between them by an amount comparable to the stresses
 themselves, and the computed drag is wrong by up to several per cent near contact (\cref{sec:validation}).
-Inserting \cref{eq:ukr,eq:uktheta,eq:pk} into the constitutive relations \cref{eq:constit_k} and simplifying the Bessel
-terms with \cref{eq:bessel1,eq:bessel2,eq:bessel3,eq:bessel4} gives the normal stress
-\begin{equation}
-\begin{split}
-  \tau_{krr} ={}& \mu_k\sum_{n=2}^{\infty}\left[\left(4-2n-\frac{\alpha_k^2r_k^2}{n-1}\right)r_k^{n-3}A_n^{(k)}
-  + \left(2+2n+\frac{\alpha_k^2r_k^2}{n}\right)r_k^{-n-2}B_n^{(k)}\right]P_{n-1}(\zeta_k) \\
-  &- 2\mu_k\sum_{n=2}^{\infty}r_k^{-5/2}\left[(n-2)K_{n-1/2}(\alpha_kr_k) - \alpha_kr_kK_{n+1/2}(\alpha_kr_k)\right]C_n^{(k)}P_{n-1}(\zeta_k) \\
-  &- 2\mu_k\sum_{n=2}^{\infty}r_k^{-5/2}\left[(n-2)I_{n-1/2}(\alpha_kr_k) + \alpha_kr_kI_{n+1/2}(\alpha_kr_k)\right]D_n^{(k)}P_{n-1}(\zeta_k) \\
-  &- \mu_k\alpha_k^2U_k\,r_k\,P_1(\zeta_k) - c_k,
-\end{split}
-\label{eq:tau_krr}
-\end{equation}
-and the shear stress
-\begin{equation}
-\begin{split}
-  \tau_{kr\theta} ={}& \mu_k\sum_{n=2}^{\infty}\left[A_n^{(k)}n(2n-4)r_k^{n-3} + B_n^{(k)}(2n^2-2)r_k^{-n-2}\right]G_n(\zeta_k)\csc\theta_k \\
-  &+ \mu_k\sum_{n=2}^{\infty}r_k^{-5/2}\Big[C_n^{(k)}\left((2n^2-4n+\alpha_k^2r_k^2)K_{n-1/2}(\alpha_kr_k) + 2\alpha_kr_kK_{n+1/2}(\alpha_kr_k)\right) \\
-  &\qquad\qquad + D_n^{(k)}\left((2n^2-4n+\alpha_k^2r_k^2)I_{n-1/2}(\alpha_kr_k) - 2\alpha_kr_kI_{n+1/2}(\alpha_kr_k)\right)\Big]G_n(\zeta_k)\csc\theta_k .
-\end{split}
-\label{eq:tau_krtheta}
-\end{equation}
-The term $-\mu_k\alpha_k^2U_kr_kP_1$ in \cref{eq:tau_krr} is the normal stress produced by the Darcy drag of the translating shell
-matrix, and $-c_k$ the uniform part of the shell pressure.
+
+Inserting \cref{eq:ukr,eq:uktheta,eq:pk} into the constitutive relations \cref{eq:constit_k} gives the normal stress
+$\tau_{krr}$ and the shear stress $\tau_{kr\theta}$ in the shells as series of the same modes, \cref{eq:tau_krr,eq:tau_krtheta} of
+\cref{app:stresses}. The normal stress contains two terms that have no counterpart in the clear-fluid problem:
+$-\mu_k\alpha_k^2U_kr_kP_1(\zeta_k)$, the normal stress produced by the Darcy drag of the translating shell matrix, and $-c_k$, the uniform
+part of the shell pressure.
 
 In the exterior medium the general single-sphere solution again contains $r_j^n$, $r_j^{-n+1}$, $\sqrt{r_j}\,K_{n-1/2}(\alpha_3r_j)$ and
 $\sqrt{r_j}\,I_{n-1/2}(\alpha_3r_j)$. The condition at infinity, \cref{eq:bc_inf}, excludes $r_j^n$ and
@@ -160,22 +143,8 @@ pressure gradient, and the harmonic modes give, as in the shells,
   \label{eq:p3}
 \end{equation}
 so that in the Brinkman medium the pressure is carried by the harmonic coefficients $A_{jn}^{(3)}$, whereas in a clear fluid it is
-carried by the Stokeslet coefficients. The exterior stresses follow from \cref{eq:constit_k},
-\begin{equation}
-\begin{split}
-  \tau_{3rr} = \mu_3\sum_{j=1}^{2}\sum_{n=2}^{\infty}\Bigg[&\left(2+2n+\frac{\alpha_3^2r_j^2}{n}\right)r_j^{-n-2}A_{jn}^{(3)} \\
-  &- 2r_j^{-5/2}\left((n-2)K_{n-1/2}(\alpha_3r_j) - \alpha_3r_jK_{n+1/2}(\alpha_3r_j)\right)B_{jn}^{(3)}\Bigg]P_{n-1}(\zeta_j),
-\end{split}
-\label{eq:tau3rr}
-\end{equation}
-\begin{equation}
-\begin{split}
-  \tau_{3r\theta} = \mu_3\sum_{j=1}^{2}\sum_{n=2}^{\infty}\Bigg[&(2n^2-2)r_j^{-n-2}A_{jn}^{(3)} \\
-  &+ r_j^{-5/2}\left((2n^2-4n+\alpha_3^2r_j^2)K_{n-1/2}(\alpha_3r_j) + 2\alpha_3r_jK_{n+1/2}(\alpha_3r_j)\right)B_{jn}^{(3)}\Bigg] \\
-  &\times G_n(\zeta_j)\csc\theta_j .
-\end{split}
-\label{eq:tau3rtheta}
-\end{equation}
+carried by the Stokeslet coefficients. The exterior stresses $\tau_{3rr}$ and $\tau_{3r\theta}$ follow from \cref{eq:constit_k} in the
+same way and are listed in \cref{eq:tau3rr,eq:tau3rtheta} of \cref{app:stresses}.
 
 \subsection{Boundary-collocation system}
 \label{sec:collocation}

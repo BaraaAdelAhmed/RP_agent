@@ -1,0 +1,337 @@
+\section{Physical Model and Problem Formulation}
+\label{sec:formulation}
+
+A soft particle that moves through a gel or a packed bed exchanges momentum with two porous matrices at once: the
+permeable shell it carries and the stationary medium it crosses. When a second particle is nearby, the disturbance it
+creates must travel through the same resistive medium, so the strength and range of the interaction are no longer those
+of a clear fluid. The question this section settles is which equations, interface laws and dimensionless groups
+describe that situation completely, so that the drag on each particle is a well-defined function of a finite set of
+physical parameters.
+
+\subsection{Geometry, flow regions and coordinate systems}
+\label{sec:geometry}
+
+We consider the steady, axisymmetric, low-Reynolds-number (creeping) translation of two coaxial composite (soft)
+spherical particles embedded in an infinite, homogeneous and isotropic Brinkman porous medium saturated with an
+incompressible Newtonian fluid, as sketched in \cref{fig:schematic}. Each soft particle, labelled $k=1,2$, consists of
+a solid, impermeable, hydrophobic core of radius $a_k$ and a concentric permeable porous shell that extends from the
+core surface $r_k=a_k$ to the outer radius $r_k=b_k$. The two particles lie on the $z$ axis with a centre-to-centre
+distance $h$ between their centres $O_1$ (particle~1) and $O_2$ (particle~2, ahead of particle~1 in the positive $z$ direction), and they translate along that axis
+with constant velocities $U_1\bm{e}_z$ and $U_2\bm{e}_z$, where $\bm{e}_z$ is the unit vector along the $z$ axis. The fluid
+in the exterior porous medium is at rest far from the particles.
+
+Two local spherical coordinate systems $(r_k,\theta_k,\varphi)$, $k=1,2$, are attached to the centres $O_1$ and $O_2$:
+$r_k$ is the distance from $O_k$, $\theta_k$ is the polar angle measured from the positive $z$ direction and $\varphi$ is the
+common azimuthal angle. Because both particles move along their line of centres and every boundary is a sphere centred
+on that line, the problem is invariant under rotations about the $z$ axis and no quantity depends on $\varphi$. The two
+coordinate systems are related by
+\begin{equation}
+  r_1\cos\theta_1 = r_2\cos\theta_2 + h, \qquad r_1\sin\theta_1 = r_2\sin\theta_2,
+  \label{eq:geom2}
+\end{equation}
+which place $O_2$ at the axial position $z=h$ measured from $O_1$, and, by squaring and adding the two parts of \cref{eq:geom2},
+\begin{equation}
+  r_1^2 = r_2^2 + h^2 + 2r_2h\cos\theta_2, \qquad r_2^2 = r_1^2 + h^2 - 2r_1h\cos\theta_1 .
+  \label{eq:geom1}
+\end{equation}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{Schematic_new.pdf}
+  \caption{Two coaxial soft particles translating along the $z$ axis in an unbounded Brinkman medium. Each particle
+  $k=1,2$ has an impermeable core of radius $a_k$ and a porous shell of outer radius $b_k$ (Regions 1 and 2, permeability
+  $K_k$, porosity $\phi_k$); the exterior Region 3 has permeability $K_3$ and porosity $\phi_3$. The centres $O_1$, $O_2$ are a
+  distance $h$ apart, and $(r_k,\theta_k,\varphi)$ are the local spherical coordinates of a field point $P$ with respect to $O_k$.}
+  \label{fig:schematic}
+\end{figure}
+
+The flow domain consists of three porous regions saturated by the same incompressible Newtonian fluid, of uniform
+dynamic viscosity $\mu_f$. Region~1, $a_1\le r_1\le b_1$, is the porous shell of particle~1, with porosity $\phi_1$,
+effective viscosity $\mu_1$ and Darcy permeability $K_1$. Region~2, $a_2\le r_2\le b_2$, is the porous shell of
+particle~2, with porosity $\phi_2$, effective viscosity $\mu_2$ and permeability $K_2$. Region~3, $r_1\ge b_1$ and $r_2\ge b_2$, is
+the unbounded exterior Brinkman medium surrounding both particles, with porosity $\phi_3$, effective viscosity $\mu_3$ and
+permeability $K_3$. The shells and the exterior differ only through these three properties.
+
+\subsection{Volume-averaged Brinkman equations}
+\label{sec:governing}
+
+The model rests on the following assumptions. The particle Reynolds number $\mathrm{Re}=\rho_f U_1 b_1/\mu_f$, with
+$\rho_f$ the fluid density, is much smaller than one, as it is for colloidal and microscale particles in gels and
+porous beds, so inertia is neglected and the flow is quasi-steady: the boundary positions change on the time scale
+$h/U_k$, which is long compared with the viscous diffusion time $b_k^2\rho_f/\mu_f$. Each porous matrix is rigid,
+non-deforming, homogeneous and isotropic on the scale of the particle, so that its permeability and porosity are
+constants; this requires the pore size, of order $\sqrt{K_i}$ ($i=1,2,3$), to be small compared with $b_k$ and with the gap
+between the particles. The matrix of each shell is rigidly attached to its core and translates with it, whereas the
+exterior matrix is at rest. All pores are filled with the same Newtonian fluid, so that $\mu_f$ is the same in the three
+regions. Finally, the flow in every region is described by volume-averaged (Brinkman) equations, which retain both the
+Darcy resistance and the viscous diffusion of momentum and are therefore able to satisfy the full set of velocity and
+stress conditions at the shell surfaces~\cite{brinkman1949calculation,nield2017convection}.
+
+Let $\bm{u}_k=(u_{kr},u_{k\theta},0)$ and $p_k$ ($k=1,2,3$) denote the volume-averaged (Darcy) velocity and the pore-averaged
+pressure in Region $k$, with $u_{kr}$ and $u_{k\theta}$ the radial and polar components in the local frame. We adopt the
+volume-averaged formulation of Ahmadi et al.~\cite{ahmadi2017boundary}, which rests on the interface analysis of Chandesris
+and Jamet~\cite{chandesris2006boundary}. In it, the effective (Brinkman) viscosity of each homogeneous porous medium is
+related to the fluid viscosity and to the porosity $\phi_k\in(0,1]$ by
+\begin{equation}
+  \mu_k = \frac{\mu_f}{\phi_k}, \qquad k=1,2,3 .
+  \label{eq:eff_visc}
+\end{equation}
+The effective-viscosity ratios between each shell and the exterior medium therefore equal the inverse porosity ratios,
+\begin{equation}
+  \eta_k = \frac{\mu_k}{\mu_3} = \frac{\phi_3}{\phi_k}, \qquad k=1,2 .
+  \label{eq:eta_def}
+\end{equation}
+
+In the laboratory frame the shell matrix of particle $k$ moves with velocity $U_k\bm{e}_z$, and the Darcy resistance acts on
+the fluid velocity relative to that matrix. Mass and momentum conservation in Regions~1 and~2 then read
+\begin{equation}
+  \nabla\cdot\bm{u}_k = 0, \qquad
+  \mu_k\nabla^2\bm{u}_k - \frac{\mu_f}{K_k}\left(\bm{u}_k - U_k\bm{e}_z\right) = \nabla p_k, \qquad k=1,2,
+  \label{eq:brinkman12}
+\end{equation}
+where $\nabla$ is the gradient operator and $\nabla^2$ the Laplacian; with \cref{eq:eff_visc} the momentum equation is
+$(\mu_f/\phi_k)\nabla^2\bm{u}_k-(\mu_f/K_k)(\bm{u}_k-U_k\bm{e}_z)=\nabla p_k$.
+The relative velocity is essential. Written with $\bm{u}_k$ alone, the Darcy term would describe a shell whose matrix is
+held at rest while its core translates; for a single porous sphere in a clear fluid it would then give a drag that falls
+as the shell becomes less permeable, whereas the relative-velocity form reproduces the exact result of Neale
+et al.~\cite{neale1973creeping} (\cref{sec:validation}).
+In the exterior medium, whose matrix is at rest,
+\begin{equation}
+  \nabla\cdot\bm{u}_3 = 0, \qquad \mu_3\nabla^2\bm{u}_3 - \frac{\mu_f}{K_3}\bm{u}_3 = \nabla p_3,
+  \label{eq:brinkman3}
+\end{equation}
+that is, $(\mu_f/\phi_3)\nabla^2\bm{u}_3-(\mu_f/K_3)\bm{u}_3=\nabla p_3$. We define the dimensional Brinkman screening
+parameters $\alpha_k$, inverse lengths whose reciprocals $\alpha_k^{-1}$ (the screening lengths) measure the depth to which viscous stresses penetrate each medium~\cite{brinkman1949calculation}, by
+\begin{equation}
+  \alpha_k = \sqrt{\frac{\mu_f}{\mu_kK_k}} = \sqrt{\frac{\phi_k}{K_k}}, \qquad k=1,2,3,
+  \label{eq:alpha_def}
+\end{equation}
+where the second form uses \cref{eq:eff_visc}. Because $U_k$ is constant and $z_k=r_k\cos\theta_k$ is the axial
+coordinate measured from $O_k$, the constant body force $\mu_k\alpha_k^2U_k\bm{e}_z=\nabla(\mu_k\alpha_k^2U_kz_k)$ in
+\cref{eq:brinkman12} is a gradient and can be absorbed into a reduced pressure
+\begin{equation}
+  \tilde p_k = p_k - \mu_k\alpha_k^2U_k\,r_k\cos\theta_k, \quad k=1,2, \qquad \tilde p_3 = p_3 .
+  \label{eq:reduced_pressure}
+\end{equation}
+\Cref{eq:brinkman12,eq:brinkman3} then take the same form in all three regions,
+\begin{equation}
+  \nabla\cdot\bm{u}_k = 0, \qquad \mu_k\left(\nabla^2-\alpha_k^2\right)\bm{u}_k = \nabla\tilde p_k, \qquad k=1,2,3,
+  \label{eq:brinkman_unified}
+\end{equation}
+so that the velocity field is governed by the same operator in every region and the motion of the shell matrix enters
+only through the pressure, \cref{eq:reduced_pressure}, and hence through the normal stress.
+
+The volume-averaged stress tensor in Region $i$ is
+\begin{equation}
+  \bm{\tau}_i = -p_i\bm{I} + \frac{\mu_f}{\phi_i}\left[\nabla\bm{u}_i + (\nabla\bm{u}_i)^{t}\right], \qquad i=1,2,3,
+  \label{eq:stress_tensor}
+\end{equation}
+where $\bm{I}$ is the identity tensor and the superscript $t$ denotes the transpose. Its spherical components needed below
+are the normal stress $\tau_{krr}$ and the shear stress $\tau_{kr\theta}$,
+\begin{equation}
+  \tau_{krr} = -p_k + 2\mu_k\frac{\partial u_{kr}}{\partial r_k}, \qquad
+  \tau_{kr\theta} = \mu_k\left[\frac{1}{r_k}\frac{\partial u_{kr}}{\partial\theta_k}
+  + r_k\frac{\partial}{\partial r_k}\left(\frac{u_{k\theta}}{r_k}\right)\right], \qquad k=1,2,3 .
+  \label{eq:constit_k}
+\end{equation}
+
+\subsection{Boundary and interface conditions}
+\label{sec:bcs}
+
+The cores are impermeable and hydrophobic. Following the Navier slip model, the fluid may slide tangentially along the
+core with a slip velocity proportional to the local shear stress, the constant of proportionality being the inverse
+of the slip coefficient $\beta_k$ (a friction coefficient with units of viscosity per length). On the core surfaces,
+\begin{equation}
+  u_{kr} = U_k\cos\theta_k, \qquad u_{k\theta} + U_k\sin\theta_k = \frac{1}{\beta_k}\tau_{kr\theta},
+  \qquad \text{at } r_k=a_k,\; k=1,2,
+  \label{eq:bc_core}
+\end{equation}
+where the left-hand side of the second condition is the tangential velocity of the fluid relative to the core, since the
+core velocity $U_k\bm{e}_z$ has the tangential component $-U_k\sin\theta_k$.
+
+At each dividing surface $r_k=b_k$ the shell (Region $k$, permeability $K_k$, porosity $\phi_k$, effective viscosity $\mu_k$)
+meets the exterior medium (Region~3, permeability $K_3$, porosity $\phi_3$, effective viscosity $\mu_3$); both are permeated
+by the same fluid. Earlier treatments of porous--porous configurations imposed continuity of velocity and of the total
+stress, as done by Grosan et al.~\cite{grosan2009brinkman}. Momentum exchange across a permeable dividing surface,
+however, generally produces a discontinuity in the tangential stress, as established by Ochoa-Tapia and
+Whitaker~\cite{ochoatapia1995momentum,ochoatapia1995momentuma} for a clear-fluid/porous interface. Ahmadi et
+al.~\cite{ahmadi2017boundary} extended this result to an interface between two porous media by balancing, on each side of
+the dividing surface, the tangential viscous stress against the Darcy drag exerted by the solid matrix within a thin
+transition layer, of thickness $\epsilon_k=O(\sqrt{K_k})$ inside the shell and $\epsilon_3=O(\sqrt{K_3})$ inside the exterior
+medium. Let $\bm{n}_{k3}=\bm{e}_{r_k}$ be the unit normal pointing from the shell into the exterior medium,
+$\bm{I}-\bm{n}_{k3}\bm{n}_{k3}^{t}$ the projection onto the local tangent plane, and
+$\bm{m}_b^{(k)}=(\bm{\tau}_k-\bm{\tau}_3)\cdot\bm{n}_{k3}$ the jump in traction across $r_k=b_k$. Continuity of velocity and of
+normal traction, together with the Brinkman--Brinkman tangential stress jump of Ahmadi et al.\ (their Eqs.~(3.40)--(3.41)),
+give
+\begin{equation}
+  \bm{u}_3\big|_{r_k=b_k} = \bm{u}_k\big|_{r_k=b_k}, \qquad \bm{n}_{k3}\cdot\bm{m}_b^{(k)}\big|_{r_k=b_k} = 0,
+  \label{eq:ahmadi_vec1}
+\end{equation}
+and
+\begin{equation}
+  \left(\bm{I}-\bm{n}_{k3}\bm{n}_{k3}^{t}\right)\bm{m}_b^{(k)}\big|_{r_k=b_k}
+  = \xi\left(\frac{\mu_f}{\sqrt{K_k}}-\frac{\mu_f}{\sqrt{K_3}}\right)
+    \left(\bm{I}-\bm{n}_{k3}\bm{n}_{k3}^{t}\right)\bm{u}_k\big|_{r_k=b_k}, \qquad k=1,2,
+  \label{eq:ahmadi_vec2}
+\end{equation}
+where $\xi$ is a single dimensionless phenomenological stress-jump coefficient. It plays the role of the coefficient
+$\beta$ of Ahmadi et al.\ and is renamed here to avoid confusion with the slip coefficient $\beta_k$. Because the same $\xi$
+acts at both interfaces, differences between the two jumps arise only from the permeability contrasts
+$K_k^{-1/2}-K_3^{-1/2}$ and from the local tangential velocity. Using \cref{eq:alpha_def}, $K_i^{-1/2}=\alpha_i/\sqrt{\phi_i}$
+($i=1,2,3$), which reproduces the porosity-scaled form of Eq.~(3.44) of Ahmadi et al. Projecting
+\cref{eq:ahmadi_vec1,eq:ahmadi_vec2} onto the local spherical directions gives the scalar interface conditions
+\begin{equation}
+  u_{3r} = u_{kr}, \qquad u_{3\theta} = u_{k\theta}, \qquad \text{at } r_k=b_k,\; k=1,2,
+  \label{eq:bc_vel}
+\end{equation}
+\begin{equation}
+  \tau_{3rr} = \tau_{krr}, \qquad
+  \tau_{kr\theta}-\tau_{3r\theta} = \mu_f\xi\left(\frac{1}{\sqrt{K_k}}-\frac{1}{\sqrt{K_3}}\right)u_{k\theta}
+  = \mu_f\xi\left(\frac{\alpha_k}{\sqrt{\phi_k}}-\frac{\alpha_3}{\sqrt{\phi_3}}\right)u_{k\theta},
+  \qquad \text{at } r_k=b_k .
+  \label{eq:bc_stress}
+\end{equation}
+Far from the particles the fluid is at rest,
+\begin{equation}
+  \bm{u}_3 \to \bm{0} \quad \text{as } r_1,r_2\to\infty,
+  \label{eq:bc_inf}
+\end{equation}
+and the velocity is bounded everywhere in the closed shells.
+
+The jump condition \cref{eq:bc_stress} meets three consistency requirements. First, when the shell and the exterior
+medium have identical properties ($K_k=K_3$ and $\phi_k=\phi_3$, hence $\mu_k=\mu_3$ and $\alpha_k=\alpha_3$), the difference
+$K_k^{-1/2}-K_3^{-1/2}$ vanishes and the tangential stress is continuous for any $\xi$, so that no artificial discontinuity
+appears inside a homogeneous medium. Second, in the clear-fluid limit of the exterior ($K_3\to\infty$, so that $\alpha_3\to0$,
+$\phi_3\to1$ and $\mu_3\to\mu_f$) the term $K_3^{-1/2}$ vanishes and \cref{eq:bc_stress} reduces to the Ochoa-Tapia and
+Whitaker condition $\tau_{kr\theta}-\tau_{3r\theta}=(\mu_f\xi/\sqrt{K_k})u_{k\theta}$ used by Aamer et
+al.~\cite{aamer2025hydrophobic}. Third, $\xi=0$ gives the continuous-stress model of Grosan et
+al.~\cite{grosan2009brinkman}, so that continuous and discontinuous tangential traction are contained in one framework.
+
+The coefficient $\xi$ depends on the microstructure of the dividing surface and cannot be assigned universally; it
+requires calibration for a given pair of media. Ahmadi et al.\ showed that the flow is sensitive to both its magnitude and
+its sign, particularly at large permeability, and allowed negative, zero and positive values of order one. We follow
+them and treat $\xi$ as a parameter in an interval around the continuous-stress value $\xi=0$ (within $[-0.6,0.6]$ in the
+results). The sign of the jump in \cref{eq:bc_stress} is the product of the sign of $\xi$ and the sign of the permeability
+contrast $K_k^{-1/2}-K_3^{-1/2}$. We retain only values for which the computed drag on an isolated particle opposes its
+motion. When $\xi(K_k^{-1/2}-K_3^{-1/2})\ge0$ the interfacial term in \cref{eq:bc_stress} removes energy from the flow. The
+rate of working of the boundary tractions is then balanced by a non-negative dissipation, and the energy argument for
+Stokes and Brinkman flows~\cite{happel1983low} gives uniqueness; for the opposite sign the interface supplies energy and uniqueness is
+not guaranteed in general. For every case reported below the isolated-particle drag opposes the motion and the boundary
+conditions are satisfied to a residual below $10^{-8}$ along the whole of each surface (\cref{sec:validation}).
+
+\subsection{Dimensionless groups and porosity--permeability closure}
+\label{sec:dimensionless}
+
+Lengths are scaled by the outer radius $b_1$ of particle~1 and velocities by $U_1$. The problem is then governed by the following dimensionless
+groups. The velocity ratio is $U_r=U_2/U_1$ ($U_r=1$ for co-directional and $U_r=-1$ for counter-directional motion of
+equal speeds). The porosities $\phi_1,\phi_2,\phi_3\in(0,1]$ fix the viscosity ratios $\eta_1=\phi_3/\phi_1$ and
+$\eta_2=\phi_3/\phi_2$ of \cref{eq:eta_def}. The dimensionless screening parameters of the shells and of the exterior medium are
+\begin{equation}
+  \hat\alpha_k = b_1\alpha_k = b_1\sqrt{\frac{\phi_k}{K_k}}, \qquad k=1,2,3,
+  \label{eq:alphahat}
+\end{equation}
+where $\hat\alpha_3$ is the new parameter relative to the clear-fluid problem; from \cref{sec:validation} onwards the hat is
+dropped and $\alpha_k$ denotes $b_1\alpha_k$. The geometry is described by the core-to-core
+radius ratio $a_2/a_1$ (or the outer-radius ratio $b_2/b_1$), the shell-to-core radius ratios $\sigma_k=b_k/a_k$, and the
+separation parameter
+\begin{equation}
+  \delta = \frac{b_1+b_2}{h}, \qquad 0<\delta<1,
+  \label{eq:delta_def}
+\end{equation}
+where $\delta\to0$ corresponds to infinite separation and $\delta\to1$ to shell-to-shell contact. The slip parameters are
+\begin{equation}
+  \lambda_k = \frac{\mu_k}{a_k\beta_k} = \frac{\mu_f}{\phi_ka_k\beta_k}, \qquad k=1,2,
+  \label{eq:lambda_def}
+\end{equation}
+with $\lambda_k\to0$ for no slip and $\lambda_k\to\infty$ for perfect slip. The stress-jump coefficient $\xi$ enters through the
+dimensionless interfacial jump parameters
+\begin{equation}
+  \xi_k^* = \frac{b_1\mu_f\xi}{\mu_3}\left(\frac{1}{\sqrt{K_k}}-\frac{1}{\sqrt{K_3}}\right)
+  = \phi_3\xi\left(\frac{\hat\alpha_k}{\sqrt{\phi_k}}-\frac{\hat\alpha_3}{\sqrt{\phi_3}}\right)
+  = \sqrt{\phi_3}\,\xi\left(\sqrt{\eta_k}\,\hat\alpha_k-\hat\alpha_3\right), \qquad k=1,2 .
+  \label{eq:xistar}
+\end{equation}
+\Cref{eq:xistar} makes the role of the permeability contrast explicit: the effective jump at interface $k$ is positive,
+zero or negative according to whether $\sqrt{\eta_k}\,\hat\alpha_k$ is larger than, equal to or smaller than $\hat\alpha_3$. As
+$K_3\to\infty$ ($\hat\alpha_3\to0$, $\phi_3\to1$, $\mu_3\to\mu_f$), $\xi_k^*$ tends to
+$\xi\hat\alpha_k/\sqrt{\phi_k}=\xi\sqrt{\eta_k}\,\hat\alpha_k=b_1\mu_f\xi/(\mu_3\sqrt{K_k})$, and when the shell and exterior
+permeabilities match ($\hat\alpha_k/\sqrt{\phi_k}=\hat\alpha_3/\sqrt{\phi_3}$) it vanishes for every $\xi$.
+
+The porosity and the permeability of a porous medium are not independent. To keep them consistent during the
+parametric sweeps we use the Kozeny--Carman relation~\cite{carman1997fluid,nield2017convection},
+\begin{equation}
+  K_k = \frac{1}{c_KS_0^2}\,\frac{\phi_k^3}{(1-\phi_k)^2}, \qquad k=1,2,3,
+  \label{eq:kozeny}
+\end{equation}
+where $c_K$ is the Kozeny constant and $S_0$ the specific surface area of the solid matrix. Substituting \cref{eq:kozeny}
+into \cref{eq:alpha_def} gives $\alpha_k=S_0\sqrt{c_K}\,(1-\phi_k)/\phi_k$; scaling lengths by $b_1$ and solving for $\phi_k$ gives the
+exact closed-form coupling
+\begin{equation}
+  \phi_k = \frac{1}{1+\gamma_{\mathrm{KC}}\,\hat\alpha_k}, \qquad \gamma_{\mathrm{KC}} \equiv \frac{1}{b_1S_0\sqrt{c_K}},
+  \qquad k=1,2,3 .
+  \label{eq:kc_closure}
+\end{equation}
+This closure preserves the clear-fluid limit ($\phi_3\to1$ as $\hat\alpha_3\to0$) and the homogeneous-medium limit ($\phi_k=\phi_3$
+and $\eta_k=1$ whenever $\hat\alpha_k=\hat\alpha_3$). Except where the viscosity ratio $\eta_1=\phi_3/\phi_1$ is varied
+independently, we adopt the microstructural value $\gamma_{\mathrm{KC}}=0.05$, which maps the range
+$\hat\alpha_k\in[0.01,20]$ onto porosities $\phi_k\in[0.50,1)$, typical of hydrogels and polymer
+layers. For a Kozeny constant $c_K=5$ this value corresponds to $b_1S_0\approx9$, that is to grains or fibres of diameter $6/S_0\approx0.7\,b_1$
+if the matrix is idealised as a packing of spheres. \TODO{this grain size is not small compared with $b_1$; confirm $\gamma_{\mathrm{KC}}=0.05$ or
+choose a smaller value (for example $0.005$) representative of the target material, with a reference.}
+The symbols are collected in \cref{tab:notation}.
+
+\begin{table}[t]
+  \centering
+  \caption{Principal symbols.}
+  \label{tab:notation}
+  \small
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    Symbol & Meaning \\
+    \midrule
+    $a_k$, $b_k$ & core radius and outer shell radius of particle $k$ \\
+    $h$ & centre-to-centre distance \\
+    $(r_k,\theta_k,\varphi)$, $\zeta_k=\cos\theta_k$ & spherical coordinates centred on $O_k$ \\
+    $U_k$, $U_r=U_2/U_1$ & particle velocities and velocity ratio \\
+    $\mu_f$, $\mu_k=\mu_f/\phi_k$ & fluid viscosity and effective viscosity of Region $k$ \\
+    $\phi_k$, $K_k$ & porosity and permeability of Region $k$ ($k=3$: exterior) \\
+    $\alpha_k=\sqrt{\phi_k/K_k}$, $\hat\alpha_k=b_1\alpha_k$ & Brinkman screening parameter, dimensional and dimensionless \\
+    $\eta_k=\phi_3/\phi_k$ & shell-to-exterior viscosity ratio \\
+    $\beta_k$, $\lambda_k=\mu_k/(a_k\beta_k)$ & slip coefficient of core $k$ and slip parameter \\
+    $\xi$, $\xi_k^*$, $\overline{\xi}_k$ & stress-jump coefficient, dimensionless and modified jump groups \\
+    $\sigma_k=b_k/a_k$, $\delta=(b_1+b_2)/h$ & shell-to-core ratio and separation parameter \\
+    $\gamma_{\mathrm{KC}}$ & Kozeny--Carman closure constant \\
+    $\psi_k$, $E^2$ & Stokes stream function and axisymmetric Stokes operator \\
+    $G_n$, $P_n$ & Gegenbauer polynomial of degree $-1/2$ and Legendre polynomial \\
+    $I_\nu$, $K_\nu$ & modified Bessel functions of the first and second kinds \\
+    $F_{z,k}$, $F_{z\infty,k}$, $W_k$ & drag on particle $k$, drag on the isolated particle, normalised drag \\
+    $c_k$ & additive pressure constant in shell $k$ \\
+    $N$ & number of retained modes per series (truncation) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Statement of the problem and its difficulty}
+\label{sec:statement}
+
+For given geometry ($a_k$, $b_k$, $h$), velocities ($U_1$, $U_2$), media ($\phi_k$, $K_k$, $k=1,2,3$), slip coefficients $\beta_k$ and
+stress-jump coefficient $\xi$, the problem is to find the velocity and pressure fields that satisfy
+\cref{eq:brinkman12,eq:brinkman3} in the three regions together with the conditions
+\cref{eq:bc_core,eq:bc_vel,eq:bc_stress,eq:bc_inf}, and from them the axial hydrodynamic force $F_{z,k}$ on each particle and
+the normalised drag
+\begin{equation}
+  W_k = \frac{F_{z,k}}{F_{z\infty,k}}, \qquad k=1,2,
+  \label{eq:W_def}
+\end{equation}
+where $F_{z\infty,k}$ is the force on particle $k$ translating alone with velocity $U_k$ in the same unbounded medium.
+
+Three features make the problem harder than its clear-fluid counterpart. The exterior field must satisfy conditions on
+two non-concentric spheres, so it has to be represented in two coordinate systems at once, and the conditions on each
+sphere couple all angular modes of the other particle's field. Outside the particles the decaying solutions are no
+longer powers of $r$ but half-integer modified Bessel functions, which decay exponentially and are badly scaled against
+the algebraic modes when $\alpha_3b_k$ is large, so that the linear system becomes ill conditioned. Finally, the stress jump
+couples the tangential stress to the velocity with a coefficient whose sign depends on the permeability contrast, and the
+divergence of the exterior stress, $\nabla\cdot\bm{\tau}_3=\mu_3\alpha_3^2\bm{u}_3$, is no longer zero, so that the force on a
+particle is no longer given by a single Stokeslet coefficient. \Cref{sec:analysis} addresses each of these points: a
+separable representation in each frame, collocation to enforce the coupled conditions, and two exact drag theorems that
+avoid integrating the cross terms.

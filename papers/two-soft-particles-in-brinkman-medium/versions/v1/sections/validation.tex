@@ -1,0 +1,175 @@
+\section{Validation and Convergence}
+\label{sec:validation}
+
+A collocation solution satisfies its boundary conditions exactly only at the collocation points, so its value rests on
+two demonstrations: that it reproduces independent exact results in every limit it shares with them, and that the
+conditions are met everywhere on the surfaces, not just at the points, to an accuracy that converges with the truncation.
+Both are established here before the solution is used to explore the physics.
+
+The first test removes the shells and the porous exterior. With vanishingly thin shells ($b_k/a_k=1+10^{-6}$), no-slip cores,
+no stress jump and a clear exterior fluid ($\alpha_3=0$, solved with the Stokes exterior modes of \cref{sec:limits}), the particles become two equal solid spheres in a viscous fluid, for which
+Stimson and Jeffery~\cite{stimson1926motion} gave the exact bispherical solution. \Cref{tab:val_two_spheres} shows that the present
+solution reproduces it to all four printed digits in co-directional motion and agrees with the collocation results of
+El-Sapa et al.~\cite{elsapa2018axisymmetric} to within 0.03\% in both directions. The second test is the isolated slip sphere in a
+Brinkman medium, whose drag is known in closed form~\cite{elsapa2018axisymmetric}: across the no-slip, partial-slip and
+perfect-slip regimes and over two decades of $\alpha_3$, \cref{tab:val_single_sphere} shows relative errors below $6\times10^{-7}$, the residual
+coming from the finite shell thickness used to approximate the bare sphere.
+
+The third test concerns the translating shell
+matrix: for a porous sphere in a clear fluid the isolated-particle system of \cref{app:isolated} reproduces the drag of
+Neale et al.~\cite{neale1973creeping}, $F/(6\pi\mu_fb_1U_1)=0.4337$, $0.7634$ and $0.8880$ for $\alpha_1b_1=2$, 5 and 10, to within 0.1\%, whereas
+the same system without the matrix term gives values three to five orders of magnitude smaller.
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{Normalised drag $W=F_{z,1}/F_{z\infty,1}$ for two equal no-slip solid spheres in a clear fluid ($\alpha_3=0$,
+  $b_k/a_k=1+10^{-6}$, $\lambda_k=0$, $\xi=0$, $\phi_k=1$), compared with the exact bispherical solution of Stimson and
+  Jeffery~\cite{stimson1926motion} (S\&J) and the collocation results of El-Sapa et al.~\cite{elsapa2018axisymmetric} (Table~1 there).}
+  \label{tab:val_two_spheres}
+  \begin{tabular}{@{}ccccccc@{}}
+    \toprule
+    & \multicolumn{3}{c}{Co-directional ($U_r=1$)} & \multicolumn{3}{c}{Counter-directional ($U_r=-1$)} \\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-7}
+    $\delta$ & Present & S\&J & El-Sapa et al. & Present & El-Sapa et al. & Difference (\%) \\
+    \midrule
+    0.1 & 0.930431 & 0.9304 & 0.9301 & 1.080881 & 1.0806 & 0.026 \\
+    0.3 & 0.819853 & 0.8198 & 0.8196 & 1.287717 & 1.2874 & 0.025 \\
+    0.5 & 0.742314 & 0.7423 & 0.7421 & 1.596561 & 1.5962 & 0.023 \\
+    0.7 & 0.691333 & 0.6913 & 0.6912 & 2.170610 & 2.1701 & 0.023 \\
+    0.9 & 0.657846 & 0.6578 & 0.6577 & 4.332723 & 4.3318 & 0.021 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{Drag magnitude $|F_{z\infty,1}|/(\mu_3a_1U_1)$ on an isolated slip solid sphere ($b_1/a_1=1+10^{-7}$, $\phi_1=\phi_3=1$, $\xi=0$) in a
+  Brinkman medium, compared with the closed-form results of El-Sapa et al.~\cite{elsapa2018axisymmetric}, their Eqs.~(3.20)--(3.22).}
+  \label{tab:val_single_sphere}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    Slip regime & $\alpha_3$ & Present & El-Sapa et al. & Relative error \\
+    \midrule
+    \multirow{4}{*}{No slip ($\lambda_1=0$)}
+      & 0.1  & 20.755455  & 20.755455  & $6.05\times10^{-10}$ \\
+      & 1.0  & 39.793506  & 39.793507  & $3.16\times10^{-8}$ \\
+      & 5.0  & 165.457182 & 165.457213 & $1.90\times10^{-7}$ \\
+      & 10.0 & 416.784500 & 416.784625 & $3.02\times10^{-7}$ \\
+    \midrule
+    \multirow{4}{*}{Partial slip ($\lambda_1=1$)}
+      & 0.1  & 15.192541  & 15.192538  & $2.23\times10^{-7}$ \\
+      & 1.0  & 24.713869  & 24.713862  & $2.83\times10^{-7}$ \\
+      & 5.0  & 90.059000  & 90.058989  & $1.16\times10^{-7}$ \\
+      & 10.0 & 253.870591 & 253.870606 & $6.09\times10^{-8}$ \\
+    \midrule
+    \multirow{4}{*}{Perfect slip ($\lambda_1\to\infty$)}
+      & 0.1  & 13.398054  & 13.398048  & $4.60\times10^{-7}$ \\
+      & 1.0  & 20.943963  & 20.943951  & $5.62\times10^{-7}$ \\
+      & 5.0  & 80.634228  & 80.634211  & $2.08\times10^{-7}$ \\
+      & 10.0 & 241.338746 & 241.338759 & $5.33\times10^{-8}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Two further checks concern the two-particle solution itself. First, after the solution is computed, every boundary
+condition is evaluated at 400 points on each surface, not only at the collocation points: for the cases of
+\cref{tab:convergence_W} the largest residual is below $10^{-8}$ relative to the stress and velocity scales, and the two drag
+expressions \cref{eq:drag_method1,eq:drag_method2} agree to at least seven digits. This test is sensitive to the pressure
+constants $c_k$ of \cref{eq:pk}: without them the normal-stress residual between the collocation points is of the order of the
+stresses themselves, although the conditions hold at the points, and the drag near contact is in error by up to 2.4\%. Second,
+for matched media, $\alpha_1=\alpha_2=\alpha_3$ with equal porosities, the computed drag is independent of $\xi$ to round-off, as the interface
+law requires.
+
+Convergence with the truncation order is documented in \cref{tab:convergence_W} and \cref{fig:error_analysis_collocation}. The error
+$E(N)=|W(N)-W_{\mathrm{ref}}|$, measured against the converged value $W_{\mathrm{ref}}$, decays exponentially with $N$, the signature of a
+spectrally accurate expansion, until it reaches the round-off level near $10^{-14}$. The rate of decay falls as the particles
+approach each other, because the neighbour's field varies more rapidly over the near side of each sphere and more angular
+modes are needed to resolve it. Six-digit accuracy requires $N=12$ at $\delta=0.6$, $N=16$ at $\delta=0.8$, $N=20$--24 at $\delta=0.9$ and
+$N=32$ (co-directional) to $56$ (counter-directional) at $\delta=0.999$, and counter-directional motion, which concentrates the disturbance in the gap, converges more slowly than
+co-directional motion. All results below are converged to at least six digits by the adaptive choice of $N$ described
+in \cref{sec:collocation}.
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{Convergence of $W=F_{z,1}/F_{z\infty,1}$ with the truncation order $N$ for $b_2/b_1=2$, $\sigma_1=\sigma_2=2$, $\alpha_1=10$,
+  $\alpha_2=5$, $\alpha_3=1$, $\lambda_1=\lambda_2=1$, $\xi=-0.1$ ($\phi_1=0.6667$, $\phi_2=0.8000$, $\phi_3=0.9524$). An ellipsis marks values that agree with
+  the converged value to six decimals for every larger $N$.}
+  \label{tab:convergence_W}
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}rccccccccc@{}}
+    \toprule
+    $N$ & $\delta=0.01$ & $\delta=0.2$ & $\delta=0.4$ & $\delta=0.6$ & $\delta=0.8$ & $\delta=0.9$ & $\delta=0.95$ & $\delta=0.99$ & $\delta=0.999$ \\
+% --- generated by figures/make_figures.py (table_convergence) ---
+\midrule
+\multicolumn{10}{@{}l}{(a) Co-directional motion ($U_r=1$)} \\
+\midrule
+4 & 0.999999 & 0.992976 & 0.945197 & 0.835878 & 0.688630 & 0.609395 & 0.569294 & 0.538117 & 0.531430 \\
+6 & $\cdots$ & $\cdots$ & 0.945205 & 0.836265 & 0.694163 & 0.622613 & 0.587777 & 0.560762 & 0.554887 \\
+8 & $\cdots$ & $\cdots$ & $\cdots$ & 0.836257 & 0.694218 & 0.622831 & 0.587807 & 0.559777 & 0.553432 \\
+12 & $\cdots$ & $\cdots$ & $\cdots$ & 0.836255 & 0.694178 & 0.622755 & 0.587698 & 0.560077 & 0.553990 \\
+16 & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & 0.694182 & 0.622814 & 0.587879 & 0.560496 & 0.554426 \\
+20 & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & 0.622821 & 0.587900 & 0.560462 & 0.554339 \\
+24 & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & 0.587895 & 0.560410 & 0.554277 \\
+28 & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & 0.587892 & 0.560389 & 0.554261 \\
+32 & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & 0.587891 & 0.560383 & 0.554258 \\
+40 & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & 0.560382 & $\cdots$ \\
+\midrule
+\multicolumn{10}{@{}l}{(b) Counter-directional motion ($U_r=-1$)} \\
+\midrule
+4 & 1.000001 & 1.007051 & 1.056980 & 1.194340 & 1.483129 & 1.714803 & 1.861551 & 2.008908 & 2.048147 \\
+6 & $\cdots$ & $\cdots$ & 1.056970 & 1.194732 & 1.503813 & 1.804000 & 2.027128 & 2.273813 & 2.342557 \\
+8 & $\cdots$ & $\cdots$ & $\cdots$ & 1.194713 & 1.504695 & 1.815597 & 2.054006 & 2.309910 & 2.376665 \\
+12 & $\cdots$ & $\cdots$ & $\cdots$ & 1.194708 & 1.504260 & 1.814361 & 2.051154 & 2.292103 & 2.351210 \\
+16 & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & 1.504232 & 1.813932 & 2.049736 & 2.289401 & 2.349486 \\
+20 & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & 1.504231 & 1.813900 & 2.049686 & 2.290665 & 2.351747 \\
+24 & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & 1.813899 & 2.049737 & 2.291452 & 2.352714 \\
+28 & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & 2.049758 & 2.291759 & 2.352958 \\
+32 & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & 2.049763 & 2.291869 & 2.353003 \\
+40 & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & 2.049764 & 2.291922 & 2.353013 \\
+48 & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & 2.291926 & 2.353017 \\
+56 & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & 2.291926 & 2.353019 \\
+64 & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & 2.291925 & 2.353019 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{Fig_Error_Analysis.pdf}
+  \caption{Truncation error $E(N)=|W(N)-W_{\mathrm{ref}}|$ of the normalised drag on particle~1 against the truncation order $N$ for
+  $\delta\in\{0.3,0.7,0.9,0.99\}$: (a) co-directional motion ($U_r=1$), (b) counter-directional motion ($U_r=-1$). The dashed line marks
+  six-digit accuracy and the shaded band the round-off level; the last point for $\delta=0.99$ coincides with the reference truncation. Other parameters as in \cref{tab:convergence_W}. The error decays
+  exponentially, more slowly as $\delta\to1$.}
+  \label{fig:error_analysis_collocation}
+\end{figure}
+
+The solution also answers a question that the clear-fluid problem does not raise: does a resistive matrix make two
+particles independent? \Cref{tab:darcy} gives $W$ for two equal solid spheres (thin shells, no slip, no jump) as the matrix
+becomes denser. The interaction weakens from $\alpha_3=1$ to $\alpha_3=10$ but then stops weakening, and at $\alpha_3=100$ it approaches the
+value $1\mp3(b/h)^3$ predicted by a Darcy point dipole for co- and counter-directional motion (the derivation is given in
+\cref{sec:res_alpha3}). Exponential screening therefore removes only the vortical part of the interaction; the potential part
+decays algebraically, like $r^{-3}$, as for the far field of the Brinkman fundamental solution~\cite{durlofsky1987analysis}.
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{Normalised drag $W$ for two equal no-slip solid spheres ($b_k/a_k=1+10^{-6}$, $\xi=0$, $\phi_k=1$) in Brinkman media of increasing
+  resistance, compared with the Darcy point-dipole estimate $W_D=1-3U_r(b/h)^3=1-3U_r(\delta/2)^3$.}
+  \label{tab:darcy}
+  \begin{tabular}{@{}ccccccccc@{}}
+    \toprule
+    & \multicolumn{4}{c}{Co-directional ($U_r=1$)} & \multicolumn{4}{c}{Counter-directional ($U_r=-1$)} \\
+    \cmidrule(lr){2-5}\cmidrule(lr){6-9}
+    $\delta$ & $\alpha_3=1$ & $\alpha_3=10$ & $\alpha_3=100$ & $W_D$ & $\alpha_3=1$ & $\alpha_3=10$ & $\alpha_3=100$ & $W_D$ \\
+    \midrule
+% --- generated by figures/make_figures.py (table_darcy) ---
+0.3 & 0.9749 & 0.9910 & 0.9902 & 0.9899 & 1.0265 & 1.0090 & 1.0099 & 1.0101 \\
+0.5 & 0.9070 & 0.9594 & 0.9553 & 0.9531 & 1.1230 & 1.0428 & 1.0465 & 1.0469 \\
+0.7 & 0.8277 & 0.8952 & 0.8826 & 0.8714 & 1.3690 & 1.1260 & 1.1340 & 1.1286 \\
+0.9 & 0.7650 & 0.8068 & 0.7747 & 0.7266 & 2.3867 & 1.3551 & 1.3315 & 1.2734 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

@@ -1,0 +1,236 @@
+\section{Semi-Analytical Solution by Boundary Collocation}
+\label{sec:analysis}
+
+The coupled problem of \cref{sec:formulation} has no closed-form solution, because the exterior field must satisfy
+conditions on two non-concentric spheres. It is nevertheless linear, and every region is bounded by coordinate surfaces
+of one of two spherical frames. The question here is how far that structure carries the solution analytically: exact
+separable solutions exist in each frame, and only the coupling between the frames has to be resolved numerically, by a
+finite linear system whose accuracy can be controlled to round-off.
+
+\subsection{Stream-function formulation}
+\label{sec:streamfunction}
+
+Because the flow is axisymmetric and incompressible, the velocity in each region can be written in terms of a Stokes
+stream function $\psi_k(r_k,\theta_k)$; this representation satisfies $\nabla\cdot\bm{u}_k=0$ identically and is general for
+axisymmetric solenoidal fields without swirl~\cite{happel1983low}:
+\begin{equation}
+  \bm{u}_k = -\nabla\times\left(\frac{\psi_k}{r_k\sin\theta_k}\,\bm{e}_\phi\right), \qquad k=1,2,3,
+  \label{eq:stream_def}
+\end{equation}
+where $\bm{e}_\phi$ is the azimuthal unit vector. With $\zeta_k=\cos\theta_k$ the velocity components are
+\begin{equation}
+  u_{kr} = -\frac{1}{r_k^2\sin\theta_k}\frac{\partial\psi_k}{\partial\theta_k} = \frac{1}{r_k^2}\frac{\partial\psi_k}{\partial\zeta_k},
+  \qquad
+  u_{k\theta} = \frac{1}{r_k\sin\theta_k}\frac{\partial\psi_k}{\partial r_k} = \frac{\csc\theta_k}{r_k}\frac{\partial\psi_k}{\partial r_k}.
+  \label{eq:vel_from_psi}
+\end{equation}
+Taking the curl of the momentum equation in \cref{eq:brinkman_unified} removes the reduced pressure, since the curl of a
+gradient vanishes, and substituting \cref{eq:stream_def} gives the fourth-order equations
+\begin{equation}
+  E^2\left(E^2-\alpha_k^2\right)\psi_k = 0, \qquad k=1,2,
+  \label{eq:pde12}
+\end{equation}
+\begin{equation}
+  E^2\left(E^2-\alpha_3^2\right)\psi_3 = 0 \qquad \text{(Region 3)},
+  \label{eq:pde3}
+\end{equation}
+where $E^2$ is the axisymmetric Stokes operator in spherical coordinates,
+\begin{equation}
+  E^2 \equiv \frac{\partial^2}{\partial r^2} + \frac{\sin\theta}{r^2}\frac{\partial}{\partial\theta}\left(\frac{1}{\sin\theta}\frac{\partial}{\partial\theta}\right)
+  = \frac{\partial^2}{\partial r^2} + \frac{1-\zeta^2}{r^2}\frac{\partial^2}{\partial\zeta^2}.
+  \label{eq:E2_def}
+\end{equation}
+The motion of the shell matrix does not appear in \cref{eq:pde12}, because it contributes only a gradient to the momentum
+equation, \cref{eq:reduced_pressure}. Compared with the clear-fluid problem of Aamer et al.~\cite{aamer2025hydrophobic},
+the exterior operator $E^4$ is replaced by $E^2(E^2-\alpha_3^2)$, the decaying Stokeslet mode $r^{-n+3}$ by the exponentially decaying
+Bessel mode $\sqrt r\,K_{n-1/2}(\alpha_3r)$, the exterior pressure is carried by the harmonic rather than the Stokeslet coefficients, and
+the Ochoa-Tapia--Whitaker jump becomes the Brinkman--Brinkman jump of \cref{eq:bc_stress}; the clear-fluid problem is recovered as
+$K_3\to\infty$.
+
+
+\subsection{General solutions in the shells and in the exterior medium}
+\label{sec:solutions}
+
+The operator in \cref{eq:pde12,eq:pde3} factorises into $E^2$ and $E^2-\alpha^2$, which commute, so the general solution is the
+sum of a solution of $E^2\psi^{(H)}=0$ and a solution of $(E^2-\alpha^2)\psi^{(B)}=0$. Both equations separate in spherical
+coordinates. The angular functions are the Gegenbauer polynomials $G_n(\zeta)$ of order $n$ and degree $-1/2$, which form a
+complete set for axisymmetric stream functions that vanish on the symmetry axis~\cite{happel1983low}; the radial functions
+are $r^n$ and $r^{-n+1}$ for $E^2$ and $\sqrt r\,K_{n-1/2}(\alpha r)$ and $\sqrt r\,I_{n-1/2}(\alpha r)$ for $E^2-\alpha^2$, where
+$I_{n-1/2}$ and $K_{n-1/2}$ are the modified Bessel functions of the first and second kinds. The properties of $G_n$ and of
+the Bessel functions used below, in particular $dG_n/d\zeta=-P_{n-1}(\zeta)$ with $P_n$ the Legendre polynomial, are collected
+in \cref{app:identities}. Only $n\ge2$ appears: $n=0,1$ give a constant stream function or a uniform axial line source,
+neither of which is compatible with zero flux through the symmetry axis.
+
+Because the shells are bounded ($0<a_k\le r_k\le b_k<\infty$), all four radial solutions are admissible there, and
+\begin{equation}
+\begin{split}
+  \psi_k = \sum_{n=2}^{\infty}\Big[&A_n^{(k)}r_k^n + B_n^{(k)}r_k^{-n+1} \\
+  &+ C_n^{(k)}\sqrt{r_k}\,K_{n-1/2}(\alpha_kr_k) + D_n^{(k)}\sqrt{r_k}\,I_{n-1/2}(\alpha_kr_k)\Big]G_n(\zeta_k), \qquad k=1,2,
+\end{split}
+  \label{eq:psi_k}
+\end{equation}
+where $A_n^{(k)},B_n^{(k)},C_n^{(k)},D_n^{(k)}$ are unknown constants. Substituting \cref{eq:psi_k} into \cref{eq:vel_from_psi}
+and using $dG_n/d\zeta_k=-P_{n-1}(\zeta_k)$ and the derivative identities \cref{eq:bessel1,eq:bessel2} gives the velocity
+components
+\begin{equation}
+  u_{kr} = -\sum_{n=2}^{\infty}\left[A_n^{(k)}r_k^{n-2} + B_n^{(k)}r_k^{-n-1}
+  + r_k^{-3/2}\left(C_n^{(k)}K_{n-1/2}(\alpha_kr_k) + D_n^{(k)}I_{n-1/2}(\alpha_kr_k)\right)\right]P_{n-1}(\zeta_k),
+  \label{eq:ukr}
+\end{equation}
+\begin{equation}
+\begin{split}
+  u_{k\theta} ={}& \sum_{n=2}^{\infty}\left[nr_k^{n-2}A_n^{(k)} + (1-n)r_k^{-n-1}B_n^{(k)}\right]G_n(\zeta_k)\csc\theta_k \\
+  &+ \sum_{n=2}^{\infty}r_k^{-3/2}\Big[C_n^{(k)}\left(nK_{n-1/2}(\alpha_kr_k) - \alpha_kr_kK_{n+1/2}(\alpha_kr_k)\right) \\
+  &\qquad\qquad + D_n^{(k)}\left(nI_{n-1/2}(\alpha_kr_k) + \alpha_kr_kI_{n+1/2}(\alpha_kr_k)\right)\Big]G_n(\zeta_k)\csc\theta_k .
+\end{split}
+\label{eq:uktheta}
+\end{equation}
+
+The pressure follows from the momentum equation. Splitting $\psi_k=\psi_k^{(H)}+\psi_k^{(B)}$, with the $A_n^{(k)},B_n^{(k)}$ terms in
+$\psi_k^{(H)}$ ($E^2\psi_k^{(H)}=0$) and the $C_n^{(k)},D_n^{(k)}$ terms in $\psi_k^{(B)}$ ($(E^2-\alpha_k^2)\psi_k^{(B)}=0$), the corresponding
+velocities satisfy $\nabla^2\bm{u}_k^{(H)}=\bm{0}$ and $(\nabla^2-\alpha_k^2)\bm{u}_k^{(B)}=\bm{0}$, because $\nabla\times\nabla\times$ of the
+stream-function vector reproduces $E^2$ for axisymmetric fields~\cite{happel1983low}. Substituting into
+\cref{eq:brinkman_unified} gives $\nabla\tilde p_k=-\mu_k\alpha_k^2\bm{u}_k^{(H)}$: the Bessel modes carry no pressure. Integrating the
+radial component with \cref{eq:ukr} (the polar component gives the same result) and adding the matrix term of
+\cref{eq:reduced_pressure},
+\begin{equation}
+  p_k = \mu_k\alpha_k^2\sum_{n=2}^{\infty}\left(\frac{A_n^{(k)}}{n-1}r_k^{n-1} - \frac{B_n^{(k)}}{n}r_k^{-n}\right)P_{n-1}(\zeta_k)
+  + \mu_k\alpha_k^2U_k\,r_k\,P_1(\zeta_k) + c_k, \qquad k=1,2 .
+  \label{eq:pk}
+\end{equation}
+The constant $c_k$ is not optional. Each shell is a domain of its own, and the momentum equation fixes its pressure only up
+to an additive constant, which must be determined by the normal-stress condition on $r_k=b_k$. For an isolated particle that
+condition contains only the dipolar harmonic $P_1$ and $c_k=0$; with a neighbour present, the neighbour's pressure has a
+non-zero mean over the sphere $r_k=b_k$, which no harmonic with $n\ge2$ can balance. Without $c_k$ the normal-stress condition
+can then be met only at the collocation points and is violated between them by an amount comparable to the stresses
+themselves, and the computed drag is wrong by up to several per cent near contact (\cref{sec:validation}).
+Inserting \cref{eq:ukr,eq:uktheta,eq:pk} into the constitutive relations \cref{eq:constit_k} and simplifying the Bessel
+terms with \cref{eq:bessel1,eq:bessel2,eq:bessel3,eq:bessel4} gives the normal stress
+\begin{equation}
+\begin{split}
+  \tau_{krr} ={}& \mu_k\sum_{n=2}^{\infty}\left[\left(4-2n-\frac{\alpha_k^2r_k^2}{n-1}\right)r_k^{n-3}A_n^{(k)}
+  + \left(2+2n+\frac{\alpha_k^2r_k^2}{n}\right)r_k^{-n-2}B_n^{(k)}\right]P_{n-1}(\zeta_k) \\
+  &- 2\mu_k\sum_{n=2}^{\infty}r_k^{-5/2}\left[(n-2)K_{n-1/2}(\alpha_kr_k) - \alpha_kr_kK_{n+1/2}(\alpha_kr_k)\right]C_n^{(k)}P_{n-1}(\zeta_k) \\
+  &- 2\mu_k\sum_{n=2}^{\infty}r_k^{-5/2}\left[(n-2)I_{n-1/2}(\alpha_kr_k) + \alpha_kr_kI_{n+1/2}(\alpha_kr_k)\right]D_n^{(k)}P_{n-1}(\zeta_k) \\
+  &- \mu_k\alpha_k^2U_k\,r_k\,P_1(\zeta_k) - c_k,
+\end{split}
+\label{eq:tau_krr}
+\end{equation}
+and the shear stress
+\begin{equation}
+\begin{split}
+  \tau_{kr\theta} ={}& \mu_k\sum_{n=2}^{\infty}\left[A_n^{(k)}n(2n-4)r_k^{n-3} + B_n^{(k)}(2n^2-2)r_k^{-n-2}\right]G_n(\zeta_k)\csc\theta_k \\
+  &+ \mu_k\sum_{n=2}^{\infty}r_k^{-5/2}\Big[C_n^{(k)}\left((2n^2-4n+\alpha_k^2r_k^2)K_{n-1/2}(\alpha_kr_k) + 2\alpha_kr_kK_{n+1/2}(\alpha_kr_k)\right) \\
+  &\qquad\qquad + D_n^{(k)}\left((2n^2-4n+\alpha_k^2r_k^2)I_{n-1/2}(\alpha_kr_k) - 2\alpha_kr_kI_{n+1/2}(\alpha_kr_k)\right)\Big]G_n(\zeta_k)\csc\theta_k .
+\end{split}
+\label{eq:tau_krtheta}
+\end{equation}
+The term $-\mu_k\alpha_k^2U_kr_kP_1$ in \cref{eq:tau_krr} is the normal stress produced by the Darcy drag of the translating shell
+matrix, and $-c_k$ the uniform part of the shell pressure.
+
+In the exterior medium the general single-sphere solution again contains $r_j^n$, $r_j^{-n+1}$, $\sqrt{r_j}\,K_{n-1/2}(\alpha_3r_j)$ and
+$\sqrt{r_j}\,I_{n-1/2}(\alpha_3r_j)$. The condition at infinity, \cref{eq:bc_inf}, excludes $r_j^n$ and
+$\sqrt{r_j}\,I_{n-1/2}(\alpha_3r_j)$, the latter growing like $e^{\alpha_3r_j}$. Since \cref{eq:pde3} and all boundary and interface
+conditions are linear in the unknown fields, the exterior field is the sum of the decaying fields centred on $O_1$ and
+on $O_2$, each of which satisfies \cref{eq:pde3} and \cref{eq:bc_inf} on its own:
+\begin{equation}
+  \psi_3 = \sum_{j=1}^{2}\sum_{n=2}^{\infty}\left[A_{jn}^{(3)}r_j^{-n+1} + B_{jn}^{(3)}\sqrt{r_j}\,K_{n-1/2}(\alpha_3r_j)\right]G_n(\zeta_j),
+  \label{eq:psi3}
+\end{equation}
+where $A_{jn}^{(3)}$ and $B_{jn}^{(3)}$ ($j=1,2$; $n\ge2$) are the unknown exterior multipole coefficients. This two-centre
+representation is the one used for two spheres by Gluckman et al.~\cite{gluckman1971new} and, in a Brinkman medium, by
+El-Sapa et al.~\cite{elsapa2018axisymmetric}. Applying \cref{eq:vel_from_psi} term by term to \cref{eq:psi3}, which amounts to
+setting $A_n\to0$, $B_n\to A_{jn}^{(3)}$, $C_n\to B_{jn}^{(3)}$ and $D_n\to0$ in \cref{eq:ukr,eq:uktheta}, gives
+\begin{equation}
+  u_{3r} = -\sum_{j=1}^{2}\sum_{n=2}^{\infty}\left[A_{jn}^{(3)}r_j^{-n-1} + B_{jn}^{(3)}r_j^{-3/2}K_{n-1/2}(\alpha_3r_j)\right]P_{n-1}(\zeta_j),
+  \label{eq:u3r}
+\end{equation}
+\begin{equation}
+\begin{split}
+  u_{3\theta} = -\sum_{j=1}^{2}\sum_{n=2}^{\infty}\Big[&A_{jn}^{(3)}(n-1)r_j^{-n-1} \\
+  &- B_{jn}^{(3)}r_j^{-3/2}\left(nK_{n-1/2}(\alpha_3r_j) - \alpha_3r_jK_{n+1/2}(\alpha_3r_j)\right)\Big]G_n(\zeta_j)\csc\theta_j .
+\end{split}
+  \label{eq:u3theta}
+\end{equation}
+These components are expressed in the frame of particle $j$; on the surface of the other particle they are evaluated with
+\cref{eq:geom1,eq:geom2} and rotated into its local frame, as detailed in \cref{app:substituted}. The Bessel modes contribute no
+pressure gradient, and the harmonic modes give, as in the shells,
+\begin{equation}
+  p_3 = -\mu_3\alpha_3^2\sum_{j=1}^{2}\sum_{n=2}^{\infty}\frac{A_{jn}^{(3)}}{n}r_j^{-n}P_{n-1}(\zeta_j),
+  \label{eq:p3}
+\end{equation}
+so that in the Brinkman medium the pressure is carried by the harmonic coefficients $A_{jn}^{(3)}$, whereas in a clear fluid it is
+carried by the Stokeslet coefficients. The exterior stresses follow from \cref{eq:constit_k},
+\begin{equation}
+\begin{split}
+  \tau_{3rr} = \mu_3\sum_{j=1}^{2}\sum_{n=2}^{\infty}\Bigg[&\left(2+2n+\frac{\alpha_3^2r_j^2}{n}\right)r_j^{-n-2}A_{jn}^{(3)} \\
+  &- 2r_j^{-5/2}\left((n-2)K_{n-1/2}(\alpha_3r_j) - \alpha_3r_jK_{n+1/2}(\alpha_3r_j)\right)B_{jn}^{(3)}\Bigg]P_{n-1}(\zeta_j),
+\end{split}
+\label{eq:tau3rr}
+\end{equation}
+\begin{equation}
+\begin{split}
+  \tau_{3r\theta} = \mu_3\sum_{j=1}^{2}\sum_{n=2}^{\infty}\Bigg[&(2n^2-2)r_j^{-n-2}A_{jn}^{(3)} \\
+  &+ r_j^{-5/2}\left((2n^2-4n+\alpha_3^2r_j^2)K_{n-1/2}(\alpha_3r_j) + 2\alpha_3r_jK_{n+1/2}(\alpha_3r_j)\right)B_{jn}^{(3)}\Bigg] \\
+  &\times G_n(\zeta_j)\csc\theta_j .
+\end{split}
+\label{eq:tau3rtheta}
+\end{equation}
+
+\subsection{Boundary-collocation system}
+\label{sec:collocation}
+
+Substituting \cref{eq:ukr,eq:uktheta,eq:tau_krr,eq:tau_krtheta,eq:u3r,eq:u3theta,eq:tau3rr,eq:tau3rtheta} into the conditions
+\cref{eq:bc_core,eq:bc_vel,eq:bc_stress} gives twelve scalar equations: the normal and tangential velocity at each core
+surface (two each at $r_1=a_1$ and $r_2=a_2$) and, at each outer surface $r_k=b_k$, continuity of the normal and tangential
+velocity and of the normal stress, and the tangential stress jump. Their fully substituted forms are listed in
+\cref{app:substituted}. The tangential stress jump is written there with the modified jump group
+\begin{equation}
+  \overline{\xi}_k = \frac{\mu_f\xi}{2\mu_3\eta_k}\left(\frac{1}{\sqrt{K_k}}-\frac{1}{\sqrt{K_3}}\right)
+  = \frac{\phi_k\xi}{2}\left(\frac{\alpha_k}{\sqrt{\phi_k}}-\frac{\alpha_3}{\sqrt{\phi_3}}\right)
+  = \frac{\sqrt{\phi_3}\,\xi}{2\eta_k}\left(\sqrt{\eta_k}\,\alpha_k-\alpha_3\right), \qquad k=1,2,
+  \label{eq:xibar_def}
+\end{equation}
+which has dimensions of inverse length, vanishes identically when $K_k=K_3$ and tends to
+$\eta_k\overline{\xi}_k\to\tfrac12\xi\sqrt{\eta_k}\,\alpha_k=\mu_f\xi/(2\mu_3\sqrt{K_k})$ in the clear-fluid limit. In units of $b_1$
+the group entering the equations is
+\begin{equation}
+  \overline{\xi}_kb_k = \frac{b_k}{b_1}\frac{\xi_k^*}{2\eta_k}
+  = \frac{b_k}{b_1}\frac{\phi_k\xi}{2}\left(\frac{\hat\alpha_k}{\sqrt{\phi_k}}-\frac{\hat\alpha_3}{\sqrt{\phi_3}}\right), \qquad k=1,2 .
+  \label{eq:xibar_dimless}
+\end{equation}
+
+On a surface of particle $k$ the self-field terms (frame $k$) are orthogonal in $\theta_k$, but the terms of the other
+particle, evaluated through \cref{eq:geom1,eq:geom2} and rotated into the local frame (\cref{app:rotation}), couple all modes,
+so the conditions cannot be projected mode by mode. Following the boundary-collocation method of Gluckman et
+al.~\cite{gluckman1971new} and Ganatos et al.~\cite{ganatos1980strong}, every series is truncated after $N$ terms
+($n=2,3,\dots,N+1$), which leaves $4N$ coefficients in each shell ($A_n^{(k)},B_n^{(k)},C_n^{(k)},D_n^{(k)}$), $4N$ in the exterior
+($A_{1n}^{(3)},B_{1n}^{(3)},A_{2n}^{(3)},B_{2n}^{(3)}$) and the two pressure constants $c_1,c_2$, that is $12N+2$ unknowns. The six conditions on each
+particle are imposed at the $M=N+1$ polar angles $\theta_m=(m-\tfrac12)\pi/M$, $m=1,\dots,M$, on each of its two surfaces, which avoid
+the axis, where the tangential conditions are satisfied identically because $G_n(\zeta)\csc\theta\to0$, and give $12M=12N+12$
+equations; the slightly overdetermined system is solved in the least-squares sense after scaling its rows and columns to
+unit norm. Each radial function is normalised by its value at the radius where it is largest within its region
+($r^n$ and $\sqrt r\,I_{n-1/2}$ at $b_k$, $r^{-n+1}$ and $\sqrt r\,K_{n-1/2}$ at $a_k$ in the shells, and the exterior functions at $b_k$), and the
+Bessel functions are evaluated through the logarithms of their ratios, obtained by stable recurrences, so that neither
+overflow nor loss of significance occurs for the high orders and the wide range of radii involved. The truncation $N$ is
+increased through $12,16,24,\dots,80$ until two successive values of the drag agree to $10^{-9}$, or, when round-off grows
+before that level is reached, the value at which successive truncations agree best is taken; every value reported agrees
+with the next truncation to better than $10^{-6}$. The procedure is summarised in \cref{alg:collocation}.
+
+\begin{algorithm}[t]
+  \caption{Boundary collocation for two soft particles in a Brinkman medium}
+  \label{alg:collocation}
+  \begin{algorithmic}[1]
+    \State Input $a_k,b_k,U_k,\lambda_k,\hat\alpha_k$ ($k=1,2$), $\hat\alpha_3$, $\delta$, $\xi$, $\gamma_{\mathrm{KC}}$; set $\phi_k$ from \cref{eq:kc_closure}, $\eta_k$, $\overline{\xi}_k$, $h=(b_1+b_2)/\delta$.
+    \State Choose $N$; set $M=N+1$ and $\theta_m=(m-\tfrac12)\pi/M$, $m=1,\dots,M$.
+    \For{each surface $r_1=a_1$, $r_2=a_2$, $r_1=b_1$, $r_2=b_2$ and each $\theta_m$}
+      \State Map the point to the other frame with \cref{eq:geom1,eq:geom2}; rotate the neighbour's field, \cref{eq:rot_vel,eq:rot_stress}.
+      \State Fill the rows of the conditions \cref{eq:sub_A,eq:sub_B,eq:sub_C1,eq:sub_C2,eq:sub_D1,eq:sub_D2,eq:sub_E1,eq:sub_E2,eq:sub_F1,eq:sub_F2}.
+    \EndFor
+    \State Scale rows and columns; solve the $12M\times(12N+2)$ system in the least-squares sense.
+    \State Compute $F_{z,k}$ from \cref{eq:drag_method1} and from \cref{eq:drag_method2}; stop if they differ by more than a set tolerance.
+    \State Solve the $6\times6$ system of \cref{app:isolated} for $F_{z\infty,k}$ and form $W_k=F_{z,k}/F_{z\infty,k}$.
+    \State Increase $N$ until $W_k$ changes by less than $10^{-9}$ (or take the best-agreeing truncation).
+  \end{algorithmic}
+\end{algorithm}
+

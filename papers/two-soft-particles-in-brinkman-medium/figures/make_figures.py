@@ -64,7 +64,7 @@ def _lab(title, l):
 
 
 def two_panel(name, x, curves, xlabel, colour_labels, style_labels, colour_title, style_title,
-              logx=False, vline=None, ylabels=("$W$", "$W$")):
+              logx=False, vline=None, ylabels=("$W$", "$W$"), shade=None):
     """curves[(panel, ci, si)] = y array."""
     fig, axs = plt.subplots(1, 2, figsize=(7.0, 2.75))
     for p, ax in enumerate(axs):
@@ -73,6 +73,7 @@ def two_panel(name, x, curves, xlabel, colour_labels, style_labels, colour_title
                 ax.plot(x, y, color=COL[ci], ls=LS[si])
         if logx: ax.set_xscale("log")
         if vline is not None: ax.axvline(vline, color="0.5", lw=0.6, ls="-.")
+        if shade is not None: ax.axvspan(shade, x[-1], color="0.9", lw=0, zorder=0)
         ax.set_xlabel(xlabel); ax.set_ylabel(ylabels[p])
         ax.set_xlim(x[0], x[-1])
         ax.text(0.0, 1.02, "(a) $U_r=1$" if p == 0 else "(b) $U_r=-1$", transform=ax.transAxes, va="bottom")
@@ -100,8 +101,10 @@ def fig_delta():
         return out
     D = cached(name, compute)
     curves = {tuple(map(int, k.split("_"))): v for k, v in D.items() if k != "x"}
+    # gap (b1+b2)(1/delta-1) < 3 sqrt(K3) = 3 sqrt(phi3)/alpha3 (alpha3 = 5, phi3 = 0.8): Brinkman continuum questionable
+    dmax = 1/(1 + 3*np.sqrt(0.8)/5/3.0)
     two_panel(name, D["x"], curves, r"$\delta$", ["1", "5", "10"], [r"\to0", "1", r"\to\infty"],
-              r"$\alpha_1=$", r"$\lambda_1$")
+              r"$\alpha_1=$", r"$\lambda_1$", shade=dmax)
     _fix_math_legend(name)
 
 

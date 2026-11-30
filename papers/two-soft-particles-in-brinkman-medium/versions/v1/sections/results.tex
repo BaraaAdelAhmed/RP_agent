@@ -1,0 +1,259 @@
+\section{Hydrodynamic Interaction: Results and Discussion}
+\label{sec:results}
+
+The drag on each particle is now a function of eleven dimensionless groups, and the physical question is which of them
+control the interaction when the particles move through a porous matrix rather than a clear fluid. Two mechanisms compete.
+The matrix damps the vortical part of each particle's disturbance over the screening length $\alpha_3^{-1}$, whereas the soft
+shells and the interface law decide how much fluid each particle pushes into the medium and how strongly the medium grips
+its surface. We follow the normalised drag $W\equiv W_1=F_{z,1}/F_{z\infty,1}$ on particle~1 through the groups that carry these
+mechanisms, and close with the flow fields that explain the trends. Lengths are scaled by $b_1$, and unless the viscosity ratio
+$\eta_1$ is varied on its own the porosities follow the Kozeny--Carman closure $\phi_k=(1+0.05\,\alpha_k)^{-1}$ of \cref{eq:kc_closure}; the
+parameters of each figure are listed in \cref{tab:params}. Every curve is computed with at least 200 points and is converged to
+six digits (\cref{sec:validation}); the clear-fluid curves ($\alpha_3\to0$) use the exact Stokes exterior of \cref{sec:limits}.
+
+\begin{table}[t]
+  \centering
+  \caption{Parameters of the figures. In all cases $\gamma_{\mathrm{KC}}=0.05$ and lengths are scaled by $b_1$; $\alpha_3\to0$ denotes the exact clear-fluid limit.}
+  \label{tab:params}
+  \small
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}p{7.4cm}@{}}
+    \toprule
+    Figure & Varied (curves) & Fixed \\
+    \midrule
+    \Cref{fig:W_vs_delta_lam1_alpha1} & $\delta$ ($\lambda_1\to0,1,\to\infty$, $\alpha_1\in\{1,5,10\}$) & $b_2/b_1=2$, $a_k/b_k=0.5$, $\alpha_2=\alpha_3=5$, $\lambda_2=1$, $\xi=-0.3$ \\
+    \Cref{fig:W_vs_alpha3_delta_xi} & $\alpha_3$ ($\delta\in\{0.001,0.5,0.9\}$, $\xi\in\{-0.3,0,0.3\}$) & $b_2/b_1=1$, $\sigma_k=2$, $\alpha_1=\alpha_2=5$, $\lambda_k=1$ \\
+    \Cref{fig:W_vs_xi_alpha3_alpha1} & $\xi$ ($\alpha_3\to0$, 1, 5, $\alpha_1\in\{1,5,20\}$) & $\delta=0.6$, $b_2/b_1=2$, $\sigma_k=2$, $\alpha_2=5$, $\lambda_k=1$ \\
+    \Cref{fig:W_vs_a1b1_alpha3_xi} & $a_1/b_1$ ($\alpha_3\to0$, 1, 5, $\xi\in\{-0.5,0,0.5\}$) & $\delta=0.8$, $b_2/b_1=1$, $\sigma_2=2$, $\alpha_1=2$, $\alpha_2=5$, $\lambda_k=1$ \\
+    \Cref{fig:W_vs_b2b1_alpha3_xi} & $b_2/b_1$ ($\alpha_3\in\{0.1,5,10\}$, $\xi\in\{-0.5,0,0.5\}$) & $\delta=0.5$, $\sigma_k=2$, $\alpha_1=\alpha_2=5$, $\lambda_k=1$ \\
+    \Cref{fig:W_vs_lam1_a1b1_alpha3} & $\lambda_1$ ($a_1/b_1\in\{0.5,0.75,0.9\}$, $\alpha_3\to0$, 1, 5) & $\delta=0.9$, $b_2/b_1=1$, $\sigma_2=2$, $\alpha_1=1$, $\alpha_2=5$, $\lambda_2=1$, $\xi=-0.1$ \\
+    \Cref{fig:W_vs_eta1_alpha3_xi} & $\eta_1$ ($\alpha_3\to0$, 1, 5, $\xi\in\{-0.5,0,0.5\}$) & $\delta=0.8$, $b_2/b_1=2$, $\sigma_k=2$, $\alpha_1=2$, $\alpha_2=5$, $\lambda_k=1$ \\
+    \Cref{fig:error_analysis_collocation}, \cref{tab:convergence_W} & $N$ ($\delta$) & $b_2/b_1=2$, $\sigma_k=2$, $\alpha_1=10$, $\alpha_2=5$, $\alpha_3=1$, $\lambda_k=1$, $\xi=-0.1$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Separation and core slip}
+\label{sec:res_delta}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{Fig_W_vs_delta.pdf}
+  \caption{Normalised drag $W=F_{z,1}/F_{z\infty,1}$ on particle~1 against the separation parameter $\delta=(b_1+b_2)/h$ for shell screening
+  parameters $\alpha_1\in\{1,5,10\}$ (colours) and core slip $\lambda_1\to0$, $\lambda_1=1$ and $\lambda_1\to\infty$ (line styles): (a) co-directional motion,
+  $U_r=1$; (b) counter-directional motion, $U_r=-1$. Fixed: $b_2/b_1=2$, $a_1/b_1=a_2/b_2=0.5$, $\alpha_2=\alpha_3=5$, $\lambda_2=1$, $\xi=-0.3$. Core slip
+  matters only for the permeable shell ($\alpha_1=1$).}
+  \label{fig:W_vs_delta_lam1_alpha1}
+\end{figure}
+
+\Cref{fig:W_vs_delta_lam1_alpha1} shows how the interaction grows as the particles approach. Far apart, $W=1$, as required by
+\cref{eq:norm_drag_limit}. When the particles move in the same direction (\cref{fig:W_vs_delta_lam1_alpha1}(a)) the drag on particle~1
+falls steadily, to $0.59$--$0.65$ of its isolated value at $\delta=0.995$, because particle~1 moves in the fluid already set in motion by
+particle~2 and therefore has a smaller velocity relative to its surroundings. In counter-directional motion
+(\cref{fig:W_vs_delta_lam1_alpha1}(b)) the fluid between the particles is squeezed out of a shrinking gap and $W$ rises to
+$1.35$--$1.42$. In both cases $W$ stays finite as $\delta\to1$: the permeable shells let the gap fluid escape through the particles, so
+the lubrication singularity of two solid spheres does not appear. The shell resistance acts non-monotonically. The strongest
+interaction in co-directional motion ($W=0.590$ at $\delta=0.995$) occurs for $\alpha_1=5$, the value that matches the exterior medium
+($\alpha_2=\alpha_3=5$), whereas both the more permeable ($\alpha_1=1$) and the denser ($\alpha_1=10$, $W=0.609$) shells weaken it.
+
+The effect of slip on the core depends on how deeply the flow penetrates the shell. For $\alpha_1=1$ the screening length
+$\alpha_1^{-1}$ equals the outer radius and exceeds the shell thickness $b_1-a_1=0.5\,b_1$, so the flow reaches the core and its slip
+matters: at $\delta=0.995$ perfect slip raises $W$ from $0.595$ to $0.651$ in co-directional motion and lowers it from $1.409$ to $1.351$ in
+counter-directional motion, because a slipping core couples particle~1 less strongly to the flow generated by its neighbour.
+For $\alpha_1=5$ and $10$ the flow decays inside the shell before it reaches the core, and the slip curves differ by less than
+$10^{-3}$. \finding{Core hydrophobicity is therefore hidden in particles with dense shells: it influences the pair interaction
+only when $\alpha_1(b_1-a_1)\lesssim1$, that is when the shell is thinner than the depth to which viscous stresses penetrate a Brinkman
+medium~\cite{brinkman1949calculation,nield2017convection}.}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{Fig_W_vs_lambda1.pdf}
+  \caption{Normalised drag $W$ on particle~1 against the core slip parameter $\lambda_1$, from no slip to perfect slip, for exterior screening
+  $\alpha_3\to0$ (clear fluid), $\alpha_3=1$ and $\alpha_3=5$ (colours) and core-to-shell ratios $a_1/b_1\in\{0.5,0.75,0.9\}$ (line styles): (a) $U_r=1$,
+  (b) $U_r=-1$. Fixed: $\delta=0.9$, $b_2/b_1=1$, $a_2/b_2=0.5$, $\alpha_1=1$, $\alpha_2=5$, $\lambda_2=1$, $\xi=-0.1$.}
+  \label{fig:W_vs_lam1_a1b1_alpha3}
+\end{figure}
+
+With a permeable shell ($\alpha_1=1$) and close particles ($\delta=0.9$), \cref{fig:W_vs_lam1_a1b1_alpha3} follows the full transition from a
+no-slip to a perfectly slipping core. $W$ moves between two plateaus over $\lambda_1\approx0.03$--3, the range in which the slip length
+$\mu_1/\beta_1=\lambda_1a_1$ becomes comparable with the core radius. The transition is largest for the biggest core ($a_1/b_1=0.9$), whose
+surface carries most of the particle's resistance, and in a clear fluid, where perfect slip lowers $W$ from $0.755$ to $0.649$ in
+co-directional motion and from $2.379$ to $2.125$ in counter-directional motion. A resistive matrix weakens both the interaction and the
+role of slip: at $\alpha_3=5$ all curves lie within 5\% of each other, and in counter-directional motion slip now raises $W$ slightly
+($1.133\to1.169$ for $a_1/b_1=0.9$), a reversal we attribute to the matrix, rather than the core, carrying most of the resistance. Slip on the core thus weakens
+the pair interaction in proportion to the share of the drag carried by the core, and loses its influence when either the
+shell or the exterior medium screens the core from the flow.
+
+\subsection{Permeability of the matrix and the Darcy dipole}
+\label{sec:res_alpha3}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{Fig_W_vs_alpha3.pdf}
+  \caption{Normalised drag $W$ on particle~1 against the exterior screening parameter $\alpha_3$ for stress-jump coefficients $\xi\in\{-0.3,0,0.3\}$
+  (colours) and separations $\delta\in\{0.001,0.5,0.9\}$ (line styles): (a) $U_r=1$, (b) $U_r=-1$. Fixed: $b_2/b_1=1$, $a_k/b_k=0.5$, $\alpha_1=\alpha_2=5$
+  ($\phi_1=\phi_2=0.8$), $\lambda_1=\lambda_2=1$, $\phi_3=(1+0.05\,\alpha_3)^{-1}$. The vertical line marks $\alpha_3=5$, where shells and matrix are matched and the
+  curves for different $\xi$ meet.}
+  \label{fig:W_vs_alpha3_delta_xi}
+\end{figure}
+
+\Cref{fig:W_vs_alpha3_delta_xi} isolates the new ingredient of the problem, the resistance of the surrounding matrix. At small
+$\alpha_3$ the curves reach the clear-fluid plateaus ($W\approx0.78$ for $\delta=0.5$ and $0.69$ for $\delta=0.9$ in co-directional motion, $1.41$ and
+$2.17$ in counter-directional motion, for $\xi=0$), and as $\alpha_3$ grows the interaction weakens until $W\to1$ at $\alpha_3\approx30$--100. The
+transition is governed by the gap rather than by the centre-to-centre distance: for $\delta=0.5$ the gap is $2b_1$ and $W$ is within 3\% of
+one by $\alpha_3\approx3$, whereas for $\delta=0.9$ the gap is $0.22\,b_1$ and the same level requires $\alpha_3\approx20$--30.
+
+Exponential screening alone does not make two particles in a Brinkman medium independent. Only the vortical part of each
+disturbance, carried by the Bessel modes, decays like $e^{-\alpha_3r}$; the harmonic part is a Darcy (potential) dipole that decays
+like $r^{-3}$ with an amplitude that does not vanish as $\alpha_3\to\infty$, as in the far field of the Brinkman fundamental
+solution~\cite{durlofsky1987analysis}. For a solid sphere moving with velocity $U$ in a dense matrix the dipole velocity on the axis
+at distance $h$ is $U(b/h)^3$; a second solid sphere immersed in this nearly uniform Darcy flow $V$ experiences, by
+\cref{eq:drag_general}, the force $-\tfrac23\pi\mu_3\alpha_3^2b^3(U_1-3V)$, so that $W\to1-3U_r(b/h)^3$. \Cref{tab:darcy} confirms this limit.
+\finding{A soft particle whose shell is more permeable than the matrix ($\sqrt{\eta_k}\,\alpha_k<\alpha_3$) behaves differently: the fluid displaced
+by its core recirculates through the shell instead of being pushed into the matrix, so that the far-field dipole is
+suppressed (for the particles of \cref{fig:W_vs_alpha3_delta_xi} its strength falls from $4.7\,b^3U$ at $\alpha_3=1$ to $0.002\,b^3U$ at
+$\alpha_3=100$) and the interaction is truly lost.} Permeable coatings therefore decouple particles in a dense gel, whereas bare
+particles remain coupled over distances of a few radii however dense the gel.
+
+The stress jump modifies these curves weakly, with a sign set by the permeability contrast. By \cref{eq:xistar} the effective
+jump at each interface is proportional to $\xi(\sqrt{\eta_k}\,\alpha_k-\alpha_3)$; with $\alpha_1=\alpha_2=5$ and the Kozeny--Carman closure both contrasts
+vanish at $\alpha_3=5$, where the three curves of each family meet exactly ($W=0.8700$ for $\delta=0.9$ and $0.9770$ for $\delta=0.5$ in
+co-directional motion) and the order of the curves reverses.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{Fig_W_vs_b2b1.pdf}
+  \caption{Normalised drag $W$ on particle~1 against the outer-radius ratio $b_2/b_1$ for $\xi\in\{-0.5,0,0.5\}$ (colours) and $\alpha_3\in\{0.1,5,10\}$
+  (line styles): (a) $U_r=1$, (b) $U_r=-1$. The vertical line marks equal sizes. Fixed: $\delta=0.5$, $a_k/b_k=0.5$, $\alpha_1=\alpha_2=5$, $\lambda_1=\lambda_2=1$.}
+  \label{fig:W_vs_b2b1_alpha3_xi}
+\end{figure}
+
+The size of the neighbour (\cref{fig:W_vs_b2b1_alpha3_xi}) confirms the dipole picture. A vanishing neighbour has no effect ($W\to1$ as
+$b_2/b_1\to0$). At fixed $\delta=(b_1+b_2)/h$ a larger neighbour is both stronger and farther away, the gap $(b_1+b_2)(\delta^{-1}-1)$ growing with
+$b_2$. In a nearly clear fluid ($\alpha_3=0.1$) the two effects compete and produce an extremum: $W$ is lowest ($0.61$ for $\xi=0$) in
+co-directional motion and highest ($1.47$) in counter-directional motion when the neighbour is three to six times larger than
+particle~1. In the denser media ($\alpha_3=5$ and 10) the extremum disappears and $W$ approaches a plateau ($0.83$--$0.91$ and $1.09$--$1.17$
+at $b_2/b_1=100$) instead of returning to one. With $\alpha_1=\alpha_2=5$ the shells are about as resistant as the matrix, the neighbour emits a
+Darcy dipole whose strength grows like $b_2^3$, and its velocity at particle~1, of order $U_2(b_2/h)^3\sim U_2\delta^3$, stays finite however
+large the neighbour. For $\alpha_3=5$ the media are matched, and the curves for the three values of $\xi$ coincide.
+
+\subsection{Stress jump and permeability contrast}
+\label{sec:res_xi}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{Fig_W_vs_xi.pdf}
+  \caption{Normalised drag $W$ on particle~1 against the Brinkman--Brinkman stress-jump coefficient $\xi$ for shell screening $\alpha_1\in\{1,5,20\}$
+  (colours) and exterior screening $\alpha_3\to0$, $\alpha_3=1$, $\alpha_3=5$ (line styles): (a) $U_r=1$, (b) $U_r=-1$. The vertical line marks
+  continuous stress ($\xi=0$). Fixed: $\delta=0.6$, $b_2/b_1=2$, $a_k/b_k=0.5$, $\alpha_2=5$, $\lambda_1=\lambda_2=1$. For $\alpha_1=\alpha_3=5$ all media are matched and $W$
+  is independent of $\xi$.}
+  \label{fig:W_vs_xi_alpha3_alpha1}
+\end{figure}
+
+\Cref{fig:W_vs_xi_alpha3_alpha1} shows the drag over the range of $\xi$ considered by Ahmadi et al.~\cite{ahmadi2017boundary}. Two facts
+organise it. First, a jump of the sign of the permeability contrast always increases the drag itself: it adds a tangential
+resistance at the shell surface, and for $\alpha_1=20$ in a clear fluid the isolated drag $|F_{z\infty,1}|$ grows by 52\% from $\xi=0$ to
+$\xi=0.6$. Second, $W$ is a ratio, and the jump changes the drag on the isolated particle and on the pair by different amounts.
+In a clear fluid $W$ increases with $\xi$ for the permeable shells ($\alpha_1=1$: $0.49\to0.53$; $\alpha_1=5$: $0.52\to0.65$ in co-directional
+motion), because the pair drag grows faster than the isolated drag, whereas for the dense shell ($\alpha_1=20$) the isolated drag
+grows faster (52\% against 38\%) and $W$ decreases ($0.59\to0.53$). The jump therefore changes $W$ by up to 27\%, an effect
+comparable to that of the core slip.
+
+In a porous exterior the sign of the contrast enters as well. For $\alpha_3=5$ and $\alpha_1=1$ the shell of particle~1 is more permeable than
+the matrix, $\sqrt{\eta_1}\,\alpha_1<\alpha_3$, the effective jump changes sign, and $W$ decreases with $\xi$ in co-directional motion ($0.98\to0.83$)
+and increases in counter-directional motion. \finding{For matched media, $\alpha_1=\alpha_2=\alpha_3=5$, both contrasts vanish and $W$ is independent of
+$\xi$ ($0.9097$ and $1.0906$ for co- and counter-directional motion), as the Brinkman--Brinkman interface law of Ahmadi
+et al.~\cite{ahmadi2017boundary} requires: a stress jump cannot appear inside a homogeneous medium.}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{Fig_W_vs_eta1.pdf}
+  \caption{Normalised drag $W$ on particle~1 against the viscosity ratio $\eta_1=\mu_1/\mu_3=\phi_3/\phi_1$ for $\xi\in\{-0.5,0,0.5\}$ (colours) and
+  $\alpha_3\to0$, $\alpha_3=1$, $\alpha_3=5$ (line styles): (a) $U_r=1$, (b) $U_r=-1$. Fixed: $\delta=0.8$, $b_2/b_1=2$, $a_k/b_k=0.5$, $\alpha_1=2$, $\alpha_2=5$,
+  $\lambda_1=\lambda_2=1$; $\phi_2$ and $\phi_3$ follow the Kozeny--Carman closure and $\phi_1=\phi_3/\eta_1$.}
+  \label{fig:W_vs_eta1_alpha3_xi}
+\end{figure}
+
+Varying the porosity of shell~1 at fixed $\alpha_1$ (\cref{fig:W_vs_eta1_alpha3_xi}) changes two things at once: the Brinkman viscosity
+of the shell, $\mu_1=\eta_1\mu_3$, and its permeability $K_1=\phi_1/\alpha_1^2$, which falls as $\phi_1=\phi_3/\eta_1$ decreases. Without a jump the effect
+is monotonic and saturates: in a clear fluid $W$ rises from $0.42$ to $0.50$ in co-directional motion and from $2.06$ to $2.58$ in
+counter-directional motion as $\eta_1$ grows from 1 to 100, because a more viscous shell carries its fluid with the matrix and
+particle~1 behaves increasingly as a body of radius $b_1$. The stress jump enters through the contrast $K_1^{-1/2}-K_3^{-1/2}$, which for
+$\alpha_3=5$ and $\alpha_1=2$ vanishes at $\eta_1=6.25$, where $\alpha_1/\sqrt{\phi_1}=\alpha_3/\sqrt{\phi_3}$: the three curves meet there exactly ($W=0.8034$ and
+$1.1985$), and their order reverses on either side, as the sign of the effective jump requires. In a clear fluid the contrast
+grows like $\sqrt{\eta_1}$, and a positive jump then dominates: for $\xi=0.5$, $W$ falls from $0.57$ to $0.15$ in co-directional motion while
+it rises to $2.79$ in counter-directional motion, so that a strongly resistive shell surface amplifies the asymmetry between the
+two directions of motion.
+
+\subsection{Core size}
+\label{sec:res_core}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{Fig_W_vs_a1b1.pdf}
+  \caption{Normalised drag $W$ on particle~1 against the core-to-shell radius ratio $a_1/b_1$, from a nearly porous sphere to a nearly solid one,
+  for $\xi\in\{-0.5,0,0.5\}$ (colours) and $\alpha_3\to0$, $\alpha_3=1$, $\alpha_3=5$ (line styles): (a) $U_r=1$, (b) $U_r=-1$. Fixed: $\delta=0.8$, $b_2/b_1=1$,
+  $a_2/b_2=0.5$, $\alpha_1=2$, $\alpha_2=5$, $\lambda_1=\lambda_2=1$.}
+  \label{fig:W_vs_a1b1_alpha3_xi}
+\end{figure}
+
+Growing the core inside a shell of fixed outer radius turns the particle from a porous sphere into a solid one
+(\cref{fig:W_vs_a1b1_alpha3_xi}). Without a stress jump, in a clear fluid, the interaction strengthens monotonically as the core
+grows: $W$ rises from $0.633$ to $0.689$ in co-directional motion and from $1.677$ to $1.933$ in counter-directional motion, because a
+larger core blocks more of the flow that would otherwise pass through particle~1, and the particle responds to its
+neighbour's disturbance more nearly as a solid body. The stress jump acts on the tangential velocity at $r_1=b_1$, which tends to
+the slip velocity of the core as $a_1/b_1\to1$, so the jump does not disappear with the shell; it becomes an additional resistance
+to slip at the particle surface. In a clear fluid its influence is large over the whole range and reverses the trend: for
+$\xi=0.5$, $W$ decreases from $0.792$ to $0.595$ as the core grows, whereas for $\xi=-0.5$ it increases from $0.534$ to $0.743$. In a dense
+matrix ($\alpha_3=5$), where the shell of particle~1 ($\alpha_1=2$) is more permeable than the matrix, the curves lie between $0.86$ and $0.96$
+and their ordering in $\xi$ is reversed relative to the clear fluid, again following the sign of the contrast.
+
+\subsection{Flow structure and limitations}
+\label{sec:res_flow}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{Fig_Streamlines_Geometry_Panel_P.pdf}
+  \caption{Streamlines in the meridional plane ($Y$ along the symmetry axis) for co-directional motion: (a) $\delta=0.4$, $U_r=1$, $\xi=-0.2$,
+  $(a_1,b_1)=(0.7,1.5)$, $(a_2,b_2)=(0.4,2)$, $(\alpha_1,\alpha_2,\alpha_3)=(15,4,10)$, $(\lambda_1,\lambda_2)=(10,1)$; (b) $\delta=0.6$, $U_r=2$, $\xi=0.2$,
+  $(a_1,b_1)=(0.5,1)$, $(a_2,b_2)=(1.2,2)$, $(\alpha_1,\alpha_2,\alpha_3)=(2,5,8)$, $(\lambda_1,\lambda_2)=(5,5)$; (c) $\delta=0.8$, $U_r=4$, $\xi=-0.2$,
+  $(a_1,b_1)=(1,2)$, $(a_2,b_2)=(0.6,1)$, $\alpha_1=\alpha_2=\alpha_3=5$, $\lambda_1=\lambda_2=1$; $\gamma_{\mathrm{KC}}=0.05$. Solid curves: exterior streamlines
+  ($\psi<0$); dashed curves: streamlines in the shells; grey disks: cores; arrows: direction of translation.}
+  \label{fig:streamlines_P}
+\end{figure}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{Fig_Streamlines_Geometry_Panel_N.pdf}
+  \caption{Streamlines for counter-directional motion, with the geometries of \cref{fig:streamlines_P}: (a) $U_r=-1$, (b) $U_r=-2$,
+  (c) $U_r=-4$; other parameters as in \cref{fig:streamlines_P}. Blue (red) curves: exterior streamlines with $\psi<0$ ($\psi>0$); dotted:
+  dividing streamline $\psi=0$; dashed: streamlines in the shells.}
+  \label{fig:streamlines_N}
+\end{figure}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{Fig_Velocity_Contours_Geometry.pdf}
+  \caption{Speed $|\bm{u}|/U_1$ (colour and white iso-speed lines) and flow direction (arrows) for the counter-directional cases of
+  \cref{fig:streamlines_N}: (a) $U_r=-1$, (b) $U_r=-2$, (c) $U_r=-4$. Dashed circles: shell surfaces $r_k=b_k$; grey disks: cores;
+  black arrows: direction of translation. The colour scale is capped at $|\bm{u}|/U_1=1$ to resolve the exterior flow.}
+  \label{fig:velocity_contours}
+\end{figure}
+
+The streamline patterns, computed by the authors' earlier implementation for representative cases, explain the drag trends. In co-directional motion (\cref{fig:streamlines_P}) a single family of
+open streamlines wraps both particles: the fluid ahead of the leading particle is pushed forward, passes around and
+partly through the pair, and closes behind the trailing particle, so that each particle moves inside the other's
+co-moving flow. Inside dense shells ($\alpha_1=15$ in panel a) the dashed streamlines are nearly straight and parallel to the axis, the
+signature of fluid carried with the translating matrix, whereas in the more permeable shell of panel (b) ($\alpha_1=2$) they bend
+and the flow crosses the particle. In counter-directional motion (\cref{fig:streamlines_N}) a dividing streamline $\psi=0$ separates
+the fluid entrained by each particle; it lies closer to the slower particle, and in panel (c), where $U_r=-4$, it wraps tightly
+around the leading particle, whose disturbance dominates. The speed contours (\cref{fig:velocity_contours}) show that the
+disturbance is confined to a region of a few radii around each particle in the dense media of panels (a) and (b)
+($\alpha_3=10$ and 8), and that the gap between counter-moving particles is a region of strong shear when the particles are close
+(panel c), the origin of the steep rise of $W$ in counter-directional motion.
+
+The model rests on assumptions that bound its range. The Brinkman description requires pore sizes small compared with the
+shell thickness and the gap, which fails as $\delta\to1$ for the thinnest gaps; the effective viscosity $\mu_f/\phi$ is one of several
+closures, and others would change $\eta_k$ quantitatively; the stress-jump coefficient is not known for real materials and is
+treated parametrically; and the matrices are rigid, whereas gels deform under the stresses generated by the particles. The
+Kozeny--Carman closure couples porosity to permeability, so that varying $\alpha_k$ also varies $\eta_k$; the separate variation of
+$\eta_1$ in \cref{fig:W_vs_eta1_alpha3_xi} measures the size of that coupling.
