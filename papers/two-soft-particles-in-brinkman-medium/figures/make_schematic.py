@@ -27,7 +27,7 @@ for O, a, b, k in [(O1, a1, b1, 1), (O2, a2, b2, 2)]:
     # radii
     t = np.deg2rad(125 if k == 1 else 35)          # a_2 on the right-hand side of core 2
     ax.annotate("", xy=O + a*np.array([np.cos(t), np.sin(t)]), xytext=O, arrowprops=dict(arrowstyle="->", lw=0.7), zorder=3)
-    off = np.array([-0.38, 0.04]) if k == 1 else np.array([0.08, -0.22])
+    off = np.array([-0.30, -0.12]) if k == 1 else np.array([0.12, -0.10])
     ax.text(*(O + 0.6*a*np.array([np.cos(t), np.sin(t)]) + off), f"$a_{k}$", fontsize=9.5, zorder=3)
     t = np.deg2rad(-40)
     ax.annotate("", xy=O + b*np.array([np.cos(t), np.sin(t)]), xytext=O, arrowprops=dict(arrowstyle="->", lw=0.7), zorder=3)
