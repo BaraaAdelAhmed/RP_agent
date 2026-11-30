@@ -75,13 +75,13 @@ def two_panel(name, x, curves, xlabel, colour_labels, style_labels, colour_title
         if vline is not None: ax.axvline(vline, color="0.5", lw=0.6, ls="-.")
         ax.set_xlabel(xlabel); ax.set_ylabel(ylabels[p])
         ax.set_xlim(x[0], x[-1])
-        ax.text(0.02, 0.96, "(a) $U_r=1$" if p == 0 else "(b) $U_r=-1$", transform=ax.transAxes, va="top")
+        ax.text(0.0, 1.02, "(a) $U_r=1$" if p == 0 else "(b) $U_r=-1$", transform=ax.transAxes, va="bottom")
     hc = [Line2D([], [], color=COL[i], ls="-") for i in range(len(colour_labels))]
     hs = [Line2D([], [], color="k", ls=LS[i]) for i in range(len(style_labels))]
     fig.legend(hc + hs, [_lab(colour_title, l) for l in colour_labels] + [_lab(style_title, l) for l in style_labels],
                loc="upper center", ncol=len(hc) + len(hs), frameon=False, bbox_to_anchor=(0.5, 1.0),
                handlelength=2.2, columnspacing=1.2)
-    fig.tight_layout(rect=(0, 0, 1, 0.9))
+    fig.tight_layout(rect=(0, 0, 1, 0.88))
     fig.savefig(os.path.join(HERE, name + ".pdf")); plt.close(fig)
 
 
