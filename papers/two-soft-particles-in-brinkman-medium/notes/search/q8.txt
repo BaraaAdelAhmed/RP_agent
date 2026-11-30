@@ -1,0 +1,43 @@
+Query: spherical particle with slip in Brinkman porous medium drag — 10 results
+
+[1] Axisymmetric motion of two spherical particles in a Brinkman medium with slip surfaces (2017)
+    Shreen El‐Sapa, E. I. Saad, M. S. Faltas | European Journal of Mechanics - B/Fluids | id: 10.1016/j.euromechflu.2017.10.003 | cited by: 55
+    Abstract: (not available)
+
+[2] Axisymmetric motion of a slip spherical particle in the presence of a Brinkman interface with stress jump (2021)
+    M. S. Faltas, Hany H. Sherief, Allam A. Allam, Baraa A. Ahmed | European Journal of Mechanics - B/Fluids | id: 10.1016/j.euromechflu.2021.08.005 | cited by: 16
+    Abstract: (not available)
+
+[3] Two-particle Motion in a Brinkman Micropolar Medium (2025)
+    E. I. Saad, M. S. Faltas | Zeitschrift für angewandte Mathematik und Physik | id: 10.1007/s00033-025-02570-2 | cited by: 10
+    Abstract: An effective-medium framework based on the Brinkman micropolar equations is employed to analyze the axisymmetric, quasi-steady motion of two spherical colloidal particles within a hydrogel medium. The hydrogel is idealized as a homogeneous, isotropic porous matrix saturated with a microstructured fluid that exhibits micropolar behavior. The analysis assumes a low Reynolds number regime, allowing for a linearized description of the flow field and accounting for differences in particle size and translational velocities along the line connecting their centers. A general solution is constructed by superimposing fundamental flow solutions expressed in two spherical coordinate systems, each centered at a particle. A collocation method is employed to enforce the no-slip and no-spin boundary conditions on the surfaces of the particles. Numerical results for the normalized drag force on each part ...
+
+[4] Hydrodynamic permeability of membranes built up by spherical particles covered by porous shells: effect of stress jump condition (2010)
+    Pramod Kumar Yadav, Ashish Tiwari, Satya Deo, Anatoly Nikolaevich Filippov et al. | Acta Mechanica | id: 10.1007/s00707-010-0331-8 | cited by: 43
+    Abstract: (not available)
+
+[5] Diffusiophoresis of a spherical particle in porous media (2023)
+    Siddharth Sambamoorthy, Henry Chu | Soft Matter | id: 10.1039/d2sm01620f | cited by: 33
+    Abstract: Recent experiments by Doan et al. (Nano Lett., 2021, 21, 7625-7630) demonstrated and measured colloid diffusiophoresis in porous media but existing theories cannot predict the observed colloid motion. Here, using regular perturbation method, we develop a mathematical model that can predict the diffusiophoretic motion of a charged colloidal particle driven by a binary monovalent electrolyte concentration gradient in a porous medium. The porous medium is modeled as a Brinkman medium with a constant Darcy permeability. The linearized Poisson-Boltzmann equation is employed to model the equilibrium electric potential distribution that is driven out-of-equilibrium under diffusiophoresis. We report three key findings. First, we demonstrate that colloid diffusiophoresis could be drastically hindered in a porous medium due to the additional hydrodynamic drag compared to diffusiophoresis in a free ...
+
+[6] TRANSPORT OF A HEATED HYDROPHOBIC SPHERICAL PARTICLE THROUGH POROUS MEDIUM (2020)
+    Ujjwal Kanti Ghoshal, S. Bhattacharyya, Ali Jawad Chamkha | Journal of Porous Media | id: 10.1615/jpormedia.2020021179 | cited by: 0
+    Abstract: In this paper propulsion of a hydrophobic particle in a gel medium is analyzed numerically. Transport of nanoparticles in gel medium has relevance in the context of controlled drug delivery, colloid separation, and biotechnology. The gel medium is considered to be a homogeneous porous medium, and the hydrodynamics in the gel medium is governed by the Brinkman equation. A Navier-slip boundary condition on the surface of the particle is imposed. We have considered the hydrodynamics of microsized particles by considering the Reynolds number, based on the particle radius and translational velocity, as O(1). Subsequently, we have presented results for mixed convection of the heated hydrophobic particle for a moderate range of Reynolds number. Hydrophobicity of the particle creates a large reduction in drag compared to a hydrophilic particle. The variation of the drag factor, which measures th ...
+
+[7] Slow Motion Past a Spheroid Implanted in a Brinkman Medium : Slip Condition (2021)
+    Krishna Prasad Madasu, Manpreet Kaur, Tina Bucha | International Journal of Applied and Computational Mathematics | id: 10.1007/s40819-021-01104-4 | cited by: 8
+    Abstract: (not available)
+
+[8] Axisymmetric motion of a solid particle embedded in a Brinkman micropolar fluid in the presence of a plane wall (2023)
+    M. S. Faltas, E. A. Ashmawy, Hesham Hossam | Physics of Fluids | id: 10.1063/5.0173869 | cited by: 18
+    Abstract: The axisymmetric motion of a solid spherical particle embedded in a hydrogel medium in the presence of a planar wall surface is investigated semi-analytically. The hydrogel medium is modeled as a porous medium saturated with a microstructure fluid of micropolar type. The no-slip velocity and no-slip spin boundary conditions are considered at both the particle surface and the plane wall surface. The sixth-order differential equation describing the stream function of the micropolar fluid flow through the voids of the porous medium is constructed under the assumption of low Reynolds numbers. The general solution of the equation satisfied by the stream function in the porous region is obtained from the superposition of basic solutions in both cylindrical and spherical coordinates. To satisfy first the boundary condition at the planar surface, we apply the Fourier–Bessel transforms and then a ...
+
+[9] Brinkman flow past a sphere embedded in porous region (2026)
+    Harsh JAIN | Materials research proceedings | id: 10.21741/97816449042312-2 | cited by: 0
+    Abstract: Creeping flow behavior exhibited by couple stress fluids through porous structure embedded a rigid sphere is analyzed in this paper. Brinkman’s identity is applied to govern, motion of fluid in porous media. Separation of variables is employed to analyze the governing equation. The stream function governing the flow behavior is derived under the no slip boundary condition. The rigid sphere's resistance force has been evaluated and the variations of drag with different fluid parameters have been presented graphically. It reveals the insight, increasing the permeability parameter reduces the drag, while increase in couple stress viscosity coefficient enhances the drag.
+
+[10] Thermocapillary and Photocapillary Effects on a Spherical Droplet Embedded in a Brinkman Medium (2025)
+    Ahmed Saeed Aamer, Baraa Adel, Samar A. Mahrous | European Journal of Pure and Applied Mathematics | id: 10.29020/nybg.ejpam.v18i3.6505 | cited by: 6
+    Abstract: This study develops an analytical formulation to investigate the thermocapillary and photocapillary migration dynamics of a spherical fluid droplet suspended within a saturated, homogeneous, and isotropic porous matrix, assuming local thermal equilibrium. A uniform external thermal gradient, parallel to an adiabatic boundary, drives the migration. The analysis operates under low P√©clet ($Pe{\scriptstyle \ll}1$)and Reynolds $Re{\scriptstyle \ll}1$) numbers, implying negligible advective heat transport and inertial effects, respectively. Consequently, the thermal field is governed by Laplace's equation, internal droplet fluid motion by Stokes equations, and interstitial flow by the Brinkman equation. Analytical expressions for the droplet's translational velocities and associated hydrodynamic forces are derived, examining the influence of the Brinkman parameter $(\alpha)$, thermal conduct ...
+
+Notes: semantic_scholar: unavailable (HTTP Error 429: )

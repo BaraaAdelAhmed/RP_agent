@@ -1,0 +1,23 @@
+Query: Ahmadi Cortez Fujioka boundary integral interface two porous media — 5 results
+
+[1] A correction function-based KFBI method for Brinkman interface problems (2026)
+    Han Zhou, Wenjun Ying | Journal of Computational Physics | id: 10.1016/j.jcp.2026.115404 | cited by: 1
+    Abstract: In this work, we propose a correction-function-based kernel-free boundary integral (CF-KFBI) method for solving Stokes- and Brinkman-type interface problems. We begin by recasting the original interface problem with discontinuous coefficients as boundary integral equations, in which the integral operators can be interpreted as boundary data for potential functions that satisfy simpler interface problems without coefficient discontinuities. Each such interface problem is discretized using a corrected Marker-and-Cell (MAC) scheme. Within a narrow band around the interface, we introduce a local correction function that represents the solution jump, leading to a local Cauchy problem. This problem is solved with a collocation method, for which we provide criteria for a minimal choice of collocation points and prove solvability. Several numerical experiments, including both fixed- and moving-i ...
+
+[2] Measurement of Street Greenness and Interface Permeability Based on Street View Image Analysis (2024)
+    Lei Zhang, Xin Huang, Hua Zhong | Traitement du signal | id: 10.18280/ts.410404 | cited by: 2
+    Abstract: With the rapid advancement of urbanization, the spatial quality and ecological environment of urban streets have garnered increasing attention. Street greenness and street interface permeability are critical indicators for assessing the ecological environment and spatial quality of streets, playing a significant role in enhancing urban livability. Street view image analysis provides an intuitive and effective method for evaluating these metrics. However, existing research methods face challenges in handling large-scale street view images and complex scenarios, particularly concerning the precision and efficiency of semantic segmentation. This study aims to employ deep learning techniques to perform semantic segmentation on street view images, thereby measuring street greenness and interface permeability. The findings will offer scientific support for urban planning and the formulation of ...
+
+[3] A three-dimensional model of flagellar swimming in a Brinkman fluid (2019)
+    NguyenHo Ho, Karin Leiderman, Sarah D. Olson | Journal of Fluid Mechanics | id: 10.1017/jfm.2019.36 | cited by: 23
+    Abstract: We investigate three-dimensional flagellar swimming in a fluid with a sparse network of stationary obstacles or fibres. The Brinkman equation is used to model the average fluid flow where a flow-dependent term, including a resistance parameter that is inversely proportional to the permeability, captures the effects of the fibres on the fluid. To solve for the local linear and angular velocities that are coupled to the flagellar motion, we extend the method of regularized Brinkmanlets to incorporate a Kirchhoff rod, discretized as point forces and torques along a centreline. Representing a flagellum as a Kirchhoff rod, we investigate emergent waveforms for different preferred strain and twist functions. Since the Kirchhoff rod formulation allows for out-of-plane motion, in addition to studying a preferred planar sine wave configuration, we also study a preferred helical configuration. Our ...
+
+[4] FLM volume 816 Cover and Back matter (2017)
+     | Journal of Fluid Mechanics | id: 10.1017/jfm.2017.153 | cited by: 0
+    Abstract: (not available)
+
+[5] A Bayesian Framework to Estimate Fluid and Material Parameters in Micro-swimmer Models (2021)
+    Karen A. Larson, Sarah D. Olson, Anastasios Matzavinos | Bulletin of Mathematical Biology | id: 10.1007/s11538-020-00852-6 | cited by: 2
+    Abstract: (not available)
+
+Notes: semantic_scholar: unavailable (HTTP Error 429: )

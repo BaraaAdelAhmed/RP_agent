@@ -1,0 +1,751 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.2cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{changepage}
+\usepackage{booktabs, multirow}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{subcaption} % For subfigures
+
+\definecolor{navyaccent}{RGB}{24, 62, 108}
+\definecolor{slatemuted}{RGB}{82, 96, 109}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=navyaccent,
+    citecolor=navyaccent,
+    urlcolor=navyaccent,
+    pdftitle={Complete Mathematical Formulation: Axisymmetric Creeping Flow of Two Coaxial Soft Spherical Particles with Hydrophobic Cores and Brinkman-Brinkman Stress Jump}
+}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+
+\begin{document}
+
+\begin{center}
+    {\Large\bfseries\color{navyaccent} Complete Mathematical Formulation:\\[4pt]
+    Axisymmetric Creeping Flow of Two Coaxial Soft Spherical Particles with Hydrophobic Cores and Interfacial Stress Jump in an Unbounded Brinkman Porous Medium}\\[8pt]
+    {\normalsize\color{slatemuted} Mathematical Analysis and Detailed Derivations (Incorporating the Brinkman--Brinkman Stress-Jump Condition of Ahmadi, Cortez \& Fujioka, 2017)}
+\end{center}
+\vspace{4pt}
+\noindent\rule{\textwidth}{0.6pt}
+\vspace{6pt}
+
+\section{Geometrical Configuration and Flow Domains}
+
+We consider the steady, axisymmetric, low-Reynolds-number (creeping) translational motion of two coaxial composite (soft) spherical particles embedded in an infinite, homogeneous, isotropic Brinkman porous medium saturated with an incompressible Newtonian fluid. Each soft particle ($k=1,2$) consists of:
+\begin{itemize}
+    \item A solid impermeable hydrophobic core of radius $a_k$ ($k=1,2$).
+    \item A concentric permeable porous shell extending from $r_k = a_k$ to outer radius $r_k = b_k$ ($k=1,2$).
+\end{itemize}
+
+The two particles are aligned along the $z$-axis with a center-to-center separation distance $h$ between their origins $O_1$ and $O_2$ and translate axially with constant velocities $U_1 \mathbf{e}_z$ and $U_2 \mathbf{e}_z$, respectively. The surrounding fluid in the exterior porous medium is quiescent at infinity.
+
+Two local spherical coordinate systems $(r_k, \theta_k, \phi)$, $k=1,2$, are attached to the centers $O_1$ and $O_2$ of the lower and upper particles, respectively. Because the motion is axisymmetric (independent of the azimuthal angle $\phi$), the geometric transformations relating the two coordinate systems are given by:
+\begin{align}
+    r_1^2 &= r_2^2 + h^2 - 2 r_2 h \cos\theta_2, \qquad r_2^2 = r_1^2 + h^2 + 2 r_1 h \cos\theta_1, \label{eq:geom1}\\
+    r_1 \cos\theta_1 &= r_2 \cos\theta_2 + h, \qquad r_1 \sin\theta_1 = r_2 \sin\theta_2. \label{eq:geom2}
+\end{align}
+
+The entire flow domain is divided into three distinct porous regions saturated by the same incompressible Newtonian fluid of uniform dynamic viscosity $\mu_f$:
+\begin{enumerate}
+    \item \textbf{Region (1)} ($a_1 \le r_1 \le b_1$): The porous shell of the lower particle, characterized by porosity $\phi_1$, effective viscosity $\mu_1 = \mu_f / \phi_1$, and Darcy permeability $K_1$.
+    \item \textbf{Region (2)} ($a_2 \le r_2 \le b_2$): The porous shell of the upper particle, characterized by porosity $\phi_2$, effective viscosity $\mu_2 = \mu_f / \phi_2$, and Darcy permeability $K_2$.
+    \item \textbf{Region (3)} ($r_1 \ge b_1$ and $r_2 \ge b_2$): The external unbounded Brinkman porous medium surrounding both particles, characterized by porosity $\phi_3$, effective viscosity $\mu_3 = \mu_f / \phi_3$, and Darcy permeability $K_3$.
+\end{enumerate}
+
+\section{Governing Equations and Stream Function Formulation}
+
+\subsection{Momentum and Continuity Equations}
+
+In contrast to the clear-fluid problem where Region (3) is governed by the Stokes equation, all three regions in the present problem are governed by the Brinkman equations. Let $\mathbf{u}_k = (u_{kr}, u_{k\theta}, 0)$ and $p_k$ ($k=1,2,3$) denote the volume-averaged velocity vectors and pore-averaged pressures in the three regions. Because the same Newtonian fluid permeates the pores of all three porous media, the dynamic fluid viscosity $\mu_f$ is identical across all three domains. Following the volume-averaged formulation adopted by Ahmadi, Cortez \& Fujioka (2017) (originally justified by Chandesris \& Jamet, 2006), the effective viscosity in each homogeneous porous medium is related to the fluid viscosity and dimensionless porosity $\phi_k \in (0, 1]$ by:
+\begin{equation}
+    \mu_k = \frac{\mu_f}{\phi_k}, \qquad k = 1, 2, 3, \label{eq:eff_visc}
+\end{equation}
+which immediately implies that the effective viscosity ratios between the porous shells and the exterior medium equal the inverse porosity ratios, $\eta_k = \frac{\mu_k}{\mu_3} = \frac{\phi_3}{\phi_k}$ ($k=1,2$).
+
+\paragraph{Regions (1) and (2) (Internal Porous Shells, $a_k \le r_k \le b_k$, $k=1,2$):}
+\begin{equation}
+    \nabla \cdot \mathbf{u}_k = 0, \qquad \mu_k \nabla^2 \mathbf{u}_k - \frac{\mu_f}{K_k} \mathbf{u}_k = \nabla p_k \quad \left(\text{i.e., } \frac{\mu_f}{\phi_k}\nabla^2 \mathbf{u}_k - \frac{\mu_f}{K_k}\mathbf{u}_k = \nabla p_k\right), \qquad k=1,2. \label{eq:brinkman12}
+\end{equation}
+
+\paragraph{Region (3) (External Porous Medium, $r_1 \ge b_1$, $r_2 \ge b_2$):}
+\begin{equation}
+    \nabla \cdot \mathbf{u}_3 = 0, \qquad \mu_3 \nabla^2 \mathbf{u}_3 - \frac{\mu_f}{K_3} \mathbf{u}_3 = \nabla p_3 \quad \left(\text{i.e., } \frac{\mu_f}{\phi_3}\nabla^2 \mathbf{u}_3 - \frac{\mu_f}{K_3}\mathbf{u}_3 = \nabla p_3\right). \label{eq:brinkman3}
+\end{equation}
+
+Defining the dimensional Brinkman screening (permeability) parameters $\alpha_k$ ($k=1,2,3$) using Eq.~\eqref{eq:eff_visc} as:
+\begin{equation}
+    \alpha_k = \sqrt{\frac{\mu_f}{\mu_k K_k}} = \sqrt{\frac{\phi_k}{K_k}}, \quad k=1,2, \qquad \alpha_3 = \sqrt{\frac{\mu_f}{\mu_3 K_3}} = \sqrt{\frac{\phi_3}{K_3}}, \label{eq:alpha_def}
+\end{equation}
+we can rewrite Eqs.~\eqref{eq:brinkman12} and \eqref{eq:brinkman3} in unified form for all three domains ($k=1,2,3$) as:
+\begin{equation}
+    \nabla \cdot \mathbf{u}_k = 0, \qquad \mu_k (\nabla^2 - \alpha_k^2)\mathbf{u}_k = \nabla p_k, \qquad k=1,2,3. \label{eq:brinkman_unified}
+\end{equation}
+
+\subsection{Stream Function Differential Equations}
+
+Due to the axisymmetry and incompressibility of the flow, we introduce the Stokes stream function $\psi_k(r_k, \theta_k)$ in each region ($k=1,2,3$) via:
+\begin{equation}
+    \mathbf{u}_k = -\nabla \times \left(\frac{\psi_k}{r_k \sin\theta_k} \mathbf{e}_\phi\right), \qquad k=1,2,3. \label{eq:stream_def}
+\end{equation}
+In spherical coordinates $(r_k, \theta_k, \phi)$ with $\zeta_k = \cos\theta_k$, the radial and tangential velocity components are related to $\psi_k$ by:
+\begin{equation}
+    u_{kr} = -\frac{1}{r_k^2 \sin\theta_k}\frac{\partial \psi_k}{\partial \theta_k} = \frac{1}{r_k^2}\frac{\partial \psi_k}{\partial \zeta_k}, \qquad
+    u_{k\theta} = \frac{1}{r_k \sin\theta_k}\frac{\partial \psi_k}{\partial r_k} = \frac{\csc\theta_k}{r_k}\frac{\partial \psi_k}{\partial r_k}. \label{eq:vel_from_psi}
+\end{equation}
+Taking the curl ($\nabla \times$) of the momentum equations~\eqref{eq:brinkman12} and \eqref{eq:brinkman3} to eliminate the pressure $p_k$ and substituting Eq.~\eqref{eq:stream_def} yields the fourth-order partial differential equations governing the stream functions:
+\begin{align}
+    E^2(E^2 - \alpha_k^2)\psi_k &= 0, \qquad k=1,2, \label{eq:pde12}\\
+    E^2(E^2 - \alpha_3^2)\psi_3 &= 0, \qquad \text{(Region 3)}, \label{eq:pde3}
+\end{align}
+where $E^2$ is the axisymmetric Stokes operator in spherical coordinates:
+\begin{equation}
+    E^2 \equiv \frac{\partial^2}{\partial r^2} + \frac{\sin\theta}{r^2}\frac{\partial}{\partial \theta}\left(\frac{1}{\sin\theta}\frac{\partial}{\partial \theta}\right) = \frac{\partial^2}{\partial r^2} + \frac{1 - \zeta^2}{r^2}\frac{\partial^2}{\partial \zeta^2}. \label{eq:E2_def}
+\end{equation}
+
+Table~\ref{tab:comparison} summarizes the fundamental mathematical differences in Region (3) and at the porous--porous interfaces between the published clear-fluid paper and the present porous-medium formulation.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{5.5cm} >{\raggedright\arraybackslash}p{6.2cm} @{}}
+\toprule
+\textbf{Feature in Region (3)} & \textbf{Published Paper (Clear Stokes Fluid)} & \textbf{Present Study (Brinkman Porous Medium)} \\
+\midrule
+Momentum Equation & $\mu_3 \nabla^2 \mathbf{u}_3 = \nabla p_3$ & $\mu_3(\nabla^2 - \alpha_3^2)\mathbf{u}_3 = \nabla p_3$ \\[4pt]
+Stream Function PDE & $E^4 \psi_3 = 0$ & $E^2(E^2 - \alpha_3^2)\psi_3 = 0$ \\[4pt]
+Radial Modes (Decaying) & $r_j^{-n+1}$ and $r_j^{-n+3}$ & $r_j^{-n+1}$ and $\sqrt{r_j}\,K_{n-1/2}(\alpha_3 r_j)$ \\[4pt]
+Pressure Mode ($p_3$) & Proportional to $B_{jn}^{(3)} r_j^{-n}$ & Proportional to $\alpha_3^2 A_{jn}^{(3)} r_j^{-n}$ \\[4pt]
+Effective Viscosity ($\mu_k$) & $\mu_3 = \mu_f$ ($\phi_3 = 1$) & Uniform fluid viscosity $\mu_f$; $\mu_k = \mu_f / \phi_k$ ($k=1,2,3$) \\[4pt]
+Interfacial Stress Jump at $r_k = b_k$ & Ochoa-Tapia \& Whitaker (1995): $\tau_{kr\theta} - \tau_{3r\theta} = \frac{\mu_f \xi}{\sqrt{K_k}} u_{k\theta}$ & Ahmadi et al. (2017): $\tau_{kr\theta} - \tau_{3r\theta} = \mu_f \xi\!\left(\frac{1}{\sqrt{K_k}} - \frac{1}{\sqrt{K_3}}\right)u_{k\theta}$ \\[6pt]
+Limiting Recovery & Baseline ($\alpha_3 = 0$, $\phi_3 = 1$) & Recovers Stokes--Brinkman model as $K_3 \to \infty$ ($\alpha_3 \to 0$, $\phi_3 \to 1$, $\mu_3 \to \mu_f$) \\
+\bottomrule
+\end{tabular}
+\caption{Comparison between the clear outer fluid model (published paper) and the new Brinkman outer porous medium model in Region (3) and across the interfaces $r_k = b_k$.}
+\label{tab:comparison}
+\end{table}
+
+\section{Analytical Solutions of the Flow Fields}
+
+\subsection{Useful Identities for Gegenbauer and Bessel Functions}
+
+To derive the velocity, pressure, and stress components systematically, we recall the standard properties of the Gegenbauer polynomials of the first kind $G_n(\zeta)$ of order $n$ and degree $-1/2$, related to the Legendre polynomials $P_n(\zeta)$ by:
+\begin{align}
+    G_n(\zeta) &= \frac{P_{n-2}(\zeta) - P_n(\zeta)}{2n - 1}, \quad n \ge 2, \qquad \frac{d G_n(\zeta)}{d\zeta} = -P_{n-1}(\zeta), \label{eq:gegen1}\\
+    (1 - \zeta^2)\frac{d^2 G_n(\zeta)}{d\zeta^2} &= -(1 - \zeta^2)\frac{d P_{n-1}(\zeta)}{d\zeta} = -n(n-1)G_n(\zeta). \label{eq:gegen2}
+\end{align}
+Furthermore, for the modified Bessel functions of the first and second kinds, $I_{n-1/2}(z)$ and $K_{n-1/2}(z)$ (where $z = \alpha r$), the radial derivatives of $f_n^{(1)}(r) = r^{1/2} K_{n-1/2}(\alpha r)$ and $f_n^{(2)}(r) = r^{1/2} I_{n-1/2}(\alpha r)$ satisfy:
+\begin{align}
+    \frac{d}{dr}\!\left[r^{1/2} K_{n-1/2}(\alpha r)\right] &= r^{-1/2}\!\left[n K_{n-1/2}(\alpha r) - \alpha r K_{n+1/2}(\alpha r)\right], \label{eq:bessel1}\\
+    \frac{d}{dr}\!\left[r^{1/2} I_{n-1/2}(\alpha r)\right] &= r^{-1/2}\!\left[n I_{n-1/2}(\alpha r) + \alpha r I_{n+1/2}(\alpha r)\right], \label{eq:bessel2}
+\end{align}
+and the second-order operator satisfies:
+\begin{align}
+    \left(\frac{d^2}{dr^2} - \frac{n(n-1)}{r^2}\right)\!\left[r^{1/2} K_{n-1/2}(\alpha r)\right] &= \alpha^2 r^{1/2} K_{n-1/2}(\alpha r), \label{eq:bessel3}\\
+    \left(\frac{d^2}{dr^2} - \frac{n(n-1)}{r^2}\right)\!\left[r^{1/2} I_{n-1/2}(\alpha r)\right] &= \alpha^2 r^{1/2} I_{n-1/2}(\alpha r). \label{eq:bessel4}
+\end{align}
+
+\subsection{Flow Fields in Regions (1) and (2) ($a_k \le r_k \le b_k$, $k=1,2$)}
+
+Because the porous shells are bounded domains ($0 < a_k \le r_k \le b_k < \infty$), all four linearly independent radial solutions of $E^2(E^2 - \alpha_k^2)\psi_k = 0$ are retained. By separation of variables:
+\begin{equation}
+    \psi_k(r_k, \zeta_k) = \sum_{n=2}^{\infty} \left[A_n^{(k)} r_k^n + B_n^{(k)} r_k^{-n+1} + C_n^{(k)} \sqrt{r_k}\,K_{n-1/2}(\alpha_k r_k) + D_n^{(k)} \sqrt{r_k}\,I_{n-1/2}(\alpha_k r_k)\right] G_n(\zeta_k), \quad k=1,2. \label{eq:psi_k}
+\end{equation}
+
+\paragraph{1. Velocity Components ($u_{kr}, u_{k\theta}$):}
+Substituting Eq.~\eqref{eq:psi_k} into Eq.~\eqref{eq:vel_from_psi} and using $\frac{dG_n}{d\zeta_k} = -P_{n-1}(\zeta_k)$ gives:
+\begin{align}
+    u_{kr} &= -\sum_{n=2}^{\infty} \left[A_n^{(k)} r_k^{n-2} + B_n^{(k)} r_k^{-n-1} + r_k^{-3/2}\!\left(C_n^{(k)} K_{n-1/2}(\alpha_k r_k) + D_n^{(k)} I_{n-1/2}(\alpha_k r_k)\right)\right] P_{n-1}(\zeta_k), \label{eq:ukr}\\
+    u_{k\theta} &= \sum_{n=2}^{\infty} \left[n r_k^{n-2} A_n^{(k)} + (1-n) r_k^{-n-1} B_n^{(k)}\right] G_n(\zeta_k)\csc\theta_k \nonumber\\
+    &\quad + \sum_{n=2}^{\infty} r_k^{-3/2} \Big[C_n^{(k)}\!\left(n K_{n-1/2}(\alpha_k r_k) - \alpha_k r_k K_{n+1/2}(\alpha_k r_k)\right) \nonumber\\
+    &\qquad\qquad\qquad + D_n^{(k)}\!\left(n I_{n-1/2}(\alpha_k r_k) + \alpha_k r_k I_{n+1/2}(\alpha_k r_k)\right)\Big] G_n(\zeta_k)\csc\theta_k. \label{eq:uktheta}
+\end{align}
+
+\paragraph{2. Pressure Distribution ($p_k$):}
+Splitting $\psi_k = \psi_k^{(H)} + \psi_k^{(B)}$, where $E^2 \psi_k^{(H)} = 0$ (the $A_n^{(k)}$, $B_n^{(k)}$ terms) and $(E^2 - \alpha_k^2)\psi_k^{(B)} = 0$ (the $C_n^{(k)}$, $D_n^{(k)}$ terms), the corresponding velocity components satisfy $\nabla^2 \mathbf{u}_k^{(H)} = 0$ and $(\nabla^2 - \alpha_k^2)\mathbf{u}_k^{(B)} = 0$. Substituting into the Brinkman equation~\eqref{eq:brinkman_unified} yields $\nabla p_k = -\mu_k \alpha_k^2 \mathbf{u}_k^{(H)}$. Integrating with respect to $r_k$ and $\theta_k$ gives:
+\begin{equation}
+    p_k = \mu_k \alpha_k^2 \sum_{n=2}^{\infty} \left(\frac{A_n^{(k)}}{n-1} r_k^{n-1} - \frac{B_n^{(k)}}{n} r_k^{-n}\right) P_{n-1}(\zeta_k), \qquad k=1,2. \label{eq:pk}
+\end{equation}
+
+\paragraph{3. Stress Components ($\tau_{krr}, \tau_{kr\theta}$):}
+Using the constitutive relations in spherical coordinates:
+\begin{equation}
+    \tau_{krr} = -p_k + 2\mu_k \frac{\partial u_{kr}}{\partial r_k}, \qquad
+    \tau_{kr\theta} = \mu_k \left(\frac{1}{r_k}\frac{\partial u_{kr}}{\partial \theta_k} + r_k \frac{\partial}{\partial r_k}\!\left(\frac{u_{k\theta}}{r_k}\right)\right), \qquad k=1,2, \label{eq:constit_k}
+\end{equation}
+we obtain the normal stress:
+\begin{align}
+    \tau_{krr} &= \mu_k \sum_{n=2}^{\infty} \left[\left(4 - 2n - \frac{\alpha_k^2 r_k^2}{n-1}\right) r_k^{n-3} A_n^{(k)} + \left(2 + 2n + \frac{\alpha_k^2 r_k^2}{n}\right) r_k^{-n-2} B_n^{(k)}\right] P_{n-1}(\zeta_k) \nonumber\\
+    &\quad - 2\mu_k \sum_{n=2}^{\infty} r_k^{-5/2}\left[\left((n-2)K_{n-1/2}(\alpha_k r_k) - \alpha_k r_k K_{n+1/2}(\alpha_k r_k)\right) C_n^{(k)}\right] P_{n-1}(\zeta_k) \nonumber\\
+    &\quad - 2\mu_k \sum_{n=2}^{\infty} r_k^{-5/2}\left[\left((n-2)I_{n-1/2}(\alpha_k r_k) + \alpha_k r_k I_{n+1/2}(\alpha_k r_k)\right) D_n^{(k)}\right] P_{n-1}(\zeta_k), \label{eq:tau_krr}
+\end{align}
+and the tangential shear stress:
+\begin{align}
+    \tau_{kr\theta} &= \mu_k \sum_{n=2}^{\infty} \left[A_n^{(k)} n(2n-4) r_k^{n-3} + B_n^{(k)} (2n^2 - 2) r_k^{-n-2}\right] G_n(\zeta_k)\csc\theta_k \nonumber\\
+    &\quad + \mu_k \sum_{n=2}^{\infty} r_k^{-5/2} \Big[C_n^{(k)}\!\left((2n^2 - 4n + \alpha_k^2 r_k^2)K_{n-1/2}(\alpha_k r_k) + 2\alpha_k r_k K_{n+1/2}(\alpha_k r_k)\right) \nonumber\\
+    &\qquad\qquad\qquad + D_n^{(k)}\!\left((2n^2 - 4n + \alpha_k^2 r_k^2)I_{n-1/2}(\alpha_k r_k) - 2\alpha_k r_k I_{n+1/2}(\alpha_k r_k)\right)\Big] G_n(\zeta_k)\csc\theta_k. \label{eq:tau_krtheta}
+\end{align}
+
+\subsection{Flow Field in Region (3) (External Brinkman Medium, $r_j \ge b_j$)}
+
+In Region (3), the governing equation for the stream function is $E^2(E^2 - \alpha_3^2)\psi_3 = 0$. For a single sphere centered at $O_j$, the general solution is a linear combination of $r_j^n$, $r_j^{-n+1}$, $\sqrt{r_j}\,K_{n-1/2}(\alpha_3 r_j)$, and $\sqrt{r_j}\,I_{n-1/2}(\alpha_3 r_j)$. Because the fluid is at rest at infinity ($\mathbf{u}_3 \to \mathbf{0}$ as $r_j \to \infty$), the growing modes $r_j^n$ and $\sqrt{r_j}\,I_{n-1/2}(\alpha_3 r_j)$ must be discarded. Indeed, $I_{n-1/2}(\alpha_3 r_j)$ grows exponentially as $r_j \to \infty$.
+
+By the linearity of the Brinkman equation, the total external stream function $\psi_3$ is constructed by superposing the decaying solutions centered at $O_1$ and $O_2$:
+\begin{equation}
+    \psi_3 = \sum_{j=1}^{2}\sum_{n=2}^{\infty} \left[A_{jn}^{(3)} r_j^{-n+1} + B_{jn}^{(3)} \sqrt{r_j}\,K_{n-1/2}(\alpha_3 r_j)\right] G_n(\zeta_j), \label{eq:psi3}
+\end{equation}
+where $A_{jn}^{(3)}$ and $B_{jn}^{(3)}$ ($j=1,2$; $n \ge 2$) are the unknown exterior multipole coefficients to be determined.
+
+\paragraph{1. Exterior Velocity Components ($u_{3r}, u_{3\theta}$):}
+Applying the stream function operator~\eqref{eq:vel_from_psi} term-by-term to Eq.~\eqref{eq:psi3} (or equivalently setting $A_n \to 0$, $B_n \to A_{jn}^{(3)}$, $C_n \to B_{jn}^{(3)}$, and $D_n \to 0$ in Eqs.~\eqref{eq:ukr}--\eqref{eq:uktheta}) yields:
+\begin{align}
+    u_{3r} &= -\sum_{j=1}^{2}\sum_{n=2}^{\infty} \left[A_{jn}^{(3)} r_j^{-n-1} + B_{jn}^{(3)} r_j^{-3/2} K_{n-1/2}(\alpha_3 r_j)\right] P_{n-1}(\zeta_j), \label{eq:u3r}\\
+    u_{3\theta} &= -\sum_{j=1}^{2}\sum_{n=2}^{\infty} \left[A_{jn}^{(3)} (n-1) r_j^{-n-1} - B_{jn}^{(3)} r_j^{-3/2}\!\left(n K_{n-1/2}(\alpha_3 r_j) - \alpha_3 r_j K_{n+1/2}(\alpha_3 r_j)\right)\right] G_n(\zeta_j)\csc\theta_j. \label{eq:u3theta}
+\end{align}
+
+\paragraph{2. Exterior Pressure Distribution ($p_3$):}
+The Bessel mode in Eq.~\eqref{eq:psi3} satisfies $(E^2 - \alpha_3^2)\psi_3^{(B)} = 0$ and contributes no pressure gradient. The harmonic mode satisfies $E^2 \psi_3^{(H)} = 0$. Substitution into the Brinkman equation gives the pressure field:
+\begin{equation}
+    p_3 = -\mu_3 \alpha_3^2 \sum_{j=1}^{2}\sum_{n=2}^{\infty} \frac{A_{jn}^{(3)}}{n} r_j^{-n} P_{n-1}(\zeta_j). \label{eq:p3}
+\end{equation}
+
+\paragraph{3. Exterior Stress Components:}
+The exterior stress components follow from the constitutive relations in spherical coordinates:
+\begin{align}
+    \tau_{3rr} &= \mu_3 \sum_{j=1}^{2}\sum_{n=2}^{\infty} \Bigg[\left(2 + 2n + \frac{\alpha_3^2 r_j^2}{n}\right) r_j^{-n-2} A_{jn}^{(3)} \nonumber\\
+    &\qquad\qquad\qquad - 2 r_j^{-5/2}\!\left((n-2)K_{n-1/2}(\alpha_3 r_j) - \alpha_3 r_j K_{n+1/2}(\alpha_3 r_j)\right) B_{jn}^{(3)}\Bigg] P_{n-1}(\zeta_j), \label{eq:tau3rr}\\
+    \tau_{3r\theta} &= \mu_3 \sum_{j=1}^{2}\sum_{n=2}^{\infty} \Bigg[(2n^2 - 2) r_j^{-n-2} A_{jn}^{(3)} \nonumber\\
+    &\qquad\qquad\qquad + r_j^{-5/2}\!\left((2n^2 - 4n + \alpha_3^2 r_j^2)K_{n-1/2}(\alpha_3 r_j) + 2\alpha_3 r_j K_{n+1/2}(\alpha_3 r_j)\right) B_{jn}^{(3)}\Bigg] G_n(\zeta_j)\csc\theta_j. \label{eq:tau3rtheta}
+\end{align}
+
+\section{Boundary Conditions and Full Substituted System}
+
+\subsection{Formulation of the Boundary Conditions}
+
+\paragraph{1. At the Hydrophobic Solid Core Surfaces ($r_k = a_k$, $k=1,2$):}
+The solid cores are impermeable and allow tangential Navier slip characterized by the slip coefficient $\beta_k$:
+\begin{equation}
+    u_{kr} = U_k \cos\theta_k, \qquad u_{k\theta} + U_k \sin\theta_k = \frac{1}{\beta_k}\tau_{kr\theta}, \qquad \text{at } r_k = a_k,\; k=1,2. \label{eq:bc_core}
+\end{equation}
+
+\paragraph{2. Interfacial Stress-Jump Condition Between Two Porous Media ($r_k = b_k$, $k=1,2$):}
+At each dividing interface $r_k = b_k$ ($k=1,2$) separating the internal porous shell (Region $k$, with permeability $K_k$, porosity $\phi_k$, and effective viscosity $\mu_k = \mu_f / \phi_k$) from the surrounding unbounded Brinkman medium (Region $3$, with permeability $K_3$, porosity $\phi_3$, and effective viscosity $\mu_3 = \mu_f / \phi_3$), both porous regions are permeated by the same viscous fluid of uniform dynamic viscosity $\mu_f$ across a fixed, non-deforming solid skeleton. While earlier studies of porous--porous configurations often enforced continuity of both velocity and total stress across the interface (e.g., Grosan, Postelnicu \& Pop, 2010), momentum exchange across a permeable dividing surface generally permits a discontinuity in the tangential shear stress, as originally established by Ochoa-Tapia \& Whitaker (1995) for a clear-fluid/porous (Stokes--Brinkman) interface.
+
+To generalize this momentum transfer mechanism to the present Brinkman--Brinkman configuration, we adopt the interfacial tangential stress-jump condition derived by Ahmadi, Cortez \& Fujioka (2017, Eq.~(3.40)). Physically, the formulation balances the tangential viscous stress on each side of the dividing surface $r_k = b_k$ against the local Darcy-type drag exerted by the solid particles within two thin interfacial transition layers of characteristic thicknesses $\delta_k = O(\sqrt{K_k})$ inside Region $(k)$ and $\delta_3 = O(\sqrt{K_3})$ inside Region $(3)$. Let $\mathbf{n}_{k3} = \mathbf{e}_{r_k}$ denote the unit outward normal vector pointing from the internal porous shell (Region $k$) into the exterior porous medium (Region $3$), and let $\mathbf{I} - \mathbf{n}_{k3}\mathbf{n}_{k3}^t$ be the projection operator onto the local tangent plane. Enforcing continuity of velocity and normal stress together with the Brinkman--Brinkman tangential stress jump of Ahmadi, Cortez \& Fujioka (2017, Eqs.~(3.40)--(3.41)) using a single dimensionless stress-jump coefficient $\xi$ gives:
+\begin{align}
+    \mathbf{u}_3\big|_{r_k=b_k} &= \mathbf{u}_k\big|_{r_k=b_k}, \qquad \mathbf{n}_{k3} \cdot \mathbf{m}_b^{(k)}\big|_{r_k=b_k} = 0, \label{eq:ahmadi_vec1}\\
+    \left(\mathbf{I} - \mathbf{n}_{k3}\mathbf{n}_{k3}^t\right)\mathbf{m}_b^{(k)}\big|_{r_k=b_k} &= \xi \left(-\frac{\mu_f}{\sqrt{K_3}} + \frac{\mu_f}{\sqrt{K_k}}\right)\left(\mathbf{I} - \mathbf{n}_{k3}\mathbf{n}_{k3}^t\right)\mathbf{u}_k\big|_{r_k=b_k}, \qquad k=1,2, \label{eq:ahmadi_vec2}
+\end{align}
+where $\mathbf{m}_b^{(k)} = (\boldsymbol{\tau}_k - \boldsymbol{\tau}_3)\mathbf{n}_{k3}$ is the interfacial traction jump vector across $r_k = b_k$, the volume-averaged stress tensor in each porous region is $\boldsymbol{\tau}_i = -p_i \mathbf{I} + \frac{\mu_f}{\phi_i}[\nabla\mathbf{u}_i + (\nabla\mathbf{u}_i)^t]$ ($i=1,2,3$), and $\xi$ is the single dimensionless phenomenological stress-jump coefficient (playing the exact role of $\beta$ in Ahmadi et al., 2017, Eq.~(3.40), renamed $\xi$ here to avoid conflict with the Navier slip coefficient $\beta_k$ in Eq.~\eqref{eq:bc_core}). Consequently, differences in the interfacial stress jump between the two spherical surfaces arise solely from the permeability contrast $(K_k^{-1/2} - K_3^{-1/2})$ and the local tangential velocity $u_{k\theta}$. Using Eq.~\eqref{eq:alpha_def}, we observe that $\frac{1}{\sqrt{K_i}} = \frac{\alpha_i}{\sqrt{\phi_i}}$ ($i=1,2,3$), which directly reproduces the porosity-scaled form of Eq.~(3.44) in Ahmadi et al. (2017).
+
+Projecting Eqs.~\eqref{eq:ahmadi_vec1}--\eqref{eq:ahmadi_vec2} onto the local axisymmetric spherical coordinates $(r_k, \theta_k, \phi)$ yields the scalar interfacial boundary conditions at $r_k = b_k$ ($k=1,2$):
+\begin{align}
+    u_{3r} &= u_{kr}, \qquad u_{3\theta} = u_{k\theta}, & \text{at } r_k &= b_k,\; k=1,2, \label{eq:bc_vel}\\
+    \tau_{3rr} &= \tau_{krr}, \qquad \tau_{kr\theta} - \tau_{3r\theta} = \mu_f \xi \left(\frac{1}{\sqrt{K_k}} - \frac{1}{\sqrt{K_3}}\right) u_{k\theta} = \mu_f \xi \left(\frac{\alpha_k}{\sqrt{\phi_k}} - \frac{\alpha_3}{\sqrt{\phi_3}}\right) u_{k\theta}, & \text{at } r_k &= b_k,\; k=1,2. \label{eq:bc_stress}
+\end{align}
+
+This Brinkman--Brinkman stress-jump formulation inherently satisfies three essential physical consistency requirements. First, the subtraction between $K_k^{-1/2}$ and $K_3^{-1/2}$, weighted by the single interfacial coefficient $\xi$, guarantees that in the homogeneous-medium limit where the porous shell and the exterior medium possess identical properties ($K_k = K_3$, $\phi_k = \phi_3$, and consequently $\mu_k = \mu_3$ and $\alpha_k = \alpha_3$), the tangential stress jump vanishes identically and full stress continuity is preserved without introducing an artificial discontinuity. Second, in the clear outer fluid (Stokes--Brinkman) limit where the exterior permeability approaches infinity ($K_3 \to \infty$, so that $\alpha_3 \to 0$, $\phi_3 \to 1$, and $\mu_3 \to \mu_f$), the exterior contribution $K_3^{-1/2}$ vanishes and Eq.~\eqref{eq:bc_stress} recovers identically the classical Ochoa-Tapia \& Whitaker (1995) stress-jump condition, $\tau_{kr\theta} - \tau_{3r\theta} = (\mu_f \xi / \sqrt{K_k})\,u_{k\theta}$. Third, setting $\xi = 0$ immediately reduces Eq.~\eqref{eq:bc_stress} to the continuous-stress benchmark ($\tau_{3r\theta} = \tau_{kr\theta}$; Grosan et al., 2010), thereby encompassing both continuous and discontinuous tangential traction models within a single unified framework.
+
+Because $\xi$ is an adjustable phenomenological parameter governed by the microscopic geometry of the dividing interface, its exact value cannot be assigned universally and typically requires experimental calibration for a specific physical medium. Moreover, as demonstrated by Ahmadi et al. (2017), the resulting flow field exhibits pronounced sensitivity to both the magnitude and sign of $\xi$, particularly at large permeabilities. Following Ahmadi et al. (2017), $\xi$ is permitted to assume negative, zero, or positive $O(1)$ values (e.g., $\xi \in [-2, 2]$ around the benchmark $\xi = 0$), with the net sign of the interfacial jump in Eq.~\eqref{eq:bc_stress} jointly determined by the sign of $\xi$ and the permeability contrast $(K_k^{-1/2} - K_3^{-1/2})$. In the subsequent analytical and numerical analysis, $\xi$ is therefore treated parametrically within a physically admissible interval around $\xi = 0$ that ensures positive hydrodynamic drag and a well-conditioned collocation system across all considered Darcy numbers.
+
+\subsection{Detailed Substituted Boundary Conditions}
+
+Substituting the series expansions of Section~3 into Eqs.~\eqref{eq:bc_core}, \eqref{eq:bc_vel}, and \eqref{eq:bc_stress} yields the complete set of substituted boundary equations:
+
+\paragraph{A. Normal Velocity at the Solid Cores ($r_k = a_k$, $k=1,2$):}
+\begin{equation}
+    \sum_{n=2}^{\infty} \left[A_n^{(k)} a_k^{n-2} + B_n^{(k)} a_k^{-n-1} + a_k^{-3/2}\!\left(C_n^{(k)} K_{n-1/2}(\alpha_k a_k) + D_n^{(k)} I_{n-1/2}(\alpha_k a_k)\right)\right] P_{n-1}(\zeta_k) = -U_k \cos\theta_k. \label{eq:sub_A}
+\end{equation}
+(Note: The sign on the right-hand side is $-U_k\cos\theta_k$ when the frame of reference or velocity sign convention matches the baseline derivation, or $+U_k\cos\theta_k$ when matching the opposite sign convention; both merely scale the linear system by $\pm 1$.)
+
+\paragraph{B. Tangential Slip Condition at the Solid Cores ($r_k = a_k$, $k=1,2$):}
+Introducing the dimensionless slip parameter $\lambda_k = \frac{\mu_k}{a_k \beta_k}$ and multiplying by $\sin\theta_k$:
+\begin{align}
+    &\sum_{n=2}^{\infty} \left[A_n^{(k)} n a_k^{n-2}\!\left(1 + \lambda_k(4-2n)\right) + B_n^{(k)} a_k^{-n-1}\!\left((1-n) + \lambda_k(2-2n^2)\right)\right] G_n(\zeta_k) \nonumber\\
+    &+ \sum_{n=2}^{\infty} C_n^{(k)} a_k^{-3/2} \Big[\left(n K_{n-1/2}(\alpha_k a_k) - \alpha_k a_k K_{n+1/2}(\alpha_k a_k)\right) \nonumber\\
+    &\qquad\qquad\qquad - \lambda_k\!\left((2n^2 - 4n + \alpha_k^2 a_k^2)K_{n-1/2}(\alpha_k a_k) + 2\alpha_k a_k K_{n+1/2}(\alpha_k a_k)\right)\Big] G_n(\zeta_k) \nonumber\\
+    &+ \sum_{n=2}^{\infty} D_n^{(k)} a_k^{-3/2} \Big[\left(n I_{n-1/2}(\alpha_k a_k) + \alpha_k a_k I_{n+1/2}(\alpha_k a_k)\right) \nonumber\\
+    &\qquad\qquad\qquad - \lambda_k\!\left((2n^2 - 4n + \alpha_k^2 a_k^2)I_{n-1/2}(\alpha_k a_k) - 2\alpha_k a_k I_{n+1/2}(\alpha_k a_k)\right)\Big] G_n(\zeta_k) = -U_k \sin^2\theta_k. \label{eq:sub_B}
+\end{align}
+
+\paragraph{C. Continuity of Normal Velocity at $r_1 = b_1$ and $r_2 = b_2$:}
+At the lower particle outer boundary ($r_1 = b_1$):
+\begin{align}
+    &\sum_{n=2}^{\infty} \left[A_{1n}^{(3)} b_1^{-(n+1)} + B_{1n}^{(3)} b_1^{-3/2} K_{n-1/2}(\alpha_3 b_1)\right] P_{n-1}(\zeta_1) \nonumber\\
+    &+ \sum_{n=2}^{\infty} \left.\left[A_{2n}^{(3)} r_2^{-(n+1)} + B_{2n}^{(3)} r_2^{-3/2} K_{n-1/2}(\alpha_3 r_2)\right] P_{n-1}(\zeta_2)\right|_{r_1=b_1} \nonumber\\
+    &- \sum_{n=2}^{\infty} \left[A_n^{(1)} b_1^{n-2} + B_n^{(1)} b_1^{-n-1} + b_1^{-3/2}\!\left(C_n^{(1)} K_{n-1/2}(\alpha_1 b_1) + D_n^{(1)} I_{n-1/2}(\alpha_1 b_1)\right)\right] P_{n-1}(\zeta_1) = 0. \label{eq:sub_C1}
+\end{align}
+At the upper particle outer boundary ($r_2 = b_2$):
+\begin{align}
+    &\sum_{n=2}^{\infty} \left.\left[A_{1n}^{(3)} r_1^{-(n+1)} + B_{1n}^{(3)} r_1^{-3/2} K_{n-1/2}(\alpha_3 r_1)\right] P_{n-1}(\zeta_1)\right|_{r_2=b_2} \nonumber\\
+    &+ \sum_{n=2}^{\infty} \left[A_{2n}^{(3)} b_2^{-(n+1)} + B_{2n}^{(3)} b_2^{-3/2} K_{n-1/2}(\alpha_3 b_2)\right] P_{n-1}(\zeta_2) \nonumber\\
+    &- \sum_{n=2}^{\infty} \left[A_n^{(2)} b_2^{n-2} + B_n^{(2)} b_2^{-n-1} + b_2^{-3/2}\!\left(C_n^{(2)} K_{n-1/2}(\alpha_2 b_2) + D_n^{(2)} I_{n-1/2}(\alpha_2 b_2)\right)\right] P_{n-1}(\zeta_2) = 0. \label{eq:sub_C2}
+\end{align}
+
+\paragraph{D. Continuity of Tangential Velocity at $r_1 = b_1$ and $r_2 = b_2$:}
+At the lower particle outer boundary ($r_1 = b_1$):
+\begin{align}
+    &-\sum_{n=2}^{\infty} \left[A_{1n}^{(3)}(n-1)b_1^{-(n+1)} - B_{1n}^{(3)} b_1^{-3/2}\!\left(n K_{n-1/2}(\alpha_3 b_1) - \alpha_3 b_1 K_{n+1/2}(\alpha_3 b_1)\right)\right] G_n(\zeta_1)\csc\theta_1 \nonumber\\
+    &-\sum_{n=2}^{\infty} \left.\left[A_{2n}^{(3)}(n-1)r_2^{-(n+1)} - B_{2n}^{(3)} r_2^{-3/2}\!\left(n K_{n-1/2}(\alpha_3 r_2) - \alpha_3 r_2 K_{n+1/2}(\alpha_3 r_2)\right)\right] G_n(\zeta_2)\csc\theta_2\right|_{r_1=b_1} \nonumber\\
+    &= \sum_{n=2}^{\infty} \left[n b_1^{n-2} A_n^{(1)} + (1-n) b_1^{-n-1} B_n^{(1)}\right] G_n(\zeta_1)\csc\theta_1 \nonumber\\
+    &\quad + \sum_{n=2}^{\infty} b_1^{-3/2} \Big[\left(n K_{n-1/2}(\alpha_1 b_1) - \alpha_1 b_1 K_{n+1/2}(\alpha_1 b_1)\right) C_n^{(1)} \nonumber\\
+    &\qquad\qquad\qquad + \left(n I_{n-1/2}(\alpha_1 b_1) + \alpha_1 b_1 I_{n+1/2}(\alpha_1 b_1)\right) D_n^{(1)}\Big] G_n(\zeta_1)\csc\theta_1. \label{eq:sub_D1}
+\end{align}
+At the upper particle outer boundary ($r_2 = b_2$):
+\begin{align}
+    &-\sum_{n=2}^{\infty} \left.\left[A_{1n}^{(3)}(n-1)r_1^{-(n+1)} - B_{1n}^{(3)} r_1^{-3/2}\!\left(n K_{n-1/2}(\alpha_3 r_1) - \alpha_3 r_1 K_{n+1/2}(\alpha_3 r_1)\right)\right] G_n(\zeta_1)\csc\theta_1\right|_{r_2=b_2} \nonumber\\
+    &-\sum_{n=2}^{\infty} \left[A_{2n}^{(3)}(n-1)b_2^{-(n+1)} - B_{2n}^{(3)} b_2^{-3/2}\!\left(n K_{n-1/2}(\alpha_3 b_2) - \alpha_3 b_2 K_{n+1/2}(\alpha_3 b_2)\right)\right] G_n(\zeta_2)\csc\theta_2 \nonumber\\
+    &= \sum_{n=2}^{\infty} \left[n b_2^{n-2} A_n^{(2)} + (1-n) b_2^{-n-1} B_n^{(2)}\right] G_n(\zeta_2)\csc\theta_2 \nonumber\\
+    &\quad + \sum_{n=2}^{\infty} b_2^{-3/2} \Big[\left(n K_{n-1/2}(\alpha_2 b_2) - \alpha_2 b_2 K_{n+1/2}(\alpha_2 b_2)\right) C_n^{(2)} \nonumber\\
+    &\qquad\qquad\qquad + \left(n I_{n-1/2}(\alpha_2 b_2) + \alpha_2 b_2 I_{n+1/2}(\alpha_2 b_2)\right) D_n^{(2)}\Big] G_n(\zeta_2)\csc\theta_2. \label{eq:sub_D2}
+\end{align}
+
+\paragraph{E. Continuity of Normal Stress at $r_1 = b_1$ and $r_2 = b_2$:}
+Dividing $\tau_{krr} = \tau_{3rr}$ by $2\mu_3$ and using the effective viscosity ratio $\eta_k = \frac{\mu_k}{\mu_3} = \frac{\phi_3}{\phi_k}$ ($k=1,2$):
+
+\noindent At the lower particle outer boundary ($r_1 = b_1$):
+\begin{align}
+    &\eta_1 \sum_{n=2}^{\infty} \left[\left(2 - n - \frac{\alpha_1^2 b_1^2}{2(n-1)}\right) b_1^{n-3} A_n^{(1)} + \left(1 + n + \frac{\alpha_1^2 b_1^2}{2n}\right) b_1^{-n-2} B_n^{(1)}\right] P_{n-1}(\zeta_1) \nonumber\\
+    &- \eta_1 \sum_{n=2}^{\infty} b_1^{-5/2}\left[\left((n-2)K_{n-1/2}(\alpha_1 b_1) - \alpha_1 b_1 K_{n+1/2}(\alpha_1 b_1)\right) C_n^{(1)}\right] P_{n-1}(\zeta_1) \nonumber\\
+    &- \eta_1 \sum_{n=2}^{\infty} b_1^{-5/2}\left[\left((n-2)I_{n-1/2}(\alpha_1 b_1) + \alpha_1 b_1 I_{n+1/2}(\alpha_1 b_1)\right) D_n^{(1)}\right] P_{n-1}(\zeta_1) \nonumber\\
+    &= \sum_{n=2}^{\infty} \left[\left(1 + n + \frac{\alpha_3^2 b_1^2}{2n}\right) b_1^{-(n+2)} A_{1n}^{(3)} - b_1^{-5/2}\!\left((n-2)K_{n-1/2}(\alpha_3 b_1) - \alpha_3 b_1 K_{n+1/2}(\alpha_3 b_1)\right) B_{1n}^{(3)}\right] P_{n-1}(\zeta_1) \nonumber\\
+    &\quad + \sum_{n=2}^{\infty} \left.\left[\left(1 + n + \frac{\alpha_3^2 r_2^2}{2n}\right) r_2^{-(n+2)} A_{2n}^{(3)} - r_2^{-5/2}\!\left((n-2)K_{n-1/2}(\alpha_3 r_2) - \alpha_3 r_2 K_{n+1/2}(\alpha_3 r_2)\right) B_{2n}^{(3)}\right] P_{n-1}(\zeta_2)\right|_{r_1=b_1}. \label{eq:sub_E1}
+\end{align}
+At the upper particle outer boundary ($r_2 = b_2$):
+\begin{align}
+    &\eta_2 \sum_{n=2}^{\infty} \left[\left(2 - n - \frac{\alpha_2^2 b_2^2}{2(n-1)}\right) b_2^{n-3} A_n^{(2)} + \left(1 + n + \frac{\alpha_2^2 b_2^2}{2n}\right) b_2^{-n-2} B_n^{(2)}\right] P_{n-1}(\zeta_2) \nonumber\\
+    &- \eta_2 \sum_{n=2}^{\infty} b_2^{-5/2}\left[\left((n-2)K_{n-1/2}(\alpha_2 b_2) - \alpha_2 b_2 K_{n+1/2}(\alpha_2 b_2)\right) C_n^{(2)}\right] P_{n-1}(\zeta_2) \nonumber\\
+    &- \eta_2 \sum_{n=2}^{\infty} b_2^{-5/2}\left[\left((n-2)I_{n-1/2}(\alpha_2 b_2) + \alpha_2 b_2 I_{n+1/2}(\alpha_2 b_2)\right) D_n^{(2)}\right] P_{n-1}(\zeta_2) \nonumber\\
+    &= \sum_{n=2}^{\infty} \left.\left[\left(1 + n + \frac{\alpha_3^2 r_1^2}{2n}\right) r_1^{-(n+2)} A_{1n}^{(3)} - r_1^{-5/2}\!\left((n-2)K_{n-1/2}(\alpha_3 r_1) - \alpha_3 r_1 K_{n+1/2}(\alpha_3 r_1)\right) B_{1n}^{(3)}\right] P_{n-1}(\zeta_1)\right|_{r_2=b_2} \nonumber\\
+    &\quad + \sum_{n=2}^{\infty} \left[\left(1 + n + \frac{\alpha_3^2 b_2^2}{2n}\right) b_2^{-(n+2)} A_{2n}^{(3)} - b_2^{-5/2}\!\left((n-2)K_{n-1/2}(\alpha_3 b_2) - \alpha_3 b_2 K_{n+1/2}(\alpha_3 b_2)\right) B_{2n}^{(3)}\right] P_{n-1}(\zeta_2). \label{eq:sub_E2}
+\end{align}
+
+\paragraph{F. Tangential Stress Jump Condition at $r_1 = b_1$ and $r_2 = b_2$ (Ahmadi et al., 2017):}
+Rewriting the Brinkman--Brinkman tangential stress-jump condition~\eqref{eq:bc_stress} as:
+\begin{equation}
+    \tau_{kr\theta} - \mu_f \xi \left(\frac{1}{\sqrt{K_k}} - \frac{1}{\sqrt{K_3}}\right) u_{k\theta} - \tau_{3r\theta} = 0, \qquad \text{at } r_k = b_k,\; k=1,2, \label{eq:jump_rearranged}
+\end{equation}
+and dividing through by $2\mu_3$ gives:
+\begin{equation}
+    \frac{\tau_{kr\theta}}{2\mu_3} - \frac{\mu_f \xi}{2\mu_3}\left(\frac{1}{\sqrt{K_k}} - \frac{1}{\sqrt{K_3}}\right) u_{k\theta} - \frac{\tau_{3r\theta}}{2\mu_3} = 0. \label{eq:jump_div2mu3}
+\end{equation}
+Factoring out the effective viscosity ratio $\eta_k = \frac{\mu_k}{\mu_3} = \frac{\phi_3}{\phi_k}$ from the internal shell terms in Eq.~\eqref{eq:jump_div2mu3} explicitly requires dividing the interfacial jump term by $\eta_k$:
+\begin{equation}
+    \eta_k \left[\frac{\tau_{kr\theta}}{2\mu_k} - \frac{\mu_f \xi}{2\mu_3 \eta_k}\left(\frac{1}{\sqrt{K_k}} - \frac{1}{\sqrt{K_3}}\right) u_{k\theta}\right] - \frac{\tau_{3r\theta}}{2\mu_3} = 0. \label{eq:jump_factored}
+\end{equation}
+Since $\mu_3 \eta_k = \mu_k = \mu_f / \phi_k$ and $K_i^{-1/2} = \alpha_i / \sqrt{\phi_i}$ ($i=1,2,3$), we define the modified Brinkman--Brinkman interfacial stress-jump grouping $\overline{\xi}_k$ (having dimensions of inverse length) by:
+\begin{equation}
+    \overline{\xi}_k = \frac{\mu_f \xi}{2\mu_3 \eta_k}\left(\frac{1}{\sqrt{K_k}} - \frac{1}{\sqrt{K_3}}\right) = \frac{\phi_k \xi}{2}\left(\frac{\alpha_k}{\sqrt{\phi_k}} - \frac{\alpha_3}{\sqrt{\phi_3}}\right) = \frac{\sqrt{\phi_3}\,\xi}{2\eta_k}\left(\sqrt{\eta_k}\,\alpha_k - \alpha_3\right), \qquad k=1,2, \label{eq:xibar_def}
+\end{equation}
+which satisfies $\eta_k \overline{\xi}_k = \frac{\phi_3 \xi}{2}\left(\frac{\alpha_k}{\sqrt{\phi_k}} - \frac{\alpha_3}{\sqrt{\phi_3}}\right) = \frac{\mu_f \xi}{2\mu_3}\left(\frac{1}{\sqrt{K_k}} - \frac{1}{\sqrt{K_3}}\right)$. Notice that in the clear outer fluid limit ($\phi_3 \to 1$, $\alpha_3 \to 0$, $\mu_3 \to \mu_f$), $\eta_k \overline{\xi}_k \to \frac{\xi}{2}\sqrt{\eta_k}\,\alpha_k = \frac{\mu_f \xi}{2\mu_3 \sqrt{K_k}}$, while in a homogeneous porous medium ($K_k = K_3$), $\overline{\xi}_k = 0$ identically.
+
+Substituting Eqs.~\eqref{eq:uktheta}, \eqref{eq:tau_krtheta}, and \eqref{eq:tau3rtheta} into Eq.~\eqref{eq:jump_factored} with Eq.~\eqref{eq:xibar_def} yields the exact substituted tangential stress-jump equations:
+
+\noindent At the lower particle outer boundary ($r_1 = b_1$):
+\begin{align}
+    &\eta_1 \sum_{n=2}^{\infty} \left[A_n^{(1)} n b_1^{n-3}\!\left((n-2) - \overline{\xi}_1 b_1\right) + B_n^{(1)} (n-1) b_1^{-n-2}\!\left(n + 1 + \overline{\xi}_1 b_1\right)\right] G_n(\zeta_1)\csc\theta_1 \nonumber\\
+    &+ \eta_1 \sum_{n=2}^{\infty} b_1^{-5/2} \Big[C_n^{(1)}\!\left((n^2 - 2n + \tfrac{1}{2}\alpha_1^2 b_1^2 - \overline{\xi}_1 b_1 n)K_{n-1/2}(\alpha_1 b_1) + (1 + \overline{\xi}_1 b_1)\alpha_1 b_1 K_{n+1/2}(\alpha_1 b_1)\right) \nonumber\\
+    &\qquad\qquad\qquad + D_n^{(1)}\!\left((n^2 - 2n + \tfrac{1}{2}\alpha_1^2 b_1^2 - \overline{\xi}_1 b_1 n)I_{n-1/2}(\alpha_1 b_1) - (1 + \overline{\xi}_1 b_1)\alpha_1 b_1 I_{n+1/2}(\alpha_1 b_1)\right)\Big] G_n(\zeta_1)\csc\theta_1 \nonumber\\
+    &- \sum_{n=2}^{\infty} \left[A_{1n}^{(3)}(n^2 - 1)b_1^{-(n+2)} + B_{1n}^{(3)} b_1^{-5/2}\!\left((n^2 - 2n + \tfrac{1}{2}\alpha_3^2 b_1^2)K_{n-1/2}(\alpha_3 b_1) + \alpha_3 b_1 K_{n+1/2}(\alpha_3 b_1)\right)\right] G_n(\zeta_1)\csc\theta_1 \nonumber\\
+    &- \sum_{n=2}^{\infty} \left.\left[A_{2n}^{(3)}(n^2 - 1)r_2^{-(n+2)} + B_{2n}^{(3)} r_2^{-5/2}\!\left((n^2 - 2n + \tfrac{1}{2}\alpha_3^2 r_2^2)K_{n-1/2}(\alpha_3 r_2) + \alpha_3 r_2 K_{n+1/2}(\alpha_3 r_2)\right)\right] G_n(\zeta_2)\csc\theta_2\right|_{r_1=b_1} \nonumber\\
+    &= 0. \label{eq:sub_F1}
+\end{align}
+
+\noindent At the upper particle outer boundary ($r_2 = b_2$):
+\begin{align}
+    &\eta_2 \sum_{n=2}^{\infty} \left[A_n^{(2)} n b_2^{n-3}\!\left((n-2) - \overline{\xi}_2 b_2\right) + B_n^{(2)} (n-1) b_2^{-n-2}\!\left(n + 1 + \overline{\xi}_2 b_2\right)\right] G_n(\zeta_2)\csc\theta_2 \nonumber\\
+    &+ \eta_2 \sum_{n=2}^{\infty} b_2^{-5/2} \Big[C_n^{(2)}\!\left((n^2 - 2n + \tfrac{1}{2}\alpha_2^2 b_2^2 - \overline{\xi}_2 b_2 n)K_{n-1/2}(\alpha_2 b_2) + (1 + \overline{\xi}_2 b_2)\alpha_2 b_2 K_{n+1/2}(\alpha_2 b_2)\right) \nonumber\\
+    &\qquad\qquad\qquad + D_n^{(2)}\!\left((n^2 - 2n + \tfrac{1}{2}\alpha_2^2 b_2^2 - \overline{\xi}_2 b_2 n)I_{n-1/2}(\alpha_2 b_2) - (1 + \overline{\xi}_2 b_2)\alpha_2 b_2 I_{n+1/2}(\alpha_2 b_2)\right)\Big] G_n(\zeta_2)\csc\theta_2 \nonumber\\
+    &- \sum_{n=2}^{\infty} \left[A_{2n}^{(3)}(n^2 - 1)b_2^{-(n+2)} + B_{2n}^{(3)} b_2^{-5/2}\!\left((n^2 - 2n + \tfrac{1}{2}\alpha_3^2 b_2^2)K_{n-1/2}(\alpha_3 b_2) + \alpha_3 b_2 K_{n+1/2}(\alpha_3 b_2)\right)\right] G_n(\zeta_2)\csc\theta_2 \nonumber\\
+    &- \sum_{n=2}^{\infty} \left.\left[A_{1n}^{(3)}(n^2 - 1)r_1^{-(n+2)} + B_{1n}^{(3)} r_1^{-5/2}\!\left((n^2 - 2n + \tfrac{1}{2}\alpha_3^2 r_1^2)K_{n-1/2}(\alpha_3 r_1) + \alpha_3 r_1 K_{n+1/2}(\alpha_3 r_1)\right)\right] G_n(\zeta_1)\csc\theta_1\right|_{r_2=b_2} \nonumber\\
+    &= 0. \label{eq:sub_F2}
+\end{align}
+
+Notice how adopting the exact definition~\eqref{eq:xibar_def} preserves the compact algebraic structure of Eqs.~\eqref{eq:sub_F1}--\eqref{eq:sub_F2} identically, while rigorously incorporating both the viscosity ratio $\eta_k$ and the exterior porous permeability $K_3$ in complete consistency with Eq.~\eqref{eq:bc_stress}.
+
+\section{Dimensionless Control Parameters and Collocation System}
+
+Using $a_1$ (or $b_1$) as the characteristic length scale and $U_1$ as the characteristic velocity scale, the complete set of dimensionless control parameters governing the physical problem is defined as follows:
+\begin{itemize}
+    \item \textbf{Velocity ratio:} $U_r = \dfrac{U_2}{U_1}$.
+    \item \textbf{Porosities and effective viscosity ratios:} $\phi_1, \phi_2, \phi_3 \in (0, 1]$, which determine the effective viscosity ratios via $\mu_i = \mu_f / \phi_i$ ($i=1,2,3$) as $\eta_1 = \dfrac{\mu_1}{\mu_3} = \dfrac{\phi_3}{\phi_1}$ and $\eta_2 = \dfrac{\mu_2}{\mu_3} = \dfrac{\phi_3}{\phi_2}$.
+    \item \textbf{Shell dimensionless permeability parameters:} $\hat{\alpha}_k = a_1 \alpha_k = a_1 \sqrt{\dfrac{\phi_k}{K_k}}$, $k=1,2$.
+    \item \textbf{Exterior medium dimensionless permeability parameter (New Parameter):} $\hat{\alpha}_3 = a_1 \alpha_3 = a_1 \sqrt{\dfrac{\phi_3}{K_3}}$.
+    \item \textbf{Core-to-core radius ratio:} $\dfrac{a_2}{a_1}$ (or outer composite ratio $\dfrac{b_2}{b_1}$).
+    \item \textbf{Soft-to-core radius ratios:} $\sigma_1 = \dfrac{b_1}{a_1}$ and $\sigma_2 = \dfrac{b_2}{a_2}$.
+    \item \textbf{Dimensionless separation parameter:} $\delta = \dfrac{b_1 + b_2}{h}$, where $0 < \delta < 1$ ($\delta \to 0$ corresponds to infinite separation $h \to \infty$, and $\delta \to 1$ corresponds to shell-to-shell contact).
+    \item \textbf{Dimensionless slip length parameters:} $\lambda_k = \dfrac{\mu_k}{a_k \beta_k} = \dfrac{\mu_f}{\phi_k a_k \beta_k}$, $k=1,2$ ($\lambda_k \to 0$ recovers no-slip, and $\lambda_k \to \infty$ recovers perfect slip).
+    \item \textbf{Dimensionless Brinkman--Brinkman stress-jump coefficient and interfacial jump parameters (Ahmadi et al., 2017):} A single dimensionless stress-jump coefficient $\xi$ governs both interfaces, giving the dimensionless interfacial jump parameters:
+    \begin{equation}
+        \xi_k^* = \frac{a_1 \mu_f \xi}{\mu_3}\left(\frac{1}{\sqrt{K_k}} - \frac{1}{\sqrt{K_3}}\right) = \phi_3 \xi \left(\frac{\hat{\alpha}_k}{\sqrt{\phi_k}} - \frac{\hat{\alpha}_3}{\sqrt{\phi_3}}\right) = \sqrt{\phi_3}\,\xi\left(\sqrt{\eta_k}\,\hat{\alpha}_k - \hat{\alpha}_3\right), \qquad k=1,2, \label{eq:xistar}
+    \end{equation}
+    so that the dimensionless jump grouping appearing in Eqs.~\eqref{eq:sub_F1}--\eqref{eq:sub_F2} is given by:
+    \begin{equation}
+        \overline{\xi}_k b_k = \frac{b_k}{a_1}\frac{\xi_k^*}{2\eta_k} = \frac{b_k}{a_1}\frac{\phi_k \xi}{2}\left(\frac{\hat{\alpha}_k}{\sqrt{\phi_k}} - \frac{\hat{\alpha}_3}{\sqrt{\phi_3}}\right), \qquad k=1,2. \label{eq:xibar_dimless}
+    \end{equation}
+    As $K_3 \to \infty$ ($\hat{\alpha}_3 \to 0$, $\phi_3 \to 1$, $\mu_3 \to \mu_f$), $\xi_k^*$ reduces smoothly to $\xi \frac{\hat{\alpha}_k}{\sqrt{\phi_k}} = \xi \sqrt{\eta_k}\,\hat{\alpha}_k = \frac{a_1 \mu_f \xi}{\mu_3 \sqrt{K_k}}$; when the shell and exterior permeabilities match ($K_k = K_3$, i.e., $\hat{\alpha}_k/\sqrt{\phi_k} = \hat{\alpha}_3/\sqrt{\phi_3}$), $\xi_k^* = 0$ and $\overline{\xi}_k b_k = 0$ identically for any $\xi$.
+\end{itemize}
+To close the relation between the dimensionless permeability parameters $\alpha_k$ and the porosities $\phi_k$ in a physically consistent manner during parametric sweeps, we invoke the classical Kozeny--Carman relation for homogeneous porous media Carman1937,NieldBejan2017,
+\begin{equation}
+    K_k = \frac{1}{c_K S_0^2}\,\frac{\phi_k^3}{(1-\phi_k)^2}, \qquad k=1,2,3,
+\end{equation}
+where $c_K$ is the Kozeny constant and $S_0$ denotes the specific surface area of the solid skeleton. Substituting this relation into Eq.~(2.4), $\alpha_k = \sqrt{\phi_k/K_k}$, and scaling lengths by the outer radius $b_1$ yields the exact closed-form porosity--permeability coupling
+\begin{equation}
+    \phi_k = \frac{1}{1 + \gamma_{\mathrm{KC}}\,\alpha_k}, \qquad \gamma_{\mathrm{KC}} \equiv \frac{1}{b_1 S_0 \sqrt{c_K}}, \qquad k=1,2,3.
+\end{equation}
+This closure automatically preserves both the clear-fluid limit ($\phi_3 \to 1$ as $\alpha_3 \to 0$) and the homogeneous-medium limit ($\phi_k = \phi_3$ and $\eta_k = 1$ whenever $\alpha_k = \alpha_3$). Throughout the parametric study—except when the porosity ratio $\eta_1 = \phi_3/\phi_1$ is varied independently—we adopt the representative microstructural value $\gamma_{\mathrm{KC}} = 0.05$, which maps the investigated Brinkman range $\alpha_k \in [0.01, 20]$ smoothly onto the physically realistic porosity interval $\phi_k \in [0.50, 1)$.
+\paragraph{Structure of the Boundary Collocation Linear System:}
+Truncating the infinite series at $N$ terms ($n = 2, 3, \dots, N+1$) yields:
+\begin{itemize}
+    \item $4N$ unknowns in Region (1): $A_n^{(1)}, B_n^{(1)}, C_n^{(1)}, D_n^{(1)}$.
+    \item $4N$ unknowns in Region (2): $A_n^{(2)}, B_n^{(2)}, C_n^{(2)}, D_n^{(2)}$.
+    \item $4N$ unknowns in Region (3): $A_{1n}^{(3)}, B_{1n}^{(3)}, A_{2n}^{(3)}, B_{2n}^{(3)}$.
+\end{itemize}
+This gives a total of $12N$ unknown coefficients. Enforcing the 12 boundary equations (two at $r_1 = a_1$, two at $r_2 = a_2$, four at $r_1 = b_1$, and four at $r_2 = b_2$) at $N$ discrete collocation points $\theta_m \in (0, \pi)$ ($m = 1, 2, \dots, N$, avoiding the singular points $\theta = 0, \pi/2, \pi$) produces a closed $12N \times 12N$ system of linear algebraic equations.
+
+\section{Exact Derivation of the Hydrodynamic Drag Force in a Brinkman Medium}
+
+\subsection{Why the Stokes Formula $F_z = 4\pi \mu_3 B_{12}^{(3)}$ Changes}
+
+In a clear Stokes fluid ($\alpha_3 = 0$), $\nabla \cdot \boldsymbol{\tau}_3 = \mathbf{0}$ and the Payne--Pell theorem gives the drag force solely in terms of the Stokeslet coefficient $B_{12}^{(3)}$ of the $r_1^{-n+3} = r_1$ harmonic mode. In a Brinkman medium ($\alpha_3 > 0$), $\nabla \cdot \boldsymbol{\tau}_3 = \mu_3 \alpha_3^2 \mathbf{u}_3 \neq \mathbf{0}$ and the $r_1$ mode is replaced by $\sqrt{r_1}\,K_{3/2}(\alpha_3 r_1)$.
+
+The exact hydrodynamic drag force $F_{z,k}$ exerted by the external porous medium on particle $k$ ($k=1,2$) along the $z$-axis is obtained by integrating the axial traction over the outer spherical boundary $r_k = b_k$:
+\begin{equation}
+    F_{z,k} = 2\pi b_k^2 \int_0^\pi \left(\tau_{3rr}\cos\theta_k - \tau_{3r\theta}\sin\theta_k\right)\big|_{r_k=b_k} \sin\theta_k\,d\theta_k. \label{eq:drag_def}
+\end{equation}
+
+\subsection{Closed-Form Expression via Internal Shell Coefficients (Method 1: Exact Without Cross-Term Integration)}
+
+A major analytical advantage is achieved by applying the Brinkman--Brinkman interfacial stress conditions~\eqref{eq:bc_stress} on the surface $r_k = b_k$:
+\begin{equation}
+    \tau_{3rr}\big|_{r_k=b_k} = \tau_{krr}\big|_{r_k=b_k}, \qquad
+    \tau_{3r\theta}\big|_{r_k=b_k} = \tau_{kr\theta}\big|_{r_k=b_k} - \mu_f \xi \left(\frac{1}{\sqrt{K_k}} - \frac{1}{\sqrt{K_3}}\right) u_{k\theta}\big|_{r_k=b_k}. \label{eq:drag_bc_sub}
+\end{equation}
+Substituting Eq.~\eqref{eq:drag_bc_sub} into Eq.~\eqref{eq:drag_def} gives:
+\begin{equation}
+    F_{z,k} = 2\pi b_k^2 \int_0^\pi \left[\left(\tau_{krr}\cos\theta_k - \tau_{kr\theta}\sin\theta_k\right) + \mu_f \xi \left(\frac{1}{\sqrt{K_k}} - \frac{1}{\sqrt{K_3}}\right) u_{k\theta}\sin\theta_k\right]_{r_k=b_k} \sin\theta_k\,d\theta_k, \label{eq:drag_sub_int}
+\end{equation}
+which expresses the integrand entirely in terms of the local spherical coordinates $(r_k, \theta_k)$ of particle $k$, completely eliminating the need to integrate the cross-terms from particle $3-k$.
+
+Using the orthogonality relations of Legendre and Gegenbauer polynomials on $\zeta_k = \cos\theta_k \in [-1, 1]$:
+\begin{align}
+    \int_0^\pi P_{n-1}(\cos\theta_k)\cos\theta_k\sin\theta_k\,d\theta_k &= \int_{-1}^1 P_{n-1}(\zeta_k)P_1(\zeta_k)\,d\zeta_k = \frac{2}{3}\delta_{n,2}, \label{eq:ortho1}\\
+    \int_0^\pi \left[G_n(\cos\theta_k)\csc\theta_k\right]\sin^2\theta_k\,d\theta_k &= \int_{-1}^1 G_n(\zeta_k)\,d\zeta_k = \frac{2}{3}\delta_{n,2}, \label{eq:ortho2}
+\end{align}
+all harmonics with $n \ge 3$ vanish identically, and only the $n=2$ mode contributes:
+\begin{itemize}
+    \item From $\tau_{krr}(b_k, \theta_k)$ at $n=2$:
+    \begin{align}
+        \tau_{krr}\big|_{n=2} &= \mu_k \Bigg[-\alpha_k^2 b_k A_2^{(k)} + \left(6 + \frac{1}{2}\alpha_k^2 b_k^2\right) b_k^{-4} B_2^{(k)} \nonumber\\
+        &\qquad\quad + 2\alpha_k b_k^{-3/2}\!\left(K_{5/2}(\alpha_k b_k) C_2^{(k)} - I_{5/2}(\alpha_k b_k) D_2^{(k)}\right)\Bigg] P_1(\zeta_k). \label{eq:taukrr_n2}
+    \end{align}
+    \item From $\tau_{kr\theta}(b_k, \theta_k)$ at $n=2$:
+    \begin{align}
+        \tau_{kr\theta}\big|_{n=2} &= \mu_k \Bigg[6 b_k^{-4} B_2^{(k)} + b_k^{-5/2}\!\left(\alpha_k^2 b_k^2 K_{3/2}(\alpha_k b_k) + 2\alpha_k b_k K_{5/2}(\alpha_k b_k)\right) C_2^{(k)} \nonumber\\
+        &\qquad\quad + b_k^{-5/2}\!\left(\alpha_k^2 b_k^2 I_{3/2}(\alpha_k b_k) - 2\alpha_k b_k I_{5/2}(\alpha_k b_k)\right) D_2^{(k)}\Bigg] G_2(\zeta_k)\csc\theta_k. \label{eq:taukrtheta_n2}
+    \end{align}
+\end{itemize}
+
+Notice that when forming $(\tau_{krr}\cos\theta_k - \tau_{kr\theta}\sin\theta_k)$, the $6 b_k^{-4} B_2^{(k)}$ terms as well as the $2\alpha_k b_k K_{5/2}$ and $2\alpha_k b_k I_{5/2}$ terms cancel out identically. Evaluating the remaining integral together with the $n=2$ mode of $u_{k\theta}(b_k, \theta_k)$ yields the remarkably compact exact formula (with $\mu_k = \mu_f / \phi_k$ and $\frac{1}{\sqrt{K_k}} - \frac{1}{\sqrt{K_3}} = \frac{\alpha_k}{\sqrt{\phi_k}} - \frac{\alpha_3}{\sqrt{\phi_3}}$):
+\begin{align}
+    F_{z,k} &= \frac{4}{3}\pi \mu_k \alpha_k^2 \left[-b_k^3 A_2^{(k)} + \frac{1}{2} B_2^{(k)} - b_k^{3/2}\!\left(C_2^{(k)} K_{3/2}(\alpha_k b_k) + D_2^{(k)} I_{3/2}(\alpha_k b_k)\right)\right] \nonumber\\
+    &\quad + \frac{4}{3}\pi b_k^2 \mu_f \xi \left(\frac{1}{\sqrt{K_k}} - \frac{1}{\sqrt{K_3}}\right) \Big[2 A_2^{(k)} - b_k^{-3} B_2^{(k)} \nonumber\\
+    &\qquad + b_k^{-3/2}\!\left(2 K_{3/2}(\alpha_k b_k) - \alpha_k b_k K_{5/2}(\alpha_k b_k)\right) C_2^{(k)} \nonumber\\
+    &\qquad + b_k^{-3/2}\!\left(2 I_{3/2}(\alpha_k b_k) + \alpha_k b_k I_{5/2}(\alpha_k b_k)\right) D_2^{(k)}\Big], \qquad k=1,2. \label{eq:drag_method1}
+\end{align}
+Note that the positive sign preceding the interfacial stress-jump contribution in Eq.~\eqref{eq:drag_method1} follows rigorously from the sign convention of Ahmadi et al. (2017, Eq.~(3.40)) used in Eqs.~\eqref{eq:bc_stress}, \eqref{eq:sub_F1}, \eqref{eq:sub_F2}, and \eqref{eq:drag_bc_sub}, ensuring exact analytical equivalence with Method~2 below.
+
+\subsection{Expression via Exterior Coefficients (Method 2: Exact Brinkman Drag Theorem and Verification Against El-Sapa et al., 2018)}
+
+Alternatively, the hydrodynamic drag force $F_{z,k}$ on particle $k$ ($k=1,2$) can be evaluated directly from the exterior Brinkman field by decomposing the velocity and stress tensors in Region (3) into the self-contribution of particle $k$ and the disturbance field generated by the neighboring particle $j = 3 - k$, namely $\mathbf{u}_3 = \mathbf{u}_3^{(k)} + \mathbf{u}_3^{(j)}$ and $\boldsymbol{\tau}_3 = \boldsymbol{\tau}_3^{(k)} + \boldsymbol{\tau}_3^{(j)}$. Integrating the axial traction over the outer spherical surface $S_k : r_k = b_k$ splits the drag into $F_{z,k} = F_{z,k}^{\text{self}} + F_{z,k}^{\text{cross}}$.
+
+For the self-contribution, direct integration of Eqs.~\eqref{eq:tau3rr}--\eqref{eq:tau3rtheta} over $S_k$ via the orthogonality relations~\eqref{eq:ortho1}--\eqref{eq:ortho2} retains only the $n=2$ mode:
+\begin{equation}
+    F_{z,k}^{\text{self}} = \frac{4}{3}\pi \mu_3 \alpha_3^2 \left[\frac{1}{2} A_{k2}^{(3)} - b_k^{3/2} K_{3/2}(\alpha_3 b_k) B_{k2}^{(3)}\right]. \label{eq:drag_self_raw}
+\end{equation}
+Noting from Eq.~\eqref{eq:u3r} that the radial velocity moment of the self-field over $S_k$ evaluates to
+\begin{equation}
+    \oint_{S_k} (b_k \cos\theta_k)\,u_{3r}^{(k)}\,dS = -\frac{4}{3}\pi \left[A_{k2}^{(3)} + b_k^{3/2} K_{3/2}(\alpha_3 b_k) B_{k2}^{(3)}\right],
+\end{equation}
+the Bessel coefficient $B_{k2}^{(3)}$ is eliminated identically from Eq.~\eqref{eq:drag_self_raw}, giving:
+\begin{equation}
+    F_{z,k}^{\text{self}} = \mu_3 \alpha_3^2 \left[2\pi A_{k2}^{(3)} + \oint_{S_k} (b_k \cos\theta_k)\,u_{3r}^{(k)}\,dS\right]. \label{eq:drag_self}
+\end{equation}
+
+For the cross-contribution from particle $j = 3 - k$, both harmonic ($A_{jn}^{(3)}$) and Bessel ($B_{jn}^{(3)}$) modes of the neighboring particle are non-singular everywhere inside the closed ball $B_k : r_k \le b_k$ and satisfy $\nabla \cdot \boldsymbol{\tau}_3^{(j)} = \mu_3 \alpha_3^2 \mathbf{u}_3^{(j)}$ together with $\nabla \cdot \mathbf{u}_3^{(j)} = 0$. Consequently, $u_{3z}^{(j)} = \nabla \cdot (r_k \cos\theta_k\,\mathbf{u}_3^{(j)})$, and applying the divergence theorem twice on $B_k$ accounts simultaneously and exactly for all harmonic and Bessel cross-modes:
+\begin{equation}
+    F_{z,k}^{\text{cross}} = \oint_{S_k} \left(\boldsymbol{\tau}_3^{(j)} \cdot \mathbf{e}_{r_k}\right)_z dS = \iiint_{B_k} \left(\nabla \cdot \boldsymbol{\tau}_3^{(j)}\right)_z dV = \mu_3 \alpha_3^2 \iiint_{B_k} u_{3z}^{(j)}\,dV = \mu_3 \alpha_3^2 \oint_{S_k} (b_k \cos\theta_k)\,u_{3r}^{(j)}\,dS. \label{eq:drag_cross}
+\end{equation}
+
+Summing Eqs.~\eqref{eq:drag_self} and \eqref{eq:drag_cross} and using $u_{3r} = u_{3r}^{(k)} + u_{3r}^{(j)}$ on $S_k$ yields the exact general Brinkman drag theorem for each particle in a two-sphere system:
+\begin{equation}
+    F_{z,k} = \mu_3 \alpha_3^2 \left[2\pi A_{k2}^{(3)} + \oint_{S_k} (b_k \cos\theta_k)\,u_{3r}\big|_{r_k=b_k}\,dS\right], \qquad k = 1, 2. \label{eq:drag_general}
+\end{equation}
+Because the outer surface $r_k = b_k$ of a soft particle is permeable, we substitute the interfacial normal-velocity continuity condition $u_{3r}\big|_{r_k=b_k} = u_{kr}\big|_{r_k=b_k}$ from Eq.~\eqref{eq:bc_vel} together with Eq.~\eqref{eq:ukr} into Eq.~\eqref{eq:drag_general}. By orthogonality of the Legendre polynomials, all modes with $n \ge 3$ vanish identically, yielding the exact closed-form drag expression without any infinite cross-term series:
+\begin{equation}
+    F_{z,k} = 2\pi \mu_3 \alpha_3^2 A_{k2}^{(3)} - \frac{4}{3}\pi \mu_3 \alpha_3^2 \left[b_k^3 A_2^{(k)} + B_2^{(k)} + b_k^{3/2}\!\left(C_2^{(k)} K_{3/2}(\alpha_k b_k) + D_2^{(k)} I_{3/2}(\alpha_k b_k)\right)\right], \qquad k = 1, 2, \label{eq:drag_method2}
+\end{equation}
+which may equivalently be written via the divergence theorem over the porous shell $\Omega_k : a_k \le r_k \le b_k$ (using $u_{kr}\big|_{r_k=a_k} = U_k \cos\theta_k$) as
+\begin{equation}
+    F_{z,k} = \mu_3 \alpha_3^2 \left(2\pi A_{k2}^{(3)} + \frac{4}{3}\pi a_k^3 U_k + \iiint_{\Omega_k} u_{kz}\,dV\right), \qquad k = 1, 2. \label{eq:drag_vol_form}
+\end{equation}
+
+In the impermeable solid-sphere limit ($b_k \to a_k$, where the shell volume $\Omega_k$ vanishes and Eq.~\eqref{eq:sub_A} enforces $a_k^3 A_2^{(k)} + B_2^{(k)} + a_k^{3/2}[C_2^{(k)} K_{3/2}(\alpha_k a_k) + D_2^{(k)} I_{3/2}(\alpha_k a_k)] = -a_k^3 U_k$, i.e., $u_{3r}\big|_{r_k=a_k} = U_k \cos\theta_k$), Eqs.~\eqref{eq:drag_general}--\eqref{eq:drag_vol_form} reduce immediately to:
+\begin{equation}
+    F_{z,k} = 2\pi \mu_3 \alpha_3^2 \left(\frac{2}{3} a_k^3 U_k + A_{k2}^{(3)}\right), \qquad k = 1, 2. \label{eq:drag_elsapa}
+\end{equation}
+Upon introducing the dimensionless scaling of El-Sapa, Saad \& Faltas (2018), namely $\kappa = \alpha_3 a_k$, $\mu_3 = \mu_e$, and $\tilde{A}_2^{(k)} = A_{k2}^{(3)} / (a_k^3 U_k)$, Eq.~\eqref{eq:drag_elsapa} reproduces identically their Eqs.~(2.14) and (3.19), $F^{(k)} = 2\kappa^2 \pi a_k U_k \mu_e \left(\frac{2}{3} + \tilde{A}_2^{(k)}\right)$, explaining why neither $B_{k2}^{(3)}$ nor any cross-term series enters the solid-sphere Brinkman drag formula. Together, Eq.~\eqref{eq:drag_method1} (Method~1) and Eq.~\eqref{eq:drag_method2} (Method~2) provide an exact, independent numerical verification check for the collocation code: both closed-form expressions must yield identical numerical values for $F_{z,1}$ and $F_{z,2}$ across all values of $\xi$ and $\alpha_3$.
+
+\section{Limiting and Validation Cases}
+
+To validate the numerical scheme in the new manuscript, the following limiting regimes can be tested:
+\begin{enumerate}
+    \item \textbf{Clear Outer Fluid Limit ($K_3 \to \infty$, i.e., $\alpha_3 \to 0$, $\phi_3 \to 1$, $\mu_3 \to \mu_f$):} The exterior Brinkman medium reduces to a clear Newtonian fluid governed by the Stokes equations, and the Ahmadi et al. (2017) jump condition~\eqref{eq:bc_stress} reduces identically to the classical Ochoa-Tapia \& Whitaker (1995) condition ($\xi_k^* \to \xi \hat{\alpha}_k / \sqrt{\phi_k} = \xi \sqrt{\eta_k}\,\hat{\alpha}_k$). Consequently, all results for the normalized drag force $W$ reduce identically to the tables and figures of Aamer et al., \emph{Phys. Fluids} \textbf{37}, 113117 (2025).
+    \item \textbf{Impermeable Shell / Two Slip Solid Spheres in a Brinkman Medium ($\alpha_1, \alpha_2 \to \infty$ or $\sigma_k = b_k / a_k \to 1$ with $\xi = 0$):} The two composite particles reduce to two coaxial solid spheres with slip surfaces translating in a Brinkman porous medium, recovering the exact benchmark results of El-Sapa, Saad, and Faltas, \emph{Eur. J. Mech. B/Fluids} \textbf{67}, 306--313 (2018).
+    \item \textbf{Single Composite Sphere in an Unbounded Brinkman Medium ($\delta = (b_1 + b_2)/h \to 0$):} As $h \to \infty$, hydrodynamic interaction vanishes ($A_{2n}^{(3)}$, $B_{2n}^{(3)}$ terms drop out at $r_1 = b_1$), and the system reduces to a single $6 \times 6$ algebraic system for $n=2$ only, yielding the closed-form reference drag force $F_{z\infty}$ of an isolated soft sphere with a hydrophobic slip core and Brinkman--Brinkman stress jump in an unbounded Brinkman medium. Setting $\xi = 0$ further recovers the continuous-stress porous--porous configuration (Grosan et al., 2010).
+    \item \textbf{Homogeneous Porous Medium Limit ($K_k = K_3$, $\phi_k = \phi_3$, i.e., $\mu_k = \mu_3$, $\eta_k = 1$, and $\hat{\alpha}_k = \hat{\alpha}_3$):} Because the permeability contrast $(K_k^{-1/2} - K_3^{-1/2})$ vanishes identically in Eq.~\eqref{eq:bc_stress}, the stress jump disappears for any value of $\xi$ ($\xi_k^* = 0$). The outer shell boundaries $r_k = b_k$ become mechanically transparent, and the drag force on each composite particle must reproduce identically that of two coaxial hydrophobic slip solid spheres of radii $a_1, a_2$ translating in a uniform Brinkman medium of parameter $\alpha_3$ (El-Sapa, Saad \& Faltas, 2018).
+\end{enumerate}
+
+\subsection{Exact $6 \times 6$ Algebraic System and Reference Drag Force for an Isolated Soft Sphere ($F_{z\infty,k}$)}
+
+To normalize the hydrodynamic drag force on each particle as $W_k = F_{z,k} / F_{z\infty,k}$ and verify that $W_k \to 1$ in the infinitely separated limit $\delta = (b_1 + b_2)/h \to 0$ with all remaining parameters fixed, we derive the exact closed-form drag force $F_{z\infty,k}$ acting on a single isolated composite soft sphere ($k=1$ or $2$) translating steadily with velocity $U_k \mathbf{e}_z$ in an unbounded Brinkman porous medium.
+
+As $h \to \infty$, the cross-interaction terms generated by the neighboring sphere vanish identically at $r_k = b_k$. By the orthogonality of the Legendre polynomials $P_{n-1}(\zeta_k)$ and Gegenbauer functions $G_n(\zeta_k)$, all angular harmonics with $n \ge 3$ vanish identically and only the dipolar mode $n = 2$ (for which $P_1(\zeta_k) = \cos\theta_k$ and $G_2(\zeta_k) = \frac{1}{2}\sin^2\theta_k$) survives. Consequently, the boundary conditions~\eqref{eq:sub_A}--\eqref{eq:sub_F2} reduce to a closed $6 \times 6$ linear algebraic system for the six unknown coefficients $\left\{A_2^{(k)}, B_2^{(k)}, C_2^{(k)}, D_2^{(k)}, A_{k2}^{(3)}, B_{k2}^{(3)}\right\}$:
+\begin{align}
+    &A_2^{(k)} + a_k^{-3} B_2^{(k)} + a_k^{-3/2} K_{3/2}(\alpha_k a_k) C_2^{(k)} + a_k^{-3/2} I_{3/2}(\alpha_k a_k) D_2^{(k)} = -U_k, \label{eq:iso_1}\\[4pt]
+    &2 A_2^{(k)} - a_k^{-3}(1 + 6\lambda_k) B_2^{(k)} + a_k^{-3/2}\!\left[(2 - \lambda_k \alpha_k^2 a_k^2) K_{3/2}(\alpha_k a_k) - (1 + 2\lambda_k)\alpha_k a_k K_{5/2}(\alpha_k a_k)\right]\! C_2^{(k)} \nonumber\\
+    &\qquad + a_k^{-3/2}\!\left[(2 - \lambda_k \alpha_k^2 a_k^2) I_{3/2}(\alpha_k a_k) + (1 + 2\lambda_k)\alpha_k a_k I_{5/2}(\alpha_k a_k)\right]\! D_2^{(k)} = -2 U_k, \label{eq:iso_2}\\[4pt]
+    &A_2^{(k)} + b_k^{-3} B_2^{(k)} + b_k^{-3/2} K_{3/2}(\alpha_k b_k) C_2^{(k)} + b_k^{-3/2} I_{3/2}(\alpha_k b_k) D_2^{(k)} \nonumber\\
+    &\qquad - b_k^{-3} A_{k2}^{(3)} - b_k^{-3/2} K_{3/2}(\alpha_3 b_k) B_{k2}^{(3)} = 0, \label{eq:iso_3}\\[4pt]
+    &2 A_2^{(k)} - b_k^{-3} B_2^{(k)} + b_k^{-3/2}\!\left[2 K_{3/2}(\alpha_k b_k) - \alpha_k b_k K_{5/2}(\alpha_k b_k)\right]\! C_2^{(k)} \nonumber\\
+    &\qquad + b_k^{-3/2}\!\left[2 I_{3/2}(\alpha_k b_k) + \alpha_k b_k I_{5/2}(\alpha_k b_k)\right]\! D_2^{(k)} \nonumber\\
+    &\qquad + b_k^{-3} A_{k2}^{(3)} - b_k^{-3/2}\!\left[2 K_{3/2}(\alpha_3 b_k) - \alpha_3 b_k K_{5/2}(\alpha_3 b_k)\right]\! B_{k2}^{(3)} = 0, \label{eq:iso_4}\\[4pt]
+    &\eta_k \Bigg[-\frac{\alpha_k^2 b_k}{2} A_2^{(k)} + \left(3 + \frac{\alpha_k^2 b_k^2}{4}\right) b_k^{-4} B_2^{(k)} + \alpha_k b_k^{-3/2} K_{5/2}(\alpha_k b_k) C_2^{(k)} - \alpha_k b_k^{-3/2} I_{5/2}(\alpha_k b_k) D_2^{(k)}\Bigg] \nonumber\\
+    &\qquad - \left(3 + \frac{\alpha_3^2 b_k^2}{4}\right) b_k^{-4} A_{k2}^{(3)} - \alpha_3 b_k^{-3/2} K_{5/2}(\alpha_3 b_k) B_{k2}^{(3)} = 0, \label{eq:iso_5}\\[4pt]
+    &\eta_k \Bigg[-2\overline{\xi}_k A_2^{(k)} + (3 + \overline{\xi}_k b_k) b_k^{-4} B_2^{(k)} \nonumber\\
+    &\qquad\quad + b_k^{-5/2}\!\left(\left(\tfrac{1}{2}\alpha_k^2 b_k^2 - 2\overline{\xi}_k b_k\right) K_{3/2}(\alpha_k b_k) + (1 + \overline{\xi}_k b_k)\alpha_k b_k K_{5/2}(\alpha_k b_k)\right)\! C_2^{(k)} \nonumber\\
+    &\qquad\quad + b_k^{-5/2}\!\left(\left(\tfrac{1}{2}\alpha_k^2 b_k^2 - 2\overline{\xi}_k b_k\right) I_{3/2}(\alpha_k b_k) - (1 + \overline{\xi}_k b_k)\alpha_k b_k I_{5/2}(\alpha_k b_k)\right)\! D_2^{(k)}\Bigg] \nonumber\\
+    &\qquad - 3 b_k^{-4} A_{k2}^{(3)} - b_k^{-5/2}\!\left[\tfrac{1}{2}\alpha_3^2 b_k^2 K_{3/2}(\alpha_3 b_k) + \alpha_3 b_k K_{5/2}(\alpha_3 b_k)\right]\! B_{k2}^{(3)} = 0, \label{eq:iso_6}
+\end{align}
+where $\eta_k = \mu_k / \mu_3 = \phi_3 / \phi_k$ and $\overline{\xi}_k$ is defined in Eq.~\eqref{eq:xibar_def}.
+
+Because the cross-contribution $F_{z,k}^{\text{cross}}$ in Section~6.3 vanishes for an isolated sphere, the exact hydrodynamic drag force $F_{z\infty,k}$ follows directly from Eq.~\eqref{eq:drag_self_raw} in terms of the two exterior dipolar coefficients $A_{k2}^{(3)}$ and $B_{k2}^{(3)}$ alone:
+\begin{equation}
+    F_{z\infty,k} = \frac{4}{3}\pi \mu_3 \alpha_3^2 \left[\frac{1}{2} A_{k2}^{(3)} - b_k^{3/2} K_{3/2}(\alpha_3 b_k) B_{k2}^{(3)}\right], \qquad k = 1, 2, \label{eq:iso_drag}
+\end{equation}
+which is algebraically identical to both Method~1 (Eq.~\eqref{eq:drag_method1}) and Method~2 (Eq.~\eqref{eq:drag_method2}) evaluated with the solution of Eqs.~\eqref{eq:iso_1}--\eqref{eq:iso_6}. Furthermore, all half-integer modified Bessel functions appearing in Eqs.~\eqref{eq:iso_1}--\eqref{eq:iso_drag} reduce to elementary exponential and hyperbolic functions:
+\begin{align}
+    K_{3/2}(z) &= \sqrt{\frac{\pi}{2z}}\,e^{-z}\!\left(1 + \frac{1}{z}\right), &
+    K_{5/2}(z) &= \sqrt{\frac{\pi}{2z}}\,e^{-z}\!\left(1 + \frac{3}{z} + \frac{3}{z^2}\right), \nonumber\\
+    I_{3/2}(z) &= \sqrt{\frac{2}{\pi z}}\!\left(\cosh z - \frac{\sinh z}{z}\right), &
+    I_{5/2}(z) &= \sqrt{\frac{2}{\pi z}}\!\left[\left(1 + \frac{3}{z^2}\right)\sinh z - \frac{3}{z}\cosh z\right], \label{eq:iso_bessel_elem}
+\end{align}
+allowing Eqs.~\eqref{eq:iso_1}--\eqref{eq:iso_drag} to be solved either symbolically in closed form or numerically to machine precision.
+
+The resulting reference drag force $F_{z\infty,k}$ serves a dual verification role. First, $F_{z\infty,k}$ itself can be validated independently against three established single-particle benchmarks: (i) the solid slip sphere in a Brinkman medium ($b_k \to a_k$), which recovers Eq.~(3.20) of El-Sapa, Saad \& Faltas (2018); (ii) the fully porous sphere without a solid core under continuous stress ($a_k \to 0$, $\xi = 0$), which recovers Grosan, Postelnicu \& Pop (2010); and (iii) the isolated soft sphere with a hydrophobic slip core and Ochoa-Tapia--Whitaker stress jump in a clear Stokes fluid ($K_3 \to \infty$, i.e., $\alpha_3 \to 0$, $\phi_3 \to 1$), which recovers the single-particle limit of Aamer et al. (2025). Second, normalizing the two-sphere collocation drag $F_{z,k}$ by $F_{z\infty,k}$ enforces the exact asymptotic self-consistency check:
+\begin{equation}
+    \lim_{\delta \to 0} W_k = \lim_{\delta \to 0} \frac{F_{z,k}}{F_{z\infty,k}} = 1, \qquad k = 1, 2, \label{eq:norm_drag_limit}
+\end{equation}
+across all values of $\hat{\alpha}_1, \hat{\alpha}_2, \hat{\alpha}_3, \phi_1, \phi_2, \phi_3, \lambda_k$, and $\xi$.
+\section{Results and Discussion}
+In the numerical results presented below, the outer radius of the lower particle, $b_1$, is adopted as the characteristic length scale, so that the dimensionless permeability parameters are written simply as $\alpha_k$ ($k=1,2,3$), and the normalized hydrodynamic drag force acting on sphere~1 is denoted by $W \equiv W_1 = F_{z,1}/F_{z\infty,1}$. Unless stated otherwise (e.g., when varying the porosity ratio $\eta_1 = \phi_3/\phi_1$ directly), the porosity of each homogeneous porous region is coupled monotonically to its dimensionless resistance parameter via $\phi_k = (1 + 0.05\,\alpha_k)^{-1}$ ($k = 1,2,3$), which naturally ensures $\phi_k \to 1$ in the clear-fluid limit ($\alpha_k \to 0$) and decreases smoothly as the medium becomes less permeable.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{Fig_W_vs_delta_lam1_alpha1_panel.pdf}
+    \caption{Variation of the normalized drag force $W =W = Fz_{1}/F_{z\infty}$ acting on sphere~1 with the separation parameter $\delta = (b_1+b_2)/h$ for different values of the core slip parameter $\lambda_1$ (no-slip limit $\lambda_1 \to 0$, partial slip $\lambda_1 = 1$, and perfect-slip limit $\lambda_1 \to \infty$) and the porous shell resistance parameter $\alpha_1 \in \{1, 5, 10\}$: (a) co-directional motion ($U_r = 1$) and (b) counter-directional motion ($U_r = -1$). The remaining parameters are fixed at $b_2/b_1 = 2$, $a_1/b_1 = a_2/b_2 = 0.5$, $\alpha_2 = \alpha_3 = 5$, $\lambda_2 = 1$, $\xi = -0.3$, and $\gamma_{\mathrm{KC}} = 0.05$.}
+    \label{fig:W_vs_delta_lam1_alpha1}
+\end{figure}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{Fig_W_vs_alpha3_Ur_panel.pdf}
+    \caption{Variation of the normalized drag force $W=W = Fz_{1}/F_{z\infty}$ acting on sphere~1 with the exterior Brinkman permeability parameter $\alpha_3$ for different values of the separation parameter $\delta \in \{0.001, 0.5, 0.9\}$ and the interfacial stress-jump coefficient $\xi \in \{-0.3, 0, 0.3\}$: (a) co-directional motion ($U_r = 1$) and (b) counter-directional motion ($U_r = -1$). The remaining parameters are fixed at $b_2/b_1 = 1$, $\sigma_1 = \sigma_2 = 2$, $\alpha_1 = \alpha_2 = 5$ ($\phi_1 = \phi_2 = 0.8$), and $\lambda_1 = \lambda_2 = 1$, with $\phi_3 = (1 + \gamma_{\mathrm{KC}}\alpha_3)^{-1}$ ($\gamma_{\mathrm{KC}} = 0.05$).}
+    \label{fig:W_vs_alpha3_delta_xi}
+\end{figure}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{Fig_W_vs_xi_alpha3_alpha1_panel.pdf}
+    \caption{Variation of the normalized drag force $W = W = Fz_{1}/F_{z\infty}$ acting on sphere~1 with the Brinkman--Brinkman interfacial stress-jump coefficient $\xi \in [-0.6, 0.6]$ for different values of the exterior permeability parameter $\alpha_3$ (clear-fluid limit $\alpha_3 \to 0$, $\alpha_3 = 1$, and $\alpha_3 = 5$) and the inner shell resistance parameter $\alpha_1 \in \{1, 5, 20\}$: (a) co-directional motion ($U_r = 1$) and (b) counter-directional motion ($U_r = -1$). The vertical dash-dotted line marks the continuous-stress benchmark ($\xi = 0$). The remaining parameters are fixed at $\delta = 0.6$, $b_2/b_1 = 2$, $\sigma_1 = \sigma_2 = 2$, $\alpha_2 = 5$, $\lambda_1 = \lambda_2 = 1$, and $\gamma_{\mathrm{KC}} = 0.05$.}
+    \label{fig:W_vs_xi_alpha3_alpha1}
+\end{figure}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{Fig_W_vs_a1b1_alpha3_xi_panel.pdf}
+    \caption{Variation of the normalized drag force $W = Fz_{1}/F_{z\infty}$ acting on sphere~1 with the core-to-shell radius ratio $a_1/b_1 = \sigma_1^{-1} \in (0, 1)$—spanning from the fully porous sphere limit ($a_1/b_1 \to 0$) to the impermeable solid-sphere limit ($a_1/b_1 \to 1$)—for different values of the exterior Brinkman permeability parameter $\alpha_3$ (clear-fluid limit $\alpha_3 \to 0$, $\alpha_3 = 1$, and $\alpha_3 = 5$) and the interfacial stress-jump coefficient $\xi \in \{-0.5, 0, 0.5\}$: (a) co-directional motion ($U_r = 1$) and (b) counter-directional motion ($U_r = -1$). The remaining parameters are fixed at $\delta = 0.8$, $b_2/b_1 = 1$, $\sigma_2 = 2$, $\alpha_1 = 2$, $\alpha_2 = 5$, $\lambda_1 = \lambda_2 = 1$, and $\gamma_{\mathrm{KC}} = 0.05$.}
+    \label{fig:W_vs_a1b1_alpha3_xi}
+\end{figure}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{Fig_W_vs_b2b1_alpha3_xi_panel.pdf}
+    \caption{Variation of the normalized drag force $W = Fz_1/F_{z\infty,1}$ acting on sphere~1 with the outer-radius size ratio $b_2/b_1 \in [10^{-3}, 10^{2}]$ for different values of the exterior Brinkman permeability parameter $\alpha_3 \in \{0.1, 5, 10\}$ and the interfacial stress-jump coefficient $\xi \in \{-0.5, 0, 0.5\}$: (a) co-directional motion ($U_r = 1$) and (b) counter-directional motion ($U_r = -1$). The vertical dash-dotted line indicates equal-sized particles ($b_2/b_1 = 1$). The remaining parameters are fixed at $\delta = 0.5$, $\sigma_1 = \sigma_2 = 2$, $\alpha_1 = \alpha_2 = 5$ ($\phi_1 = \phi_2 = 0.8$), $\lambda_1 = \lambda_2 = 1$, and $\gamma_{\mathrm{KC}} = 0.05$.}
+    \label{fig:W_vs_b2b1_alpha3_xi}
+\end{figure}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{Fig_W_vs_lam1_a1b1_alpha3_panel.pdf}
+    \caption{Variation of the normalized drag force $W = Fz_{1}/F_{z\infty,1}$ acting on sphere~1 with the dimensionless core slip parameter $\lambda_1 \in [10^{-3}, 10^{2}]$ (spanning from the no-slip limit $\lambda_1 \to 0$ to the perfect-slip limit $\lambda_1 \to \infty$) for different values of the core-to-shell radius ratio $a_1/b_1 \in \{0.5, 0.75, 0.9\}$ and the exterior Brinkman permeability parameter $\alpha_3$ (clear-fluid limit $\alpha_3 \to 0$, $\alpha_3 = 1$, and $\alpha_3 = 5$): (a) co-directional motion ($U_r = 1$) and (b) counter-directional motion ($U_r = -1$). The remaining parameters are fixed at $\delta = 0.9$, $b_2/b_1 = 1$, $\sigma_2 = 2$, $\alpha_1 = 1$, $\alpha_2 = 5$, $\lambda_2 = 1$, $\xi = -0.1$, and $\gamma_{\mathrm{KC}} = 0.05$.}
+    \label{fig:W_vs_lam1_a1b1_alpha3}
+\end{figure}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{Fig_W_vs_eta1_alpha3_xi_panel.pdf}
+    \caption{Variation of the normalized drag force $W = Fz_{1}/F_{z\infty,1}$ acting on sphere~1 with the effective viscosity (inverse porosity) ratio $\eta_1 = \mu_1/\mu_3 = \phi_3/\phi_1 \in [10^{0}, 10^{2}]$ for different values of the exterior Brinkman permeability parameter $\alpha_3$ (clear-fluid limit $\alpha_3 \to 0$, $\alpha_3 = 1$, and $\alpha_3 = 5$) and the interfacial stress-jump coefficient $\xi \in \{-0.5, 0, 0.5\}$: (a) co-directional motion ($U_r = 1$) and (b) counter-directional motion ($U_r = -1$). The remaining parameters are fixed at $\delta = 0.8$, $b_2/b_1 = 2$, $\sigma_1 = \sigma_2 = 2$, $\alpha_1 = 2$, $\alpha_2 = 5$, and $\lambda_1 = \lambda_2 = 1$, where $\phi_2$ and $\phi_3$ follow the Kozeny--Carman closure ($\gamma_{\mathrm{KC}} = 0.05$) while $\phi_1 = \phi_3/\eta_1$ is varied independently over $\eta_1 \ge 1$ to maintain physical admissibility ($\phi_1 \in (0,1]$) across all regimes.}
+    \label{fig:W_vs_eta1_alpha3_xi}
+\end{figure}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{Fig_Error_Analysis_Collocation.pdf}
+    \caption{Convergence behavior of the boundary collocation scheme showing the truncation error $E(N) = |W(N) - W_{\mathrm{ref}}|$ of the normalized drag force $W = F_{z,1}/F_{z\infty,1}$ as a function of the number of collocation points $N \in [4, 80]$ for separation parameters $\delta \in \{0.3, 0.7, 0.9, 0.99\}$: (a) co-directional motion ($U_r = 1$) and (b) counter-directional motion ($U_r = -1$). The reference solution $W_{\mathrm{ref}}$ is evaluated at $N_{\mathrm{ref}} = 100$. The horizontal dashed line marks the six-digit accuracy threshold ($E = 10^{-6}$), and the lower shaded band ($10^{-16} \le E \le 10^{-14}$) indicates the double-precision round-off floor. The remaining parameters are fixed at $b_2/b_1 = 2$, $\sigma_1 = \sigma_2 = 2$, $\alpha_1 = 10$, $\alpha_2 = 5$, $\alpha_3 = 1$, $\lambda_1 = \lambda_2 = 1$, $\xi = -0.1$, and $\gamma_{\mathrm{KC}} = 0.05$.}
+    \label{fig:error_analysis_collocation}
+\end{figure}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{Fig_Streamlines_Geometry_Panel_P.pdf}
+    \caption{Streamline patterns in the meridional $(X, Y)$ plane (with the $Y$-axis aligned along the symmetry $z$-axis) for two coaxial soft spherical particles translating co-directionally in an unbounded Brinkman porous medium under three distinct geometrical and hydrodynamic configurations (with $\gamma_{\mathrm{KC}} = 0.05$): (a) $\delta = 0.4$, $U_r = 1$, $\xi = -0.2$, $(a_1, b_1) = (0.4, 1)$, $(a_2, b_2) = (0.4, 2)$, $(\alpha_1, \alpha_2, \alpha_3) = (7, 4, 10)$, and $(\lambda_1, \lambda_2) = (10, 1)$; (b) $\delta = 0.6$, $U_r = 2$, $\xi = 0.2$, $(a_1, b_1) = (0.5, 1)$, $(a_2, b_2) = (1.2, 2)$, $(\alpha_1, \alpha_2, \alpha_3) = (2, 5, 8)$, and $(\lambda_1, \lambda_2) = (5, 5)$; and (c) $\delta = 0.8$, $U_r = 4$, $\xi = -0.2$, $(a_1, b_1) = (1, 2)$, $(a_2, b_2) = (0.6, 1)$, $\alpha_1 = \alpha_2 = \alpha_3 = 5$, and $\lambda_1 = \lambda_2 = 1$. Solid curves denote exterior streamlines ($\psi < 0$ in Region~3), dashed curves represent interior streamlines within the shaded porous shells (Regions~1 and~2), gray circles indicate the impermeable hydrophobic solid cores, and arrows mark the direction of translation.}
+    \label{fig:streamlines_geometry_P}
+\end{figure}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{Fig_Streamlines_Geometry_Panel_N.pdf}
+    \caption{Streamline patterns in the meridional $(X, Y)$ plane (with the $Y$-axis aligned along the symmetry $z$-axis) for two coaxial soft spherical particles translating co-directionally in an unbounded Brinkman porous medium under three distinct geometrical and hydrodynamic configurations (with $\gamma_{\mathrm{KC}} = 0.05$): (a) $\delta = 0.4$, $U_r = 1$, $\xi = -0.2$, $(a_1, b_1) = (0.4, 1)$, $(a_2, b_2) = (0.4, 2)$, $(\alpha_1, \alpha_2, \alpha_3) = (7, 4, 10)$, and $(\lambda_1, \lambda_2) = (10, 1)$; (b) $\delta = 0.6$, $U_r = 2$, $\xi = 0.2$, $(a_1, b_1) = (0.5, 1)$, $(a_2, b_2) = (1.2, 2)$, $(\alpha_1, \alpha_2, \alpha_3) = (2, 5, 8)$, and $(\lambda_1, \lambda_2) = (5, 5)$; and (c) $\delta = 0.8$, $U_r = 4$, $\xi = -0.2$, $(a_1, b_1) = (1, 2)$, $(a_2, b_2) = (0.6, 1)$, $\alpha_1 = \alpha_2 = \alpha_3 = 5$, and $\lambda_1 = \lambda_2 = 1$. Solid curves denote exterior streamlines ($\psi < 0$ in Region~3), dashed curves represent interior streamlines within the shaded porous shells (Regions~1 and~2), gray circles indicate the impermeable hydrophobic solid cores, and arrows mark the direction of translation.}
+    \label{fig:streamlines_geometry_N}
+\end{figure}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{Fig_Velocity_Contours_Geometry.pdf}
+    \caption{Contours of the dimensionless velocity magnitude $|\mathbf{u}|/U_1$ (filled color map and white iso-speed lines) overlaid with unit velocity direction vectors (white arrows) in the meridional $(X, Y)$ plane for the same three co-directional configurations shown in Fig.~\ref{fig:streamlines_geometry} (with $\gamma_{\mathrm{KC}} = 0.05$): (a) $\delta = 0.4$, $U_r = 1$, $\xi = -0.2$, $(a_1, b_1) = (0.7, 1.5)$, $(a_2, b_2) = (0.4, 2)$, $(\alpha_1, \alpha_2, \alpha_3) = (15, 4, 10)$, and $(\lambda_1, \lambda_2) = (10, 1)$; (b) $\delta = 0.6$, $U_r = 2$, $\xi = 0.2$, $(a_1, b_1) = (0.5, 1)$, $(a_2, b_2) = (1.2, 2)$, $(\alpha_1, \alpha_2, \alpha_3) = (2, 5, 8)$, and $(\lambda_1, \lambda_2) = (5, 5)$; and (c) $\delta = 0.8$, $U_r = 4$, $\xi = -0.2$, $(a_1, b_1) = (1, 2)$, $(a_2, b_2) = (0.6, 1)$, $\alpha_1 = \alpha_2 = \alpha_3 = 5$, and $\lambda_1 = \lambda_2 = 1$. Double-ring dashed circles delineate the outer porous shell interfaces ($r_k = b_k$), gray disks represent the impermeable hydrophobic cores ($r_k = a_k$), and black arrows inside the cores indicate the direction of translation; the color scale is capped at $|\mathbf{u}|/U_1 = 1$ to resolve exterior flow details.}
+    \label{fig:velocity_contours_geometry}
+\end{figure}
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \setlength{\tabcolsep}{5.5pt}
+    \caption{Validation of the normalized hydrodynamic drag force $W = F_{z,1}/F_{z\infty,1}$ for two equal no-slip solid spheres translating in an unbounded clear fluid ($\alpha_3 = 10^{-4} \to 0$, $b_k/a_k = 1 + 10^{-6}$, $\lambda_1 = \lambda_2 = 0$, $\xi = 0$, $\phi_1 = \phi_2 = \phi_3 = 1$) against the exact bi-spherical series of Stimson and Jeffery~\cite{Stimson1926} and the collocation results of El-Sapa et al.~\cite{ElSapa2018} (Table~1).}
+    \label{tab:val_two_spheres}
+    \begin{tabular}{@{}cccccccc@{}}
+        \toprule
+        & \multicolumn{4}{c}{Co-directional ($U_r = +1$)} & \multicolumn{3}{c}{Counter-directional ($U_r = -1$)} \\
+        \cmidrule(lr){2-5} \cmidrule(lr){6-8}
+        $\delta$ & Present & S\&J~\cite{Stimson1926} & El-Sapa~\cite{ElSapa2018} & Err.\ vs.\ S\&J (\%) & Present & El-Sapa~\cite{ElSapa2018} & Err.\ vs.\ El-Sapa (\%) \\
+        \midrule
+        0.1 & 0.9304 & 0.9304 & 0.9301 & 0.0086 & 1.0809 & 1.0806 & 0.0235 \\
+        0.3 & 0.8198 & 0.8198 & 0.8196 & 0.0064 & 1.2877 & 1.2874 & 0.0221 \\
+        0.5 & 0.7423 & 0.7423 & 0.7421 & 0.0048 & 1.5965 & 1.5962 & 0.0201 \\
+        0.7 & 0.6913 & 0.6913 & 0.6912 & 0.0038 & 2.1706 & 2.1701 & 0.0209 \\
+        0.9 & 0.6578 & 0.6578 & 0.6577 & 0.0032 & 4.3326 & 4.3318 & 0.0182 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \setlength{\tabcolsep}{9pt}
+    \caption{Validation of the dimensionless drag magnitude $|F_{z\infty,1}|/(\mu_3 a_1 U_1)$ on an isolated slipping solid sphere ($b_1/a_1 = 1 + 10^{-7}$, $\phi_1 = \phi_3 = 1$, $\xi = 0$) translating in a Brinkman porous medium across no-slip ($\lambda_1 = 0$), partial-slip ($\lambda_1 = 1$), and perfect-slip ($\lambda_1 = 10^{7} \to \infty$) regimes against the closed-form analytical expressions of El-Sapa et al.~\cite{ElSapa2018} [Eqs.~(3.20)--(3.22)].}
+    \label{tab:val_single_sphere}
+    \begin{tabular}{@{}lcccc@{}}
+        \toprule
+        Slip Regime & $\alpha_3$ & Present & El-Sapa et al.~\cite{ElSapa2018} & Relative Error \\
+        \midrule
+        \multirow{4}{*}{No-slip ($\lambda_1 = 0$)}
+            & 0.1  & \phantom{0}20.755455 & \phantom{0}20.755455 & $6.05 \times 10^{-10}$ \\
+            & 1.0  & \phantom{0}39.793506 & \phantom{0}39.793507 & $3.16 \times 10^{-8\phantom{0}}$ \\
+            & 5.0  & 165.457182 & 165.457213 & $1.90 \times 10^{-7\phantom{0}}$ \\
+            & 10.0 & 416.784500 & 416.784625 & $3.02 \times 10^{-7\phantom{0}}$ \\
+        \midrule
+        \multirow{4}{*}{Partial slip ($\lambda_1 = 1$)}
+            & 0.1  & \phantom{0}15.192541 & \phantom{0}15.192538 & $2.23 \times 10^{-7\phantom{0}}$ \\
+            & 1.0  & \phantom{0}24.713869 & \phantom{0}24.713862 & $2.83 \times 10^{-7\phantom{0}}$ \\
+            & 5.0  & \phantom{0}90.059000 & \phantom{0}90.058989 & $1.16 \times 10^{-7\phantom{0}}$ \\
+            & 10.0 & 253.870591 & 253.870606 & $6.09 \times 10^{-8\phantom{0}}$ \\
+        \midrule
+        \multirow{4}{*}{Perfect slip ($\lambda_1 \to \infty$)}
+            & 0.1  & \phantom{0}13.398054 & \phantom{0}13.398048 & $4.60 \times 10^{-7\phantom{0}}$ \\
+            & 1.0  & \phantom{0}20.943963 & \phantom{0}20.943951 & $5.62 \times 10^{-7\phantom{0}}$ \\
+            & 5.0  & \phantom{0}80.634228 & \phantom{0}80.634211 & $2.08 \times 10^{-7\phantom{0}}$ \\
+            & 10.0 & 241.338746 & 241.338759 & $5.33 \times 10^{-8\phantom{0}}$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+\begin{table}[htbp]
+    \centering
+    \caption{Convergence of the normalized drag force $W = F_{z,1}/F_{z\infty,1}$ with the number of collocation points $N$ across separation parameters $\delta \in [0.01, 0.999]$ for (a) co-directional motion ($U_r = +1$) and (b) counter-directional motion ($U_r = -1$), with $b_2/b_1 = 2$, $\sigma_1 = \sigma_2 = 2$, $\alpha_1 = 10$, $\alpha_2 = 5$, $\alpha_3 = 1$, $\lambda_1 = \lambda_2 = 1$, $\xi = -0.1$, and $\gamma_{\mathrm{KC}} = 0.05$ ($\phi_1 = 0.6667$, $\phi_2 = 0.8000$, $\phi_3 = 0.9524$). Ellipses ($\cdots$) indicate permanent six-decimal-place convergence verified against the reference solution at $N_{\mathrm{ref}} = 100$.}
+    \label{tab:convergence_W_staircase}
+    \renewcommand{\arraystretch}{1.08}
+    \setlength{\tabcolsep}{4.2pt}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}rccccccccc@{}}
+        \specialrule{0.9pt}{0pt}{1.5pt}
+        \specialrule{0.45pt}{0pt}{3.5pt}
+        & \multicolumn{9}{c}{$W$} \\
+        \cmidrule(lr){2-10}
+        & \multicolumn{4}{c}{$\alpha_1 = 10,\ \alpha_2 = 5,\ \alpha_3 = 1,\ \xi = -0.1$}
+        & \multicolumn{5}{c}{$\lambda_1 = \lambda_2 = 1,\ b_2/b_1 = 2,\ \sigma_1 = \sigma_2 = 2,\ \gamma_{\mathrm{KC}} = 0.05$} \\
+        \cmidrule(lr){2-5} \cmidrule(lr){6-10}
+        $N$ & $\delta=0.01$ & $\delta=0.2$ & $\delta=0.4$ & $\delta=0.6$ & $\delta=0.8$ & $\delta=0.9$ & $\delta=0.95$ & $\delta=0.99$ & $\delta=0.999$ \\
+        \midrule
+        \multicolumn{10}{@{}l}{\textit{(a) Co-directional motion ($U_r = +1$)}} \\
+        \midrule
+        4  & 0.999999 & 0.993052 & 0.946123 & 0.840986 & 0.701518 & 0.625672 & 0.586594 & 0.555110 & 0.548048 \\
+        6  & 0.999999 & 0.993049 & 0.945779 & 0.838122 & 0.699888 & 0.634197 & 0.603931 & 0.580872 & 0.575762 \\
+        8  & $\cdots$ & 0.993049 & 0.945791 & 0.838304 & 0.699320 & 0.630789 & 0.598419 & 0.574111 & 0.568900 \\
+        12 & $\cdots$ & $\cdots$ & 0.945791 & 0.838294 & 0.699481 & 0.631131 & 0.598375 & 0.572930 & 0.567278 \\
+        16 & $\cdots$ & $\cdots$ & $\cdots$ & 0.838294 & 0.699487 & 0.631137 & 0.598342 & 0.572874 & 0.567236 \\
+        20 & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & 0.699488 & 0.631147 & 0.598363 & 0.572947 & 0.567341 \\
+        24 & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & 0.699489 & 0.631149 & 0.598365 & 0.572955 & 0.567351 \\
+        28 & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & 0.699489 & 0.631149 & 0.598364 & 0.572949 & 0.567344 \\
+        32 & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & 0.598363 & 0.572946 & 0.567340 \\
+        36 & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & 0.598362 & 0.572946 & 0.567340 \\
+        40 & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & 0.598362 & $\cdots$ & 0.567340 \\
+        48 & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & 0.567341 \\
+        56 & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & 0.567341 \\
+        \midrule
+        \multicolumn{10}{@{}l}{\textit{(b) Counter-directional motion ($U_r = -1$)}} \\
+        \midrule
+        4  & 1.000001 & 1.006974 & 1.056017 & 1.188025 & 1.464033 & 1.711352 & 1.888670 & 2.070840 & 2.118101 \\
+        6  & 1.000001 & 1.006978 & 1.056384 & 1.192697 & 1.496764 & 1.784278 & 1.979018 & 2.154052 & 2.194732 \\
+        8  & $\cdots$ & 1.006978 & 1.056372 & 1.192486 & 1.496790 & 1.798295 & 2.029770 & 2.278933 & 2.345207 \\
+        12 & $\cdots$ & $\cdots$ & 1.056373 & 1.192489 & 1.497128 & 1.800271 & 2.031108 & 2.271222 & 2.332702 \\
+        16 & $\cdots$ & $\cdots$ & 1.056373 & 1.192489 & 1.497087 & 1.800010 & 2.029613 & 2.264402 & 2.323297 \\
+        20 & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & 1.497080 & 1.799952 & 2.029363 & 2.263430 & 2.322060 \\
+        24 & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & 1.497080 & 1.799945 & 2.029357 & 2.263578 & 2.322376 \\
+        28 & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & 1.497079 & 1.799944 & 2.029372 & 2.263747 & 2.322671 \\
+        32 & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & 1.497079 & 1.799944 & 2.029380 & 2.263835 & 2.322817 \\
+        36 & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & 1.799945 & 2.029384 & 2.263873 & 2.322878 \\
+        40 & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & 1.799945 & 2.029386 & 2.263888 & 2.322899 \\
+        48 & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & 2.029387 & 2.263894 & 2.322905 \\
+        56 & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & 2.029387 & 2.263894 & 2.322902 \\
+        64 & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & 2.263893 & 2.322900 \\
+        72 & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & 2.263893 & 2.322900 \\
+        \specialrule{0.45pt}{3.5pt}{1.5pt}
+        \specialrule{0.9pt}{0pt}{0pt}
+    \end{tabular}%
+    }
+\end{table}
+
+\section*{References}
+\begin{itemize}
+    \item Aamer, et al. (2025). Axisymmetric creeping flow of coaxial soft spherical particles with hydrophobic cores and interfacial stress jump in a clear fluid. \emph{Physics of Fluids}, \textbf{37}, 113117.
+    \item Ahmadi, E., Cortez, R., \& Fujioka, H. (2017). Boundary integral formulation for flows containing an interface between two porous media. \emph{Journal of Fluid Mechanics}, \textbf{816}, 71--93.
+    \item El-Sapa, S., Saad, E. I., \& Faltas, M. S. (2018). Motion of two coaxial slip spheres in a Brinkman porous medium. \emph{European Journal of Mechanics - B/Fluids}, \textbf{67}, 306--313.
+    \item Grosan, T., Postelnicu, A., \& Pop, I. (2010). Brinkman flow of a viscous fluid through a spherical porous medium embedded in another porous medium. \emph{Transport in Porous Media}, \textbf{81}, 89--103.
+    \item Ochoa-Tapia, J. A., \& Whitaker, S. (1995). Momentum transfer at the boundary between a porous medium and a homogeneous fluid I \& II. \emph{International Journal of Heat and Mass Transfer}, \textbf{38}(14), 2635--2655.
+    \item Carman, P. C. (1937). Fluid flow through granular beds. Transactions of the Institution of Chemical Engineers, 15, 150–166.
+    \item Nield, D. A., \& Bejan, A. (2017). Convection in Porous Media (5th ed.). Springer.
+\end{itemize}
+
+\end{document}
