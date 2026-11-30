@@ -1,0 +1,70 @@
+\section{Introduction}
+\label{sec:intro}
+% The Introduction is written by the authors. Guide points only.
+
+\subsection{Soft particles moving through porous environments}
+\begin{itemize}
+  \item Soft (composite, core--shell) particles: impermeable core coated by a permeable polymer, gel or brush layer;
+        examples: coated colloids, microgels, bacteria with surface appendages, drug carriers, flocs.
+  \item Many applications place them inside a second porous medium (hydrogel, mucus, biofilm, packed bed, filter,
+        tissue), where the matrix resists the flow outside the particle as well as inside its shell.
+  \item The Brinkman equation as the standard continuum model for both regions: Brinkman~\cite{brinkman1949calculation};
+        textbook treatments by Happel and Brenner~\cite{happel1983low} and Nield and Bejan~\cite{nield2017convection}.
+  \item Hydrophobic (slipping) cores: Navier slip as the model; why slip matters at the core of a soft particle.
+\end{itemize}
+
+\subsection{Momentum transfer across porous boundaries}
+\begin{itemize}
+  \item Clear-fluid/porous interfaces: the stress-jump condition of Ochoa-Tapia and
+        Whitaker~\cite{ochoatapia1995momentum,ochoatapia1995momentuma}; interface analysis of Chandesris and
+        Jamet~\cite{chandesris2006boundary}; numerical implementations by Tan and Pillai~\cite{tan2009finite}.
+  \item Porous--porous interfaces: continuity of velocity and stress used by Grosan et al.~\cite{grosan2009brinkman},
+        Deo and Gupta~\cite{deo2010drag} and Yadav and Deo~\cite{yadav2012stokes} for a single porous body embedded in
+        another porous medium.
+  \item The Brinkman--Brinkman stress jump derived by Ahmadi et al.~\cite{ahmadi2017boundary}: physical meaning, its
+        two limits (Ochoa-Tapia--Whitaker as $K_3\to\infty$, continuity when the media match).
+  \item Stress jump on core--shell particles: cell models of Yadav et al.~\cite{yadav2010hydrodynamic}; slip sphere near a
+        Brinkman interface by Faltas et al.~\cite{faltas2021axisymmetric}; single soft sphere in a micropolar fluid by
+        El-Sapa~\cite{elsapa2026slow}.
+\end{itemize}
+
+\subsection{Hydrodynamic interaction of two particles}
+\begin{itemize}
+  \item Classical two-sphere problem: Stimson and Jeffery~\cite{stimson1926motion}; collocation methods of Gluckman et
+        al.~\cite{gluckman1971new} and Ganatos et al.~\cite{ganatos1980strong}.
+  \item Composite spheres in a clear fluid: Chen~\cite{chen1998axisymmetric}; rotation of coaxial soft spheres by Chou
+        and Keh~\cite{chou2024axisymmetric}; soft particle in a cavity and near walls by Chen and
+        Keh~\cite{chen2024slow} and Chou and Keh~\cite{chou2025slow}; porous spheres in a tube by Yao et
+        al.~\cite{yao2018slow}.
+  \item Two particles in a Brinkman medium: slip spheres by El-Sapa et al.~\cite{elsapa2018axisymmetric}; oscillating
+        spheres by Albalawi et al.~\cite{albalawi2023effect} and Algatheem et al.~\cite{algatheem2025interaction};
+        Brinkman micropolar medium by Saad and Faltas~\cite{saad2025two}.
+  \item Two soft particles with hydrophobic cores and stress jump in a clear fluid: Aamer et
+        al.~\cite{aamer2025hydrophobic}, the direct predecessor of this work.
+\end{itemize}
+
+\subsection{Gap and contributions}
+\begin{itemize}
+  \item Gap: no exact treatment of two soft particles inside a porous medium; the Brinkman--Brinkman stress jump has
+        not been applied to spherical soft particles; in a Brinkman medium the Stokes drag formula $F=4\pi\mu B$ fails
+        and no general two-particle drag formula is available.
+  \item Contribution 1: complete semi-analytical solution ($12N\times12N$ collocation system) for two coaxial soft
+        particles with hydrophobic slip cores in an unbounded Brinkman medium, with the Ahmadi et al.\ stress jump at
+        both shell interfaces and the translating shell matrix accounted for.
+  \item Contribution 2: two exact and independent closed-form drag expressions (shell coefficients; Brinkman drag
+        theorem for a two-particle system that reduces to El-Sapa et al.'s solid-sphere result), plus the exact drag
+        on an isolated soft sphere used for normalisation.
+  \item Contribution 3: validation against Stimson and Jeffery, El-Sapa et al.\ and the clear-fluid limit of Aamer et
+        al., with a convergence study up to $\delta=0.999$.
+  \item Contribution 4: parametric study (separation, matrix permeability, stress-jump coefficient, core size, size
+        ratio, core slip, viscosity ratio) for co- and counter-directional motion, with the flow structure.
+\end{itemize}
+
+\subsection{Organisation of the paper}
+\begin{itemize}
+  \item \Cref{sec:formulation}: model, assumptions, boundary and interface conditions, dimensionless groups.
+  \item \Cref{sec:analysis}: general solution, collocation system, the two drag formulas, isolated sphere, limits.
+  \item \Cref{sec:results}: validation, convergence, parametric study, flow structure.
+  \item \Cref{sec:conclusion}: conclusions; appendices hold the identities, the fully substituted boundary
+        conditions, the drag derivations and the isolated-sphere system.
+\end{itemize}

@@ -1,0 +1,262 @@
+256 distinct math tokens, in order of first appearance (token | first use | count | sections). Macros defined in main.tex are listed by name.
+W                            sections/abstract.tex:13                   48  (front matter) / Semi-Analytical Solution and E / Results and Discussion / Conclusions
+\alpha_3                     sections/abstract.tex:13                  140  (front matter) / Physical Model and Problem For / Semi-Analytical Solution and E / Results and Discussion / Conclusions / Fully substituted boundary con / Derivation of the drag formula / Linear system for an isolated 
+\eta_k                       sections/abstract.tex:14                   36  (front matter) / Physical Model and Problem For / Semi-Analytical Solution and E / Results and Discussion / Conclusions / Fully substituted boundary con / Linear system for an isolated 
+\alpha_k                     sections/abstract.tex:14                   75  (front matter) / Physical Model and Problem For / Semi-Analytical Solution and E / Results and Discussion / Conclusions / Fully substituted boundary con / Derivation of the drag formula / Linear system for an isolated 
+\delta                       sections/abstract.tex:15                   57  (front matter) / Introduction / Physical Model and Problem For / Semi-Analytical Solution and E / Results and Discussion / Conclusions
+K_3                          sections/introduction.tex:25               34  Introduction / Physical Model and Problem For / Semi-Analytical Solution and E / Fully substituted boundary con
+F                            sections/introduction.tex:49                2  Introduction / Semi-Analytical Solution and E
+\pi                          sections/introduction.tex:49               45  Introduction / Semi-Analytical Solution and E / Gegenbauer and modified Bessel / Derivation of the drag formula
+\mu                          sections/introduction.tex:49                2  Introduction / Fully substituted boundary con
+B                            sections/introduction.tex:49                6  Introduction / Semi-Analytical Solution and E
+N                            sections/introduction.tex:51               40  Introduction / Physical Model and Problem For / Semi-Analytical Solution and E / Results and Discussion / Conclusions
+k                            sections/problem_formulation.tex:16       282  Physical Model and Problem For / Semi-Analytical Solution and E / Results and Discussion / Fully substituted boundary con / Derivation of the drag formula / Linear system for an isolated 
+a_k                          sections/problem_formulation.tex:17        50  Physical Model and Problem For / Semi-Analytical Solution and E / Results and Discussion / Fully substituted boundary con / Derivation of the drag formula / Linear system for an isolated 
+r_k                          sections/problem_formulation.tex:18        82  Physical Model and Problem For / Semi-Analytical Solution and E / Results and Discussion / Fully substituted boundary con / Derivation of the drag formula / Linear system for an isolated 
+b_k                          sections/problem_formulation.tex:18       122  Physical Model and Problem For / Semi-Analytical Solution and E / Results and Discussion / Fully substituted boundary con / Derivation of the drag formula / Linear system for an isolated 
+z                            sections/problem_formulation.tex:18        31  Physical Model and Problem For / Semi-Analytical Solution and E / Gegenbauer and modified Bessel
+h                            sections/problem_formulation.tex:19        20  Physical Model and Problem For / Semi-Analytical Solution and E / Results and Discussion / Conclusions / Fully substituted boundary con
+O_1                          sections/problem_formulation.tex:19         6  Physical Model and Problem For / Semi-Analytical Solution and E
+O_2                          sections/problem_formulation.tex:19         6  Physical Model and Problem For / Semi-Analytical Solution and E
+U_1                          sections/problem_formulation.tex:20         9  Physical Model and Problem For / Results and Discussion
+\bm{e}_z                     sections/problem_formulation.tex:20        10  Physical Model and Problem For / Semi-Analytical Solution and E
+U_2                          sections/problem_formulation.tex:20         6  Physical Model and Problem For / Results and Discussion
+\theta_k                     sections/problem_formulation.tex:23        78  Physical Model and Problem For / Semi-Analytical Solution and E / Gegenbauer and modified Bessel / Fully substituted boundary con / Derivation of the drag formula
+\phi                         sections/problem_formulation.tex:23         6  Physical Model and Problem For / Semi-Analytical Solution and E / Results and Discussion
+O_k                          sections/problem_formulation.tex:24         3  Physical Model and Problem For
+r_1                          sections/problem_formulation.tex:29        49  Physical Model and Problem For / Semi-Analytical Solution and E / Results and Discussion / Fully substituted boundary con
+\theta_1                     sections/problem_formulation.tex:29        15  Physical Model and Problem For / Fully substituted boundary con
+r_2                          sections/problem_formulation.tex:29        42  Physical Model and Problem For / Semi-Analytical Solution and E / Fully substituted boundary con
+\theta_2                     sections/problem_formulation.tex:29        13  Physical Model and Problem For / Fully substituted boundary con
+r_2h                         sections/problem_formulation.tex:34         2  Physical Model and Problem For
+r_1h                         sections/problem_formulation.tex:34         2  Physical Model and Problem For
+K_k                          sections/problem_formulation.tex:46        37  Physical Model and Problem For / Semi-Analytical Solution and E / Fully substituted boundary con
+\phi_k                       sections/problem_formulation.tex:46        41  Physical Model and Problem For / Semi-Analytical Solution and E / Results and Discussion / Fully substituted boundary con / Linear system for an isolated 
+\phi_3                       sections/problem_formulation.tex:46        42  Physical Model and Problem For / Semi-Analytical Solution and E / Results and Discussion / Fully substituted boundary con / Linear system for an isolated 
+P                            sections/problem_formulation.tex:47         1  Physical Model and Problem For
+r_i                          sections/problem_formulation.tex:48         2  Physical Model and Problem For
+b_i                          sections/problem_formulation.tex:48         1  Physical Model and Problem For
+a_i                          sections/problem_formulation.tex:48         1  Physical Model and Problem For
+\mu_f                        sections/problem_formulation.tex:54        45  Physical Model and Problem For / Semi-Analytical Solution and E / Results and Discussion / Fully substituted boundary con
+a_1                          sections/problem_formulation.tex:54        24  Physical Model and Problem For / Semi-Analytical Solution and E / Results and Discussion / Conclusions
+b_1                          sections/problem_formulation.tex:54       102  Physical Model and Problem For / Semi-Analytical Solution and E / Results and Discussion / Conclusions / Fully substituted boundary con
+\phi_1                       sections/problem_formulation.tex:54        12  Physical Model and Problem For / Semi-Analytical Solution and E / Results and Discussion
+\mu_1                        sections/problem_formulation.tex:55         3  Physical Model and Problem For / Results and Discussion
+K_1                          sections/problem_formulation.tex:55         2  Physical Model and Problem For / Results and Discussion
+a_2                          sections/problem_formulation.tex:55         8  Physical Model and Problem For / Semi-Analytical Solution and E / Results and Discussion
+b_2                          sections/problem_formulation.tex:55        76  Physical Model and Problem For / Semi-Analytical Solution and E / Results and Discussion / Fully substituted boundary con
+\phi_2                       sections/problem_formulation.tex:56         8  Physical Model and Problem For / Semi-Analytical Solution and E / Results and Discussion
+\mu_2                        sections/problem_formulation.tex:56         1  Physical Model and Problem For
+K_2                          sections/problem_formulation.tex:56         1  Physical Model and Problem For
+\mu_3                        sections/problem_formulation.tex:57        63  Physical Model and Problem For / Semi-Analytical Solution and E / Results and Discussion / Fully substituted boundary con / Derivation of the drag formula / Linear system for an isolated 
+\mathrm{Re}                  sections/problem_formulation.tex:63         1  Physical Model and Problem For
+\rho_f                       sections/problem_formulation.tex:63         3  Physical Model and Problem For
+U_k                          sections/problem_formulation.tex:66        35  Physical Model and Problem For / Semi-Analytical Solution and E / Fully substituted boundary con / Derivation of the drag formula / Linear system for an isolated 
+K_i                          sections/problem_formulation.tex:68         3  Physical Model and Problem For / Fully substituted boundary con
+i                            sections/problem_formulation.tex:68         4  Physical Model and Problem For
+\bm{u}_k                     sections/problem_formulation.tex:75        18  Physical Model and Problem For / Semi-Analytical Solution and E / Derivation of the drag formula
+u_{kr}                       sections/problem_formulation.tex:75        10  Physical Model and Problem For / Semi-Analytical Solution and E
+u_{k\theta}                  sections/problem_formulation.tex:75        17  Physical Model and Problem For / Semi-Analytical Solution and E / Fully substituted boundary con
+p_k                          sections/problem_formulation.tex:75         9  Physical Model and Problem For / Semi-Analytical Solution and E
+\mu_k                        sections/problem_formulation.tex:81        38  Physical Model and Problem For / Semi-Analytical Solution and E / Fully substituted boundary con / Derivation of the drag formula / Linear system for an isolated 
+\bm{u}_3                     sections/problem_formulation.tex:106       19  Physical Model and Problem For / Semi-Analytical Solution and E
+p_3                          sections/problem_formulation.tex:106        7  Physical Model and Problem For / Semi-Analytical Solution and E
+\mu_kK                       sections/problem_formulation.tex:112        1  Physical Model and Problem For
+z_k                          sections/problem_formulation.tex:115        4  Physical Model and Problem For / Semi-Analytical Solution and E / Derivation of the drag formula
+U_kz                         sections/problem_formulation.tex:116        1  Physical Model and Problem For
+\bm{\tau}_i                  sections/problem_formulation.tex:132        1  Physical Model and Problem For
+p_i                          sections/problem_formulation.tex:132        1  Physical Model and Problem For
+\bm{I}                       sections/problem_formulation.tex:132        5  Physical Model and Problem For
+\phi_i                       sections/problem_formulation.tex:132        3  Physical Model and Problem For / Fully substituted boundary con
+\bm{u}_i                     sections/problem_formulation.tex:132        2  Physical Model and Problem For
+t                            sections/problem_formulation.tex:132        6  Physical Model and Problem For / Semi-Analytical Solution and E
+\tau_{krr}                   sections/problem_formulation.tex:136       10  Physical Model and Problem For / Semi-Analytical Solution and E / Fully substituted boundary con / Derivation of the drag formula
+\tau_{kr\theta}              sections/problem_formulation.tex:136       16  Physical Model and Problem For / Semi-Analytical Solution and E / Fully substituted boundary con / Derivation of the drag formula
+\beta_k                      sections/problem_formulation.tex:149        9  Physical Model and Problem For / Fully substituted boundary con
+\delta_k                     sections/problem_formulation.tex:166        1  Physical Model and Problem For
+O                            sections/problem_formulation.tex:166        2  Physical Model and Problem For
+\delta_3                     sections/problem_formulation.tex:166        1  Physical Model and Problem For
+\bm{n}_{k3}                  sections/problem_formulation.tex:167        9  Physical Model and Problem For
+\bm{e}_{r_k}                 sections/problem_formulation.tex:167        3  Physical Model and Problem For / Semi-Analytical Solution and E / Fully substituted boundary con
+\bm{m}_b                     sections/problem_formulation.tex:169        3  Physical Model and Problem For
+\bm{\tau}_k                  sections/problem_formulation.tex:169        1  Physical Model and Problem For
+\bm{\tau}_3                  sections/problem_formulation.tex:169       11  Physical Model and Problem For / Semi-Analytical Solution and E
+\xi                          sections/problem_formulation.tex:179       91  Physical Model and Problem For / Semi-Analytical Solution and E / Results and Discussion / Conclusions / Fully substituted boundary con
+\beta                        sections/problem_formulation.tex:184        1  Physical Model and Problem For
+\alpha_i                     sections/problem_formulation.tex:186        2  Physical Model and Problem For / Fully substituted boundary con
+u_{3r}                       sections/problem_formulation.tex:190       11  Physical Model and Problem For / Semi-Analytical Solution and E / Fully substituted boundary con
+u_{3\theta}                  sections/problem_formulation.tex:190        5  Physical Model and Problem For / Semi-Analytical Solution and E / Fully substituted boundary con
+\tau_{3rr}                   sections/problem_formulation.tex:194       17  Physical Model and Problem For / Semi-Analytical Solution and E / Fully substituted boundary con / Derivation of the drag formula
+\tau_{3r\theta}              sections/problem_formulation.tex:195       20  Physical Model and Problem For / Semi-Analytical Solution and E / Fully substituted boundary con / Derivation of the drag formula
+\alpha                       sections/problem_formulation.tex:223       30  Physical Model and Problem For / Semi-Analytical Solution and E / Gegenbauer and modified Bessel
+\ell                         sections/problem_formulation.tex:228       11  Physical Model and Problem For / Semi-Analytical Solution and E
+U_r                          sections/problem_formulation.tex:230       38  Physical Model and Problem For / Results and Discussion / Conclusions
+\eta_1                       sections/problem_formulation.tex:231       28  Physical Model and Problem For / Results and Discussion / Fully substituted boundary con
+\eta_2                       sections/problem_formulation.tex:232        7  Physical Model and Problem For / Fully substituted boundary con
+\sigma_k                     sections/problem_formulation.tex:238        9  Physical Model and Problem For / Semi-Analytical Solution and E / Results and Discussion
+\lambda_k                    sections/problem_formulation.tex:246       24  Physical Model and Problem For / Semi-Analytical Solution and E / Results and Discussion / Fully substituted boundary con / Linear system for an isolated 
+\phi_ka                      sections/problem_formulation.tex:246        1  Physical Model and Problem For
+\xi_k                        sections/problem_formulation.tex:252        6  Physical Model and Problem For / Semi-Analytical Solution and E
+c_KS                         sections/problem_formulation.tex:266        1  Physical Model and Problem For
+c_K                          sections/problem_formulation.tex:269        4  Physical Model and Problem For
+S_0                          sections/problem_formulation.tex:269        2  Physical Model and Problem For
+\gamma                       sections/problem_formulation.tex:273       18  Physical Model and Problem For / Semi-Analytical Solution and E / Results and Discussion
+\mathrm{KC}                  sections/problem_formulation.tex:273       18  Physical Model and Problem For / Semi-Analytical Solution and E / Results and Discussion
+b_1S                         sections/problem_formulation.tex:273        2  Physical Model and Problem For
+\zeta_k                      sections/problem_formulation.tex:295       30  Physical Model and Problem For / Semi-Analytical Solution and E / Gegenbauer and modified Bessel / Fully substituted boundary con / Derivation of the drag formula
+\overline{\xi}_k             sections/problem_formulation.tex:302        9  Physical Model and Problem For / Semi-Analytical Solution and E / Fully substituted boundary con / Linear system for an isolated 
+\psi_k                       sections/problem_formulation.tex:305       16  Physical Model and Problem For / Semi-Analytical Solution and E
+E                            sections/problem_formulation.tex:305       25  Physical Model and Problem For / Semi-Analytical Solution and E / Results and Discussion / Gegenbauer and modified Bessel
+G_n                          sections/problem_formulation.tex:306       44  Physical Model and Problem For / Semi-Analytical Solution and E / Gegenbauer and modified Bessel / Fully substituted boundary con
+P_n                          sections/problem_formulation.tex:306        5  Physical Model and Problem For / Semi-Analytical Solution and E / Gegenbauer and modified Bessel
+I_\nu                        sections/problem_formulation.tex:307        1  Physical Model and Problem For
+K_\nu                        sections/problem_formulation.tex:307        1  Physical Model and Problem For
+F_{z,k}                      sections/problem_formulation.tex:308       21  Physical Model and Problem For / Semi-Analytical Solution and E
+F_{z\infty,k}                sections/problem_formulation.tex:308        9  Physical Model and Problem For / Semi-Analytical Solution and E
+W_k                          sections/problem_formulation.tex:308        6  Physical Model and Problem For / Semi-Analytical Solution and E
+r                            sections/problem_formulation.tex:331       56  Physical Model and Problem For / Semi-Analytical Solution and E / Results and Discussion / Conclusions / Gegenbauer and modified Bessel / Fully substituted boundary con
+\alpha_3b                    sections/problem_formulation.tex:332       36  Physical Model and Problem For / Semi-Analytical Solution and E / Fully substituted boundary con / Derivation of the drag formula / Linear system for an isolated 
+\bm{e}_\phi                  sections/analysis.tex:18                    2  Semi-Analytical Solution and E
+\csc                         sections/analysis.tex:25                    9  Semi-Analytical Solution and E / Gegenbauer and modified Bessel
+\psi_3                       sections/analysis.tex:35                    4  Semi-Analytical Solution and E
+\theta                       sections/analysis.tex:40                    8  Semi-Analytical Solution and E
+\zeta                        sections/analysis.tex:41                   28  Semi-Analytical Solution and E / Gegenbauer and modified Bessel / Fully substituted boundary con
+r_j                          sections/analysis.tex:60                   27  Semi-Analytical Solution and E / Fully substituted boundary con
+n                            sections/analysis.tex:60                  230  Semi-Analytical Solution and E / Gegenbauer and modified Bessel / Fully substituted boundary con / Derivation of the drag formula / Linear system for an isolated 
+K_{n-1/2}                    sections/analysis.tex:60                   35  Semi-Analytical Solution and E / Gegenbauer and modified Bessel / Fully substituted boundary con
+\alpha_3r                    sections/analysis.tex:60                   28  Semi-Analytical Solution and E / Results and Discussion / Fully substituted boundary con
+j                            sections/analysis.tex:60                   56  Semi-Analytical Solution and E / Fully substituted boundary con / Derivation of the drag formula
+B_{jn}                       sections/analysis.tex:61                    9  Semi-Analytical Solution and E / Fully substituted boundary con
+A_{jn}                       sections/analysis.tex:61                   11  Semi-Analytical Solution and E / Fully substituted boundary con
+\mu_3B                       sections/analysis.tex:65                    2  Semi-Analytical Solution and E
+\bottomrule                  sections/analysis.tex:67                    1  Semi-Analytical Solution and E
+\subsection                  sections/analysis.tex:71                    5  Semi-Analytical Solution and E
+a                            sections/analysis.tex:75                   34  Semi-Analytical Solution and E
+\psi                         sections/analysis.tex:75                   10  Semi-Analytical Solution and E / Results and Discussion / Gegenbauer and modified Bessel / Fully substituted boundary con
+H                            sections/analysis.tex:75                    6  Semi-Analytical Solution and E
+I_{n-1/2}                    sections/analysis.tex:78                   24  Semi-Analytical Solution and E / Gegenbauer and modified Bessel / Fully substituted boundary con
+d                            sections/analysis.tex:80                   20  Semi-Analytical Solution and E / Gegenbauer and modified Bessel / Derivation of the drag formula
+P_{n-1}                      sections/analysis.tex:80                   34  Semi-Analytical Solution and E / Gegenbauer and modified Bessel / Fully substituted boundary con
+A_n                          sections/analysis.tex:87                   20  Semi-Analytical Solution and E / Fully substituted boundary con
+B_n                          sections/analysis.tex:87                   20  Semi-Analytical Solution and E / Fully substituted boundary con
+C_n                          sections/analysis.tex:88                   19  Semi-Analytical Solution and E / Fully substituted boundary con
+\alpha_kr                    sections/analysis.tex:88                   22  Semi-Analytical Solution and E
+D_n                          sections/analysis.tex:88                   19  Semi-Analytical Solution and E / Fully substituted boundary con
+P_1                          sections/analysis.tex:118                  11  Semi-Analytical Solution and E / Gegenbauer and modified Bessel / Fully substituted boundary con / Derivation of the drag formula
+\TODO                        sections/analysis.tex:143                   4  Semi-Analytical Solution and E
+e                            sections/analysis.tex:147                   5  Semi-Analytical Solution and E / Results and Discussion / Gegenbauer and modified Bessel
+\zeta_j                      sections/analysis.tex:151                   6  Semi-Analytical Solution and E
+\theta_j                     sections/analysis.tex:165                   5  Semi-Analytical Solution and E / Fully substituted boundary con
+\overline{\xi}_kb            sections/analysis.tex:212                   6  Semi-Analytical Solution and E / Linear system for an isolated 
+\theta_m                     sections/analysis.tex:221                   3  Semi-Analytical Solution and E
+m                            sections/analysis.tex:221                   2  Semi-Analytical Solution and E
+g                            sections/analysis.tex:224                   1  Semi-Analytical Solution and E
+A_{1n}                       sections/analysis.tex:225                  11  Semi-Analytical Solution and E / Fully substituted boundary con
+B_{1n}                       sections/analysis.tex:225                  11  Semi-Analytical Solution and E / Fully substituted boundary con
+A_{2n}                       sections/analysis.tex:225                  11  Semi-Analytical Solution and E / Fully substituted boundary con
+B_{2n}                       sections/analysis.tex:225                  11  Semi-Analytical Solution and E / Fully substituted boundary con
+\alpha_kb                    sections/analysis.tex:227                  45  Semi-Analytical Solution and E / Derivation of the drag formula / Linear system for an isolated 
+\alpha_ka                    sections/analysis.tex:227                  25  Semi-Analytical Solution and E / Fully substituted boundary con / Linear system for an isolated 
+\caption                     sections/analysis.tex:231                   1  Semi-Analytical Solution and E
+\State                       sections/analysis.tex:234                   8  Semi-Analytical Solution and E
+\setminus                    sections/analysis.tex:235                   1  Semi-Analytical Solution and E
+\For                         sections/analysis.tex:236                   1  Semi-Analytical Solution and E
+\EndFor                      sections/analysis.tex:239                   1  Semi-Analytical Solution and E
+K_{3/2}                      sections/analysis.tex:253                  21  Semi-Analytical Solution and E / Gegenbauer and modified Bessel / Derivation of the drag formula / Linear system for an isolated 
+B_2                          sections/analysis.tex:276                  19  Semi-Analytical Solution and E / Derivation of the drag formula / Linear system for an isolated 
+A_2                          sections/analysis.tex:281                  16  Semi-Analytical Solution and E / Derivation of the drag formula / Linear system for an isolated 
+C_2                          sections/analysis.tex:281                  18  Semi-Analytical Solution and E / Derivation of the drag formula / Linear system for an isolated 
+D_2                          sections/analysis.tex:281                  18  Semi-Analytical Solution and E / Derivation of the drag formula / Linear system for an isolated 
+I_{3/2}                      sections/analysis.tex:281                  13  Semi-Analytical Solution and E / Gegenbauer and modified Bessel / Derivation of the drag formula / Linear system for an isolated 
+\mathrm{self}                sections/analysis.tex:294                   3  Semi-Analytical Solution and E
+\mathrm{cross}               sections/analysis.tex:294                   2  Semi-Analytical Solution and E
+A_{k2}                       sections/analysis.tex:297                  20  Semi-Analytical Solution and E / Derivation of the drag formula / Linear system for an isolated 
+B_{k2}                       sections/analysis.tex:297                  14  Semi-Analytical Solution and E / Derivation of the drag formula / Linear system for an isolated 
+S_k                          sections/analysis.tex:300                   2  Semi-Analytical Solution and E
+s                            sections/analysis.tex:310                   5  Semi-Analytical Solution and E / Fully substituted boundary con
+B_k                          sections/analysis.tex:310                   2  Semi-Analytical Solution and E
+O_j                          sections/analysis.tex:311                   2  Semi-Analytical Solution and E / Fully substituted boundary con
+u_{3z}                       sections/analysis.tex:312                   2  Semi-Analytical Solution and E
+\iiint_{B_k}                 sections/analysis.tex:317                   2  Semi-Analytical Solution and E
+\finding                     sections/analysis.tex:329                   1  Semi-Analytical Solution and E
+\Omega_k                     sections/analysis.tex:341                   2  Semi-Analytical Solution and E / Derivation of the drag formula
+\iiint_{\Omega_k}            sections/analysis.tex:344                   2  Semi-Analytical Solution and E / Derivation of the drag formula
+u_{kz}                       sections/analysis.tex:344                   2  Semi-Analytical Solution and E / Derivation of the drag formula
+\kappa                       sections/analysis.tex:355                   2  Semi-Analytical Solution and E
+\alpha_3a                    sections/analysis.tex:355                   1  Semi-Analytical Solution and E
+\mu_e                        sections/analysis.tex:355                   2  Semi-Analytical Solution and E
+a_kU                         sections/analysis.tex:357                   1  Semi-Analytical Solution and E
+G_2                          sections/analysis.tex:369                   5  Semi-Analytical Solution and E / Gegenbauer and modified Bessel / Derivation of the drag formula
+\alpha_1                     sections/analysis.tex:390                  48  Semi-Analytical Solution and E / Results and Discussion / Conclusions / Fully substituted boundary con
+\alpha_2                     sections/analysis.tex:390                  27  Semi-Analytical Solution and E / Results and Discussion / Fully substituted boundary con
+\bm{\tau}                    sections/analysis.tex:411                   1  Semi-Analytical Solution and E
+b                            sections/analysis.tex:415                   5  Semi-Analytical Solution and E / Results and Discussion / Conclusions
+\lambda                      sections/analysis.tex:415                   1  Semi-Analytical Solution and E
+W_1                          sections/results.tex:9                      1  Results and Discussion
+F_{z,1}                      sections/results.tex:9                      5  Results and Discussion
+F_{z\infty,1}                sections/results.tex:9                      6  Results and Discussion
+\lambda_1                    sections/results.tex:32                    19  Results and Discussion
+\lambda_2                    sections/results.tex:32                    12  Results and Discussion
+\sigma_2                     sections/results.tex:35                     8  Results and Discussion
+\mu_3a                       sections/results.tex:80                     1  Results and Discussion
+\mathrm{ref}                 sections/results.tex:109                    6  Results and Discussion
+\lesssim                     sections/results.tex:204                    2  Results and Discussion / Conclusions
+\sigma_1                     sections/results.tex:213                    5  Results and Discussion
+\ll                          sections/results.tex:232                    1  Results and Discussion
+U                            sections/results.tex:234                    2  Results and Discussion
+\gtrsim                      sections/results.tex:319                    1  Results and Discussion
+\beta_1                      sections/results.tex:335                    1  Results and Discussion
+\lambda_1a                   sections/results.tex:335                    1  Results and Discussion
+\overline{\xi}_1             sections/results.tex:361                    1  Results and Discussion
+Y                            sections/results.tex:372                    1  Results and Discussion
+\bm{u}                       sections/results.tex:392                    2  Results and Discussion
+P_{n-2}                      sections/appendix.tex:9                     2  Gegenbauer and modified Bessel
+f_n                          sections/appendix.tex:18                    2  Gegenbauer and modified Bessel
+\delta_{n,2}                 sections/appendix.tex:37                    3  Gegenbauer and modified Bessel
+K_{5/2}                      sections/appendix.tex:52                    4  Gegenbauer and modified Bessel / Derivation of the drag formula / Linear system for an isolated 
+I_{5/2}                      sections/appendix.tex:54                    3  Gegenbauer and modified Bessel / Derivation of the drag formula / Linear system for an isolated 
+c_{kj}                       sections/appendix.tex:70                    5  Fully substituted boundary con
+\bm{e}_{r_j}                 sections/appendix.tex:70                    2  Fully substituted boundary con
+s_{kj}                       sections/appendix.tex:70                    7  Fully substituted boundary con
+\bm{e}_{\theta_j}            sections/appendix.tex:70                    2  Fully substituted boundary con
+\bm{e}_{\theta_k}            sections/appendix.tex:70                    1  Fully substituted boundary con
+c_{12}                       sections/appendix.tex:73                    5  Fully substituted boundary con
+s_{12}                       sections/appendix.tex:73                    7  Fully substituted boundary con
+u_{3r_k}                     sections/appendix.tex:78                    1  Fully substituted boundary con
+c                            sections/appendix.tex:78                    8  Fully substituted boundary con
+u_{3\theta_k}                sections/appendix.tex:79                    1  Fully substituted boundary con
+\tau_{3r_kr_k}               sections/appendix.tex:83                    1  Fully substituted boundary con
+\tau_{3\theta\theta}         sections/appendix.tex:83                    7  Fully substituted boundary con
+\tau_{3r_k\theta_k}          sections/appendix.tex:84                    1  Fully substituted boundary con
+f                            sections/appendix.tex:88                    5  Fully substituted boundary con
+\tau_{\theta\theta}          sections/appendix.tex:90                    1  Fully substituted boundary con
+p                            sections/appendix.tex:90                    1  Fully substituted boundary con
+\mathcal{K}_{\nu}            sections/appendix.tex:134                   1  Fully substituted boundary con
+K_{\nu}                      sections/appendix.tex:134                   1  Fully substituted boundary con
+\zeta_1                      sections/appendix.tex:143                  20  Fully substituted boundary con
+\mathcal{K}_{n-1/2}          sections/appendix.tex:144                  12  Fully substituted boundary con
+\zeta_2                      sections/appendix.tex:144                  19  Fully substituted boundary con
+\mathcal{K}_{n+1/2}          sections/appendix.tex:145                   8  Fully substituted boundary con
+\alpha_1b                    sections/appendix.tex:148                  20  Fully substituted boundary con
+c_{21}                       sections/appendix.tex:155                   4  Fully substituted boundary con
+s_{21}                       sections/appendix.tex:156                   6  Fully substituted boundary con
+\alpha_2b                    sections/appendix.tex:160                  20  Fully substituted boundary con
+K_{n+1/2}                    sections/appendix.tex:168                  12  Fully substituted boundary con
+I_{n+1/2}                    sections/appendix.tex:175                   6  Fully substituted boundary con
+b_1U                         sections/appendix.tex:217                   2  Fully substituted boundary con
+\leftrightarrow              sections/appendix.tex:224                   1  Fully substituted boundary con
+b_2U                         sections/appendix.tex:230                   1  Fully substituted boundary con
+\Lambda_n                    sections/appendix.tex:270                   7  Fully substituted boundary con
+\overline{\xi}_1b            sections/appendix.tex:270                   6  Fully substituted boundary con
+\overline{\xi}_2b            sections/appendix.tex:292                   5  Fully substituted boundary con
+b_kA                         sections/appendix.tex:324                   1  Derivation of the drag formula
+b_kU                         sections/appendix.tex:325                   2  Derivation of the drag formula / Linear system for an isolated 
+K                            sections/appendix.tex:339                   4  Derivation of the drag formula
+I                            sections/appendix.tex:339                   2  Derivation of the drag formula
+z_ku                         sections/appendix.tex:362                   2  Derivation of the drag formula
+\overline{\xi}_kA            sections/appendix.tex:410                   1  Linear system for an isolated 
+
+User macros (main.tex):
+  \TODO -> \textcolor{red}{[TODO: #1]}
+  \figplaceholder -> \fbox{\parbox[c][0.28\textwidth][c]{0.9\linewidth}{\centerin
+  \finding -> \textcolor{blue}{#1}

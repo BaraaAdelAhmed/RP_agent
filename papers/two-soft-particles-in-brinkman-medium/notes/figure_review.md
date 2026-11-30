@@ -116,3 +116,13 @@ $U_r=-1,-2,-4$). **Verdict: valid (captions fixed).**
 ## 11. Schematic
 Shows "stress jump at r=b" and "slip cores at r=a" labels, which the paper standard (§5) excludes from the schematic.
 **Author action:** remove those two labels from the schematic source.
+
+## Update (1st-draft pass, independent solver `notes/checks/soft_pair_solver.py`)
+- Solver reproduces Table 2 exactly and Neale's porous sphere; it implements the corrected (moving-matrix) model with
+  full rotation of the neighbour's velocity and stress.
+- Fig. ξ: matched media (α₁=α₂=α₃=5) → W = 0.9132 for ξ = −0.6, 0, 0.6 (flat). α₁=1: 0.979/0.881/0.828 (author ≈ 0.98/0.88/0.80);
+  α₁=20: 0.919/0.929/0.943 rising (author: flat). **Author's figure confirmed inconsistent (critical).**
+- Fig. α₃ (δ=0.9): ξ curves cross exactly at α₃ = 5 (W = 0.9206). At α₃ = 0.01: 0.684/0.696/0.715; α₃ = 1: 0.802/0.813/0.828;
+  α₃ = 100: 0.9991. **Author's crossing at 2.5–3 confirmed wrong (critical).**
+- Table 4: corrected model agrees with author to 3e-4 at δ = 0.4, differs by 1.8% (co) and 4.6% (counter) at δ = 0.8 —
+  unresolved; the stationary-matrix model is far off, so the author's code uses the moving matrix.

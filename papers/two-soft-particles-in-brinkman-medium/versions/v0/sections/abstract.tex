@@ -1,0 +1,31 @@
+\begin{abstract}
+\noindent Guide points for the abstract (the authors write the final paragraph):
+\begin{itemize}
+  \item Context: soft (core--shell) particles, a solid core coated with a permeable polymer or gel layer, move through
+        porous environments such as hydrogels, biofilms, filters and tissue, where the surrounding matrix itself resists
+        the flow.
+  \item Gap: the hydrodynamic interaction of two soft particles has been solved only in a clear (Stokes) fluid, and
+        porous--porous interfaces have been treated only for a single particle with continuous stress.
+  \item What we do: exact semi-analytical solution (separation of variables in two spherical frames and boundary
+        collocation) for two coaxial soft particles with hydrophobic (slipping) cores in an unbounded Brinkman medium,
+        with the Brinkman--Brinkman stress jump of Ahmadi et al.\ at both shell interfaces; two exact closed-form drag
+        formulas, including a Brinkman drag theorem for a two-particle system.
+  \item Key results: matrix permeability screens the interaction ($W\to1$ as $\alpha_3$ grows); the effect of the stress
+        jump changes sign with the permeability contrast $\sqrt{\eta_k}\,\alpha_k-\alpha_3$; core slip matters mainly for
+        permeable shells; six-digit accuracy up to $\delta=0.999$. \TODO{add the two or three key numbers once the
+        figure checks in notes/figure\_review.md are resolved}
+  \item Implication: design and interpretation of soft-colloid transport in gels and porous media, and a benchmark for
+        numerical Brinkman--Brinkman interface solvers.
+\end{itemize}
+% Draft paragraph (to be revised by the authors):
+% The steady creeping translation of two coaxial soft particles, each an impermeable hydrophobic core coated with a
+% permeable porous shell, through an unbounded Brinkman porous medium is solved exactly. The flow in the shells and in
+% the surrounding medium obeys the Brinkman equations, the cores carry Navier slip, and the two porous media meet at each
+% shell surface through the Brinkman--Brinkman tangential stress jump of Ahmadi, Cortez and Fujioka. Stream functions
+% built from Gegenbauer polynomials and half-integer modified Bessel functions in two spherical frames reduce the problem
+% to a linear system obtained by boundary collocation, and the drag follows from two exact, independent closed-form
+% expressions, one of them a Brinkman drag theorem for a two-particle system. The solution reproduces the classical
+% two-sphere results and the single-sphere Brinkman drag to seven digits and converges to six digits up to
+% near contact. The permeability of the surrounding medium screens the interaction, and the stress jump raises or lowers
+% the drag according to the sign of the permeability contrast across each shell surface.
+\end{abstract}

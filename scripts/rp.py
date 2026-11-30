@@ -277,6 +277,9 @@ def cmd_compile(a):
     sys.exit(run_check(p, main_rel(a)))
 
 
+SOURCE_SUFFIXES = {".tex", ".bib", ".sty", ".cls", ".bst"}
+
+
 def _sources(p: Project) -> list[str]:
     return [f for f in p.list_files()
             if Path(f).suffix in SOURCE_SUFFIXES and not f.startswith("versions/") and not f.endswith("Notes.bib")]

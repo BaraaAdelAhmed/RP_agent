@@ -1,0 +1,21 @@
+\section{Conclusions}
+\label{sec:conclusion}
+% Guide points; the authors write the final text.
+\begin{itemize}
+  \item Summary: exact semi-analytical solution for two coaxial soft particles with hydrophobic slip cores in an
+        unbounded Brinkman medium, with the Brinkman--Brinkman stress jump of Ahmadi et al.\ at both shell surfaces and
+        the translating shell matrix included; collocation system of size $12N\times12N$.
+  \item Two exact drag formulas (shell coefficients, \cref{eq:drag_method1}; Brinkman drag theorem, \cref{eq:drag_general,eq:drag_method2})
+        that agree to eight digits and reduce to El-Sapa et al.'s solid-sphere formula; closed-form isolated-sphere drag.
+  \item Validation: Stimson--Jeffery to four digits, El-Sapa et al.\ single-sphere drag to $<6\times10^{-7}$; six-digit convergence
+        up to $\delta=0.999$ with $N\le56$ (co-directional) and $N\le72$ (counter-directional).
+  \item Key physics: a resistive matrix decouples soft particles whose shells are more permeable than the matrix (far-field
+        Darcy dipole suppressed), but solid particles stay coupled through the $r^{-3}$ Darcy dipole, $W\to1-3U_r(b/h)^3$.
+  \item Key physics: the stress-jump effect is sign-controlled by $\sqrt{\eta_k}\,\alpha_k-\alpha_3$, vanishes for matched media and changes $W$ by at
+        most about 20\%; core slip matters only when $\alpha_1(b_1-a_1)\lesssim1$ and the exterior is weakly resistive.
+  \item Quantitative takeaways: \TODO{two or three numbers from the final figures, after the checks of notes/figure\_review.md}.
+  \item Limitations: rigid matrices, phenomenological $\xi$, effective-viscosity closure, Kozeny--Carman constant, continuum
+        validity in thin gaps.
+  \item Future work: freely moving (force-free) pairs and sedimentation; non-axisymmetric (broadside) motion and rotation;
+        many-particle chains; deformable (poroelastic) gels; experimental calibration of $\xi$.
+\end{itemize}
