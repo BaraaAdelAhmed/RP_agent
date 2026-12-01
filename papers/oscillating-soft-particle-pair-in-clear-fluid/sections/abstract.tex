@@ -11,11 +11,16 @@ Guide points for the abstract:
     in a viscous fluid, with unsteady Brinkman flow in shells whose matrices oscillate with the cores and an
     Ochoa-Tapia--Whitaker stress jump written on the velocity relative to the matrix; an exact force theorem; the
     complex $2\times2$ impedance matrix, valid for any amplitude ratio and phase lag.
-  \item Key results: \TODO{fill from Sec.~7 once the figures are final: crossover Womersley number of the mutual added
-    mass and its gap scaling; reduction of the mutual coupling by the shells; energy transfer and the phase lag at
-    which one particle absorbs power; frequency windows of slip and stress-jump effects}.
+  \item Key results: far-field mutual impedance in closed form, $Z_{12}=2\pi\ii\omega\rho\hat{\mathcal A}_1\hat{\mathcal A}_2/h^3$
+    (complex potential dipoles), so the mutual added mass changes sign at $\Wo_c=\sqrt3$ for distant rigid spheres and
+    at a shell-dependent value for soft ones ($2.18$ for $\hat\alpha=10$), falling to $0.9$--$1.6$ near contact;
+    permeable shells remove the lubrication singularity at all frequencies and cut the high-frequency added-mass coupling
+    tenfold near contact; in-phase motion always dissipates least, while $\Imag Z_{12}$ transfers energy between the
+    particles, with optimal phase lag rising from $0$ to $\pi/2$; equal-amplitude energy absorption only for rigid pairs at
+    $\Wo>18$; core slip lowers the mutual coupling by up to $55\%$, about twice its effect on the self drag, more at
+    higher frequency; stress jump $\pm(7$--$18)\%$.
   \item Method results: reciprocity $Z_{12}=Z_{21}$ holds to $10^{-8}$ only when the stress jump acts on the velocity
-    relative to the oscillating matrix (the absolute-velocity form violates it by up to 5\%); validation against
+    relative to the oscillating matrix (the absolute-velocity form violates it by several per cent); validation against
     Stokes, Basset, Neale et al., Stimson and Jeffery and potential flow to $10^{-5}$--$10^{-9}$.
   \item Implication: interpretation of two-particle oscillatory measurements on soft colloids; a benchmark for
     unsteady Stokes--Brinkman solvers.

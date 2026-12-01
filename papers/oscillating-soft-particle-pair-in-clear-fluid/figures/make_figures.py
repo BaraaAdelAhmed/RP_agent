@@ -96,13 +96,16 @@ def fig_wo():
     ax[0].set_ylabel(r'$-\mathrm{Re}\,\hat Z_{12}$'); ax[1].set_ylabel(r'$C_{12}$')
     try:
         c = np.load('data/crossover.npz'); g = c['gap']
-        for j, (nm, lab) in enumerate([('solid', 'rigid'), ('soft30', r'$\hat\alpha=30$'), ('soft', r'$\hat\alpha=10$'),
-                                       ('soft3', r'$\hat\alpha=3$')]):
-            if nm in c:
-                ax[2].plot(g, c[nm], color='k' if nm == 'solid' else OI[[0, 0, 1, 2][j]], ls=LS[j % 4], label=lab)
-        ax[2].set_xscale('log'); ax[2].set_yscale('log')
+        for j, (nm, lab, col, al) in enumerate([('solid', 'rigid', 'k', None), ('soft30', r'$\hat\alpha=30$', OI[2], 30),
+                                                ('soft', r'$\hat\alpha=10$', OI[1], 10)]):
+            y = c[nm]
+            thin = al is not None and np.all(PHI * y**2 / al**2 > 1)
+            ax[2].plot(g, y, color=col, ls=LS[j % 4], lw=0.6 if thin else 1.3, alpha=0.6 if thin else 1, label=lab)
+        ax[2].axhline(np.sqrt(3), color='0.5', lw=0.7, ls=(0, (2, 2)))
+        ax[2].text(0.012, np.sqrt(3) + 0.05, r'$\sqrt{3}$', color='0.4', fontsize=7.5)
+        ax[2].set_xscale('log'); ax[2].set_ylim(0.8, 2.4)
         ax[2].set_xlabel(r'gap $(h-b_1-b_2)/b_1$'); ax[2].set_ylabel(r'$\mathrm{Wo}_c$')
-        ax[2].legend(loc='lower right')
+        ax[2].legend(loc='lower right', handlelength=2.0)
     except FileNotFoundError:
         ax[2].text(0.5, 0.5, 'crossover data pending', ha='center', transform=ax[2].transAxes)
     label(ax[0], '(a)', x=0.82); label(ax[1], '(b)', x=0.82); label(ax[2], '(c)')

@@ -105,10 +105,19 @@ couples the particles, and the mutual added mass, quadratic in the dipole streng
 The frequency dependence at fixed separation (\cref{fig:wo}) shows the transition directly. The mutual damping first
 decreases with $\Wo$, as the viscous coupling is screened, and then increases, because the shear stress in the Stokes
 layers grows like $\Wo$ and the neighbour's flow changes it; the minimum lies at $\Wo\approx2.1$--$2.3$ for every separation and for both kinds of particle. The mutual added
-mass changes sign once in the valid range, at a crossover Womersley number $\Wo_c$ that lies between $0.9$ and $1.7$ for
-rigid spheres and between $1.6$ and $2.2$ for the soft pair, and that decreases as the particles approach.
-\TODO{panel (c): state the scaling of $\Wo_c$ with the gap from data/crossover.npz, e.g. whether $\delta_v(\Wo_c)$ is
-proportional to the gap or to the centre distance, and the shell dependence.} Zhang et al.~\cite{zhang2023unsteady}
+mass changes sign once in the valid range, at a crossover Womersley number $\Wo_c$, below which the history force and
+above which the potential coupling dominates the out-of-phase response. \Cref{fig:wo}(c) shows that $\Wo_c$ depends on
+the gap in a simple way. It has two plateaus: for gaps much larger than the radius it tends to the far-field value
+predicted by \cref{eq:farfield}, $\sqrt3$ for rigid spheres (\cref{eq:woc_rigid}), $1.81$ for $\hat\alpha=30$ and
+$2.18$ for $\hat\alpha=10$, which the full solution reproduces to four digits; for gaps much smaller than the radius it
+tends to a lower near-contact value, $0.90$ for rigid spheres, $1.06$ for $\hat\alpha=30$ and $1.63$ for
+$\hat\alpha=10$, because the squeeze flow in the gap, which is viscous and in phase, then dominates the coupling and the
+potential coupling must grow further before it takes over. The transition between the plateaus is centred at a gap of
+about one radius, where the penetration depth at the crossover, $\delta_v=\sqrt2\,b_1/\Wo_c\approx0.8\,b_1$, is
+comparable with the gap, and $\Wo_c$ overshoots the far-field value slightly before settling on it. Permeable shells
+raise $\Wo_c$ at every separation, because they weaken the potential dipole more than the viscous coupling; for
+$\hat\alpha=3$ the crossover lies at $\Wo_c\approx5.4$--$5.6$, where $\Gamma>1$, so a loose shell suppresses the sign
+change within the range of the model. Zhang et al.~\cite{zhang2023unsteady}
 reported the analogous crossover for a sphere oscillating near a wall in colloidal-probe AFM; the present result shows
 that a neighbouring particle produces the same sign change, and that a permeable coating shifts it to higher frequency.
 
