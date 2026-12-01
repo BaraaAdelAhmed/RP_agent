@@ -22,9 +22,11 @@ the Stokes-layer correction is of order $\Wo^{-1}$.
   \centering
   \caption{Validation against independent results. $\hat Z$ for isolated particles, the co-directional drag ratio
   $(\hat Z_{11}+\hat Z_{12})/\hat Z^\infty_1$ for two rigid spheres as $\Wo\to0$, and the mutual added-mass
-  coefficient $C_{12}$ as $\Wo\to\infty$. Porous sphere: $a_1/b_1=10^{-3}$, $\phi_1=1$; slip sphere: $\phi_1=1$.}
+  coefficient $C_{12}$ as $\Wo\to\infty$. Porous sphere: $a_1/b_1=10^{-3}$, $\phi_1=1$; slip sphere: $\phi_1=1$. Sources: Stokes and Basset~\cite{happel1983low},
+  Neale et al.~\cite{neale1973creeping}, S.\ \& J.: Stimson and Jeffery~\cite{stimson1926motion}, potential flow
+  (\cref{app:potential}).}
   \label{tab:validation}
-  \small
+  \small\setlength{\tabcolsep}{4pt}
   \input{figures/table_validation}
 \end{table}
 
@@ -60,6 +62,10 @@ Convergence with the truncation order is shown in \cref{fig:convergence}. The er
 signature of a spectrally accurate expansion, until it reaches round-off near $10^{-12}$; the rate falls as the gap
 closes, because the neighbour's field then varies more rapidly over the near side of each sphere, and it is almost
 independent of $\Wo$, because the Stokes layers are resolved by the radial functions exactly and only the angular
-structure is truncated. Seven-digit accuracy requires $N=12$ at $\delta=0.5$ and $N\approx30$ at $\delta=0.99$; all
-results below use $N=20$ for $\delta\le0.8$ and $N=32$ otherwise, and agree with the next truncation to better than
-$10^{-7}$.
+structure is truncated. For this demanding unequal pair, seven-digit accuracy requires $N=12$--$14$ at $\delta=0.5$, $N=20$--$30$ at
+$\delta=0.8$, $N\approx40$ at $\delta=0.95$ and $N\approx55$ at $\delta=0.99$. The equal soft pairs of
+\cref{sec:results} converge faster: with $N=20$ for $\delta\le0.8$ and $N=32$ otherwise, every plotted soft-pair value
+agrees with $N=56$ to better than $2\times10^{-7}$. Rigid spheres near contact are the hardest case, because the
+lubrication layer in the gap must be resolved by the angular expansion: with $N=32$ their impedance is accurate to
+$4\times10^{-4}$ at $\delta=0.97$ but only to $4\%$ at $\delta=0.99$, and the rigid reference curves are therefore
+shown only up to $\delta=0.975$.

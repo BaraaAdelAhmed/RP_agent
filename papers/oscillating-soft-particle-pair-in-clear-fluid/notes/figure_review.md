@@ -17,7 +17,11 @@ Gamma = phi Wo^2/alpha_hat^2 > 1 (unsteady Brinkman model outside its range).
 ## Fig. convergence (fig_convergence.pdf)
 - Expected: exponential decay of E(N) (analytic fields, spectral collocation), slower as delta -> 1; weak dependence on
   Wo because Stokes layers are radial and handled exactly by the Bessel modes.
-- Observed: see figure (data/convergence.npz). Verdict: pending render.
+- Observed: exponential decay to ~1e-13; N for 1e-7: 12–14 (delta 0.5), 20–30 (0.8), ~40 (0.95), ~55 (0.99) for the
+  hard unequal test pair. Base soft pairs: N = 20/32 agree with N = 56 to < 2e-7. RIGID pair near contact converges
+  slowly (lubrication layer): N = 32 gives 4e-4 at delta = 0.97 but 4 % at 0.99 -> rigid curves cut at delta = 0.975 in
+  Fig. delta, rigid crossover cut at gap 0.03 in Fig. wo(c); text corrected (an earlier draft sentence claimed
+  seven digits everywhere). Verdict: valid after fix.
 
 ## Fig. isolated (fig_isolated.pdf)
 - Expected: (i) Wo -> 0: Re Z -> steady soft drag (< 1, increasing to 1 with alpha_hat; Neale); C diverges like
@@ -41,8 +45,12 @@ Gamma = phi Wo^2/alpha_hat^2 > 1 (unsteady Brinkman model outside its range).
 - Expected: -Re Z12 non-monotonic in Wo (decreasing as vorticity is screened, then increasing as Stokes-layer shear
   ~ Wo grows); C12 changes sign once in the valid range (history-dominated -> potential-dominated); rigid C12 ->
   potential values. Crossover expected where delta_v ~ gap or distance; panel (c) tests the scaling.
-- Observed: one sign change in the valid range (Wo_c ~ 1.6–2.2 soft, 0.9–1.7 rigid); extra crossings for the soft pair
-  only at Wo > 10 (Gamma > 1, shaded). Panel (c): pending crossover data. Verdict: (a),(b) valid; (c) pending.
+- Observed: one sign change in the valid range; extra crossings for the soft pair only at Wo > 10 (Gamma > 1, shaded).
+  Panel (c): two plateaus; far field equals the closed-form dipole prediction (Eq. farfield): rigid sqrt(3) = 1.73205
+  (computed 1.73205), alpha 30: 1.81078 (1.81077), alpha 10: 2.17763 (2.17764); near contact 0.91 (rigid, gap 0.03),
+  1.06, 1.63; transition at gap ~ b where delta_v(Wo_c) ~ gap. alpha = 3: Wo_c ~ 5.4–5.6 lies at Gamma > 1, removed from
+  the panel and stated in the text. Rigid gap 0.01 point not converged with N = 32 (0.902 vs 0.890 at N = 64) -> cut.
+  Verdict: valid after fix.
 
 ## Fig. shell (fig_shell.pdf)
 - Expected: denser shell (larger alpha_hat) -> closer to rigid; thicker shell (smaller a/b) at given alpha -> weaker
@@ -69,4 +77,14 @@ Gamma = phi Wo^2/alpha_hat^2 > 1 (unsteady Brinkman model outside its range).
   (delta = 0.95), rigid 1.21 in Wo < 10.5; rigid |Ur|* < 1 for Wo > 18 (delta = 0.95) and Wo > 31 (delta = 0.8).
   Verdict: valid.
 
-## Fig. map, stream — pending data.
+## Fig. map (fig_map.pdf)
+- Expected: coupling strongest for dense shells (rigid-like), weakest for loose shells near Gamma = 1; zero contour of
+  C12 near the rigid value (~1.2 at delta = 0.8) for dense shells, moving to higher Wo as shells loosen.
+- Observed: |Z12|/Re Z11 = 0.05–0.9 in the valid region; zero contour at Wo ~ 1.2–1.8 for dense shells; negative C12
+  absent from the valid domain for alpha_hat < 6.5. Verdict: valid.
+
+## Fig. stream (fig_stream.pdf)
+- Expected: Wo = 0.5 (delta_v = 2.8 b): quasi-steady pattern, large cells; anti-phase: psi = 0 on the mid-plane by the
+  reflection antisymmetry of the anti-phase problem; Wo = 5 (delta_v = 0.28 b): closed recirculation hugging each particle
+  within ~delta_v, potential flow outside.
+- Observed: all three. Verdict: valid.

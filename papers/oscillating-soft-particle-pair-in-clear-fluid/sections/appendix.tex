@@ -15,16 +15,19 @@ $(E^2-\gamma^2)\psi=0$. The orthogonality relations used in the force integrals 
 where $\delta_{n2}$ is the Kronecker delta. The radial derivatives of the Bessel modes follow from the recurrences of
 $I_\nu$ and $K_\nu$:
 \begin{equation}
-  \frac{\dd}{\dd r}\left[\sqrt r\,K_{n-\frac12}(\gamma r)\right]=\frac{nK_{n-\frac12}(\gamma r)-\gamma rK_{n+\frac12}(\gamma r)}{\sqrt r},
-  \qquad
-  \frac{\dd}{\dd r}\left[\sqrt r\,I_{n-\frac12}(\gamma r)\right]=\frac{nI_{n-\frac12}(\gamma r)+\gamma rI_{n+\frac12}(\gamma r)}{\sqrt r},
+  \begin{aligned}
+  \frac{\dd}{\dd r}\left[\sqrt r\,K_{n-\frac12}(\gamma r)\right]&=\frac{nK_{n-\frac12}(\gamma r)-\gamma rK_{n+\frac12}(\gamma r)}{\sqrt r},\\
+  \frac{\dd}{\dd r}\left[\sqrt r\,I_{n-\frac12}(\gamma r)\right]&=\frac{nI_{n-\frac12}(\gamma r)+\gamma rI_{n+\frac12}(\gamma r)}{\sqrt r},
+  \end{aligned}
   \label{eq:bessel_deriv}
 \end{equation}
 and both radial functions $f$ satisfy $f''=[n(n-1)/r^2+\gamma^2]f$. For half-integer order and any complex $z$ with
 $\Real z>0$,
 \begin{equation}
-  K_{n+\frac12}(z)=\sqrt{\frac{\pi}{2z}}\,e^{-z}\sum_{m=0}^{n}\frac{(n+m)!}{m!\,(n-m)!\,(2z)^m},
-  \qquad I_{\frac12}(z)=\sqrt{\frac{2}{\pi z}}\sinh z,\qquad I_{\frac32}(z)=\sqrt{\frac{2}{\pi z}}\left(\cosh z-\frac{\sinh z}{z}\right),
+  \begin{aligned}
+  K_{n+\frac12}(z)&=\sqrt{\frac{\pi}{2z}}\,e^{-z}\sum_{m=0}^{n}\frac{(n+m)!}{m!\,(n-m)!\,(2z)^m},\\
+  I_{\frac12}(z)&=\sqrt{\frac{2}{\pi z}}\sinh z,\qquad I_{\frac32}(z)=\sqrt{\frac{2}{\pi z}}\left(\cosh z-\frac{\sinh z}{z}\right),
+  \end{aligned}
   \label{eq:halfinteger}
 \end{equation}
 with the higher orders of $I$ obtained from $I_{\nu-1}-I_{\nu+1}=(2\nu/z)I_\nu$. In the computations the functions are

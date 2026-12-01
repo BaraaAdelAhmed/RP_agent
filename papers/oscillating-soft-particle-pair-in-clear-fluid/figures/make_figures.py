@@ -65,9 +65,10 @@ def fig_delta():
     for i, Wo in enumerate(Wos):
         for nm, lw, ls in [('soft', 1.3, '-'), ('solid', 0.8, '--')]:
             Z = d[nm][i]; Zi = d[nm + '_iso'][i]
+            ok = dl <= (0.99 if nm == "soft" else 0.975)   # rigid pair converged to ~5e-4 only up to delta = 0.975
             lab = (r'$\mathrm{Wo}=%g$' % Wo) if nm == 'soft' else None
-            ax[0].plot(dl, -Z[:, 0, 1].real / Zi.real, color=OI[i], lw=lw, ls=ls, label=lab)
-            ax[1].plot(dl, C(Z[:, 0, 1], Wo) / C(Zi, Wo), color=OI[i], lw=lw, ls=ls, label=lab)
+            ax[0].plot(dl[ok], -Z[ok, 0, 1].real / Zi.real, color=OI[i], lw=lw, ls=ls, label=lab)
+            ax[1].plot(dl[ok], C(Z[ok, 0, 1], Wo) / C(Zi, Wo), color=OI[i], lw=lw, ls=ls, label=lab)
     ax[0].set_ylabel(r'$-\mathrm{Re}\,Z_{12}/\mathrm{Re}\,Z^\infty_1$'); ax[0].set_yscale('log'); ax[0].set_ylim(1e-3, 20)
     ax[1].set_ylabel(r'$C_{12}/C^\infty_{11}$')
     ax[1].axhline(0, color='0.6', lw=0.6)
@@ -100,7 +101,8 @@ def fig_wo():
                                                 ('soft', r'$\hat\alpha=10$', OI[1], 10)]):
             y = c[nm]
             thin = al is not None and np.all(PHI * y**2 / al**2 > 1)
-            ax[2].plot(g, y, color=col, ls=LS[j % 4], lw=0.6 if thin else 1.3, alpha=0.6 if thin else 1, label=lab)
+            ok = g >= (0.03 if nm == 'solid' else 0)   # rigid near-contact crossover not converged below gap 0.03
+            ax[2].plot(g[ok], y[ok], color=col, ls=LS[j % 4], lw=0.6 if thin else 1.3, alpha=0.6 if thin else 1, label=lab)
         ax[2].axhline(np.sqrt(3), color='0.5', lw=0.7, ls=(0, (2, 2)))
         ax[2].text(0.012, np.sqrt(3) + 0.05, r'$\sqrt{3}$', color='0.4', fontsize=7.5)
         ax[2].set_xscale('log'); ax[2].set_ylim(0.8, 2.4)
@@ -109,7 +111,8 @@ def fig_wo():
     except FileNotFoundError:
         ax[2].text(0.5, 0.5, 'crossover data pending', ha='center', transform=ax[2].transAxes)
     label(ax[0], '(a)', x=0.82); label(ax[1], '(b)', x=0.82); label(ax[2], '(c)')
-    ax[0].legend(loc='lower left')
+    h, l = ax[0].get_legend_handles_labels()
+    fig.legend(h, l, loc='upper center', ncol=3, bbox_to_anchor=(0.36, 1.08))
     fig.tight_layout(w_pad=0.8)
     fig.savefig('fig_wo.pdf'); fig.savefig('render_wo.png', dpi=150)
 
@@ -213,7 +216,8 @@ def fig_map():
     for a in ax:
         a.set_xscale('log'); a.set_yscale('log'); a.set_xlabel(r'$\mathrm{Wo}$'); a.set_ylabel(r'$\hat\alpha$')
         a.plot(Wo, Wo * np.sqrt(PHI), color='w', ls='--', lw=1.0)
-        a.text(0.5, 0.9, r'$\Gamma=1$', transform=a.transAxes, color='w', fontsize=8)
+        a.text(25, 12, r'$\Gamma=1$', color='w', fontsize=8, rotation=33)
+        a.set_ylim(al[0], al[-1])
     label(ax[0], '(a)', x=0.04, y=0.97); label(ax[1], '(b)', x=0.04, y=0.97)
     fig.tight_layout(w_pad=1.0)
     fig.savefig('fig_map.pdf'); fig.savefig('render_map.png', dpi=150)

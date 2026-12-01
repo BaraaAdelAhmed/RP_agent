@@ -32,7 +32,7 @@ gap fluid escape through the particles and by letting the oscillating pressure d
 The parameters are listed in \cref{tab:params}. The base shell, $\hat\alpha_k=10$ with $\phi_k=0.9$, has a screening
 length of one tenth of the radius, typical of a swollen gel corona (\cref{tab:realistic}), and the unsteady Brinkman model
 holds for $\Wo\lesssim10$; the rigid pair (shell thickness $10^{-6}$) serves as reference. Every curve contains at least
-$200$ computed points and is converged to seven digits (\cref{sec:validation}). Each figure was first checked against
+$200$ computed points; soft-pair values are converged to better than $2\times10^{-7}$ and rigid reference values to $5\times10^{-4}$ (\cref{sec:validation}). Each figure was first checked against
 the behaviour that physics alone predicts in its limits; the checks are recorded with the data scripts.
 
 \subsection{Isolated particle and pair interaction across frequencies}\label{sec:res_freq}
@@ -65,7 +65,8 @@ further; within the valid range it appears as a gradual loss of the added-mass c
   \includegraphics[width=\textwidth]{fig_delta.pdf}
   \caption{Mutual impedance against the separation parameter $\delta$ for $\Wo=0.3$, $1$, $3$, $6$: (a) mutual damping
   $-\Real Z_{12}$ and (b) mutual added mass $C_{12}$, each normalised by the isolated value. Solid lines: soft
-  particles (base case); dashed lines: rigid spheres.}
+  particles (base case); dashed lines: rigid spheres, shown up to $\delta=0.975$, beyond which the lubrication layer
+  would require more than $64$ modes.}
   \label{fig:delta}
 \end{figure}
 
@@ -75,8 +76,9 @@ flow~\cite{stimson1926motion}. It decays with separation more rapidly the higher
 that carries the viscous coupling is confined within $\delta_v$ of each particle: at $\delta=0.5$ the ratio
 $-\Real Z_{12}/\Real Z^\infty_1$ falls from $0.23$ at $\Wo=0.3$ to $0.023$ at $\Wo=6$ for the soft pair. Near contact the
 two kinds of particle part company. The mutual damping of the rigid pair diverges as the gap closes, because the gap
-fluid must be squeezed out sideways, whereas that of the soft pair remains finite, $1.1$ times the isolated value at
-$\delta=0.99$ and $\Wo=0.3$ against $11.6$ for rigid spheres, because the gap fluid escapes through the shells. The
+fluid must be squeezed out sideways, whereas that of the soft pair remains finite, $1.04$ times the isolated value at
+$\delta=0.974$ and $\Wo=0.3$ against $4.6$ for rigid spheres, whose value grows without bound as the gap closes, because
+the gap fluid escapes through the shells. The
 same mechanism that removes the lubrication singularity in steady flow~\cite{aamer2025hydrophobic} therefore persists at
 all frequencies.
 
@@ -84,8 +86,8 @@ The mutual added mass in \cref{fig:delta}(b) changes sign with frequency. At low
 a quarter of the isolated value: the out-of-phase force is then the history force, and a particle that moves in the
 viscous wake of its neighbour sees that wake lag behind. At high $\Wo$ it is negative, as in potential flow, where two
 spheres moving along their line of centres reduce each other's added mass because the fluid displaced by one is drawn
-into the region vacated by the other. For rigid spheres this reduction reaches $-0.31$ of the isolated added mass at
-$\delta=0.99$ and $\Wo=6$. For the soft pair it is ten times smaller, $-0.031$, although the shells are dense enough
+into the region vacated by the other. For rigid spheres this reduction reaches $-0.28$ of the isolated added mass at
+$\delta=0.974$ and $\Wo=6$. For the soft pair it is nine times smaller, $-0.031$, although the shells are dense enough
 ($\Gamma_1=0.32$) for the model to apply. The potential coupling is carried by the volume of fluid that each particle
 displaces, and a permeable particle displaces less: part of the fluid passes through the Brinkman layer at the shell
 surface, whose thickness is $\alpha_1^{-1}=0.1\,b_1$, and part is driven through the shell by the oscillating pressure,
@@ -97,8 +99,8 @@ couples the particles, and the mutual added mass, quadratic in the dipole streng
   \includegraphics[width=\textwidth]{fig_wo.pdf}
   \caption{(a) Mutual damping $-\Real\hat Z_{12}$ and (b) mutual added mass $C_{12}$ against $\Wo$ for $\delta=0.5$, $0.8$,
   $0.95$ (solid: soft, base case; dashed: rigid); the shaded band marks $\Gamma_1>1$. (c) Womersley number $\Wo_c$ at which
-  $C_{12}$ first changes sign, against the gap $(h-b_1-b_2)/b_1$, for rigid spheres and soft particles with $\hat\alpha=3$,
-  $10$, $30$.}
+  $C_{12}$ first changes sign, against the gap $(h-b_1-b_2)/b_1$, for rigid spheres and soft particles with $\hat\alpha=10$
+  and $30$.}
   \label{fig:wo}
 \end{figure}
 
@@ -110,7 +112,7 @@ above which the potential coupling dominates the out-of-phase response. \Cref{fi
 the gap in a simple way. It has two plateaus: for gaps much larger than the radius it tends to the far-field value
 predicted by \cref{eq:farfield}, $\sqrt3$ for rigid spheres (\cref{eq:woc_rigid}), $1.81$ for $\hat\alpha=30$ and
 $2.18$ for $\hat\alpha=10$, which the full solution reproduces to four digits; for gaps much smaller than the radius it
-tends to a lower near-contact value, $0.90$ for rigid spheres, $1.06$ for $\hat\alpha=30$ and $1.63$ for
+tends to a lower near-contact value, $0.91$ for rigid spheres at a gap of $0.03\,b_1$, $1.06$ for $\hat\alpha=30$ and $1.63$ for
 $\hat\alpha=10$, because the squeeze flow in the gap, which is viscous and in phase, then dominates the coupling and the
 potential coupling must grow further before it takes over. The transition between the plateaus is centred at a gap of
 about one radius, where the penetration depth at the crossover, $\delta_v=\sqrt2\,b_1/\Wo_c\approx0.8\,b_1$, is
@@ -181,8 +183,15 @@ shell decides how much of the potential coupling survives. The densest shell ($\
 $\Wo=20$; for $\hat\alpha=30$ the mutual added mass is $77\%$ of the rigid value at $\Wo=3.3$ and $67\%$ at $\Wo=10$;
 for $\hat\alpha=10$ it is only $25\%$ at $\Wo=3.3$, where $\Gamma=0.1$; and for $\hat\alpha=3$ the negative
 added-mass coupling never develops within the valid range. The regime
-map (\cref{fig:map}) generalises this: \TODO{describe the map once data/map.npz is plotted: region of strong coupling,
-the zero contour of $C_{12}$ and its position relative to $\Gamma=1$.}
+map (\cref{fig:map}) generalises this. In the valid region above the line $\Gamma=1$, the coupling strength
+$|Z_{12}|/\Real Z_{11}$ at $\delta=0.8$ ranges from $0.05$ to $0.9$; it is largest for dense shells, where the viscous
+coupling at low frequency and the potential coupling at high frequency are both strong, and smallest for loose shells at
+frequencies approaching $\Gamma=1$, where the viscous coupling has been screened and the potential coupling has not yet
+developed. The zero contour of $C_{12}$ in \cref{fig:map}(b) separates the two regimes. For dense shells it lies at
+$\Wo\approx1.2$--$1.8$, close to the rigid value $1.19$ at this separation; as the shell becomes looser it moves to higher $\Wo$ and bends towards
+the line $\Gamma=1$, and for $\hat\alpha<6.5$ the region of negative mutual added mass disappears from the valid
+domain altogether. Within the model, a shell with a screening length longer than about $0.15\,b_1$ therefore removes the
+added-mass coupling of the pair.
 
 \begin{figure}[t]
   \centering
@@ -217,9 +226,17 @@ slip, the mutual coupling is more sensitive than the self drag.
   \label{fig:stream}
 \end{figure}
 
-The streamlines of \cref{fig:stream} make the two regimes visible. \TODO{describe once data/stream.npz is plotted:
-extent of the recirculation at Wo = 0.5 vs 5; flow through the shells; gap flow in anti-phase motion; Stokes-layer
-confinement at Wo = 5.}
+The streamlines of \cref{fig:stream} make the two regimes visible. At $\Wo=0.5$ the penetration depth,
+$\delta_v\approx2.8\,b_1$, exceeds the size of the pair, and the flow resembles the quasi-steady one: in phase, the
+particles drag a common column of fluid with them (a); in anti-phase, the plane midway between them is a symmetry plane
+of the stream function, and the fluid squeezed out of the gap circulates in large cells that extend several radii
+sideways (c). At $\Wo=5$, $\delta_v\approx0.28\,b_1$ and the vorticity is confined to thin regions next to the shells:
+each particle is wrapped in its own closed recirculation, whose centre lies within one penetration depth of the
+shell surface, and outside these layers the streamlines are those of a potential flow (b, d). The coupling between the
+particles is then carried by the potential flow alone, which is the regime in which the mutual added mass is negative
+and in which \cref{eq:farfield} applies. In both regimes streamlines cross the shells, showing the flow through the
+particles that relieves the gap and weakens the dipole.
+
 
 The results rest on four modelling choices whose limits should be kept in view. The unsteady Brinkman equation requires
 $\Gamma_k\ll1$, which restricts loose shells to moderate frequencies; the shaded parts of the figures are model
