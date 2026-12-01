@@ -1,9 +1,15 @@
 {
-  "stage": "novelty",
-  "novelty_approved": false,
+  "stage": "structure",
+  "novelty_approved": true,
   "structure_approved": false,
   "working_title": "",
   "novelty_verdict": "Novel (moderate-high confidence)",
-  "approvals": [],
+  "approvals": [
+    {
+      "gate": "novelty",
+      "quote": "I approve the novelty assessment and accept the strong point",
+      "verified_by_hook": true
+    }
+  ],
   "draft1_status": ""
 }
