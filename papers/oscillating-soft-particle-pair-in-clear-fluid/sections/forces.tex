@@ -107,6 +107,34 @@ $\langle P_1\rangle<0$, if and only if
 and the phase lag that minimises $\langle P_1\rangle$ is $\varphi_r^\star=\pi-\arg Z_{12}$, where $\arg$ denotes the
 complex argument.
 
+At large separation the mutual impedance has a closed form. When $h$ is large compared with the radii and with the
+penetration depth $\delta_v$, the vortical part of the disturbance of particle 1 has decayed like $e^{-h/\delta_v}$ before
+it reaches particle 2, which then sees only the potential dipole of \cref{eq:psi_fluid}; by \cref{eq:mode_velocity} this
+dipole has the axial velocity $V=-\mathcal{A}_{12}/h^3$ at $O_2$, where $\mathcal{A}_{12}=\hat{\mathcal A}_1U_1$ and
+$\hat{\mathcal A}_k$ denotes the dipole coefficient of the isolated particle $k$ per unit velocity, obtained from the
+$6\times6$ system of \cref{app:isolated}. The force on particle 2, held at rest in this locally uniform oscillating flow,
+is $-2\pi\mu\kappa^2\hat{\mathcal A}_2V$; for a rigid sphere, where
+$\hat{\mathcal A}=-b^3(1+3/(\kappa b)+3/(\kappa b)^2)$, this is the classical $6\pi\mu bV(1+\kappa b+\kappa^2b^2/3)$ of
+Stokes drag, history force and the combined added-mass and pressure-gradient force~\cite{happel1983low}, and for soft
+particles we confirmed it against the full solution. Hence
+\begin{equation}
+  Z_{12}\simeq-\frac{2\pi\mu\kappa^2}{h^3}\,\hat{\mathcal A}_1\hat{\mathcal A}_2
+  =\frac{2\pi\ii\omega\rho}{h^3}\,\hat{\mathcal A}_1\hat{\mathcal A}_2,\qquad h\gg b_k,\ \delta_v,
+  \label{eq:farfield}
+\end{equation}
+which is symmetric, as \cref{eq:reciprocity} requires. For rigid spheres in potential flow ($\kappa\to\infty$,
+$\hat{\mathcal A}_k\to-b_k^3$) it gives the mutual added mass $M_{12}=-2\pi\rho b_1^3b_2^3/h^3$ of two point dipoles in
+line, and at finite frequency it is the same expression with complex dipole strengths. The out-of-phase part of
+\cref{eq:farfield} changes sign where $\Imag(\kappa^2\hat{\mathcal A}_1\hat{\mathcal A}_2)=0$, which depends on the
+frequency but not on the separation. For two equal rigid spheres, with $\kappa b=e^{-\ii\pi/4}\Wo$,
+$\Imag[(1+\kappa b+\kappa^2b^2/3)(1+3/(\kappa b)+3/(\kappa b)^2)]=-\sqrt2\Wo+3\sqrt2/\Wo+3/\Wo^2-\Wo^2/3$, which vanishes at
+\begin{equation}
+  \Wo_c^{\infty}=\sqrt3 ,
+  \label{eq:woc_rigid}
+\end{equation}
+so that the mutual added mass of two distant rigid spheres is positive for $\Wo<\sqrt3$ and negative above it. For soft
+particles $\Wo_c^\infty$ follows from the isolated dipole $\hat{\mathcal A}_k(\Wo)$ in the same way.
+
 Four limits connect the solution with known results. As $\Wo\to0$, $\kappa\to0$, the shells lose their inertia and the
 impedance tends to the steady resistance of two soft particles studied by Aamer et al.~\cite{aamer2025hydrophobic},
 with the jump written on the relative velocity; with rigid particles it tends to the drag of Stimson and
