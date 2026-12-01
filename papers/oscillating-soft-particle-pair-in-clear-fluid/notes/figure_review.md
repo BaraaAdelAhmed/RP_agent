@@ -88,3 +88,10 @@ Gamma = phi Wo^2/alpha_hat^2 > 1 (unsteady Brinkman model outside its range).
   reflection antisymmetry of the anti-phase problem; Wo = 5 (delta_v = 0.28 b): closed recirculation hugging each particle
   within ~delta_v, potential flow outside.
 - Observed: all three. Verdict: valid.
+
+## 1st-draft pass (2026-12-01)
+- All figures relabelled with the new symbols (s, chi-hat, Lambda, beta, Theta, Upsilon, R_1, g); data and plots unchanged.
+- Schematic redrawn (new view): shaded spheres with cut-away quarters showing core and porous shell, oscillation arrows
+  along z, penetration-depth arcs, gap and centre distance, magnified inset of the shell surface. Checked at 200 dpi:
+  no element intersects another (halo arcs trimmed clear of the axis, the g arrow and the inset connectors). No boundary
+  conditions or equations in the schematic (standards §5). Verdict: valid.

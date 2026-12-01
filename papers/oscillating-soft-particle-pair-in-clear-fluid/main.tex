@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[margin=0.7in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb,bm,mathtools}
@@ -8,6 +8,7 @@
 \usepackage{algorithm}
 \usepackage{algpseudocode}
 \usepackage{xcolor}
+\usepackage{authblk}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \usepackage[capitalise,nameinlink]{cleveref}
@@ -29,16 +30,22 @@
 
 \newcommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}
 \newcommand{\figplaceholder}[1]{\fbox{\parbox[c][0.28\textwidth][c]{0.9\linewidth}{\centering\small #1}}}
+\newif\ifshowfindings \showfindingstrue   % \showfindingsfalse for submission: findings print in black
+\newcommand{\finding}[1]{\ifshowfindings\textcolor{blue}{#1}\else#1\fi}
 
 % notation
 \newcommand{\Wo}{\mathrm{Wo}}
 \newcommand{\bu}{\bm{u}}
+\newcommand{\bw}{\bm{w}}
 \newcommand{\be}{\bm{e}}
-\newcommand{\btau}{\bm{\tau}}
+\newcommand{\bx}{\bm{x}}
+\newcommand{\btau}{\bm{\sigma}}
 \newcommand{\ii}{\mathrm{i}}
 \newcommand{\dd}{\mathrm{d}}
 \newcommand{\Real}{\operatorname{Re}}
 \newcommand{\Imag}{\operatorname{Im}}
+\newcommand{\Gg}{\mathcal{I}}
+\newcommand{\Lop}{\mathcal{E}^2}
 
 \graphicspath{{figures/}}
 
@@ -56,7 +63,13 @@
 %    viscous fluid
 % ---------------------------------------------------------------------------------------------
 \title{Frequency-dependent hydrodynamic interaction of soft particle pairs: damping, added mass and phase-lag effects}
-\author{\TODO{author list and affiliations}}
+\author[1]{M. El Sayed}
+\author[2]{A. S. Aamer}
+\author[1]{Samar A. Mahrous\thanks{Corresponding author. E-mail address: samar.mahrous@aast.edu (S.\,A. Mahrous).}}
+\author[1]{Baraa A. Ahmed}
+\affil[1]{Institute of Basic and Applied Science, College of Engineering and Technology, Arab Academy for Science,
+Technology and Maritime Transport, Alexandria, Egypt}
+\affil[2]{Department of Mathematics, Faculty of Science, Alexandria University, Alexandria, Egypt}
 \date{}
 
 \begin{document}
@@ -64,17 +77,17 @@
 
 \input{sections/abstract}
 \input{sections/introduction}
-\input{sections/problem_formulation}
-\input{sections/solution}
+\input{sections/formulation}
+\input{sections/representation}
 \input{sections/forces}
-\input{sections/validation}
+\input{sections/accuracy}
 \input{sections/results}
 \input{sections/conclusion}
 
 \appendix
 \input{sections/appendix}
 
-\bibliographystyle{unsrtnat}
+\bibliographystyle{unsrtnat-nourl}
 \bibliography{references}
 
 \end{document}

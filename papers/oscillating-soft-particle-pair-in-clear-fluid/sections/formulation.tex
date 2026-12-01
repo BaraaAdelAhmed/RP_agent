@@ -1,0 +1,250 @@
+\section{Oscillating Soft Particles: Configuration and Time-Harmonic Equations}\label{sec:formulation}
+
+A soft particle driven back and forth sets the surrounding fluid in motion with a delay. Vorticity generated at its
+surface diffuses only a finite distance during one period, whereas the pressure acts instantaneously over the whole
+fluid, and a neighbouring particle feels both. The permeable shell adds a third ingredient: fluid can pass through the
+particle, and the pore fluid has inertia of its own. This section sets out the equations, the surface conditions and
+the dimensionless groups that make the force on each particle a well-defined linear function of the two oscillation
+velocities.
+
+\subsection{Configuration and modelling assumptions}\label{sec:configuration}
+Two composite spherical particles are immersed in an unbounded incompressible Newtonian fluid of density $\rho$,
+dynamic viscosity $\mu$ and kinematic viscosity $\nu=\mu/\rho$ (\cref{fig:schematic}). Particle $k$ ($k=1,2$) has a solid,
+impermeable and hydrophobic core of radius $c_k$, coated with a concentric porous shell of outer radius $R_k$,
+porosity $\varepsilon_k$ and Darcy permeability $\kappa_k$, whose solid matrix is rigidly attached to the core. The centres
+$O_1$ and $O_2$ lie on the $z$ axis at the distance $d$, with $O_2$ at $z=d$, so that the shells are separated by the gap
+$g=d-R_1-R_2$. Each particle oscillates along the line of centres with the velocity $\Real[v_k\be_z e^{-\ii\omega t}]$,
+in which $t$ is time, $\omega$ the angular frequency, $\ii$ the imaginary unit, $\Real[\cdot]$ and $\Imag[\cdot]$ the real
+and imaginary parts, $\be_z$ the unit vector along the $z$ axis and $v_k$ a complex amplitude whose argument is the phase
+of particle $k$. The ratio $\Upsilon=v_2/v_1=|\Upsilon|e^{\ii\Theta}$ has an arbitrary modulus and an arbitrary phase lag
+$\Theta$. Every field is written as the real part of a complex amplitude times $e^{-\ii\omega t}$, and the same symbol
+denotes a field and its amplitude.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{schematic.pdf}
+  \caption{Two coaxial soft particles oscillating along the $z$ axis in a viscous fluid of density $\rho$ and viscosity
+  $\mu$. A quarter of each particle is cut away to show the impermeable core (radius $c_k$) inside the porous shell
+  (outer radius $R_k$); the magnified view shows the shell matrix of porosity $\varepsilon_2$ and permeability $\kappa_2$
+  at the surface of particle 2. The centres $O_1$, $O_2$ are a distance $d$ apart and the shells a gap $g$; each particle
+  oscillates with the complex velocity amplitude $v_k$ at the angular frequency $\omega$. The dashed arcs mark the
+  viscous penetration depth $\delta_v$ around the particles.}
+  \label{fig:schematic}
+\end{figure}
+
+Local spherical coordinates $(r_k,\vartheta_k,\varphi)$ are centred on $O_k$, with $r_k$ the distance from $O_k$,
+$\vartheta_k$ the polar angle from the positive $z$ direction, $\varphi$ the common azimuthal angle and
+$\eta_k=\cos\vartheta_k$. The two frames are related by
+\begin{equation}
+  r_1\cos\vartheta_1=r_2\cos\vartheta_2+d,\qquad r_1\sin\vartheta_1=r_2\sin\vartheta_2 .
+  \label{eq:frames}
+\end{equation}
+The governing equations and every boundary condition are invariant under rotations about the $z$ axis, and both the
+particles and their motions are aligned with it, so the flow is axisymmetric and no quantity depends on $\varphi$.
+
+Five assumptions underlie the model. The oscillation amplitude $|v_k|/\omega$ is small compared with the radii and with
+the gap, so the geometry is frozen at its mean configuration and the convective acceleration, whose ratio to the local
+acceleration is $|v_k|/(\omega R_1)$, is negligible; the particle Reynolds number $\rho|v_1|R_1/\mu$ is then small even
+when the oscillation frequency is high. The shell matrix is rigid, homogeneous and isotropic, which requires the pore
+size, of order $\sqrt{\kappa_k}$, to be small compared with the shell thickness $R_k-c_k$ and with the gap.
+
+The flow in the shells follows the volume-averaged unsteady Brinkman equation~\cite{brinkman1949calculation} with the
+effective viscosity $\tilde\mu_k=\mu/\varepsilon_k$ adopted by Ahmadi et al.~\cite{ahmadi2017boundary}. El Sayed et
+al.~\cite{elsayed2026oscillatory} showed that this continuum description of oscillatory flow holds when the pore-scale
+unsteadiness parameter $\Gamma_k=\omega\kappa_k/\nu$ is small, and we require $\Gamma_k\ll1$. The Darcy resistance acts on
+the velocity of the pore fluid relative to the matrix, which oscillates with the core. Finally, a single Newtonian fluid
+fills the pores and the exterior, and it is at rest at infinity.
+
+\subsection{Momentum balance in the fluid and in the oscillating shells}\label{sec:momentum}
+Let $\bu$ and $p$ denote the velocity and pressure amplitudes in the fluid, and $\bu^{(k)}$ and $p^{(k)}$ the
+volume-averaged (Darcy) velocity and the pore pressure in shell $k$. With the convective term neglected, mass and
+momentum conservation in the fluid are the unsteady Stokes equations,
+\begin{equation}
+  \nabla\cdot\bu=0,\qquad -\ii\omega\rho\,\bu=-\nabla p+\mu\nabla^2\bu ,
+  \label{eq:unsteady_stokes}
+\end{equation}
+where $\nabla$ is the gradient operator and $\nabla^2$ the Laplacian. In shell $k$ the pore fluid, whose intrinsic
+velocity is $\bu^{(k)}/\varepsilon_k$, is accelerated by the pressure, by viscous stresses and by the Darcy drag of the
+oscillating matrix,
+\begin{equation}
+  \nabla\cdot\bu^{(k)}=0,\qquad -\ii\omega\frac{\rho}{\varepsilon_k}\bu^{(k)}=-\nabla p^{(k)}+\tilde\mu_k\nabla^2\bu^{(k)}
+  -\frac{\mu}{\kappa_k}\left(\bu^{(k)}-v_k\be_z\right).
+  \label{eq:unsteady_brinkman}
+\end{equation}
+
+The shell problem is simplest in the frame of the matrix. Writing the pore-fluid velocity relative to the matrix as
+$\bw^{(k)}=\bu^{(k)}-v_k\be_z$, which is solenoidal because $v_k\be_z$ is uniform, and dividing
+\cref{eq:unsteady_brinkman} by $\tilde\mu_k$ gives
+\begin{equation}
+  \left(\nabla^2-q_k^2\right)\bw^{(k)}=\frac{1}{\tilde\mu_k}\nabla P^{(k)},\qquad
+  P^{(k)}=p^{(k)}+\tilde\mu_kq^2v_kr_k\cos\vartheta_k ,
+  \label{eq:shell_relative}
+\end{equation}
+in which the reduced pressure $P^{(k)}$ absorbs the uniform inertial force $\ii\omega(\rho/\varepsilon_k)v_k\be_z$, that is
+$-\rho/\varepsilon_k$ times the acceleration of the matrix, which the pore fluid experiences in the oscillating frame of
+the matrix. Dividing \cref{eq:unsteady_stokes} by $\mu$ puts the
+fluid in the same form,
+\begin{equation}
+  \left(\nabla^2-q^2\right)\bu=\frac{1}{\mu}\nabla p .
+  \label{eq:fluid_helmholtz}
+\end{equation}
+The two complex wavenumbers are
+\begin{equation}
+  q^2=-\frac{\ii\omega\rho}{\mu},\qquad q_k^2=\chi_k^2+q^2,\qquad \chi_k=\sqrt{\frac{\varepsilon_k}{\kappa_k}},
+  \qquad \Real q>0,\ \Real q_k>0 .
+  \label{eq:wavenumbers}
+\end{equation}
+The real number $\chi_k$ is the inverse Brinkman screening length of shell $k$, the depth over which a viscous stress
+imposed at its surface penetrates a steady Darcy flow; $q=(1-\ii)/\delta_v$ carries the oscillation, with the viscous
+penetration depth $\delta_v=\sqrt{2\nu/\omega}$, over which vorticity diffuses during one period; and $q_k$ combines both
+mechanisms inside the shell. The fluid equation \cref{eq:fluid_helmholtz} is a Brinkman equation with an imaginary
+screening parameter, which is why methods developed for particles in porous
+media~\cite{albalawi2023effect,algatheem2025interaction} apply once complex arguments are admitted.
+
+The stress tensors are $\btau=-p\bm{I}+\mu[\nabla\bu+(\nabla\bu)^{\mathsf T}]$ in the fluid and
+$\btau^{(k)}=-p^{(k)}\bm{I}+\tilde\mu_k[\nabla\bu^{(k)}+(\nabla\bu^{(k)})^{\mathsf T}]$ in the shells, where $\bm{I}$ is
+the identity tensor and the superscript ${\mathsf T}$ denotes the transpose. Their radial normal and shear components in
+the local frame are
+\begin{equation}
+  \sigma_{rr}=-p+2\mu\frac{\partial u_r}{\partial r},\qquad
+  \sigma_{r\vartheta}=\mu\left[\frac{1}{r}\frac{\partial u_r}{\partial\vartheta}
+  +r\frac{\partial}{\partial r}\left(\frac{u_\vartheta}{r}\right)\right],
+  \label{eq:stresses}
+\end{equation}
+with $\mu$ replaced by $\tilde\mu_k$, and $(p,\bu)$ by $(p^{(k)},\bu^{(k)})$, in shell $k$; $u_r$ and $u_\vartheta$ are the
+radial and polar velocity components.
+
+\subsection{Conditions on the core and at the porous surface}\label{sec:conditions}
+In the frame of the matrix the core is at rest, and the surface conditions take a compact form in terms of $\bw^{(k)}$.
+The core is impermeable, and the fluid slides along it with a velocity proportional to the shear stress (Navier slip),
+with the slip length $\ell_k$:
+\begin{equation}
+  w^{(k)}_r=0,\qquad w^{(k)}_\vartheta=\frac{\ell_k}{\tilde\mu_k}\,\sigma^{(k)}_{r\vartheta}\qquad\text{at } r_k=c_k .
+  \label{eq:bc_core}
+\end{equation}
+At the outer surface $r_k=R_k$ the shell meets the fluid. Mass and normal momentum are conserved across it, so the
+velocity and the normal stress are continuous,
+\begin{equation}
+  \bu=\bw^{(k)}+v_k\be_z,\qquad \sigma_{rr}=\sigma^{(k)}_{rr}\qquad\text{at } r_k=R_k .
+  \label{eq:bc_cont}
+\end{equation}
+Tangential momentum, however, is partly transferred to the matrix inside a thin transition layer. Ochoa-Tapia and
+Whitaker~\cite{ochoatapia1995momentum} showed that this produces a jump in the tangential stress proportional to the
+slip of the fluid past the matrix, with a dimensionless coefficient $\beta$ of order one, of either sign. The slip that the
+layer resists is the velocity relative to the matrix, so that
+\begin{equation}
+  \sigma^{(k)}_{r\vartheta}-\sigma_{r\vartheta}=\frac{\mu\beta}{\sqrt{\kappa_k}}\,w^{(k)}_\vartheta\qquad\text{at } r_k=R_k .
+  \label{eq:bc_jump}
+\end{equation}
+The relative form of \cref{eq:bc_jump} follows from Galilean invariance: the jump represents the excess Darcy drag in
+the transition layer, which vanishes when the fluid moves with the matrix. The form $\mu\beta\kappa_k^{-1/2}u^{(k)}_\vartheta$,
+written on the absolute velocity, has been used for a single oscillating porous particle~\cite{elsayed2026oscillatory} and
+for steady soft particles~\cite{aamer2025hydrophobic}. It coincides with \cref{eq:bc_jump} only when the matrix is at rest;
+for a moving particle it predicts a tangential traction $\mu\beta\kappa_k^{-1/2}v_k\sin\vartheta_k$ even on a shell so dense
+that the pore fluid is carried rigidly, and \cref{sec:reciprocity} shows that it violates the reciprocal theorem. For
+$\beta=0$ the tangential stress is continuous. Finally, the disturbance decays far from the particles,
+\begin{equation}
+  \bu\to\bm{0}\qquad\text{as } r_1,r_2\to\infty ,
+  \label{eq:bc_inf}
+\end{equation}
+and $\bw^{(k)}$ is bounded in each closed shell. Written in this way, the motion of the particles enters only through the
+velocity jump $v_k\be_z$ in \cref{eq:bc_cont} and the inertial term in $P^{(k)}$, which appears in the normal stress.
+
+\subsection{Parameters and the impedance of the pair}\label{sec:parameters}
+Lengths are scaled by $R_1$, velocities by $|v_1|$, stresses by $\mu|v_1|/R_1$ and forces by $6\pi\mu R_1|v_1|$. The
+oscillation enters through the Womersley number $\Wo=R_1\sqrt{\omega/\nu}$, so that $qR_1=e^{-\ii\pi/4}\Wo$ and
+$R_1/\delta_v=\Wo/\sqrt2$. The shells are characterised by the porosities $\varepsilon_k$, the screening numbers
+$\hat\chi_k=\chi_kR_1$ and the core fractions $c_k/R_k$. The geometry is set by the size ratio $R_2/R_1$ and the separation
+parameter $s=(R_1+R_2)/d\in(0,1)$, which tends to zero for infinitely distant particles and to one at contact. The cores
+enter through the dimensionless slip lengths $\Lambda_k=\ell_k/c_k$, and the transition layers through the jump numbers
+\begin{equation}
+  \hat\beta_k=\frac{\beta R_1}{\sqrt{\kappa_k}}=\frac{\beta\hat\chi_k}{\sqrt{\varepsilon_k}} .
+  \label{eq:jump_number}
+\end{equation}
+The jump number \cref{eq:jump_number} is the coefficient of the tangential slip in the dimensionless form of
+\cref{eq:bc_jump}. In these variables the validity condition of the unsteady Brinkman model reads
+\begin{equation}
+  \Gamma_k=\frac{\omega\kappa_k}{\nu}=\frac{\varepsilon_k\Wo^2}{\hat\chi_k^2}\ll1 ,
+  \label{eq:gamma}
+\end{equation}
+so that the inertial part $q^2$ of $q_k^2$ is a correction of relative size $\Gamma_k/\varepsilon_k$ to the Darcy part
+whenever the model applies.
+
+\begin{table}[t]
+  \centering
+  \caption{Principal symbols.}
+  \label{tab:symbols}
+  \footnotesize\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{llll}
+    \toprule
+    Symbol & Meaning & Symbol & Meaning\\
+    \midrule
+    $c_k$, $R_k$ & core and outer radius of particle $k$ & $\delta_v=\sqrt{2\nu/\omega}$ & viscous penetration depth\\
+    $d$, $g$, $s$ & centre distance, gap, $s=(R_1+R_2)/d$ & $\Wo=R_1\sqrt{\omega/\nu}$ & Womersley number\\
+    $(r_k,\vartheta_k,\varphi)$, $\eta_k$ & frame of $O_k$, $\eta_k=\cos\vartheta_k$ & $\Gamma_k=\omega\kappa_k/\nu$ & pore-scale unsteadiness\\
+    $v_k$, $\Upsilon=|\Upsilon|e^{\ii\Theta}$ & velocity amplitudes, ratio, phase lag & $\ell_k$, $\Lambda_k=\ell_k/c_k$ & slip length of core $k$\\
+    $\rho$, $\mu$, $\nu$ & density, viscosity, kinematic viscosity & $\beta$, $\hat\beta_k$ & stress-jump coefficient and number\\
+    $\varepsilon_k$, $\kappa_k$, $\tilde\mu_k$ & porosity, permeability, $\mu/\varepsilon_k$ & $\Psi$, $\Lop$ & stream function, Stokes operator\\
+    $\chi_k$, $\hat\chi_k=\chi_kR_1$ & Darcy screening parameter & $\Gg_n$, $P_n$ & Gegenbauer function, Legendre polynomial\\
+    $q$, $q_k$ & complex wavenumbers, \cref{eq:wavenumbers} & $i_n$, $k_n$ & modified spherical Bessel functions\\
+    $\bw^{(k)}$ & pore velocity relative to the matrix & $Z_{kj}$, $\hat Z_{kj}$ & impedance, normalised impedance\\
+    $F_k$, $Q_k$ & force on particle $k$, flux moment & $C_{kj}$, $\mathcal{D}_k$ & added-mass coefficient, dipole strength\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[t]
+  \centering
+  \caption{Representative ranges of the dimensionless groups in water ($\nu=10^{-6}\,\mathrm{m^2\,s^{-1}}$).}
+  \label{tab:realistic}
+  \small
+  \begin{tabular}{llll}
+    \toprule
+    Setting & $R_1$ & frequency $\omega/2\pi$ & $\Wo$\\
+    \midrule
+    Optical tweezers, oscillatory microrheology & $0.5$--$2\,\mu\mathrm{m}$ & $1\,\mathrm{Hz}$--$100\,\mathrm{kHz}$ & $10^{-3}$--$1.6$\\
+    Colloidal-probe atomic force microscopy & $5$--$30\,\mu\mathrm{m}$ & $1$--$100\,\mathrm{kHz}$ & $0.4$--$24$\\
+    Acoustofluidic manipulation & $2$--$10\,\mu\mathrm{m}$ & $1$--$10\,\mathrm{MHz}$ & $5$--$80$\\
+    \midrule
+    Shell & $\chi_k^{-1}$ & $\hat\chi_k$ ($R_1=1\,\mu\mathrm{m}$) & $\Gamma_k$ at $\Wo=10$\\
+    \midrule
+    Dense polyelectrolyte layer & $1$--$3\,\mathrm{nm}$ & $300$--$1000$ & $<10^{-3}$\\
+    Loose gel corona, microgel & $10$--$100\,\mathrm{nm}$ & $10$--$100$ & $0.01$--$1$\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The symbols are collected in \cref{tab:symbols}, and \cref{tab:realistic} maps the groups onto experiments. Optical
+tweezers~\cite{neuman2004optical} and oscillatory microrheology probe $\Wo\lesssim1$; colloidal-probe atomic force
+microscopy (AFM) spans $\Wo\approx0.4$--$24$, the range in which Zhang et al.~\cite{zhang2023unsteady} observed a change
+of sign of the wall-induced added mass; and acoustofluidic devices~\cite{novotny2021acoustofluidic} reach several tens.
+Dense polyelectrolyte layers have softness lengths of about a nanometre~\cite{ohshima2009theory}, so that $\hat\chi_k$ is
+several hundred and $\Gamma_k$ is negligible, whereas swollen gel coronas have $\hat\chi_k=10$--$100$, for which
+\cref{eq:gamma} restricts the model to $\Wo\lesssim\hat\chi_k$. Slip lengths of $1$--$100\,\mathrm{nm}$ on micrometre cores
+give $\Lambda_k\approx10^{-3}$--$10^{-1}$, and we take $|\beta|\le0.3$.
+
+The sought quantities are the axial forces $F_k\be_z$ on the particles. Equations
+\cref{eq:unsteady_stokes,eq:unsteady_brinkman} and the conditions \cref{eq:bc_core,eq:bc_cont,eq:bc_jump,eq:bc_inf} are
+linear in the fields, and the only sources are the amplitudes $v_1$ and $v_2$, so the forces are linear combinations of
+them,
+\begin{equation}
+  F_k=-\sum_{j=1}^{2}Z_{kj}v_j,\qquad \hat Z_{kj}=\frac{Z_{kj}}{6\pi\mu R_1},
+  \label{eq:impedance}
+\end{equation}
+which defines the complex impedance matrix: $Z_{kk}$ is the self impedance of particle $k$ in the presence of its
+neighbour and $Z_{kj}$ ($j\neq k$) the mutual impedance. Because the acceleration amplitude is $-\ii\omega v_j$, writing
+$Z_{kj}=\Real Z_{kj}-\ii\omega m_{kj}$ separates a damping, in phase with the velocity, from an inertial coefficient
+$m_{kj}=-\Imag Z_{kj}/\omega$, which contains the added mass and the history (Basset) force. We report $\Real\hat Z_{kj}$
+and the added-mass coefficient \cref{eq:addedmass},
+\begin{equation}
+  C_{kj}=\frac{m_{kj}}{\tfrac23\pi\rho R_1^3}=-\frac{9\,\Imag\hat Z_{kj}}{\Wo^2},
+  \label{eq:addedmass}
+\end{equation}
+normalised so that a rigid sphere in potential flow has $C_{11}=1$; the impedance of particle $k$ alone is $Z^\infty_k$.
+
+Three features make the problem harder than its steady counterpart. The fluid must satisfy conditions on two
+non-concentric spheres, so it has to be represented in two coordinate systems at once. Its decaying solutions involve
+Bessel functions of the complex argument $qr$, which oscillate as well as decay and span many orders of magnitude at
+large $\Wo$, when the vorticity is confined to Stokes layers of thickness $\delta_v$ while the pressure remains
+long-ranged. Finally, a permeable particle contains fluid with momentum of its own, so that the force on it is not the
+traction alone (\cref{sec:forces}).

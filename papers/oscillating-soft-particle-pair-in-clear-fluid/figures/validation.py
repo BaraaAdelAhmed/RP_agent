@@ -24,11 +24,11 @@ def neale(be):
 for al in [5, 10, 20]:
     ref = neale(al)
     z = 2 * single_Z(1e-3, a1=1e-3, alD1=al, phi1=1.0) - single_Z(2e-3, a1=1e-3, alD1=al, phi1=1.0)
-    rows.append(('Porous sphere, $\\hat\\alpha_1=%d$, $\\Wo\\to0$' % al, 'Neale', ref, z))
+    rows.append(('Porous sphere, $\\hat\\chi_1=%d$, $\\Wo\\to0$' % al, 'Neale', ref, z))
 # 3. isolated slip sphere, steady limit: (1 + 2 l)/(1 + 3 l), slip length l = lambda a phi (phi = 1 here)
 for lam in [0.1, 1.0, 10.0]:
     z = 2 * single_Z(1e-3, a1=1 / (1 + 1e-8), lam1=lam, phi1=1.0) - single_Z(2e-3, a1=1 / (1 + 1e-8), lam1=lam, phi1=1.0)
-    rows.append(('Slip sphere, $\\lambda_1=%g$, $\\Wo\\to0$' % lam, 'Basset', (1 + 2 * lam) / (1 + 3 * lam), z))
+    rows.append(('Slip sphere, $\\Lambda_1=%g$, $\\Wo\\to0$' % lam, 'Basset', (1 + 2 * lam) / (1 + 3 * lam), z))
 # 4. two rigid spheres, Wo -> 0: Stimson & Jeffery (co-directional), linear extrapolation in Wo from 1e-3, 2e-3
 def sj(d):
     h = mp.mpf(2) / d; al = mp.acosh(h / 2); s = 0
@@ -42,7 +42,7 @@ for d in [0.5, 0.8, 0.9]:
         Z = impedance(Wo, d, a1=A, a2=A, N=40); Zs = single_Z(Wo, a1=A)
         W.append(((Z[0, 0] + Z[0, 1]) / Zs).real)
     W0 = 2 * W[0] - W[1]
-    rows.append(('Rigid pair, $\\delta=%g$, $\\Wo\\to0$' % d, 'S.\ \& J.', sj(d), W0))
+    rows.append(('Rigid pair, $s=%g$, $\\Wo\\to0$' % d, 'S.\ \& J.', sj(d), W0))
 # 5. two rigid spheres, Wo -> infinity: potential-flow added mass, Richardson extrapolation in 1/Wo
 for d in [0.5, 0.8]:
     m = added_mass(d)
@@ -50,7 +50,7 @@ for d in [0.5, 0.8]:
     for Wo in [100.0, 200.0]:
         Z = impedance(Wo, d, a1=A, a2=A, N=24)
         C.append(-9 * Z[0, 1].imag / Wo**2)
-    rows.append(('Rigid pair, $\\delta=%g$, $\\Wo\\to\\infty$' % d, 'Potential', m[0, 1], 2 * C[1] - C[0]))
+    rows.append(('Rigid pair, $s=%g$, $\\Wo\\to\\infty$' % d, 'Potential', m[0, 1], 2 * C[1] - C[0]))
 
 say('%-50s %-20s %-22s %-22s %s' % ('case', 'reference', 'ref', 'present', 'rel err'))
 for c, r, ref, z in rows:
@@ -81,7 +81,7 @@ with open('table_validation.tex', 'w') as f:
     f.write('\\bottomrule\n\\end{tabular}\n')
 with open('table_reciprocity.tex', 'w') as f:
     f.write('\\begin{tabular}{cccc}\n\\toprule\n')
-    f.write('$\\Wo$ & $|Z_{12}-Z_{21}|/|Z_{12}|$, jump on $\\bu-U_k\\be_z$ & $|Z_{12}-Z_{21}|/|Z_{12}|$, jump on $\\bu$ & force evaluations\\\\\n\\midrule\n')
+    f.write('$\\Wo$ & $|Z_{12}-Z_{21}|/|Z_{12}|$, jump on $\\bu-v_k\\be_z$ & $|Z_{12}-Z_{21}|/|Z_{12}|$, jump on $\\bu$ & force evaluations\\\\\n\\midrule\n')
     for r in rec:
         f.write('$%g$ & $%s$ & $%s$ & $%s$\\\\\n' % tuple([r[0]] + [('%.1e' % x).replace('e-0', '\\times10^{-').replace('e-', '\\times10^{-') + '}' for x in r[1:]]))
     f.write('\\bottomrule\n\\end{tabular}\n')
