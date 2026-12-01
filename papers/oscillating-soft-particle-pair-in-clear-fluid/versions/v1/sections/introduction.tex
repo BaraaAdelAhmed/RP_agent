@@ -1,0 +1,64 @@
+\section{Introduction}\label{sec:intro}
+% Guide points only: the authors write this section.
+
+\subsection{Soft particles under oscillatory forcing and unsteady Stokes flow}
+\begin{itemize}
+  \item Soft (composite, core--shell) particles: impermeable core coated with a permeable polymer, gel or brush layer;
+    examples: coated colloids, microgels, bacteria with surface appendages, drug carriers; soft-particle
+    electrokinetics reviewed by Ohshima~\cite{ohshima2009theory}.
+  \item Oscillatory driving is the norm in experiments: optical tweezers (review of Neuman and Block~\cite{neuman2004optical}), colloidal-probe atomic force microscopy (Zhang et al.~\cite{zhang2023unsteady}),
+    acoustofluidic manipulation (Novotn\'y et al.~\cite{novotny2021acoustofluidic}), oscillatory microrheology.
+  \item Unsteady Stokes flow: viscous penetration depth $\sqrt{2\nu/\omega}$; force on an oscillating sphere = Stokes
+    drag + history (Basset) + added mass; Womersley number as the control parameter; high-frequency potential limit
+    (Procopio et al.~\cite{procopio2024resistance}); added-mass sign change near a wall (Zhang et
+    al.~\cite{zhang2023unsteady}).
+  \item Flow in the shell: Brinkman equation~\cite{brinkman1949calculation}; porous sphere of Neale et
+    al.~\cite{neale1973creeping}; Happel and Brenner~\cite{happel1983low}; stress jump of Ochoa-Tapia and
+    Whitaker~\cite{ochoatapia1995momentum}; porous--porous jump of Ahmadi et al.~\cite{ahmadi2017boundary}.
+  \item Single oscillating porous particles: Prakash and Raja Sekhar~\cite{prakash2011arbitrary}, Ollila et
+    al.~\cite{ollila2012hydrodynamic} (with lattice-Boltzmann comparison), unsteady rotation of a composite sphere by
+    Miari and Ashmawy~\cite{miari2018unsteady}, oscillatory thermocapillary migration of a porous particle by El Sayed
+    et al.~\cite{elsayed2026oscillatory}, porous sphere oscillating near a Brinkman half-space by Faltas et
+    al.~\cite{faltas2026rectilinear}.
+\end{itemize}
+
+\subsection{Hydrodynamic interaction of oscillating particle pairs}
+\begin{itemize}
+  \item Steady two-sphere problem: Stimson and Jeffery~\cite{stimson1926motion}; two-frame collocation of Gluckman et
+    al.~\cite{gluckman1971new} and Ganatos et al.~\cite{ganatos1980strong}; Stokes force theorem of Payne and
+    Pell~\cite{payne1960stokes}; multiple composite spheres by Chen~\cite{chen1998axisymmetric}.
+  \item Unsteady and oscillating pairs: approximate reflection solutions of Ardekani and
+    Rangel~\cite{ardekani2006unsteady}; rectilinear oscillations of two rigid spheres by Faltas and
+    El-Sapa~\cite{faltas2018rectilinear}; slip spheres by El-Sapa and Alhejaili~\cite{elsapa2022hydrodynamic}; chains of
+    hydrophobic particles in micropolar fluids by Faltas et al.~\cite{faltas2024oscillations}; couple-stress fluid by
+    El-Sapa and Algatheem~\cite{elsapa2025oscillatory}; Brinkman media by Albalawi et al.~\cite{albalawi2023effect}
+    and Algatheem et al.~\cite{algatheem2025interaction}.
+  \item Two soft particles with hydrophobic cores and stress jump in steady creeping flow: Aamer et
+    al.~\cite{aamer2025hydrophobic}, the zero-frequency limit of the present problem.
+\end{itemize}
+
+\subsection{Gap, contributions and organisation}
+\begin{itemize}
+  \item Gap: no solution for oscillating soft particles in interaction; no oscillating pair of permeable particles of
+    any kind; phase lags other than $0$ and $\pi$ not treated; the force on a permeable particle in unsteady flow and
+    the role of the pore-fluid inertia not clarified; the stress jump on moving porous particles written on the absolute
+    velocity.
+  \item Contribution 1: exact solution for two oscillating soft particles (slip cores, unsteady Brinkman shells
+    oscillating with the cores, interfacial stress jump) by potential and vortical multipoles in two frames, cast as a
+    complex impedance matrix from which any amplitude ratio and phase lag follow.
+  \item Contribution 2: the force on the solid phase of a soft particle in closed form (unsteady Stokeslet strength plus
+    the inertia of the flux through the particle, minus the pore-fluid momentum); reciprocity $Z_{12}=Z_{21}$ proved and
+    verified, and shown to require the stress jump on the velocity relative to the moving matrix.
+  \item Contribution 3: closed-form far-field mutual impedance (product of complex dipole strengths); the mutual added
+    mass changes sign at $\Wo_c=\sqrt3$ for distant rigid spheres, at higher $\Wo_c$ for soft particles and at lower values
+    near contact; permeable shells remove the lubrication singularity and weaken the added-mass coupling ninefold near
+    contact; energy is exchanged between the particles through $\Imag Z_{12}$ (optimal phase lag from $0$ to $\pi/2$);
+    hydrophobic cores and the stress jump affect the mutual coupling about twice as much as the self drag, increasingly
+    with frequency.
+  \item Contribution 4: validation against Stokes, Basset, Neale et al., Stimson and Jeffery and potential flow;
+    spectral convergence; benchmark values.
+  \item Organisation: \cref{sec:formulation} configuration and time-harmonic equations; \cref{sec:representation}
+    potential--vortical multipole representation and collocation; \cref{sec:forces} force on the solid phase, reciprocity
+    and the dipole law; \cref{sec:accuracy} accuracy; \cref{sec:results} frequency dependence of the interaction;
+    \cref{sec:conclusion} concluding remarks; two appendices.
+\end{itemize}

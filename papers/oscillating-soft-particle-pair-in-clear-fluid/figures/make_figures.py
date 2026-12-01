@@ -378,6 +378,39 @@ def fig_schematic():
 ALL.update(shell=fig_shell, slipjump=fig_slipjump, energy=fig_energy, map=fig_map, convergence=fig_convergence,
            stream=fig_stream, schematic=fig_schematic)
 
+
+def fig_farfield():
+    d = np.load('data/vs_delta.npz'); f = np.load('data/farfield.npz'); s = d['delta']; Wos = d['Wos']
+    dd = 2.0 / s                                    # centre distance / R_1 (equal particles)
+    fig, ax = plt.subplots(1, 2, figsize=(W_FULL, 2.5))
+    for i, Wo in enumerate(Wos):
+        for nm, mk in [('soft', None), ('solid', None)]:
+            Z = d[nm][i][:, 0, 1]
+            q2 = -1j * Wo**2
+            Zf = -2 * np.pi * q2 * f[nm][i]**2 / dd**3 / (6 * np.pi)
+            ok = s <= (0.99 if nm == 'soft' else 0.975)
+            if nm == 'soft':
+                ax[0].loglog(dd[ok], abs(Z[ok]), color=OI[i], lw=1.3, label=r'$\mathrm{Wo}=%g$' % Wo)
+                ax[0].loglog(dd, abs(Zf), color=OI[i], lw=0.9, ls='--')
+            err = abs(Z - Zf) / abs(Z)
+            gap = (dd - 2) * Wo / np.sqrt(2)           # gap / delta_v
+            ax[1].semilogy(gap[ok], err[ok], color=OI[i], lw=1.3 if nm == 'soft' else 0.8, ls='-' if nm == 'soft' else ':')
+    xx = np.linspace(0, 12, 50)
+    ax[1].semilogy(xx, np.exp(-xx), color='0.4', lw=0.8, ls='--', label=r'$e^{-g/\delta_v}$')
+    ax[1].plot([], [], color='0.3', lw=1.3, ls='-', label='soft')
+    ax[1].plot([], [], color='0.3', lw=0.8, ls=':', label='rigid')
+    ax[1].legend(loc='lower left', fontsize=7)
+    ax[0].set_xlabel(r'$d/R_1$'); ax[0].set_ylabel(r'$|\hat Z_{12}|$')
+    ax[1].set_xlabel(r'$g/\delta_v$'); ax[1].set_ylabel(r'relative error of the dipole law')
+    ax[1].set_xlim(0, 12); ax[1].set_ylim(1e-6, 2)
+    ax[0].legend(loc='lower left')
+    label(ax[0], '(a)', x=0.88); label(ax[1], '(b)', x=0.88)
+    fig.tight_layout(w_pad=1.5)
+    fig.savefig('fig_farfield.pdf'); fig.savefig('render_farfield.png', dpi=150)
+
+
+ALL['farfield'] = fig_farfield
+
 if __name__ == '__main__':
     for n in (sys.argv[1:] or list(ALL)):
         ALL[n]()

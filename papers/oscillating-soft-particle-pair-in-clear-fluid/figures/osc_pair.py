@@ -75,7 +75,7 @@ class Pair:
     """Geometry/material of the pair; solve() for given complex velocities (U1, U2)."""
 
     def __init__(self, Wo, delta, a1=0.5, a2=0.5, b2=1.0, alD1=5.0, alD2=5.0, lam1=0.0, lam2=0.0, xi=0.0,
-                 phi1=None, phi2=None, gamma=0.05, N=24, single=False, jump='relative'):
+                 phi1=None, phi2=None, gamma=0.05, N=24, single=False, jump='relative', finert=1.0):
         self.Wo = Wo
         self.lam = csqrt(-1j * Wo**2)                       # exterior screening parameter
         self.b = [1.0, b2]; self.a = [a1, a2]
@@ -83,7 +83,8 @@ class Pair:
         self.phi = [phi1 if phi1 is not None else 1 / (1 + gamma * alD1),
                     phi2 if phi2 is not None else 1 / (1 + gamma * alD2)]
         self.mu = [1 / p for p in self.phi]
-        self.al = [csqrt(alD1**2 + self.lam**2), csqrt(alD2**2 + self.lam**2)]
+        self.finert = finert   # pore-fluid inertia = finert * rho/eps (model: 1; sensitivity: eps, eps^2)
+        self.al = [csqrt(alD1**2 + finert * self.lam**2), csqrt(alD2**2 + finert * self.lam**2)]
         self.sl = [lam1, lam2]
         self.J = [xi * alD1 / np.sqrt(self.phi[0]), xi * alD2 / np.sqrt(self.phi[1])]
         self.single = single
@@ -208,7 +209,7 @@ class Pair:
         traction on r = b_k minus the rate of change of the pore-fluid momentum in the shell,
         F_s = F_b - mu_k lam^2 int_shell u_z dV,  int_shell u_z dV = flux_b - (4 pi/3) a^3 U_k."""
         Vu = self.flux_b(k) - 4 * np.pi / 3 * self.a[k]**3 * self.U[k]
-        return self.force_theorem(k) - self.mu[k] * self.lam**2 * Vu
+        return self.force_theorem(k) - self.finert * self.mu[k] * self.lam**2 * Vu
 
     def force_quad(self, k, side='ext', nq=200):
         """axial force by quadrature of the traction on r = b_k: exterior field, or shell field + jump term."""

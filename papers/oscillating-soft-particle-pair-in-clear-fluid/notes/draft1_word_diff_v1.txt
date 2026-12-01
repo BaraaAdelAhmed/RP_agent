@@ -1,0 +1,178 @@
+=================== main.tex
+diff --git a/home/user/rp_agent/papers/oscillating-soft-particle-pair-in-clear-fluid/versions/v1/main.tex b/home/user/rp_agent/papers/oscillating-soft-particle-pair-in-clear-fluid/main.tex
+index b04aa2b..7083784 100644
+--- a/home/user/rp_agent/papers/oscillating-soft-particle-pair-in-clear-fluid/versions/v1/main.tex
++++ b/home/user/rp_agent/papers/oscillating-soft-particle-pair-in-clear-fluid/main.tex
+@@ -59,9 +59,11 @@
+%    added-mass coupling of two oscillating soft particles
+% 4. Frequency-dependent hydrodynamic interaction of soft particle pairs: damping, added mass and
+%    phase-lag effects                                              [-[CHOSEN]-]{+[1st-draft title]+}
+{+% 6. Complex-dipole coupling and added-mass reversal of two oscillating soft particles in a viscous+}
+{+%    fluid                                                          [CHOSEN, 2nd draft]+}
+% 5. Oscillating soft particle pairs: hydrodynamic impedance, added mass and phase lag in a
+%    viscous fluid
+% ---------------------------------------------------------------------------------------------
+[-\title{Frequency-dependent hydrodynamic interaction-]{+\title{Complex-dipole coupling and added-mass reversal+} of {+two oscillating+} soft [-particle pairs: damping, added mass and phase-lag effects}-]{+particles in a viscous fluid}+}
+\author[1]{M. El Sayed}
+\author[2]{A. S. Aamer}
+
+=================== references.bib
+diff --git a/home/user/rp_agent/papers/oscillating-soft-particle-pair-in-clear-fluid/versions/v1/references.bib b/home/user/rp_agent/papers/oscillating-soft-particle-pair-in-clear-fluid/references.bib
+index c0c9d77..1c6d8d4 100644
+--- a/home/user/rp_agent/papers/oscillating-soft-particle-pair-in-clear-fluid/versions/v1/references.bib
++++ b/home/user/rp_agent/papers/oscillating-soft-particle-pair-in-clear-fluid/references.bib
+@@ -428,2 +428,46 @@
+  month = Feb
+}
+
+{+@article{box2018interaction,+}
+{+  title = {The interaction between rotationally oscillating spheres and solid boundaries in a Stokes flow},+}
+{+  volume = {849},+}
+{+  ISSN = {1469-7645},+}
+{+  url = {http://dx.doi.org/10.1017/jfm.2018.354},+}
+{+  DOI = {10.1017/jfm.2018.354},+}
+{+  journal = {Journal of Fluid Mechanics},+}
+{+  publisher = {Cambridge University Press (CUP)},+}
+{+  author = {Box, F. and Singh, K. and Mullin, T.},+}
+{+  year = {2018},+}
+{+  month = June,+}
+{+  pages = {834--859}+}
+{+}+}
+
+{+@article{white2002agarose,+}
+{+  title = {Agarose-Dextran Gels as Synthetic Analogs of Glomerular Basement Membrane: Water Permeability},+}
+{+  volume = {82},+}
+{+  ISSN = {0006-3495},+}
+{+  url = {http://dx.doi.org/10.1016/s0006-3495(02)75555-0},+}
+{+  DOI = {10.1016/s0006-3495(02)75555-0},+}
+{+  number = {4},+}
+{+  journal = {Biophysical Journal},+}
+{+  publisher = {Elsevier BV},+}
+{+  author = {White, Jeffrey A. and Deen, William M.},+}
+{+  year = {2002},+}
+{+  month = Apr,+}
+{+  pages = {2081--2089}+}
+{+}+}
+
+{+@article{mattern2008darcy,+}
+{+  title = {Darcy Permeability of Agarose-Glycosaminoglycan Gels Analyzed Using Fiber-Mixture and Donnan Models},+}
+{+  volume = {95},+}
+{+  ISSN = {0006-3495},+}
+{+  url = {http://dx.doi.org/10.1529/biophysj.107.127316},+}
+{+  DOI = {10.1529/biophysj.107.127316},+}
+{+  number = {2},+}
+{+  journal = {Biophysical Journal},+}
+{+  publisher = {Elsevier BV},+}
+{+  author = {Mattern, Kristin J. and Nakornchai, Chalida and Deen, William M.},+}
+{+  year = {2008},+}
+{+  month = July,+}
+{+  pages = {648--656}+}
+{+}+}
+
+=================== sections/abstract.tex
+diff --git a/home/user/rp_agent/papers/oscillating-soft-particle-pair-in-clear-fluid/versions/v1/sections/abstract.tex b/home/user/rp_agent/papers/oscillating-soft-particle-pair-in-clear-fluid/sections/abstract.tex
+index b03da06..4b0f97b 100644
+--- a/home/user/rp_agent/papers/oscillating-soft-particle-pair-in-clear-fluid/versions/v1/sections/abstract.tex
++++ b/home/user/rp_agent/papers/oscillating-soft-particle-pair-in-clear-fluid/sections/abstract.tex
+@@ -13,5 +13,6 @@ Guide points for the abstract:
+    impedance matrix for any amplitude ratio and phase lag.
+  \item Key results: far-field mutual impedance in closed form, $Z_{12}=2\pi\ii\omega\rho\,\mathcal{D}_1\mathcal{D}_2/d^3$
+    (product of {+the+} complex dipole [-strengths), so that-]{+strengths of the isolated particles), accurate to $1\%$ beyond about four penetration+}
+{+    depths, the coupling changing from the Stokeslet decay $d^{-1}$ to $d^{-3}$ at $d\sim\delta_v$; consequently+} the mutual added mass changes sign at $\Wo_c=\sqrt3$ for distant rigid
+    spheres and at a shell-dependent value for soft ones ($2.18$ for $\hat\chi=10$), falling to $0.9$--$1.6$ near contact;
+    permeable shells remove the lubrication singularity at all frequencies and weaken the high-frequency added-mass
+
+=================== sections/conclusion.tex
+diff --git a/home/user/rp_agent/papers/oscillating-soft-particle-pair-in-clear-fluid/versions/v1/sections/conclusion.tex b/home/user/rp_agent/papers/oscillating-soft-particle-pair-in-clear-fluid/sections/conclusion.tex
+index 92aa60d..89e84d4 100644
+--- a/home/user/rp_agent/papers/oscillating-soft-particle-pair-in-clear-fluid/versions/v1/sections/conclusion.tex
++++ b/home/user/rp_agent/papers/oscillating-soft-particle-pair-in-clear-fluid/sections/conclusion.tex
+@@ -9,4 +9,8 @@
+    sphere $-$ pore-fluid momentum (\cref{eq:force_closed}); reciprocity $Z_{12}=Z_{21}$ holds only with the stress jump
+    written on the velocity relative to the moving matrix (absolute form: violations of several per cent).
+  {+\item Strongest result: the complex-dipole law $Z_{12}=2\pi\ii\omega\rho\,\mathcal{D}_1\mathcal{D}_2/d^3$, exact beyond a few+}
+{+    penetration depths (error $\propto e^{-g/\delta_v}$, below $1\%$ for $g>4\delta_v$), turns single-particle dipole+}
+{+    strengths into the pair interaction and gives $\Wo_c=\sqrt3$ for rigid spheres; the coupling changes from $d^{-1}$ to+}
+{+    $d^{-3}$ at $d\sim\delta_v$.+}
+  \item Key quantitative takeaways: mutual damping screened by the penetration depth (at $s=0.5$ it falls tenfold
+    from $\Wo=0.3$ to $6$); no lubrication singularity for soft pairs at any frequency; mutual added mass changes sign
+@@ -16,5 +20,6 @@
+  \item Slip and jump: slip reduces the mutual coupling about twice as much as the self drag and more at higher
+    frequency (up to $55\%$); stress jump $\pm(7$--$18)\%$ on the mutual damping.
+  \item Limitations: $\Gamma_k\ll1$; ambiguity of the volume-averaged pore-fluid [-inertia;-]{+inertia (high-frequency $C_{12}$ of soft+}
+{+    pairs uncertain by up to $26\%$, signs and trends unaffected);+} $\beta$ not universal; frozen
+    geometry (small amplitude).
+  \item Future work: transverse (broadside) oscillations and rotation; pore-resolved or lattice-Boltzmann tests in the
+
+=================== sections/formulation.tex
+diff --git a/home/user/rp_agent/papers/oscillating-soft-particle-pair-in-clear-fluid/versions/v1/sections/formulation.tex b/home/user/rp_agent/papers/oscillating-soft-particle-pair-in-clear-fluid/sections/formulation.tex
+index 5203980..f1836ae 100644
+--- a/home/user/rp_agent/papers/oscillating-soft-particle-pair-in-clear-fluid/versions/v1/sections/formulation.tex
++++ b/home/user/rp_agent/papers/oscillating-soft-particle-pair-in-clear-fluid/sections/formulation.tex
+@@ -220,5 +220,7 @@ microscopy (AFM) spans $\Wo\approx0.4$--$24$, the range in which Zhang et al.~\c
+of sign of the wall-induced added mass; and acoustofluidic devices~\cite{novotny2021acoustofluidic} reach several tens.
+Dense polyelectrolyte layers have softness lengths of about a nanometre~\cite{ohshima2009theory}, so that $\hat\chi_k$ is
+several hundred and $\Gamma_k$ is negligible, whereas swollen gel [-coronas-]{+coronas, with mesh sizes comparable with those of agarose gels, whose Darcy permeabilities are of+}
+{+order $10^2$--$10^3\,\mathrm{nm}^2$ according to White and Deen~\cite{white2002agarose} and Mattern et+}
+{+al.~\cite{mattern2008darcy},+} have $\hat\chi_k=10$--$100$, for which
+\cref{eq:gamma} restricts the model to $\Wo\lesssim\hat\chi_k$. Slip lengths of $1$--$100\,\mathrm{nm}$ on micrometre cores
+give $\Lambda_k\approx10^{-3}$--$10^{-1}$, and we take $|\beta|\le0.3$.
+
+=================== sections/introduction.tex
+diff --git a/home/user/rp_agent/papers/oscillating-soft-particle-pair-in-clear-fluid/versions/v1/sections/introduction.tex b/home/user/rp_agent/papers/oscillating-soft-particle-pair-in-clear-fluid/sections/introduction.tex
+index 31a462e..f6dc178 100644
+--- a/home/user/rp_agent/papers/oscillating-soft-particle-pair-in-clear-fluid/versions/v1/sections/introduction.tex
++++ b/home/user/rp_agent/papers/oscillating-soft-particle-pair-in-clear-fluid/sections/introduction.tex
+@@ -50,5 +50,6 @@
+    the inertia of the flux through the particle, minus the pore-fluid momentum); reciprocity $Z_{12}=Z_{21}$ proved and
+    verified, and shown to require the stress jump on the velocity relative to the moving matrix.
+  \item Contribution 3: closed-form far-field mutual impedance (product of complex dipole [-strengths);-]{+strengths), accurate beyond a+}
+{+    few penetration depths, with a change of the coupling from $d^{-1}$ to $d^{-3}$ at $d\sim\delta_v$;+} the mutual added
+    mass changes sign at $\Wo_c=\sqrt3$ for distant rigid spheres, at higher $\Wo_c$ for soft particles and at lower values
+    near contact; permeable shells remove the lubrication singularity and weaken the added-mass coupling ninefold near
+
+=================== sections/results.tex
+diff --git a/home/user/rp_agent/papers/oscillating-soft-particle-pair-in-clear-fluid/versions/v1/sections/results.tex b/home/user/rp_agent/papers/oscillating-soft-particle-pair-in-clear-fluid/sections/results.tex
+index 2218cdc..ffc56bc 100644
+--- a/home/user/rp_agent/papers/oscillating-soft-particle-pair-in-clear-fluid/versions/v1/sections/results.tex
++++ b/home/user/rp_agent/papers/oscillating-soft-particle-pair-in-clear-fluid/sections/results.tex
+@@ -95,4 +95,22 @@ of thickness $\chi_1^{-1}=0.1R_1$, and part is driven through the shell by the o
+potential dipoles that couple the particles, whose product sets the mutual added mass by \cref{eq:farfield}.}
+
+{+How the coupling decays with distance is tested against the dipole law \cref{eq:farfield} in \cref{fig:farfield}.+}
+{+\finding{At low frequency the exact mutual impedance falls off like $d^{-1}$, the Stokeslet decay of steady flow, out to+}
+{+a few penetration depths ($d\approx20R_1$ for $\Wo=0.3$), and only beyond them like $d^{-3}$, so the vorticity carries a long-range viscous coupling over+}
+{+the distance $\delta_v$, beyond which only the potential dipole remains.} The relative error of \cref{eq:farfield},+}
+{+\cref{fig:farfield}(b), decays like $e^{-g/\delta_v}$, as the screening of the vortical modes predicts, for soft and rigid+}
+{+pairs alike, until higher multipoles, which decay algebraically, set a floor of $10^{-4}$--$10^{-3}$; the dipole law is accurate to+}
+{+$1\%$ once the gap exceeds about four penetration depths at $\Wo\ge3$.+}
+
+{+\begin{figure}[t]+}
+{+  \centering+}
+{+  \includegraphics[width=\textwidth]{fig_farfield.pdf}+}
+{+  \caption{Far-field dipole law against the full solution. (a) $|\hat Z_{12}|$ of the soft pair (base case) against the+}
+{+  centre distance $d/R_1$ for $\Wo=0.3$, $1$, $3$, $6$ (solid: full solution; dashed: \cref{eq:farfield} with the dipole+}
+{+  strengths of the isolated particles). (b) Relative error of \cref{eq:farfield} against the gap measured in penetration+}
+{+  depths, $g/\delta_v$, for soft (solid) and rigid (dotted) pairs; the dashed line is $e^{-g/\delta_v}$.}+}
+{+  \label{fig:farfield}+}
+{+\end{figure}+}
+
+The frequency dependence at fixed separation (\cref{fig:wo}) shows the transition directly. The mutual damping first
+decreases with $\Wo$, as the viscous coupling is screened, and then increases, because the shear stress in the Stokes
+@@ -132,5 +150,7 @@ coupling weakens relative to the self impedance, and the minimum moves away from
+power, \cref{fig:energy}(b), is close to zero in quasi-steady flow and tends to $\pi/2$ for rigid spheres at high $\Wo$. There
+the mutual impedance is dominated by the negative mutual added mass, $Z_{12}\approx\ii\omega|m_{12}|$, and a particle that
+lags its neighbour by a quarter period receives work from the neighbour's pressure [-field.} \TODO{supporting reference-]{+field, the oscillatory counterpart of+}
+{+the way a driven sphere sets a free neighbour in motion, observed by Box et al.~\cite{box2018interaction}+} for [-reactive energy transfer between coupled oscillators}-]{+rotational+}
+{+oscillations.}+} For the soft pair $\Theta^\star$ stays below $0.1\pi$ in the valid range, because the
+inertial coupling is weak.
+
+@@ -237,5 +257,8 @@ al.~\cite{ollila2012hydrodynamic}. The volume-averaged inertia $(\rho/\varepsilo
+the mass $\rho V_k/\varepsilon_k$ instead of $\rho\varepsilon_kV_k$, where $V_k$ is the shell volume, an ambiguity of the
+averaged equations that changes the locked-shell added mass by $2(1-\varepsilon_k^2)(1-c_k^3/R_k^3)/\varepsilon_k$, that is by
+$0.37$ in the base [-case, but leaves-]{+case. Replacing the coefficient $\rho/\varepsilon_k$ by $\rho\varepsilon_k$ in the computation changes+} the
+mutual [-impedance unaffected to leading order.-]{+damping by less than $2\%$ and the mutual added mass by $3\%$ at $\Wo=1$, $13\%$ at $\Wo=3$ and $26\%$ at $\Wo=6$+}
+{+($s=0.8$), without changing its sign or the ninefold contrast with rigid spheres; the qualitative conclusions are+}
+{+therefore independent of this choice, but the high-frequency values of $C_{12}$ for soft particles carry this uncertainty.+} The stress-jump coefficient is not
+universal and is treated as a parameter of order $0.3$. The geometry is frozen, which requires amplitudes small compared
+with the gap.

@@ -207,3 +207,21 @@ def d_stream():
 
 
 ALL['stream'] = d_stream
+
+
+def d_farfield():
+    """isolated dipole strengths D(Wo) for the far-field law, Eq. (farfield), for the base soft and rigid particles."""
+    from osc_pair import Pair
+    out = {}
+    for nm, kw in [('soft', BASE), ('solid', SOLID)]:
+        Ds = []
+        for Wo in [0.3, 1, 3, 6]:
+            P = Pair(Wo, 0.5, single=True, N=4, **{k: v for k, v in kw.items() if k.endswith('1')})
+            P.solve([1.0, 0.0])
+            Ds.append(P.x[P.idx(0, 4, 2)] * 1.0)   # dipole coefficient of r^{-1} G_2 (R_1 = 1)
+        out[nm] = np.array(Ds)
+    out['Wos'] = np.array([0.3, 1, 3, 6])
+    np.savez('data/farfield.npz', **out)
+
+
+ALL['farfield'] = d_farfield

@@ -94,6 +94,24 @@ the model. A permeable particle displaces less fluid: part of it passes through 
 of thickness $\chi_1^{-1}=0.1R_1$, and part is driven through the shell by the oscillating pressure. Both weaken the
 potential dipoles that couple the particles, whose product sets the mutual added mass by \cref{eq:farfield}.}
 
+How the coupling decays with distance is tested against the dipole law \cref{eq:farfield} in \cref{fig:farfield}.
+\finding{At low frequency the exact mutual impedance falls off like $d^{-1}$, the Stokeslet decay of steady flow, out to
+a few penetration depths ($d\approx20R_1$ for $\Wo=0.3$), and only beyond them like $d^{-3}$, so the vorticity carries a long-range viscous coupling over
+the distance $\delta_v$, beyond which only the potential dipole remains.} The relative error of \cref{eq:farfield},
+\cref{fig:farfield}(b), decays like $e^{-g/\delta_v}$, as the screening of the vortical modes predicts, for soft and rigid
+pairs alike, until higher multipoles, which decay algebraically, set a floor of $10^{-4}$--$10^{-3}$; the dipole law is accurate to
+$1\%$ once the gap exceeds about four penetration depths at $\Wo\ge3$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_farfield.pdf}
+  \caption{Far-field dipole law against the full solution. (a) $|\hat Z_{12}|$ of the soft pair (base case) against the
+  centre distance $d/R_1$ for $\Wo=0.3$, $1$, $3$, $6$ (solid: full solution; dashed: \cref{eq:farfield} with the dipole
+  strengths of the isolated particles). (b) Relative error of \cref{eq:farfield} against the gap measured in penetration
+  depths, $g/\delta_v$, for soft (solid) and rigid (dotted) pairs; the dashed line is $e^{-g/\delta_v}$.}
+  \label{fig:farfield}
+\end{figure}
+
 The frequency dependence at fixed separation (\cref{fig:wo}) shows the transition directly. The mutual damping first
 decreases with $\Wo$, as the viscous coupling is screened, and then increases, because the shear stress in the Stokes
 layers grows like $\Wo$ and the neighbour's flow modifies it; the minimum lies at $\Wo\approx2.1$--$2.3$ for every
@@ -131,7 +149,9 @@ and $6.7$ for the rigid pair, with the minimum near in-phase motion; as $\Wo$ gr
 coupling weakens relative to the self impedance, and the minimum moves away from $\Theta=0$. \finding{The phase lag of least
 power, \cref{fig:energy}(b), is close to zero in quasi-steady flow and tends to $\pi/2$ for rigid spheres at high $\Wo$. There
 the mutual impedance is dominated by the negative mutual added mass, $Z_{12}\approx\ii\omega|m_{12}|$, and a particle that
-lags its neighbour by a quarter period receives work from the neighbour's pressure field.} \TODO{supporting reference for reactive energy transfer between coupled oscillators} For the soft pair $\Theta^\star$ stays below $0.1\pi$ in the valid range, because the
+lags its neighbour by a quarter period receives work from the neighbour's pressure field, the oscillatory counterpart of
+the way a driven sphere sets a free neighbour in motion, observed by Box et al.~\cite{box2018interaction} for rotational
+oscillations.} For the soft pair $\Theta^\star$ stays below $0.1\pi$ in the valid range, because the
 inertial coupling is weak.
 
 \begin{figure}[t]
@@ -236,6 +256,9 @@ only, to be tested against pore-resolved simulations such as the lattice-Boltzma
 al.~\cite{ollila2012hydrodynamic}. The volume-averaged inertia $(\rho/\varepsilon_k)\bu^{(k)}$ attributes to the pore fluid
 the mass $\rho V_k/\varepsilon_k$ instead of $\rho\varepsilon_kV_k$, where $V_k$ is the shell volume, an ambiguity of the
 averaged equations that changes the locked-shell added mass by $2(1-\varepsilon_k^2)(1-c_k^3/R_k^3)/\varepsilon_k$, that is by
-$0.37$ in the base case, but leaves the mutual impedance unaffected to leading order. The stress-jump coefficient is not
+$0.37$ in the base case. Replacing the coefficient $\rho/\varepsilon_k$ by $\rho\varepsilon_k$ in the computation changes the
+mutual damping by less than $2\%$ and the mutual added mass by $3\%$ at $\Wo=1$, $13\%$ at $\Wo=3$ and $26\%$ at $\Wo=6$
+($s=0.8$), without changing its sign or the ninefold contrast with rigid spheres; the qualitative conclusions are
+therefore independent of this choice, but the high-frequency values of $C_{12}$ for soft particles carry this uncertainty. The stress-jump coefficient is not
 universal and is treated as a parameter of order $0.3$. The geometry is frozen, which requires amplitudes small compared
 with the gap.
