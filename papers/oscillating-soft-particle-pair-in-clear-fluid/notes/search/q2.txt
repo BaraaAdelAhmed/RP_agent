@@ -1,0 +1,51 @@
+Query: oscillating composite soft particles viscous fluid hydrodynamic interaction — 12 results
+
+[1] On methodology and application of smoothed particle hydrodynamics in fluid, solid and biomechanics (2023)
+    Fei Xu, Jiayi Wang, Yang Yang, Lu Wang et al. | Acta Mechanica Sinica | id: 10.1007/s10409-022-22185-x | cited by: 79
+    Abstract: (not available)
+
+[2] Hard and soft colloids at fluid interfaces: Adsorption, interactions, assembly & rheology (2014)
+    Omkar Suresh Deshmukh, Dirk van den Ende, Martien A. Cohen Stuart, Frieder G. Mugele et al. | Advances in Colloid and Interface Science | id: 10.1016/j.cis.2014.09.003 | cited by: 274
+    Abstract: (not available)
+
+[3] Colloidal hydrodynamic interactions in viscoelastic fluids (2025)
+    Dae Yeon Kim, Sachit G. Nagella, S. K. Malik, Nayeon Park et al. | Soft Matter | id: 10.1039/d5sm00874c | cited by: 2
+    Abstract: The motion of suspended colloidal particles generates fluid disturbances in the surrounding medium that set up interparticle interactions. While such colloidal hydrodynamic interactions (HIs) have been extensively studied in viscous Newtonian media, comprehensive understanding of HIs in viscoelastic fluids is lacking. We develop a framework to quantify HIs in viscoelastic fluids with exquisite spatiotemporal precision by trapping colloids and inducing translation-rotation hydrodynamic coupling. Using solutions of wormlike micelles (WLMs) as a case study, we discover that HIs are strongly time-dependent and depend on the structural memory generated in the viscoelastic fluid, in contrast to "instantaneous" HIs in viscous Newtonian fluids. We directly measure "time-dependent" HIs between a stationary probe and a driven particle during transient start-up, developing on the WLM relaxation tim ...
+
+[4] A data-driven smoothed particle hydrodynamics method for fluids (2021)
+    Jinshuai Bai, Ying Long Zhou, Charith Rathnayaka, Haifei Zhan et al. | Engineering Analysis with Boundary Elements | id: 10.1016/j.enganabound.2021.06.029 | cited by: 20
+    Abstract: (not available)
+
+[5] THE HYDRODYNAMIC COEFFICIENTS FOR OSCILLATING 2D RECTANGULAR BOX USING WEAKLY COMPRESSIBLE SMOOTHED PARTICLE HYDRODYNAMICS (WCSPH) METHOD (2018)
+    Muhammad Zahir Ramli | IIUM Engineering Journal | id: 10.31436/iiumej.v19i2.889 | cited by: 1
+    Abstract: An implementation of the weakly compressible smoothed particle hydrodynamics (WCSPH) method is demonstrated to determine the hydrodynamics coefficients through radiation problem of an oscillating 2D rectangular box. Three possible modes of motion namely swaying, heaving, and rolling are carried out to establish the influence of oscillating motions in predicting the added mass and damping. Both solid boundary and fluid flow are modelled by WCSPH and validated by the potential flow and experimental results. Discrepancies observed at lower frequencies are further investigated using different particle resolutions, different time steps, and extending the domain with longer runtime to demonstrate the performance of WCSPH. Finally, flow separation and vortices are discussed and compared with experimental results. ABSTRAK: Bagi fenomena yang melibatkan radiasi dalam air, segiempat kotak 2D diosi ...
+
+[6] A data-driven smoothed particle hydrodynamics method for fluids (2021)
+    Jinshuai Bai | Queensland University of Technology | id: 10.5204/thesis.eprints.211354 | cited by: 0
+    Abstract: This thesis proposed a novel Data-Driven Smoothed Particle Hydrodynamics (DDSPH) method that, instead of applying the empirical rheological models, utilizes discrete experimental datasets to close the Navier-Stokes equations for hydrodynamic modelling. Besides, the chained hashing algorithm is applied to improve the efficiency of the data retrieval and the robustness of the method with respect to the noisy data is achieved via adding a variable that qualifies the relevance of data points to the clusters. The proposed DDSPH method introduces a new avenue for hydrodynamic modelling and has great potential for modelling complex fluids with highly nonlinear rheological relationships.
+
+[7] Soft microgel particles at fluid interfaces (2014)
+    Omkar Suresh Deshmukh |  | id: 10.3990/1.9789036538305 | cited by: 0
+    Abstract: We investigate the use of soft microgel particles based on a thermosensitive polymer, poly-N-isopropylacrylamide (PNIPAM) to stabilize a fluid interface. We also study the effect of temperature on the adsorption kinetics and the interfacial behaviour of these particles on air-water and oil-water interfaces. To begin with we study the adsorption dynamics of microgel particles at an air- water interface. We experimentally establish the relation between the surface pressure and surface concentration (an EOS) using compression isotherms of spread monolayers of microgel particles. The isotherms detect measurable surface pressures at inter- particle distances that are much greater than the particle diameter. This suggests that the particles are strongly deformed. We establish separate EOS for various temperatures. These experimental EOS have been used to study the adsorption kinetics of microg ...
+
+[8] Linear and nonlinear active microrheology of viscous, viscoelastic, and elastic media: A fluid particle dynamics approach (2026)
+    Muhammed Muhsin Abdul Azeez, Henning Reinken, Andreas M. Menzel | arXiv | id: 10.48550/arxiv.2609.26431 | cited by: 0
+    Abstract: Active microrheology is an effective tool to determine the rheological properties of viscous, viscoelastic, or elastic materials on microscopic length scales. The positional response of an embedded probe particle to an externally applied oscillating driving force allows to indirectly characterize the properties of the surrounding media. We aim to explore the linear and nonlinear response of probe particles in a microrheological setup of planar geometry. For this purpose, we extend the computational method of fluid particle dynamics from viscous fluid-like to viscoelastic and elastic media, including nonlinear regimes. We consider a system confined by solid walls. In this case, we validate the approach by quantifying the linear response in terms of a Jeffreys model. Increasing the amplitude of the driving force, we observe distinct nonlinear effects. They include distorted stress-strain c ...
+
+[9] Computational fluid–structure interaction in biology and soft robots: A review (2024)
+    Ratnadeep Pramanik, Roel W. C. P. Verstappen, Patrick R. Onck | Physics of Fluids | id: 10.1063/5.0226743 | cited by: 46
+    Abstract: The omnipresence of fluid–structure interaction (FSI) in biological systems is indisputable—from the vibration of leaves to the locomotion of fish, to the flying of birds, and to the cardiovascular biomechanics; FSI is indeed ubiquitous. Even in stimuli-responsive soft robots that typically operate inside a fluid medium, these physical interactions are prevalent. Therefore, it becomes mandatory to have a thorough understanding of their fully coupled physics involving strong two-way interaction between the solid and fluid domains. Although state-of-the-art computational frameworks and robust numerical techniques have been developed to study their complex physical mechanisms and associated nonlinearities involving multiple spatiotemporal scales, we believe that a timely review of the current development, emerging techniques, and future challenges in computational FSI would further stimulat ...
+
+[10] Hydrodynamic coupling of arrays in fluids (2020)
+    Arun Kumar Manickavasagam | UC Research Repository  (University of Canterbury) | id: 10.26021/1121 | cited by: 5
+    Abstract: Broadband, multi-functional and parallel-processing devices are often built on coupled oscillators or arrays of resonators. Different length scales and applications determine the dominating coupling mechanism of the device. In this work we investigate the effects of fluid-coupling between members of a one-dimensional array in an unbounded and a bounded fluid domain. Our analysis is based on the Navier-Stokes equation for incompressible flow which is solved using a boundary integral technique resulting in the hydrodynamic coupling matrix through which added mass and hydrodynamic dissipation effects are inferred. We also study the influence of non-neighbouring members in view of trying to distinguish between local and global (array) effects. Results clearly suggest that the fluid-coupling is mutually dependent on both gaps between the beams and their respective heights from the surface. Al ...
+
+[11] A numerical method to determine the displacement spectrum of micro-plates in viscous fluids (2021)
+    Andre Loch Gesing, Daniel Platz, U. Schmid | Computers & Structures | id: 10.1016/j.compstruc.2021.106716 | cited by: 15
+    Abstract: In this paper, we present a semi-numerical method for determining the dynamics of micro-resonators with finite width immersed in incompressible viscous fluids. The micro-resonator is modeled using Kirchhoff plate theory, and the hydrodynamic force acting on the plate is determined from a boundary integral formulation of the Stokes equations. The resulting equation of motion is solved with a continuous/discontinuous finite element method in which an interior penalty term imposes C1-continuity to the plate’s deflection. Numerical investigations show the method to be convergent with an exponent of the convergence rate equals 2. Examples demonstrate that the proposed method overcomes the limitations of existing semi-analytic methods, only applicable to beam geometries, considering arbitrary plate modes in the structure’s dynamics and their effects on the fluid flow. Different resonator geome ...
+
+[12] Particle laden fluid interfaces: Dynamics and interfacial rheology (2013)
+    Alma J. Mendoza, Eduardo Guzmán, Fernando Martínez‐Pedrero, Hernán A. Ritacco et al. | Advances in Colloid and Interface Science | id: 10.1016/j.cis.2013.10.010 | cited by: 221
+    Abstract: (not available)
+
+Notes: semantic_scholar: unavailable (HTTP Error 429: )
