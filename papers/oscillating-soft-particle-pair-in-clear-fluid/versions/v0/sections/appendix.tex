@@ -1,0 +1,184 @@
+\section{Special functions}\label{app:identities}
+The Gegenbauer polynomials of degree $-1/2$ are related to the Legendre polynomials by
+\begin{equation}
+  G_n(\zeta)=\frac{P_{n-2}(\zeta)-P_n(\zeta)}{2n-1},\qquad \frac{\dd G_n}{\dd\zeta}=-P_{n-1}(\zeta),\qquad n\ge2,
+  \label{eq:gegenbauer}
+\end{equation}
+so that $G_2(\zeta)=\tfrac12(1-\zeta^2)$, and they satisfy $(1-\zeta^2)G_n''+n(n-1)G_n=0$, which is what makes
+$r^n G_n$, $r^{1-n}G_n$ and $\sqrt r\,Z_{n-1/2}(\gamma r)G_n$ ($Z=I,K$) solutions of $E^2\psi=0$ and
+$(E^2-\gamma^2)\psi=0$. The orthogonality relations used in the force integrals are
+\begin{equation}
+  \int_{-1}^{1}P_{n-1}(\zeta)P_1(\zeta)\,\dd\zeta=\frac23\delta_{n2},\qquad
+  \int_{-1}^{1}G_n(\zeta)\,\dd\zeta=\frac23\delta_{n2},
+  \label{eq:orthogonality}
+\end{equation}
+where $\delta_{n2}$ is the Kronecker delta. The radial derivatives of the Bessel modes follow from the recurrences of
+$I_\nu$ and $K_\nu$:
+\begin{equation}
+  \begin{aligned}
+  \frac{\dd}{\dd r}\left[\sqrt r\,K_{n-\frac12}(\gamma r)\right]&=\frac{nK_{n-\frac12}(\gamma r)-\gamma rK_{n+\frac12}(\gamma r)}{\sqrt r},\\
+  \frac{\dd}{\dd r}\left[\sqrt r\,I_{n-\frac12}(\gamma r)\right]&=\frac{nI_{n-\frac12}(\gamma r)+\gamma rI_{n+\frac12}(\gamma r)}{\sqrt r},
+  \end{aligned}
+  \label{eq:bessel_deriv}
+\end{equation}
+and both radial functions $f$ satisfy $f''=[n(n-1)/r^2+\gamma^2]f$. For half-integer order and any complex $z$ with
+$\Real z>0$,
+\begin{equation}
+  \begin{aligned}
+  K_{n+\frac12}(z)&=\sqrt{\frac{\pi}{2z}}\,e^{-z}\sum_{m=0}^{n}\frac{(n+m)!}{m!\,(n-m)!\,(2z)^m},\\
+  I_{\frac12}(z)&=\sqrt{\frac{2}{\pi z}}\sinh z,\qquad I_{\frac32}(z)=\sqrt{\frac{2}{\pi z}}\left(\cosh z-\frac{\sinh z}{z}\right),
+  \end{aligned}
+  \label{eq:halfinteger}
+\end{equation}
+with the higher orders of $I$ obtained from $I_{\nu-1}-I_{\nu+1}=(2\nu/z)I_\nu$. In the computations the functions are
+evaluated in exponentially scaled form; for complex arguments the scaling of $K_\nu$ is $e^{z}$ but that of $I_\nu$ is
+$e^{-|\Real z|}$, a distinction that must be respected when the radial functions are normalised. The square roots in
+\cref{eq:screening} are taken on the branch with positive real part, so that $\kappa b_1=e^{-\ii\pi/4}\Wo$ and
+$K_{n-1/2}(\kappa r)$ decays at infinity.
+
+\section{Mode fields, rotation and the collocation conditions}\label{app:modes}
+For one mode $\psi=f(r)G_n(\zeta)$ in a region of viscosity $\mu_i$ and screening parameter $\gamma$ ($\gamma=\gamma_k$
+in shell $k$, $\gamma=\kappa$ and $\mu_i=\mu$ in the fluid), \cref{eq:stresses,eq:mode_velocity} give
+\begin{align}
+  \tau_{rr}&=-\hat p\,P_{n-1}(\zeta)-2\mu_i\left(\frac{f'}{r^2}-\frac{2f}{r^3}\right)P_{n-1}(\zeta),\label{eq:mode_trr}\\
+  \tau_{r\theta}&=\frac{\mu_iG_n(\zeta)}{r\sin\theta}\left(f''-\frac{2f'}{r}+\frac{n(n-1)f}{r^2}\right),\label{eq:mode_trt}\\
+  \tau_{\theta\theta}&=-\hat p\,P_{n-1}(\zeta)+\frac{2\mu_i}{r^2}\left[f'\left(P_{n-1}(\zeta)-\frac{\zeta G_n(\zeta)}{1-\zeta^2}\right)-\frac{f}{r}P_{n-1}(\zeta)\right],\label{eq:mode_ttt}
+\end{align}
+with the pressure amplitude $\hat p=\mu_i\gamma^2r^{n-1}/(n-1)$ for $f=r^n$, $\hat p=-\mu_i\gamma^2r^{-n}/n$ for
+$f=r^{1-n}$ and $\hat p=0$ for the Bessel modes. In a shell the pressure also contains the matrix term and the constant
+of \cref{eq:p_shell}, which add $-\mu_k\alpha_k^2U_kr\cos\theta-c_k$ to $\tau_{krr}$ and to $\tau_{k\theta\theta}$.
+
+A point of the surface $r_k=b_k$ has, in the frame of the neighbour $j$, the coordinates $(r_j,\theta_j)$ given by
+\cref{eq:frames}. With $\epsilon=\theta_k-\theta_j$, $c=\cos\epsilon$ and $s=\sin\epsilon$, the neighbour's velocity and
+stress are rotated into the local frame by
+\begin{equation}
+  \begin{aligned}
+  u_r^{(k)}&=c\,u_r^{(j)}+s\,u_\theta^{(j)}, & u_\theta^{(k)}&=-s\,u_r^{(j)}+c\,u_\theta^{(j)},\\
+  \tau_{rr}^{(k)}&=c^2\tau_{rr}^{(j)}+2cs\,\tau_{r\theta}^{(j)}+s^2\tau_{\theta\theta}^{(j)}, &
+  \tau_{r\theta}^{(k)}&=cs\left(\tau_{\theta\theta}^{(j)}-\tau_{rr}^{(j)}\right)+(c^2-s^2)\tau_{r\theta}^{(j)},
+  \end{aligned}
+  \label{eq:rotation}
+\end{equation}
+which is the transformation of a vector and of a symmetric tensor between two orthonormal bases in the meridian plane
+rotated by $\epsilon$.
+
+With these fields, the conditions imposed at each collocation angle $\theta_m$ on particle $k$ are, at $r_k=a_k$,
+\begin{equation}
+  u_{kr}=U_k\cos\theta_m,\qquad u_{k\theta}-\frac{\lambda_ka_k}{\mu_k}\tau_{kr\theta}=-U_k\sin\theta_m,
+  \label{eq:coll_core}
+\end{equation}
+which is \cref{eq:bc_core} with $1/\beta_k=\lambda_ka_k/\mu_k$, and at $r_k=b_k$
+\begin{equation}
+  \begin{aligned}
+  &u_{kr}-u_{3r}=0,\qquad u_{k\theta}-u_{3\theta}=0,\qquad
+  \tau^{\star}_{krr}-c_k-\tau_{3rr}=\mu_k\alpha_k^2U_kb_k\cos\theta_m,\\
+  &\tau_{kr\theta}-\tau_{3r\theta}-\frac{\mu\xi}{\sqrt{K_k}}u_{k\theta}=\frac{\mu\xi}{\sqrt{K_k}}U_k\sin\theta_m,
+  \end{aligned}
+  \label{eq:coll_surface}
+\end{equation}
+where $\tau^\star_{krr}$ is the normal stress of the shell modes alone and the exterior quantities are the sums of the
+self modes and of the rotated neighbour modes. Each condition is linear in the $12N+2$ unknowns
+$\{A^{(k)}_n,B^{(k)}_n,C^{(k)}_n,D^{(k)}_n,\mathcal{A}_{kn},\mathcal{B}_{kn}\}_{k=1,2;\,n=2..N+1}\cup\{c_1,c_2\}$.
+
+\section{Derivation of the force expressions}\label{app:forces}
+For the field generated by particle $k$ itself, only $n=2$ survives the integral of \cref{eq:force_traction} by
+\cref{eq:orthogonality}. For one $n=2$ mode, \cref{eq:mode_trr,eq:mode_trt} with $P_1=\cos\theta$ and
+$G_2=\frac12\sin^2\theta$ give
+\begin{equation}
+  2\pi b^2\int_0^\pi\left(\tau_{rr}\cos\theta-\tau_{r\theta}\sin\theta\right)\sin\theta\,\dd\theta
+  =\frac{4\pi}{3}\left[-b^2\hat p(b)-\mu b f''(b)+\frac{2\mu f(b)}{b}\right].
+  \label{eq:selfint}
+\end{equation}
+For the potential mode $f=\mathcal{A}_{k2}r^{-1}$, $f''=2\mathcal{A}_{k2}r^{-3}$ and $\hat p=-\mu\kappa^2\mathcal{A}_{k2}r^{-2}/2$,
+so \cref{eq:selfint} equals $\frac{2\pi}{3}\mu\kappa^2\mathcal{A}_{k2}$; for the Bessel mode
+$f=\mathcal{B}_{k2}\sqrt r K_{3/2}(\kappa r)$, $f''=(2/r^2+\kappa^2)f$ and $\hat p=0$, so it equals
+$-\frac{4\pi}{3}\mu\kappa^2b^{3/2}K_{3/2}(\kappa b)\mathcal{B}_{k2}$. The flux moment of the self field is, by
+\cref{eq:mode_velocity,eq:orthogonality}, $\oint z\,u_r\,\dd S=-\frac{4\pi}{3}bf(b)$, that is
+$-\frac{4\pi}{3}[\mathcal{A}_{k2}+b^{3/2}K_{3/2}(\kappa b)\mathcal{B}_{k2}]$. Eliminating $\mathcal{B}_{k2}$ gives the
+self force $\mu\kappa^2(2\pi\mathcal{A}_{k2}+\Phi^{\mathrm{self}}_k)$.
+
+The neighbour's field $(\bu^{(j)},\btau^{(j)})$ is regular in the ball $B_k$: $r_k\le b_k$ and satisfies
+$\nabla\cdot\btau^{(j)}=\mu\kappa^2\bu^{(j)}$ and $\nabla\cdot\bu^{(j)}=0$ there. The divergence theorem gives
+\begin{equation}
+  \oint_{S_k}\be_z\cdot\btau^{(j)}\cdot\be_r\,\dd S=\int_{B_k}\be_z\cdot\nabla\cdot\btau^{(j)}\,\dd V
+  =\mu\kappa^2\int_{B_k}u^{(j)}_z\,\dd V=\mu\kappa^2\oint_{S_k}z_k\,u^{(j)}_r\,\dd S,
+  \label{eq:crossforce}
+\end{equation}
+where the last step uses $u_z=\nabla\cdot(z\bu)$ for a solenoidal field. Adding the self and cross parts, the traction
+integral equals $\mu\kappa^2(2\pi\mathcal{A}_{k2}+\Phi_k)$ with the total flux moment $\Phi_k$. The pore-fluid term of
+\cref{eq:force_def} is $\ii\omega(\rho/\phi_k)\int_{\Omega_k}u_{kz}\,\dd V=-\mu_k\kappa^2(\Phi_k-\frac43\pi a_k^3U_k)$,
+because $\int_{\Omega_k}u_{kz}\,\dd V=\oint_{S_k}z_ku_{kr}\,\dd S-\oint_{r_k=a_k}z_ku_{kr}\,\dd S$ and $u_{kr}=U_k\cos\theta_k$
+on the core. This proves \cref{eq:force_closed}; \cref{eq:flux} follows from \cref{eq:mode_velocity} with the shell
+modes and \cref{eq:orthogonality}.
+
+The force \cref{eq:force_def} is the force on the solid parts. Integrating
+$\nabla\cdot\btau_k=\mu_k\gamma_k^2\bu_k-\mu_k\alpha_k^2U_k\be_z$ over the shell gives
+\begin{equation}
+  \oint_{S_k}\btau_3\cdot\be_r\,\dd S
+  =F^{c}_k+\frac{\mu}{K_k}\int_{\Omega_k}\left(\bu_k-U_k\be_z\right)\dd V+F^{J}_k\be_z+\mu_k\kappa^2\int_{\Omega_k}\bu_k\,\dd V,
+  \label{eq:force_split}
+\end{equation}
+where $F^{c}_k=\oint_{r_k=a_k}\btau_k\cdot\be_r\,\dd S$ is the traction on the core, the second term the Darcy drag on
+the matrix, $F^J_k=(\mu\xi/\sqrt{K_k})\oint_{S_k}(u_{k\theta}+U_k\sin\theta_k)\sin\theta_k\,\dd S$ the interfacial drag
+that follows from \cref{eq:bc_jump}, and the last term the rate of change of the pore-fluid momentum. The axial
+component of the first three terms is the force on the core and the matrix, which is \cref{eq:force_def}.
+
+\section{Reciprocity}\label{app:reciprocity}
+Let $(\bu,\btau)$ and $(\bu',\btau')$ be the solutions for the amplitudes $(U_1,U_2)$ and $(U'_1,U'_2)$ at the same
+frequency. In the fluid, $\nabla\cdot[\btau\cdot\bu'-\btau'\cdot\bu]=(\nabla\cdot\btau)\cdot\bu'-(\nabla\cdot\btau')\cdot\bu
+=\mu\kappa^2(\bu\cdot\bu'-\bu'\cdot\bu)=0$, since $\btau:\nabla\bu'=\btau':\nabla\bu$ for incompressible Newtonian
+fields of equal viscosity. Integrating over the fluid and using the exponential decay of both fields at infinity
+($\Real\kappa>0$),
+\begin{equation}
+  \sum_{k=1}^2\oint_{S_k}\left(\bm t_3\cdot\bu'-\bm t'_3\cdot\bu\right)\dd S=0,\qquad \bm t_3=\btau_3\cdot\be_r .
+  \label{eq:rec_fluid}
+\end{equation}
+In shell $k$ the same identity with $\nabla\cdot\btau_k=\mu_k\gamma_k^2\bu_k-\mu_k\alpha_k^2U_k\be_z$ gives
+\begin{equation}
+  \oint_{S_k}\left(\bm t_k\cdot\bu'-\bm t'_k\cdot\bu\right)\dd S-\oint_{r_k=a_k}\left(\bm t_k\cdot\bu'-\bm t'_k\cdot\bu\right)\dd S
+  =\mu_k\alpha_k^2\int_{\Omega_k}\left(U'_ku_{kz}-U_ku'_{kz}\right)\dd V .
+  \label{eq:rec_shell}
+\end{equation}
+On the core $\bu=U_k\be_z+w\,\be_\theta$, with the slip velocity $w$ and $t_{k\theta}=\beta_kw$ by \cref{eq:bc_core},
+so the core integral equals $U'_kF^c_k-U_kF'^c_k$, the slip terms $\beta_kww'$ cancelling. On $S_k$,
+\cref{eq:bc_jump} gives $\bm t_k=\bm t_3+(\mu\xi/\sqrt{K_k})s\,\be_\theta$ with the relative slip
+$s=u_{k\theta}+U_k\sin\theta_k$; writing $u'_{k\theta}=s'-U'_k\sin\theta_k$, the terms $ss'$ cancel and the remainder is
+$-U'_kF^J_k+U_kF'^J_k$. The right-hand side of \cref{eq:rec_shell} equals $U'_kF^D_k-U_kF'^D_k$ with the Darcy drag
+$F^D_k=(\mu/K_k)\int_{\Omega_k}(u_{kz}-U_k)\dd V$. Combining these results with \cref{eq:rec_fluid},
+\begin{equation}
+  \sum_{k=1}^{2}\left(U'_kF_k-U_kF'_k\right)=0,\qquad F_k=F^c_k+F^D_k+F^J_k,
+  \label{eq:rec_final}
+\end{equation}
+and choosing $(U_1,U_2)=(1,0)$, $(U'_1,U'_2)=(0,1)$ gives $Z_{12}=Z_{21}$. If the jump is written on the absolute velocity,
+$\bm t_k=\bm t_3+(\mu\xi/\sqrt{K_k})u_{k\theta}\be_\theta$, the interfacial terms cancel in \cref{eq:rec_shell} while
+the interfacial drag on the matrix is $(\mu\xi/\sqrt{K_k})\oint u_{k\theta}\sin\theta_k\,\dd S$, and
+\cref{eq:rec_final} acquires the residue $(\mu\xi/\sqrt{K_k})\oint_{S_k}(U'_ku_{k\theta}-U_ku'_{k\theta})\sin\theta_k\,\dd S$,
+which is non-zero in general.
+
+\section{The isolated soft particle}\label{app:isolated}
+For an isolated particle only $n=2$ is present. Write the shell stream function as
+$\psi_k=\sum_{X}X f_X(r)G_2(\zeta)$ with $X\in\{A,B,C,D\}$ and $f_A=r^2$, $f_B=r^{-1}$, $f_C=\sqrt rK_{3/2}(\gamma_kr)$,
+$f_D=\sqrt rI_{3/2}(\gamma_kr)$, and the fluid stream function as $\psi_3=(\mathcal{A}g_A+\mathcal{B}g_B)G_2(\zeta)$ with
+$g_A=r^{-1}$, $g_B=\sqrt rK_{3/2}(\kappa r)$. With $T[f]=f''-2f'/r+2f/r^2$ and $N_i[f]=-\hat p-2\mu_i(f'/r^2-2f/r^3)$,
+the six conditions, after removal of the angular factors $\cos\theta$ and $\sin\theta$, are
+\begin{align}
+  &-\sum_X X\frac{f_X(a_k)}{a_k^2}=U_k, \qquad
+  \sum_X X\left[\frac{f'_X(a_k)}{2a_k}-\frac{\lambda_k}{2}T[f_X](a_k)\right]=-U_k,\label{eq:iso1}\\
+  &\sum_X Xf_X(b_k)-\mathcal{A}g_A(b_k)-\mathcal{B}g_B(b_k)=0,\qquad
+  \sum_X Xf'_X(b_k)-\mathcal{A}g'_A(b_k)-\mathcal{B}g'_B(b_k)=0,\label{eq:iso2}\\
+  &\sum_X XN_k[f_X](b_k)-\mathcal{A}N_3[g_A](b_k)-\mathcal{B}N_3[g_B](b_k)=\mu_k\alpha_k^2U_kb_k,\label{eq:iso3}\\
+  &\frac{1}{2b_k}\left\{\sum_X X\left(\mu_kT[f_X]-\frac{\mu\xi}{\sqrt{K_k}}f'_X\right)(b_k)
+   -\mu\left(\mathcal{A}T[g_A]+\mathcal{B}T[g_B]\right)(b_k)\right\}=\frac{\mu\xi}{\sqrt{K_k}}U_k,\label{eq:iso4}
+\end{align}
+with $\hat p=\mu_k\gamma_k^2r$ for $f_A$, $\hat p=-\mu_k\gamma_k^2r^{-2}/2$ for $f_B$, $\hat p=-\mu\kappa^2r^{-2}/2$ for
+$g_A$ and $\hat p=0$ for the Bessel modes. The solution gives $Z^\infty_k=-F_k/U_k$ from \cref{eq:force_closed}.
+
+\section{Potential flow of two spheres}\label{app:potential}
+The high-frequency check of \cref{tab:validation} uses an independent inviscid computation. The velocity potential of two
+rigid spheres translating along their line of centres is represented as
+$\Phi=\sum_{j=1}^2\sum_{n\ge1}d_{jn}r_j^{-n-1}P_n(\zeta_j)$, which is harmonic and decays at infinity; the Neumann
+conditions $\partial\Phi/\partial r_k=U_k\cos\theta_k$ on $r_k=b_k$ are imposed by least squares at $2N$ points with
+$N=40$, and the added-mass matrix follows from the unsteady Bernoulli pressure $\ii\omega\rho\Phi$ as
+$M_{kj}U_j=-\rho\oint_{S_k}\Phi\cos\theta_k\,\dd S$. For an isolated sphere this gives
+$M=\frac23\pi\rho b^3$, and for two equal spheres at $\delta=0.5$ and $0.8$ it gives $C_{12}=-0.046892$ and
+$-0.194540$.

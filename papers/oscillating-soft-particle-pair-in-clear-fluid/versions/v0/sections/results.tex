@@ -1,0 +1,248 @@
+\section{Hydrodynamic Interaction: Results and Discussion}\label{sec:results}
+
+The impedance of the pair depends on the Womersley number, the separation, the shell structure, the core slip and the
+stress jump. The physical question is which of these decide how two oscillating soft particles interact, and whether
+they interact mainly by viscous drag, which dissipates energy, or by added mass, which only exchanges it. Two
+mechanisms compete. Vorticity spreads from each surface only over the penetration depth $\delta_v=\sqrt2\,b_1/\Wo$, so
+the viscous part of the disturbance is screened as the frequency rises; the pressure-driven, potential part of the
+disturbance is not screened and decays like $r^{-3}$ at any frequency. The permeable shells modify both, by letting the
+gap fluid escape through the particles and by letting the oscillating pressure drive a Darcy flow through the shell.
+
+\begin{table}[t]
+  \centering
+  \caption{Parameters of the computations. Unless stated otherwise the particles are equal and the base values are used.}
+  \label{tab:params}
+  \small
+  \begin{tabular}{lll}
+    \toprule
+    Group & Base value & Range\\
+    \midrule
+    $\Wo$ & -- & $0.03$--$100$ (shaded where $\Gamma_k>1$)\\
+    $b_2/b_1$, $a_k/b_k$ & $1$, $0.5$ & $a_k/b_k=0.3$--$0.9$\\
+    $\hat\alpha_k$ & $10$ & $3$--$316$\\
+    $\phi_k$ & $0.9$ & --\\
+    $\delta$ & $0.8$ & $0.02$--$0.99$\\
+    $\lambda_k$ & $0$ & $0$--$\infty$ (with $a_k/b_k=0.8$, $\hat\alpha_k=3$)\\
+    $\xi$ & $0$ & $-0.3$--$0.3$\\
+    $N$ & $20$ ($\delta\le0.8$), $32$ & --\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The parameters are listed in \cref{tab:params}. The base shell, $\hat\alpha_k=10$ with $\phi_k=0.9$, has a screening
+length of one tenth of the radius, typical of a swollen gel corona (\cref{tab:realistic}), and the unsteady Brinkman model
+holds for $\Wo\lesssim10$; the rigid pair (shell thickness $10^{-6}$) serves as reference. Every curve contains at least
+$200$ computed points; soft-pair values are converged to better than $2\times10^{-7}$ and rigid reference values to $5\times10^{-4}$ (\cref{sec:validation}). Each figure was first checked against
+the behaviour that physics alone predicts in its limits; the checks are recorded with the data scripts.
+
+\subsection{Isolated particle and pair interaction across frequencies}\label{sec:res_freq}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_isolated.pdf}
+  \caption{Isolated soft particle: (a) in-phase impedance $\Real\hat Z^\infty_1$ and (b) added-mass coefficient
+  $C^\infty_{11}$ against $\Wo$ for $\hat\alpha_1=3$, $10$, $30$, $100$ ($a_1/b_1=0.5$, $\phi_1=0.9$) and for a rigid
+  sphere. Open circles mark $\Gamma_1=1$; beyond them the curves are drawn thin. Dotted line: potential added mass of a
+  rigid sphere; dashed line: rigid sphere of radius $b_1$ carrying its pore fluid.}
+  \label{fig:isolated}
+\end{figure}
+
+The isolated particle (\cref{fig:isolated}) sets the scale. At low frequency the in-phase impedance tends to the steady
+drag, below that of a rigid sphere by the permeability of the shell, $0.69$ for $\hat\alpha_1=3$ and $0.99$ for
+$\hat\alpha_1=100$, and the added-mass coefficient diverges like $9/(\sqrt2\Wo)$ because the history force dominates the
+out-of-phase response. As $\Wo$ grows, a rigid sphere follows Stokes' result, $\Real\hat Z=1+\Wo/\sqrt2$ and
+$C=1+9/(\sqrt2\Wo)$. A dense shell behaves differently: as long as $\Gamma_1\ll1$, the pore fluid is locked to the matrix
+and the particle is a rigid sphere of radius $b_1$ that carries the pore fluid as part of its mass, so that its added-mass
+coefficient tends to $1+2(1-a_1^3/b_1^3)/\phi_1=2.94$ rather than $1$, the value marked by the dashed line, which the curve
+for $\hat\alpha_1=100$ approaches for $\Wo=10$--$30$. When $\Gamma_1$ reaches order one the oscillating pressure drives
+a Darcy flow through the shell, the relative velocity being of order $\Gamma_1/\phi_1$ times the particle velocity; the
+pore fluid no longer follows the matrix, the dissipation in the shell rises steeply and the inertia falls towards that of
+the bare core. This transparency of the shell sets in only where the Brinkman description fails, and we do not discuss it
+further; within the valid range it appears as a gradual loss of the added-mass coupling of the pair, examined below.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_delta.pdf}
+  \caption{Mutual impedance against the separation parameter $\delta$ for $\Wo=0.3$, $1$, $3$, $6$: (a) mutual damping
+  $-\Real Z_{12}$ and (b) mutual added mass $C_{12}$, each normalised by the isolated value. Solid lines: soft
+  particles (base case); dashed lines: rigid spheres, shown up to $\delta=0.975$, beyond which the lubrication layer
+  would require more than $64$ modes.}
+  \label{fig:delta}
+\end{figure}
+
+\Cref{fig:delta} shows how the coupling grows as the particles approach. The mutual damping is negative, $\Real Z_{12}<0$:
+a particle moving in the fluid set in motion by its neighbour needs a smaller force, as in steady
+flow~\cite{stimson1926motion}. It decays with separation more rapidly the higher the frequency, because the vorticity
+that carries the viscous coupling is confined within $\delta_v$ of each particle: at $\delta=0.5$ the ratio
+$-\Real Z_{12}/\Real Z^\infty_1$ falls from $0.23$ at $\Wo=0.3$ to $0.023$ at $\Wo=6$ for the soft pair. Near contact the
+two kinds of particle part company. The mutual damping of the rigid pair diverges as the gap closes, because the gap
+fluid must be squeezed out sideways, whereas that of the soft pair remains finite, $1.04$ times the isolated value at
+$\delta=0.974$ and $\Wo=0.3$ against $4.6$ for rigid spheres, whose value grows without bound as the gap closes, because
+the gap fluid escapes through the shells. The
+same mechanism that removes the lubrication singularity in steady flow~\cite{aamer2025hydrophobic} therefore persists at
+all frequencies.
+
+The mutual added mass in \cref{fig:delta}(b) changes sign with frequency. At low $\Wo$ it is positive and of the order of
+a quarter of the isolated value: the out-of-phase force is then the history force, and a particle that moves in the
+viscous wake of its neighbour sees that wake lag behind. At high $\Wo$ it is negative, as in potential flow, where two
+spheres moving along their line of centres reduce each other's added mass because the fluid displaced by one is drawn
+into the region vacated by the other. For rigid spheres this reduction reaches $-0.28$ of the isolated added mass at
+$\delta=0.974$ and $\Wo=6$. For the soft pair it is nine times smaller, $-0.031$, although the shells are dense enough
+($\Gamma_1=0.32$) for the model to apply. The potential coupling is carried by the volume of fluid that each particle
+displaces, and a permeable particle displaces less: part of the fluid passes through the Brinkman layer at the shell
+surface, whose thickness is $\alpha_1^{-1}=0.1\,b_1$, and part is driven through the shell by the oscillating pressure,
+with a relative velocity of order $\Gamma_1/\phi_1$ times the particle velocity. Both weaken the potential dipole that
+couples the particles, and the mutual added mass, quadratic in the dipole strengths, is reduced most.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_wo.pdf}
+  \caption{(a) Mutual damping $-\Real\hat Z_{12}$ and (b) mutual added mass $C_{12}$ against $\Wo$ for $\delta=0.5$, $0.8$,
+  $0.95$ (solid: soft, base case; dashed: rigid); the shaded band marks $\Gamma_1>1$. (c) Womersley number $\Wo_c$ at which
+  $C_{12}$ first changes sign, against the gap $(h-b_1-b_2)/b_1$, for rigid spheres and soft particles with $\hat\alpha=10$
+  and $30$.}
+  \label{fig:wo}
+\end{figure}
+
+The frequency dependence at fixed separation (\cref{fig:wo}) shows the transition directly. The mutual damping first
+decreases with $\Wo$, as the viscous coupling is screened, and then increases, because the shear stress in the Stokes
+layers grows like $\Wo$ and the neighbour's flow changes it; the minimum lies at $\Wo\approx2.1$--$2.3$ for every separation and for both kinds of particle. The mutual added
+mass changes sign once in the valid range, at a crossover Womersley number $\Wo_c$, below which the history force and
+above which the potential coupling dominates the out-of-phase response. \Cref{fig:wo}(c) shows that $\Wo_c$ depends on
+the gap in a simple way. It has two plateaus: for gaps much larger than the radius it tends to the far-field value
+predicted by \cref{eq:farfield}, $\sqrt3$ for rigid spheres (\cref{eq:woc_rigid}), $1.81$ for $\hat\alpha=30$ and
+$2.18$ for $\hat\alpha=10$, which the full solution reproduces to four digits; for gaps much smaller than the radius it
+tends to a lower near-contact value, $0.91$ for rigid spheres at a gap of $0.03\,b_1$, $1.06$ for $\hat\alpha=30$ and $1.63$ for
+$\hat\alpha=10$, because the squeeze flow in the gap, which is viscous and in phase, then dominates the coupling and the
+potential coupling must grow further before it takes over. The transition between the plateaus is centred at a gap of
+about one radius, where the penetration depth at the crossover, $\delta_v=\sqrt2\,b_1/\Wo_c\approx0.8\,b_1$, is
+comparable with the gap, and $\Wo_c$ overshoots the far-field value slightly before settling on it. Permeable shells
+raise $\Wo_c$ at every separation, because they weaken the potential dipole more than the viscous coupling; for
+$\hat\alpha=3$ the crossover lies at $\Wo_c\approx5.4$--$5.6$, where $\Gamma>1$, so a loose shell suppresses the sign
+change within the range of the model. Zhang et al.~\cite{zhang2023unsteady}
+reported the analogous crossover for a sphere oscillating near a wall in colloidal-probe AFM; the present result shows
+that a neighbouring particle produces the same sign change, and that a permeable coating shifts it to higher frequency.
+
+\subsection{Phase lag and the exchange of energy}\label{sec:res_phase}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_energy.pdf}
+  \caption{Energy exchange between the particles, $\delta=0.95$ in (a). (a) Power supplied by particle 1, normalised by
+  that of the isolated particle, against the phase lag $\varphi_r$ for $|U_r|=1$ and $\Wo=0.1$, $1$, $3$, $6$ (solid: soft;
+  dashed: rigid). (b) Phase lag $\varphi_r^\star=\pi-\arg Z_{12}$ that minimises $\langle P_1\rangle$, and (c) the amplitude
+  ratio $|U_r|^\star=\Real Z_{11}/|Z_{12}|$ above which particle 1 absorbs net power, against $\Wo$ for $\delta=0.5$, $0.8$,
+  $0.95$.}
+  \label{fig:energy}
+\end{figure}
+
+Because $Z$ is symmetric, the total power dissipated by the pair depends on the phase lag only through
+$\Real Z_{12}\cos\varphi_r$ (\cref{eq:P1,eq:P2}): since $\Real Z_{12}<0$ in every case computed, in-phase motion always
+dissipates least and anti-phase motion most. The distribution of that power between the particles is controlled by the
+inertial part of the coupling. \Cref{fig:energy}(a) shows the power supplied by particle 1 when both particles oscillate
+with equal amplitudes. At $\Wo=0.1$ it varies between $0.68$ and $2.9$ times the isolated value for the soft pair and
+between $0.66$ and $6.7$ for the rigid pair, with the minimum at in-phase motion; as $\Wo$ grows, the variation weakens,
+because the coupling weakens relative to the self impedance, and the minimum moves away from $\varphi_r=0$. The phase lag
+of least power, \cref{fig:energy}(b), is close to zero in quasi-steady flow and tends to $\pi/2$ for rigid spheres at high
+$\Wo$, where the mutual impedance is dominated by the negative mutual added mass, $Z_{12}\approx\ii\omega|M_{12}|$: a
+particle that lags its neighbour by a quarter period receives work from the pressure field of the neighbour. For the soft
+pair $\varphi_r^\star$ stays below $0.1\pi$ in the valid range, because the inertial coupling is weak.
+
+Whether a particle can absorb net power is decided by \cref{eq:harvest}. \Cref{fig:energy}(c) shows that with equal
+amplitudes this never happens in the valid range: $|U_r|^\star$ is at least $1.57$ for the soft pair and $1.21$ for the
+rigid pair at $\delta=0.95$, and grows with the gap. A driven neighbour must therefore oscillate with at least $1.6$ times
+the amplitude of a soft particle to deliver net power to it. For rigid spheres, however, $|U_r|^\star$ falls below one for
+$\Wo>18$ at $\delta=0.95$ and $\Wo>31$ at $\delta=0.8$, frequencies reached in acoustofluidic devices
+(\cref{tab:realistic}); there, of two identical spheres driven with equal amplitudes and a suitable phase lag, one
+absorbs power from the other. Permeable coatings suppress this exchange.
+
+\subsection{Shell structure, core slip and stress jump}\label{sec:res_shell}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_shell.pdf}
+  \caption{Effect of the shell on (a) the mutual damping and (b) the mutual added mass against $\Wo$ at $\delta=0.8$:
+  $\hat\alpha=3$, $10$, $30$, $100$ ($a/b=0.5$), and core radii $a/b=0.3$, $0.9$ ($\hat\alpha=10$). Thin lines:
+  $\Gamma>1$.}
+  \label{fig:shell}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_map.pdf}
+  \caption{Regime map at $\delta=0.8$ in the $(\Wo,\hat\alpha)$ plane: (a) coupling strength
+  $\log_{10}(|Z_{12}|/\Real Z_{11})$; (b) mutual added mass, with its zero contour (black). The dashed white line is
+  $\Gamma=1$; the model applies above it.}
+  \label{fig:map}
+\end{figure}
+
+The shell controls both kinds of coupling (\cref{fig:shell}). In quasi-steady flow, a more permeable or thicker shell lets
+more of the displaced fluid pass through the particle and weakens the mutual damping, from $-\Real\hat Z_{12}=1.00$ for $\hat\alpha=100$ to
+$0.32$ for $\hat\alpha=3$ at $\Wo=0.03$, as in the steady problem~\cite{aamer2025hydrophobic}. At high frequency the
+shell decides how much of the potential coupling survives. The densest shell ($\hat\alpha=100$) follows the rigid pair, with $C_{12}$ within $10\%$ of the rigid value up to
+$\Wo=20$; for $\hat\alpha=30$ the mutual added mass is $77\%$ of the rigid value at $\Wo=3.3$ and $67\%$ at $\Wo=10$;
+for $\hat\alpha=10$ it is only $25\%$ at $\Wo=3.3$, where $\Gamma=0.1$; and for $\hat\alpha=3$ the negative
+added-mass coupling never develops within the valid range. The regime
+map (\cref{fig:map}) generalises this. In the valid region above the line $\Gamma=1$, the coupling strength
+$|Z_{12}|/\Real Z_{11}$ at $\delta=0.8$ ranges from $0.05$ to $0.9$; it is largest for dense shells, where the viscous
+coupling at low frequency and the potential coupling at high frequency are both strong, and smallest for loose shells at
+frequencies approaching $\Gamma=1$, where the viscous coupling has been screened and the potential coupling has not yet
+developed. The zero contour of $C_{12}$ in \cref{fig:map}(b) separates the two regimes. For dense shells it lies at
+$\Wo\approx1.2$--$1.8$, close to the rigid value $1.19$ at this separation; as the shell becomes looser it moves to higher $\Wo$ and bends towards
+the line $\Gamma=1$, and for $\hat\alpha<6.5$ the region of negative mutual added mass disappears from the valid
+domain altogether. Within the model, a shell with a screening length longer than about $0.15\,b_1$ therefore removes the
+added-mass coupling of the pair.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_slipjump.pdf}
+  \caption{(a) Relative change of the in-phase impedances caused by core slip, $\lambda=0.1$, $1$, $\infty$, for a thin
+  permeable shell ($a/b=0.8$, $\hat\alpha=3$), against $\Wo$ (solid: isolated particle; dashed: mutual). (b) Same for
+  the stress jump, $\xi=\pm0.3$, in the base case. $\delta=0.8$; only the range $\Gamma<1$ is shown.}
+  \label{fig:slipjump}
+\end{figure}
+
+Core slip matters only when the flow reaches the core, that is, when the shell is thin or permeable. For such a shell
+(\cref{fig:slipjump}(a), $a/b=0.8$, $\hat\alpha=3$), perfect slip lowers the in-phase self impedance by $17\%$ and the
+mutual damping by $38\%$ in quasi-steady flow, and by $31\%$ and $55\%$ at $\Wo=3$. Two features stand out. The mutual
+coupling is about twice as sensitive to slip as the self drag, because slip weakens the viscous grip of the core on the
+fluid that the neighbour sets in motion; and the effect grows with frequency, because the shear stress at the core grows
+as the Stokes layer thins, and with it the slip velocity $\tau_{kr\theta}/\beta_k$. Hydrophobic cores therefore decouple
+oscillating soft particles more strongly than steady ones. The stress jump (\cref{fig:slipjump}(b)) acts with the sign of
+$\xi$: $\xi=0.3$ lowers the in-phase self impedance by $4\%$ and the mutual damping by $11\%$ at low frequency, and
+$\xi=-0.3$ raises them by $2\%$ and $7\%$. Both effects grow with frequency, to $11\%$ and $18\%$ for $\xi=0.3$ and to
+$7\%$ and $14\%$ for $\xi=-0.3$ at $\Wo\approx5$--$9$, where the Stokes layer thins towards the shell screening length
+and the tangential slip of the fluid past the matrix at the shell surface, on which the jump acts, is largest. As for
+slip, the mutual coupling is more sensitive than the self drag.
+
+\subsection{Flow structure, insights and limitations}\label{sec:res_flow}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_stream.pdf}
+  \caption{Instantaneous streamlines (real part of the stream-function amplitude, $\omega t=0$) in the laboratory frame
+  for the base case at $\delta=0.8$: (a) in phase, $\Wo=0.5$; (b) in phase, $\Wo=5$; (c) anti-phase, $\Wo=0.5$;
+  (d) anti-phase, $\Wo=5$. Light blue: shells; grey: cores.}
+  \label{fig:stream}
+\end{figure}
+
+The streamlines of \cref{fig:stream} make the two regimes visible. At $\Wo=0.5$ the penetration depth,
+$\delta_v\approx2.8\,b_1$, exceeds the size of the pair, and the flow resembles the quasi-steady one: in phase, the
+particles drag a common column of fluid with them (a); in anti-phase, the plane midway between them is a symmetry plane
+of the stream function, and the fluid squeezed out of the gap circulates in large cells that extend several radii
+sideways (c). At $\Wo=5$, $\delta_v\approx0.28\,b_1$ and the vorticity is confined to thin regions next to the shells:
+each particle is wrapped in its own closed recirculation, whose centre lies within one penetration depth of the
+shell surface, and outside these layers the streamlines are those of a potential flow (b, d). The coupling between the
+particles is then carried by the potential flow alone, which is the regime in which the mutual added mass is negative
+and in which \cref{eq:farfield} applies. In both regimes streamlines cross the shells, showing the flow through the
+particles that relieves the gap and weakens the dipole.
+
+
+The results rest on four modelling choices whose limits should be kept in view. The unsteady Brinkman equation requires
+$\Gamma_k\ll1$, which restricts loose shells to moderate frequencies; the shaded parts of the figures are model
+predictions only, to be tested against pore-resolved simulations such as the lattice-Boltzmann computations of Ollila
+et al.~\cite{ollila2012hydrodynamic}. The volume-averaged inertia $(\rho/\phi_k)\bu_k$ attributes to the pore fluid a mass
+$\rho V_k/\phi_k$ instead of $\rho\phi_kV_k$, a known ambiguity of the averaged equations that changes the locked-shell
+added mass by $2(1-\phi_k^2)(1-a_k^3/b_k^3)/\phi_k$, that is by $0.37$ for the base case, but leaves the mutual impedance
+unaffected to leading order. The stress-jump coefficient is not universal and is treated as a parameter of order
+$0.3$; and the geometry is frozen, which requires amplitudes small compared with the gap.

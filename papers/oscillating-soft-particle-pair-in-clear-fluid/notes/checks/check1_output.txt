@@ -1,0 +1,9 @@
+Im P = -W**2/3 - sqrt(2)*W + 3*sqrt(2)/W + 3/W**2  at W=sqrt3: 0
+claimed form - Im P: 0
+Stokes force check: 0
+ambient force check: 0
+spherical-Bessel identity (n=3): 0
+ODE n=2: 0
+ODE n=3: 0
+ODE n=4: 0
+C_lock = (-2*a**3 + phi + 2)/phi ; difference 2*(a - 1)*(phi - 1)*(phi + 1)*(a**2 + a + 1)/phi
