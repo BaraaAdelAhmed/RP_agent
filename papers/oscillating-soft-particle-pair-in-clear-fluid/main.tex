@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,bm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs,multirow,array}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+
+\crefname{equation}{Eq.}{Eqs.}
+\Crefname{equation}{Eq.}{Eqs.}
+\creflabelformat{equation}{(#2#1#3)}
+\crefname{figure}{Fig.}{Figs.}
+\Crefname{figure}{Fig.}{Figs.}
+\crefname{table}{Table}{Tables}
+\crefname{section}{Sec.}{Secs.}
+\Crefname{section}{Sec.}{Secs.}
+\crefname{appendix}{Appendix}{Appendices}
+\crefname{algorithm}{Algorithm}{Algorithms}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{3em}
+
+\newcommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\figplaceholder}[1]{\fbox{\parbox[c][0.28\textwidth][c]{0.9\linewidth}{\centering\small #1}}}
+
+% notation
+\newcommand{\Wo}{\mathrm{Wo}}
+\newcommand{\bu}{\bm{u}}
+\newcommand{\be}{\bm{e}}
+\newcommand{\btau}{\bm{\tau}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Imag}{\operatorname{Im}}
+
+\graphicspath{{figures/}}
+
+% ---------------------------------------------------------------------------------------------
+% Candidate titles (see notes/title_options.md); the chosen one is active below.
+% 1. Rectilinear oscillations of two coaxial soft particles with hydrophobic cores in a viscous
+%    fluid with an interfacial stress jump
+% 2. Unsteady Stokes--Brinkman boundary collocation and an exact force theorem for two oscillating
+%    soft particles
+% 3. Viscous penetration depth versus shell screening: how frequency controls the damping and
+%    added-mass coupling of two oscillating soft particles
+% 4. Frequency-dependent hydrodynamic interaction of soft particle pairs: damping, added mass and
+%    phase-lag effects                                              [CHOSEN]
+% 5. Oscillating soft particle pairs: hydrodynamic impedance, added mass and phase lag in a
+%    viscous fluid
+% ---------------------------------------------------------------------------------------------
+\title{Frequency-dependent hydrodynamic interaction of soft particle pairs: damping, added mass and phase-lag effects}
+\author{\TODO{author list and affiliations}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\input{sections/abstract}
+\input{sections/introduction}
+\input{sections/problem_formulation}
+\input{sections/solution}
+\input{sections/forces}
+\input{sections/validation}
+\input{sections/results}
+\input{sections/conclusion}
+
+\appendix
+\input{sections/appendix}
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

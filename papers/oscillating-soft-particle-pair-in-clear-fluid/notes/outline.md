@@ -1,5 +1,18 @@
 # Outline
 
+Chosen title: Frequency-dependent hydrodynamic interaction of soft particle pairs: damping, added mass and phase-lag effects
+
+Revision (author, stage 3): fewer subsections — merged layout below supersedes the detailed numbering further down.
+
+## Merged layout
+- 1 Introduction: 1.1 Soft particles under oscillatory forcing and unsteady Stokes flow; 1.2 Oscillating particle pairs; 1.3 Gap, contributions and organisation.
+- 2 Physical Model and Problem Formulation: 2.1 Geometry and governing equations; 2.2 Boundary and interface conditions; 2.3 Dimensionless groups, realistic values and quantities sought.
+- 3 Solution by Two-Frame Boundary Collocation: 3.1 General solutions in the shells and the fluid; 3.2 Collocation system and the isolated soft sphere.
+- 4 Exact Force Theorems, Impedance and Limits: 4.1 Two exact force expressions; 4.2 Impedance matrix, phase-lag power and limiting cases.
+- 5 Validation and Convergence (no subsections).
+- 6 Results and Discussion: 6.1 Isolated particle and pair interaction versus frequency (Figs 3-5); 6.2 Phase lag and dissipated power (Fig 6); 6.3 Shell structure, core slip and stress jump (Figs 7-9); 6.4 Flow structure, insights and limitations (Fig 10).
+- 7 Conclusion. Appendices A-D unchanged.
+
 Format: generic `\documentclass[11pt]{article}`, 1 in margins, natbib author–year. Time dependence
 Re[(.) e^{-i omega t}] throughout. House style of `docs/paper-standards.md` §6.
 

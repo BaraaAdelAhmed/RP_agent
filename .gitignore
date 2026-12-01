@@ -17,3 +17,5 @@ papers/**/*.toc
 papers/**/*Notes.bib
 papers/**/notes/render/
 papers/**/figures/data/*__*.npy
+papers/**/figures/render_*.png
+papers/**/figures/__pycache__/

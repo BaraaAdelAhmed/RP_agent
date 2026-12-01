@@ -1,13 +1,18 @@
 {
-  "stage": "structure",
+  "stage": "drafting",
   "novelty_approved": true,
-  "structure_approved": false,
-  "working_title": "",
+  "structure_approved": true,
+  "working_title": "Frequency-dependent hydrodynamic interaction of soft particle pairs: damping, added mass and phase-lag effects",
   "novelty_verdict": "Novel (moderate-high confidence)",
   "approvals": [
     {
       "gate": "novelty",
       "quote": "I approve the novelty assessment and accept the strong point",
+      "verified_by_hook": true
+    },
+    {
+      "gate": "structure",
+      "quote": "go with title 4. lower the number of subsections by combining them in the structure, mainly it is okay",
       "verified_by_hook": true
     }
   ],

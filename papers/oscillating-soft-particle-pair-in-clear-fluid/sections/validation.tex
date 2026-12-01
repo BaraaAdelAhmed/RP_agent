@@ -1,0 +1,65 @@
+\section{Validation and Convergence}\label{sec:validation}
+
+A collocation solution satisfies its conditions exactly only at the collocation points, and a solver with complex
+Bessel arguments can fail silently through a wrong branch or a wrong scaling of a special function. Its results can be
+trusted only if it reproduces independent exact results in every limit it shares with them, satisfies the symmetry that
+the reciprocal theorem imposes, and converges with the truncation. All three are established here before the solution
+is used to explore the physics.
+
+\Cref{tab:validation} compares the solver with five independent results. For an isolated rigid sphere, approximated
+by a soft particle with a shell of relative thickness $10^{-8}$, the impedance reproduces Stokes' formula
+$\hat Z=1+\kappa b+\kappa^2b^2/9$ to $10^{-8}$ from $\Wo=0.1$ to $\Wo=100$, a range in which the added mass grows from
+$1\%$ to $99.9\%$ of the force. In the steady limit, extrapolated linearly from $\Wo=10^{-3}$ and $2\times10^{-3}$, the
+isolated porous sphere reproduces the drag of Neale et al.~\cite{neale1973creeping} and the isolated slip sphere the
+classical factor $(1+2\ell)/(1+3\ell)$ of Basset~\cite{happel1983low}, where $\ell=\lambda_1a_1\phi_1/b_1$ is the
+dimensionless slip length. For two rigid spheres the steady limit agrees with the exact bispherical solution of
+Stimson and Jeffery~\cite{stimson1926motion}, evaluated from its series, to $2\times10^{-7}$ up to $\delta=0.9$; and the
+high-frequency limit of the mutual added-mass coefficient $C_{12}$, extrapolated in $\Wo^{-1}$ from $\Wo=100$ and $200$,
+agrees to $10^{-5}$ with an independent potential-flow multipole computation (\cref{app:potential}), which confirms that
+the Stokes-layer correction is of order $\Wo^{-1}$.
+
+\begin{table}[t]
+  \centering
+  \caption{Validation against independent results. $\hat Z$ for isolated particles, the co-directional drag ratio
+  $(\hat Z_{11}+\hat Z_{12})/\hat Z^\infty_1$ for two rigid spheres as $\Wo\to0$, and the mutual added-mass
+  coefficient $C_{12}$ as $\Wo\to\infty$. Porous sphere: $a_1/b_1=10^{-3}$, $\phi_1=1$; slip sphere: $\phi_1=1$.}
+  \label{tab:validation}
+  \small
+  \input{figures/table_validation}
+\end{table}
+
+\begin{table}[t]
+  \centering
+  \caption{Reciprocity and agreement of the two force expressions for an unequal soft pair: $b_2/b_1=2$,
+  $a_1/b_1=0.5$, $a_2/b_2=0.6$, $\hat\alpha_1=10$, $\hat\alpha_2=4$, $\phi_1=0.9$, $\phi_2=0.8$, $\lambda_1=1$,
+  $\lambda_2=0.3$, $\xi=0.3$, $\delta=0.8$, $N=32$. The last column is the largest relative difference between
+  \cref{eq:force_closed} and \cref{eq:force_traction} evaluated on either side of $S_1$.}
+  \label{tab:reciprocity}
+  \small
+  \input{figures/table_reciprocity}
+\end{table}
+
+\Cref{tab:reciprocity} tests the two properties that no single-particle limit can check. For an unequal pair with
+different shells, slip and stress jump, the mutual impedances agree to $10^{-8}$ or better at all frequencies when the
+jump acts on the velocity relative to the matrix, whereas the absolute-velocity form of the jump violates
+\cref{eq:reciprocity} by $1$--$6\%$; the two force expressions agree to round-off. The residual of the boundary
+conditions evaluated between the collocation points, at $37$ points on each surface, is below $10^{-7}$ relative to the
+velocity and stress scales for $N=32$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_convergence.pdf}
+  \caption{Truncation error $E(N)=\max_{k,j}|\hat Z_{kj}(N)-\hat Z_{kj}(60)|$ against the truncation order $N$ for
+  $\delta\in\{0.5,0.8,0.95,0.99\}$: (a) $\Wo=1$, (b) $\Wo=10$. Unequal pair: $b_2/b_1=2$, $a_k/b_k=0.5$,
+  $\hat\alpha_1=10$, $\hat\alpha_2=5$, $\phi_k=0.9$, $\lambda_k=1$, $\xi=0.1$. The dashed line marks seven-digit
+  accuracy. The error decays exponentially until round-off, more slowly as the gap closes.}
+  \label{fig:convergence}
+\end{figure}
+
+Convergence with the truncation order is shown in \cref{fig:convergence}. The error decays exponentially with $N$, the
+signature of a spectrally accurate expansion, until it reaches round-off near $10^{-12}$; the rate falls as the gap
+closes, because the neighbour's field then varies more rapidly over the near side of each sphere, and it is almost
+independent of $\Wo$, because the Stokes layers are resolved by the radial functions exactly and only the angular
+structure is truncated. Seven-digit accuracy requires $N=12$ at $\delta=0.5$ and $N\approx30$ at $\delta=0.99$; all
+results below use $N=20$ for $\delta\le0.8$ and $N=32$ otherwise, and agree with the next truncation to better than
+$10^{-7}$.
