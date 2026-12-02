@@ -49,3 +49,11 @@ velocities Ω_i for all separations down to near contact.
 ## Open questions for the author
 See the chat message of 2026-12-02 (target venue, whether code exists, scope: perpendicular only vs arbitrary
 orientation, inclusion of the thermal-stress slip term, parameters of interest).
+
+## Author's answers (2026-12-02)
+- Target journal: **Physics of Fluids** (AIP).
+- No collocation code exists yet: write it in Python, validate it against the no-slip and single-sphere limits.
+- Scope: **gradient perpendicular to the line of centres only** (no axisymmetric part in this paper).
+- **Keep the thermal-stress slip term C_h.**
+- Cover all parameters thoroughly: k_i/k, size ratio a2/a1, Knudsen number ℓ/a, separation, identical vs
+  dissimilar particles, and the slip/jump coefficients C_t, C_m, C_s, C_h.
