@@ -1,0 +1,2 @@
+sigma = (-Ctstar*kstar + kstar - 1)/(2*Ctstar*kstar + kstar + 2)
+U0 check (should be 0): 0

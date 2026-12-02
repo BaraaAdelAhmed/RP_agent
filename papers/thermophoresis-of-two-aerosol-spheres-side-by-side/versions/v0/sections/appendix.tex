@@ -1,0 +1,138 @@
+\section{The isolated sphere}
+\label{app:single}
+
+The velocity of an isolated sphere, \cref{eq:U0}, is the reference for every result and the first check of the
+numerical solution, so its derivation is given in full. Drop the particle index and place the sphere of radius $a$
+at the origin. Only the $m=1$ terms of \cref{eq:Tseries,eq:Tiseries} are forced, with $P_1^1(\zeta)=\sin\theta$,
+\begin{equation}
+  \begin{aligned}
+  T&=T_0-E_\infty\cos\phi\sin\theta\left(r-\sigma\frac{a^3}{r^2}\right),\\
+  T_p&=T_0+E_\infty\cos\phi\sin\theta\,R\,r,
+  \end{aligned}
+  \label{eq:Tsingle}
+\end{equation}
+where $T_p$ is the particle temperature and $\sigma$ and $R$ are constants. The flux condition in
+\cref{eq:thermalbc} gives $k^*R=-(1+2\sigma)$, and the jump condition gives
+$-(1-\sigma)a-Ra=-C_t\ell(1+2\sigma)$, that is $R=-(1-\sigma)+C_t^*(1+2\sigma)$ with $C_t^*=C_t\ell/a$.
+Eliminating $R$,
+\begin{equation}
+  \sigma=\frac{k^*(1-C_t^*)-1}{2+k^*(1+2C_t^*)},\quad 1-\sigma=\frac{3\left(1+C_t^*k^*\right)}{2+k^*(1+2C_t^*)},
+  \label{eq:sigmasingle}
+\end{equation}
+which is \cref{eq:sigma}. On the surface the tangential gradient is
+$(\bI-\bn\bn)\cdot\nabla T=E_\infty(1-\sigma)(\bI-\bn\bn)\cdot(-\be_x)$, and the tangential part of
+$\bn\cdot\nabla\nabla T$ follows from $\partial_r(r^{-1}\partial_\theta T)=-3\sigma E_\infty a^3r^{-4}
+\cos\theta\cos\phi$ and the corresponding $\phi$ component, $(\bI-\bn\bn)\cdot(\bn\cdot\nabla\nabla T)=
+(3\sigma E_\infty/a)(\bI-\bn\bn)\cdot(-\be_x)$ at $r=a$. The temperature terms of \cref{eq:slipbc} therefore form
+the tangential projection of a uniform vector,
+\begin{equation}
+  \begin{aligned}
+  \bu_s&=(\bI-\bn\bn)\cdot\bm{W},\\
+  \bm{W}&=-\frac{\nu E_\infty}{T_0}\left[C_s(1-\sigma)-3C_m^*C_h\sigma\right]\be_x,
+  \end{aligned}
+  \label{eq:Wslip}
+\end{equation}
+with $C_m^*=C_m\ell/a$. For a sphere translating with velocity $U\be_x$ the decaying Stokes flow of the first
+azimuthal mode consists of a Stokeslet and a potential dipole; the force-free condition removes the Stokeslet, and
+the normal condition $u_r=U\sin\theta\cos\phi$ fixes the dipole, $\bu=\tfrac12Ua^3r^{-3}(3\be_r\be_r-\bI)\cdot\be_x$.
+On $r=a$ this flow has $u_\theta=-\tfrac12U\cos\theta\cos\phi$ and traction
+$\Pi_{r\theta}=3\mu U a^{-1}\cos\theta\cos\phi$, while the rigid motion contributes $U\cos\theta\cos\phi$ and
+$\bu_s$ contributes $W_x\cos\theta\cos\phi$, with $W_x=\bm W\cdot\be_x$. The $\theta$ component of
+\cref{eq:slipbc} is then $-\tfrac12U=U+W_x+3C_m^*U$, so that $U=-\tfrac23W_x/(1+2C_m^*)$. With
+\cref{eq:sigmasingle},
+\begin{equation}
+  U^{(0)}=\frac{2\nu E_\infty}{T_0}\,\frac{C_s(1+C_t^*k^*)+C_m^*C_h(1+C_t^*k^*-k^*)}
+  {(1+2C_m^*)(2+k^*+2C_t^*k^*)},
+  \label{eq:U0app}
+\end{equation}
+which is \cref{eq:U0}. The $\phi$ component gives the same equation, and the torque vanishes because the slip
+\cref{eq:Wslip} is the surface gradient of $-\bm W\cdot\bx$. The opposite sign of the temperature jump,
+$T_p-T=C_t\ell\,\partial_rT$, would replace $C_t^*$ by $-C_t^*$ in \cref{eq:U0app}, contradicting the classical
+result of Brock \cite{brock1962theory} that the jump reduces the effective conductivity of the particle.
+
+\section{Basis fields, frame relations and the collocation system}
+\label{app:basis}
+
+The stress components of the basis fields of \cref{eq:Psi,eq:Phi} are listed here for a single term of degree
+$n$, with $P=P_n^1(\cos\theta)$, $P'=\dd P/\dd\theta$, the factor $\mu$ omitted, and the azimuthal factor
+$\cos\phi$ for the $rr$, $\theta\theta$, $\phi\phi$ and $r\theta$ components and $\sin\phi$ for the $r\phi$ and
+$\theta\phi$ components. For the term $A_nr^{-n}\sin\theta P$ in $\Psi$, whose pressure is zero,
+\begin{align*}
+  \Pi_{rr}&=-2n(n+1)(n+2)r^{-n-3}P,\\
+  \Pi_{\theta\theta}&=2nr^{-n-3}\left[(n^2+2n-\cot^2\theta)P\right.\\&\qquad\left.{}+\cot\theta\,P'\right],\\
+  \Pi_{\phi\phi}&=2nr^{-n-3}\left[(n+1+\csc^2\theta)P-\cot\theta\,P'\right],\\
+  \Pi_{\theta\phi}&=2nr^{-n-3}\csc\theta\left(P'-\cot\theta\,P\right).
+\end{align*}
+For the term $B_nr^{-n+2}\sin\theta P$, with pressure $2n(2n-1)r^{-n-1}P$,
+\begin{align*}
+  \Pi_{rr}&=-2n(n^2+3n-1)r^{-n-1}P,\\
+  \Pi_{\theta\theta}&=2(n-2)r^{-n-1}\left[(n^2-\csc^2\theta)P+\cot\theta\,P'\right],\\
+  \Pi_{\phi\phi}&=-2(n-2)r^{-n-1}\left[(n-\csc^2\theta)P+\cot\theta\,P'\right],\\
+  \Pi_{\theta\phi}&=2(n-2)r^{-n-1}\csc\theta\left(P'-\cot\theta\,P\right).
+\end{align*}
+For the term $C_nr^{-n}\sin\theta P$ in $\Phi$, whose pressure is zero,
+\begin{align*}
+  \Pi_{rr}&=0,\\
+  \Pi_{\theta\theta}&=-\Pi_{\phi\phi}=2r^{-n-2}\csc\theta\left(P'-\cot\theta\,P\right),\\
+  \Pi_{\theta\phi}&=r^{-n-2}\left[(n^2+n-2\csc^2\theta)P\right.\\&\qquad\left.{}+2\cot\theta\,P'\right].
+\end{align*}
+The $r\theta$ and $r\phi$ components are given in \cref{eq:Prt,eq:Prp}. Each set satisfies
+$\Pi_{rr}+\Pi_{\theta\theta}+\Pi_{\phi\phi}=-3p$, as required by incompressibility. The derivation, carried out
+with a computer-algebra system for general $n$, eliminates $P''$ and higher derivatives through Legendre's equation
+$P''=-\cot\theta\,P'-[n(n+1)-\csc^2\theta]P$ and verifies \cref{eq:stokes} for every basis field (supplementary
+script \texttt{derive\_basis.py}).
+
+For the temperature series, the term $r^{-m-1}P\cos\phi$ has the gradient components
+$\partial_rT=-(m+1)r^{-m-2}P$, $r^{-1}\partial_\theta T=r^{-m-2}P'$, $(r\sin\theta)^{-1}\partial_\phi T=-r^{-m-2}
+\csc\theta\,P$ (azimuthal factors omitted), and the Hessian components entering the thermal-stress slip and its
+transfer between frames,
+\begin{align*}
+  (\nabla\nabla T)_{rr}&=(m+1)(m+2)r^{-m-3}P,\\
+  (\nabla\nabla T)_{r\theta}&=-(m+2)r^{-m-3}P',\\
+  (\nabla\nabla T)_{\theta\theta}&=r^{-m-3}\left[(\cot^2\theta-m^2-2m)P-\cot\theta\,P'\right],\\
+  (\nabla\nabla T)_{r\phi}&=(m+2)r^{-m-3}\csc\theta\,P,\\
+  (\nabla\nabla T)_{\theta\phi}&=r^{-m-3}\csc\theta\left(\cot\theta\,P-P'\right).
+\end{align*}
+The transfer of the Hessian of the frame-2 series to frame 1 uses the same rotation as the stress,
+\cref{eq:Ptransfer1,eq:Ptransfer2}.
+
+The geometric relations follow from \cref{eq:geom}. Differentiating $r_2^2=r_1^2+d^2-2r_1d\cos\theta_1$ and
+$r_2\cos\theta_2=r_1\cos\theta_1-d$ gives
+\begin{gather*}
+  \frac{\partial r_2}{\partial r_1}=\frac{r_1-d\cos\theta_1}{r_2}=\cos\tau,\qquad
+  \frac{\partial\theta_2}{\partial r_1}=\frac{\sin\tau}{r_2},\\
+  \frac{\partial r_1}{\partial r_2}=\frac{r_2+d\cos\theta_2}{r_1}=\cos\tau,
+\end{gather*}
+which confirm that the radial derivative transforms as in \cref{eq:dr1}; the angle $\tau=\theta_2-\theta_1$
+satisfies $\cos\tau=(r_1-d\cos\theta_1)/r_2$ and $\sin\tau=d\sin\theta_1/r_2$. In the computation the vector and
+tensor fields of each frame are converted to Cartesian components, which are common to both frames because the
+frames differ only by a translation, and projected onto the unit vectors of the sphere on which the condition is
+imposed; this is algebraically identical to \cref{eq:utransfer,eq:Ptransfer1,eq:Ptransfer2} and avoids special
+cases at $\theta_i=0,\pi$.
+
+The collocation system for the flow has, on each sphere and at each node, the three rows of \cref{eq:bc1}; the
+columns are the $6N$ coefficients $(A_{in},B_{in},C_{in})$, each multiplied by $a_i^{n}$, $a_i^{n-2}$ and $a_i^{n}$
+respectively so that the basis functions are of order one on their own sphere. The convergence of the resulting
+velocities with $N$ is reported in \cref{tab:convergence}.
+
+\section{Far-field interaction}
+\label{app:farfield}
+
+The far-field law \cref{eq:farfield} is derived by one reflection. At zeroth order each particle behaves as if
+alone, with temperature disturbance $E_\infty\sigma_ja_j^3\cos\phi\sin\theta_j/r_j^2=E_\infty\sigma_ja_j^3x/r_j^3$
+from \cref{eq:Tsingle}, and flow $\bu_j=\tfrac12U_j^{(0)}a_j^3r_j^{-3}(3\be_{r_j}\be_{r_j}-\bI)\cdot\be_x$ from
+\cref{app:single}. Near particle $i$, located at distance $d$ along $\pm\be_z$ from particle $j$, the incident
+temperature is expanded in solid harmonics about $O_i$: since $\nabla(x/r^3)=\be_x/r^3-3x\bx/r^5$, its gradient at
+$O_i$, where $x=0$, is $E_\infty\sigma_ja_j^3d^{-3}\be_x$, so the uniform part of the incident gradient is
+$-E_\infty[1-\sigma_j(a_j/d)^3]\be_x$. The remaining terms are harmonics of degree two and higher about $O_i$, of
+relative size $a_i/d$ and smaller. Particle $i$ responds to the uniform part exactly as an isolated particle, by
+linearity of \cref{eq:U0} in $E_\infty$. A harmonic of degree $l\geq2$ produces surface slip of degree $l$; by the
+reciprocal theorem the force on a fixed slip sphere is the integral of the slip against the traction of the
+translating sphere, which is of degree one, so slip of degree $l\geq2$ exerts no force and does not translate the
+particle. The incident flow at $O_i$ is $\bu_j=-\tfrac12U_j^{(0)}(a_j/d)^3\be_x$ because $\be_{r_j}\perp\be_x$
+there. A force-free slip sphere in an incident Stokes flow $\bu_\infty$ translates with
+$\bu_\infty(O_i)+c\,a_i^2\nabla^2\bu_\infty(O_i)$, with a constant $c$ that depends on the slip length; the
+potential dipole has $\nabla^2\bu_j=\bm 0$, so particle $i$ moves with the incident velocity at its centre. Adding
+the two contributions gives \cref{eq:farfield}. The next correction comes from the disturbances that particle $i$
+produces in response to the incident fields, which return to particle $j$ and then to particle $i$; they carry a
+factor $(a_i/d)^3$ in addition to $(a_j/d)^3$, so the error is $O(d^{-6})$, as observed in \cref{fig:farfield}(a).
