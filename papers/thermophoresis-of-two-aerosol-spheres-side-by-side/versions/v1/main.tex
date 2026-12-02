@@ -1,0 +1,91 @@
+\documentclass[aip,pof,reprint,amsmath,amssymb,nofootinbib]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2cm]{geometry}
+\usepackage{bm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs,multirow}
+\usepackage{algpseudocode}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+
+\crefname{equation}{Eq.}{Eqs.}
+\Crefname{equation}{Eq.}{Eqs.}
+\creflabelformat{equation}{(#2#1#3)}
+\crefname{figure}{Fig.}{Figs.}
+\Crefname{figure}{Fig.}{Figs.}
+\crefname{table}{Table}{Tables}
+\crefname{section}{Sec.}{Secs.}
+\Crefname{section}{Sec.}{Secs.}
+\crefname{appendix}{Appendix}{Appendices}
+\newcounter{algo}
+\crefname{algo}{Algorithm}{Algorithms}
+\Crefname{algo}{Algorithm}{Algorithms}
+\setlength{\emergencystretch}{2em}
+
+\newcommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\figplaceholder}[1]{\fbox{\parbox[c][0.28\textwidth][c]{0.9\linewidth}{\centering\small #1}}}
+\newif\ifshowfindings \showfindingstrue   % \showfindingsfalse for submission
+\newcommand{\finding}[1]{\ifshowfindings\textcolor{blue}{#1}\else#1\fi}
+
+% notation
+\newcommand{\bu}{\bm{u}}
+\newcommand{\bx}{\bm{x}}
+\newcommand{\bn}{\bm{n}}
+\newcommand{\be}{\bm{e}}
+\newcommand{\bPi}{\bm{\Pi}}
+\newcommand{\bI}{\bm{I}}
+\newcommand{\Kn}{\mathrm{Kn}}
+\newcommand{\dd}{\mathrm{d}}
+
+\graphicspath{{figures/}}
+
+\begin{document}
+
+% ---------------------------------------------------------------------------------------------
+% Candidate titles (notes/title_options.md); the chosen one (1) is active below.
+% 1. Thermophoresis of two dissimilar aerosol spheres side by side with thermal-stress slip   [CHOSEN]
+% 2. A two-frame multipole collocation solution for the thermophoretic interaction of two aerosol
+%    spheres normal to their line of centers
+% 3. Thermal-stress slip reshapes the thermophoretic interaction of neighboring aerosol spheres
+% 4. How does a neighboring particle alter thermophoretic translation and rotation in the
+%    slip-flow regime? Two spheres side by side
+% 5. Side-by-side thermophoresis: interaction, rotation and doublet mobility of aerosol spheres
+%    with thermal-stress slip
+% ---------------------------------------------------------------------------------------------
+\title{Thermophoresis of two dissimilar aerosol spheres side by side with thermal-stress slip}
+
+\author{M. S. Faltas}
+\affiliation{Department of Mathematics and Computer Science, Faculty of Science, Alexandria University, Alexandria,
+Egypt}
+\author{M. El Sayed}
+\email{m.elsayed97@aast.edu}
+\thanks{Author to whom correspondence should be addressed.}
+\affiliation{Institute of Basic and Applied Science, College of Engineering and Technology, Arab Academy for Science,
+Technology and Maritime Transport, Alexandria, Egypt}
+\author{Baraa A. Ahmed}
+\affiliation{Institute of Basic and Applied Science, College of Engineering and Technology, Arab Academy for Science,
+Technology and Maritime Transport, Alexandria, Egypt}
+
+\date{\today}
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\maketitle
+
+\input{sections/introduction}
+\input{sections/formulation}
+\input{sections/analysis}
+\input{sections/validation}
+\input{sections/results}
+\input{sections/coefficients}
+\input{sections/conclusion}
+
+\appendix
+\input{sections/appendix}
+
+\bibliography{references}
+
+\end{document}

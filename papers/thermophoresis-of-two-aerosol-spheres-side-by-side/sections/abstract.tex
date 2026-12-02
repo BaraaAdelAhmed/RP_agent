@@ -4,31 +4,33 @@
   creep, frictional slip and thermal-stress slip act at the particle surface; particle pairs are the building
   block of aggregation and of agglomerate mobility.
   \item Gap: two-particle analyses retain only the first three surface effects; the thermal-stress slip, which can
-  reverse the motion of an isolated sphere, has never been combined with an exact two-body interaction.
-  \item What we do: an exact two-frame multipole collocation solution for two dissimilar spheres side by side with
-  the temperature gradient normal to their line of centres, for freely suspended pairs and for a rigid doublet.
-  \item Key results: a closed-form far-field law with an $O(d^{-6})$ error; the normalized interaction of identical
-  spheres is independent of the thermal-stress slip at large separation but not near contact; dissimilar spheres
-  can be driven in opposite directions; the rotation decays as $d^{-7}$. Numbers: near contact ($s=0.95$) the
-  thermal-stress slip enlarges the slowing of conducting identical spheres from 7.2\% to 8.4\% ($k^*=10$) and from
-  7.5\% to 11\% ($k^*=30$); a dissimilar pair ($k_1^*=1$, $k_2^*\ge100$) reorients 56\% faster; a dissimilar rigid
-  doublet rotates up to 65\% faster and translates 2.6 times more slowly than without it.
-  \item Exact result: perfectly insulating spheres do not interact at any separation (thermophoretic counterpart
-  of Morrison's theorem for electrophoresis).
-  \item Coefficients: frictional slip lowers the velocity through $1+2C_m^*$ and amplifies the thermal-stress slip
-  through $C_m^*C_h$ (reversal of conducting spheres at $C_m^*=0.10$ for $C_h/C_s=2.56$, 0.26 for $C_h/C_s=1$); a
-  temperature jump raises the velocity of conducting spheres and weakens their interaction; a neighbour lowers the
-  thermal-stress-slip threshold for reversal (2.13 instead of 2.37 for $k^*=100$).
-  \item Implication: interaction laws for aggregation and deposition models of thermophoretically migrating
-  aerosols and agglomerates.
+  reverse the motion of an isolated sphere, has not been combined with an exact two-body interaction.
+  \item Method: a two-frame multipole least-squares collocation solution for two dissimilar spheres side by side with
+  the temperature gradient normal to their line of centres, free or rigidly joined; it reproduces an exact
+  bispherical solution to $10^{-8}$ and the exact two-sphere resistance to four digits down to a gap of
+  $0.002$ radii, with exponential convergence.
+  \item Exact result: perfectly insulating spheres with common surface coefficients migrate at the isolated-particle
+  velocity and do not rotate, at any separation and in any arrangement (proved; the thermophoretic counterpart of
+  Morrison's theorem for electrophoresis).
+  \item Thermal-stress slip: it leaves the far-field interaction of identical spheres unchanged but enlarges their
+  near-contact slowing (7.2\% to 8.4\% for $k^*=10$, 7.5\% to 11\% for $k^*=30$, at $s=0.95$); it drives a
+  conducting sphere towards the hot side next to a poor conductor moving towards the cold side, at a lower
+  threshold than for an isolated sphere ($C_h/C_s=2.13$ instead of 2.37 for $k^*=100$; $k^*\approx32$ instead of
+  54 at $C_h=3$), and the pair turns 56\% faster.
+  \item Far field: a closed-form law with an $O(d^{-6})$ error; rotation decays as $d^{-7}$.
+  \item Coefficients and doublet: frictional slip amplifies the thermal-stress slip (reversal of conducting spheres
+  at $C_m^*=0.10$ for $C_h/C_s=2.56$ and 0.26 for $C_h/C_s=1$); a temperature jump makes conductors behave as
+  insulators; a rigid doublet moves 4.7\% slower than a free pair and, when dissimilar, rotates up to 65\% faster
+  and translates 2.7 times more slowly with the thermal-stress slip.
+  \item Implication: interaction laws and an exact benchmark for aggregation and deposition models of
+  thermophoretically migrating aerosols and agglomerates.
 \end{itemize}
 % Draft paragraph:
-% The thermophoretic motion of two aerosol spheres placed side by side in a uniform temperature gradient normal to
-% their line of centres is analysed in the slip-flow regime, retaining the temperature jump, thermal creep,
-% frictional slip and, for the first time in a two-particle problem, the thermal-stress slip. The spheres may differ
-% in radius, thermal conductivity and surface coefficients. The Laplace and Stokes problems are solved with
-% multipole expansions in two spherical frames whose coefficients are fixed by least-squares boundary collocation;
-% the solution reproduces the exact two-sphere resistance of Jeffrey and Onishi to four digits down to a gap of
-% 0.002 radii. A far-field law, exact to O(d^{-6}), shows that the leading interaction combines the neighbour's
-% thermal dipole and its potential-dipole backflow, so that for identical spheres the normalized velocity does not
-% depend on the thermal-stress slip; near contact this independence fails. ... rigid doublet ...
+% The thermophoretic motion of two aerosol spheres side by side in a temperature gradient normal to their line of
+% centres is analysed in the slip-flow regime with temperature jump, thermal creep, frictional slip and the
+% thermal-stress slip. A two-frame multipole least-squares collocation solution, validated against exact
+% bispherical and two-sphere results, shows that perfectly insulating spheres do not interact at all, an exact
+% result that we prove, whereas for conducting spheres the thermal-stress slip enlarges the near-contact slowing
+% and can drive the two particles of a dissimilar pair in opposite directions. A closed-form far-field law with an
+% O(d^-6) error, maps of the frictional-slip, temperature-jump and thermal-stress-slip coefficients and the
+% mobility of a rigid doublet complete the description.

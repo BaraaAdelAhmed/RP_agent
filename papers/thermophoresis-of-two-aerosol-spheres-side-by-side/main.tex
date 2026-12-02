@@ -22,6 +22,9 @@
 \crefname{algo}{Algorithm}{Algorithms}
 \Crefname{algo}{Algorithm}{Algorithms}
 \setlength{\emergencystretch}{2em}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
 
 \newcommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}
 \newcommand{\figplaceholder}[1]{\fbox{\parbox[c][0.28\textwidth][c]{0.9\linewidth}{\centering\small #1}}}
@@ -44,7 +47,7 @@
 
 % ---------------------------------------------------------------------------------------------
 % Candidate titles (notes/title_options.md); the chosen one (1) is active below.
-% 1. Thermophoresis of two dissimilar aerosol spheres side by side with thermal-stress slip   [CHOSEN]
+% 1. Thermophoresis of two dissimilar aerosol spheres side by side with thermal-stress slip   [structured & 1st draft]
 % 2. A two-frame multipole collocation solution for the thermophoretic interaction of two aerosol
 %    spheres normal to their line of centers
 % 3. Thermal-stress slip reshapes the thermophoretic interaction of neighboring aerosol spheres
@@ -52,8 +55,10 @@
 %    slip-flow regime? Two spheres side by side
 % 5. Side-by-side thermophoresis: interaction, rotation and doublet mobility of aerosol spheres
 %    with thermal-stress slip
+% 6. Thermophoresis of aerosol sphere pairs with thermal-stress slip: non-interacting insulators and
+%    counter-moving conductors                                            [CHOSEN, 2nd draft]
 % ---------------------------------------------------------------------------------------------
-\title{Thermophoresis of two dissimilar aerosol spheres side by side with thermal-stress slip}
+\title{Thermophoresis of aerosol sphere pairs with thermal-stress slip: non-interacting insulators and counter-moving conductors}
 
 \author{M. S. Faltas}
 \affiliation{Department of Mathematics and Computer Science, Faculty of Science, Alexandria University, Alexandria,
@@ -84,6 +89,7 @@ Technology and Maritime Transport, Alexandria, Egypt}
 \input{sections/conclusion}
 
 \appendix
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
 \input{sections/appendix}
 
 \bibliography{references}

@@ -1,34 +1,31 @@
 \section{Conclusion}
 \label{sec:conclusion}
-% Guide bullets for the authors.
+% Guide bullets for the authors, ordered as the paper's strongest points.
 \begin{itemize}
-  \item Contributions: exact two-frame least-squares collocation solution for two dissimilar aerosol spheres side
-  by side in a transverse temperature gradient, including the thermal-stress slip; free pair and rigid doublet;
-  closed-form far-field law \cref{eq:farfield}.
-  \item Accuracy: isolated sphere reproduced to ten digits; exact no-slip resistance of Jeffrey and Onishi
-  reproduced to four digits down to a gap of $0.002a_1$; six-digit convergence down to a gap of $0.0075a_1$.
-  \item Far field: the leading interaction is the neighbour's thermal dipole plus its potential-dipole backflow,
-  exact to $O(d^{-6})$; for identical spheres it is independent of $C_h$, $C_s$ and $C_m$ (consistent with the cell
-  model of Chen and Keh \cite{chen2026thermophoresis}); rotation decays as $d^{-7}$.
-  \item Exact non-interaction of perfectly insulating spheres at every separation (identical spheres with any slip
-  coefficients; any sizes without frictional slip), the thermophoretic counterpart of Morrison's theorem
-  \cite{morrison1970electrophoresis, reed1976hydrodynamic}.
-  \item Surface coefficients (\cref{fig:cm,fig:ct,fig:ch}): $C_m^*$ lowers $U$ through $1+2C_m^*$ and amplifies
-  the thermal-stress slip ($C_m^*C_h$), reversing conducting spheres at $C_m^*=0.10$ ($C_h/C_s=2.56$) or 0.26
-  ($C_h/C_s=1$); $C_t^*$ makes conductors effectively more insulating, raising $U$ (0.16 to 0.54 for $k^*=10$) and
-  halving the relative interaction; the neighbour lowers the reversal threshold in $C_h/C_s$ (2.13 against 2.37).
-  \item Near field: the thermal-stress slip enlarges the reduction of the velocity of conducting identical spheres
-  at $s=0.95$ by one sixth to one half ($k^*=10$: 7.2\% to 8.4\%; $k^*=30$: 7.5\% to 11\%) and reduces their rotation.
-  \item Dissimilar pairs: with $C_h$ a highly conducting sphere migrates to the hot side next to a poor conductor
-  migrating to the cold side; the line of centres turns 56\% faster; for unequal sizes $C_h$ matters at all
-  separations through $U_j^{(0)}/U_i^{(0)}$.
-  \item Rigid doublet: slower than the free pair because counter-rotation is suppressed (4.7\% for identical
-  spheres, $k^*=10$, $s=0.99$, $C_h=0$); with a conductivity contrast and $C_h=3$ it rotates up to 65\% faster
-  ($\Omega_da_1T_0/(\nu E_\infty)=-0.056$), translates 2.6 times more slowly, and aligns with the more conducting
-  particle on the hot side within a time comparable to migrating a few radii.
+  \item Exact non-interaction: perfectly insulating spheres with common reduced coefficients $C_s$, $C_h$, $C_m^*$
+  migrate at the isolated velocity $(C_s+C_m^*C_h)/(1+2C_m^*)\,\nu E_\infty/T_0$ and do not rotate, at any separation
+  and in any arrangement (proved in \cref{app:insulating}; any sizes when $C_m=0$), the thermophoretic counterpart of
+  the theorem of Morrison \cite{morrison1970electrophoresis, reed1976hydrodynamic}.
+  \item Thermal-stress slip in the near field and in dissimilar pairs: it enlarges the near-contact slowing of
+  conducting identical spheres at $s=0.95$ by one sixth to one half ($k^*=10$: 7.2\% to 8.4\%; $k^*=30$: 7.5\% to
+  11\%) through a gap-side redistribution of the slips (stress slip $-80\%$, creep $-50\%$); it drives a conducting
+  sphere towards the hot side next to a poor conductor moving towards the cold side, lowers the reversal threshold
+  ($C_h/C_s=2.13$ against 2.37 for $k^*=100$; $k^*\approx32$ against 54 next to a poor conductor, \cref{fig:map}), and makes the line of centres turn 56\% faster.
+  \item Far field: closed-form law \cref{eq:farfield}, exact to $O(d^{-6})$; for identical spheres the normalized
+  interaction is independent of $C_h$, $C_s$ and $C_m$ (consistent with the cell model of Chen and Keh
+  \cite{chen2026thermophoresis}); rotation decays as $d^{-7}$.
+  \item Method and accuracy: two-frame least-squares collocation reproducing an exact bispherical solution to
+  $10^{-8}$, the exact resistance of Jeffrey and Onishi to four digits down to a gap of $0.002a_1$, with exponential
+  convergence and a symmetric, negative-definite resistance matrix.
+  \item Surface coefficients and doublet (\cref{fig:cm,fig:ct,fig:ch,fig:doublet}): $C_m^*$ lowers $U$ through
+  $1+2C_m^*$ and amplifies the thermal-stress slip ($C_m^*C_h$), reversing conducting spheres at $C_m^*=0.10$
+  ($C_h/C_s=2.56$) or 0.26 ($C_h/C_s=1$); $C_t^*$ makes conductors effectively insulating ($U$ from 0.16 to 0.54 for
+  $k^*=10$); a rigid doublet is 4.7\% slower than the free pair, and a dissimilar doublet rotates up to 65\% faster
+  and translates 2.7 times more slowly with $C_h=3$, aligning the conducting particle on the hot side within
+  4--400~ms for $a_1=1\,\mu$m.
   \item Limitations: slip-flow model with $\Kn\lesssim0.1$ and the thermal-stress slip as a second-order term
-  \cite{young2011thermophoresis}; quasi-steady, small P\'eclet number; representative coefficients
-  (\cref{tab:params}); gradient normal to the line of centres only.
-  \item Future work: arbitrary orientation by superposition with the axisymmetric problem; photophoresis of pairs
-  (internal heat sources); walls; chains and agglomerates of $N$ particles with thermal-stress slip.
+  \cite{young2011thermophoresis}; quasi-steady, small P\'eclet number; full-accommodation coefficients with
+  $C_h=1$--3 \cite{loesche2016photophoresis}; gaps above $0.002a_1$; gradient normal to the line of centres only.
+  \item Future work: arbitrary orientation by superposition with the axisymmetric problem; photophoresis of pairs;
+  walls; chains and agglomerates of $N$ particles, for which the non-interaction theorem provides an exact benchmark.
 \end{itemize}

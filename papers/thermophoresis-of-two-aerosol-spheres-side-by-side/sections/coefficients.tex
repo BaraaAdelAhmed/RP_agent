@@ -32,11 +32,19 @@ contact while it does not in the far field.
   \label{fig:slip}
 \end{figure}
 
-\Cref{fig:map} maps where the thermal-stress slip changes the motion of identical spheres. Panel (a) shows its
-effect on the isolated particle, \cref{eq:U0}. It speeds up poor conductors, by up to 60\% at $\Kn=0.2$, because the
-term $1+C_t^*k^*-k^*$ is positive for $k^*<1/(1-C_t^*)$, and slows down good conductors, reversing the motion inside
-the region bounded by the solid line, which exists only for $\Kn\lesssim0.115$ with the present coefficients. To
-separate the near-field effect from this rescaling, panel (b) shows
+\Cref{fig:map} maps where the thermal-stress slip changes the motion. Panel (a) is the regime map of a pair of
+equal spheres at $s=0.95$ with $C_h=3$ over the two conductivity ratios: both spheres migrate towards the cold side
+when both are poor conductors, both towards the hot side when both exceed the reversal value, and in opposite
+directions in the two remaining quadrants. \finding{The boundaries are not the isolated-particle threshold
+$k^*=54$ (dashed lines): next to a poorly conducting neighbour ($k_1^*=0.1$) a sphere reverses already at $k_2^*\approx32$, next to a
+neighbour with $k_1^*=4.6$ at $k_2^*\approx42$, and next to a good conductor at $k_2^*\approx56$, so that the
+neighbour enlarges the region of opposite migration by almost a factor of two in $k^*$.} The shift follows from
+\cref{eq:farfield}: near the threshold the particle's own velocity is small, and the backflow of a cold-ward neighbour,
+$-\tfrac12U_1^{(0)}(a/d)^3$, pushes it towards the hot side, whereas a conducting neighbour, itself almost at rest,
+exerts no such push. The isolated-particle effect underlying these thresholds speeds up poor conductors, by up to
+60\% at $\Kn=0.2$, because the term $1+C_t^*k^*-k^*$ of \cref{eq:U0N} is positive for $k^*<1/(1-C_t^*)$, and slows
+down good conductors, reversing them only for $\Kn\lesssim0.115$ with the present coefficients (solid line in panel
+b). To separate the near-field effect from this rescaling, panel (b) shows
 \begin{equation}
   \Delta_h=\frac{\left(U-U^{(0)}\right)_{C_h=3}-\left(U-U^{(0)}\right)_{C_h=0}
   \,U^{(0)}_{C_h=3}/U^{(0)}_{C_h=0}}{U^{(0)}_{C_h=0}}
@@ -56,10 +64,10 @@ small velocity of order $10^{-3}\nu E_\infty/T_0$ although an isolated particle 
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{fig_map}
-  \caption{Where the thermal-stress slip matters, identical spheres: (a) ratio of the isolated-sphere velocities
-  with $C_h=3$ and $C_h=0$, \cref{eq:U0}, over the conductivity ratio and the Knudsen number (dotted: ratio 1; solid:
-  reversal $U^{(0)}=0$); (b) the part of the interaction at $s=0.95$ that is not proportional to the
-  isolated-sphere velocity, $\Delta_h$ of \cref{eq:Deltah}, in per cent.}
+  \caption{Where the thermal-stress slip matters: (a) regime map of the direction of migration of two equal spheres at
+  $s=0.95$, $C_h=3$, $\Kn=0.05$, over the conductivity ratios (solid: $U_1=0$ or $U_2=0$; dashed: isolated-particle
+  reversal $k^*=54$); (b) for identical spheres, the part of the interaction at $s=0.95$ that is not proportional to
+  the isolated-sphere velocity, $\Delta_h$ of \cref{eq:Deltah}, in per cent (solid: reversal $U^{(0)}=0$).}
   \label{fig:map}
 \end{figure*}
 
@@ -170,7 +178,7 @@ rotate, with the more conducting sphere lagging behind, $\Omega_d<0$. Without th
 modest, $\Omega_da_1T_0/(\nu E_\infty)\approx-0.03$ for $\lambda=1$ and $k_2^*\ge100$, because both spheres are driven
 towards the cold side. With $C_h=3$ the conducting sphere is driven towards the hot side, as in \cref{fig:contrast},
 and the doublet rotates up to 65\% faster, reaching $-0.056$ at $\lambda\approx0.7$ for $k_2^*=1000$, while its
-translation is reduced by a factor of about 2.6. The maximum of $|\Omega_d|$ at an intermediate size ratio balances the
+translation is reduced by a factor of 2.7. The maximum of $|\Omega_d|$ at an intermediate size ratio balances the
 growing lever arm and thermophoretic force of the second sphere against its growing resistance to rotation. Such a doublet aligns its line of centres with the temperature gradient, with the more conducting particle on the
 hot side. The rotation time $|\Omega_d|^{-1}$, about $20a_1T_0/(\nu E_\infty)$, is comparable to the time taken to
 migrate a few radii, so the side-by-side configuration of a dissimilar doublet is transient.

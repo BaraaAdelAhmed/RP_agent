@@ -1,0 +1,115 @@
+\section{Validation and convergence}
+\label{sec:validation}
+
+A collocation solution is only as credible as its checks, and the near-contact results of the following sections
+rely on resolving gaps of a fraction of a percent of a radius. Before any physics is discussed, the solution is
+therefore compared with exact results in three limits and its convergence with the truncation is quantified for
+both the temperature and the flow.
+
+\subsection{Parameters}
+\label{sec:params}
+
+The surface coefficients are those used for full accommodation in the slip-flow studies of thermophoresis of
+Keh and Chen \cite{keh1995particle} and Chang and Keh \cite{chang2012effects}, listed in \cref{tab:params} with the
+ranges of the other parameters. The thermal-stress-slip coefficient is set to $C_h=3$, that is $C_{hs}=C_h/C_s=2.56$, in
+\cref{sec:freepairs,sec:mechanism,sec:farlaws}, a value large enough for the negative thermophoresis of highly
+conducting particles to occur at $\Kn=0.05$, and it is compared throughout with $C_h=0$, the model of the earlier
+two-particle studies, which isolates the contribution of the thermal-stress slip. The dependence on $C_{hs}$, including
+the value $C_{hs}=1$ used by Faltas et al.\ \cite{faltas2025thermo}, is mapped in \cref{sec:coefstudy}. Unless stated
+otherwise the Knudsen number
+is $\Kn=\ell/a_1=0.05$, typical of particles of a few micrometres in air at atmospheric pressure, for which the
+mean free path is about $0.07\,\mu$m.
+
+\begin{table}[t]
+\caption{Parameters of the computations. The Knudsen number is defined with the radius of particle 1, so the
+reduced coefficients of particle 2 are $C_{t2}^*=C_t\ell/a_2=C_t\Kn/\lambda$ and similarly for $C_{m2}^*$.}
+\label{tab:params}
+\begin{ruledtabular}
+\begin{tabular}{lll}
+Quantity & Symbol & Values\\
+\hline
+Jump coefficient & $C_t$ & 2.18\\
+Frictional slip & $C_m$ & 1.14\\
+Thermal creep & $C_s$ & 1.17\\
+Thermal-stress slip & $C_h$ & 0, 3 ($C_{hs}=C_h/C_s$: 0--4)\\
+Knudsen number & $\Kn=\ell/a_1$ & 0.05 (0.01--0.2)\\
+Conductivity ratios & $k_i^*$ & 0.1--1000\\
+Radius ratio & $\lambda=a_2/a_1$ & 0.1--4\\
+Separation parameter & $s=(a_1+a_2)/d$ & 0.02--0.995\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Comparison with exact results}
+\label{sec:exact}
+
+The isolated sphere is the first check. With one particle the collocation solution reproduces \cref{eq:U0} to ten
+significant digits for $C_h=0$ and $C_h=3$ and for $k^*$ from 0.1 to 100, including the negative velocity
+$U^{(0)}T_0/(\nu E_\infty)=-0.01656$ at $k^*=100$ with $C_h=3$, and gives a zero angular velocity to round-off. The
+second check is the hydrodynamic resistance. \Cref{tab:validation} compares the force on sphere 1 of two no-slip
+spheres translating side by side without rotation, with the exact values of Jeffrey and Onishi
+\cite{jeffrey1984calculation} and with the collocation results of Saad \cite{saad2015interactions}. The present
+values agree with the exact ones to all four printed digits, down to the gap $0.002a_1$ ($s=0.999$); the point
+collocation of Saad \cite{saad2015interactions} drifts from the exact values for $s\ge0.9$, by 7\% at $s=0.99$ and
+by an order of magnitude for counter-moving spheres at $s=0.999$, which shows the benefit of the least-squares
+formulation with Gauss--Legendre nodes. The third check is the far-field law, discussed with \cref{fig:farfield}
+below, which the collocation results approach with the predicted $O(d^{-6})$ error.
+
+\begin{table*}[t]
+\caption{Force coefficient $F_{1t}=-F_{1x}/(6\pi\mu a_1U_1)$ of two no-slip spheres translating side by side
+without rotation, with $U_2/U_1=\pm1$: present results ($N=120$), the exact values of Jeffrey and Onishi
+\cite{jeffrey1984calculation} (JO) and the collocation results of Saad \cite{saad2015interactions} (S16).}
+\label{tab:validation}
+\begin{ruledtabular}
+\begin{tabular}{llllllll}
+ & & \multicolumn{3}{c}{$U_2/U_1=1$} & \multicolumn{3}{c}{$U_2/U_1=-1$}\\
+$\lambda$ & $s$ & Present & JO & S16 & Present & JO & S16\\
+\hline
+\input{figures/table_validation}
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\subsection{Convergence}
+\label{sec:conv}
+
+Convergence is assessed in \cref{tab:convergence} for a demanding dissimilar pair, $\lambda=0.5$, $k_1^*=10$,
+$k_2^*=1$, $C_h=3$. For $s\le0.9$ twenty terms give six converged digits; at $s=0.99$ (gap $0.015a_1$) and
+$s=0.995$ (gap $0.0075a_1$) eighty terms give five to six digits, and the change from $N=80$ to $N=120$ is below
+$10^{-5}$ in every quantity. The same behaviour was found for all the parameter combinations below, and the
+truncation $N=40$, 80 and 120 is used for $s<0.9$, $0.9\le s<0.98$ and $s\ge0.98$.
+
+\begin{table*}[t]
+\caption{Convergence with the truncation $N$ for $\lambda=0.5$, $k_1^*=10$, $k_2^*=1$, $C_h=3$:
+normalized velocities and angular velocities $\hat\Omega_i=\Omega_ia_iT_0/(\nu E_\infty)$.}
+\label{tab:convergence}
+\begin{ruledtabular}
+\begin{tabular}{llllll}
+$s$ & $N$ & $U_1/U_1^{(0)}$ & $U_2/U_2^{(0)}$ & $\hat\Omega_1$ & $\hat\Omega_2$\\
+\hline
+\input{figures/table_convergence}
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\Cref{tab:convergence2} extends the test to identical conducting spheres ($k^*=10$) with and without the
+thermal-stress slip, down to $s=0.999$ (gap $0.002a_1$), and reports the leading temperature coefficient $S_{11}$,
+which measures the convergence of the thermal problem alone. The temperature converges much faster than the flow:
+$S_{11}$ is fixed to seven digits with $N=40$ even at $s=0.999$. The velocity needs $N=120$ for five digits at
+$s=0.999$, and the rotation, which is a near-contact quantity, converges one digit more slowly; the thermal-stress
+slip, which involves second derivatives of the temperature at the surface, does not slow the convergence noticeably.
+Gaps below $0.002a_1$, where lubrication-type expansions would be needed, are not considered.
+
+\begin{table*}[t]
+\caption{Convergence with $N$ for identical spheres, $k^*=10$, $\Kn=0.05$: the temperature coefficient $S_{11}$ of
+\cref{eq:Tseries}, and the normalized velocity and angular velocity with $C_h=0$ and $C_h=3$.}
+\label{tab:convergence2}
+\begin{ruledtabular}
+\begin{tabular}{lllllll}
+ & & & \multicolumn{2}{c}{$C_h=0$} & \multicolumn{2}{c}{$C_h=3$}\\
+$s$ & $N$ & $S_{11}$ & $U/U^{(0)}$ & $\Omega_1a_1/U^{(0)}$ & $U/U^{(0)}$ & $\Omega_1a_1/U^{(0)}$\\
+\hline
+\input{figures/table_convergence2}
+\end{tabular}
+\end{ruledtabular}
+\end{table*}

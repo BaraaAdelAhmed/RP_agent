@@ -145,3 +145,14 @@ sphere; dissimilar pair reverses earlier, 2.13 and 1.93, by the neighbour's back
 Panel (b) curve k* = 100 removed (divergent normalization). **Valid after fix.**
 Schematic: redrawn (author request): shaded spheres, hot-to-cold colour field with undisturbed isotherms, gas
 molecules; geometry, U_i, Ω_i, a_i, k_i, d, axes, forcing; no boundary conditions or equations (§5). **Valid.**
+
+## 2nd-draft figures
+### Fig. convergence (fig_convergence.pdf)
+Expected: exponential decay of the truncation error with N, slower as s → 1; temperature (S_11) faster than the flow;
+rotation (near-contact quantity) slower than translation. Observed: all three; rates 0.46/0.18/0.086 per term
+(s = 0.9/0.99/0.999); at s = 0.999 a floor near 1e-6 (U) and 1e-5 (Ω) set by the N = 170 reference. **Valid.**
+### Fig. map (a) regime map (fig_map.pdf)
+Expected: four quadrants separated near the isolated reversal k* = 54; the boundary of a conductor shifted
+downwards next to a poor conductor (backflow of the cold-ward neighbour pushes it hot-ward), essentially unshifted
+next to a conductor. Observed: boundary at k2* = 31.7 (k1* = 0.1), 42.1 (4.6), 52.4 (32), 56.0 (≥ 1470); symmetric
+under k1* ↔ k2*. **Valid.** Replaces the former closed-form panel (a) (isolated-sphere ratio, now described in words).

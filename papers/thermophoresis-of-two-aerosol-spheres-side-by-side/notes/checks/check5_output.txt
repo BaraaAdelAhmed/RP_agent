@@ -1,0 +1,17 @@
+quantity                                   printed   computed  ok
+slowing k*=10, Ch=0 (%)                        7.2      7.218  yes
+slowing k*=10, Ch=3 (%)                        8.4      8.407  yes
+slowing k*=30, Ch=0 (%)                        7.5      7.471  yes
+slowing k*=30, Ch=3 (%)                         11      11.04  yes
+reorientation faster (%)                        56      55.68  yes
+doublet rotation faster (%)                     65      65.41  yes
+doublet translation ratio                      2.6      2.678  yes
+doublet vs free pair (%)                       4.7      4.693  yes
+reversal C_m* (C_h/C_s=2.56)                   0.1        0.1  yes
+reversal C_m* (C_h/C_s=1.00)                  0.26     0.2625  yes
+pair reversal C_h/C_s k2*=100                 2.13      2.133  yes
+isolated reversal C_h/C_s k*=100              2.37       2.37  yes
+U k*=10 at C_t*=0                             0.16     0.1591  yes
+U k*=10 at C_t*=0.5                           0.54     0.5442  yes
+k*_rev (Kn=0.05, Ch=3)                          54      54.01  yes
+U0 k*=100, Ch=3                           -0.01656   -0.01656  yes

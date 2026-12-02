@@ -161,8 +161,13 @@ class Pair:
             dninf = -nv[:, 0]
             b[row:row + K] = -(Tinf - self.Ct[i] * self.Kn * dninf)
             b[row + K:row + 2 * K] = dninf
-        sol, *_ = np.linalg.lstsq(A, b, rcond=None)
-        self.Tres = np.linalg.norm(A @ sol - b) / np.linalg.norm(b)
+        # equilibrate rows (the flux rows carry k_i, which can be large) and columns before the least-squares solve
+        rs = np.linalg.norm(A, axis=1); rs[rs == 0] = 1
+        As, bs = A / rs[:, None], b / rs
+        cs = np.linalg.norm(As, axis=0); cs[cs == 0] = 1
+        sol, *_ = np.linalg.lstsq(As / cs, bs, rcond=None)
+        sol = sol / cs
+        self.Tres = np.linalg.norm(As @ sol - bs) / np.linalg.norm(bs)
         self.Tcoef = sol
 
     def temp_fields(self, X):

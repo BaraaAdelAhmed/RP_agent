@@ -4,7 +4,9 @@
 
 \subsection*{Thermophoresis in the slip-flow regime}
 \begin{itemize}
-  \item Thermophoresis: a particle in a gas with a temperature gradient migrates towards the colder region;
+  \item Thermophoresis: a particle in a gas with a temperature gradient migrates towards the colder region
+  (review by Zheng \cite{zheng2002thermophoresis}; transition-regime measurements by Jansen et
+  al.\ \cite{jansen2025experiments});
   applications in particle sampling (thermal precipitators), deposition on cold walls (heat exchangers, gas
   turbines, semiconductor processing), soot and combustion aerosols, and atmospheric particles.
   \item Slip-flow regime (small Knudsen number): continuum equations with four surface effects. Brock
@@ -44,17 +46,22 @@
   \item Gap: no exact two-body solution of thermophoretic interaction with the thermal-stress slip; the
   side-by-side configuration of dissimilar spheres has not been mapped across separation, size, conductivity and
   Knudsen number, nor has the rigid doublet with thermal-stress slip.
-  \item Contribution 1: a two-frame multipole least-squares collocation solution of the coupled temperature and
-  Stokes problems with temperature jump, thermal creep, frictional slip and thermal-stress slip, validated against
-  the isolated sphere and the exact resistance of Jeffrey and Onishi \cite{jeffrey1984calculation}.
-  \item Contribution 2: a closed-form far-field law for the particle velocities, \cref{eq:farfield}, with an error
-  of $O(d^{-6})$, and the $d^{-7}$ decay of the rotation with its mechanism.
-  \item Contribution 3: a parametric map showing where the thermal-stress slip changes the interaction (near
-  contact, dissimilar conductivities) and where it does not (far field, identical spheres, insulators), with the
-  effect of each normalized coefficient $C_m^*$, $C_t^*$ and $C_h/C_s$ (in the style of Faltas et
-  al.\ \cite{faltas2025thermo}); the exact non-interaction of insulating spheres.
-  \item Contribution 4: the translational and rotational velocities of a rigid doublet with thermal-stress slip.
-  \item Organisation: formulation (Sec.~II), solution (Sec.~III), validation and convergence (Sec.~IV), free pairs
-  (Sec.~V), surface coefficients and rigid doublet (Sec.~VI), conclusions (Sec.~VII); boundary-condition algebra in
-  Appendix~B.
+  \item Contribution 1 (exact result): perfectly insulating spheres with common surface coefficients do not
+  interact at any separation or arrangement; proof in \cref{app:insulating}; thermophoretic counterpart of
+  Morrison's theorem \cite{morrison1970electrophoresis}.
+  \item Contribution 2: the thermal-stress slip changes two-body thermophoresis near contact and for dissimilar
+  pairs (opposite migration, lowered reversal threshold, faster reorientation), although it leaves the far-field
+  interaction of identical spheres unchanged.
+  \item Contribution 3: a closed-form far-field law, \cref{eq:farfield}, with an $O(d^{-6})$ error, and the $d^{-7}$
+  decay of the rotation with its mechanism.
+  \item Contribution 4: a two-frame multipole least-squares collocation method validated against an exact
+  bispherical solution and the exact resistance of Jeffrey and Onishi \cite{jeffrey1984calculation}, with
+  exponential convergence.
+  \item Contribution 5: maps of the normalized coefficients $C_m^*$, $C_t^*$ and $C_h/C_s$ (in the parametrization
+  of Faltas et al.\ \cite{faltas2025thermo}) and the mobility of a rigid doublet with thermal-stress slip.
+  \item State the overlap with Keh and Chen \cite{keh1996thermophoresis} openly: same geometry and method family,
+  without the thermal-stress slip, the exact result, the far-field law or the doublet.
+  \item Organisation: formulation (\cref{sec:formulation}), solution (\cref{sec:analysis}), validation and
+  convergence (\cref{sec:validation}), free pairs (\cref{sec:freepairs}), surface coefficients and rigid doublet
+  (\cref{sec:coefficients}), conclusions (\cref{sec:conclusion}); boundary-condition algebra in \cref{app:bc}.
 \end{itemize}

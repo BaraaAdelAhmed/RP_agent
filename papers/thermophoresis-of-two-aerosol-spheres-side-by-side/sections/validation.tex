@@ -6,19 +6,31 @@ rely on resolving gaps of a fraction of a percent of a radius. Before any physic
 therefore compared with exact results in three limits and its convergence with the truncation is quantified for
 both the temperature and the flow.
 
-\subsection{Parameters}
-\label{sec:params}
-
-The surface coefficients are those used for full accommodation in the slip-flow studies of thermophoresis of
-Keh and Chen \cite{keh1995particle} and Chang and Keh \cite{chang2012effects}, listed in \cref{tab:params} with the
-ranges of the other parameters. The thermal-stress-slip coefficient is set to $C_h=3$, that is $C_{hs}=C_h/C_s=2.56$, in
-\cref{sec:freepairs,sec:mechanism,sec:farlaws}, a value large enough for the negative thermophoresis of highly
-conducting particles to occur at $\Kn=0.05$, and it is compared throughout with $C_h=0$, the model of the earlier
+The coefficients $C_t=2.18$, $C_m=1.14$ and $C_s=1.17$ are those recommended for full accommodation by Talbot et
+al.\ \cite{talbot1980thermophoresis} and used in the slip-flow analysis of Faltas et al.\ \cite{faltas2025thermo};
+they are listed in \cref{tab:params} with the ranges of the other parameters. Values of the thermal-stress-slip coefficient between 1 and 3 have been used, following Chang and Keh
+\cite{chang2012effects}, as summarized by Loesche and Husmann \cite{loesche2016photophoresis}. In
+\cref{sec:freepairs,sec:mechanism,sec:farlaws} the upper value $C_h=3$, that is $C_{hs}=C_h/C_s=2.56$, is used, for
+which the negative thermophoresis of highly conducting particles occurs at $\Kn=0.05$, and it is compared throughout with $C_h=0$, the model of the earlier
 two-particle studies, which isolates the contribution of the thermal-stress slip. The dependence on $C_{hs}$, including
 the value $C_{hs}=1$ used by Faltas et al.\ \cite{faltas2025thermo}, is mapped in \cref{sec:coefstudy}. Unless stated
 otherwise the Knudsen number
 is $\Kn=\ell/a_1=0.05$, typical of particles of a few micrometres in air at atmospheric pressure, for which the
 mean free path is about $0.07\,\mu$m.
+
+These ranges correspond to real aerosols as follows. In air at 300~K and atmospheric pressure ($\nu\approx1.6\times
+10^{-5}\,$m$^2$/s, $k\approx0.026\,$W/(m\,K)), $\Kn=0.01$--0.1 covers radii from about $7\,\mu$m down to
+$0.7\,\mu$m, and smaller particles at reduced pressure; the slip-flow model is accurate up to $\Kn\approx0.1$, beyond
+which the transition regime measured by Jansen et al.\ \cite{jansen2025experiments} begins. The conductivity ratio
+$k^*$ is of order 1--10 for organic and oil droplets, of order $10^1$--$10^2$ for water droplets, silica and
+carbonaceous particles, and $10^2$--$10^4$ for salts and metals \TODO{add a handbook reference for the particle
+conductivities}, so the range of \cref{tab:params} spans the aerosols of thermophoretic sampling and deposition reviewed
+by Zheng \cite{zheng2002thermophoresis}. With gradients $E_\infty=10^3$--$10^5\,$K/m, typical of thermal precipitators
+and of boundary layers over cooled walls, the velocity scale $\nu E_\infty/T_0$ is $0.05$--$5\,$mm/s, so that for a
+particle of radius $1\,\mu$m the Reynolds and P\'eclet numbers are below $10^{-3}$ and the relative temperature
+variation $E_\infty a/T_0$ is below $10^{-3}$, confirming the assumptions of \cref{sec:config}. The rotation time
+$|\Omega_d|^{-1}\approx20a_1T_0/(\nu E_\infty)$ of a dissimilar doublet found in \cref{sec:farlaws} is then of order
+4--400~ms for $a_1=1\,\mu$m.
 
 \begin{table}[t]
 \caption{Parameters of the computations. The Knudsen number is defined with the radius of particle 1, so the
@@ -39,9 +51,6 @@ Separation parameter & $s=(a_1+a_2)/d$ & 0.02--0.995\\
 \end{tabular}
 \end{ruledtabular}
 \end{table}
-
-\subsection{Comparison with exact results}
-\label{sec:exact}
 
 The isolated sphere is the first check. With one particle the collocation solution reproduces \cref{eq:U0} to ten
 significant digits for $C_h=0$ and $C_h=3$ and for $k^*$ from 0.1 to 100, including the negative velocity
@@ -70,9 +79,6 @@ $\lambda$ & $s$ & Present & JO & S16 & Present & JO & S16\\
 \end{ruledtabular}
 \end{table*}
 
-\subsection{Convergence}
-\label{sec:conv}
-
 Convergence is assessed in \cref{tab:convergence} for a demanding dissimilar pair, $\lambda=0.5$, $k_1^*=10$,
 $k_2^*=1$, $C_h=3$. For $s\le0.9$ twenty terms give six converged digits; at $s=0.99$ (gap $0.015a_1$) and
 $s=0.995$ (gap $0.0075a_1$) eighty terms give five to six digits, and the change from $N=80$ to $N=120$ is below
@@ -98,7 +104,26 @@ which measures the convergence of the thermal problem alone. The temperature con
 $S_{11}$ is fixed to seven digits with $N=40$ even at $s=0.999$. The velocity needs $N=120$ for five digits at
 $s=0.999$, and the rotation, which is a near-contact quantity, converges one digit more slowly; the thermal-stress
 slip, which involves second derivatives of the temperature at the surface, does not slow the convergence noticeably.
-Gaps below $0.002a_1$, where lubrication-type expansions would be needed, are not considered.
+The convergence is exponential (\cref{fig:convergence}): the error in $U$ decays as $e^{-0.46N}$, $e^{-0.18N}$ and
+$e^{-0.086N}$ at $s=0.9$, 0.99 and 0.999, so that with the truncations used the plotted velocities carry relative
+errors below $10^{-7}$. Two further checks are independent of the collocation. For perfectly conducting spheres
+without jump the temperature problem has an exact solution in bispherical coordinates, a series in
+$\sqrt{\cosh\eta-\cos\mu}\,P_n^1(\cos\mu)\cosh[(n+\tfrac12)\eta]$ \cite{happel1983low}, which the collocation
+field reproduces to $10^{-8}$ at exterior points for gaps down to $0.05a_1$ ($10^{-6}$ at the centre of the
+narrowest gap, where the temperature itself is small); and the resistance matrix of the slip
+spheres is symmetric to round-off and negative definite, as required by the Lorentz reciprocal theorem and by
+positive dissipation \cite{happel1983low}. Gaps below $0.002a_1$, where lubrication-type expansions would be needed,
+are not considered.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_convergence}
+  \caption{Error analysis: relative error, against a reference with $N=170$, of (a) the velocity $U$ (solid) and the
+  temperature coefficient $S_{11}$ (dotted) and (b) the angular velocity $\Omega_1$ of identical spheres
+  ($k^*=10$, $C_h=3$) versus the truncation $N$, for $s=0.9$, 0.99, 0.995 and 0.999; dashed line: $10^{-6}$. At
+  $s=0.999$ the errors level off near $10^{-6}$ ($U$) and $10^{-5}$ ($\Omega_1$), the accuracy of the reference.}
+  \label{fig:convergence}
+\end{figure*}
 
 \begin{table*}[t]
 \caption{Convergence with $N$ for identical spheres, $k^*=10$, $\Kn=0.05$: the temperature coefficient $S_{11}$ of

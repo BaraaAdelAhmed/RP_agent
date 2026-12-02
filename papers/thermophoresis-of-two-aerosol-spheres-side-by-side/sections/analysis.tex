@@ -2,10 +2,10 @@
 \label{sec:analysis}
 
 The particle velocities are fixed by the first moments of the surface traction, but these moments depend on the
-complete temperature and flow fields around both spheres. This section represents those fields so that the boundary conditions on each sphere can be imposed
-accurately even when the gap is a small fraction of a radius. It then extracts the force and torque without
-integrating the traction numerically, and identifies the parts of the interaction that survive at large separation,
-where a closed form can replace the computation.
+complete temperature and flow fields around both spheres. The difficulty is to represent those fields so that the
+boundary conditions on each sphere hold accurately when the gap is a small fraction of a radius, while the force and
+torque remain accessible without integrating the traction numerically; and at large separation, the question is
+which parts of the interaction survive, so that a closed form can replace the computation.
 
 \subsection{Multipole representation and boundary collocation}
 \label{sec:multipole}
@@ -54,44 +54,12 @@ operator \cite{oneill1986slip}. Their solutions that decay outside sphere $i$ ar
   \Phi_i&=\sum_{n=1}^{\infty}C_{in}r_i^{-n}\sin\theta_i\,P_n^1(\zeta_i),
   \label{eq:Phi}
 \end{align}
-and the total flow is the sum of the two representations. The velocity components follow from
-\cref{eq:urep,eq:Psi,eq:Phi}; writing $P=P_n^1(\cos\theta_i)$ and $P'=\dd P/\dd\theta_i$ and omitting the
-sum over $n$ and the index $i$,
-\begin{align}
-  u_r&=n(n+1)\left(A_{n}r^{-n-2}+B_{n}r^{-n}\right)P\cos\phi,\label{eq:ur}\\
-  \frac{u_\theta}{\cos\phi}&=\left[-nA_{n}r^{-n-2}+(2-n)B_{n}r^{-n}\right]P'\nonumber\\
-  &\quad+C_{n}r^{-n-1}\frac{P}{\sin\theta},\label{eq:ut}\\
-  \frac{u_\phi}{\sin\phi}&=\left[nA_{n}r^{-n-2}+(n-2)B_{n}r^{-n}\right]\frac{P}{\sin\theta}\nonumber\\
-  &\quad-C_{n}r^{-n-1}P',\label{eq:up}
-\end{align}
-and the pressure is $p=2\mu\cos\phi\sum_n n(2n-1)B_{n}r^{-n-1}P$. The six stress components are listed in
-\cref{app:basis}; they were derived symbolically for general $n$, with the second and higher derivatives of $P$
-eliminated through Legendre's equation, and each basis field was checked to satisfy \cref{eq:stokes} exactly. The
-traction components needed on the surface are, with the auxiliary group
-$Q_n=n(n+2)A_{n}r^{-n-3}+(n^2-1)B_{n}r^{-n-1}$,
-\begin{align}
-  \frac{\Pi_{r\theta}}{\mu\cos\phi}&=2Q_nP'-(n+2)C_{n}r^{-n-2}\frac{P}{\sin\theta},\label{eq:Prt}\\
-  \frac{\Pi_{r\phi}}{\mu\sin\phi}&=-2Q_n\frac{P}{\sin\theta}+(n+2)C_{n}r^{-n-2}P'.\label{eq:Prp}
-\end{align}
-
-On sphere 1 the frame-2 contributions are transferred with \cref{eq:rotation}. For the velocity,
-\begin{equation}
-  \begin{aligned}
-  u_{r_1}&=u_{r_2}\cos\tau-u_{\theta_2}\sin\tau,\\
-  u_{\theta_1}&=u_{r_2}\sin\tau+u_{\theta_2}\cos\tau,
-  \end{aligned}
-  \label{eq:utransfer}
-\end{equation}
-with $u_\phi$ unchanged; for the tangential traction and, in the same way, for the tangential part of
-$\bn\cdot\nabla\nabla T$,
-\begin{align}
-  \be_{r_1}\cdot\bPi^{(2)}\cdot\be_{\theta_1}&=\tfrac12\sin2\tau\left(\Pi^{(2)}_{r_2r_2}
-  -\Pi^{(2)}_{\theta_2\theta_2}\right)+\cos2\tau\,\Pi^{(2)}_{r_2\theta_2},\label{eq:Ptransfer1}\\
-  \be_{r_1}\cdot\bPi^{(2)}\cdot\be_{\phi}&=\cos\tau\,\Pi^{(2)}_{r_2\phi}-\sin\tau\,\Pi^{(2)}_{\theta_2\phi},
-  \label{eq:Ptransfer2}
-\end{align}
-where the superscript (2) denotes the stress of the frame-2 series in frame-2 components. The transfer to sphere 2
-of the frame-1 contributions follows on replacing $\tau$ by $-\tau$ and exchanging the indices. Inserting the series
+and the total flow is the sum of the two representations. The velocity, pressure and stress of each term,
+derived symbolically for general $n$ with the second and higher derivatives of $P_n^1$ eliminated through Legendre's
+equation and checked to satisfy \cref{eq:stokes} exactly, are listed in \cref{app:basis}. On each sphere the series
+centred on the other sphere contributes through its own frame components, which are projected with the rotation
+\cref{eq:rotation} as vectors (velocity, temperature gradient) and as symmetric tensors (stress, temperature Hessian);
+the transfer formulas are derived in \cref{app:bc}. Inserting the series
 into \cref{eq:slipbc} and using \cref{eq:reduced} gives, on $r_1=a_1$, three scalar conditions. The temperature
 enters them through the tangential slip driven by the temperature field,
 \begin{align}
@@ -168,9 +136,7 @@ nodes, transferring frame-$j$ terms with \cref{eq:dr1,eq:utransfer,eq:Ptransfer1
 \end{figure}
 
 The cost is dominated by the least-squares solution of a $6K\times6N$ system, $O(N^3)$ operations; with $N=120$,
-sufficient for gaps down to $0.005a_1$, one configuration takes about one second on a laptop.
-
-At large separation the interaction can be found in closed form by the method of reflections (\cref{app:farfield}).
+sufficient for gaps down to $0.005a_1$, one configuration takes about one second on a laptop. At large separation the interaction can be found in closed form by the method of reflections (\cref{app:farfield}).
 Particle $j$ alone perturbs the temperature by the dipole $E_\infty\sigma_ja_j^3x/r_j^3$, with
 \begin{equation}
   \sigma_j=\frac{k_j^*\left(1-C_{tj}^*\right)-1}{2+k_j^*\left(1+2C_{tj}^*\right)},

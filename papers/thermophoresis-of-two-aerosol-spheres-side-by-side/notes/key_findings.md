@@ -32,3 +32,10 @@ Main points of Secs. V–VI, in the order the reader meets them.
 
 7. **Rigid doublet** slower than the free pair (4.7 %, counter-rotation suppressed); a dissimilar doublet rotates up
    to 65 % faster with C_h and aligns with the conducting particle on the hot side (Fig. doublet).
+
+## Added in the 2nd draft
+8. **Non-interaction theorem proved** (Appendix E) and generalized to any number and arrangement of spheres with
+   common C_s, C_h, C_m* (any shape when C_m = 0).
+9. **Neighbour-shifted reversal threshold** (Fig. map a, `\finding`): at s = 0.95, C_h = 3, a sphere next to a poor
+   conductor (k1* = 0.1) reverses at k2* ≈ 32 instead of the isolated 54; next to a conductor at ≈ 56. Mechanism:
+   the cold-ward neighbour's backflow −½U_1^(0)(a/d)³ (Eq. farfield). Converged (N = 80 at s = 0.95, error < 1e-8).

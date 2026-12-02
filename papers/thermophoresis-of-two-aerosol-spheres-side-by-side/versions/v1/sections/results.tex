@@ -1,0 +1,127 @@
+\section{Freely suspended pairs}
+\label{sec:freepairs}
+
+A neighbouring particle changes thermophoresis through three channels: it distorts the temperature gradient that
+drives the slip, it entrains the gas through its own motion, and it adds viscous resistance. How these channels
+combine for freely suspended pairs, and whether the thermal-stress slip alters their balance or merely rescales the
+isolated-particle velocity, depends on the materials of the two particles and on their separation.
+
+\subsection{Identical spheres and the non-interaction of insulators}
+\label{sec:identical}
+
+For identical spheres (\cref{fig:identical}) the neighbour always slows the pair down, and the slowing grows
+with the conductivity: at $s=0.95$ the velocity is reduced by 0.6\%, 3.6\%, 7.2\% and 7.5\% for $k^*=0.1$, 1, 10 and
+30 when $C_h=0$. The far-field law explains the ordering. The neighbour's thermal dipole lowers the local gradient in
+proportion to $\sigma$, which increases from $-0.43$ to $0.67$ over this range of $k^*$, while its backflow
+retards the particle by the fixed amount $\tfrac12(a/d)^3U^{(0)}$; for a poor conductor the two nearly cancel,
+$\sigma+\tfrac12=0.07$ at $k^*=0.1$, which is why that curve stays within 1\% of unity. For $s\lesssim0.6$ the
+solid and dashed curves coincide, as \cref{eq:farfield} predicts: the normalized interaction of identical spheres is
+then independent of the thermal-stress slip, the result found by Chen and Keh \cite{chen2026thermophoresis} for a
+suspension in a cell model. Near contact this independence fails. At $s=0.95$, $C_h=3$ lowers $U/U^{(0)}$ from
+0.928 to 0.916 for $k^*=10$ and from 0.925 to 0.890 for $k^*=30$, so the thermal-stress slip enlarges the
+near-contact reduction of the velocity of conducting spheres by about one sixth and one half, respectively. The thermal-stress slip responds to the curvature of the
+temperature field, which in the gap is set by the neighbour's higher multipoles rather than by its dipole, and these
+higher multipoles are not proportional to the isolated-particle slip; \cref{fig:slip} shows this directly. The velocity has a shallow minimum near $s\approx0.93$--0.96 and then rises slightly towards contact. The rise is
+converged (\cref{tab:convergence2}); it reflects the falling drag on two co-moving spheres near contact, visible in
+the $U_2/U_1=1$ column of \cref{tab:validation}, while the thermal driving saturates.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_identical}
+  \caption{Identical spheres side by side: (a) normalized velocity $U/U^{(0)}$ and (b) normalized angular
+  velocity $\Omega_1a_1/U^{(0)}=-\Omega_2a_2/U^{(0)}$ against the separation parameter $s$, for $k^*=0.1$, 1, 10 and
+  30, with $C_h=3$ (solid) and $C_h=0$ (dashed); $\Kn=0.05$. Each curve is normalized with its own isolated-sphere
+  velocity \cref{eq:U0}.}
+  \label{fig:identical}
+\end{figure*}
+
+The angular velocity (\cref{fig:identical}b) is negligible for $s\lesssim0.6$, consistent with the $d^{-7}$ decay
+derived in \cref{sec:forces}, and grows steeply near contact to $\Omega a/U^{(0)}=0.06$--0.28 at $s=0.995$. Its sign,
+$\Omega_1>0$ and $\Omega_2<0$, means that the surfaces facing the gap move forward, in the direction of migration,
+faster than the outer surfaces. The thermal-stress slip reduces the normalized rotation of conducting spheres, by a
+factor of 1.4 for $k^*=10$ and 3.7 for $k^*=30$ at $s=0.995$, whereas it hardly changes that of poor conductors, again a near-field effect absent from the far-field
+analysis. The mirror symmetry $\Omega_1=-\Omega_2$, $U_1=U_2$ is satisfied by the computed solution to $10^{-13}$.
+
+The weak interaction of poor conductors is the remnant of an exact result. \finding{For perfectly insulating
+spheres, $k^*=0$, the pair moves with exactly the isolated-particle velocity and does not rotate, at every
+separation: the computed velocities equal $U^{(0)}$ to round-off ($10^{-10}$) down to $s=0.99$, with frictional slip
+$C_m^*$ up to 0.3 and with the thermal-stress slip, for identical spheres, and for spheres of any size when $C_m=0$.}
+The reason is the thermophoretic counterpart of the theorem of Morrison \cite{morrison1970electrophoresis} for
+electrophoresis with thin double layers, which Reed and Morrison \cite{reed1976hydrodynamic} used to show that such
+particles do not interact \cite{anderson1989colloid}. With $\partial T/\partial n=0$ on both surfaces the gas temperature is the potential of the irrotational flow past
+the fixed spheres, and the creep slip is proportional to its tangential velocity. The thermal-stress slip reduces to a
+multiple of the same field, because $\partial_r(r^{-1}\partial_\theta T)=r^{-1}\partial_\theta(\partial_rT)-r^{-2}
+\partial_\theta T$ and $\partial_rT=0$. A uniform translation of both particles combined with that potential flow then
+satisfies every condition. The theorem
+fails as soon as heat crosses the surfaces ($k^*>0$), and its residue is the factor $\sigma+\tfrac12$ in
+\cref{eq:farfield}, which vanishes at $k^*=0$ without temperature jump.
+
+\subsection{Size and conductivity contrasts}
+\label{sec:contrasts}
+
+Unequal sizes (\cref{fig:size}) make the interaction strongly asymmetric. A small sphere next to a large one is
+slowed considerably, to $U_1/U_1^{(0)}=0.37$ ($C_h=0$) and 0.24 ($C_h=3$) for $\lambda=4$ at $s=0.995$, whereas the
+large sphere is almost unaffected by a small neighbour. In \cref{eq:farfield} the influence of particle $j$ on
+particle $i$ scales with $(a_j/d)^3$, which for fixed $s$ is large when particle $j$ is the larger one, and the
+backflow term carries the ratio $U_j^{(0)}/U_i^{(0)}$. For particles of the same material but different radii this
+ratio differs from one because the reduced slip and jump lengths $C_t\ell/a_i$ and $C_m\ell/a_i$ differ, and the
+thermal-stress slip, whose weight in \cref{eq:U0} grows with $C_m\ell/a_i$, lowers the velocity of the small sphere
+more than that of the large one. The ratio, and with it the interaction, therefore increases with $C_h$: for
+dissimilar sizes the thermal-stress slip matters at all separations, not only near contact. For $\lambda=0.25$ and 0.5 the large sphere 1 even moves up to 1.5\% faster than alone near contact
+(\cref{fig:size}a), the same reduction of the drag on co-moving spheres that produces the upturn in
+\cref{fig:identical}(a), here not offset by the weak thermal influence of the small neighbour.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_size}
+  \caption{Spheres of different size, $k_1^*=k_2^*=10$: normalized velocities of (a) sphere 1 and (b) sphere 2
+  against $s$ for $\lambda=a_2/a_1=0.25$, 0.5, 2 and 4, with $C_h=3$ (solid) and $C_h=0$ (dashed). Because
+  $\Kn=\ell/a_1=0.05$ is fixed, $\lambda=4$ and $\lambda=0.25$ are not mirror images of each other.}
+  \label{fig:size}
+\end{figure*}
+
+A conductivity contrast (\cref{fig:contrast}) produces the qualitatively new behaviour. With $C_h=3$ and
+$\Kn=0.05$ the numerator of \cref{eq:U0} vanishes at $k^*\approx54$, so a sphere with $k_2^*=100$ or 1000 migrates
+towards the hot side while its neighbour with $k_1^*=1$ migrates towards the cold side, at every separation
+(\cref{fig:contrast}b). Without the thermal-stress slip both particles move towards the cold side. The velocity of the poorly
+conducting sphere changes by less than 9\%, because the conducting neighbour's dipole, which lowers the
+gradient ($\sigma_2\approx0.7$), and its reversed backflow, which pushes sphere 1 forward, nearly cancel. The
+conducting sphere, in contrast, feels the backflow of its neighbour, and because its own velocity is small with
+$C_h=3$, its normalized velocity changes by up to 140\% ($k_2^*=100$) and 66\% ($k_2^*=1000$) near contact,
+against 10\% without the thermal-stress slip. The difference $U_1-U_2$ is not an interaction effect, but it sets how fast the line of centres turns away from
+the normal to the gradient (\cref{fig:contrast}c). At $s=0.995$ it is 56\% larger with $C_h=3$ than with $C_h=0$ for
+$k_2^*\ge100$: the thermal-stress slip accelerates the reorientation of dissimilar pairs, after which the axisymmetric
+problem studied by Chen and Keh \cite{chen1995axisymmetric} applies.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_contrast}
+  \caption{Spheres of different conductivity, $\lambda=1$, $k_1^*=1$: velocities of (a) sphere 1 and (b) sphere 2,
+  and (c) the rate $(U_1-U_2)/d$ at which the line of centres turns, against $s$, for $k_2^*=1$, 10, 100 and 1000,
+  with $C_h=3$ (solid) and $C_h=0$ (dashed); velocities in units of $\nu E_\infty/T_0$.}
+  \label{fig:contrast}
+\end{figure*}
+
+\subsection{Temperature and flow fields}
+\label{sec:fields}
+
+\Cref{fig:fields} shows the fields behind the results of \cref{sec:identical,sec:contrasts}. A poor conductor (panel a) is cooled on its cold side and
+warmed on its hot side relative to the imposed field ($\sigma<0$), so the isotherms crowd around it and the gradient
+in the gap is enhanced, whereas a good conductor (panel b, $\sigma>0$) equalizes its temperature and weakens the
+gradient between the spheres. In both cases the gas is pushed ahead of each particle and returns around it in the
+potential-dipole pattern of \cref{sec:forces}, and the two return flows meet in the gap; for conductors the weaker
+gap gradient and this backflow combine to slow the pair. In the dissimilar pair of panel (c) the sphere with
+$k_1^*=1$ hardly disturbs the temperature, $\sigma_1\approx0$, while the conducting sphere, moving towards the hot
+side, drives a reversed dipole flow whose return branch on its equatorial line points towards the cold side and
+pushes the poor conductor forward, the term $-\tfrac12U_2^{(0)}(a_2/d)^3>0$ of \cref{eq:farfield}. A small conducting sphere (panel d) disturbs the temperature only weakly, because its dipole strength scales with
+$a_2^3$. It is held back by the return flow of the larger sphere, which opposes the motion on the equatorial line,
+consistent with the slowing of the small sphere in \cref{fig:size}(b).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.9\textwidth]{fig_fields}
+  \caption{Temperature disturbance $(T-T_\infty)/(E_\infty a_1)$ (colour), isotherms (grey) and streamlines of the
+  gas velocity in the laboratory frame (black) in the plane $y=0$ at $s=0.9$, $C_h=3$: (a) $k^*=0.1$, (b) $k^*=10$,
+  (c) $k_1^*=1$, $k_2^*=1000$, (d) $\lambda=0.5$, $k^*=10$. The imposed gradient points in the $-x$ direction.}
+  \label{fig:fields}
+\end{figure*}

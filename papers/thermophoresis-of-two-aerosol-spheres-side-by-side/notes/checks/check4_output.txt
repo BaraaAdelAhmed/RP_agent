@@ -1,0 +1,8 @@
+(i)-(ii) resistance matrix R (rows F1,F2,L1,L2; cols U1,U2,Om1,Om2)
+  lambda=1.0, s=0.95, Cm*=0.057: max|R-R^T|/max|R| = 7.3e-16; eigenvalues [-37.763 -23.441 -20.507 -12.77 ]
+  lambda=0.5, s=0.99, Cm*=0.1: max|R-R^T|/max|R| = 6.9e-10; eigenvalues [-26.769 -18.916  -7.544  -2.157]
+  lambda=2.0, s=0.9, Cm*=0.0: max|R-R^T|/max|R| = 2.8e-16; eigenvalues [-227.066  -51.153  -26.779  -17.426]
+(iii) convergence: |q(N) - q(160)| for identical spheres k*=10, C_h=3
+  s=0.9: N10:1.0e-07 N20:1.4e-09 N30:1.1e-11 N40:8.3e-14 N60:2.1e-15 N80:7.2e-16 N100:3.8e-15 N120:5.5e-15  -> error ~ exp(-0.460 N)
+  s=0.99: N10:3.2e-04 N20:1.3e-05 N30:1.6e-06 N40:5.8e-07 N60:1.8e-08 N80:4.2e-10 N100:1.1e-11 N120:3.8e-13  -> error ~ exp(-0.179 N)
+  s=0.999: N10:9.3e-04 N20:3.5e-04 N30:2.0e-04 N40:1.2e-04 N60:3.2e-05 N80:5.9e-06 N100:5.6e-07 N120:4.6e-08  -> error ~ exp(-0.086 N)

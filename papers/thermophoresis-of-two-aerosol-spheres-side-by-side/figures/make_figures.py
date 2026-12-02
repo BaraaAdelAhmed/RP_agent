@@ -199,24 +199,33 @@ def fig_map():
                 U0[a, b] = U03 / U00; Ur[a, b] = u3 / U00
         return {'k': kg, 'Kn': Kng, 'dI': dI, 'U0r': U0, 'Ur': Ur}
     D = cached('map', run)
-    from matplotlib.colors import TwoSlopeNorm
-    fig, ax = plt.subplots(1, 2, figsize=(W2, 2.6))
+    from matplotlib.colors import TwoSlopeNorm, ListedColormap
+    R = np.load('data/regime.npz')
+    fig, ax = plt.subplots(1, 2, figsize=(W2, 2.7))
+    k = R['k']; K1, K2 = np.meshgrid(k, k, indexing='ij')
+    reg = np.where((R['U1'] > 0) & (R['U2'] > 0), 0, np.where((R['U1'] < 0) & (R['U2'] < 0), 2, 1))
+    cmap = ListedColormap(['#d1e5f0', '#fddbc7', '#ef8a62'])
+    ax[0].pcolormesh(K1, K2, reg, cmap=cmap, vmin=-0.5, vmax=2.5, shading='nearest', rasterized=True)
+    ax[0].contour(K1, K2, R['U1'], levels=[0], colors='k', linewidths=0.9)
+    ax[0].contour(K1, K2, R['U2'], levels=[0], colors='k', linewidths=0.9)
+    from scipy.optimize import brentq
+    krev = brentq(lambda kk: tp.U0_single(k=kk, Ch=CH), 1, 1e4)
+    ax[0].axvline(krev, color='0.3', ls='--', lw=0.7); ax[0].axhline(krev, color='0.3', ls='--', lw=0.7)
+    ax[0].set_xscale('log'); ax[0].set_yscale('log'); ax[0].set_xlabel(r'$k_1^*$'); ax[0].set_ylabel(r'$k_2^*$')
+    ax[0].text(0.3, 0.3, 'both towards\ncold side', fontsize=7, ha='center', va='center')
+    ax[0].text(2500, 2500, 'both towards\nhot side', fontsize=7, ha='center', va='center', color='white')
+    ax[0].text(0.6, 1500, 'opposite\ndirections', fontsize=7, ha='center', va='center')
+    ax[0].text(1500, 0.6, 'opposite\ndirections', fontsize=7, ha='center', va='center')
     K, KN = np.meshgrid(D['k'], D['Kn'])
-    v = D['U0r']
-    cs = ax[0].contourf(K, KN, v, levels=np.linspace(-0.6, 1.7, 24), cmap='RdBu_r',
-                        norm=TwoSlopeNorm(vmin=-0.6, vcenter=1.0, vmax=1.7), extend='both')
-    ax[0].contour(K, KN, v, levels=[0], colors='k', linewidths=1)
-    ax[0].contour(K, KN, v, levels=[1], colors='k', linewidths=0.6, linestyles=':')
-    fig.colorbar(cs, ax=ax[0], label=r'$U^{(0)}(C_h{=}3)/U^{(0)}(C_h{=}0)$', ticks=[-0.5, 0, 0.5, 1, 1.5])
     dI = D['dI'] * 100
     lim = np.abs(dI).max()
     cs2 = ax[1].contourf(K, KN, dI, levels=np.linspace(-lim, lim, 23), cmap='PuOr_r',
                          norm=TwoSlopeNorm(vmin=-lim, vcenter=0, vmax=lim))
-    ax[1].contour(K, KN, v, levels=[0], colors='k', linewidths=1)
+    ax[1].contour(K, KN, D['U0r'], levels=[0], colors='k', linewidths=1)
     fig.colorbar(cs2, ax=ax[1], label=r'$100\,\Delta_h$')
-    for a, l in zip(ax, 'ab'):
-        a.set_xscale('log'); a.set_xlabel(r'$k^*$'); a.set_ylabel(r'$\mathrm{Kn}=\ell/a$')
-        a.text(0.03, 0.9, f'({l})', transform=a.transAxes)
+    ax[1].set_xscale('log'); ax[1].set_xlabel(r'$k^*$'); ax[1].set_ylabel(r'$\mathrm{Kn}=\ell/a$')
+    for a_, l in zip(ax, 'ab'):
+        a_.text(0.03, 0.92, f'({l})', transform=a_.transAxes, bbox=dict(fc='white', ec='none', pad=1))
     fig.tight_layout(w_pad=2.0)
     fig.savefig('fig_map.pdf'); plt.close(fig)
     return D
