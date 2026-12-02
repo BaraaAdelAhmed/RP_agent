@@ -47,20 +47,19 @@ Keh \cite{chen1995axisymmetric}, where the far field changes by a constant betwe
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.6\linewidth]{schematic}
-  \caption{Two aerosol spheres side by side in the imposed temperature gradient $\nabla T_\infty=-E_\infty\be_x$,
+  \includegraphics[width=0.75\linewidth]{schematic}
+  \caption{Two aerosol spheres side by side in a gas with the imposed temperature gradient $\nabla T_\infty=-E_\infty\be_x$ (colour: hot at the bottom, cold at the top; white lines: undisturbed isotherms),
   normal to their line of centres; the spherical coordinates $(r_i,\theta_i,\phi)$ are centred at $O_i$.}
   \label{fig:schematic}
 \end{figure}
 
-The analysis rests on five physical assumptions. The P\'eclet number for heat transfer and the Reynolds number of
-the particle motion are small, because for micrometre particles moving at the thermophoretic velocity both are of
-order $10^{-6}$--$10^{-4}$; heat is therefore transported by conduction and momentum by viscous diffusion, and the
-fields adjust instantaneously to the particle positions (quasi-steady state). The Knudsen number
-$\Kn=\ell/a_1$, where $\ell$ is the mean free path of the gas molecules, is small, of order $0.01$--$0.2$, so that
-the gas is a continuum away from a Knudsen layer at each surface whose effect is represented by slip and jump
-conditions; $\Kn\lesssim 0.1$ is the range for which the second-order thermal-stress slip is consistent with the
-first-order terms \cite{young2011thermophoresis, chen2026thermophoresis}. The temperature variation across a
+The analysis rests on five physical assumptions. The P\'eclet number for heat transfer and the Reynolds number of the particle motion are of order
+$10^{-6}$--$10^{-4}$ for micrometre particles moving at the thermophoretic velocity. Heat is therefore conducted and
+momentum diffuses viscously, and the fields adjust instantaneously to the particle positions (quasi-steady state). The Knudsen number $\Kn=\ell/a_1$, where $\ell$ is the mean free path of the gas molecules, is small, of order
+$0.01$--$0.2$, so that the gas is a continuum away from a thin Knudsen layer (the region, a few mean free paths thick,
+where molecules collide more often with the wall than with each other), whose effect is represented by slip and jump
+conditions. The second-order thermal-stress slip is consistent with the neglected terms for
+$\Kn\lesssim0.1$ \cite{young2011thermophoresis, chen2026thermophoresis}. The temperature variation across a
 particle, $E_\infty a_i$, is small compared with $T_0$, so the gas properties are evaluated at $T_0$. The particles
 are neutrally buoyant, or gravity is treated as a separate problem, which is legitimate because every equation and
 boundary condition below is linear in the velocity and temperature disturbances, so that sedimentation and
@@ -103,29 +102,26 @@ contributions,
 \end{multline}
 where $\bx$ is the position vector, $\bx_i$ the position of $O_i$, and $C_{si}$, $C_{mi}$ and $C_{hi}$ are the
 thermal-creep, frictional-slip and thermal-stress-slip coefficients of surface $i$. The projection $\bI-\bn\bn$
-keeps only tangential components, so the normal velocity of the gas equals that of the surface. The third term is
-the thermal creep, which drives gas along the surface towards the hotter side; the fourth is the Navier slip,
-proportional to the tangential viscous traction; the fifth is the thermal-stress slip of Sone
-\cite{sone1972flow}, written as in the formulation of Chang and Keh \cite{chang2012effects}, which is proportional
-to the normal derivative of the tangential temperature gradient and therefore to the curvature of the temperature
-field at the surface. \TODO{confirm the sign convention of the $C_h$ term against Chang and Keh (2012), Eq.~(3); the
-present sign yields negative thermophoresis of highly conducting spheres, \cref{eq:U0}, as reported there.} Far
-from the particles the gas is at rest, $\bu\to\bm{0}$.
+keeps only tangential components, so the normal velocity of the gas equals that of the surface. The third term is the thermal creep, which drives gas along the surface towards the hotter side, and the
+fourth is the Navier slip, proportional to the tangential viscous traction. The fifth is the thermal-stress slip of
+Sone \cite{sone1972flow}, written as in the formulations of Chang and Keh \cite{chang2012effects} and Faltas et
+al.\ \cite{faltas2025thermo}; it is proportional to the normal derivative of the tangential temperature gradient,
+that is, to the curvature of the temperature field at the surface. Far from the particles the gas is at rest, $\bu\to\bm{0}$.
 
 \subsection{Closure conditions, symmetry and the isolated sphere}
 \label{sec:closure}
 
 The velocities $\bm{U}_i$ and $\bm{\Omega}_i$ follow from the condition that the particles carry no external force
-or torque. For a freely suspended pair the hydrodynamic force $\bm{F}_i$ and torque $\bm{T}_i$ on each particle
+or torque. For a freely suspended pair the hydrodynamic force $\bm{F}_i$ and torque $\bm{L}_i$ on each particle
 vanish,
 \begin{equation}
   \begin{aligned}
-  \bm{F}_i&=\oint_{S_i}\bn\cdot\bPi\,\dd S=\bm{0},\\
-  \bm{T}_i&=\oint_{S_i}(\bx-\bx_i)\times(\bn\cdot\bPi)\,\dd S=\bm{0},\qquad i=1,2,
+  \bm{F}_i&=\oint_{\mathcal{S}_i}\bn\cdot\bPi\,\dd S=\bm{0},\\
+  \bm{L}_i&=\oint_{\mathcal{S}_i}(\bx-\bx_i)\times(\bn\cdot\bPi)\,\dd S=\bm{0},\qquad i=1,2,
   \end{aligned}
   \label{eq:freepair}
 \end{equation}
-where $S_i$ is the surface of particle $i$. For a rigid doublet, the two primary particles of an agglomerate held
+where $\mathcal{S}_i$ is the surface of particle $i$. For a rigid doublet, the two primary particles of an agglomerate held
 together by a contact of negligible size, the particles move as one body with velocity $\bm{U}_d$ at a reference
 point $\bx_c$ on the axis and angular velocity $\bm{\Omega}_d$,
 \begin{equation}
@@ -136,7 +132,7 @@ and only the total force and the total torque about $\bx_c$ vanish,
 \begin{equation}
   \begin{aligned}
   &\bm{F}_1+\bm{F}_2=\bm{0},\\
-  &\bm{T}_1+\bm{T}_2+(\bx_1-\bx_c)\times\bm{F}_1+(\bx_2-\bx_c)\times\bm{F}_2=\bm{0}.
+  &\bm{L}_1+\bm{L}_2+(\bx_1-\bx_c)\times\bm{F}_1+(\bx_2-\bx_c)\times\bm{F}_2=\bm{0}.
   \end{aligned}
   \label{eq:doubletbal}
 \end{equation}
@@ -178,17 +174,17 @@ with
   \mathcal{D}_i&=\left(1+2C_{mi}^*\right)\left(2+k_i^*+2C_{ti}^*k_i^*\right).\label{eq:U0D}
 \end{align}
 The thermal-stress slip adds to the creep term a contribution proportional to $1+C_{ti}^*k_i^*-k_i^*$, which is
-negative for highly conducting particles; when $C_{mi}^*C_{hi}(1-C_{ti}^*)>C_{si}C_{ti}^*$ the numerator $\mathcal{N}_i$ changes
+negative for highly conducting particles; when $C_{mi}^*C_{hi}(1-C_{ti}^*)>C_{si}C_{ti}^*$ the numerator $\mathcal{N}_i$ of \cref{eq:U0N} changes
 sign at a finite $k_i^*$ and the particle moves towards the hot side, the negative thermophoresis discussed by Sone
 \cite{sone1972flow} and Chang and Keh \cite{chang2012effects}. With $C_{hi}=0$, \cref{eq:U0} reduces to the velocity
 of Brock \cite{brock1962theory} with the frictional-slip factor $1+2C_{mi}^*$ that follows from the slip condition
 \cref{eq:slipbc} (\cref{app:single}); the factor $1+3C_{mi}^*$ quoted by Talbot et
 al.\ \cite{talbot1980thermophoresis} corresponds to a different treatment of the frictional slip.
 
-What makes the two-particle problem hard is that no separable coordinate system fits two spheres when the forcing
-is not axisymmetric: bispherical coordinates separate Laplace's equation but not the Stokes equations with the
-first-mode azimuthal dependence and slip, so each field must be represented by expansions about both centres and
-the boundary conditions on one sphere involve the expansion about the other. The thermal-stress slip couples the
+What makes the two-particle problem hard is that no separable coordinate system fits two spheres when the
+forcing is not axisymmetric. Bispherical coordinates separate Laplace's equation but not the Stokes equations with
+the first-mode azimuthal dependence and slip, so each field must be expanded about both centres, and the boundary
+conditions on one sphere involve the expansion about the other. The thermal-stress slip couples the
 two problems through second derivatives of the temperature at the surface, which converge more slowly than the
 temperature itself near contact. Finally, as $s\to1$ the fields vary on the gap scale, which a multipole expansion
 resolves only with many terms. The method of \cref{sec:analysis} is designed around these three difficulties.

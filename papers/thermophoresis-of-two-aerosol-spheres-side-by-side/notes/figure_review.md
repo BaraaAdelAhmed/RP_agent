@@ -105,3 +105,43 @@ C_h = 3: sphere 2 moves towards −x, its local flow reversed; isotherms strongl
   warmer at +x; k* = 1 sphere almost no disturbance); dipole flow pattern; reversed flow around the hot-side-moving
   sphere in (c). Changed panel (a) from a duplicate C_h = 0 case (temperature identical to (b)) to k* = 0.1, and
   added the temperature disturbance as colour because grey isotherms were hidden. **Valid after fix.**
+
+## 1st-draft pass — new figures
+### Fig. C_h sweep (fig_ch.pdf) — expectations written before plotting
+C_t* = 0.109, C_m* = 0.057, s = 0.95, identical spheres k* = 0, 1, 10, 100 and a dissimilar pair k1* = 1, k2* = 100,
+1000. (a) U and U^(0) linear in C_h (U^(0) ∝ N, Eq. U0N, linear in C_h): slope +C_m*(1 + C_t*k*) > 0 for k* = 0,
+≈ 0 near k* = 1/(1 − C_t*) ≈ 1.12 (k* = 1: small positive slope), negative for k* = 10, 100; U^(0)(k* = 100) crosses zero at
+C_h/C_s = C_t*(1 + ... ) — closed form: C_s(1 + C_t*k*) + C_m*C_h(1 + C_t*k* − k*) = 0 → C_h ≈ 1.17·11.9/(0.057·88.1) ≈ 2.77,
+C_h/C_s ≈ 2.37. The pair velocity is linear in C_h too (problem linear in the coefficients' contributions). (b)
+U/U^(0): k* = 0 exactly 1 (non-interaction theorem); others decrease with C_h near contact. (c) U_2 (k2* = 100)
+changes sign near C_h/C_s ≈ 2.4 (slightly shifted by interaction); k2* = 1000 earlier (closed form: C_h/C_s ≈ 2.1);
+U_1 ≈ U_1^(0) almost independent of C_h? No — U_1^(0) depends on C_h through k1* = 1: slope C_m*(1 + C_t* − 1) small.
+
+### Fig. C_m* sweep (fig_cm.pdf) — expectations written before plotting
+C_t* = 0.109 fixed, s = 0.95, k* = 0, 1, 10; C_hs = 0, 1, 2.56. (a) U^(0) = 2[C_s(1 + C_t*k*) + C_m*C_h(...)]/
+[(1 + 2C_m*)(2 + k* + 2C_t*k*)]: for C_h = 0, decreasing as 1/(1 + 2C_m*) (halved at C_m* = 0.5, −37 % at 0.3); with C_h
+the numerator grows linearly in C_m* (k* = 0, 1: weaker decrease or slight increase; k* = 10: stronger decrease, sign
+change possible for C_hs = 2.56 when C_m*·C_h·(1 + C_t*k* − k*) < −C_s(1 + C_t*k*), i.e. C_m* > 1.17·2.09/(3·7.91) ≈ 0.10).
+(b) U/U^(0): k* = 0 exactly 1 for every C_m* and C_h (non-interaction theorem); others weakly dependent on C_m*,
+with divergence where U^(0) crosses zero (k* = 10, C_hs = 2.56). (c) Ω: zero for k* = 0; decreasing magnitude with
+C_m* (slip reduces the viscous coupling that transmits torque).
+Verdict fig_cm: (a) matches the closed form (k* = 10 reversal at C_m* ≈ 0.10 for C_hs = 2.56 and 0.264 for C_hs = 1;
+k* = 0 with C_hs = 2.56 increases with C_m*, as C_m*C_h(1 + 0) > 0 outweighs 1/(1 + 2C_m*)). (b) originally plotted
+U/U^(0), which diverged at the reversal points (normalization artefact) → replaced by the interaction velocity
+U − U^(0), finite everywhere; k* = 0 identically zero (theorem). (c) Ω decreases with C_m* and changes sign for
+k* = 10 with C_h (stress slip dominating the near-gap redistribution). **Valid after fix (panel b quantity).**
+
+### Fig. C_t* sweep (fig_ct.pdf) — expectations written before plotting
+C_m* = 0.057 fixed. U^(0) ∝ [C_s(1 + C_t*k*) + C_m*C_h(1 + C_t*k* − k*)]/(2 + k* + 2C_t*k*): k* = 0 independent of
+C_t* (insulator: jump irrelevant); for k* = 1, 10 the jump makes the particle effectively less conducting → U^(0)
+increases towards the insulating value as C_t* grows (C_h = 0); the jump also weakens σ (σ = (k*(1 − C_t*) − 1)/...)
+so the interaction (U − U^(0)) shrinks in magnitude with C_t* for conductors; k* = 0 again exactly no interaction.
+Verdict fig_ct: k* = 0 independent of C_t* (no heat crosses an insulating surface) ✓; U increases with C_t* for
+k* = 1, 10 ✓. Expectation "interaction shrinks" holds relative to U^(0) (−10 % → −5.3 % for k* = 10) but not in
+absolute value, because U^(0) grows ×3.4 while σ falls 0.75 → 0.18 — explained, not an artefact. Panel (b) redrawn as
+U − U^(0) (the first rendering still had U/U^(0) with a divergence at the reversal, C_t* ≈ 0.03). **Valid after fix.**
+Verdict fig_ch: expectations met (reversal of identical k* = 100 at C_hs = 2.33 vs closed-form 2.37 for the isolated
+sphere; dissimilar pair reverses earlier, 2.13 and 1.93, by the neighbour's backflow; k* = 0 ratio exactly 1).
+Panel (b) curve k* = 100 removed (divergent normalization). **Valid after fix.**
+Schematic: redrawn (author request): shaded spheres, hot-to-cold colour field with undisturbed isotherms, gas
+molecules; geometry, U_i, Ω_i, a_i, k_i, d, axes, forcing; no boundary conditions or equations (§5). **Valid.**

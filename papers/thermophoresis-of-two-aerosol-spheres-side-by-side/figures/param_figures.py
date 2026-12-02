@@ -49,11 +49,11 @@ def plot_sweep(D, xlabel, fname, xmax):
             key = f'{k}_{chs:.3f}'
             lab = rf'$k^*={k:g}$' if chs == 1.0 else None
             ax[0].plot(D['x'], D['U_' + key], ls, color=c, label=lab)
-            ax[1].plot(D['x'], D['U_' + key] / D['U0_' + key], ls, color=c)
+            ax[1].plot(D['x'], D['U_' + key] - D['U0_' + key], ls, color=c)
             ax[2].plot(D['x'], D['O_' + key], ls, color=c)
     ax[0].axhline(0, color='0.6', lw=0.5)
-    ax[0].set_ylabel(r'$U\,T_0/(\nu E_\infty)$'); ax[1].set_ylabel(r'$U/U^{(0)}$')
-    ax[2].set_ylabel(r'$\Omega_1 a\,T_0/(\nu E_\infty)$')
+    ax[0].set_ylabel(r'$U\,T_0/(\nu E_\infty)$'); ax[1].set_ylabel(r'$(U-U^{(0)})\,T_0/(\nu E_\infty)$')
+    ax[2].set_ylabel(r'$\Omega_1 a\,T_0/(\nu E_\infty)$'); ax[2].axhline(0, color='0.6', lw=0.5)
     for a, l in zip(ax, 'abc'):
         a.set_xlabel(xlabel); a.set_xlim(0, xmax); a.text(0.04, 0.9, f'({l})', transform=a.transAxes)
     for chs, ls in CHS:
@@ -96,9 +96,8 @@ def fig_ch():
     for c, k in zip(CB, (0, 1, 10, 100)):
         ax[0].plot(D['x'], D[f'U_{k}'], '-', color=c, label=rf'$k^*={k:g}$')
         ax[0].plot(D['x'], D[f'U0_{k}'], ':', color=c, lw=0.8)
-        r = D[f'U_{k}'] / D[f'U0_{k}']
-        r[np.abs(D[f'U0_{k}']) < 2e-3] = np.nan  # undefined at the reversal of U0
-        ax[1].plot(D['x'], r, '-', color=c)
+        if k != 100:  # U/U0 diverges where U0 changes sign (k* = 100), so it is shown in panel (a) only
+            ax[1].plot(D['x'], D[f'U_{k}'] / D[f'U0_{k}'], '-', color=c)
     for c, k2 in zip(CB[4:], (100, 1000)):
         ax[2].plot(D['x'], D[f'P1_{k2}'], '-', color=c, label=rf'$k_2^*={k2:g}$: sphere 1')
         ax[2].plot(D['x'], D[f'P2_{k2}'], '--', color=c, label=rf'$k_2^*={k2:g}$: sphere 2')

@@ -2,7 +2,7 @@
 \section{Introduction}
 \label{sec:intro}
 
-\subsection*{Background and motivation}
+\subsection*{Thermophoresis in the slip-flow regime}
 \begin{itemize}
   \item Thermophoresis: a particle in a gas with a temperature gradient migrates towards the colder region;
   applications in particle sampling (thermal precipitators), deposition on cold walls (heat exchangers, gas
@@ -14,13 +14,14 @@
   its effect on an isolated sphere was analysed by Li et al.\ \cite{li2010thermophoresis} and Chang and
   Keh \cite{chang2012effects} (negative thermophoresis of highly conducting particles); a particle in a cavity by
   Li and Keh \cite{li2017thermophoresis}.
+
 \end{itemize}
 
-\subsection*{Interacting thermophoretic particles}
+\subsection*{Interacting particles, slip hydrodynamics and boundary collocation}
 \begin{itemize}
   \item Exact bispherical solution for two spheres along their line of centres: Chen and
   Keh \cite{chen1995axisymmetric}; chains of spheres by collocation \cite{chen1996axisymmetric}.
-  \item Arbitrary orientation by the method of reflections, accurate to $O(r_{12}^{-7})$: Keh and
+  \item Arbitrary orientation by the method of reflections, accurate to $O(d^{-7})$ in the centre-to-centre distance $d$: Keh and
   Chen \cite{keh1995particle}; arbitrary three-dimensional arrays of $N$ spheres by collocation: Keh and
   Chen \cite{keh1996thermophoresis}. Particles at constant temperature: Chen \cite{chen2002thermophoretic}.
   Kinetic-theory thermal-creep flow around two spheres: Onishi \cite{onishi1984axisymmetric}.
@@ -28,10 +29,9 @@
   that the normalized thermophoretic velocity is insensitive to the thermal-stress slip; state that a cell model
   cannot resolve the near-contact two-body field.
   \item None of these two-body studies retains the thermal-stress slip.
-\end{itemize}
-
-\subsection*{Two-sphere slip hydrodynamics and boundary collocation}
-\begin{itemize}
+  \item Related exact result in electrophoresis: particles with thin double layers and equal zeta potential do not
+  interact (Morrison \cite{morrison1970electrophoresis}; Reed and Morrison \cite{reed1976hydrodynamic}; review by
+  Anderson \cite{anderson1989colloid}); its thermophoretic counterpart for insulating spheres is shown here.
   \item Two slip spheres side by side: Saad \cite{saad2015interactions}; along the line of centres: Saad
   \cite{saad2012motion}; representation of O'Neill et al.\ \cite{oneill1986slip}; exact no-slip resistance of
   Jeffrey and Onishi \cite{jeffrey1984calculation}.
@@ -50,7 +50,11 @@
   \item Contribution 2: a closed-form far-field law for the particle velocities, \cref{eq:farfield}, with an error
   of $O(d^{-6})$, and the $d^{-7}$ decay of the rotation with its mechanism.
   \item Contribution 3: a parametric map showing where the thermal-stress slip changes the interaction (near
-  contact, dissimilar conductivities) and where it does not (far field, identical spheres).
+  contact, dissimilar conductivities) and where it does not (far field, identical spheres, insulators), with the
+  effect of each normalized coefficient $C_m^*$, $C_t^*$ and $C_h/C_s$ (in the style of Faltas et
+  al.\ \cite{faltas2025thermo}); the exact non-interaction of insulating spheres.
   \item Contribution 4: the translational and rotational velocities of a rigid doublet with thermal-stress slip.
-  \item Organisation of the paper (one sentence).
+  \item Organisation: formulation (Sec.~II), solution (Sec.~III), validation and convergence (Sec.~IV), free pairs
+  (Sec.~V), surface coefficients and rigid doublet (Sec.~VI), conclusions (Sec.~VII); boundary-condition algebra in
+  Appendix~B.
 \end{itemize}

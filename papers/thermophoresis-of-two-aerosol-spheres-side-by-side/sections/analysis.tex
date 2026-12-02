@@ -2,10 +2,10 @@
 \label{sec:analysis}
 
 The particle velocities are fixed by the first moments of the surface traction, but these moments depend on the
-complete temperature and flow fields around both spheres. The task of this section is to represent those fields so
-that the boundary conditions on each sphere can be imposed accurately even when the gap is a small fraction of a
-radius, to extract the force and torque without integrating the traction numerically, and to identify which parts
-of the interaction survive at large separation, where a closed form can replace the computation.
+complete temperature and flow fields around both spheres. This section represents those fields so that the boundary conditions on each sphere can be imposed
+accurately even when the gap is a small fraction of a radius. It then extracts the force and torque without
+integrating the traction numerically, and identifies the parts of the interaction that survive at large separation,
+where a closed form can replace the computation.
 
 \subsection{Multipole representation and boundary collocation}
 \label{sec:multipole}
@@ -14,12 +14,14 @@ The temperature in the gas is the imposed field plus disturbances produced by th
 is a harmonic function that is regular outside its own sphere and decays at infinity; it can be written as the
 potential of a single layer on that sphere, which outside the sphere is a convergent series of decaying solid
 harmonics about its centre. With the first-mode azimuthal dependence established in \cref{sec:closure},
-\begin{multline}
-  T=T_0-E_\infty x\\
-  +E_\infty a_1\cos\phi\sum_{i=1}^{2}\sum_{m=1}^{\infty}S_{im}
+\begin{equation}
+  \begin{aligned}
+  T={}&T_0-E_\infty x\\
+  &+E_\infty a_1\cos\phi\sum_{i=1}^{2}\sum_{m=1}^{\infty}S_{im}
   \left(\frac{a_i}{r_i}\right)^{m+1}P_m^1(\zeta_i),
+  \end{aligned}
   \label{eq:Tseries}
-\end{multline}
+\end{equation}
 where $P_m^1$ is the associated Legendre function of degree $m$ and order one and $S_{im}$ are dimensionless
 coefficients. Inside particle $i$ the regular solid harmonics are complete,
 \begin{equation}
@@ -113,20 +115,15 @@ conditions are then
 \end{align}
 \end{subequations}
 where every field on the left and in $\mathcal{T}_\theta$, $\mathcal{T}_\phi$ is the sum of the frame-1 series and
-the transferred frame-2 series. The conditions on sphere 2 have the same form with the indices exchanged. These are the conditions No.~1--6 of the derivation, with the rigid-body terms written in
+the transferred frame-2 series. The conditions on sphere 2 have the same form with the indices exchanged. These are the conditions No.~1--6, written out with every transferred term in \cref{app:bc}, with the rigid-body terms written in
 each sphere's own frame.
 
 The series are truncated after $N$ terms. With the radial factors scaled by $a_i$, the temperature problem has
-$4N$ unknowns $(S_{im},R_{im})$ and the flow problem $6N$ unknowns $(A_{in},B_{in},C_{in})$. Instead of imposing
-the conditions at exactly as many points as unknowns, which requires the special point sets of Gluckman et
-al.\ \cite{gluckman1971new} and Ganatos et al.\ \cite{ganatos1980strong} to avoid singular matrices, the
-conditions are imposed at $K=2N$ points per sphere, located at the Gauss--Legendre nodes in $\zeta_i$ on the
-meridian $\phi=\pi/4$, where both the $\cos\phi$ and $\sin\phi$ parts are non-zero, and the overdetermined system
-is solved in the least-squares sense after scaling each column to unit norm. For $s>0.98$ the nodes are clustered
-towards the gap by the map $\zeta\mapsto1-(1-\zeta)^2/2$ on sphere 1 and its mirror image on sphere 2. The
-temperature problem is solved first; the flow problem has the same matrix for every forcing, and because
-\cref{eq:bc1} is linear in $(U_1,U_2,\Omega_1,\Omega_2)$ and in the temperature, it is solved for five right-hand
-sides: the thermal forcing with the particles held fixed, and unit values of each of the four rigid-body velocities.
+$4N$ unknowns $(S_{im},R_{im})$ and the flow problem $6N$ unknowns $(A_{in},B_{in},C_{in})$. Imposing the conditions at exactly as many points as unknowns requires the special point sets of Gluckman et
+al.\ \cite{gluckman1971new} and Ganatos et al.\ \cite{ganatos1980strong} to avoid singular matrices. Here the
+conditions are instead imposed at $K=2N$ points per sphere, the Gauss--Legendre nodes in $\zeta_i$ on the meridian
+$\phi=\pi/4$, where both the $\cos\phi$ and $\sin\phi$ parts are non-zero, and the overdetermined system is solved in
+the least-squares sense after scaling each column to unit norm. For $s>0.98$ the nodes are clustered towards the gap by the map $\zeta\mapsto1-(1-\zeta)^2/2$ on sphere 1 and its mirror image on sphere 2. The temperature problem is solved first; the flow problem has the same matrix for every forcing, and because \cref{eq:bc1} is linear in $(U_1,U_2,\Omega_1,\Omega_2)$ and in the temperature, it is solved for five right-hand sides: the thermal forcing with the particles held fixed, and unit values of each of the four rigid-body velocities.
 
 \subsection{Forces, particle velocities and the far-field interaction}
 \label{sec:forces}
@@ -136,19 +133,19 @@ inside sphere $i$, so the divergence theorem applied to $\nabla\cdot\bPi=\bm{0}$
 traction integrate to zero. Within the frame-$i$ series, integration over the sphere with the orthogonality of the
 surface harmonics leaves only the Stokeslet and the rotlet, as found by Saad \cite{saad2015interactions},
 \begin{equation}
-  F_{ix}=-8\pi\mu B_{i1},\qquad T_{iy}=-8\pi\mu C_{i1},
+  F_{ix}=-8\pi\mu B_{i1},\qquad L_{iy}=-8\pi\mu C_{i1},
   \label{eq:FT}
 \end{equation}
 which were confirmed here by quadrature of the traction of each basis field. By the linearity noted above,
 \begin{equation}
-  \begin{pmatrix}F_{1x}\\F_{2x}\\T_{1y}\\T_{2y}\end{pmatrix}
-  =\bm{f}^{\mathrm{T}}+\mathsf{R}\begin{pmatrix}U_1\\U_2\\\Omega_1\\\Omega_2\end{pmatrix},
+  \begin{pmatrix}F_{1x}\\F_{2x}\\L_{1y}\\L_{2y}\end{pmatrix}
+  =\bm{f}^{\mathrm{th}}+\mathsf{R}\begin{pmatrix}U_1\\U_2\\\Omega_1\\\Omega_2\end{pmatrix},
   \label{eq:resistance}
 \end{equation}
-where $\bm{f}^{\mathrm{T}}$ collects the thermophoretic forces and torques on the fixed particles and $\mathsf{R}$
-is the $4\times4$ resistance matrix of the slip spheres. The freely suspended pair follows from setting the
-left-hand side to zero, and the rigid doublet from substituting \cref{eq:doubletkin} and imposing the two balances
-\cref{eq:doubletbal}, a $2\times2$ system for $(U_d,\Omega_d)$. \Cref{alg:solve} summarises the procedure; the
+where $\bm{f}^{\mathrm{th}}$ collects the thermophoretic forces and torques on the fixed particles and $\mathsf{R}$
+is the $4\times4$ resistance matrix of the slip spheres. The freely suspended pair follows from setting the left-hand side of \cref{eq:resistance} to zero, as required
+by \cref{eq:freepair}. For the rigid doublet, substituting \cref{eq:doubletkin} and imposing the two balances
+\cref{eq:doubletbal} gives a $2\times2$ system for $(U_d,\Omega_d)$. \Cref{alg:solve} summarises the procedure; the
 truncation $N$ is increased until the velocities change by less than $10^{-6}$ (\cref{sec:validation}).
 
 \begin{figure}[t]
@@ -163,8 +160,8 @@ truncation $N$ is increased until the velocities change by less than $10^{-6}$ (
 \State evaluate $\partial_\theta T$, $\partial_\phi T$ and the tangential part of $\bn\cdot\nabla\nabla T$ at the
 nodes, transferring frame-$j$ terms with \cref{eq:dr1,eq:utransfer,eq:Ptransfer1,eq:Ptransfer2}
 \State assemble \cref{eq:bc1} on both spheres for the five right-hand sides; solve for $A_{in},B_{in},C_{in}$
-\State form $\bm{f}^{\mathrm T}$ and $\mathsf R$ from \cref{eq:FT}
-\State solve $\bm{f}^{\mathrm T}+\mathsf R\,\bm{V}=\bm 0$ (free pair) or the doublet balances \cref{eq:doubletbal}
+\State form $\bm{f}^{\mathrm{th}}$ and $\mathsf R$ from \cref{eq:FT}
+\State solve $\bm{f}^{\mathrm{th}}+\mathsf R\,\bm{V}=\bm 0$ (free pair) or the doublet balances \cref{eq:doubletbal}
 \State repeat with larger $N$ until the velocities change by less than $10^{-6}$
 \end{algorithmic}
 \smallskip\hrule
@@ -186,11 +183,14 @@ $j$, where particle $i$ sits, the dipole reduces the imposed gradient by the fac
 backflow is $-\tfrac12U_j^{(0)}(a_j/d)^3\be_x$. Particle $i$ responds to the first by the factor in its own
 isolated-particle velocity, \cref{eq:U0}, and is carried by the second, because a force-free slip sphere in a
 potential flow translates with the local fluid velocity. Hence
-\begin{multline}
-  U_i=U_i^{(0)}\left[1-\sigma_j\left(\frac{a_j}{d}\right)^3\right]\\
-  -\frac12U_j^{(0)}\left(\frac{a_j}{d}\right)^3+O\left(d^{-6}\right)\qquad (j\neq i).
+\begin{equation}
+  \begin{aligned}
+  U_i={}&U_i^{(0)}\left[1-\sigma_j\left(\frac{a_j}{d}\right)^3\right]
+  -\frac12U_j^{(0)}\left(\frac{a_j}{d}\right)^3\\
+  &+O\left(d^{-6}\right),\qquad j\neq i.
+  \end{aligned}
   \label{eq:farfield}
-\end{multline}
+\end{equation}
 The error is $O(d^{-6})$ rather than $O(d^{-4})$ because the non-uniform parts of the incident temperature and flow,
 which vary over particle $i$ as higher-degree harmonics, do not translate it: a slip distribution of degree two or
 higher exerts no force, and the Laplacian of a potential flow vanishes, so the Fax\'en-type correction is zero.
@@ -199,9 +199,8 @@ The first contribution beyond \cref{eq:farfield} is the second reflection, of or
 Three consequences follow. First, for identical spheres
 $U/U^{(0)}=1-(\sigma+\tfrac12)(a/d)^3+O(d^{-6})$, which contains neither the thermal-stress slip nor the creep and
 frictional-slip coefficients: at large separation the normalized interaction is purely thermal, in agreement with
-the insensitivity found by Chen and Keh \cite{chen2026thermophoresis} for a cell model. Second, for poorly
-conducting spheres without jump ($k^*\to0$, $\sigma\to-\tfrac12$) the enhanced gradient exactly cancels the
-backflow at this order. Third, for dissimilar spheres the thermal-stress slip enters through the ratio
+the insensitivity found by Chen and Keh \cite{chen2026thermophoresis} for a cell model. Second, for perfectly insulating spheres ($k^*=0$, $\sigma=-\tfrac12$) the enhanced gradient exactly cancels the
+backflow at this order; \cref{sec:identical} shows that the cancellation is in fact exact at every separation. Third, for dissimilar spheres the thermal-stress slip enters through the ratio
 $U_j^{(0)}/U_i^{(0)}$, which changes sign when one particle undergoes negative thermophoresis.
 
 The rotation is much weaker. A slip velocity that is the surface gradient of a scalar exerts no torque on a
@@ -213,11 +212,11 @@ either. Rotation of particle $i$ therefore requires a non-potential disturbance 
 produces one, a stresslet, in response to two incident fields of strength $O(d^{-4})$: the strain of the backflow of
 particle $i$ and the second-degree part of the thermal dipole of particle $i$, which drives a second-degree slip.
 The stresslet velocity decays as $d^{-2}$ and its vorticity at particle $i$ as $d^{-3}$, so that
-$\Omega_i=O(d^{-4}\cdot d^{-3})=O(d^{-7})$, the decay confirmed by the computations of \cref{sec:results}. For identical spheres the reflection $z\to d-z$ about the mid-plane, which maps the
+$\Omega_i=O(d^{-4}\cdot d^{-3})=O(d^{-7})$, the decay confirmed by the computations of \cref{sec:farlaws}. For identical spheres the reflection $z\to d-z$ about the mid-plane, which maps the
 configuration onto itself and reverses the axial component $\Omega_y$ parallel to the mirror, gives $U_1=U_2$ and
 $\Omega_1=-\Omega_2$.
 
-The solution reduces to known results in four limits, which serve as checks in \cref{sec:validation}: as
+The solution reduces to known results in four limits, which serve as checks in \cref{sec:validation}. As
 $d\to\infty$ each particle recovers \cref{eq:U0}; with $\Kn=0$ and no thermal forcing the resistance matrix is that
 of two no-slip spheres, computed exactly by Jeffrey and Onishi \cite{jeffrey1984calculation}; with $C_{hi}=0$ the
 problem is the slip model used by Keh and Chen \cite{keh1995particle, keh1996thermophoresis}; and at large separation

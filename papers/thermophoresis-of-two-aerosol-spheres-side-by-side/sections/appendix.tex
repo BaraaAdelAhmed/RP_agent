@@ -7,14 +7,14 @@ at the origin. Only the $m=1$ terms of \cref{eq:Tseries,eq:Tiseries} are forced,
 \begin{equation}
   \begin{aligned}
   T&=T_0-E_\infty\cos\phi\sin\theta\left(r-\sigma\frac{a^3}{r^2}\right),\\
-  T_p&=T_0+E_\infty\cos\phi\sin\theta\,R\,r,
+  T_p&=T_0+E_\infty\cos\phi\sin\theta\,R_p\,r,
   \end{aligned}
   \label{eq:Tsingle}
 \end{equation}
-where $T_p$ is the particle temperature and $\sigma$ and $R$ are constants. The flux condition in
-\cref{eq:thermalbc} gives $k^*R=-(1+2\sigma)$, and the jump condition gives
-$-(1-\sigma)a-Ra=-C_t\ell(1+2\sigma)$, that is $R=-(1-\sigma)+C_t^*(1+2\sigma)$ with $C_t^*=C_t\ell/a$.
-Eliminating $R$,
+where $T_p$ is the particle temperature and $\sigma$ and $R_p$ are constants. The flux condition in
+\cref{eq:thermalbc} gives $k^*R_p=-(1+2\sigma)$, and the jump condition gives
+$-(1-\sigma)a-R_pa=-C_t\ell(1+2\sigma)$, that is $R_p=-(1-\sigma)+C_t^*(1+2\sigma)$ with $C_t^*=C_t\ell/a$.
+Eliminating $R_p$,
 \begin{equation}
   \sigma=\frac{k^*(1-C_t^*)-1}{2+k^*(1+2C_t^*)},\quad 1-\sigma=\frac{3\left(1+C_t^*k^*\right)}{2+k^*(1+2C_t^*)},
   \label{eq:sigmasingle}
@@ -50,6 +50,164 @@ which is \cref{eq:U0}. The $\phi$ component gives the same equation, and the tor
 $T_p-T=C_t\ell\,\partial_rT$, would replace $C_t^*$ by $-C_t^*$ in \cref{eq:U0app}, contradicting the classical
 result of Brock \cite{brock1962theory} that the jump reduces the effective conductivity of the particle.
 
+\section{Boundary conditions in the two coordinate systems}
+\label{app:bc}
+
+This appendix writes the slip condition \cref{eq:slipbc} and the thermal conditions \cref{eq:thermalbc} on each
+sphere in that sphere's own coordinates, with the contributions of both multipole series made explicit; these are
+the equations imposed at the collocation nodes. The superscript $(j)$ marks a quantity computed from the series
+centred at $O_j$ and expressed in the components of frame $j$.
+
+\subsection{Unit vectors and the rigid-body velocity}
+
+In frame $i$ the Cartesian unit vectors are
+\begin{align*}
+  \be_x&=\cos\phi\left(\sin\theta_i\,\be_{r_i}+\cos\theta_i\,\be_{\theta_i}\right)-\sin\phi\,\be_\phi,\\
+  \be_y&=\sin\phi\left(\sin\theta_i\,\be_{r_i}+\cos\theta_i\,\be_{\theta_i}\right)+\cos\phi\,\be_\phi,\\
+  \be_z&=\cos\theta_i\,\be_{r_i}-\sin\theta_i\,\be_{\theta_i}.
+\end{align*}
+The two frames are related by \cref{eq:rotation}, whose inverse is
+\begin{equation*}
+  \be_{r_1}=\cos\tau\,\be_{r_2}-\sin\tau\,\be_{\theta_2},\qquad
+  \be_{\theta_1}=\sin\tau\,\be_{r_2}+\cos\tau\,\be_{\theta_2},
+\end{equation*}
+with
+\begin{equation*}
+  \cos\tau=\sqrt{1-\zeta_1^2}\sqrt{1-\zeta_2^2}+\zeta_1\zeta_2,\qquad
+  \sin\tau=\zeta_1\sqrt{1-\zeta_2^2}-\zeta_2\sqrt{1-\zeta_1^2},
+\end{equation*}
+which are $\cos(\theta_2-\theta_1)$ and $\sin(\theta_2-\theta_1)$. On $r_i=a_i$ the position relative to $O_i$ is
+$a_i\be_{r_i}$, and since $\be_y\times\be_{r_i}=\cos\phi\,\be_{\theta_i}-\cos\theta_i\sin\phi\,\be_\phi$, the
+rigid-body velocity is
+\begin{equation*}
+  U_i\be_x+\Omega_i\be_y\times a_i\be_{r_i}
+  =U_i\sin\theta_i\cos\phi\,\be_{r_i}+\left(U_i\cos\theta_i+a_i\Omega_i\right)\cos\phi\,\be_{\theta_i}
+  -\left(U_i+a_i\Omega_i\cos\theta_i\right)\sin\phi\,\be_\phi.
+\end{equation*}
+
+\subsection{Tangential projections}
+
+With $\bn=\be_{r_i}$, the three slip terms of \cref{eq:slipbc} require the tangential parts of $\nabla T$, of
+$\bn\cdot\nabla\nabla T$ and of $\bn\cdot\bPi$. In spherical coordinates \cite{happel1983low},
+\begin{align*}
+  (\bI-\be_r\be_r)\cdot\nabla T&=\frac{1}{r}\frac{\partial T}{\partial\theta}\,\be_\theta
+  +\frac{1}{r\sin\theta}\frac{\partial T}{\partial\phi}\,\be_\phi,\\
+  (\bI-\be_r\be_r)\cdot(\be_r\cdot\nabla\nabla T)&=\frac{\partial}{\partial r}\left(\frac{1}{r}
+  \frac{\partial T}{\partial\theta}\right)\be_\theta
+  +\frac{\partial}{\partial r}\left(\frac{1}{r\sin\theta}\frac{\partial T}{\partial\phi}\right)\be_\phi,\\
+  (\bI-\be_r\be_r)\cdot(\be_r\cdot\bPi)&=\Pi_{r\theta}\,\be_\theta+\Pi_{r\phi}\,\be_\phi .
+\end{align*}
+The second line follows from $\be_r\cdot\nabla\nabla T=\partial_r(\nabla T)$, because $\partial_r\be_r=\partial_r\be_\theta
+=\partial_r\be_\phi=\bm{0}$, and it shows that the thermal-stress slip is the radial derivative of the tangential
+temperature gradient.
+
+\subsection{Contributions of the other series}
+
+On sphere 1 the frame-2 series contributes through its frame-2 components, which are projected with the inverse
+rotation. For a vector $\bm{v}^{(2)}$ (velocity, temperature gradient),
+\begin{equation*}
+  \bm{v}^{(2)}\cdot\be_{r_1}=\cos\tau\,v^{(2)}_{r}-\sin\tau\,v^{(2)}_{\theta},\qquad
+  \bm{v}^{(2)}\cdot\be_{\theta_1}=\sin\tau\,v^{(2)}_{r}+\cos\tau\,v^{(2)}_{\theta},\qquad
+  \bm{v}^{(2)}\cdot\be_{\phi}=v^{(2)}_{\phi},
+\end{equation*}
+and for a symmetric tensor $\bm{M}^{(2)}$ (stress, temperature Hessian),
+\begin{align*}
+  \be_{r_1}\cdot\bm{M}^{(2)}\cdot\be_{\theta_1}
+  &=\cos\tau\sin\tau\,M^{(2)}_{rr}+\cos^2\tau\,M^{(2)}_{r\theta}-\sin^2\tau\,M^{(2)}_{\theta r}
+  -\sin\tau\cos\tau\,M^{(2)}_{\theta\theta}\\
+  &=\tfrac12\sin2\tau\left(M^{(2)}_{rr}-M^{(2)}_{\theta\theta}\right)+\cos2\tau\,M^{(2)}_{r\theta},\\
+  \be_{r_1}\cdot\bm{M}^{(2)}\cdot\be_{\phi}&=\cos\tau\,M^{(2)}_{r\phi}-\sin\tau\,M^{(2)}_{\theta\phi},
+\end{align*}
+which are \cref{eq:utransfer,eq:Ptransfer1,eq:Ptransfer2}. On sphere 2 the frame-1 series is projected with
+\cref{eq:rotation} itself, which amounts to replacing $\tau$ by $-\tau$:
+$\bm{v}^{(1)}\cdot\be_{r_2}=\cos\tau\,v^{(1)}_r+\sin\tau\,v^{(1)}_\theta$,
+$\bm{v}^{(1)}\cdot\be_{\theta_2}=-\sin\tau\,v^{(1)}_r+\cos\tau\,v^{(1)}_\theta$,
+$\be_{r_2}\cdot\bm{M}^{(1)}\cdot\be_{\theta_2}=-\tfrac12\sin2\tau(M^{(1)}_{rr}-M^{(1)}_{\theta\theta})
++\cos2\tau\,M^{(1)}_{r\theta}$ and $\be_{r_2}\cdot\bm{M}^{(1)}\cdot\be_\phi=\cos\tau\,M^{(1)}_{r\phi}
++\sin\tau\,M^{(1)}_{\theta\phi}$. Because the Hessian transforms as a tensor, the tangential components of
+$\bn\cdot\nabla\nabla T$ contributed by the other series follow from the same two formulas with $\bm M=\nabla\nabla T$,
+whose frame components are listed in \cref{app:basis}; this replaces the lengthy chain-rule differentiation of the
+frame-2 series with respect to $r_1$ and $\theta_1$, and both routes were checked to agree.
+
+\subsection{The six velocity conditions}
+
+Collecting the rigid-body velocity, the projections and the transfers, the conditions on $r_1=a_1$ are
+\begin{align*}
+  &\text{No.\ 1:}\quad u^{(1)}_r+\cos\tau\,u^{(2)}_r-\sin\tau\,u^{(2)}_\theta=U_1\sin\theta_1\cos\phi,\\
+  &\text{No.\ 2:}\quad u^{(1)}_\theta+\sin\tau\,u^{(2)}_r+\cos\tau\,u^{(2)}_\theta
+  -\frac{C_{m1}\ell}{\mu}\left[\Pi^{(1)}_{r\theta}+\tfrac12\sin2\tau\left(\Pi^{(2)}_{rr}-\Pi^{(2)}_{\theta\theta}\right)
+  +\cos2\tau\,\Pi^{(2)}_{r\theta}\right]\\
+  &\hspace{4.2em}=\left(U_1\cos\theta_1+a_1\Omega_1\right)\cos\phi+\mathcal{T}^{(1)}_\theta,\\
+  &\text{No.\ 3:}\quad u^{(1)}_\phi+u^{(2)}_\phi
+  -\frac{C_{m1}\ell}{\mu}\left[\Pi^{(1)}_{r\phi}+\cos\tau\,\Pi^{(2)}_{r\phi}-\sin\tau\,\Pi^{(2)}_{\theta\phi}\right]
+  =-\left(U_1+a_1\Omega_1\cos\theta_1\right)\sin\phi+\mathcal{T}^{(1)}_\phi,
+\end{align*}
+and on $r_2=a_2$
+\begin{align*}
+  &\text{No.\ 4:}\quad u^{(2)}_r+\cos\tau\,u^{(1)}_r+\sin\tau\,u^{(1)}_\theta=U_2\sin\theta_2\cos\phi,\\
+  &\text{No.\ 5:}\quad u^{(2)}_\theta-\sin\tau\,u^{(1)}_r+\cos\tau\,u^{(1)}_\theta
+  -\frac{C_{m2}\ell}{\mu}\left[\Pi^{(2)}_{r\theta}-\tfrac12\sin2\tau\left(\Pi^{(1)}_{rr}-\Pi^{(1)}_{\theta\theta}\right)
+  +\cos2\tau\,\Pi^{(1)}_{r\theta}\right]\\
+  &\hspace{4.2em}=\left(U_2\cos\theta_2+a_2\Omega_2\right)\cos\phi+\mathcal{T}^{(2)}_\theta,\\
+  &\text{No.\ 6:}\quad u^{(1)}_\phi+u^{(2)}_\phi
+  -\frac{C_{m2}\ell}{\mu}\left[\Pi^{(2)}_{r\phi}+\cos\tau\,\Pi^{(1)}_{r\phi}+\sin\tau\,\Pi^{(1)}_{\theta\phi}\right]
+  =-\left(U_2+a_2\Omega_2\cos\theta_2\right)\sin\phi+\mathcal{T}^{(2)}_\phi,
+\end{align*}
+where every field is evaluated at the surface point and $\mathcal{T}^{(i)}_\theta$, $\mathcal{T}^{(i)}_\phi$ are
+the temperature-driven slips \cref{eq:Ttheta,eq:Tphi} on sphere $i$.
+
+\subsection{Temperature quantities required on the surfaces}
+
+The temperature-driven slips need, on each sphere, the tangential gradient and the radial derivative of the
+tangential gradient of the total temperature \cref{eq:Tseries}. Write $T=T_0+E_\infty a_1\cos\phi\,\vartheta$, with
+$\vartheta=-(r_1/a_1)\sin\theta_1+\sum_m[S_{1m}f_{1m}+S_{2m}f_{2m}]$ and $f_{im}=(a_i/r_i)^{m+1}P_m^1(\zeta_i)$, and let
+$P'$ denote $\dd P_m^1/\dd\theta$ at the argument indicated. The directional derivatives along $\be_{r_1}$ and
+$\be_{\theta_1}$ of a frame-2 function follow from the inverse rotation,
+\begin{equation*}
+  \frac{\partial}{\partial r_1}=\cos\tau\,\frac{\partial}{\partial r_2}-\frac{\sin\tau}{r_2}\frac{\partial}{\partial\theta_2},
+  \qquad
+  \frac{1}{r_1}\frac{\partial}{\partial\theta_1}=\sin\tau\,\frac{\partial}{\partial r_2}
+  +\frac{\cos\tau}{r_2}\frac{\partial}{\partial\theta_2},
+\end{equation*}
+so that on $r_1=a_1$
+\begin{align*}
+  a_1\frac{\partial\vartheta}{\partial r_1}&=-\sin\theta_1-\sum_m(m+1)S_{1m}P_m^1(\zeta_1)
+  -\sum_mS_{2m}\frac{a_1}{r_2}\left(\frac{a_2}{r_2}\right)^{m+1}\left[(m+1)\cos\tau\,P_m^1(\zeta_2)
+  +\sin\tau\,P'(\zeta_2)\right],\\
+  \frac{\partial\vartheta}{\partial\theta_1}&=-\cos\theta_1+\sum_mS_{1m}P'(\zeta_1)
+  +\sum_mS_{2m}\frac{a_1}{r_2}\left(\frac{a_2}{r_2}\right)^{m+1}\left[-(m+1)\sin\tau\,P_m^1(\zeta_2)
+  +\cos\tau\,P'(\zeta_2)\right],\\
+\end{align*}
+while the azimuthal component of the tangential gradient is
+$(r_1\sin\theta_1)^{-1}\partial T/\partial\phi=-E_\infty a_1\sin\phi\,\vartheta/(r_1\sin\theta_1)$, because every term
+varies as $\cos\phi$ and $r_1\sin\theta_1=r_2\sin\theta_2$ is the same distance from the axis in both frames, so
+that the azimuthal derivative needs no transfer. The geometric derivatives
+behind these formulas are
+\begin{equation*}
+  \frac{\partial r_2}{\partial r_1}=\cos\tau,\quad \frac{\partial\theta_2}{\partial r_1}=-\frac{\sin\tau}{r_2},\quad
+  \frac{\partial r_2}{\partial\theta_1}=r_1\sin\tau,\quad \frac{\partial\theta_2}{\partial\theta_1}=
+  \frac{r_1\cos\tau}{r_2},
+\end{equation*}
+obtained by differentiating \cref{eq:geom}. The radial derivatives of the tangential gradient, needed for the
+thermal-stress slip, are the $r\theta$ and $r\phi$ components of the Hessian; the frame-1 part is listed in
+\cref{app:basis} and the frame-2 part follows from the tensor rule above. On sphere 2 the same formulas hold with
+the indices exchanged and $\tau$ replaced by $-\tau$.
+
+\subsection{Thermal collocation equations}
+
+With these derivatives, the jump and flux conditions \cref{eq:thermalbc} on $r_1=a_1$, divided by
+$E_\infty a_1\cos\phi$, become
+\begin{align*}
+  \vartheta-\sum_mR_{1m}P_m^1(\zeta_1)&=C_{t1}^*\,a_1\frac{\partial\vartheta}{\partial r_1},\\
+  k_1^*\sum_m m\,R_{1m}P_m^1(\zeta_1)&=a_1\frac{\partial\vartheta}{\partial r_1},
+\end{align*}
+with $\vartheta$ and $a_1\partial\vartheta/\partial r_1$ evaluated at $r_1=a_1$ from the expressions above; the
+interior series \cref{eq:Tiseries} contributes $R_{1m}P_m^1(\zeta_1)$ to the temperature and $mR_{1m}P_m^1(\zeta_1)$
+to $a_1\partial T_1/\partial r_1$. The conditions on $r_2=a_2$ follow by exchanging the indices, with the far-field
+term written as $-(r_2/a_1)\sin\theta_2$ (the same function $-x/a_1$) and $C_{t2}^*=C_{t2}\ell/a_2$ multiplying
+$a_2\partial\vartheta/\partial r_2$. Imposing the two equations at the $K$ nodes of each sphere gives the
+$4K\times4N$ least-squares system for $(S_{im},R_{im})$ solved in the first step of \cref{alg:solve}.
+
 \section{Basis fields, frame relations and the collocation system}
 \label{app:basis}
 
@@ -76,7 +234,8 @@ For the term $C_nr^{-n}\sin\theta P$ in $\Phi$, whose pressure is zero,
   \Pi_{\theta\theta}&=-\Pi_{\phi\phi}=2r^{-n-2}\csc\theta\left(P'-\cot\theta\,P\right),\\
   \Pi_{\theta\phi}&=r^{-n-2}\left[(n^2+n-2\csc^2\theta)P\right.\\&\qquad\left.{}+2\cot\theta\,P'\right].
 \end{align*}
-The $r\theta$ and $r\phi$ components are given in \cref{eq:Prt,eq:Prp}. Each set satisfies
+The velocity components are \cref{eq:ur,eq:ut,eq:up} and the $r\theta$ and $r\phi$ components are given in
+\cref{eq:Prt,eq:Prp}. Each set satisfies
 $\Pi_{rr}+\Pi_{\theta\theta}+\Pi_{\phi\phi}=-3p$, as required by incompressibility. The derivation, carried out
 with a computer-algebra system for general $n$, eliminates $P''$ and higher derivatives through Legendre's equation
 $P''=-\cot\theta\,P'-[n(n+1)-\csc^2\theta]P$ and verifies \cref{eq:stokes} for every basis field (supplementary
@@ -100,7 +259,7 @@ The geometric relations follow from \cref{eq:geom}. Differentiating $r_2^2=r_1^2
 $r_2\cos\theta_2=r_1\cos\theta_1-d$ gives
 \begin{gather*}
   \frac{\partial r_2}{\partial r_1}=\frac{r_1-d\cos\theta_1}{r_2}=\cos\tau,\qquad
-  \frac{\partial\theta_2}{\partial r_1}=\frac{\sin\tau}{r_2},\\
+  \frac{\partial\theta_2}{\partial r_1}=-\frac{\sin\tau}{r_2},\\
   \frac{\partial r_1}{\partial r_2}=\frac{r_2+d\cos\theta_2}{r_1}=\cos\tau,
 \end{gather*}
 which confirm that the radial derivative transforms as in \cref{eq:dr1}; the angle $\tau=\theta_2-\theta_1$

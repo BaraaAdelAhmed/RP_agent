@@ -14,7 +14,12 @@
       "gate": "structure",
       "quote": "use title 1 and approve the structure. reduce the number of subsections inside each section by combining them",
       "verified_by_hook": false
+    },
+    {
+      "gate": "draftplan",
+      "quote": "I approve the plan, option (a), C_t fixed",
+      "verified_by_hook": false
     }
   ],
-  "draft1_status": "audit"
+  "draft1_status": "done"
 }
