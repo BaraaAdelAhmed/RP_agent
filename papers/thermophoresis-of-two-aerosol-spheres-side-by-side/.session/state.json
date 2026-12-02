@@ -1,13 +1,18 @@
 {
-  "stage": "structure",
+  "stage": "drafting",
   "novelty_approved": true,
-  "structure_approved": false,
-  "working_title": "",
+  "structure_approved": true,
+  "working_title": "Thermophoresis of two dissimilar aerosol spheres side by side with thermal-stress slip",
   "novelty_verdict": "",
   "approvals": [
     {
       "gate": "novelty",
       "quote": "I approve the novelty assessment, include the rigid doublet",
+      "verified_by_hook": false
+    },
+    {
+      "gate": "structure",
+      "quote": "use title 1 and approve the structure. reduce the number of subsections inside each section by combining them",
       "verified_by_hook": false
     }
   ],

@@ -1,5 +1,16 @@
 # Outline — Physics of Fluids (REVTeX 4.2, aip, reprint/two-column)
 
+## Approved 2026-12-02 (title 1) with the author's request to merge subsections. Final section plan:
+- II. Problem formulation — A. Configuration, assumptions and governing equations (old II A–D);
+  B. Closure conditions, symmetry and the isolated sphere (old II E–H).
+- III. Analysis — A. Multipole representation and boundary collocation (old III A–B);
+  B. Forces, particle velocities and the far-field interaction (old III C–F).
+- IV. Results and discussion — A. Parameters, convergence and validation (old IV A–B);
+  B. Freely suspended pairs (old IV C–D, H); C. Thermal-stress slip, far-field laws and the rigid doublet
+  (old IV E–G, I).
+- Appendices A (isolated sphere), B (basis fields, frame relations, collocation system), C (far-field derivation).
+The detailed bullets below remain the content plan; only the subsection boundaries changed.
+
 Working title (recommended): *Thermophoresis of two dissimilar aerosol spheres side by side with thermal-stress
 slip* (alternatives in `title_options.md`).
 

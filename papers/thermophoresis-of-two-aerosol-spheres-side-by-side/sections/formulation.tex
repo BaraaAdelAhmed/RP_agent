@@ -1,0 +1,194 @@
+\section{Problem formulation}
+\label{sec:formulation}
+
+A particle suspended in a gas with a temperature gradient migrates because gas molecules striking its hot side
+carry more momentum than those striking its cold side; in the continuum description this appears as a creeping
+slip of gas along the particle surface. When a second particle is close by, it distorts both the temperature field
+that drives the slip and the flow that resists the motion. The question addressed here is how these two
+distortions combine for two spheres placed side by side, when the slip contains a contribution proportional to the
+curvature of the temperature field, the thermal-stress slip, and how strongly the answer depends on the
+separation, sizes and materials of the pair. This section states the boundary-value problem whose solution answers
+that question and isolates the parameters that control it.
+
+\subsection{Configuration, assumptions and governing equations}
+\label{sec:config}
+
+Two spherical particles of radii $a_1$ and $a_2$ are suspended in an unbounded gas of thermal conductivity $k$,
+viscosity $\mu$ and density $\rho$, with kinematic viscosity $\nu=\mu/\rho$ (\cref{fig:schematic}). Their centres
+$O_1$ and $O_2$ lie on the $z$ axis of a Cartesian system $(x,y,z)$ with unit vectors $(\be_x,\be_y,\be_z)$ and
+origin at $O_1$, at the centre-to-centre distance $d>a_1+a_2$. Far from the particles the gas temperature is
+$T_\infty=T_0-E_\infty x$, where $T_0$ is the temperature at the origin and $E_\infty>0$ is the magnitude of the
+imposed gradient $\nabla T_\infty=-E_\infty\be_x$, which is normal to the line of centres. Particle $i$ ($i=1,2$)
+has thermal conductivity $k_i$ and moves with translational velocity $\bm{U}_i$ and angular velocity
+$\bm{\Omega}_i$, which are to be determined. Two spherical coordinate systems $(r_i,\theta_i,\phi)$, $i=1,2$, are
+centred at $O_i$, with polar axis along $\be_z$ and the common azimuthal angle $\phi$ measured from the $x$ axis;
+their unit vectors are $(\be_{r_i},\be_{\theta_i},\be_\phi)$, and $\zeta_i=\cos\theta_i$. Because both systems
+share the $z$ axis, a point has the same $\phi$ in both, and its radial and polar coordinates are related by
+\begin{equation}
+  r_2^2=r_1^2+d^2-2r_1d\cos\theta_1,\qquad \cos\theta_2=\frac{r_1\cos\theta_1-d}{r_2},
+  \label{eq:geom}
+\end{equation}
+which follow from $z_2=z_1-d$ and $\rho=r_1\sin\theta_1=r_2\sin\theta_2$, where $\rho$ is the distance from the $z$
+axis. The unit vectors of the two systems at the same point differ by a rotation through
+$\tau=\theta_2-\theta_1$ about $\be_\phi$,
+\begin{equation}
+  \begin{aligned}
+  \be_{r_2}&=\cos\tau\,\be_{r_1}+\sin\tau\,\be_{\theta_1},\\
+  \be_{\theta_2}&=-\sin\tau\,\be_{r_1}+\cos\tau\,\be_{\theta_1},
+  \end{aligned}
+  \label{eq:rotation}
+\end{equation}
+since $\be_{r_i}$ and $\be_{\theta_i}$ both lie in the meridian plane $\phi=\text{const}$. The geometry and the
+derivatives of $(r_2,\theta_2)$ with respect to $(r_1,\theta_1)$ needed below are collected in
+\cref{app:basis}. The imposed temperature is exactly the same function in both systems,
+$x=r_1\sin\theta_1\cos\phi=r_2\sin\theta_2\cos\phi$, because the gradient is normal to the line of centres; this
+is the property that makes the side-by-side configuration differ from the axisymmetric one studied by Chen and
+Keh \cite{chen1995axisymmetric}, where the far field changes by a constant between the two frames.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{schematic}
+  \caption{Two aerosol spheres side by side in the imposed temperature gradient $\nabla T_\infty=-E_\infty\be_x$,
+  normal to their line of centres; the spherical coordinates $(r_i,\theta_i,\phi)$ are centred at $O_i$.}
+  \label{fig:schematic}
+\end{figure}
+
+The analysis rests on five physical assumptions. The P\'eclet number for heat transfer and the Reynolds number of
+the particle motion are small, because for micrometre particles moving at the thermophoretic velocity both are of
+order $10^{-6}$--$10^{-4}$; heat is therefore transported by conduction and momentum by viscous diffusion, and the
+fields adjust instantaneously to the particle positions (quasi-steady state). The Knudsen number
+$\Kn=\ell/a_1$, where $\ell$ is the mean free path of the gas molecules, is small, of order $0.01$--$0.2$, so that
+the gas is a continuum away from a Knudsen layer at each surface whose effect is represented by slip and jump
+conditions; $\Kn\lesssim 0.1$ is the range for which the second-order thermal-stress slip is consistent with the
+first-order terms \cite{young2011thermophoresis, chen2026thermophoresis}. The temperature variation across a
+particle, $E_\infty a_i$, is small compared with $T_0$, so the gas properties are evaluated at $T_0$. The particles
+are neutrally buoyant, or gravity is treated as a separate problem, which is legitimate because every equation and
+boundary condition below is linear in the velocity and temperature disturbances, so that sedimentation and
+thermophoresis add. Finally, radiation and heat generation inside the particles are neglected.
+
+Under these assumptions the temperature $T$ in the gas and $T_i$ inside particle $i$ satisfy Laplace's equation,
+\begin{equation}
+  \nabla^2T=0\quad (r_1>a_1,\ r_2>a_2),\qquad \nabla^2T_i=0\quad (r_i<a_i),
+  \label{eq:laplace}
+\end{equation}
+where $\nabla^2$ is the Laplace operator. On the surface $r_i=a_i$, whose outward unit normal is $\bn=\be_{r_i}$,
+the gas temperature exceeds the particle temperature by a jump proportional to the normal gradient in the gas, and
+the normal heat flux is continuous,
+\begin{equation}
+  T-T_i=C_{ti}\,\ell\,\frac{\partial T}{\partial r_i},\quad
+  k_i\frac{\partial T_i}{\partial r_i}=k\frac{\partial T}{\partial r_i}\quad (r_i=a_i),
+  \label{eq:thermalbc}
+\end{equation}
+where $C_{ti}$ is the temperature-jump coefficient of surface $i$. The sign in the first condition is that of the
+Smoluchowski jump, in which the gas adjacent to a wall is hotter than the wall when heat flows from the gas into
+the wall \cite{brock1962theory, talbot1980thermophoresis}; it is the sign that reproduces the classical
+thermophoretic velocity of an isolated sphere (\cref{app:single}). The temperature is finite inside each particle,
+and $T\to T_0-E_\infty x$ as $r_1\to\infty$.
+
+The gas velocity $\bu$ and pressure $p$ obey the Stokes equations,
+\begin{equation}
+  \nabla\cdot\bu=0,\qquad \nabla p=\mu\nabla^2\bu,
+  \label{eq:stokes}
+\end{equation}
+with the stress tensor $\bPi=-p\bI+\mu\left[\nabla\bu+(\nabla\bu)^{\mathsf T}\right]$, where $\bI$ is the unit
+tensor. On the surface of particle $i$ the gas velocity equals the rigid-body velocity plus three slip
+contributions,
+\begin{multline}
+  \bu=\bm{U}_i+\bm{\Omega}_i\times(\bx-\bx_i)
+  +\frac{C_{si}\,\mu}{\rho T_0}(\bI-\bn\bn)\cdot\nabla T\\
+  +\frac{C_{mi}\,\ell}{\mu}(\bI-\bn\bn)\cdot(\bn\cdot\bPi)\\
+  -\frac{C_{mi}C_{hi}\,\ell\,\mu}{\rho T_0}(\bI-\bn\bn)\cdot(\bn\cdot\nabla\nabla T)
+  \quad (r_i=a_i),
+  \label{eq:slipbc}
+\end{multline}
+where $\bx$ is the position vector, $\bx_i$ the position of $O_i$, and $C_{si}$, $C_{mi}$ and $C_{hi}$ are the
+thermal-creep, frictional-slip and thermal-stress-slip coefficients of surface $i$. The projection $\bI-\bn\bn$
+keeps only tangential components, so the normal velocity of the gas equals that of the surface. The third term is
+the thermal creep, which drives gas along the surface towards the hotter side; the fourth is the Navier slip,
+proportional to the tangential viscous traction; the fifth is the thermal-stress slip of Sone
+\cite{sone1972flow}, written as in the formulation of Chang and Keh \cite{chang2012effects}, which is proportional
+to the normal derivative of the tangential temperature gradient and therefore to the curvature of the temperature
+field at the surface. \TODO{confirm the sign convention of the $C_h$ term against Chang and Keh (2012), Eq.~(3); the
+present sign yields negative thermophoresis of highly conducting spheres, \cref{eq:U0}, as reported there.} Far
+from the particles the gas is at rest, $\bu\to\bm{0}$.
+
+\subsection{Closure conditions, symmetry and the isolated sphere}
+\label{sec:closure}
+
+The velocities $\bm{U}_i$ and $\bm{\Omega}_i$ follow from the condition that the particles carry no external force
+or torque. For a freely suspended pair the hydrodynamic force $\bm{F}_i$ and torque $\bm{T}_i$ on each particle
+vanish,
+\begin{equation}
+  \begin{aligned}
+  \bm{F}_i&=\oint_{S_i}\bn\cdot\bPi\,\dd S=\bm{0},\\
+  \bm{T}_i&=\oint_{S_i}(\bx-\bx_i)\times(\bn\cdot\bPi)\,\dd S=\bm{0},\qquad i=1,2,
+  \end{aligned}
+  \label{eq:freepair}
+\end{equation}
+where $S_i$ is the surface of particle $i$. For a rigid doublet, the two primary particles of an agglomerate held
+together by a contact of negligible size, the particles move as one body with velocity $\bm{U}_d$ at a reference
+point $\bx_c$ on the axis and angular velocity $\bm{\Omega}_d$,
+\begin{equation}
+  \bm{U}_i=\bm{U}_d+\bm{\Omega}_d\times(\bx_i-\bx_c),\qquad \bm{\Omega}_i=\bm{\Omega}_d,
+  \label{eq:doubletkin}
+\end{equation}
+and only the total force and the total torque about $\bx_c$ vanish,
+\begin{equation}
+  \begin{aligned}
+  &\bm{F}_1+\bm{F}_2=\bm{0},\\
+  &\bm{T}_1+\bm{T}_2+(\bx_1-\bx_c)\times\bm{F}_1+(\bx_2-\bx_c)\times\bm{F}_2=\bm{0}.
+  \end{aligned}
+  \label{eq:doubletbal}
+\end{equation}
+
+Two reflections reduce the number of unknowns. The geometry, the imposed temperature and every condition in
+\cref{eq:laplace,eq:thermalbc,eq:stokes,eq:slipbc} are unchanged by the reflection $y\to-y$, so the solution is
+symmetric about the plane $y=0$; a translation along $\be_y$ and rotations about $\be_x$ and $\be_z$ change sign
+under this reflection and therefore vanish. The reflection $x\to-x$ leaves the geometry unchanged but reverses the
+imposed gradient; because the problem is linear in $E_\infty$, the reflected solution must equal the original one
+with all fields reversed. A translation along $\be_z$ is unchanged by the reflection and must therefore vanish,
+whereas a translation along $\be_x$ and a rotation about $\be_y$ (an axial vector component parallel to the mirror)
+both reverse and are allowed. Hence
+\begin{equation}
+  \bm{U}_i=U_i\,\be_x,\qquad \bm{\Omega}_i=\Omega_i\,\be_y\qquad (i=1,2),
+  \label{eq:reduced}
+\end{equation}
+and likewise $\bm{U}_d=U_d\be_x$ and $\bm{\Omega}_d=\Omega_d\be_y$. The azimuthal dependence is also fixed.
+Rotations about the $z$ axis commute with the Laplace and Stokes operators and map each particle surface onto
+itself, so every Fourier mode in $\phi$ obeys its own problem; the imposed field $x=r_i\sin\theta_i\cos\phi$, the
+rigid motion $U_i\be_x$ and the rotation $\Omega_i\be_y\times(\bx-\bx_i)$ all belong to the first mode. The
+temperature, the radial and polar velocity components and the diagonal and $r\theta$ stress components therefore
+vary as $\cos\phi$, and the azimuthal velocity and the $r\phi$ and $\theta\phi$ stress components as $\sin\phi$,
+in both coordinate systems.
+
+The problem contains the geometric parameters $\lambda=a_2/a_1$ and $s=(a_1+a_2)/d\in(0,1)$, the conductivity
+ratios $k_i^*=k_i/k$, the Knudsen number $\Kn$, and the surface coefficients $C_{ti}$, $C_{mi}$, $C_{si}$ and
+$C_{hi}$, which enter through the reduced lengths $C_{ti}^*=C_{ti}\ell/a_i$ and $C_{mi}^*=C_{mi}\ell/a_i$.
+Velocities are scaled with $\nu E_\infty/T_0$, the natural speed of thermal creep. The reference velocity is that
+of an isolated sphere, obtained in \cref{app:single} by solving \cref{eq:laplace,eq:thermalbc,eq:stokes,eq:slipbc}
+for one particle,
+\begin{equation}
+  U_i^{(0)}=\frac{2\nu E_\infty}{T_0}\,\frac{\mathcal{N}_i}{\mathcal{D}_i},
+  \label{eq:U0}
+\end{equation}
+with
+\begin{align}
+  \mathcal{N}_i&=C_{si}\left(1+C_{ti}^*k_i^*\right)+C_{mi}^*C_{hi}\left(1+C_{ti}^*k_i^*-k_i^*\right),
+  \label{eq:U0N}\\
+  \mathcal{D}_i&=\left(1+2C_{mi}^*\right)\left(2+k_i^*+2C_{ti}^*k_i^*\right).\label{eq:U0D}
+\end{align}
+The thermal-stress slip adds to the creep term a contribution proportional to $1+C_{ti}^*k_i^*-k_i^*$, which is
+negative for highly conducting particles; when $C_{mi}^*C_{hi}(1-C_{ti}^*)>C_{si}C_{ti}^*$ the numerator $\mathcal{N}_i$ changes
+sign at a finite $k_i^*$ and the particle moves towards the hot side, the negative thermophoresis discussed by Sone
+\cite{sone1972flow} and Chang and Keh \cite{chang2012effects}. With $C_{hi}=0$, \cref{eq:U0} reduces to the velocity
+of Brock \cite{brock1962theory} with the frictional-slip factor $1+2C_{mi}^*$ that follows from the slip condition
+\cref{eq:slipbc} (\cref{app:single}); the factor $1+3C_{mi}^*$ quoted by Talbot et
+al.\ \cite{talbot1980thermophoresis} corresponds to a different treatment of the frictional slip.
+
+What makes the two-particle problem hard is that no separable coordinate system fits two spheres when the forcing
+is not axisymmetric: bispherical coordinates separate Laplace's equation but not the Stokes equations with the
+first-mode azimuthal dependence and slip, so each field must be represented by expansions about both centres and
+the boundary conditions on one sphere involve the expansion about the other. The thermal-stress slip couples the
+two problems through second derivatives of the temperature at the surface, which converge more slowly than the
+temperature itself near contact. Finally, as $s\to1$ the fields vary on the gap scale, which a multipole expansion
+resolves only with many terms. The method of \cref{sec:analysis} is designed around these three difficulties.
