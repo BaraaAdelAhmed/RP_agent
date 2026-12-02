@@ -79,3 +79,29 @@ k1* = 10, k2* = 10, 100, 1000, s = 0.99, U_d = velocity of the centre of sphere 
   model (the small sphere has a larger U^(0) because ℓ/a2 is large) but lies where ℓ/a2 > 0.2, outside the
   slip-flow range: the plot now starts at λ = 0.25 and shades λ < 0.5 (ℓ/a2 > 0.1). **Valid after fix
   (plot range).**
+
+## Fig. map (fig_map.pdf) — expectations written before plotting
+(a) U^(0)(C_h=3)/U^(0)(C_h=0) over (k*, Kn): = 1 + C_m* C_h (1 + C_t* k* − k*)/(C_s(1 + C_t* k*)); > 1 for small k*
+(poor conductors are sped up), < 1 for large k*, zero contour (reversal) only where C_m* C_h (1 − C_t*) > C_s C_t*,
+i.e. a band of intermediate Kn (≈ 0.01–0.15 for C_h = 3); this is a closed form, so the map is a check of the plot.
+(b) Δ_h = part of the C_h = 3 interaction at s = 0.95 not proportional to U^(0), in units of the C_h = 0 isolated
+velocity: zero as k* → 0 (σ → −½, little curvature from the neighbour?) and growing with k* and Kn (C_m* larger);
+sign negative (extra slowing) by Fig. 2 (k* = 10: −0.012 × U03/U00 ≈ −0.5 %); finite across the reversal line
+(no division by U^(0)(C_h = 3)).
+
+## Fig. fields (fig_fields.pdf) — expectations
+Lab-frame streamlines in the plane y = 0 and isotherms of T (including −E∞x, so straight horizontal lines far
+away). (a, b) identical k* = 10: isotherms pulled into the spheres (conductors), flow symmetric about z = d/2,
+fluid pushed ahead of each sphere and returning around it (source-dipole pattern). (c) k1* = 1, k2* = 1000 with
+C_h = 3: sphere 2 moves towards −x, its local flow reversed; isotherms strongly bent into sphere 2. (d) λ = 0.5.
+- Fig. map: (a) matches the closed form: ratio 1 + 2.9 Kn at k* → 0 (1.58 at Kn = 0.2), ratio = 1 at
+  k* = 1/(1 − C_t*), reversal contour only for Kn ≲ 0.115 (expected band). Fixed: colour scale centred at 1 (values
+  above 1.2 had saturated to white). (b) Δ_h ∈ [−1.06 %, +0.12 %]; expectation partly wrong: the minimum is at small
+  Kn (0.01) and k* ≈ 50, not at large Kn. Investigated: creep ∝ (1 − σ) → 0 for good conductors at small Kn while
+  the stress slip ∝ σ remains, so near the reversal line the near-field redistribution (Fig. slip) dominates —
+  mechanism stated; persists at N = 80 (s = 0.95 converged to 6 digits, Table convergence). Colour scale now centred
+  at 0. **Valid after fix (presentation).**
+- Fig. fields: signs of the temperature disturbance correct (σ < 0 for k* = 0.1: cooler at +x; σ > 0 for k* = 10:
+  warmer at +x; k* = 1 sphere almost no disturbance); dipole flow pattern; reversed flow around the hot-side-moving
+  sphere in (c). Changed panel (a) from a duplicate C_h = 0 case (temperature identical to (b)) to k* = 0.1, and
+  added the temperature disturbance as colour because grey isotherms were hidden. **Valid after fix.**

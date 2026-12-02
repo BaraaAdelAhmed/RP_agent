@@ -114,6 +114,7 @@ def fig_identical():
         a.set_xlim(0, 1); a.text(0.02, 0.92, f'({l})', transform=a.transAxes)
     ax[0].plot([], [], 'k-', label=r'$C_h=3$'); ax[0].plot([], [], 'k--', label=r'$C_h=0$')
     fig.legend(loc='upper center', ncol=6, bbox_to_anchor=(0.5, 1.06), frameon=False)
+    fig.tight_layout(w_pad=1.5)
     fig.savefig('fig_identical.pdf'); plt.close(fig)
     return D
 
@@ -143,6 +144,7 @@ def fig_size():
         a.set_xlabel(r'$s=(a_1+a_2)/d$'); a.set_xlim(0, 1); a.text(0.02, 0.06, f'({l})', transform=a.transAxes)
     ax[0].plot([], [], 'k-', label=r'$C_h=3$'); ax[0].plot([], [], 'k--', label=r'$C_h=0$')
     fig.legend(loc='upper center', ncol=6, bbox_to_anchor=(0.5, 1.06), frameon=False)
+    fig.tight_layout(w_pad=1.5)
     fig.savefig('fig_size.pdf'); plt.close(fig)
     return D
 
@@ -197,18 +199,25 @@ def fig_map():
                 U0[a, b] = U03 / U00; Ur[a, b] = u3 / U00
         return {'k': kg, 'Kn': Kng, 'dI': dI, 'U0r': U0, 'Ur': Ur}
     D = cached('map', run)
+    from matplotlib.colors import TwoSlopeNorm
     fig, ax = plt.subplots(1, 2, figsize=(W2, 2.6))
     K, KN = np.meshgrid(D['k'], D['Kn'])
-    cs = ax[0].contourf(K, KN, D['U0r'], levels=np.linspace(-1.2, 1.2, 25), cmap='RdBu_r')
-    ax[0].contour(K, KN, D['U0r'], levels=[0], colors='k', linewidths=1)
-    fig.colorbar(cs, ax=ax[0], label=r'$U^{(0)}(C_h{=}3)/U^{(0)}(C_h{=}0)$')
-    lim = np.nanmax(np.abs(D['dI']))
-    cs2 = ax[1].contourf(K, KN, D['dI'] * 100, levels=21, cmap='PuOr')
-    ax[1].contour(K, KN, D['U0r'], levels=[0], colors='k', linewidths=1)
-    fig.colorbar(cs2, ax=ax[1], label=r'$\Delta_h\times 100$')
+    v = D['U0r']
+    cs = ax[0].contourf(K, KN, v, levels=np.linspace(-0.6, 1.7, 24), cmap='RdBu_r',
+                        norm=TwoSlopeNorm(vmin=-0.6, vcenter=1.0, vmax=1.7), extend='both')
+    ax[0].contour(K, KN, v, levels=[0], colors='k', linewidths=1)
+    ax[0].contour(K, KN, v, levels=[1], colors='k', linewidths=0.6, linestyles=':')
+    fig.colorbar(cs, ax=ax[0], label=r'$U^{(0)}(C_h{=}3)/U^{(0)}(C_h{=}0)$', ticks=[-0.5, 0, 0.5, 1, 1.5])
+    dI = D['dI'] * 100
+    lim = np.abs(dI).max()
+    cs2 = ax[1].contourf(K, KN, dI, levels=np.linspace(-lim, lim, 23), cmap='PuOr_r',
+                         norm=TwoSlopeNorm(vmin=-lim, vcenter=0, vmax=lim))
+    ax[1].contour(K, KN, v, levels=[0], colors='k', linewidths=1)
+    fig.colorbar(cs2, ax=ax[1], label=r'$100\,\Delta_h$')
     for a, l in zip(ax, 'ab'):
         a.set_xscale('log'); a.set_xlabel(r'$k^*$'); a.set_ylabel(r'$\mathrm{Kn}=\ell/a$')
         a.text(0.03, 0.9, f'({l})', transform=a.transAxes)
+    fig.tight_layout(w_pad=2.0)
     fig.savefig('fig_map.pdf'); plt.close(fig)
     return D
 
@@ -279,6 +288,7 @@ def fig_farfield():
         a.xaxis.set_major_formatter(FixedFormatter(['2', '5', '10', '20', '40']))
         a.xaxis.set_minor_formatter(NullFormatter())
     fig.legend(loc='upper center', ncol=2, bbox_to_anchor=(0.5, 1.06), frameon=False)
+    fig.tight_layout(w_pad=1.5)
     fig.savefig('fig_farfield.pdf'); plt.close(fig)
     return D
 
@@ -314,13 +324,14 @@ def fig_doublet():
         a.axvspan(0.25, 0.5, color='0.92', zorder=0); a.set_xlim(0.25, 1)
     ax[0].plot([], [], 'k-', label=r'$C_h=3$'); ax[0].plot([], [], 'k--', label=r'$C_h=0$')
     fig.legend(loc='upper center', ncol=5, bbox_to_anchor=(0.5, 1.06), frameon=False)
+    fig.tight_layout(w_pad=1.5)
     fig.savefig('fig_doublet.pdf'); plt.close(fig)
     return D
 
 
 # --------------------------------------------------------------------------------------------- Fig 9: isotherms and streamlines
 def fig_fields():
-    cases = [('(a)', dict(a2=1.0, k=(10, 10), Ch=(0, 0))), ('(b)', dict(a2=1.0, k=(10, 10), Ch=(CH, CH))),
+    cases = [('(a)', dict(a2=1.0, k=(0.1, 0.1), Ch=(CH, CH))), ('(b)', dict(a2=1.0, k=(10, 10), Ch=(CH, CH))),
              ('(c)', dict(a2=1.0, k=(1, 1000), Ch=(CH, CH))), ('(d)', dict(a2=0.5, k=(10, 10), Ch=(CH, CH)))]
     xs = np.linspace(-2.6, 2.6, 161); s = 0.9
 
@@ -341,16 +352,20 @@ def fig_fields():
         out['x'] = xs
         return out
     D = cached('fields', run)
-    fig, axs = plt.subplots(2, 2, figsize=(W2, 5.0))
+    fig, axs = plt.subplots(2, 2, figsize=(W2, 5.2))
     for ax, (tag, kw) in zip(axs.ravel(), cases):
         z = D[tag + 'z']; x = D['x']; d = float(D[tag + 'd'])
-        ax.contour(z, x, D[tag + 'T'] + x[:, None] * 0, levels=np.linspace(-2.6, 2.6, 27), colors='0.6', linewidths=0.4)
-        sp_ = np.hypot(D[tag + 'ux'], D[tag + 'uz'])
-        ax.streamplot(z, x, D[tag + 'uz'], D[tag + 'ux'], density=1.3, color='k', linewidth=0.5, arrowsize=0.5)
+        dist = D[tag + 'T'] + x[:, None]  # disturbance (T - T_inf)/(E_inf a1)
+        cf = ax.contourf(z, x, dist, levels=np.linspace(-0.6, 0.6, 25), cmap='RdBu_r', extend='both')
+        ax.contour(z, x, D[tag + 'T'], levels=np.linspace(-2.5, 2.5, 21), colors='0.35', linewidths=0.35)
+        ax.streamplot(z, x, D[tag + 'uz'], D[tag + 'ux'], density=1.0, color='k', linewidth=0.45, arrowsize=0.5)
         for zc, a in ((0, 1.0), (d, kw['a2'])):
-            ax.add_patch(plt.Circle((zc, 0), a, color='0.85', zorder=3))
+            ax.add_patch(plt.Circle((zc, 0), a, color='0.8', zorder=3))
         ax.set_aspect('equal'); ax.set_xlim(z[0], z[-1]); ax.set_ylim(x[0], x[-1])
-        ax.set_xlabel(r'$z/a_1$'); ax.set_ylabel(r'$x/a_1$'); ax.text(0.02, 0.92, tag, transform=ax.transAxes, zorder=5)
+        ax.set_xlabel(r'$z/a_1$'); ax.set_ylabel(r'$x/a_1$')
+        ax.text(0.02, 0.93, tag, transform=ax.transAxes, zorder=5, bbox=dict(fc='white', ec='none', pad=1))
+    fig.tight_layout(h_pad=0.6, w_pad=1.0)
+    fig.colorbar(cf, ax=axs, shrink=0.6, label=r'$(T-T_\infty)/(E_\infty a_1)$', ticks=[-0.6, -0.3, 0, 0.3, 0.6])
     fig.savefig('fig_fields.pdf'); plt.close(fig)
     return D
 
