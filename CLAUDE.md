@@ -10,6 +10,10 @@ This repository helps an academic author turn a research idea into a structured 
   (`.claude/skills/2nd-draft-paper/SKILL.md`).
 - When the user wants to turn a finished paper into a thesis chapter, use the `paper-to-chapter` skill
   (`.claude/skills/paper-to-chapter/SKILL.md`); the chapter lives in `papers/<slug>/chapter/`.
+- When the user wants an interactive explanatory figure of how something works (an isometric illustration of a
+  mechanism, system or algorithm, or an A4 PDF of one), use the `anatomy` skill
+  (`.claude/skills/anatomy/SKILL.md`, third-party, MIT, from github.com/wheresryan22/anatomy). It needs Node.js
+  20.10+ and Chrome/Chromium. Only publish to its community gallery if the user explicitly asks.
 - When the user wants the skills in another repository, follow `docs/INSTALL_IN_ANOTHER_REPO.md`
   (`python3 scripts/install_toolkit.py <target>`).
 - Papers live in `papers/<slug>/`. When resuming, run `python3 scripts/rp.py status <slug>` first.
