@@ -114,3 +114,4 @@ Contribution bullets (end of the Introduction):
   problem.
 - **P3:** thermophoresis of a pair with one particle held at constant temperature (heated/cooled particle beside a
   free one). Partly covered by Chen (2002) without C_h.
+- 2026-12-02: author approved the novelty assessment and asked to include the rigid-doublet case (contribution 4 is now firm).

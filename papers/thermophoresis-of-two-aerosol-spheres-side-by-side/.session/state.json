@@ -1,9 +1,15 @@
 {
-  "stage": "novelty",
-  "novelty_approved": false,
+  "stage": "structure",
+  "novelty_approved": true,
   "structure_approved": false,
   "working_title": "",
   "novelty_verdict": "",
-  "approvals": [],
+  "approvals": [
+    {
+      "gate": "novelty",
+      "quote": "I approve the novelty assessment, include the rigid doublet",
+      "verified_by_hook": false
+    }
+  ],
   "draft1_status": ""
 }
