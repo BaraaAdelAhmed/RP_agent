@@ -79,6 +79,14 @@ and why it matters physically or practically. Rank them. Points must survive the
 ## Stage 3 — Placing the strongest points
 - **Abstract** and **Conclusion** (bullet points where the paper uses them): each strongest point appears explicitly,
   with its quantitative content where it has one.
+- **Keywords:** right after the abstract (the abstract points), add the 6–7 most appropriate keywords, or replace an
+  existing list. Choose terms a reader would search for and that indexing databases use: the physical system, the
+  key phenomena, the method, and the application field, drawn from the strongest points. Prefer established terms
+  that appear in the titles and keywords of the closest literature (check with `rp.py search`) over invented
+  phrases. Don't repeat the title word for word, avoid acronyms unless they are standard in the field, and order the
+  keywords from general to specific. Use the document class's own command (`\keywords{...}` in REVTeX, the
+  `keyword` environment in elsarticle, `IEEEkeywords` in IEEEtran); otherwise add a plain line
+  `\par\noindent Keywords: term one; term two; ...` after the abstract, with no bold or italic.
 - **Body:** find the places where each point is established (where its figure, equation or table is discussed) and
   state it there clearly, in prose that follows §6; make sure the Introduction guide points list them as the
   contributions. Each point should be visible to a reader who reads only the abstract, the figure captions and the
@@ -136,6 +144,6 @@ them and that each opens with a sentence saying what it establishes.
    `rp.py symbols` (every symbol defined at first appearance), `rp.py diff`.
 2. Re-check number consistency after all changes.
 3. Write `notes/draft2_report.md`: the referee verdict before and after, every issue with its response, the 5
-   strongest points and where each now appears, the old and new title, figures added/merged/removed, reference
+   strongest points and where each now appears, the old and new title, the keywords, figures added/merged/removed, reference
    changes, mathematics moved to appendices, and everything the authors should still check.
 4. Commit and push. Tell the author what to open first: `notes/draft2_report.md`, then the PDF.

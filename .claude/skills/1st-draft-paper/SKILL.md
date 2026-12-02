@@ -82,7 +82,8 @@ undefined; **major**: breaks the reader's flow; **minor**: wording):
    assumption.
 8. **Restructuring plan** to **6–7 main sections** (Introduction through Conclusion; appendices do not count): a
    table old section/subsection → new section/subsection, merging short ones (see `lint`) and anything too thin to
-   stand alone. Give each new heading a title that suits the paper.
+   stand alone. Keep at most three subsections per section (no subsubsections). Give each new heading a title that
+   suits the paper.
 9. **Candidate physical insights**: results that go beyond the known physics, each with the evidence, the check that
    it is not a numerical artefact (resolution, convergence, limit), and the well-established reference you propose to
    support it (searched and confirmed to exist; see Pass 4).

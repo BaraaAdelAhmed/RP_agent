@@ -160,6 +160,25 @@ def lint(lines: list[TexLine]) -> dict:
             current["words"] += len(_words(tl.text))
     if current and current["level"] == "subsection" and current["words"] < 150:
         report["short_subsections"].append(current)
+    # Subsection counts per main section (house rule: at most three, no subsubsections).
+    report["too_many_subsections"] = []
+    sec, n_sub = None, 0
+    for tl in lines:
+        if "\\appendix" in tl.text:
+            break
+        m = SECTION_RE.search(tl.text)
+        if not m:
+            continue
+        if m.group(1) == "section":
+            if sec and n_sub > 3:
+                report["too_many_subsections"].append(f"{sec}: {n_sub} subsections (max 3)")
+            sec, n_sub = m.group(2), 0
+        elif m.group(1) == "subsection":
+            n_sub += 1
+        else:
+            report["too_many_subsections"].append(f"subsubsection '{m.group(2)}' at {tl.file}:{tl.lineno} (not used)")
+    if sec and n_sub > 3:
+        report["too_many_subsections"].append(f"{sec}: {n_sub} subsections (max 3)")
     n_sections = len([s for s in report["sections"] if s["title"] != "(appendix follows)"])
     report["stats"]["main_sections"] = n_sections
 

@@ -85,6 +85,8 @@ The author needs strong confidence that the idea is new and has a clear strong p
   paper and its field rather than the generic name, e.g. "System Model and Problem Formulation", "Proposed
   Low-Complexity Algorithm and Convergence Analysis", "Numerical Results and Discussion". You may split or merge
   sections when the field expects it (for example a separate "Proposed Method" section), but keep the skeleton's order.
+- Use **at most three subsections per section** (no `\subsubsection`). If a section seems to need more, merge
+  related topics into one subsection or move material to another section or an appendix.
 - For every section, list the planned subsections and 2–5 bullets on what each will contain. Plan the figures and
   tables now: for each, give what is plotted (x-axis, y-axis, curves, baselines) or tabulated, and the claim it
   supports. Save all of this to `notes/outline.md`.
@@ -105,10 +107,10 @@ Write one file per section:
 How much to write in each section:
 - **Abstract:** 5–7 guide bullets (context, gap, what we do, key result, implication) inside an itemize, plus a
   commented-out one-paragraph draft.
-- **Introduction: NEVER prose.** Only `\subsection` headings (or `\paragraph` headings) with itemized guide points
-  under each: background and motivation, related work grouped by theme with `\cite` of the real references found in
-  stage 2, the gap, the contributions (the bullets from the novelty report), and the paper's organisation. The
-  authors write this section themselves.
+- **Introduction: NEVER prose.** At most three `\subsection` headings with itemized guide points under each:
+  (1) background and motivation; (2) related work grouped by theme with `\cite` of the real references found in
+  stage 2, ending with the gap; (3) the contributions (the bullets from the novelty report) and the paper's
+  organisation. The authors write this section themselves.
 - **Problem Formulation** (the most important section — write it IN FULL, as a finished section of the paper):
   the system or data model with every symbol defined at first use; a notation paragraph or table; the
   assumptions stated in prose, each with its justification (no assumption environments); the governing equations in equation/align environments with `\label{}`; the objective and
@@ -158,6 +160,7 @@ LaTeX conventions:
   \newcommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}
   \newcommand{\figplaceholder}[1]{\fbox{\parbox[c][0.28\textwidth][c]{0.9\linewidth}{\centering\small #1}}}
   ```
+- At most three `\subsection`s per section and no `\subsubsection` (`rp.py lint` reports violations).
 - Follow the house writing style of `docs/paper-standards.md` §6 in every fully written section: section openings
   that do not list contents, every symbol and acronym defined at first use, author-named citations ("studied by
   Faltas et al. [12]", never "Ref. [12]"), no bold/italic or titled paragraphs, no theorem-like environments, and no step justified by a word alone ("by

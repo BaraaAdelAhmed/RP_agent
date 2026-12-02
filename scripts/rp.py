@@ -335,6 +335,8 @@ def cmd_lint(a):
     print(f"Main sections: {st.get('main_sections')} (target 6-7)")
     for s in r["sections"]:
         print(f"  - {s['title']}  [{s['where']}]")
+    if r.get("too_many_subsections"):
+        print("Subsection limit (max 3 per section, no subsubsections):\n  " + "\n  ".join(r["too_many_subsections"]))
     print(f"\nSentences: {st.get('sentences')}, mean {st.get('mean_sentence_words')} words, "
           f"{st.get('share_under_12_words')} under 12 words, {st.get('share_over_40_words')} over 40 words")
     print(f"Equation references: {st.get('equation_refs')}, figure references: {st.get('figure_refs')}")
