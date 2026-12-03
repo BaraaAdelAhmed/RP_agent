@@ -75,7 +75,7 @@ compared (see below). No reused figures.
   estimate only; no overfull box in the log). `rp.py lint`: house-style lists empty except short paragraphs in the
   declarations (by nature), and 9 "main sections" because Funding, Author declarations and Data availability count
   as sections (6 scientific sections). The lint's acronym item flags "NOx", which is spelled out at first use.
-- `rp.py build`: BUILD_RESULT
+- `rp.py build`: **REPRODUCED** (13 tests pass; every script, figure, table and number regenerated from scratch). Visibility warnings (39) are the intentional close curves of Figs. 2a, 6, 8, 10, 17a and the asymptotic overlay, plus the discrete N axis of the convergence data (31 values of N); justified in `notes/figure_plan.md`.
 
 ## For the authors to check
 1. **Send your earlier papers and theses** on related topics (PDF, .tex, .docx or .txt) for `inputs/prior/`, so the

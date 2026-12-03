@@ -1,23 +1,24 @@
 # Build report — thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall
 
-Run at 2026-12-03 13:38
+Run at 2026-12-03 14:46
 
 ## 1. Solver tests
 
-12 passed, 0 failed
+13 passed, 0 failed
 
 ```
 PASS  test_solver.py::test_case_c_no_wall_slip  (0.2s)
-PASS  test_solver.py::test_chen_keh_1995  (0.9s)
+PASS  test_solver.py::test_chen_keh_1995  (1.0s)
 PASS  test_solver.py::test_convergence_reference_case  (0.4s)
-PASS  test_solver.py::test_highly_conducting_coating_is_uncoated_wall  (0.1s)
+PASS  test_solver.py::test_far_field_reflections  (0.2s)
+PASS  test_solver.py::test_highly_conducting_coating_is_uncoated_wall  (0.0s)
 PASS  test_solver.py::test_isolated_formula  (0.0s)
 PASS  test_solver.py::test_isolated_limit  (0.0s)
 PASS  test_solver.py::test_keh_chang_2006  (0.5s)
 PASS  test_solver.py::test_linear_in_sigma  (0.0s)
-PASS  test_solver.py::test_quadrature_refinement  (1.5s)
+PASS  test_solver.py::test_quadrature_refinement  (1.0s)
 PASS  test_solver.py::test_reflection_factor_bounds_and_limits  (0.0s)
-PASS  test_solver.py::test_thermally_neutral_particle  (0.8s)
+PASS  test_solver.py::test_thermally_neutral_particle  (0.9s)
 PASS  test_solver.py::test_thin_coating_is_added_jump  (0.2s)
 ```
 
@@ -25,15 +26,18 @@ PASS  test_solver.py::test_thin_coating_is_added_jump  (0.2s)
 
 | Script | Exit | Time (s) |
 |---|---|---|
-| code/curves.py | 0 | 44.1 |
-| code/arrest.py | 0 | 10.4 |
-| code/ranges.py | 0 | 0.4 |
-| code/tables.py | 0 | 17.9 |
-| code/quoted.py | 0 | 71.0 |
-| code/fields.py | 0 | 19.3 |
-| code/checks.py | 0 | 11.3 |
-| figures/make_figures.py | 0 | 4.9 |
-| figures/schematic.py | 0 | 0.9 |
+| code/curves.py | 0 | 43.7 |
+| code/arrest.py | 0 | 21.3 |
+| code/ranges.py | 0 | 0.3 |
+| code/tables.py | 0 | 17.2 |
+| code/quoted.py | 0 | 70.5 |
+| code/fields.py | 0 | 13.2 |
+| code/checks.py | 0 | 10.8 |
+| code/convergence.py | 0 | 18.2 |
+| code/asymptotics.py | 0 | 1.7 |
+| code/regime.py | 0 | 0.4 |
+| figures/make_figures.py | 0 | 4.3 |
+| figures/schematic.py | 0 | 0.7 |
 
 ## 3. Figures
 
@@ -45,12 +49,12 @@ clean
 
 ## 5. Figure data
 
-8 visibility warnings (`rp.py curves`)
+39 visibility warnings (`rp.py curves`)
 
 ## 6. LaTeX checks
 
 ```
-Checked 10 .tex files, 53 cited keys, 53 .bib entries, 94 labels, 10 \TODO items.
+Checked 10 .tex files, 61 cited keys, 61 .bib entries, 98 labels, 5 \TODO items.
 No problems found.
 ```
 
