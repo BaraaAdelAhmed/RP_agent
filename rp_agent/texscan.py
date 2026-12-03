@@ -179,6 +179,37 @@ def lint(lines: list[TexLine]) -> dict:
             report["too_many_subsections"].append(f"subsubsection '{m.group(2)}' at {tl.file}:{tl.lineno} (not used)")
     if sec and n_sub > 3:
         report["too_many_subsections"].append(f"{sec}: {n_sub} subsections (max 3)")
+    # Appendices: size and character (house rule: few, long mathematics only).
+    report["appendices"] = []
+    in_app, cur = False, None
+    for tl in lines:
+        if "\\appendix" in tl.text:
+            in_app = True
+            continue
+        if not in_app:
+            continue
+        m = SECTION_RE.search(tl.text)
+        if m and m.group(1) == "section":
+            if "*" in m.group(0):  # unnumbered back matter (data availability, acknowledgements): not an appendix
+                cur = None
+                continue
+            cur = {"title": m.group(2), "where": f"{tl.file}:{tl.lineno}", "words": 0, "eq_rows": 0}
+            report["appendices"].append(cur)
+            continue
+        if cur is None:
+            continue
+        if tl.in_display:
+            if re.search(r"\\\\|\\end\{(?:equation|align|gather|multline|eqnarray)\*?\}", tl.text):
+                cur["eq_rows"] += 1
+        else:
+            cur["words"] += len(_words(tl.text))
+    for ap in report["appendices"]:
+        flags = []
+        if ap["eq_rows"] <= 6:
+            flags.append("few displayed equations: move back to the body or merge into another appendix")
+        if ap["words"] > 0 and ap["eq_rows"] and ap["words"] / ap["eq_rows"] > 120:
+            flags.append("mostly prose: discussion belongs in the body")
+        ap["flags"] = flags
     n_sections = len([s for s in report["sections"] if s["title"] != "(appendix follows)"])
     report["stats"]["main_sections"] = n_sections
 

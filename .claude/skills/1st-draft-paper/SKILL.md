@@ -89,7 +89,11 @@ undefined; **major**: breaks the reader's flow; **minor**: wording):
 8. **Restructuring plan** to **6–7 main sections** (Introduction through Conclusion; appendices do not count): a
    table old section/subsection → new section/subsection, merging short ones (see `lint`) and anything too thin to
    stand alone. Keep at most three subsections per section (no subsubsections). Give each new heading a title that
-   suits the paper.
+   suits the paper. Include the appendices: list each one and its destination, following
+   `docs/paper-standards.md` §1 ("Few appendices, mathematics only"). Discussion, interpretation, validation narrative
+   and limitations move back into the body next to the results they explain; short derivations move back to where they
+   are used; related appendices are merged; the target is no more than two or three appendices, each holding only
+   long mathematics on one topic.
 9. **Candidate physical insights**: results that go beyond the known physics, each with the evidence, the check that
    it is not a numerical artefact (resolution, convergence, limit), and the well-established reference you propose to
    support it (searched and confirmed to exist; see Pass 4).
@@ -121,7 +125,8 @@ approve or adjust the plan. Only when they explicitly approve, run `rp.py approv
 - Build the narrative of the core sections: every section opens with a strong paragraph on the question it answers
   and why it matters at this point, never with a list of what the section contains, and closes with what the reader
   now knows. Introduce each important equation by its purpose and follow
-  it with its interpretation. Remove repetition; move derivations that interrupt the story to an appendix.
+  it with its interpretation. Remove repetition; move only long derivations that interrupt the story to an appendix
+  (short ones stay in the body).
 - Fix the critical items from the audit.
 - Bring the analysis to the standard of `docs/paper-standards.md` §1: add the missing steps and justifications; move
   long derivations to an appendix and write them there in full, every step shown, with a pointer from the main text.
@@ -130,7 +135,11 @@ approve or adjust the plan. Only when they explicitly approve, run `rp.py approv
   their equations and move their derivations or proofs to an appendix; move technical side material that brings
   extra symbols or heavy mathematics to an appendix with a one-sentence consequence in the body; weave interpretive
   content (limits, physical meaning, implications) into the discussion. Decide the destination of each environment
-  in the audit (Pass 1) and list it in the restructuring plan.
+  in the audit (Pass 1) and list it in the restructuring plan. An environment whose content is short goes into the
+  body, not into a new appendix.
+- Reduce and consolidate the appendices as planned (standards §1, "Few appendices, mathematics only"): bring every
+  discussion and every short derivation back into the body, merge related appendices into one, and keep only long
+  mathematics there. Update all `\cref`s to moved material. Check with `rp.py lint` (appendix list).
 - Split equation blocks that hold several separate ideas into individual `equation` environments, each introduced by
   its own sentence; keep `subequations` only for one coupled system (§2).
 

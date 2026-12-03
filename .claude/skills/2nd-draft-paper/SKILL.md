@@ -1,6 +1,6 @@
 ---
 name: 2nd-draft-paper
-description: Second revision of a LaTeX paper in papers/ after the 1st draft. A severe referee review of the method and physical findings (independent verification, convergence and error budget, realistic parameters, scoop check, number consistency) with fixes; extraction of the paper's 5 strongest points and their placement in the title, abstract, conclusion and body; a parametric-figure inventory and new figures (streamlines with 4+ panels, error analysis, regime map, asymptotic-vs-exact overlays, comparison with published data); a reference audit; a self-overlap (text-recycling) check against the author's earlier papers; and moving non-essential mathematics to appendices. Use when the user asks for a second draft or a referee-level revision.
+description: Second revision of a LaTeX paper in papers/ after the 1st draft. A severe referee review of the method and physical findings (independent verification, convergence and error budget, realistic parameters, scoop check, number consistency) with fixes; extraction of the paper's 5 strongest points and their placement in the title, abstract, conclusion and body; a parametric-figure inventory and new figures (streamlines with 4+ panels, error analysis, regime map, asymptotic-vs-exact overlays, comparison with published data); a reference audit; a self-overlap (text-recycling) check against the author's earlier papers; and moving long, non-essential mathematics to appendices (short mathematics stays in the body). Use when the user asks for a second draft or a referee-level revision.
 ---
 
 # 2nd draft paper
@@ -165,12 +165,19 @@ hide. Examine every one of them exactly, and make the whole manuscript consisten
 3. Citation wording and consistency per §6 ("studied by Faltas et al. [12]"); uncited .bib entries either cited where
    they belong or removed; every entry has a DOI or arXiv ID.
 
-## Stage 6 — Mathematics to appendices
-Read the body as a reader who wants the problem's flow: every mathematical block that is not essential to following
-the argument (long derivations, coefficient lists, matrix entries, auxiliary identities, convergence proofs, special
-cases) moves to an appendix, written there in full with every step, and the body keeps the statement, the numbered
-result and its meaning with a pointer to the appendix. Check that the appendices are ordered as the body refers to
-them and that each opens with a sentence saying what it establishes.
+## Stage 6 — Mathematics to appendices (only when long)
+Read the body as a reader who wants the problem's flow. Move a mathematical block to an appendix only when it is
+**long** and not essential to following the argument: a derivation longer than about half a column, or more than
+about five or six displayed equations, long coefficient lists, matrix entries, auxiliary identities, convergence
+proofs. Write it there in full with every step; the body keeps the statement, the numbered result and its meaning,
+with a pointer to the appendix.
+- **Short mathematics stays in the body**, where it is used: a few lines of derivation or a handful of equations are
+  never moved, and never get a new appendix of their own.
+- When something does move, add it to the existing appendix on the same topic rather than opening a new one; keep the
+  total to two or three appendices (standards §1, "Few appendices, mathematics only").
+- Discussion never goes to an appendix; if any is there, bring it back into the body.
+- Check with `rp.py lint` (appendix list), that the appendices are ordered as the body refers to them, and that each
+  opens with a sentence saying what it establishes.
 
 ## Stage 6b — Self-overlap (text recycling) → `notes/overlap_report.md`
 Journals screen submissions against the authors' own published work; reused wording, even one's own, is flagged as

@@ -362,6 +362,12 @@ def cmd_lint(a):
     print(f"Main sections: {st.get('main_sections')} (target 6-7)")
     for s in r["sections"]:
         print(f"  - {s['title']}  [{s['where']}]")
+    apps = r.get("appendices", [])
+    if apps:
+        print(f"Appendices: {len(apps)} (target 2-3, long mathematics only)")
+        for ap in apps:
+            print(f"  - {ap['title']}  [{ap['where']}]  {ap['words']} words, ~{ap['eq_rows']} equation rows"
+                  + ("".join(f"\n      -> {f}" for f in ap["flags"])))
     if r.get("too_many_subsections"):
         print("Subsection limit (max 3 per section, no subsubsections):\n  " + "\n  ".join(r["too_many_subsections"]))
     print(f"\nSentences: {st.get('sentences')}, mean {st.get('mean_sentence_words')} words, "

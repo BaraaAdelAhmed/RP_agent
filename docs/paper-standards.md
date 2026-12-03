@@ -24,6 +24,17 @@ The paper is judged as applied mathematics: the analysis must be complete and ch
   algebra, coefficient lists, matrix entries and convergence studies go to an appendix, **in full detail with every
   step**, and the main text points to it ("the coefficients are given in \cref{app:coeffs}"). An appendix is not a
   dumping ground: it has its own short introduction and the same notation.
+- **Few appendices, mathematics only:** appendices hold long mathematics and nothing else.
+  - Discussion, physical interpretation, validation narrative, limitations and parameter choices belong in the body,
+    next to the results they explain.
+  - Short mathematics stays in the body: a derivation of a few lines or up to about five or six displayed equations
+    is kept where it is used, not moved to an appendix.
+  - Related material goes into one appendix (for example all coefficients and matrix entries together, all
+    convergence and accuracy material together) rather than one appendix per item.
+  - Aim for no more than two or three appendices, each with a clear single topic; never create a new appendix for a
+    short item when it can stay in the body or join an existing appendix.
+  `rp.py lint` lists the appendices with their size and flags those that are mostly prose (discussion to move back)
+  or hold only a few displayed equations (to move back or merge).
 
 ## 2. Equations: typesetting
 
