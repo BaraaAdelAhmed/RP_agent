@@ -1,0 +1,520 @@
+\section{Results and discussion}\label{sec:results}
+
+The wall acts on a pair of particles in two ways: it resists the motion of the sphere next to it, and it reflects the
+disturbance that each sphere sends toward the other. Which of these dominates, and how the slip of each surface shifts
+the balance, decides how a pair or a short chain of hydrophobic or aerosol particles approaches a slipping surface. The
+results below are for two spheres. Unless stated otherwise, the spheres translate with the same velocity ($U_1=U_2$),
+the drag on each sphere is normalized by its Basset drag \eqref{eq:basset}, and panels (a) and (b) of each drag figure
+refer to sphere 1, next to the wall, and sphere 2. Each curve was computed at 25--45 values of the abscissa, all
+converged to the tolerance of Appendix~\ref{app:numerics}, and the distance parameters were taken to 0.995 (wall) and
+0.999 (spacing). Table~\ref{tab:parameter_ranges} lists the parameters and the meaning of their limits.
+
+\begin{table}[htbp]
+\centering
+\caption{Dimensionless parameters of the wall-bounded two-sphere problem and the meaning of their limiting values.}
+\label{tab:parameter_ranges}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}>{\centering\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.17\textwidth}X@{}}
+\toprule
+Parameter & Range & Meaning of the limiting values\\
+\midrule
+$a_1/z_0$ & $0\le a_1/z_0<1$ & Wall distance. $a_1/z_0\to0$ removes the wall (unbounded pair); $a_1/z_0\to1$ closes the wall gap $\delta=z_0-a_1$, where the lubrication pressure dominates.\\
+$(a_1+a_2)/d_{12}$ & $0\le(a_1+a_2)/d_{12}<1$ & Spacing. 0: spheres far apart (no pair interaction); 1: spheres in contact.\\
+$a_2/a_1$ & $a_2/a_1>0$ & Size ratio. 1: equal spheres; $>1$: larger sphere farther from the wall; $<1$: smaller one.\\
+$\beta_ia_i/\eta$ & $0\le\beta_ia_i/\eta\le\infty$ & Particle stickiness. 0: perfectly slipping sphere (bubble); $\infty$: no-slip sphere.\\
+$\beta_wa_1/\eta$ & $0\le\beta_wa_1/\eta\le\infty$ & Wall stickiness. 0: free surface; $\infty$: no-slip wall.\\
+$U_2/U_1$ & $-1\le U_2/U_1\le1$ & Velocity ratio. $-1$: spheres approaching each other; 1: rigid translation of the pair.\\
+$M$ & $M\le196$ & Truncation of the series (Appendix~\ref{app:numerics}); larger near contact.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Flow structure and the effect of the wall distance and wall slip}\label{sec:res_wall}
+
+Figure~\ref{fig:stream_equal} shows the streamlines around two identical no-slip spheres moving toward the wall, in the
+frame of the wall, for $a_1/z_0=0.5$ and $(a_1+a_2)/d_{12}=0.8$; the panels differ only in the wall condition. Near the
+no-slip wall (Fig.~\ref{fig:stream_equal}a), the fluid displaced by the spheres turns away from the wall and closes on a
+ring vortex centred at $\rho\approx4.6a_1$, $z\approx3.2a_1$. With a free surface (Fig.~\ref{fig:stream_equal}b), the
+displaced fluid runs along the surface and no closed streamline appears within $12a_1$ of the axis. The no-slip wall
+therefore confines the flow driven by the particles to a smaller region, which is consistent with the larger drag found
+below for the no-slip wall.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{fig02.pdf}
+\caption{Streamlines around two identical no-slip spheres translating toward a plane wall. (a) No-slip wall,
+$\beta_wa_1/\eta\to\infty$; (b) free surface, $\beta_w=0$. $a_1/z_0=0.5$, $(a_1+a_2)/d_{12}=0.8$, $U_1=U_2$;
+laboratory frame.}
+\label{fig:stream_equal}
+\end{figure}
+
+Figure~\ref{fig:stream_unequal} shows the effect of the size ratio on the flow of Fig.~\ref{fig:stream_equal}(a). With a
+small upper sphere (Fig.~\ref{fig:stream_unequal}a), the vortex lies close to the particles ($\rho\approx3.2a_1$,
+$z\approx1.4a_1$). A large upper sphere (Fig.~\ref{fig:stream_unequal}b) displaces more fluid, and the vortex moves
+outward to $\rho\approx6.7a_1$, $z\approx5.4a_1$, just outside the frame.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{fig09.pdf}
+\caption{Streamlines around two no-slip spheres of unequal size translating toward a no-slip wall. (a) $a_2/a_1=0.5$;
+(b) $a_2/a_1=2$. $a_1/z_0=0.5$, $(a_1+a_2)/d_{12}=0.8$, $U_1=U_2$; laboratory frame.}
+\label{fig:stream_unequal}
+\end{figure}
+
+Figure~\ref{fig:wall_equal} shows the drag as the pair approaches walls of different stickiness, from a free surface to
+a no-slip wall. All curves start from the unbounded two-sphere value 0.673 at $a_1/z_0=0$. The drag on sphere 1 rose
+with $a_1/z_0$ for every wall, but the rise depended strongly on the wall condition: at $a_1/z_0=0.9$ it reached 4.01 for
+the free surface, 4.69 for $\beta_wa_1/\eta=1$ and 10.13 for the no-slip wall, and at $a_1/z_0=0.995$ it reached 52.8,
+54.6 and 200.7. The ratio of the no-slip and free-surface values at the closest position, 3.80, approaches the factor 4
+predicted by the lubrication theory of Sec.~\ref{sec:lubrication} for one slipping surface. The drag on sphere 2
+increased more slowly, to 0.89 near the free surface and 1.10 near the no-slip wall at $a_1/z_0=0.995$; for the free
+surface it remained below the drag on an isolated sphere at every distance, because the shielding by sphere 1
+outweighed the weak free-surface correction.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{fig03.pdf}
+\caption{Normalized drag on (a) sphere 1 and (b) sphere 2 versus $a_1/z_0$ for two identical no-slip spheres.
+$(a_1+a_2)/d_{12}=0.8$, $U_1=U_2$; curves for the wall stickiness $\beta_wa_1/\eta$ as labelled.}
+\label{fig:wall_equal}
+\end{figure}
+
+Figure~\ref{fig:wall_unequal} shows the drag as the pair approaches the wall for five size ratios. In the unbounded fluid
+the drag on sphere 1 ranged from 0.949 for $a_2/a_1=0.25$ to 0.263 for $a_2/a_1=4$. As the wall was approached the curves
+for sphere 1 merged, and at $a_1/z_0=0.995$ they lay between 200.6 and 201.0, within 0.2\% of each other. The curves for
+sphere 2 remained separate at every distance: at $a_1/z_0=0.995$, $F_2/\Fz{2}$ was 0.391, 0.678, 1.097, 1.632 and 2.289
+for $a_2/a_1=0.25$, 0.5, 1, 2 and 4. Near the wall the size of sphere 2 therefore changes its own drag by a factor of 5.9
+and the drag on sphere 1 by 0.2\%.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{fig11.pdf}
+\caption{Normalized drag on (a) sphere 1 and (b) sphere 2 versus $a_1/z_0$ for spheres of unequal size. No-slip spheres
+and wall, $(a_1+a_2)/d_{12}=0.8$, $U_1=U_2$; curves for $a_2/a_1$ as labelled.}
+\label{fig:wall_unequal}
+\end{figure}
+
+Figure~\ref{fig:wallslip_equal} shows the drag as a function of the wall stickiness. Both drags increased monotonically
+with the stickiness, as Chen and Keh~\cite{chen2025slow} found for a single sphere, and the change was largest near the
+wall: between $\beta_wa_1/\eta=0.01$ and 1000, $F_1/\Fz{1}$ rose from 6.83 to 19.91 at $a_1/z_0=0.95$ and from 0.846 to
+0.953 at $a_1/z_0=0.2$. The transition moved to larger stickiness as the wall was approached. Half of the change in
+$F_1/\Fz{1}$ was reached at $\beta_wa_1/\eta\approx0.7$, 2.2, 4.6 and 10 for $a_1/z_0=0.2$, 0.5, 0.8 and 0.9, and for the
+two nearest positions the corresponding slip lengths ($0.22$ and $0.10a_1$) are close to the wall gaps ($0.25$ and
+$0.11a_1$). This suggests that, near the wall, the slip matters when the slip length is of the order of the gap, where
+the lubrication flow develops, which is the regime in which $g(h)$ in \eqref{eq:lub_flux} changes from 1 to its slip
+limit.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{fig05.pdf}
+\caption{Normalized drag on (a) sphere 1 and (b) sphere 2 versus the wall stickiness parameter $\beta_wa_1/\eta$ for
+two identical no-slip spheres. $(a_1+a_2)/d_{12}=0.8$, $U_1=U_2$; curves for $a_1/z_0$ as labelled.}
+\label{fig:wallslip_equal}
+\end{figure}
+
+Figure~\ref{fig:wallslip_unequal} shows the effect of wall slip at $a_1/z_0=0.5$ for unequal spheres. The drag on sphere 1
+increased between $\beta_wa_1/\eta=0.01$ and 1000 by 34\% for $a_2/a_1=0.25$ (1.54 to 2.06) and by 61\% for $a_2/a_1=4$
+(1.01 to 1.62): the larger the upper sphere, the more it shielded sphere 1 near a slipping wall. The sensitivity of
+sphere 2 to wall slip also grew with its size, from 12\% for $a_2/a_1=0.25$ (0.316 to 0.354) to 32\% for $a_2/a_1=4$
+(1.49 to 1.97). A large sphere 2 faces a larger part of the wall, which may explain why the condition on the wall reaches
+it more.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{fig13.pdf}
+\caption{Normalized drag on (a) sphere 1 and (b) sphere 2 versus the wall stickiness parameter $\beta_wa_1/\eta$ for
+spheres of unequal size. No-slip spheres, $a_1/z_0=0.5$, $(a_1+a_2)/d_{12}=0.8$, $U_1=U_2$; curves for $a_2/a_1$ as
+labelled.}
+\label{fig:wallslip_unequal}
+\end{figure}
+
+Figure~\ref{fig:contact} shows the drag on sphere 1 on logarithmic axes for wall gaps from $10a_1$ down to $10^{-3}a_1$;
+the panels differ only in the wall condition, and the curves in each panel differ in the particle slip. Near the no-slip
+wall (Fig.~\ref{fig:contact}a) every curve became a straight line of slope $-1$, that is, the drag grew as $1/\delta$
+whatever the slip of the sphere. Slip on the sphere changed only the coefficient: at $\delta=10^{-3}a_1$,
+$\delta F_1/(a_1\Fz{1})$ was 1.002 for a no-slip sphere and 0.378 for a perfectly slipping sphere, against 1 and
+$1/(4f)=0.375$ from \eqref{eq:lub_reynolds}. Near the slip wall (Fig.~\ref{fig:contact}b), the no-slip sphere also
+followed $1/\delta$, with a quarter of the no-slip coefficient (0.256 against 0.253). The slip spheres departed from this
+behaviour completely: between $\delta=10^{-2}a_1$ and $10^{-3}a_1$ the drag on the perfectly slipping sphere rose only
+from 3.91 to 5.62, and the local slope of the curves at $\delta=10^{-3}a_1$ was between $-0.14$ and $-0.18$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{fig08.pdf}
+\caption{Normalized drag on sphere 1 versus the wall gap $(z_0-a_1)/a_1$ for two identical spheres with equal slip.
+(a) No-slip wall; (b) slip wall, $\beta_wa_1/\eta=1$. $(a_1+a_2)/d_{12}=0.8$, $U_1=U_2$; curves for $\beta a/\eta$ as
+labelled.}
+\label{fig:contact}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Near-contact drag on sphere 1 at $\delta=10^{-3}a_1$: collocation solution, the lubrication theory with
+extensional stresses \eqref{eq:lub_extensional} (or \eqref{eq:lub_reynolds} in the $1/\delta$ regimes) and the Reynolds
+equation with slip \eqref{eq:lub_reynolds}. Two identical spheres, $(a_1+a_2)/d_{12}=0.8$, $U_1=U_2$. The rate of growth
+is evaluated between $\delta=1.47\times10^{-3}a_1$ and $10^{-3}a_1$.}
+\label{tab:nearcontact}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{cccccc}
+\toprule
+$\beta a/\eta$ & $\beta_wa_1/\eta$ & Quantity & Collocation & Theory \eqref{eq:lub_extensional} & Reynolds with slip \eqref{eq:lub_reynolds}\\
+\midrule
+$\infty$ & $\infty$ & $\delta F_1/(a_1\Fz{1})$ & 1.0020 & 1.0000 & 1.0000\\
+10 & $\infty$ & $\delta F_1/(a_1\Fz{1})$ & 0.2923 & 0.2912 & 0.2912\\
+1 & $\infty$ & $\delta F_1/(a_1\Fz{1})$ & 0.3389 & 0.3370 & 0.3370\\
+0.1 & $\infty$ & $\delta F_1/(a_1\Fz{1})$ & 0.3723 & 0.3696 & 0.3696\\
+0 & $\infty$ & $\delta F_1/(a_1\Fz{1})$ & 0.3779 & 0.3750 & 0.3750\\
+$\infty$ & 1 & $\delta F_1/(a_1\Fz{1})$ & 0.2562 & 0.2527 & 0.2527\\
+10 & 1 & $\dd(F_1/\Fz{1})/\dd\ln(a_1/\delta)$ & 2.2993 & 2.3472 & 1.9861\\
+1 & 1 & $\dd(F_1/\Fz{1})/\dd\ln(a_1/\delta)$ & 0.8835 & 0.8889 & 0.4444\\
+0.1 & 1 & $\dd(F_1/\Fz{1})/\dd\ln(a_1/\delta)$ & 0.7585 & 0.7627 & 0.2706\\
+0 & 1 & $\dd(F_1/\Fz{1})/\dd\ln(a_1/\delta)$ & 0.7459 & 0.7500 & 0.2500\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:nearcontact} compares these results with the lubrication theory of Sec.~\ref{sec:lubrication}. In the
+$1/\delta$ regimes the coefficient of the collocation solution agreed with \eqref{eq:lub_reynolds} to within 1.4\%, and
+the small excess is the $O(\ln\delta)$ correction, which for no-slip surfaces is $\tfrac15\ln(a/\delta)$ (Cox and
+Brenner~\cite{cox1967slow}). In the logarithmic regime, the rate of growth $\dd(F_1/\Fz{1})/\dd\ln(a_1/\delta)$ from the
+collocation solution was 1.2--3 times that predicted by the Reynolds equation with slip, \eqref{eq:lub_reynolds}, but
+agreed with \eqref{eq:lub_extensional} to within 2\%. For a single sphere with $\ell_s=\ell_w=a$, the rate between
+$\delta=10^{-3}a$ and $3\times10^{-4}a$ was 0.886, against 0.889 from \eqref{eq:lub_extensional} and 0.444 from
+\eqref{eq:lub_reynolds}; with $\ell_s=\ell_w=0.1a$ it was 3.94, against 3.97 and 3.59, so that the extensional
+contribution became relatively smaller as the slip lengths decreased, as \eqref{eq:lub_extensional} predicts. The
+bubble-pair results of Lai and Keh~\cite{lai2026slow} provide an independent check: their values of $H_{11}-H_{12}$ for
+two perfectly slipping spheres at $2a/d_{12}=0.99$ and 0.999, which are the drags on a perfectly slipping sphere at
+$\delta=0.0101a$ and $0.001a$ from a free surface, give a rate of 0.494, against $\tfrac13/f=0.5$ from
+\eqref{eq:lub_extensional}. The near-contact resistance therefore depends on which surfaces slip in a qualitative way: a
+single slipping surface reduces the $1/\delta$ singularity by a factor of 4, whereas slip on both surfaces removes it,
+and the extensional stresses in the gap then contribute a logarithm that does not depend on the slip lengths.
+
+\subsection{Effect of the interparticle spacing and size ratio}\label{sec:res_spacing}
+
+Figure~\ref{fig:spacing_equal} shows the drag as a function of the spacing, up to $(a_1+a_2)/d_{12}=0.999$. The drag on
+sphere 1 decreased monotonically as the spheres approached each other, by 35\% in the unbounded fluid (from 0.985 to
+0.645, the contact value of Lai and Keh~\cite{lai2026slow}) but only by 3.7\% at $a_1/z_0=0.9$ and 1.9\% at
+$a_1/z_0=0.95$. For sphere 2 the wall changed the trend: without the wall its drag fell monotonically, but with the wall
+it first rose and then fell, with maxima of 1.073 at $(a_1+a_2)/d_{12}=0.23$ for $a_1/z_0=0.5$, 1.105 at 0.35 for
+$a_1/z_0=0.8$ and 1.119 at 0.38 for $a_1/z_0=0.95$. This maximum agrees with the one Elasmi et
+al.~\cite{elasmi2003stokes} found for no-slip spheres. When sphere 2 is far from sphere 1 it feels mainly the wall, whose
+influence grows as it comes closer; when the spheres are close, the shielding by sphere 1 takes over.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{fig04.pdf}
+\caption{Normalized drag on (a) sphere 1 and (b) sphere 2 versus $(a_1+a_2)/d_{12}$ for two identical no-slip spheres
+near a no-slip wall. $U_1=U_2$; curves for $a_1/z_0$ as labelled ($a_1/z_0=0$: unbounded fluid).}
+\label{fig:spacing_equal}
+\end{figure}
+
+Elasmi et al.~\cite{elasmi2003stokes} also reported a maximum in the drag on sphere 1 at the wall gap $\delta=0.01a_1$
+and interpreted it as a blocking of the lubrication flow by sphere 2. The present converged results do not show this
+maximum. For $z_0/a_1=1.01$, $F_1/\Fz{1}$ rose monotonically from 101.54 at $d_{12}/a_1=2.2$ through 101.74
+($d_{12}/a_1=4$) and 101.87 ($d_{12}/a_1=9$) to the single-sphere value 101.896, and the values at $M=100$ and 120 agreed
+to six figures. The change produced by sphere 2 (0.35\%) is small compared with the variation of their single-sphere
+results with the number of Stokeslets (1.3\% between $M=9$ and 13 at $z_0/a_1=1.1276$), which may explain the
+difference. A second sphere moving with the same velocity thus lowers the drag on the sphere next to the wall at every
+spacing.
+
+Figure~\ref{fig:spacing_unequal} shows the drag as a function of the spacing at $a_1/z_0=0.5$ for unequal spheres, up to
+$(a_1+a_2)/d_{12}=0.999$. For widely separated spheres the curves for sphere 1 start from the single-sphere value 2.125,
+and those for sphere 2 from 1.004--1.018, the wall correction at its own distance from the wall. As the spheres
+approached each other, the drag on sphere 1 decreased more for a larger sphere 2, to 1.965, 1.740, 1.500 and 1.335 at
+contact for $a_2/a_1=0.5$, 1, 2 and 4. For the smallest sphere 2 ($a_2/a_1=0.25$) the drag on sphere 1 passed through a
+shallow minimum, 2.054 at $(a_1+a_2)/d_{12}=0.62$, and then rose to 2.082. The trend for sphere 2 depended on the size
+ratio. A sphere 2 not larger than sphere 1 showed the maximum found for identical spheres (1.007, 1.022 and 1.073 for
+$a_2/a_1=0.25$, 0.5 and 1) and then fell, to 0.208 at contact for $a_2/a_1=0.25$. A larger sphere 2 showed no maximum: its
+drag increased monotonically, to 1.524 for $a_2/a_1=2$ and 2.372 for $a_2/a_1=4$. In these calculations the maximum in
+the drag on the outer sphere therefore appeared only when that sphere was not larger than the sphere next to the wall.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{fig12.pdf}
+\caption{Normalized drag on (a) sphere 1 and (b) sphere 2 versus $(a_1+a_2)/d_{12}$ for spheres of unequal size.
+No-slip spheres and wall, $a_1/z_0=0.5$, $U_1=U_2$; curves for $a_2/a_1$ as labelled.}
+\label{fig:spacing_unequal}
+\end{figure}
+
+Figure~\ref{fig:sizeratio} shows the drag as a function of the size ratio from 0.1 to 10. In the unbounded fluid the two
+panels are mirror images: the values for $a_2/a_1=0.1$ (0.988 and 0.134) are those for $a_2/a_1=10$ with the spheres
+exchanged, as they must be when the wall is absent. A large sphere 2 shielded sphere 1 strongly far from the wall, where
+$F_1/\Fz{1}$ fell from 0.988 to 0.134 as $a_2/a_1$ increased from 0.1 to 10, but hardly at all near it (from 20.56 to
+20.30 at $a_1/z_0=0.95$). The normalized drag on sphere 2 rose by a factor of 7--17 over the same range: a small sphere 2
+travels in the wake of sphere 1 and is strongly shielded, whereas a large sphere 2 may feel the wall through the fluid it
+displaces around sphere 1. Near the wall, $F_2/\Fz{2}$ reached 3.27 for $a_2/a_1=10$ at $a_1/z_0=0.95$, 0.7\% below the
+drag on a single sphere at the same height ($h_2/a_2=1.48$; 3.29 from the solution of Brenner~\cite{brenner1961slow}): the
+small sphere between the large sphere and the wall changes its drag very little.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{fig10.pdf}
+\caption{Normalized drag on (a) sphere 1 and (b) sphere 2 versus the size ratio $a_2/a_1$. No-slip spheres and wall,
+$(a_1+a_2)/d_{12}=0.8$, $U_1=U_2$; curves for $a_1/z_0$ as labelled ($a_1/z_0=0$: unbounded fluid).}
+\label{fig:sizeratio}
+\end{figure}
+
+\subsection{Hydrodynamic interaction mechanism and resistance behaviour}\label{sec:res_mechanism}
+
+Figure~\ref{fig:particleslip} shows the effect of particle slip. Here the drag is scaled with the Stokes drag
+$6\pi\eta a_iU_i$ rather than with the Basset drag, so that the figure gives the full effect of the slip, including that
+on an isolated sphere (a factor between $\tfrac23$ and 1). The drag on sphere 1 increased with stickiness by a factor
+that grew with the wall proximity, from 1.55 at $a_1/z_0=0.2$ (0.614 to 0.952) to 3.35 at $a_1/z_0=0.95$ (5.93 to 19.87).
+The factor exceeds the Basset factor $\tfrac32$ near the wall because the slip on sphere 1 also relieves the lubrication
+stress in the gap. The drag on sphere 2 increased by a nearly constant factor, 1.46--1.54, which is close to the Basset
+factor: the slip of sphere 2 acts mainly through its own surface, and sphere 2 does not reach the gap.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{fig06.pdf}
+\caption{Drag on (a) sphere 1 and (b) sphere 2, scaled with the Stokes drag $6\pi\eta a_iU_i$, versus the particle
+stickiness parameter $\beta a/\eta$, equal for both spheres. No-slip wall, $(a_1+a_2)/d_{12}=0.8$, $U_1=U_2$; curves for
+$a_1/z_0$ as labelled.}
+\label{fig:particleslip}
+\end{figure}
+
+The spheres may also differ in slip ($\beta_1a_1/\eta\neq\beta_2a_2/\eta$). Figure~\ref{fig:slip1} shows the drag when
+only sphere 1 slips. Its own drag rose with stickiness as in Fig.~\ref{fig:particleslip}(a), from 5.85 to 19.87 at
+$a_1/z_0=0.95$. In contrast, the drag on the no-slip sphere 2 decreased, from 1.263 to 1.090 at $a_1/z_0=0.95$ and from
+0.971 to 0.832 at $a_1/z_0=0.2$. Figure~\ref{fig:slip2} shows the reverse case, in which only sphere 2 slips, at
+$a_1/z_0=0.5$ for spacings up to contact. The drag on sphere 1 decreased as sphere 2 became stickier, by 3.4\% at
+$(a_1+a_2)/d_{12}=0.5$ (2.004 to 1.936) and by 9.0\% at 0.999 (1.914 to 1.741), while the drag on sphere 2 itself rose by a
+factor of 1.6--2.0. The curves for $(a_1+a_2)/d_{12}=0.99$ and 0.999 nearly coincide, so the interaction reached its
+contact value before the spheres touched. In both cases slip on one sphere acts on the other through the fluid that the
+slipping sphere entrains: a stickier sphere drags more fluid with it and shields its neighbour more, which agrees with
+the finding of Lai and Keh~\cite{lai2026slow} that the interaction is stronger for less slippery particles.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{fig15.pdf}
+\caption{Drag on (a) sphere 1 and (b) sphere 2, scaled with $6\pi\eta a_iU_i$, versus the stickiness parameter of
+sphere 1, $\beta_1a_1/\eta$. Sphere 2 and wall no-slip, $a_2/a_1=1$, $(a_1+a_2)/d_{12}=0.8$, $U_1=U_2$; curves for
+$a_1/z_0$ as labelled.}
+\label{fig:slip1}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{fig16.pdf}
+\caption{Drag on (a) sphere 1 and (b) sphere 2, scaled with $6\pi\eta a_iU_i$, versus the stickiness parameter of
+sphere 2, $\beta_2a_2/\eta$. Sphere 1 and wall no-slip, $a_2/a_1=1$, $a_1/z_0=0.5$, $U_1=U_2$; curves for
+$(a_1+a_2)/d_{12}$ as labelled.}
+\label{fig:slip2}
+\end{figure}
+
+Figure~\ref{fig:velratio_equal} shows the drag for velocity ratios between $-1$ (spheres approaching each other) and 1. By
+\eqref{eq:Hij} the drag is linear in $U_2/U_1$, with slope $H_{12}$ for sphere 1 and $H_{22}$ for sphere 2. The spread
+of the curves in Fig.~\ref{fig:velratio_equal}(a) narrowed toward the wall, because the wall weakened the coupling: as
+$a_1/z_0$ increased from 0 to 0.9, $-H_{12}$ decreased from 1.050 to 0.811, while $H_{22}$ increased from 1.723 to 1.891
+and $H_{11}$ from 1.723 to 10.94. The decrease of $-H_{12}$ is consistent with the screening of the Stokeslet of one
+sphere by its wall image, which Elasmi et al.~\cite{elasmi2003stokes} proposed to explain why sphere 1 is less disturbed
+by sphere 2 near the wall; the far-field form \eqref{eq:pf_F1} gives the same trend, because the image term in the
+fourth bracket opposes the direct interaction. In Fig.~\ref{fig:velratio_equal}(b), the drag on sphere 2 changed sign at
+$U_2/U_1=-H_{21}/H_{22}$, which decreased from 0.61 in the unbounded fluid to 0.43 at $a_1/z_0=0.9$: a sphere 2 moving
+more slowly than this is pushed forward by the flow of sphere 1.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{fig07.pdf}
+\caption{Drag on (a) sphere 1 and (b) sphere 2, scaled with $6\pi\eta a_iU_1$, versus $a_1/z_0$ for two identical
+no-slip spheres near a no-slip wall. $(a_1+a_2)/d_{12}=0.8$; curves for $U_2/U_1$ as labelled.}
+\label{fig:velratio_equal}
+\end{figure}
+
+Tables~\ref{tab:H_noslip} and~\ref{tab:H_slip} list $H_{11}$, $-H_{12}$ and $H_{22}$ for identical spheres with no-slip
+surfaces and with $\beta a/\eta=\beta_wa_1/\eta=1$. For identical spheres $H_{12}=H_{21}$ by \eqref{eq:reciprocal}, and
+the computed values satisfied this relation to all digits shown. Slip on the spheres and the wall lowered $H_{11}$ near
+the wall, from 10.44 to 2.74 at $a_1/z_0=0.9$ and $(a_1+a_2)/d_{12}=0.2$, and it lowered $-H_{12}$ at every position in
+the tables.
+
+\begin{table}[htbp]
+\centering
+\caption{Correction coefficients for two identical no-slip spheres translating normal to a no-slip wall. $M$,
+truncation used.}
+\label{tab:H_noslip}
+\renewcommand{\arraystretch}{1.0}
+\begin{tabular}{cccccc}
+\toprule
+$a_1/z_0$ & $(a_1+a_2)/d_{12}$ & $H_{11}$ & $-H_{12}=-H_{21}$ & $H_{22}$ & $M$\\
+\midrule
+0.2 & 0.2 & 1.28906 & 0.06385 & 1.08466 & 26\\
+ & 0.4 & 1.33338 & 0.22275 & 1.17237 & 26\\
+ & 0.6 & 1.47697 & 0.46019 & 1.34095 & 26\\
+ & 0.8 & 1.91045 & 0.95762 & 1.78953 & 32\\
+ & 0.9 & 2.67653 & 1.74758 & 2.56097 & 36\\
+ & 0.95 & 4.07457 & 3.15607 & 3.96132 & 54\\[2pt]
+0.4 & 0.2 & 1.75786 & 0.03931 & 1.10004 & 26\\
+ & 0.4 & 1.78649 & 0.17369 & 1.20296 & 26\\
+ & 0.6 & 1.90878 & 0.40170 & 1.37812 & 26\\
+ & 0.8 & 2.32433 & 0.89555 & 1.82958 & 32\\
+ & 0.9 & 3.08311 & 1.68457 & 2.60190 & 36\\
+ & 0.95 & 4.47786 & 3.09272 & 4.00259 & 54\\[2pt]
+0.6 & 0.2 & 2.67036 & 0.02902 & 1.10716 & 30\\
+ & 0.4 & 2.69144 & 0.14656 & 1.22089 & 30\\
+ & 0.6 & 2.79949 & 0.36489 & 1.40306 & 30\\
+ & 0.8 & 3.20089 & 0.85354 & 1.85883 & 32\\
+ & 0.9 & 3.95346 & 1.64081 & 2.63273 & 36\\
+ & 0.95 & 5.34533 & 3.04824 & 4.03412 & 54\\[2pt]
+0.8 & 0.2 & 5.30587 & 0.02355 & 1.11125 & 36\\
+ & 0.4 & 5.32272 & 0.12958 & 1.23267 & 36\\
+ & 0.6 & 5.42088 & 0.33973 & 1.42098 & 36\\
+ & 0.8 & 5.81119 & 0.82327 & 1.88117 & 36\\
+ & 0.9 & 6.55861 & 1.60865 & 2.65686 & 36\\
+ & 0.95 & 7.94804 & 3.01526 & 4.05906 & 54\\[2pt]
+0.9 & 0.2 & 10.44101 & 0.02169 & 1.11270 & 44\\
+ & 0.4 & 10.45639 & 0.12329 & 1.23715 & 44\\
+ & 0.6 & 10.55069 & 0.32992 & 1.42817 & 44\\
+ & 0.8 & 10.93634 & 0.81108 & 1.89046 & 44\\
+ & 0.9 & 11.68153 & 1.59555 & 2.66705 & 44\\
+ & 0.95 & 13.06988 & 3.00175 & 4.06966 & 54\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Correction coefficients for two identical slip spheres ($\beta a/\eta=1$) translating normal to a slip wall
+($\beta_wa_1/\eta=1$). $M$, truncation used.}
+\label{tab:H_slip}
+\renewcommand{\arraystretch}{1.0}
+\begin{tabular}{cccccc}
+\toprule
+$a_1/z_0$ & $(a_1+a_2)/d_{12}$ & $H_{11}$ & $-H_{12}=-H_{21}$ & $H_{22}$ & $M$\\
+\midrule
+0.2 & 0.2 & 1.17697 & 0.04903 & 1.05848 & 26\\
+ & 0.4 & 1.20019 & 0.16101 & 1.10962 & 26\\
+ & 0.6 & 1.26838 & 0.30994 & 1.19405 & 26\\
+ & 0.8 & 1.43378 & 0.53748 & 1.36965 & 32\\
+ & 0.9 & 1.62702 & 0.75515 & 1.56660 & 36\\
+ & 0.95 & 1.83465 & 0.97360 & 1.77583 & 44\\[2pt]
+0.4 & 0.2 & 1.38835 & 0.03192 & 1.06854 & 26\\
+ & 0.4 & 1.40354 & 0.12733 & 1.12938 & 26\\
+ & 0.6 & 1.46010 & 0.26957 & 1.21807 & 26\\
+ & 0.8 & 1.61454 & 0.49491 & 1.39522 & 32\\
+ & 0.9 & 1.80308 & 0.71214 & 1.59253 & 36\\
+ & 0.95 & 2.00856 & 0.93045 & 1.80188 & 44\\[2pt]
+0.6 & 0.2 & 1.68514 & 0.02464 & 1.07305 & 30\\
+ & 0.4 & 1.69653 & 0.10906 & 1.14014 & 30\\
+ & 0.6 & 1.74575 & 0.24485 & 1.23268 & 30\\
+ & 0.8 & 1.89206 & 0.46698 & 1.41185 & 32\\
+ & 0.9 & 2.07684 & 0.68319 & 1.60980 & 36\\
+ & 0.95 & 2.28055 & 0.90110 & 1.81942 & 44\\[2pt]
+0.8 & 0.2 & 2.20368 & 0.02071 & 1.07561 & 36\\
+ & 0.4 & 2.21297 & 0.09775 & 1.14695 & 36\\
+ & 0.6 & 2.25729 & 0.22834 & 1.24262 & 36\\
+ & 0.8 & 2.39755 & 0.44742 & 1.42372 & 36\\
+ & 0.9 & 2.57938 & 0.66257 & 1.62237 & 36\\
+ & 0.95 & 2.78167 & 0.88002 & 1.83229 & 44\\[2pt]
+0.9 & 0.2 & 2.74420 & 0.01936 & 1.07651 & 44\\
+ & 0.4 & 2.75276 & 0.09359 & 1.14950 & 44\\
+ & 0.6 & 2.79522 & 0.22200 & 1.24649 & 44\\
+ & 0.8 & 2.93301 & 0.43970 & 1.42848 & 44\\
+ & 0.9 & 3.11360 & 0.65434 & 1.62746 & 44\\
+ & 0.95 & 3.31528 & 0.87157 & 1.83753 & 44\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:velratio_unequal} repeats Fig.~\ref{fig:velratio_equal} for $a_2/a_1=2$. The slope of the drag on
+sphere 1, $H_{12}a_2/a_1$, decreased in magnitude from 1.31 in the unbounded fluid to 0.85 at $a_1/z_0=0.9$. The scaled
+force on sphere 2 when it is held fixed, $H_{21}a_1/a_2$, decreased in magnitude from 0.66 to 0.43: the wall screened the
+interaction of these unequal spheres by 35\%, more than the 23\% found for identical spheres. Tables~\ref{tab:H_a2}
+and~\ref{tab:H_a05} list the four coefficients for $a_2/a_1=2$ and 0.5. They satisfied the reciprocal relation
+\eqref{eq:reciprocal}, $H_{12}a_2=H_{21}a_1$, to $5\times10^{-7}$, and near the wall $H_{11}$ was almost independent of
+the size ratio (10.44 in both tables at $a_1/z_0=0.9$ and $(a_1+a_2)/d_{12}=0.2$).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{fig14.pdf}
+\caption{Drag on (a) sphere 1 and (b) sphere 2, scaled with $6\pi\eta a_iU_1$, versus $a_1/z_0$ for no-slip spheres with
+$a_2/a_1=2$ near a no-slip wall. $(a_1+a_2)/d_{12}=0.8$; curves for $U_2/U_1$ as labelled.}
+\label{fig:velratio_unequal}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Correction coefficients for two no-slip spheres with $a_2/a_1=2$ translating normal to a no-slip wall. $M$,
+truncation used.}
+\label{tab:H_a2}
+\renewcommand{\arraystretch}{1.0}
+\begin{tabular}{ccccccc}
+\toprule
+$a_1/z_0$ & $(a_1+a_2)/d_{12}$ & $H_{11}$ & $-H_{12}$ & $-H_{21}$ & $H_{22}$ & $M$\\
+\midrule
+0.2 & 0.2 & 1.28681 & 0.02944 & 0.05889 & 1.12778 & 26\\
+ & 0.4 & 1.31600 & 0.12020 & 0.24040 & 1.24312 & 26\\
+ & 0.6 & 1.44102 & 0.26527 & 0.53053 & 1.40215 & 26\\
+ & 0.8 & 1.89744 & 0.56571 & 1.13141 & 1.72851 & 30\\
+ & 0.9 & 2.77557 & 1.03683 & 2.07366 & 2.21679 & 44\\
+ & 0.95 & 4.41993 & 1.87422 & 3.74844 & 3.06351 & 50\\[2pt]
+0.4 & 0.2 & 1.75686 & 0.01590 & 0.03180 & 1.14715 & 26\\
+ & 0.4 & 1.77218 & 0.08356 & 0.16712 & 1.29775 & 26\\
+ & 0.6 & 1.86657 & 0.21334 & 0.42667 & 1.49143 & 26\\
+ & 0.8 & 2.28468 & 0.50406 & 1.00812 & 1.85344 & 30\\
+ & 0.9 & 3.14260 & 0.97149 & 1.94299 & 2.36091 & 44\\
+ & 0.95 & 4.77668 & 1.80727 & 3.61454 & 3.21768 & 50\\[2pt]
+0.6 & 0.2 & 2.66978 & 0.01101 & 0.02201 & 1.15529 & 30\\
+ & 0.4 & 2.67975 & 0.06582 & 0.13164 & 1.32627 & 30\\
+ & 0.6 & 2.75645 & 0.18352 & 0.36703 & 1.54601 & 30\\
+ & 0.8 & 3.14612 & 0.46430 & 0.92860 & 1.93948 & 30\\
+ & 0.9 & 3.98690 & 0.92720 & 1.85441 & 2.46549 & 44\\
+ & 0.95 & 5.61172 & 1.76081 & 3.52162 & 3.33234 & 50\\[2pt]
+0.8 & 0.2 & 5.30548 & 0.00859 & 0.01719 & 1.15977 & 36\\
+ & 0.4 & 5.31281 & 0.05560 & 0.11120 & 1.34374 & 36\\
+ & 0.6 & 5.37840 & 0.16442 & 0.32885 & 1.58278 & 36\\
+ & 0.8 & 5.74692 & 0.43677 & 0.87355 & 2.00234 & 36\\
+ & 0.9 & 6.57370 & 0.89544 & 1.79089 & 2.54483 & 46\\
+ & 0.95 & 8.19061 & 1.72691 & 3.45382 & 3.42098 & 60\\[2pt]
+0.9 & 0.2 & 10.44067 & 0.00781 & 0.01562 & 1.16132 & 44\\
+ & 0.4 & 10.44716 & 0.05199 & 0.10397 & 1.35015 & 44\\
+ & 0.6 & 10.50866 & 0.15727 & 0.31453 & 1.59699 & 44\\
+ & 0.8 & 10.86858 & 0.42597 & 0.85194 & 2.02779 & 44\\
+ & 0.9 & 11.68934 & 0.88271 & 1.76542 & 2.57769 & 44\\
+ & 0.95 & 13.30276 & 1.71317 & 3.42634 & 3.45811 & 54\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Correction coefficients for two no-slip spheres with $a_2/a_1=0.5$ translating normal to a no-slip wall. $M$,
+truncation used.}
+\label{tab:H_a05}
+\renewcommand{\arraystretch}{1.0}
+\begin{tabular}{ccccccc}
+\toprule
+$a_1/z_0$ & $(a_1+a_2)/d_{12}$ & $H_{11}$ & $-H_{12}$ & $-H_{21}$ & $H_{22}$ & $M$\\
+\midrule
+0.2 & 0.2 & 1.29039 & 0.10455 & 0.05228 & 1.05218 & 26\\
+ & 0.4 & 1.33511 & 0.32656 & 0.16328 & 1.12133 & 26\\
+ & 0.6 & 1.45260 & 0.63288 & 0.31644 & 1.28415 & 26\\
+ & 0.8 & 1.74827 & 1.23999 & 0.62000 & 1.77272 & 30\\
+ & 0.9 & 2.22261 & 2.18342 & 1.09171 & 2.66485 & 44\\
+ & 0.95 & 3.06251 & 3.85841 & 1.92920 & 4.31578 & 50\\[2pt]
+0.4 & 0.2 & 1.75877 & 0.07064 & 0.03532 & 1.06184 & 26\\
+ & 0.4 & 1.79166 & 0.27329 & 0.13665 & 1.13502 & 26\\
+ & 0.6 & 1.89915 & 0.57996 & 0.28998 & 1.29601 & 26\\
+ & 0.8 & 2.19089 & 1.19305 & 0.59652 & 1.78165 & 30\\
+ & 0.9 & 2.66503 & 2.14002 & 1.07001 & 2.67239 & 44\\
+ & 0.95 & 3.50514 & 3.81682 & 1.90841 & 4.32268 & 50\\[2pt]
+0.6 & 0.2 & 2.67099 & 0.05482 & 0.02741 & 1.06669 & 30\\
+ & 0.4 & 2.69729 & 0.24144 & 0.12072 & 1.14370 & 30\\
+ & 0.6 & 2.79724 & 0.54510 & 0.27255 & 1.30444 & 30\\
+ & 0.8 & 3.08526 & 1.16080 & 0.58040 & 1.78839 & 30\\
+ & 0.9 & 3.55891 & 2.10989 & 1.05494 & 2.67820 & 44\\
+ & 0.95 & 4.39903 & 3.78784 & 1.89392 & 4.32803 & 60\\[2pt]
+0.8 & 0.2 & 5.30635 & 0.04589 & 0.02294 & 1.06960 & 36\\
+ & 0.4 & 5.32859 & 0.22038 & 0.11019 & 1.14971 & 36\\
+ & 0.6 & 5.42287 & 0.52038 & 0.26019 & 1.31076 & 36\\
+ & 0.8 & 5.70768 & 1.13718 & 0.56859 & 1.79368 & 36\\
+ & 0.9 & 6.18077 & 2.08761 & 1.04381 & 2.68283 & 46\\
+ & 0.95 & 7.02082 & 3.76635 & 1.88318 & 4.33233 & 60\\[2pt]
+0.9 & 0.2 & 10.44143 & 0.04276 & 0.02138 & 1.07065 & 44\\
+ & 0.4 & 10.46219 & 0.21234 & 0.10617 & 1.15207 & 44\\
+ & 0.6 & 10.55416 & 0.51053 & 0.25526 & 1.31336 & 44\\
+ & 0.8 & 10.83755 & 1.12757 & 0.56378 & 1.79591 & 44\\
+ & 0.9 & 11.31037 & 2.07849 & 1.03925 & 2.68481 & 44\\
+ & 0.95 & 12.15037 & 3.75753 & 1.87877 & 4.33417 & 64\\
+\bottomrule
+\end{tabular}
+\end{table}

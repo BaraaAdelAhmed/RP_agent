@@ -1,0 +1,147 @@
+\section{Fields of the singular solutions}\label{app:fields}
+
+The collocation equations \eqref{eq:collocation} need the velocity and the shear rate of each singular solution at an
+arbitrary point. For a stream function $\psi=r^mG_n(\mu)$ about a sphere centre, with $\mu=\cos\theta$ and $m=1-n$
+(coefficient $B$) or $m=3-n$ (coefficient $D$), the velocity components
+$v_r=-(r^2\sin\theta)^{-1}\partial\psi/\partial\theta$ and $v_\theta=(r\sin\theta)^{-1}\partial\psi/\partial r$ are
+\begin{equation}
+v_r=-r^{m-2}P_{n-1}(\mu),\qquad v_\theta=m\,r^{m-2}\frac{G_n(\mu)}{\sin\theta},
+\label{eq:app_velocity}
+\end{equation}
+and the rate-of-strain components are
+\begin{equation}
+\begin{gathered}
+e_{rr}=-(m-2)r^{m-3}P_{n-1}(\mu),\qquad
+e_{\theta\theta}=r^{m-3}\left[(m-1)P_{n-1}(\mu)-m\mu\frac{G_n(\mu)}{\sin^2\theta}\right],\\
+e_{r\theta}=\tfrac12\left[m(m-3)+n(n-1)\right]r^{m-3}\frac{G_n(\mu)}{\sin\theta}.
+\end{gathered}
+\label{eq:app_strain}
+\end{equation}
+These forms use $\dd G_n/\dd\mu=-P_{n-1}$ and $(1-\mu^2)P'_{n-1}=n(n-1)G_n$. On the surface of its own sphere the boundary
+conditions \eqref{eq:bc_particle} therefore receive the contributions
+\begin{align}
+v_{r_i}&=-\sum_{n=2}^{\infty}\left(B_{in}a_i^{-n-1}+D_{in}a_i^{1-n}\right)P_{n-1}(\mu),
+\label{eq:app_own_normal}\\
+v_{\theta_i}-\frac{1}{\beta_i}\tau_{r_i\theta_i}&=\sum_{n=2}^{\infty}\left\{B_{in}\left[(1-n)a_i^{-n-1}-\frac{2\eta}{\beta_i}(n^2-1)a_i^{-n-2}\right]
++D_{in}\left[(3-n)a_i^{1-n}-\frac{2\eta}{\beta_i}n(n-2)a_i^{-n}\right]\right\}\frac{G_n(\mu)}{\sin\theta},
+\label{eq:app_own_tangential}
+\end{align}
+to which the contributions of the other spheres and of the wall are added through \eqref{eq:rotation} and
+\eqref{eq:app_wallfield}. For an isolated sphere only $n=2$ remains, and \eqref{eq:app_own_normal}--\eqref{eq:app_own_tangential}
+give $D_2=-\tfrac32aUf$, so that $F=4\pi\eta D_2$ recovers \eqref{eq:basset}.
+
+\section{Hankel representation and the wall conditions}\label{app:hankel}
+
+The wall conditions are imposed in transform space. For $\psi=\int_0^\infty g(k,z)\rho J_1(k\rho)\,\dd k$,
+\eqref{eq:stream_cyl} gives
+\begin{equation}
+v_z=-\int_0^\infty kgJ_0(k\rho)\,\dd k,\qquad
+v_\rho=\int_0^\infty\frac{\partial g}{\partial z}J_1(k\rho)\,\dd k,\qquad
+E^2\psi=\int_0^\infty\left(\frac{\partial^2g}{\partial z^2}-k^2g\right)\rho J_1(k\rho)\,\dd k.
+\label{eq:app_hankel_fields}
+\end{equation}
+For the potential solution $r^{1-n}G_n$, whose axial velocity is $-r^{-n-1}P_n(\mu)$, the representation
+\begin{equation}
+r^{-n-1}P_n(\mu)=s_n\int_0^\infty k^ne^{k\zeta}J_0(k\rho)\,\dd k,\qquad\zeta=z-c<0,
+\label{eq:app_legendre}
+\end{equation}
+gives \eqref{eq:hankel_B}. For $r^{3-n}G_n$ the profile has the form $g=(pk^{n-3}+qk^{n-2}\zeta)e^{k\zeta}$; the relation
+$E^2(r^{3-n}G_n)=-2(2n-3)r^{1-n}G_n$ fixes $q=-(2n-3)s_n$, and the axial velocity on the axis below the sphere,
+$-|\zeta|^{1-n}(-1)^n$, fixes $p=(3-n)(n-1)s_n$, which gives \eqref{eq:hankel_D}. Both representations were checked by
+direct quadrature to ten significant figures.
+
+On the wall, the total profile $g=g_p+(X+Ykw)e^{-kw}$, with $w=z+z_0$ and $g_p$ the sum of the particle profiles, must
+satisfy $g=0$ and $\partial g/\partial z=(\eta/\beta_w)\,\partial^2g/\partial z^2$ at $w=0$. The particle profiles
+satisfy $\partial g_p/\partial z=kg_p$ and $\partial^2g_p/\partial z^2=k^2g_p$ for $r^{1-n}G_n$, and
+$\partial^2g_p/\partial z^2=2k\,\partial g_p/\partial z-k^2g_p$ for $r^{3-n}G_n$. Solving the two conditions for $X$ and
+$Y$ with these relations gives \eqref{eq:XY} and \eqref{eq:sigma}.
+
+\section{Wall field at a collocation point}\label{app:wallfield}
+
+With $h(k,w)=(X+Ykw)e^{-kw}$ and $\Lambda=\partial h/\partial w=k[(Y-X)-Ykw]e^{-kw}$, the wall field at a point
+$(\rho,z)$ is
+\begin{equation}
+\begin{gathered}
+v_\rho=\int_0^\infty\Lambda J_1(k\rho)\,\dd k,\qquad
+v_z=-\int_0^\infty khJ_0(k\rho)\,\dd k,\\
+e_{\rho\rho}=\tfrac12\int_0^\infty k\Lambda\left[J_0(k\rho)-J_2(k\rho)\right]\dd k,\qquad
+e_{zz}=-\int_0^\infty k\Lambda J_0(k\rho)\,\dd k,\qquad
+e_{\rho z}=-\int_0^\infty k\Lambda J_1(k\rho)\,\dd k,
+\end{gathered}
+\label{eq:app_wallfield}
+\end{equation}
+where the last result uses $\partial^2h/\partial w^2+k^2h=-2k\,\partial h/\partial w$. In the frame of sphere $i$,
+$v_{r_i}=v_\rho\sin\theta_i+v_z\cos\theta_i$, $v_{\theta_i}=v_\rho\cos\theta_i-v_z\sin\theta_i$ and
+$e_{r_i\theta_i}=\sin\theta_i\cos\theta_i(e_{\rho\rho}-e_{zz})+\cos2\theta_i\,e_{\rho z}$. Because $X$ and $Y$ are
+linear in the particle coefficients, each integral splits into one integral per coefficient, and these integrals form
+the wall part of $\mathscr{V}$, $\mathscr{W}$ and $\mathscr{S}$ in \eqref{eq:collocation}.
+
+\section{Point-force theory}\label{app:pointforce}
+
+A point force $F\bm{e}_z$ at height $h$ above the wall is the $n=2$ term $D_2rG_2$ of \eqref{eq:general_solution} with
+$F=4\pi\eta D_2$. Its wall field on the axis, obtained from \eqref{eq:XY}--\eqref{eq:app_wallfield}, reproduced
+\eqref{eq:image} to six significant figures for $z/h$ between 1 and 2.7, for the no-slip wall and for the free surface.
+For a no-slip wall the image velocity at the point force itself is $-3F/(16\pi\eta h)$, and with $F=6\pi\eta afU$ this
+gives the self-correction $\tfrac98fa/h$ in \eqref{eq:pf_F1}; the free surface gives $\tfrac34fa/h$. The direct
+interaction $F_2/(4\pi\eta d_{12})$ and the cross-image $u^{\img}(h_1;h_2)$ complete \eqref{eq:pf_F1}. The error is
+$O(\epsilon^2)$ because the next terms are the finite-size (Fax\'en) correction, of relative order $(a/h)^2$, and the
+second reflections, of order $\epsilon^2$.
+
+\section{Lubrication with Navier slip}\label{app:lubrication}
+
+In the gap between sphere 1 and the wall, the radial velocity $u$ satisfies $\eta\,\partial^2u/\partial\zeta^2=\dd p/\dd r$
+for $0<\zeta<h(r)$, where $\zeta$ is the distance from the wall, with the slip conditions
+$u=\ell_w\,\partial u/\partial\zeta$ at $\zeta=0$ and $u=-\ell_s\,\partial u/\partial\zeta$ at $\zeta=h$. The solution is
+\begin{equation}
+u=\frac{1}{2\eta}\frac{\dd p}{\dd r}\left(\zeta^2+A\zeta+B\right),\qquad
+A=-\frac{h(h+2\ell_s)}{h+\ell_s+\ell_w},\qquad B=\ell_wA,
+\label{eq:app_lub_profile}
+\end{equation}
+and its flux $q=\int_0^hu\,\dd\zeta$ is \eqref{eq:lub_flux}. Mass conservation for a sphere approaching the wall at speed
+$U_1$ gives $q=rU_1/2$, hence $\dd p/\dd r=-6\eta rU_1/[h^3g(h)]$. The force is
+$F_1=\int_0^\infty2\pi rp\,\dd r=\int_0^\infty\pi r^2(-\dd p/\dd r)\,\dd r$, and the substitution $r^2=2a_1(h-\delta)$ gives
+\eqref{eq:lub_reynolds}. For $\ell_s=\ell_w=0$, $g=1$ and $f^{*}=1$; for $\ell_w\to\infty$, $g=4+12\ell_s/h$; for
+$\ell_s,\ell_w\gg h$, $g\approx12\ell_s\ell_w/[h(\ell_s+\ell_w)]$ and $f^{*}\sim\delta\ln(\ell/\delta)$.
+
+When both surfaces slip and $h\ll\ell_s,\ell_w$, the radial velocity is nearly uniform across the gap, $u=rU_1/(2h)$, and
+the shear stress at the two surfaces reduces to the slip friction $\eta u/\ell_w$ and $\eta u/\ell_s$. The in-plane
+stresses $\sigma_{rr}=-P+2\eta(2u'+u/r)$ and $\sigma_{\theta\theta}=-P+2\eta(u'+2u/r)$, where $P=-\sigma_{zz}$ is the
+normal stress on the sphere and the prime denotes $\dd/\dd r$, then enter the depth-integrated radial momentum balance,
+\begin{equation}
+h\frac{\dd P}{\dd r}=2\eta\left\{\frac{\dd}{\dd r}\left[h\left(2u'+\frac{u}{r}\right)\right]+\frac{h}{r}\left(u'-\frac{u}{r}\right)\right\}
+-\eta u\left(\frac{1}{\ell_s}+\frac{1}{\ell_w}\right),
+\label{eq:app_lub_momentum}
+\end{equation}
+in which the terms $\pm h'P$ from the inclined sphere surface have cancelled. With $u=rU_1/(2h)$ and
+$r^2=2a_1(h-\delta)$, one finds $h(2u'+u/r)=U_1(2\delta/h-\tfrac12)$ and $u'-u/r=-(h-\delta)U_1/h^2$. The force
+$F_1=\int_0^\infty\pi r^2(-\dd P/\dd r)\,\dd r$ then receives $4\pi\eta a_1U_1$ from the first term in braces,
+$2\pi\eta a_1U_1\ln(H/\delta)$ from the second and $\pi\eta a_1^2U_1(1/\ell_s+1/\ell_w)\ln(H/\delta)$ from the friction,
+where $H$, of the order of the smaller of $\ell_s$, $\ell_w$ and $a_1$, bounds the region of plug flow. Dividing by
+$6\pi\eta a_1U_1$ gives \eqref{eq:lub_extensional}; the friction term alone reproduces the logarithmic limit of
+\eqref{eq:lub_reynolds}.
+
+\section{Numerical implementation and convergence}\label{app:numerics}
+
+The equations were solved in Python 3.12 with NumPy 2.5 and SciPy 1.18. The Legendre polynomials and their derivatives
+were computed by upward recurrence, and $G_n$ was evaluated as $(1-\mu^2)P'_{n-1}(\mu)/[n(n-1)]$, which keeps its
+relative accuracy near the poles. The columns of the collocation matrix were scaled to unit maximum before the system was
+solved by Gaussian elimination with partial pivoting. The $k$ integrals were evaluated by composite Gauss--Legendre
+quadrature with 40 nodes per panel, on geometrically graded panels between $k=0$ and $k=1/a_1$ and uniform panels up to a
+limit chosen so that $k^{M+3}e^{-k(2z_0-a_1)}$ had decayed by a factor $e^{60}$ below its maximum. The integrals start at
+$k=0$: the $n=2$ functions in \eqref{eq:wall_profiles}--\eqref{eq:XY} contain $1/k$ terms that cancel in every velocity
+and stress integrand, which tends to a finite, nonzero limit (the image of the Stokeslet). A lower cut-off therefore
+removes part of the wall correction; with a cut-off at $ka_1=10^{-3}$, the drag on a single no-slip sphere fell below the
+exact value by 0.7\% at $z_0/a_1=1.1276$.
+
+The truncation $M$ was increased, in steps $\Delta M=10$ below $M=100$ and $\Delta M=30$ above, until every force
+satisfied
+\begin{equation}
+\frac{\left|F_i^{(M)}-F_i^{(M-\Delta M)}\right|}{\left|F_i^{(M)}\right|}<2\times10^{-6};
+\label{eq:app_convergence}
+\end{equation}
+the largest value needed was $M=196$, for $(a_1+a_2)/d_{12}=0.999$. The rate of convergence is governed by the smallest
+gap in the problem, the particle--particle gaps $d_{ij}-a_i-a_j$ and the wall gap $\delta=z_0-a_1$. When these gaps are
+not small, the boundary data vary smoothly on each surface and the series converge rapidly (Table~\ref{tab:convergence},
+cases C1, C2, C4). As a gap closes, the lubrication region produces sharp angular gradients of the velocity and stress,
+higher harmonics are needed and the convergence slows (case C3), which is why the near-contact cases of
+Tables~\ref{tab:H_noslip}--\ref{tab:H_a05} list larger values of $M$.
