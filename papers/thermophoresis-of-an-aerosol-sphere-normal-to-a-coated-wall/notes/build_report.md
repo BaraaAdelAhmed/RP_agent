@@ -1,6 +1,6 @@
 # Build report — thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall
 
-Run at 2026-12-03 13:27
+Run at 2026-12-03 13:38
 
 ## 1. Solver tests
 
@@ -8,32 +8,32 @@ Run at 2026-12-03 13:27
 
 ```
 PASS  test_solver.py::test_case_c_no_wall_slip  (0.2s)
-PASS  test_solver.py::test_chen_keh_1995  (1.2s)
-PASS  test_solver.py::test_convergence_reference_case  (0.6s)
-PASS  test_solver.py::test_highly_conducting_coating_is_uncoated_wall  (0.0s)
+PASS  test_solver.py::test_chen_keh_1995  (0.9s)
+PASS  test_solver.py::test_convergence_reference_case  (0.4s)
+PASS  test_solver.py::test_highly_conducting_coating_is_uncoated_wall  (0.1s)
 PASS  test_solver.py::test_isolated_formula  (0.0s)
 PASS  test_solver.py::test_isolated_limit  (0.0s)
-PASS  test_solver.py::test_keh_chang_2006  (0.6s)
-PASS  test_solver.py::test_linear_in_sigma  (0.1s)
-PASS  test_solver.py::test_quadrature_refinement  (1.7s)
+PASS  test_solver.py::test_keh_chang_2006  (0.5s)
+PASS  test_solver.py::test_linear_in_sigma  (0.0s)
+PASS  test_solver.py::test_quadrature_refinement  (1.5s)
 PASS  test_solver.py::test_reflection_factor_bounds_and_limits  (0.0s)
-PASS  test_solver.py::test_thermally_neutral_particle  (1.0s)
-PASS  test_solver.py::test_thin_coating_is_added_jump  (0.3s)
+PASS  test_solver.py::test_thermally_neutral_particle  (0.8s)
+PASS  test_solver.py::test_thin_coating_is_added_jump  (0.2s)
 ```
 
 ## 2. Pipeline
 
 | Script | Exit | Time (s) |
 |---|---|---|
-| code/curves.py | 0 | 52.0 |
-| code/arrest.py | 0 | 11.4 |
+| code/curves.py | 0 | 44.1 |
+| code/arrest.py | 0 | 10.4 |
 | code/ranges.py | 0 | 0.4 |
-| code/tables.py | 0 | 21.4 |
-| code/quoted.py | 0 | 76.4 |
-| code/fields.py | 0 | 18.2 |
-| code/checks.py | 0 | 10.5 |
-| figures/make_figures.py | 0 | 4.0 |
-| figures/schematic.py | 0 | 0.8 |
+| code/tables.py | 0 | 17.9 |
+| code/quoted.py | 0 | 71.0 |
+| code/fields.py | 0 | 19.3 |
+| code/checks.py | 0 | 11.3 |
+| figures/make_figures.py | 0 | 4.9 |
+| figures/schematic.py | 0 | 0.9 |
 
 ## 3. Figures
 
@@ -50,7 +50,7 @@ clean
 ## 6. LaTeX checks
 
 ```
-Checked 10 .tex files, 53 cited keys, 53 .bib entries, 96 labels, 10 \TODO items.
+Checked 10 .tex files, 53 cited keys, 53 .bib entries, 94 labels, 10 \TODO items.
 No problems found.
 ```
 

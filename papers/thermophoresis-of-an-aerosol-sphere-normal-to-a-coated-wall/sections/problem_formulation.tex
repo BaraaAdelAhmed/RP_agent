@@ -13,16 +13,16 @@ $\nu=\eta/\rho_f$), normal to an infinite plane wall (\cref{fig:geometry}). The 
 thickness $d$ and thermal conductivity $k_c$ on a substrate whose surface is kept at a uniform temperature $T_s$. The
 origins of the circular cylindrical coordinates $(\rho,\phi,z)$ and the spherical coordinates $(r,\theta,\phi)$ are at
 the particle center; the coating surface lies at $z=-b$ and the substrate surface at $z=-(b+d)$. Far from the
-particle, the gas has a uniform temperature gradient $E\ez$ with $E>0$, so that the wall is on the cold side and the
-particle moves toward it with velocity $U\ez$ ($U<0$); $T_0$ is the gas temperature that the plane $z=0$ would have
-without the particle, and $\ez$ is the unit vector normal to the wall, pointing into the gas.
+particle, the gas has a uniform temperature gradient $E\ez$ with $E>0$, where $\ez$ is the unit vector normal to the
+wall pointing into the gas, so that the wall is on the cold side. The particle moves toward it with velocity $U\ez$
+($U<0$), and $T_0$ is the gas temperature that the plane $z=0$ would have without the particle.
 
 The Knudsen numbers $\ell/a$ and $\ell/(b-a)$ are assumed small, so that the gas is a continuum except in thin
 Knudsen layers, about one mean free path thick, next to the particle and coating surfaces; the effect of these layers
 is represented by the slip, jump and creep conditions below. The P\'eclet and Reynolds numbers are also small, so that
-convection of heat and momentum is negligible, and the motion is quasisteady because the times for heat conduction and
-viscous diffusion over a particle radius are much shorter than the time in which the particle moves a distance
-comparable with $b$. The coating is a
+convection of heat and momentum is negligible. The motion is quasisteady, because heat conduction and viscous
+diffusion over a particle radius are much faster than the motion of the particle over a distance comparable with
+$b$. The coating is a
 homogeneous solid layer with a flat surface, and the substrate, usually a metal whose conductivity is much larger than
 those of the gas and the coating, is taken as isothermal. Gravity, Brownian motion and thermal radiation are
 neglected, and thermal stress slip\cite{sone1972flow,chang2012effects} is not considered.
@@ -74,11 +74,13 @@ caused by the particle.
 The gas velocity $\bm{v}$, with components $(v_\rho,v_z)$ or $(v_r,v_\theta)$, is axisymmetric, and the Stokes stream
 function $\Psi$ satisfies\cite{keh2005photophoresis,happel1983low}
 \begin{equation}
+  \begin{gathered}
   \mathcal{E}^4\Psi = \mathcal{E}^2(\mathcal{E}^2\Psi) = 0, \qquad
   \mathcal{E}^2 = \rho\,\frac{\partial}{\partial\rho}\!\left(\frac{1}{\rho}\frac{\partial}{\partial\rho}\right)
-      + \frac{\partial^2}{\partial z^2}, \qquad
+      + \frac{\partial^2}{\partial z^2}, \\
   v_\rho = \frac{1}{\rho}\frac{\partial\Psi}{\partial z}, \qquad
   v_z = -\frac{1}{\rho}\frac{\partial\Psi}{\partial\rho}.
+  \end{gathered}
   \label{eq:stokes}
 \end{equation}
 At the particle surface, the boundary conditions of Brock\cite{keh2005photophoresis,brock1962theory} with frictional
@@ -105,7 +107,7 @@ is\cite{chen1995axisymmetric,keh2006thermophoresis,brock1962theory}
   \label{eq:U0}
 \end{equation}
 with $\ks=k_p/k$, $\Cts=C_t\ell/a$ and $\Cms=C_m\ell/a$; it is recovered from the present solution when the wall is
-removed [\cref{eq:iso_U} in \cref{app:isolated}]. The normalized velocity $U/U_0$ depends on the separation parameter $a/b$, on $\ks$,
+removed [\cref{eq:iso_U} in \cref{sec:method_flow}]. The normalized velocity $U/U_0$ depends on the separation parameter $a/b$, on $\ks$,
 $\Cts$ and $\Cms$, on the coating parameters $\kc=k_c/k$ and $\ds=d/a$, and on the wall parameters
 $\Ctw=C_{tw}\ell/a$, $\Cmw=C_{mw}\ell/a$ and $\sigma=C_{sw}/C_s$. Following Keh and Hsu,\cite{keh2005photophoresis} we
 used $\Cts/\Cms=2$ (rounded from $2.18/1.14=1.91$) and, unless stated otherwise, the same ratio for the wall,
@@ -115,7 +117,7 @@ are linear in the temperature disturbance and the velocity, and reversing $E$ re
 same for a particle that approaches the wall and for one that recedes from
 it.\cite{chen1995axisymmetric,keh2005photophoresis} \Cref{tab:parameters} collects the dimensionless parameters with
 the ranges covered and their values in the reference case used throughout \cref{sec:parameters,sec:mechanism}; the
-dimensional symbols are listed in \cref{app:nomenclature}. The model thus has nine dimensionless parameters, of which
+dimensional and auxiliary symbols are listed in \cref{tab:nomenclature}. The model thus has nine dimensionless parameters, of which
 the coating adds two, $\kc$ and $\ds$, and changes the meaning of three, $\Ctw$, $\Cmw$ and $\sigma$, which now act on a
 surface whose temperature the particle disturbs.
 
@@ -140,3 +142,39 @@ surface whose temperature the particle disturbs.
     \bottomrule
   \end{tabular}
 \end{table}
+
+\begin{table}[t]
+  \centering
+  \caption{Nomenclature.}
+  \label{tab:nomenclature}
+  \small
+  \begin{tabular}{@{}p{0.11\textwidth}p{0.345\textwidth}p{0.11\textwidth}p{0.345\textwidth}@{}}
+    \toprule
+    $a$ & particle radius & $P_n$ & Legendre polynomial of order $n$ \\
+    $b$ & distance from the particle center to the coating surface; $\bs=b/a$ & $R_n$, $\bar R_n$ &
+      coefficients of the temperature in the gas and in the particle \\
+    $B_n$, $D_n$ & coefficients of the particle part of the stream function & $r$, $\theta$, $\phi$ &
+      spherical coordinates; $\zeta=r/a$, $\mu=\cos\theta$, $s=\sin\theta$ \\
+    $C_s$, $C_t$, $C_m$ & thermal creep, temperature jump and frictional slip coefficients of the particle &
+      $\rho$, $\phi$, $z$ & cylindrical coordinates \\
+    $C_{sw}$, $C_{tw}$, $C_{mw}$ & thermal creep, temperature jump and frictional slip coefficients of the coating
+      surface & $T$, $T_p$, $T_c$ & temperatures of the gas, particle and coating \\
+    $d$ & coating thickness; $\ds=d/a$ & $T_0$, $T_s$ & gas temperature at $z=0$ far from the particle; substrate
+      temperature \\
+    $E$ & far-field temperature gradient in the gas & $U$, $U_0$ & particle velocity near the wall and far from it \\
+    $F$, $H$ & functions in the wall part of the stream function, \cref{eq:FH} & $U_s$ & velocity scale,
+      $C_s\nu E/T_0$ \\
+    $G_n$ & Gegenbauer polynomial of order $n$ and degree $-1/2$ & $\eta$, $\nu$, $\rho_f$ & viscosity, kinematic
+      viscosity and density of the gas \\
+    $J_0$, $J_1$ & Bessel functions of the first kind & $\sigma$ & wall-to-particle thermal creep ratio,
+      $C_{sw}/C_s$ \\
+    $k$, $k_p$, $k_c$ & thermal conductivities of the gas, particle and coating & $\tau$ & Hankel transform
+      variable \\
+    $\ell$ & mean free path of the gas molecules & $\Phi$ & thermal reflection factor of the coated wall,
+      \cref{eq:Phi} \\
+    $N$ & number of collocation points & $\Psi$ & Stokes stream function \\
+    $\mathcal{E}^2$ & axisymmetric Stokes operator, \cref{eq:stokes} & $\Pi_{r\theta}$ & shear stress \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+

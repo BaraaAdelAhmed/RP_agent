@@ -31,13 +31,22 @@ the reflected to the incident amplitude, so that
   W_n(\rho,z) = \frac{(-1)^n}{n!}\int_0^\infty \tau^n\,\Phi(\tau)\,\e^{-\tau(z+2\bs)}J_0(\tau\rho)\,\dd\tau.
   \label{eq:Wn}
 \end{equation}
-Solving Laplace's equation in the coating with the conditions \cref{eq:bc_coating_T,eq:bc_substrate} gives the
-thermal reflection factor of the coated wall [\cref{eq:phi_system} in \cref{app:phi}],
+The factor $\Phi$ follows from Laplace's equation in the coating. For one Fourier--Bessel component, the disturbance
+is $[\e^{\tau(z+\bs)}+\Phi\,\e^{-\tau(z+\bs)}]J_0(\tau\rho)$ in the gas and, because it must vanish at the
+isothermal substrate \cref{eq:bc_substrate}, $Q\sinh[\tau(z+\bs+\ds)]J_0(\tau\rho)$ in the coating, with $Q$ an
+amplitude. The flux and jump conditions \cref{eq:bc_coating_T} at $z=-\bs$ then give
+\begin{equation}
+  \tau(1-\Phi) = \kc\,\tau\,Q\cosh(\tau\ds), \qquad (1+\Phi)-Q\sinh(\tau\ds) = \Ctw\,\tau\,(1-\Phi),
+  \label{eq:phi_system}
+\end{equation}
+and eliminating $Q$ gives the thermal reflection factor of the coated wall,
 \begin{equation}
   \Phi(\tau) = \frac{\tanh(\tau\ds)-\kc(1-\Ctw\tau)}{\tanh(\tau\ds)+\kc(1+\Ctw\tau)}.
   \label{eq:Phi}
 \end{equation}
-All the thermal properties of the coating enter the problem through $\Phi$, which satisfies $-1\le\Phi<1$. Its limits
+All the thermal properties of the coating enter the problem through $\Phi$. Since the denominator of \cref{eq:Phi} is
+positive, $1+\Phi=2[\tanh(\tau\ds)+\kc\Ctw\tau]/[\tanh(\tau\ds)+\kc(1+\Ctw\tau)]\ge0$ and
+$1-\Phi=2\kc/[\tanh(\tau\ds)+\kc(1+\Ctw\tau)]>0$, so that $-1\le\Phi<1$. Its limits
 are as follows. (i) For $\ds\to0$ or $\kc\to\infty$, $\Phi\to-(1-\Ctw\tau)/(1+\Ctw\tau)$, the uncoated isothermal wall
 with a temperature jump; with $\Ctw=0$, $\Phi=-1$. (ii) For $\kc\to0$ with $\ds>0$, $\Phi\to1$, an insulated wall.
 (iii) For $\ds\to\infty$, $\Phi\to[1-\kc(1-\Ctw\tau)]/[1+\kc(1+\Ctw\tau)]$, a semi-infinite wall of conductivity
@@ -133,6 +142,22 @@ with $D_2=0$. The right-hand side of \cref{eq:colloc_v2} contains the thermal cr
 and by the temperature disturbance of the particle; the integrals $K$ and $L$ are the operators \cref{eq:Nop,eq:Top} applied to these functions. $U/U_0$
 then follows from \cref{eq:U0}.
 
+Far from the wall ($\bs\to\infty$) all the wall integrals vanish, and the far field excites only the harmonic $n=1$
+of the temperature and the term $n=2$ of the flow. \Cref{eq:colloc_T1,eq:colloc_T2} then reduce to
+$(1+2\Cts)R_1-\bar R_1=-(1-\Cts)$ and $2R_1+\ks\bar R_1=1$, so that
+\begin{equation}
+  R_1 = \frac{1-\ks+\ks\Cts}{2+\ks+2\ks\Cts}, \qquad 1+R_1 = \frac{3(1+\ks\Cts)}{2+\ks+2\ks\Cts}.
+  \label{eq:iso_R1}
+\end{equation}
+With $D_2=0$ and $G_2=s^2/2$, \cref{eq:colloc_v1,eq:colloc_v2} for $n=2$ become $-\mu B_2-\mu U=0$ and
+$-(1+6\Cms)sB_2/2+sU=-s(1+R_1)$, where the right-hand side contains the creep of the far field ($-s$) and of the
+first harmonic ($-2G_2R_1/s=-sR_1$). Hence $B_2=-U$ and
+\begin{equation}
+  U = -\frac{2(1+R_1)}{3(1+2\Cms)} = -\frac{2(1+\ks\Cts)}{(1+2\Cms)(2+\ks+2\ks\Cts)},
+  \label{eq:iso_U}
+\end{equation}
+which is \cref{eq:U0} in units of $U_s$, so that the solution gives $U/U_0\to1$ as $a/b\to0$.
+
 \subsection{Numerical procedure, convergence and validation}\label{sec:numerics}
 
 The two representations converge on the whole particle surface: the multipole form \cref{eq:multipole_hankel} is used
@@ -156,8 +181,16 @@ evaluated by composite 16-point Gauss--Legendre quadrature on subintervals grade
 $\tau=1/\ds$) and of length 1.5 for $\tau>1$. The calculations were made in Python 3.13 with NumPy 2.5 and SciPy 1.18; the code, the test suite and the scripts
 that produce every table and figure are available from the authors.\TODO{the co-author's manuscript also reported a
 Wolfram Mathematica implementation agreeing to $10^{-9}$ for $N=4$; keep only if M. El Sayed confirms} The isotherms and streamlines in
-\cref{sec:mechanism} were obtained by evaluating \cref{eq:T_expansion,eq:Psi} on a grid with the same quadrature,
-together with the temperature in the coating, \cref{eq:Tc}.
+\cref{sec:mechanism} were obtained by evaluating \cref{eq:T_expansion,eq:Psi} on a grid with the same quadrature.
+In the coating, the disturbance arriving at the wall is $Ea\int A(\tau)\,\e^{\tau(z+\bs)}J_0(\tau\rho)\,\dd\tau$ with
+$A(\tau)=\sum_mR_m(-1)^m\tau^m\e^{-\bs\tau}/m!$, and the first of \cref{eq:phi_system} gives
+$Q=(1-\Phi)/[\kc\cosh(\tau\ds)]$ for each component, so that
+\begin{equation}
+  T_c = T_c^{(0)}+Ea\int_0^\infty A(\tau)\,\frac{1-\Phi(\tau)}{\kc\cosh(\tau\ds)}\,
+        \sinh\bigl[\tau(z+\bs+\ds)\bigr]J_0(\tau\rho)\,\dd\tau,
+  \label{eq:Tc}
+\end{equation}
+where $T_c^{(0)}$ is the undisturbed coating temperature of \cref{eq:T0}.
 
 Besides the validation below, the solution was checked in three ways. First, halving the subinterval length and using
 24 nodes per subinterval changed $U/U_0$ at $a/b=0.99$ by at most $\valQuadDiff$ in four cases that include the
