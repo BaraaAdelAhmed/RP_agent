@@ -36,6 +36,7 @@
 \renewcommand{\figurename}{Fig}
 \graphicspath{{figures/}}
 \input{numbers.tex}
+\makeatletter\newcommand{\inputtable}[1]{\@@input #1 }\makeatother % expandable input for table bodies
 \setlength{\emergencystretch}{2em}
 
 \newcommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}

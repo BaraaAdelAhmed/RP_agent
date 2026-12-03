@@ -37,6 +37,6 @@
 5. **Wall slip acts only when the slip length is comparable with the gap, and near the wall the outer sphere carries
    the sensitivity:** half of the wall-slip effect is reached when ηw/βw ≈ δ; near the wall the drag on sphere 1 hardly
    depends on its neighbour, whereas the drag on sphere 2 passes through a maximum with spacing only if sphere 2 is
-   not the larger sphere (at a1/z0 = 0.5).
+   not much larger (a2/a1 ≤ 1.25; gone by 1.5) (at a1/z0 = 0.5).
    *Evidence:* Figs. wallslip_equal, spacing_equal, spacing_unequal, sizeratio.
    *Why:* sets which particle in a pair is sensitive to surface treatment and spacing.

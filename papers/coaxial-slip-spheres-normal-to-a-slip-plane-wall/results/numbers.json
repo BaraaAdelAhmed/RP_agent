@@ -1,0 +1,155 @@
+{
+ "ChainChange": {
+  "value": 0.48015919199430046,
+  "fmt": "{:.1f}",
+  "text": "0.5",
+  "desc": "change of the drag on sphere 1 when a third sphere is added, percent",
+  "unit": "",
+  "source": "code/record_numbers.py",
+  "recorded_at": 1796308922.535088
+ },
+ "ChainOne": {
+  "value": 1.7920516597802045,
+  "fmt": "{:.3f}",
+  "text": "1.792",
+  "desc": "normalized drag, 3 identical spheres, a1/z0 = 0.5, 2a/d = 0.8",
+  "unit": "",
+  "source": "code/record_numbers.py",
+  "recorded_at": 1796308922.5234082
+ },
+ "ChainThree": {
+  "value": 0.8358278442056577,
+  "fmt": "{:.3f}",
+  "text": "0.836",
+  "desc": "normalized drag, 3 identical spheres, a1/z0 = 0.5, 2a/d = 0.8",
+  "unit": "",
+  "source": "code/record_numbers.py",
+  "recorded_at": 1796308922.527555
+ },
+ "ChainTwo": {
+  "value": 0.6479718901355089,
+  "fmt": "{:.3f}",
+  "text": "0.648",
+  "desc": "normalized drag, 3 identical spheres, a1/z0 = 0.5, 2a/d = 0.8",
+  "unit": "",
+  "source": "code/record_numbers.py",
+  "recorded_at": 1796308922.5269616
+ },
+ "HotwoUnb": {
+  "value": 1.0497515824917445,
+  "fmt": "{:.3f}",
+  "text": "1.050",
+  "desc": "-H12 unbounded, identical, spacing 0.8",
+  "unit": "",
+  "source": "code/record_numbers.py",
+  "recorded_at": 1796308902.3143592
+ },
+ "HotwoWall": {
+  "value": 0.8110821025783511,
+  "fmt": "{:.3f}",
+  "text": "0.811",
+  "desc": "-H12 at a1/z0 = 0.9",
+  "unit": "",
+  "source": "code/record_numbers.py",
+  "recorded_at": 1796308902.3310628
+ },
+ "PairOne": {
+  "value": 1.8006978761525974,
+  "fmt": "{:.3f}",
+  "text": "1.801",
+  "desc": "normalized drag, 2 identical spheres, a1/z0 = 0.5, 2a/d = 0.8",
+  "unit": "",
+  "source": "code/record_numbers.py",
+  "recorded_at": 1796308909.8274677
+ },
+ "PairTwo": {
+  "value": 0.9725641306703132,
+  "fmt": "{:.3f}",
+  "text": "0.973",
+  "desc": "normalized drag, 2 identical spheres, a1/z0 = 0.5, 2a/d = 0.8",
+  "unit": "",
+  "source": "code/record_numbers.py",
+  "recorded_at": 1796308909.829132
+ },
+ "PointForceErr": {
+  "value": 0.0003709303109313833,
+  "fmt": "{:.0e}",
+  "text": "\\ensuremath{4\\times10^{-4}}",
+  "desc": "|collocation - point force| for F1 at a1/z0=0.025",
+  "unit": "",
+  "source": "code/compute_tables.py",
+  "recorded_at": 1796305319.1754398
+ },
+ "ScreenAtwo": {
+  "value": 35.051490235256466,
+  "fmt": "{:.0f}",
+  "text": "35",
+  "desc": "screening, a2/a1 = 2, percent",
+  "unit": "",
+  "source": "code/record_numbers.py",
+  "recorded_at": 1796308902.3469355
+ },
+ "ScreenAtwoUnb": {
+  "value": 1.3117229774157004,
+  "fmt": "{:.2f}",
+  "text": "1.31",
+  "desc": "H12 a2/a1 unbounded, a2/a1 = 2",
+  "unit": "",
+  "source": "code/record_numbers.py",
+  "recorded_at": 1796308902.3392186
+ },
+ "ScreenAtwoWall": {
+  "value": 0.8519445260732208,
+  "fmt": "{:.2f}",
+  "text": "0.85",
+  "desc": "H12 a2/a1 at a1/z0 = 0.9",
+  "unit": "",
+  "source": "code/record_numbers.py",
+  "recorded_at": 1796308902.342977
+ },
+ "ScreenEqual": {
+  "value": 22.73580567955661,
+  "fmt": "{:.0f}",
+  "text": "23",
+  "desc": "screening of -H12, identical spheres, percent",
+  "unit": "",
+  "source": "code/record_numbers.py",
+  "recorded_at": 1796308902.331678
+ },
+ "VortexAr": {
+  "value": 4.631030639855426,
+  "fmt": "{:.1f}",
+  "text": "4.6",
+  "desc": "ring-vortex radius, identical spheres, no-slip wall",
+  "unit": "",
+  "source": "code/record_numbers.py",
+  "recorded_at": 1796308902.303812
+ },
+ "VortexAz": {
+  "value": 3.22319261849671,
+  "fmt": "{:.1f}",
+  "text": "3.2",
+  "desc": "ring-vortex height",
+  "unit": "",
+  "source": "code/record_numbers.py",
+  "recorded_at": 1796308902.3070536
+ },
+ "VortexCr": {
+  "value": 3.226988248496804,
+  "fmt": "{:.1f}",
+  "text": "3.2",
+  "desc": "ring-vortex radius, a2/a1 = 0.5",
+  "unit": "",
+  "source": "code/record_numbers.py",
+  "recorded_at": 1796308902.3077283
+ },
+ "VortexCz": {
+  "value": 1.4747041798095892,
+  "fmt": "{:.1f}",
+  "text": "1.5",
+  "desc": "ring-vortex height, a2/a1 = 0.5",
+  "unit": "",
+  "source": "code/record_numbers.py",
+  "recorded_at": 1796308902.310797
+ }
+}

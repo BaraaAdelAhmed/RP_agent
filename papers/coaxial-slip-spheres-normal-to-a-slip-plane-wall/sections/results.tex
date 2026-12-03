@@ -63,9 +63,10 @@ ratio as that of \cref{fig:sizeratio} in \cref{sec:res_pair}, seen along the wal
 with the stickiness, as Chen and Keh~\cite{chen2025slow} found for a single sphere, and the change was largest near the
 wall: between $\beta_wa_1/\eta=0.01$ and 1000, $F_1/\Fz{1}$ rose from 6.83 to 19.91 at $a_1/z_0=0.95$ and from 0.846 to
 0.953 at $a_1/z_0=0.2$. The transition moved to larger stickiness as the wall was approached. Half of the change in
-$F_1/\Fz{1}$ was reached at $\beta_wa_1/\eta\approx0.7$, 2.2, 4.6 and 10 for $a_1/z_0=0.2$, 0.5, 0.8 and 0.9, and for the
-two nearest positions the corresponding slip lengths ($0.22$ and $0.10a_1$) are close to the wall gaps ($0.25$ and
-$0.11a_1$). \finding{This suggests that, near the wall, the slip matters when the slip length is of the order of the gap, where
+$F_1/\Fz{1}$ between a free surface and a no-slip wall, located by root finding on the solution, was reached at
+$\beta_wa_1/\eta=1.77$, 5.36, 10.7 and 20.9 for $a_1/z_0=0.5$, 0.8, 0.9 and 0.95, and for the three nearest positions
+the corresponding slip lengths ($0.19$, $0.094$ and $0.048a_1$) are 75--90\% of the wall gaps ($0.25$, $0.11$ and
+$0.053a_1$). \finding{This suggests that, near the wall, the slip matters when the slip length is of the order of the gap, where
 the lubrication flow develops and where $g(\chi)$ in \cref{eq:lub_flux} changes from 1 to its slip limit.
 Vinogradova~\cite{vinogradova1995drainage} found the same threshold for the drainage of a thin film between
 hydrophobic surfaces, whose resistance departs from the no-slip value once the slip length approaches the film
@@ -127,7 +128,7 @@ asymptotic limits $\delta\to0$ of the coefficient of $a_1/\delta$ or of $\ln(a_1
 \toprule
 $\beta a/\eta$ & $\beta_wa_1/\eta$ & Quantity & Collocation & Theory \cref{eq:lub_extensional} & Reynolds with slip \cref{eq:lub_reynolds}\\
 \midrule
-\input{tables/nearcontact.tex}
+\inputtable{tables/nearcontact.tex}
 \bottomrule
 \end{tabular}
 \end{table}
@@ -181,8 +182,9 @@ $a_1/z_0=0.95$. A third identical sphere added above the pair at the same spacin
 less: at $a_1/z_0=0.5$ and $2a/d=0.8$ the drags on the three spheres were \valChainOne, \valChainTwo{} and
 \valChainThree, against \valPairOne{} and \valPairTwo{} for the pair, a change of \valChainChange\% for sphere 1,
 whereas the middle sphere, shielded on both sides, lost a third of its drag. For sphere 2 the wall changed the trend: without the wall its drag fell monotonically, but with the wall
-it first rose and then fell, with maxima of 1.073 at $(a_1+a_2)/d_{12}=0.23$ for $a_1/z_0=0.5$, 1.105 at 0.35 for
-$a_1/z_0=0.8$ and 1.119 at 0.38 for $a_1/z_0=0.95$. This maximum agrees with the one Elasmi et
+it first rose and then fell, with maxima of 1.073 at $(a_1+a_2)/d_{12}=0.244$ for $a_1/z_0=0.5$, 1.105 at 0.346 for
+$a_1/z_0=0.8$ and 1.119 at 0.394 for $a_1/z_0=0.95$, so that the maximum moved toward closer spacings as the wall was
+approached. This maximum agrees with the one Elasmi et
 al.~\cite{elasmi2003stokes} found for no-slip spheres. When sphere 2 is far from sphere 1 it feels mainly the wall, whose
 influence grows as it comes closer; when the spheres are close, the shielding by sphere 1 takes over.
 
@@ -208,11 +210,12 @@ $(a_1+a_2)/d_{12}=0.999$. For widely separated spheres the curves for sphere 1 s
 and those for sphere 2 from 1.004--1.018, the wall correction at its own distance from the wall. As the spheres
 approached each other, the drag on sphere 1 decreased more for a larger sphere 2, to 1.965, 1.740, 1.500 and 1.335 at
 contact for $a_2/a_1=0.5$, 1, 2 and 4. For the smallest sphere 2 ($a_2/a_1=0.25$) the drag on sphere 1 passed through a
-shallow minimum, 2.054 at $(a_1+a_2)/d_{12}=0.62$, and then rose to 2.082. The trend for sphere 2 depended on the size
-ratio. A sphere 2 not larger than sphere 1 showed the maximum found for identical spheres (1.007, 1.022 and 1.073 for
-$a_2/a_1=0.25$, 0.5 and 1) and then fell, to 0.208 at contact for $a_2/a_1=0.25$. A larger sphere 2 showed no maximum: its
+shallow minimum, 2.054 at $(a_1+a_2)/d_{12}=0.608$, and then rose to 2.082. The trend for sphere 2 depended on the size
+ratio. A sphere 2 not larger than sphere 1 also showed the maximum found for identical spheres (1.007, 1.022 and 1.073 for
+$a_2/a_1=0.25$, 0.5 and 1, at $(a_1+a_2)/d_{12}=0.056$, 0.104 and 0.244) and then fell, to 0.208 at contact for $a_2/a_1=0.25$. A sphere 2 larger than sphere 1 kept the maximum only up to a size ratio between 1.25 (maximum 1.114 at 0.391)
+and 1.5, beyond which its
 drag increased monotonically, to 1.524 for $a_2/a_1=2$ and 2.372 for $a_2/a_1=4$. \finding{In these calculations, at $a_1/z_0=0.5$, the maximum in the drag on the outer sphere therefore appeared only
-when that sphere was not larger than the sphere next to the wall. This extends the maximum that Elasmi et
+when that sphere was not much larger than the sphere next to the wall ($a_2/a_1\le1.25$, gone by 1.5). This extends the maximum that Elasmi et
 al.~\cite{elasmi2003stokes} found for identical spheres and suggests that a smaller sphere 1 cannot shield a larger
 sphere 2 enough to offset the growing wall correction.}
 
@@ -326,7 +329,7 @@ the weak dependence of the drag on sphere 1 on its neighbour found in \cref{sec:
 \cmidrule(lr){3-5}\cmidrule(lr){6-8}
 $a_1/z_0$ & $(a_1+a_2)/d_{12}$ & $H_{11}$ & $-H_{12}$ & $H_{22}$ & $H_{11}$ & $-H_{12}$ & $H_{22}$\\
 \midrule
-\input{tables/H_equal.tex}
+\inputtable{tables/H_equal.tex}
 \bottomrule
 \end{tabular}
 \end{table}
@@ -343,7 +346,7 @@ by \cref{eq:reciprocal}.}
 \cmidrule(lr){3-5}\cmidrule(lr){6-8}
 $a_1/z_0$ & $(a_1+a_2)/d_{12}$ & $H_{11}$ & $-H_{12}$ & $H_{22}$ & $H_{11}$ & $-H_{12}$ & $H_{22}$\\
 \midrule
-\input{tables/H_unequal.tex}
+\inputtable{tables/H_unequal.tex}
 \bottomrule
 \end{tabular}
 \end{table}
