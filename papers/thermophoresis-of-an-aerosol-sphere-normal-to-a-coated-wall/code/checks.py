@@ -1,4 +1,8 @@
 """Accuracy checks quoted in Sec. 3.3: quadrature refinement, the kc -> infinity limit, thin coating = added jump."""
+import os
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):  # before numpy: one BLAS thread per process
+    os.environ.setdefault(_v, "1")
+
 import numpy as np
 from scipy import integrate, special
 import solver

@@ -1,5 +1,9 @@
 """Table 7: range of U/U0 at a/b = 0.9 over each parameter range, uncoated and coated wall (from the curve data)."""
 import os
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):  # before numpy: one BLAS thread per process
+    os.environ.setdefault(_v, "1")
+
+import os
 import numpy as np
 from common import read_csv, TABLES
 from rp_agent.numbers import record
@@ -30,8 +34,10 @@ for key, sym, r, unc, coat in ROWS:
         record(f"Range{key}{nm}", hi - lo, "{:.3f}", f"range of U/U0 at a/b=0.9 over {key}, {nm}")
         record(f"Range{key}{nm}Lo", lo, "{:.3f}", f"min U/U0 at a/b=0.9 over {key}, {nm}")
         record(f"Range{key}{nm}Hi", hi, "{:.3f}", f"max U/U0 at a/b=0.9 over {key}, {nm}")
-        cells += [f"{f3(lo)} to {f3(hi)}", f"{hi - lo:.3f}"]
-    rows.append((-(float(cells[3]) if cells[3] != "--" else 0), f"{sym} & {r} & " + " & ".join(cells) + r" \\"))
+        cells += [f"\\valRange{key}{nm}Lo{{}} to \\valRange{key}{nm}Hi", f"\\valRange{key}{nm}"]
+        if nm == "Coat":
+            order = hi - lo
+    rows.append((-order, f"{sym} & {r} & " + " & ".join(cells) + r" \\"))
 rows.sort()
 os.makedirs(TABLES, exist_ok=True)
 with open(os.path.join(TABLES, "ranges.tex"), "w") as f:

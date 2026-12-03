@@ -1,6 +1,10 @@
 """Table 8: positions where U = 0 near the coated wall (root of U/U0 in a/b), with the gap in mean free paths.
 gap/l = [(b-a)/a] (a/l) with a/l = C_t/Ct*, C_t = 2.18 (Talbot et al. 1980)."""
 import os
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):  # before numpy: one BLAS thread per process
+    os.environ.setdefault(_v, "1")
+
+import os
 import numpy as np
 from scipy.optimize import brentq
 from solver import solve
@@ -42,8 +46,9 @@ for (lab, key, kw), r in zip(CASES, roots):
     record(f"Arrest{key}", r, "{:.3f}", f"(a/b)_e, {lab}")
     record(f"Gap{key}", gap, "{:.3f}", f"(b-a)/a at arrest, {lab}")
     if np.isfinite(gl):
-        record(f"GapMfp{key}", gl, "{:.2g}" if gl < 10 else "{:.0f}", f"gap/l at arrest, {lab}")
-    rows.append((gl, f"{lab} & {r:.3f} & {gap:.3f} & " + (f"{gl:.1f}" if np.isfinite(gl) else r"$\infty$") + r" \\"))
+        record(f"GapMfp{key}", gl, "{:.2f}" if gl < 10 else "{:.0f}", f"gap/l at arrest, {lab}")
+    rows.append((gl, f"{lab} & \\valArrest{key} & \\valGap{key} & " + (f"\\valGapMfp{key}" if np.isfinite(gl) else r"$\infty$")
+                 + r" \\"))
 rows.sort(key=lambda x: x[0])
 os.makedirs(TABLES, exist_ok=True)
 with open(os.path.join(TABLES, "equilibrium.tex"), "w") as f:

@@ -30,8 +30,8 @@ TEX = {"k*": r"$k^*$", "Ct*": r"$C_t^*$", "Cmw*": r"$C_{mw}^*$", "Ctw*": r"$C_{t
 def label(s):
     if s == "uncoated":
         return "uncoated"
-    if "," in s:
-        a, b = [x.strip() for x in s.split(",")]
+    if " " in s:   # e.g. "coated sigma=1"
+        a, b = s.split(" ", 1)
         return f"{a}, {label(b)}"
     k, v = s.split("=")
     return f"{TEX.get(k, k)} = {v}"
@@ -80,7 +80,7 @@ for ax, pan in zip(axes, "ab"):
     dU = z["dU"]; lim = np.abs(dU).max()
     norm = TwoSlopeNorm(0, vmin=min(dU.min(), -1e-3), vmax=max(dU.max(), 1e-3))
     cf = ax.contourf(z["kc"], z["d"], dU, levels=21, cmap="RdBu_r", norm=norm)
-    cs = ax.contour(z["kc"], z["d"], dU, levels=cf.levels[::4], colors="k", linewidths=0.4)
+    cs = ax.contour(z["kc"], z["d"], dU, levels=cf.levels[::4], colors="k", linewidths=0.4, linestyles="solid")
     ax.clabel(cs, fmt="%.0f", fontsize=7)
     ax.contour(z["kc"], z["d"], dU, levels=[0], colors="k", linewidths=1.0)
     ax.set_xscale("log"); ax.set_yscale("log")

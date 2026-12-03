@@ -1,6 +1,10 @@
 """Tables 2-7 (convergence, validation against Chen & Keh 1995 and Keh & Chang 2006, coated wall) -> tables/*.tex.
 Reference columns are the published values; 'Present' columns are computed here."""
 import os
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):  # before numpy: one BLAS thread per process
+    os.environ.setdefault(_v, "1")
+
+import os
 import numpy as np
 from solver import solve, REF
 from common import UNCOATED, COATED, TABLES, pmap
@@ -90,9 +94,6 @@ r = np.array(pmap(tasks)).reshape(len(ABC), 8)
 write("coated.tex", [f"{ab:g} & " + " & ".join(f4(x) for x in r[i]) + r" \\" for i, ab in enumerate(ABC)])
 k = ABC.index(0.9)
 record("UminKsHundredCtSmall", r[k, 7], "{:.2f}", "U/U0 at a/b=0.9, ks=100, Ct=0.02, coated")
-record("URefNine", r[k, 2], "{:.4f}", "U/U0 reference case a/b=0.9")
-record("URefFive", r[ABC.index(0.5), 2], "{:.4f}", "U/U0 reference case a/b=0.5")
-record("URefNineNine", r[-1, 2], "{:.4f}", "U/U0 reference case a/b=0.99")
 from solver import isolated_velocity
 record("UzeroKsHundredCtSmall", isolated_velocity(100, 0.02, 0.01), "{:.3f}", "U0/Us, ks=100, Ct=0.02")
 record("UzeroRef", isolated_velocity(10, 0.2, 0.1), "{:.2f}", "U0/Us reference case")

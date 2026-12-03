@@ -1,6 +1,10 @@
 """Temperature and stream-function fields (Figs. 18-20) and the wall temperatures and axial stagnation points quoted
 in Sec. 5.1. Fields in the laboratory frame; origin at the particle centre, z toward the gas, wall at z = -b*."""
 import os
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):  # before numpy: one BLAS thread per process
+    os.environ.setdefault(_v, "1")
+
+import os
 import numpy as np
 from scipy import special
 from scipy.optimize import brentq
@@ -120,9 +124,9 @@ for k, nm in (("coated_ks0.1", "KsTenth"), ("coated_ks100", "KsHundred")):
     record(f"TwFar{nm}", S[k]["T24"], "{:.2f}", f"gas T on coating, rho=2.4a, {k}")
 for k, nm in (("uncoated_ks10", "Unc"), ("coated_ks10", "Coat"), ("coated_ks100", "KsHundred")):
     if S[k]["stag"]:
-        record(f"Stag{nm}", max(S[k]["stag"]), "{:.2f}", f"stagnation point above coating on axis, {k}")
+        record(f"Stag{nm}", max(S[k]["stag"]), "{:.3f}", f"stagnation point above coating on axis, {k}")
 for k, nm in (("uncoated_ks10", "Unc"), ("coated_ks10", "Coat"), ("coated_ks100", "KsHundred")):
     if S[k]["above"]:
-        record(f"Divide{nm}", S[k]["above"][0], "{:.1f}", f"axial stagnation above particle (from centre), {k}")
+        record(f"Divide{nm}", S[k]["above"][0], "{:.2f}", f"axial stagnation above particle (from centre), {k}")
 record("TwWarmKsHundred", S["coated_ks100"]["T0"] - S["coated_ks100"]["T24"], "{:.2f}", "axis minus rho=2.4a, ks=100")
 record("TwColdKsTenth", S["coated_ks0.1"]["T24"] - S["coated_ks0.1"]["T0"], "{:.2f}", "rho=2.4a minus axis, ks=0.1")

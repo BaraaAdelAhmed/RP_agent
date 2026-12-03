@@ -1,30 +1,894 @@
 {
+ "ArrestCmwHalf": {
+  "value": 0.9217753579266239,
+  "fmt": "{:.3f}",
+  "text": "0.922",
+  "desc": "(a/b)_e, $\\Cmw=0.05$",
+  "unit": "",
+  "source": "code/arrest.py",
+  "recorded_at": 1796304544.5232296
+ },
+ "ArrestCmwZero": {
+  "value": 0.8713125596617106,
+  "fmt": "{:.3f}",
+  "text": "0.871",
+  "desc": "(a/b)_e, $\\Cmw=0$",
+  "unit": "",
+  "source": "code/arrest.py",
+  "recorded_at": 1796304544.5420194
+ },
+ "ArrestCtSmall": {
+  "value": 0.7863878634450663,
+  "fmt": "{:.3f}",
+  "text": "0.786",
+  "desc": "(a/b)_e, $\\Cts=0.02$",
+  "unit": "",
+  "source": "code/arrest.py",
+  "recorded_at": 1796304544.5559127
+ },
+ "ArrestCtTenth": {
+  "value": 0.893294053078316,
+  "fmt": "{:.3f}",
+  "text": "0.893",
+  "desc": "(a/b)_e, $\\Cts=0.1$",
+  "unit": "",
+  "source": "code/arrest.py",
+  "recorded_at": 1796304544.5288322
+ },
+ "ArrestCtZero": {
+  "value": 0.7457008211994395,
+  "fmt": "{:.3f}",
+  "text": "0.746",
+  "desc": "(a/b)_e, $\\Cts=0$",
+  "unit": "",
+  "source": "code/arrest.py",
+  "recorded_at": 1796304544.561733
+ },
+ "ArrestDTen": {
+  "value": 0.9565510257305228,
+  "fmt": "{:.3f}",
+  "text": "0.957",
+  "desc": "(a/b)_e, $d/a=10$",
+  "unit": "",
+  "source": "code/arrest.py",
+  "recorded_at": 1796304544.5146434
+ },
+ "ArrestDTenKcSmall": {
+  "value": 0.9422164934068282,
+  "fmt": "{:.3f}",
+  "text": "0.942",
+  "desc": "(a/b)_e, $d/a=10$, $\\kc=0.01$",
+  "unit": "",
+  "source": "code/arrest.py",
+  "recorded_at": 1796304544.5189621
+ },
+ "ArrestKsHundred": {
+  "value": 0.8746476417493874,
+  "fmt": "{:.3f}",
+  "text": "0.875",
+  "desc": "(a/b)_e, $\\ks=100$",
+  "unit": "",
+  "source": "code/arrest.py",
+  "recorded_at": 1796304544.5373633
+ },
+ "ArrestKsHundredCtSmall": {
+  "value": 0.4855490631904909,
+  "fmt": "{:.3f}",
+  "text": "0.486",
+  "desc": "(a/b)_e, $\\ks=100$, $\\Cts=0.02$",
+  "unit": "",
+  "source": "code/arrest.py",
+  "recorded_at": 1796304544.5642622
+ },
+ "ArrestRef": {
+  "value": 0.9584050492997016,
+  "fmt": "{:.3f}",
+  "text": "0.958",
+  "desc": "(a/b)_e, Reference case",
+  "unit": "",
+  "source": "code/arrest.py",
+  "recorded_at": 1796304544.5093987
+ },
+ "ArrestSigmaOneHalf": {
+  "value": 0.8934118013226577,
+  "fmt": "{:.3f}",
+  "text": "0.893",
+  "desc": "(a/b)_e, $\\sigma=1.5$",
+  "unit": "",
+  "source": "code/arrest.py",
+  "recorded_at": 1796304544.5326788
+ },
+ "ArrestSigmaTwo": {
+  "value": 0.8357747774702489,
+  "fmt": "{:.3f}",
+  "text": "0.836",
+  "desc": "(a/b)_e, $\\sigma=2$",
+  "unit": "",
+  "source": "code/arrest.py",
+  "recorded_at": 1796304544.5467947
+ },
+ "CmwCoatFifth": {
+  "value": 0.28464880612335,
+  "fmt": "{:.3f}",
+  "text": "0.285",
+  "desc": "",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.791208
+ },
+ "CmwCoatQuarter": {
+  "value": 0.3239161416675337,
+  "fmt": "{:.3f}",
+  "text": "0.324",
+  "desc": "",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7945747
+ },
+ "CmwCoatZero": {
+  "value": -0.10760440534436247,
+  "fmt": "{:.3f}",
+  "text": "\\ensuremath{-0.108}",
+  "desc": "",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7900681
+ },
+ "CmwRootNine": {
+  "value": 0.026689962853288077,
+  "fmt": "{:.3f}",
+  "text": "0.027",
+  "desc": "Cmw where U=0, a/b=0.9",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7956982
+ },
+ "CmwRootNineFive": {
+  "value": 0.08671488647752329,
+  "fmt": "{:.3f}",
+  "text": "0.087",
+  "desc": "Cmw where U=0, a/b=0.95",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.796781
+ },
+ "CmwRootNineNine": {
+  "value": 0.17652775036005608,
+  "fmt": "{:.3f}",
+  "text": "0.177",
+  "desc": "Cmw where U=0, a/b=0.99",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7979207
+ },
+ "CmwUncFifth": {
+  "value": 0.6353926397419052,
+  "fmt": "{:.3f}",
+  "text": "0.635",
+  "desc": "",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7889688
+ },
+ "CmwUncQuarter": {
+  "value": 0.660319983201354,
+  "fmt": "{:.3f}",
+  "text": "0.660",
+  "desc": "",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7934256
+ },
+ "CmwUncRoot": {
+  "value": 0.9805561708371785,
+  "fmt": "{:.3f}",
+  "text": "0.981",
+  "desc": "uncoated no-slip wall, a/b where U=0",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7923222
+ },
+ "CmwUncRootGap": {
+  "value": 0.019829388403339365,
+  "fmt": "{:.3f}",
+  "text": "0.020",
+  "desc": "gap (b-a)/a at the uncoated no-slip sign change",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.8377948
+ },
+ "CmwUncRootNineNine": {
+  "value": 0.006738333428680837,
+  "fmt": "{:.3f}",
+  "text": "0.007",
+  "desc": "uncoated, a/b=0.99",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7990696
+ },
+ "CmwUncZero": {
+  "value": 0.3677478660544778,
+  "fmt": "{:.3f}",
+  "text": "0.368",
+  "desc": "",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7879264
+ },
+ "ConvDiffMax": {
+  "value": 1.5616631321435648e-09,
+  "fmt": "{:.1e}",
+  "text": "\\ensuremath{1.6\\times10^{-9}}",
+  "desc": "max |U/U0(N=100) - U/U0(N=140)| at a/b=0.99, reference coated and uncoated",
+  "unit": "",
+  "source": "code/tables.py",
+  "recorded_at": 1796304554.7729516
+ },
+ "CreepRatio": {
+  "value": 2.8553374626974355,
+  "fmt": "{:.1f}",
+  "text": "2.9",
+  "desc": "creep effect coated/uncoated, ks=10",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.8366828
+ },
+ "CtCoatFifth": {
+  "value": 0.16614775114313826,
+  "fmt": "{:.3f}",
+  "text": "0.166",
+  "desc": "fig4b a/b=0.9 Ct=0.2",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7205915
+ },
+ "CtCoatSmall": {
+  "value": -0.30357632805686185,
+  "fmt": "{:.3f}",
+  "text": "\\ensuremath{-0.304}",
+  "desc": "fig4b a/b=0.9 Ct=0.02",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7150538
+ },
+ "CtCoatTenth": {
+  "value": -0.017738801232700833,
+  "fmt": "{:.3f}",
+  "text": "\\ensuremath{-0.018}",
+  "desc": "fig4b a/b=0.9 Ct=0.1",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7175524
+ },
+ "CtCoatZero": {
+  "value": -0.4215981664634441,
+  "fmt": "{:.3f}",
+  "text": "\\ensuremath{-0.422}",
+  "desc": "fig4b a/b=0.9 Ct=0.0",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7105818
+ },
+ "CtMinAtNineNine": {
+  "value": 0.026148531153204375,
+  "fmt": "{:.3f}",
+  "text": "0.026",
+  "desc": "Ct of the minimum",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7318735
+ },
+ "CtMinNineNine": {
+  "value": -0.2547923681622548,
+  "fmt": "{:.3f}",
+  "text": "\\ensuremath{-0.255}",
+  "desc": "min over Ct at a/b=0.99",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7307622
+ },
+ "CtRootNine": {
+  "value": 0.10734078610937309,
+  "fmt": "{:.3f}",
+  "text": "0.107",
+  "desc": "Ct where U=0, a/b=0.9",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7284026
+ },
+ "CtRootNineNine": {
+  "value": 0.3091451172386414,
+  "fmt": "{:.3f}",
+  "text": "0.309",
+  "desc": "Ct where U=0, a/b=0.99",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7295985
+ },
+ "CtUncFifth": {
+  "value": 0.5583658742418715,
+  "fmt": "{:.3f}",
+  "text": "0.558",
+  "desc": "fig4a a/b=0.9 Ct=0.2",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7193484
+ },
+ "CtUncHiNineNine": {
+  "value": 0.29828931574153805,
+  "fmt": "{:.3f}",
+  "text": "0.298",
+  "desc": "uncoated a/b=0.99 Ct=0.5",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7270994
+ },
+ "CtUncLoNineNine": {
+  "value": 0.06000900336292363,
+  "fmt": "{:.3f}",
+  "text": "0.060",
+  "desc": "uncoated a/b=0.99 Ct=0",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.725546
+ },
+ "CtUncSmall": {
+  "value": 0.3798841102650028,
+  "fmt": "{:.3f}",
+  "text": "0.380",
+  "desc": "fig4a a/b=0.9 Ct=0.02",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7138493
+ },
+ "CtUncTenth": {
+  "value": 0.5092619003151175,
+  "fmt": "{:.3f}",
+  "text": "0.509",
+  "desc": "fig4a a/b=0.9 Ct=0.1",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7163155
+ },
+ "CtUncZero": {
+  "value": 0.3031927466826962,
+  "fmt": "{:.3f}",
+  "text": "0.303",
+  "desc": "fig4a a/b=0.9 Ct=0.0",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7092745
+ },
+ "CtZeroMin": {
+  "value": -0.4462237187408996,
+  "fmt": "{:.3f}",
+  "text": "\\ensuremath{-0.446}",
+  "desc": "min U/U0, coated, Ct=0",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.721785
+ },
+ "CtZeroMinAb": {
+  "value": 0.9303720210225974,
+  "fmt": "{:.2f}",
+  "text": "0.93",
+  "desc": "a/b of the minimum",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7231333
+ },
+ "CtZeroNineNine": {
+  "value": -0.20718023697952276,
+  "fmt": "{:.3f}",
+  "text": "\\ensuremath{-0.207}",
+  "desc": "coated Ct=0 a/b=0.99",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7243862
+ },
+ "CtwCoatHalf": {
+  "value": 0.16353112914337295,
+  "fmt": "{:.3f}",
+  "text": "0.164",
+  "desc": "",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.8091245
+ },
+ "CtwCoatHalfNineNine": {
+  "value": -0.08977425789872508,
+  "fmt": "{:.3f}",
+  "text": "\\ensuremath{-0.090}",
+  "desc": "",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.8113437
+ },
+ "CtwCoatZero": {
+  "value": 0.16808236397397863,
+  "fmt": "{:.3f}",
+  "text": "0.168",
+  "desc": "",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.8080344
+ },
+ "CtwCoatZeroNineNine": {
+  "value": -0.08487055914584787,
+  "fmt": "{:.3f}",
+  "text": "\\ensuremath{-0.085}",
+  "desc": "",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.8102362
+ },
+ "CtwThinZero": {
+  "value": 0.6387228079185185,
+  "fmt": "{:.3f}",
+  "text": "0.639",
+  "desc": "thin coating d/kc=0.1, Ctw=0",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.802491
+ },
+ "CtwUncFour": {
+  "value": 0.4578404859756319,
+  "fmt": "{:.3f}",
+  "text": "0.458",
+  "desc": "",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.8013144
+ },
+ "CtwUncHalf": {
+  "value": 0.423817174927221,
+  "fmt": "{:.3f}",
+  "text": "0.424",
+  "desc": "",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.8046787
+ },
+ "CtwUncHalfNineNine": {
+  "value": 0.11835108457709764,
+  "fmt": "{:.3f}",
+  "text": "0.118",
+  "desc": "",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.806927
+ },
+ "CtwUncTenth": {
+  "value": 0.6387017049764836,
+  "fmt": "{:.3f}",
+  "text": "0.639",
+  "desc": "uncoated Ctw=0.1",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.803574
+ },
+ "CtwUncZero": {
+  "value": 0.7626727368494265,
+  "fmt": "{:.3f}",
+  "text": "0.763",
+  "desc": "",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.8002138
+ },
+ "CtwUncZeroNineNine": {
+  "value": 0.5164704502481949,
+  "fmt": "{:.3f}",
+  "text": "0.516",
+  "desc": "",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.8057766
+ },
+ "DHiKsTenthNine": {
+  "value": 0.920953734535881,
+  "fmt": "{:.3f}",
+  "text": "0.921",
+  "desc": "",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7465456
+ },
+ "DHiKsTenthNineNine": {
+  "value": 0.7285119255386812,
+  "fmt": "{:.3f}",
+  "text": "0.729",
+  "desc": "",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7488256
+ },
+ "DHundredthKsTen": {
+  "value": 0.5011135939348006,
+  "fmt": "{:.3f}",
+  "text": "0.501",
+  "desc": "fig6 ks=10.0 d=0.01",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7396395
+ },
+ "DHundredthKsTenth": {
+  "value": 0.645511493420921,
+  "fmt": "{:.3f}",
+  "text": "0.646",
+  "desc": "fig6 ks=0.1 d=0.01",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7341342
+ },
+ "DLoKsTenthNine": {
+  "value": 0.6198191818243293,
+  "fmt": "{:.3f}",
+  "text": "0.620",
+  "desc": "",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.745374
+ },
+ "DLoKsTenthNineNine": {
+  "value": 0.3302799475447441,
+  "fmt": "{:.3f}",
+  "text": "0.330",
+  "desc": "",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7477589
+ },
+ "DOneKsTen": {
+  "value": 0.16614775114313826,
+  "fmt": "{:.3f}",
+  "text": "0.166",
+  "desc": "fig6 ks=10.0 d=1.0",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.743126
+ },
+ "DOneKsTenth": {
+  "value": 0.9108646011212992,
+  "fmt": "{:.3f}",
+  "text": "0.911",
+  "desc": "fig6 ks=0.1 d=1.0",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7374773
+ },
+ "DRootNineNine": {
+  "value": 0.11211121317306658,
+  "fmt": "{:.3f}",
+  "text": "0.112",
+  "desc": "d/a where U=0, ks=10, a/b=0.99",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.749863
+ },
+ "DSat": {
+  "value": 0.010739925358132285,
+  "fmt": "{:.3f}",
+  "text": "0.011",
+  "desc": "max |U(d=10)-U(d=1)|",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7442548
+ },
+ "DTenthKsTen": {
+  "value": 0.30124908674833695,
+  "fmt": "{:.3f}",
+  "text": "0.301",
+  "desc": "fig6 ks=10.0 d=0.1",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7406902
+ },
+ "DTenthKsTenth": {
+  "value": 0.7780364439767591,
+  "fmt": "{:.3f}",
+  "text": "0.778",
+  "desc": "fig6 ks=0.1 d=0.1",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7353232
+ },
+ "DThirdKsTen": {
+  "value": 0.20920007587020914,
+  "fmt": "{:.3f}",
+  "text": "0.209",
+  "desc": "fig6 ks=10.0 d=0.3",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.741831
+ },
+ "DThirdKsTenth": {
+  "value": 0.8627509672769984,
+  "fmt": "{:.3f}",
+  "text": "0.863",
+  "desc": "fig6 ks=0.1 d=0.3",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7363694
+ },
+ "DUncTen": {
+  "value": 0.5583658742418715,
+  "fmt": "{:.3f}",
+  "text": "0.558",
+  "desc": "uncoated ks=10.0 a/b=0.9",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.73857
+ },
+ "DUncTenth": {
+  "value": 0.6166803280421433,
+  "fmt": "{:.3f}",
+  "text": "0.617",
+  "desc": "uncoated ks=0.1 a/b=0.9",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7329926
+ },
+ "DevChenKeh": {
+  "value": 9.999999999998899e-05,
+  "fmt": "{:.4f}",
+  "text": "0.0001",
+  "desc": "max deviation from Chen & Keh (1995) Table 3, listed entries, 4 d.p.",
+  "unit": "",
+  "source": "code/tables.py",
+  "recorded_at": 1796304561.7749476
+ },
+ "DevKehChang": {
+  "value": 9.99999999995449e-06,
+  "fmt": "{:.5f}",
+  "text": "0.00001",
+  "desc": "max deviation from Keh & Chang (2006) Table 1, listed entries, 5 d.p.",
+  "unit": "",
+  "source": "code/tables.py",
+  "recorded_at": 1796304564.613414
+ },
  "DivideCoat": {
   "value": 1.4837013917083512,
-  "fmt": "{:.1f}",
-  "text": "1.5",
+  "fmt": "{:.2f}",
+  "text": "1.48",
   "desc": "axial stagnation above particle (from centre), coated_ks10",
   "unit": "",
   "source": "code/fields.py",
-  "recorded_at": 1796299595.2027361
+  "recorded_at": 1796304661.0512185
  },
  "DivideKsHundred": {
   "value": 1.2859279352044648,
-  "fmt": "{:.1f}",
-  "text": "1.3",
+  "fmt": "{:.2f}",
+  "text": "1.29",
   "desc": "axial stagnation above particle (from centre), coated_ks100",
   "unit": "",
   "source": "code/fields.py",
-  "recorded_at": 1796299595.2066631
+  "recorded_at": 1796304661.052541
  },
  "DivideUnc": {
   "value": 2.2885322287789935,
-  "fmt": "{:.1f}",
-  "text": "2.3",
+  "fmt": "{:.2f}",
+  "text": "2.29",
   "desc": "axial stagnation above particle (from centre), uncoated_ks10",
   "unit": "",
   "source": "code/fields.py",
-  "recorded_at": 1796299595.186732
+  "recorded_at": 1796304661.049849
+ },
+ "GapCmwHalf": {
+  "value": 0.08486302156018688,
+  "fmt": "{:.3f}",
+  "text": "0.085",
+  "desc": "(b-a)/a at arrest, $\\Cmw=0.05$",
+  "unit": "",
+  "source": "code/arrest.py",
+  "recorded_at": 1796304544.524477
+ },
+ "GapCmwZero": {
+  "value": 0.1476937740783315,
+  "fmt": "{:.3f}",
+  "text": "0.148",
+  "desc": "(b-a)/a at arrest, $\\Cmw=0$",
+  "unit": "",
+  "source": "code/arrest.py",
+  "recorded_at": 1796304544.5437288
+ },
+ "GapCtSmall": {
+  "value": 0.2716371227031986,
+  "fmt": "{:.3f}",
+  "text": "0.272",
+  "desc": "(b-a)/a at arrest, $\\Cts=0.02$",
+  "unit": "",
+  "source": "code/arrest.py",
+  "recorded_at": 1796304544.5588288
+ },
+ "GapCtTenth": {
+  "value": 0.11945220787485633,
+  "fmt": "{:.3f}",
+  "text": "0.119",
+  "desc": "(b-a)/a at arrest, $\\Cts=0.1$",
+  "unit": "",
+  "source": "code/arrest.py",
+  "recorded_at": 1796304544.5301597
+ },
+ "GapCtZero": {
+  "value": 0.34102038186243,
+  "fmt": "{:.3f}",
+  "text": "0.341",
+  "desc": "(b-a)/a at arrest, $\\Cts=0$",
+  "unit": "",
+  "source": "code/arrest.py",
+  "recorded_at": 1796304544.562967
+ },
+ "GapDTen": {
+  "value": 0.045422536906794875,
+  "fmt": "{:.3f}",
+  "text": "0.045",
+  "desc": "(b-a)/a at arrest, $d/a=10$",
+  "unit": "",
+  "source": "code/arrest.py",
+  "recorded_at": 1796304544.5159712
+ },
+ "GapDTenKcSmall": {
+  "value": 0.061327207703869124,
+  "fmt": "{:.3f}",
+  "text": "0.061",
+  "desc": "(b-a)/a at arrest, $d/a=10$, $\\kc=0.01$",
+  "unit": "",
+  "source": "code/arrest.py",
+  "recorded_at": 1796304544.5203078
+ },
+ "GapKsHundred": {
+  "value": 0.14331755128258816,
+  "fmt": "{:.3f}",
+  "text": "0.143",
+  "desc": "(b-a)/a at arrest, $\\ks=100$",
+  "unit": "",
+  "source": "code/arrest.py",
+  "recorded_at": 1796304544.538817
+ },
+ "GapKsHundredCtSmall": {
+  "value": 1.0595241054098778,
+  "fmt": "{:.3f}",
+  "text": "1.060",
+  "desc": "(b-a)/a at arrest, $\\ks=100$, $\\Cts=0.02$",
+  "unit": "",
+  "source": "code/arrest.py",
+  "recorded_at": 1796304544.565498
+ },
+ "GapMfpCmwHalf": {
+  "value": 0.925006935006037,
+  "fmt": "{:.2f}",
+  "text": "0.93",
+  "desc": "gap/l at arrest, $\\Cmw=0.05$",
+  "unit": "",
+  "source": "code/arrest.py",
+  "recorded_at": 1796304544.5256734
+ },
+ "GapMfpCmwZero": {
+  "value": 1.6098621374538136,
+  "fmt": "{:.2f}",
+  "text": "1.61",
+  "desc": "gap/l at arrest, $\\Cmw=0$",
+  "unit": "",
+  "source": "code/arrest.py",
+  "recorded_at": 1796304544.5450416
+ },
+ "GapMfpCtSmall": {
+  "value": 29.60844637464865,
+  "fmt": "{:.0f}",
+  "text": "30",
+  "desc": "gap/l at arrest, $\\Cts=0.02$",
+  "unit": "",
+  "source": "code/arrest.py",
+  "recorded_at": 1796304544.560389
+ },
+ "GapMfpCtTenth": {
+  "value": 2.604058131671868,
+  "fmt": "{:.2f}",
+  "text": "2.60",
+  "desc": "gap/l at arrest, $\\Cts=0.1$",
+  "unit": "",
+  "source": "code/arrest.py",
+  "recorded_at": 1796304544.531494
+ },
+ "GapMfpDTen": {
+  "value": 0.49510565228406417,
+  "fmt": "{:.2f}",
+  "text": "0.50",
+  "desc": "gap/l at arrest, $d/a=10$",
+  "unit": "",
+  "source": "code/arrest.py",
+  "recorded_at": 1796304544.5173023
+ },
+ "GapMfpDTenKcSmall": {
+  "value": 0.6684665639721734,
+  "fmt": "{:.2f}",
+  "text": "0.67",
+  "desc": "gap/l at arrest, $d/a=10$, $\\kc=0.01$",
+  "unit": "",
+  "source": "code/arrest.py",
+  "recorded_at": 1796304544.5215812
+ },
+ "GapMfpKsHundred": {
+  "value": 1.562161308980211,
+  "fmt": "{:.2f}",
+  "text": "1.56",
+  "desc": "gap/l at arrest, $\\ks=100$",
+  "unit": "",
+  "source": "code/arrest.py",
+  "recorded_at": 1796304544.5400536
+ },
+ "GapMfpKsHundredCtSmall": {
+  "value": 115.4881274896767,
+  "fmt": "{:.0f}",
+  "text": "115",
+  "desc": "gap/l at arrest, $\\ks=100$, $\\Cts=0.02$",
+  "unit": "",
+  "source": "code/arrest.py",
+  "recorded_at": 1796304544.5667398
+ },
+ "GapMfpRef": {
+  "value": 0.47306195117037025,
+  "fmt": "{:.2f}",
+  "text": "0.47",
+  "desc": "gap/l at arrest, Reference case",
+  "unit": "",
+  "source": "code/arrest.py",
+  "recorded_at": 1796304544.513221
+ },
+ "GapMfpSigmaOneHalf": {
+  "value": 1.3004208852659194,
+  "fmt": "{:.2f}",
+  "text": "1.30",
+  "desc": "gap/l at arrest, $\\sigma=1.5$",
+  "unit": "",
+  "source": "code/arrest.py",
+  "recorded_at": 1796304544.5358264
+ },
+ "GapMfpSigmaTwo": {
+  "value": 2.1417910348915847,
+  "fmt": "{:.2f}",
+  "text": "2.14",
+  "desc": "gap/l at arrest, $\\sigma=2$",
+  "unit": "",
+  "source": "code/arrest.py",
+  "recorded_at": 1796304544.5543134
+ },
+ "GapRef": {
+  "value": 0.043400179006455986,
+  "fmt": "{:.3f}",
+  "text": "0.043",
+  "desc": "(b-a)/a at arrest, Reference case",
+  "unit": "",
+  "source": "code/arrest.py",
+  "recorded_at": 1796304544.5112169
+ },
+ "GapSigmaOneHalf": {
+  "value": 0.11930466837302012,
+  "fmt": "{:.3f}",
+  "text": "0.119",
+  "desc": "(b-a)/a at arrest, $\\sigma=1.5$",
+  "unit": "",
+  "source": "code/arrest.py",
+  "recorded_at": 1796304544.5338302
+ },
+ "GapSigmaTwo": {
+  "value": 0.1964945903570261,
+  "fmt": "{:.3f}",
+  "text": "0.196",
+  "desc": "(b-a)/a at arrest, $\\sigma=2$",
+  "unit": "",
+  "source": "code/arrest.py",
+  "recorded_at": 1796304544.551215
+ },
+ "KcHiKsTenth": {
+  "value": 0.6183302572389634,
+  "fmt": "{:.3f}",
+  "text": "0.618",
+  "desc": "",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7647393
  },
  "KcInfDiff": {
   "value": 3.358224535121579e-07,
@@ -33,43 +897,979 @@
   "desc": "|U/U0(kc=1e6) - U/U0(uncoated)|, a/b = 0.5, 0.9, 0.99",
   "unit": "",
   "source": "code/checks.py",
-  "recorded_at": 1796299830.9039733
+  "recorded_at": 1796304671.2936504
+ },
+ "KcLoKsTenth": {
+  "value": 0.9690094899198488,
+  "fmt": "{:.3f}",
+  "text": "0.969",
+  "desc": "",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7637079
+ },
+ "KcRootNineFive": {
+  "value": 0.04953466294829642,
+  "fmt": "{:.3f}",
+  "text": "0.050",
+  "desc": "kc where U=0, a/b=0.95",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7657735
+ },
+ "KcRootNineNine": {
+  "value": 0.4075047748076173,
+  "fmt": "{:.2f}",
+  "text": "0.41",
+  "desc": "kc where U=0, a/b=0.99",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7668402
+ },
+ "KpCoatHundred": {
+  "value": -0.0769517663140295,
+  "fmt": "{:.3f}",
+  "text": "\\ensuremath{-0.077}",
+  "desc": "fig2b a/b=0.9 ks=100.0",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.703728
+ },
+ "KpCoatOne": {
+  "value": 0.6662116253916194,
+  "fmt": "{:.3f}",
+  "text": "0.666",
+  "desc": "fig2b a/b=0.9 ks=1.0",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.698217
+ },
+ "KpCoatTen": {
+  "value": 0.16614775114313826,
+  "fmt": "{:.3f}",
+  "text": "0.166",
+  "desc": "fig2b a/b=0.9 ks=10.0",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7013967
+ },
+ "KpCoatTenth": {
+  "value": 0.9108646011212992,
+  "fmt": "{:.3f}",
+  "text": "0.911",
+  "desc": "fig2b a/b=0.9 ks=0.1",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.695855
+ },
+ "KpRootNine": {
+  "value": 30.848193082802574,
+  "fmt": "{:.0f}",
+  "text": "31",
+  "desc": "ks where U=0, coated, a/b=0.9",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7050457
+ },
+ "KpRootNineFive": {
+  "value": 11.343078685600563,
+  "fmt": "{:.1f}",
+  "text": "11.3",
+  "desc": "ks where U=0, coated, a/b=0.95",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7062378
+ },
+ "KpRootNineNine": {
+  "value": 6.222713845487139,
+  "fmt": "{:.1f}",
+  "text": "6.2",
+  "desc": "ks where U=0, coated, a/b=0.99",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7079475
+ },
+ "KpUncHundred": {
+  "value": 0.49932840720784105,
+  "fmt": "{:.3f}",
+  "text": "0.499",
+  "desc": "fig2a a/b=0.9 ks=100.0",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7025967
+ },
+ "KpUncOne": {
+  "value": 0.6257289719265262,
+  "fmt": "{:.3f}",
+  "text": "0.626",
+  "desc": "fig2a a/b=0.9 ks=1.0",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.6970394
+ },
+ "KpUncTen": {
+  "value": 0.5583658742418715,
+  "fmt": "{:.3f}",
+  "text": "0.558",
+  "desc": "fig2a a/b=0.9 ks=10.0",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7002172
+ },
+ "KpUncTenth": {
+  "value": 0.6166803280421433,
+  "fmt": "{:.3f}",
+  "text": "0.617",
+  "desc": "fig2a a/b=0.9 ks=0.1",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.6928146
+ },
+ "KsCross": {
+  "value": 1.2499999999991862,
+  "fmt": "{:.3f}",
+  "text": "1.250",
+  "desc": "ks where coated = uncoated, a/b=0.9 (computed)",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.6897066
+ },
+ "KsNeutral": {
+  "value": 1.25,
+  "fmt": "{:.3f}",
+  "text": "1.250",
+  "desc": "1/(1-Ct*), reference Ct*",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.6915123
+ },
+ "MapMaxTen": {
+  "value": 49.16475941559772,
+  "fmt": "{:.0f}",
+  "text": "49",
+  "desc": "largest |dU| %, ks=10.0",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7690022
+ },
+ "MapMaxTenth": {
+  "value": 31.23728295963526,
+  "fmt": "{:.0f}",
+  "text": "31",
+  "desc": "largest |dU| %, ks=0.1",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7678416
+ },
+ "MapThinA": {
+  "value": -26.481250043707348,
+  "fmt": "{:.1f}",
+  "text": "\\ensuremath{-26.5}",
+  "desc": "d/kc=1, kc=0.01",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7700574
+ },
+ "MapThinB": {
+  "value": -26.47102746012235,
+  "fmt": "{:.1f}",
+  "text": "\\ensuremath{-26.5}",
+  "desc": "d/kc=1, kc=0.03162277660168379",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7712276
+ },
+ "MapThinC": {
+  "value": -26.369951706520073,
+  "fmt": "{:.1f}",
+  "text": "\\ensuremath{-26.4}",
+  "desc": "d/kc=1, kc=0.1",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7723055
  },
  "QuadDiff": {
-  "value": 3.093081346605686e-13,
+  "value": 3.6637359812630166e-13,
   "fmt": "{:.0e}",
-  "text": "\\ensuremath{3\\times10^{-13}}",
+  "text": "\\ensuremath{4\\times10^{-13}}",
   "desc": "max change of U/U0 at a/b=0.99, subintervals halved and 24 nodes",
   "unit": "",
   "source": "code/checks.py",
-  "recorded_at": 1796299828.480209
+  "recorded_at": 1796304670.6016076
+ },
+ "RangeCmwCoat": {
+  "value": 0.431520547,
+  "fmt": "{:.3f}",
+  "text": "0.432",
+  "desc": "range of U/U0 at a/b=0.9 over Cmw, Coat",
+  "unit": "",
+  "source": "code/ranges.py",
+  "recorded_at": 1796304544.9940143
+ },
+ "RangeCmwCoatHi": {
+  "value": 0.3239161417,
+  "fmt": "{:.3f}",
+  "text": "0.324",
+  "desc": "max U/U0 at a/b=0.9 over Cmw, Coat",
+  "unit": "",
+  "source": "code/ranges.py",
+  "recorded_at": 1796304544.996464
+ },
+ "RangeCmwCoatLo": {
+  "value": -0.1076044053,
+  "fmt": "{:.3f}",
+  "text": "\\ensuremath{-0.108}",
+  "desc": "min U/U0 at a/b=0.9 over Cmw, Coat",
+  "unit": "",
+  "source": "code/ranges.py",
+  "recorded_at": 1796304544.9952722
+ },
+ "RangeCmwUnc": {
+  "value": 0.2925721171,
+  "fmt": "{:.3f}",
+  "text": "0.293",
+  "desc": "range of U/U0 at a/b=0.9 over Cmw, Unc",
+  "unit": "",
+  "source": "code/ranges.py",
+  "recorded_at": 1796304544.9876988
+ },
+ "RangeCmwUncHi": {
+  "value": 0.6603199832,
+  "fmt": "{:.3f}",
+  "text": "0.660",
+  "desc": "max U/U0 at a/b=0.9 over Cmw, Unc",
+  "unit": "",
+  "source": "code/ranges.py",
+  "recorded_at": 1796304544.9907424
+ },
+ "RangeCmwUncLo": {
+  "value": 0.3677478661,
+  "fmt": "{:.3f}",
+  "text": "0.368",
+  "desc": "min U/U0 at a/b=0.9 over Cmw, Unc",
+  "unit": "",
+  "source": "code/ranges.py",
+  "recorded_at": 1796304544.9894354
+ },
+ "RangeCtCoat": {
+  "value": 0.8483616063999999,
+  "fmt": "{:.3f}",
+  "text": "0.848",
+  "desc": "range of U/U0 at a/b=0.9 over Ct, Coat",
+  "unit": "",
+  "source": "code/ranges.py",
+  "recorded_at": 1796304544.9674351
+ },
+ "RangeCtCoatHi": {
+  "value": 0.4267634399,
+  "fmt": "{:.3f}",
+  "text": "0.427",
+  "desc": "max U/U0 at a/b=0.9 over Ct, Coat",
+  "unit": "",
+  "source": "code/ranges.py",
+  "recorded_at": 1796304544.9703166
+ },
+ "RangeCtCoatLo": {
+  "value": -0.4215981665,
+  "fmt": "{:.3f}",
+  "text": "\\ensuremath{-0.422}",
+  "desc": "min U/U0 at a/b=0.9 over Ct, Coat",
+  "unit": "",
+  "source": "code/ranges.py",
+  "recorded_at": 1796304544.968975
+ },
+ "RangeCtUnc": {
+  "value": 0.29246430009999996,
+  "fmt": "{:.3f}",
+  "text": "0.292",
+  "desc": "range of U/U0 at a/b=0.9 over Ct, Unc",
+  "unit": "",
+  "source": "code/ranges.py",
+  "recorded_at": 1796304544.9628193
+ },
+ "RangeCtUncHi": {
+  "value": 0.5956570468,
+  "fmt": "{:.3f}",
+  "text": "0.596",
+  "desc": "max U/U0 at a/b=0.9 over Ct, Unc",
+  "unit": "",
+  "source": "code/ranges.py",
+  "recorded_at": 1796304544.9655578
+ },
+ "RangeCtUncLo": {
+  "value": 0.3031927467,
+  "fmt": "{:.3f}",
+  "text": "0.303",
+  "desc": "min U/U0 at a/b=0.9 over Ct, Unc",
+  "unit": "",
+  "source": "code/ranges.py",
+  "recorded_at": 1796304544.9642947
+ },
+ "RangeCtwCoat": {
+  "value": 0.004551234900000006,
+  "fmt": "{:.3f}",
+  "text": "0.005",
+  "desc": "range of U/U0 at a/b=0.9 over Ctw, Coat",
+  "unit": "",
+  "source": "code/ranges.py",
+  "recorded_at": 1796304545.0050123
+ },
+ "RangeCtwCoatHi": {
+  "value": 0.168082364,
+  "fmt": "{:.3f}",
+  "text": "0.168",
+  "desc": "max U/U0 at a/b=0.9 over Ctw, Coat",
+  "unit": "",
+  "source": "code/ranges.py",
+  "recorded_at": 1796304545.0079572
+ },
+ "RangeCtwCoatLo": {
+  "value": 0.1635311291,
+  "fmt": "{:.3f}",
+  "text": "0.164",
+  "desc": "min U/U0 at a/b=0.9 over Ctw, Coat",
+  "unit": "",
+  "source": "code/ranges.py",
+  "recorded_at": 1796304545.006625
+ },
+ "RangeCtwUnc": {
+  "value": 0.33885556190000005,
+  "fmt": "{:.3f}",
+  "text": "0.339",
+  "desc": "range of U/U0 at a/b=0.9 over Ctw, Unc",
+  "unit": "",
+  "source": "code/ranges.py",
+  "recorded_at": 1796304545.0014844
+ },
+ "RangeCtwUncHi": {
+  "value": 0.7626727368,
+  "fmt": "{:.3f}",
+  "text": "0.763",
+  "desc": "max U/U0 at a/b=0.9 over Ctw, Unc",
+  "unit": "",
+  "source": "code/ranges.py",
+  "recorded_at": 1796304545.0036757
+ },
+ "RangeCtwUncLo": {
+  "value": 0.4238171749,
+  "fmt": "{:.3f}",
+  "text": "0.424",
+  "desc": "min U/U0 at a/b=0.9 over Ctw, Unc",
+  "unit": "",
+  "source": "code/ranges.py",
+  "recorded_at": 1796304545.002644
+ },
+ "RangeDCoat": {
+  "value": 0.3930463413,
+  "fmt": "{:.3f}",
+  "text": "0.393",
+  "desc": "range of U/U0 at a/b=0.9 over D, Coat",
+  "unit": "",
+  "source": "code/ranges.py",
+  "recorded_at": 1796304544.9978461
+ },
+ "RangeDCoatHi": {
+  "value": 0.5518037616,
+  "fmt": "{:.3f}",
+  "text": "0.552",
+  "desc": "max U/U0 at a/b=0.9 over D, Coat",
+  "unit": "",
+  "source": "code/ranges.py",
+  "recorded_at": 1796304545.0000794
+ },
+ "RangeDCoatLo": {
+  "value": 0.1587574203,
+  "fmt": "{:.3f}",
+  "text": "0.159",
+  "desc": "min U/U0 at a/b=0.9 over D, Coat",
+  "unit": "",
+  "source": "code/ranges.py",
+  "recorded_at": 1796304544.9989686
+ },
+ "RangeKcCoat": {
+  "value": 0.435659028,
+  "fmt": "{:.3f}",
+  "text": "0.436",
+  "desc": "range of U/U0 at a/b=0.9 over Kc, Coat",
+  "unit": "",
+  "source": "code/ranges.py",
+  "recorded_at": 1796304544.9833615
+ },
+ "RangeKcCoatHi": {
+  "value": 0.5550330238,
+  "fmt": "{:.3f}",
+  "text": "0.555",
+  "desc": "max U/U0 at a/b=0.9 over Kc, Coat",
+  "unit": "",
+  "source": "code/ranges.py",
+  "recorded_at": 1796304544.9861927
+ },
+ "RangeKcCoatLo": {
+  "value": 0.1193739958,
+  "fmt": "{:.3f}",
+  "text": "0.119",
+  "desc": "min U/U0 at a/b=0.9 over Kc, Coat",
+  "unit": "",
+  "source": "code/ranges.py",
+  "recorded_at": 1796304544.9846396
+ },
+ "RangeSigmaCoat": {
+  "value": 0.7421768207,
+  "fmt": "{:.3f}",
+  "text": "0.742",
+  "desc": "range of U/U0 at a/b=0.9 over Sigma, Coat",
+  "unit": "",
+  "source": "code/ranges.py",
+  "recorded_at": 1796304544.977483
+ },
+ "RangeSigmaCoatHi": {
+  "value": 0.5372361615,
+  "fmt": "{:.3f}",
+  "text": "0.537",
+  "desc": "max U/U0 at a/b=0.9 over Sigma, Coat",
+  "unit": "",
+  "source": "code/ranges.py",
+  "recorded_at": 1796304544.979865
+ },
+ "RangeSigmaCoatLo": {
+  "value": -0.2049406592,
+  "fmt": "{:.3f}",
+  "text": "\\ensuremath{-0.205}",
+  "desc": "min U/U0 at a/b=0.9 over Sigma, Coat",
+  "unit": "",
+  "source": "code/ranges.py",
+  "recorded_at": 1796304544.9786756
+ },
+ "RangeSigmaUnc": {
+  "value": 0.2599261315,
+  "fmt": "{:.3f}",
+  "text": "0.260",
+  "desc": "range of U/U0 at a/b=0.9 over Sigma, Unc",
+  "unit": "",
+  "source": "code/ranges.py",
+  "recorded_at": 1796304544.9718153
+ },
+ "RangeSigmaUncHi": {
+  "value": 0.68832894,
+  "fmt": "{:.3f}",
+  "text": "0.688",
+  "desc": "max U/U0 at a/b=0.9 over Sigma, Unc",
+  "unit": "",
+  "source": "code/ranges.py",
+  "recorded_at": 1796304544.975939
+ },
+ "RangeSigmaUncLo": {
+  "value": 0.4284028085,
+  "fmt": "{:.3f}",
+  "text": "0.428",
+  "desc": "min U/U0 at a/b=0.9 over Sigma, Unc",
+  "unit": "",
+  "source": "code/ranges.py",
+  "recorded_at": 1796304544.974756
+ },
+ "RangeksCoat": {
+  "value": 1.0671291868000001,
+  "fmt": "{:.3f}",
+  "text": "1.067",
+  "desc": "range of U/U0 at a/b=0.9 over ks, Coat",
+  "unit": "",
+  "source": "code/ranges.py",
+  "recorded_at": 1796304544.9565685
+ },
+ "RangeksCoatHi": {
+  "value": 0.9547378411,
+  "fmt": "{:.3f}",
+  "text": "0.955",
+  "desc": "max U/U0 at a/b=0.9 over ks, Coat",
+  "unit": "",
+  "source": "code/ranges.py",
+  "recorded_at": 1796304544.9612288
+ },
+ "RangeksCoatLo": {
+  "value": -0.1123913457,
+  "fmt": "{:.3f}",
+  "text": "\\ensuremath{-0.112}",
+  "desc": "min U/U0 at a/b=0.9 over ks, Coat",
+  "unit": "",
+  "source": "code/ranges.py",
+  "recorded_at": 1796304544.9597256
+ },
+ "RangeksUnc": {
+  "value": 0.13609804750000004,
+  "fmt": "{:.3f}",
+  "text": "0.136",
+  "desc": "range of U/U0 at a/b=0.9 over ks, Unc",
+  "unit": "",
+  "source": "code/ranges.py",
+  "recorded_at": 1796304544.951456
+ },
+ "RangeksUncHi": {
+  "value": 0.6260857557,
+  "fmt": "{:.3f}",
+  "text": "0.626",
+  "desc": "max U/U0 at a/b=0.9 over ks, Unc",
+  "unit": "",
+  "source": "code/ranges.py",
+  "recorded_at": 1796304544.9548707
+ },
+ "RangeksUncLo": {
+  "value": 0.4899877082,
+  "fmt": "{:.3f}",
+  "text": "0.490",
+  "desc": "min U/U0 at a/b=0.9 over ks, Unc",
+  "unit": "",
+  "source": "code/ranges.py",
+  "recorded_at": 1796304544.953225
+ },
+ "SepCoatCreepTen": {
+  "value": 0.16614775114313826,
+  "fmt": "{:.3f}",
+  "text": "0.166",
+  "desc": "",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.8158064
+ },
+ "SepCoatCreepTenth": {
+  "value": 0.9108646011212992,
+  "fmt": "{:.3f}",
+  "text": "0.911",
+  "desc": "",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.8282697
+ },
+ "SepCoatNoCreepTen": {
+  "value": 0.5372361614957308,
+  "fmt": "{:.3f}",
+  "text": "0.537",
+  "desc": "",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.8146853
+ },
+ "SepCoatNoCreepTenth": {
+  "value": 0.7218058729743703,
+  "fmt": "{:.3f}",
+  "text": "0.722",
+  "desc": "",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.8271892
+ },
+ "SepCreepCoatTen": {
+  "value": 0.37108841035259255,
+  "fmt": "{:.3f}",
+  "text": "0.371",
+  "desc": "creep effect, coated",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.819197
+ },
+ "SepCreepCoatTenth": {
+  "value": 0.18905872814692892,
+  "fmt": "{:.3f}",
+  "text": "0.189",
+  "desc": "creep effect, coated",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.8316288
+ },
+ "SepCreepShare": {
+  "value": 61.47735926000097,
+  "fmt": "{:.0f}",
+  "text": "61",
+  "desc": "% of the total from the extra creep",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.8227124
+ },
+ "SepCreepUncTen": {
+  "value": 0.1299630657323515,
+  "fmt": "{:.3f}",
+  "text": "0.130",
+  "desc": "creep effect, uncoated",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.8180299
+ },
+ "SepCreepUncTenth": {
+  "value": 0.041447515716408034,
+  "fmt": "{:.3f}",
+  "text": "0.041",
+  "desc": "creep effect, uncoated",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.8305433
+ },
+ "SepFactorNine": {
+  "value": 1.4770450097105279,
+  "fmt": "{:.2f}",
+  "text": "1.48",
+  "desc": "coated/uncoated, ks=0.1, a/b=0.9",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.8342645
+ },
+ "SepFactorNineNine": {
+  "value": 2.198062126105582,
+  "fmt": "{:.2f}",
+  "text": "2.20",
+  "desc": "a/b=0.99",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.8355505
+ },
+ "SepThermalPct": {
+  "value": 21.950664820826848,
+  "fmt": "{:.0f}",
+  "text": "22",
+  "desc": "% reduction without creep",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.8215244
+ },
+ "SepThermalShare": {
+  "value": 38.52264073999903,
+  "fmt": "{:.0f}",
+  "text": "39",
+  "desc": "% of the total from the thermal effect",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.8238418
+ },
+ "SepThermalTen": {
+  "value": 0.15109277847849212,
+  "fmt": "{:.3f}",
+  "text": "0.151",
+  "desc": "coating effect without creep",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.8169067
+ },
+ "SepThermalTenth": {
+  "value": 0.14657306064863496,
+  "fmt": "{:.3f}",
+  "text": "0.147",
+  "desc": "coating effect without creep",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.829375
+ },
+ "SepTotalTen": {
+  "value": 0.39221812309873316,
+  "fmt": "{:.3f}",
+  "text": "0.392",
+  "desc": "total coating effect",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.82033
+ },
+ "SepTotalTenth": {
+  "value": 0.29418427307915584,
+  "fmt": "{:.3f}",
+  "text": "0.294",
+  "desc": "total coating effect",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.833036
+ },
+ "SepUncCreepTen": {
+  "value": 0.5583658742418715,
+  "fmt": "{:.3f}",
+  "text": "0.558",
+  "desc": "",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.8135104
+ },
+ "SepUncCreepTenth": {
+  "value": 0.6166803280421433,
+  "fmt": "{:.3f}",
+  "text": "0.617",
+  "desc": "",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.826021
+ },
+ "SepUncNoCreepTen": {
+  "value": 0.688328939974223,
+  "fmt": "{:.3f}",
+  "text": "0.688",
+  "desc": "",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.8124268
+ },
+ "SepUncNoCreepTenth": {
+  "value": 0.5752328123257353,
+  "fmt": "{:.3f}",
+  "text": "0.575",
+  "desc": "",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.8249168
+ },
+ "SigCoatTwo": {
+  "value": -0.20494065920945442,
+  "fmt": "{:.3f}",
+  "text": "\\ensuremath{-0.205}",
+  "desc": "",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7769275
+ },
+ "SigCoatTwoFive": {
+  "value": 0.7599198314175379,
+  "fmt": "{:.3f}",
+  "text": "0.760",
+  "desc": "",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7835484
+ },
+ "SigCoatZero": {
+  "value": 0.5372361614957308,
+  "fmt": "{:.3f}",
+  "text": "0.537",
+  "desc": "",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.775639
+ },
+ "SigCoatZeroFive": {
+  "value": 0.9355779731402777,
+  "fmt": "{:.3f}",
+  "text": "0.936",
+  "desc": "",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.782466
+ },
+ "SigRootNine": {
+  "value": 1.447730908613588,
+  "fmt": "{:.2f}",
+  "text": "1.45",
+  "desc": "sigma where U=0 (linear), a/b=0.9",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7846148
+ },
+ "SigRootNineFive": {
+  "value": 1.0649858780559696,
+  "fmt": "{:.2f}",
+  "text": "1.06",
+  "desc": "sigma where U=0 (linear), a/b=0.95",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.785695
+ },
+ "SigRootNineNine": {
+  "value": 0.7230039787327079,
+  "fmt": "{:.2f}",
+  "text": "0.72",
+  "desc": "sigma where U=0 (linear), a/b=0.99",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7868001
+ },
+ "SigUncTwo": {
+  "value": 0.42840280850952095,
+  "fmt": "{:.3f}",
+  "text": "0.428",
+  "desc": "",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7745626
+ },
+ "SigUncTwoFive": {
+  "value": 0.9239918234939493,
+  "fmt": "{:.3f}",
+  "text": "0.924",
+  "desc": "",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7802546
+ },
+ "SigUncTwoNineNine": {
+  "value": 0.12119916524763548,
+  "fmt": "{:.3f}",
+  "text": "0.121",
+  "desc": "",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.77802
+ },
+ "SigUncZero": {
+  "value": 0.688328939974223,
+  "fmt": "{:.3f}",
+  "text": "0.688",
+  "desc": "",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7734146
+ },
+ "SigUncZeroFive": {
+  "value": 0.9566146471550654,
+  "fmt": "{:.3f}",
+  "text": "0.957",
+  "desc": "",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7791774
+ },
+ "SigUncZeroNineNine": {
+  "value": 0.3955823634751824,
+  "fmt": "{:.3f}",
+  "text": "0.396",
+  "desc": "",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7813625
  },
  "StagCoat": {
   "value": 0.168130027958322,
-  "fmt": "{:.2f}",
-  "text": "0.17",
+  "fmt": "{:.3f}",
+  "text": "0.168",
   "desc": "stagnation point above coating on axis, coated_ks10",
   "unit": "",
   "source": "code/fields.py",
-  "recorded_at": 1796299595.1708236
+  "recorded_at": 1796304661.047212
  },
  "StagKsHundred": {
   "value": 0.25242157023582323,
-  "fmt": "{:.2f}",
-  "text": "0.25",
+  "fmt": "{:.3f}",
+  "text": "0.252",
   "desc": "stagnation point above coating on axis, coated_ks100",
   "unit": "",
   "source": "code/fields.py",
-  "recorded_at": 1796299595.174935
+  "recorded_at": 1796304661.0486
+ },
+ "StagUnc": {
+  "value": 0.022032082672158948,
+  "fmt": "{:.3f}",
+  "text": "0.022",
+  "desc": "stagnation point above coating on axis, uncoated_ks10",
+  "unit": "",
+  "source": "code/fields.py",
+  "recorded_at": 1796304661.0450947
+ },
+ "ThickCreepIso": {
+  "value": 0.5583658742418715,
+  "fmt": "{:.3f}",
+  "text": "0.558",
+  "desc": "fig8 sigma=1.0",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.757371
+ },
+ "ThickCreepKcHundredth": {
+  "value": 0.118450382314051,
+  "fmt": "{:.3f}",
+  "text": "0.118",
+  "desc": "fig8 sigma=1.0",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7616112
+ },
+ "ThickCreepKcOne": {
+  "value": 0.3487746113454088,
+  "fmt": "{:.3f}",
+  "text": "0.349",
+  "desc": "fig8 sigma=1.0",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7595313
+ },
+ "ThickCreepKcTen": {
+  "value": 0.5217355236811401,
+  "fmt": "{:.3f}",
+  "text": "0.522",
+  "desc": "fig8 sigma=1.0",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7584543
+ },
+ "ThickCreepKcTenth": {
+  "value": 0.1587574203300859,
+  "fmt": "{:.3f}",
+  "text": "0.159",
+  "desc": "fig8 sigma=1.0",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7606025
+ },
+ "ThickCreepPct": {
+  "value": -78.78624253767683,
+  "fmt": "{:.0f}",
+  "text": "\\ensuremath{-79}",
+  "desc": "percent change iso -> kc=0.01",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7627032
+ },
+ "ThickNoCreepIso": {
+  "value": 0.688328939974223,
+  "fmt": "{:.3f}",
+  "text": "0.688",
+  "desc": "fig8 sigma=0.0",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7509353
+ },
+ "ThickNoCreepKcHundredth": {
+  "value": 0.5178977288587197,
+  "fmt": "{:.3f}",
+  "text": "0.518",
+  "desc": "fig8 sigma=0.0",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7552278
+ },
+ "ThickNoCreepKcOne": {
+  "value": 0.6066094918856657,
+  "fmt": "{:.3f}",
+  "text": "0.607",
+  "desc": "fig8 sigma=0.0",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7530432
+ },
+ "ThickNoCreepKcTen": {
+  "value": 0.6739843722099235,
+  "fmt": "{:.3f}",
+  "text": "0.674",
+  "desc": "fig8 sigma=0.0",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7520077
+ },
+ "ThickNoCreepKcTenth": {
+  "value": 0.5333330447170528,
+  "fmt": "{:.3f}",
+  "text": "0.533",
+  "desc": "fig8 sigma=0.0",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.7540758
+ },
+ "ThickNoCreepPct": {
+  "value": -24.76014027855428,
+  "fmt": "{:.0f}",
+  "text": "\\ensuremath{-25}",
+  "desc": "percent change iso -> kc=0.01",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796304642.756281
  },
  "ThinDiff": {
-  "value": 1.2760807166500854e-07,
+  "value": 1.2760807371892113e-07,
   "fmt": "{:.1e}",
   "text": "\\ensuremath{1.3\\times10^{-7}}",
   "desc": "thin coating vs added jump, a/b = 0.8 and 0.95",
   "unit": "",
   "source": "code/checks.py",
-  "recorded_at": 1796299832.0316656
+  "recorded_at": 1796304671.5745685
  },
  "TwAxisKsHundred": {
   "value": -0.9775933698546551,
@@ -78,7 +1878,7 @@
   "desc": "gas T on coating, axis, coated_ks100",
   "unit": "",
   "source": "code/fields.py",
-  "recorded_at": 1796299595.158666
+  "recorded_at": 1796304661.0422816
  },
  "TwAxisKsTenth": {
   "value": -1.8117755095556352,
@@ -87,7 +1887,7 @@
   "desc": "gas T on coating, axis, coated_ks0.1",
   "unit": "",
   "source": "code/fields.py",
-  "recorded_at": 1796299595.1506848
+  "recorded_at": 1796304661.0396533
  },
  "TwCoatAxis": {
   "value": -1.070465647386532,
@@ -96,7 +1896,7 @@
   "desc": "gas T on coating surface, axis, ks=10, a/b=0.7",
   "unit": "",
   "source": "code/fields.py",
-  "recorded_at": 1796299595.1368058
+  "recorded_at": 1796304661.029048
  },
  "TwCoatFar": {
   "value": -1.394668197266722,
@@ -105,7 +1905,7 @@
   "desc": "gas T on coating surface, rho=2.5a, ks=10",
   "unit": "",
   "source": "code/fields.py",
-  "recorded_at": 1796299595.139563
+  "recorded_at": 1796304661.0331247
  },
  "TwCoatVar": {
   "value": 0.32420254988019015,
@@ -114,7 +1914,7 @@
   "desc": "variation 0 -> 2.5a, coated ks=10",
   "unit": "",
   "source": "code/fields.py",
-  "recorded_at": 1796299595.1426494
+  "recorded_at": 1796304661.034496
  },
  "TwColdKsTenth": {
   "value": 0.3440575328078739,
@@ -123,7 +1923,7 @@
   "desc": "rho=2.4a minus axis, ks=0.1",
   "unit": "",
   "source": "code/fields.py",
-  "recorded_at": 1796299595.2146463
+  "recorded_at": 1796304661.057336
  },
  "TwFarKsHundred": {
   "value": -1.380571247624108,
@@ -132,7 +1932,7 @@
   "desc": "gas T on coating, rho=2.4a, coated_ks100",
   "unit": "",
   "source": "code/fields.py",
-  "recorded_at": 1796299595.1627343
+  "recorded_at": 1796304661.0436285
  },
  "TwFarKsTenth": {
   "value": -1.4677179767477613,
@@ -141,7 +1941,7 @@
   "desc": "gas T on coating, rho=2.4a, coated_ks0.1",
   "unit": "",
   "source": "code/fields.py",
-  "recorded_at": 1796299595.1547487
+  "recorded_at": 1796304661.0409853
  },
  "TwUncVar": {
   "value": 0.09063429768717834,
@@ -150,7 +1950,7 @@
   "desc": "variation 0 -> 2.5a, uncoated ks=10",
   "unit": "",
   "source": "code/fields.py",
-  "recorded_at": 1796299595.148465
+  "recorded_at": 1796304661.0375164
  },
  "TwWarmKsHundred": {
   "value": 0.40297787776945304,
@@ -159,6 +1959,33 @@
   "desc": "axis minus rho=2.4a, ks=100",
   "unit": "",
   "source": "code/fields.py",
-  "recorded_at": 1796299595.2106404
+  "recorded_at": 1796304661.05595
+ },
+ "UminKsHundredCtSmall": {
+  "value": -2.8973807288755196,
+  "fmt": "{:.2f}",
+  "text": "\\ensuremath{-2.90}",
+  "desc": "U/U0 at a/b=0.9, ks=100, Ct=0.02, coated",
+  "unit": "",
+  "source": "code/tables.py",
+  "recorded_at": 1796304566.417431
+ },
+ "UzeroKsHundredCtSmall": {
+  "value": -0.05549389567147613,
+  "fmt": "{:.3f}",
+  "text": "\\ensuremath{-0.055}",
+  "desc": "U0/Us, ks=100, Ct=0.02",
+  "unit": "",
+  "source": "code/tables.py",
+  "recorded_at": 1796304566.4189367
+ },
+ "UzeroRef": {
+  "value": -0.3125,
+  "fmt": "{:.2f}",
+  "text": "\\ensuremath{-0.31}",
+  "desc": "U0/Us reference case",
+  "unit": "",
+  "source": "code/tables.py",
+  "recorded_at": 1796304566.4202397
  }
 }

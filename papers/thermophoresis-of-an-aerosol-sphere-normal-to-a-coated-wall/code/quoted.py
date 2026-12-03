@@ -1,4 +1,8 @@
 """Every number quoted in the discussion of Figs. 2-17 (Secs. 4 and 5.1), computed directly with the solver."""
+import os
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):  # before numpy: one BLAS thread per process
+    os.environ.setdefault(_v, "1")
+
 import numpy as np
 from multiprocessing import Pool
 from scipy.optimize import brentq, minimize_scalar
@@ -82,7 +86,7 @@ def jobs():
                 r.append((f"D{dn}Ks{kn}", U(0.9, COATED, ks=k, d=d), F3, f"fig6 ks={k} d={d}"))
         sat = max(abs(U(x, COATED, ks=k, d=10.0) - U(x, COATED, ks=k, d=1.0))
                   for k in (0.1, 10.0) for x in (0.3, 0.5, 0.7, 0.8, 0.9, 0.95, 0.99))
-        r.append(("DSat", sat, F2, "max |U(d=10)-U(d=1)|"))
+        r.append(("DSat", sat, F3, "max |U(d=10)-U(d=1)|"))
         return r
 
     def g_fig07():
@@ -102,7 +106,7 @@ def jobs():
 
     def g_fig09():
         return [("KcLoKsTenth", U(0.9, COATED, ks=0.1, kc=0.01), F3, ""), ("KcHiKsTenth", U(0.9, COATED, ks=0.1, kc=100.0), F3, ""),
-                ("KcRootNineFive", root_par(0.95, COATED, "kc", 0.01, 100, log=True), F2, "kc where U=0, a/b=0.95"),
+                ("KcRootNineFive", root_par(0.95, COATED, "kc", 0.01, 100, log=True), F3, "kc where U=0, a/b=0.95"),
                 ("KcRootNineNine", root_par(0.99, COATED, "kc", 0.01, 100, log=True), F2, "kc where U=0, a/b=0.99")]
 
     def g_fig10():
@@ -197,4 +201,4 @@ if __name__ == "__main__":
             vals[name] = rec(name, v, fmt, desc)
             print(f"{name:24s} {fmt.format(v)}")
     rec("CreepRatio", vals["SepCreepCoatTen"] / vals["SepCreepUncTen"], "{:.1f}", "creep effect coated/uncoated, ks=10")
-    rec("CmwUncRootGap", 1 / vals["CmwUncRoot"] - 1, "{:.2f}", "gap (b-a)/a at the uncoated no-slip sign change")
+    rec("CmwUncRootGap", 1 / vals["CmwUncRoot"] - 1, "{:.3f}", "gap (b-a)/a at the uncoated no-slip sign change")
