@@ -32,3 +32,14 @@ Tables 3-8 and with each other (e.g. 0.392 = 0.151 + 0.241, 60/40 split; 134 = 3
 ## To confirm with the authors (not changed)
 - Sec. 3.3 software versions (Python 3.12, NumPy 2.5, SciPy 1.18) and the Mathematica cross-check.
 - Mean free path of air at 25 C quoted as 67 nm (68 nm is the more common value at 25 C, 66 nm at 20 C).
+
+## Applied in the LaTeX rebuild (2026-12-03)
+- Items 1, 2, 3, 5, 6, 7, 8, 9 applied. Item 4 and the two "to confirm" items are \TODO in the text.
+- Ref. 40 author order fixed by the official record (Ganatos, Weinbaum, Pfeffer); refs 43-47 now have full pages.
+- Refs 1 (Waldmann & Schmitt 1966) and 42 (Chen & Keh 2003, J. Chin. Inst. Chem. Eng.) could not be imported by
+  `rp.py addref`; \TODO markers sit where they are cited.
+- Subsections merged at the authors' request: 2.3+2.4; 3.3+3.4+3.5; 4.2+4.3; 4.4+4.5+4.6+4.7.
+- One sentence reworded for house style: "By the linearity of the problem" now states why (equations and all
+  boundary conditions linear in the disturbance; reversing E reverses both).
+- Repository rule not met: no solver code, so no tests/pipeline/numbers macros and `rp.py build` cannot report
+  REPRODUCED; all quoted numbers are the co-author's.

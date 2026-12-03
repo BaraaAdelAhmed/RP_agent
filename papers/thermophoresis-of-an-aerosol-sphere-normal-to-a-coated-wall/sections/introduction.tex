@@ -1,0 +1,94 @@
+% The Introduction is kept in full prose, as written by the co-author (authors' request: unchanged rebuild).
+\section{Introduction}\label{sec:intro}
+
+Small particles suspended in a gas with a nonuniform temperature move toward the colder region. This motion,
+thermophoresis, has been studied for many years,\cite{derjaguin1976measurement,friedlander1977smoke}%
+\TODO{Waldmann and Schmitt (1966), chapter in C.\,N. Davies (ed.), Aerosol Science: no DOI or OpenAlex record, add to references.bib by hand and cite here as the first reference}
+and its physical explanation rests on the kinetic theory of gases: the particle receives more momentum from molecules
+arriving from its hotter side than from its colder side.\cite{chen1995axisymmetric,keh2005photophoresis,maxwell1879stresses,kennard1938kinetic}
+It is one of the main mechanisms by which particles deposit on cooled surfaces, with applications that include aerosol
+sampling, scale formation on heat exchanger surfaces and the removal of soot from combustion exhaust gas
+systems,\cite{keh2006thermophoresis} and it governs deposition in heated boundary
+layers\cite{talbot1980thermophoresis} and on cooled plates in natural convection,\cite{guha2014effect} and the rate
+of deposition on such surfaces is of practical interest.\cite{keh2005photophoresis}
+
+A prominent example is the fouling of exhaust gas recirculation (EGR) coolers in diesel engines. Particulate matter
+carried by the hot exhaust is driven to the cooled tube walls by the thermophoretic force and forms a deposit layer,
+which lowers the effectiveness of the cooler and the de-NO$_x$ efficiency of the engine.\cite{park2018parametric}
+Hoard et al.\ reported losses of 20--30\% in heat transfer efficiency caused by such
+deposits,\cite{park2018parametric,hoard2008diesel} and the fouling depends on the thermal conductivity of the cooler
+material and on the composition of the deposit.\cite{park2018parametric,lance2009direct} In laboratory tests, the
+loss of cooler effectiveness reached saturation after some hours.\cite{park2018parametric} In all these cases, once
+deposition has started the particles no longer approach a bare metal wall but a wall covered by a layer of finite
+thickness and low thermal conductivity, which may itself change the rate of further deposition.
+
+When the Knudsen number $\ell/a$ (the ratio of the mean free path of the gas molecules $\ell$ to the particle radius
+$a$) is small, thermophoresis arises from the thermal creep of the gas along the particle surface.
+Maxwell\cite{maxwell1879stresses} predicted that a tangential temperature gradient at a gas--solid surface makes a
+thin layer of gas slide toward the hot side, and Epstein\cite{epstein1929zur} used this creep to derive a
+thermophoretic velocity that is independent of particle size. As reviewed by Chen and
+Keh,\cite{chen1995axisymmetric} Epstein's result agrees fairly well with experiments when the particle-to-gas
+conductivity ratio is below about 10, but it gives velocities more than 30 times too small for particles of high
+conductivity such as NaCl, whose thermophoresis was measured by Schadt and Cadle.\cite{schadt1961thermal}
+Brock\cite{brock1962theory} added the temperature jump and the frictional slip at the particle surface, and his
+expression agrees with those measurements.\cite{chen1995axisymmetric} For complete accommodation, the coefficients
+of thermal creep, temperature jump and frictional slip are about $C_s=1.17$, $C_t=2.18$ and
+$C_m=1.14$.\cite{chen1995axisymmetric,keh2005photophoresis,talbot1980thermophoresis} The slip and jump coefficients
+have also been obtained from kinetic theory,\cite{loyalka1990slip,cercignani2000rarefied,sone2002kinetic} and the
+theory for an isolated sphere has been reassessed\cite{young2011thermophoresis,sagot2013thermophoresis} and compared
+with moment methods.\cite{dwyer1967thirteen} Further extensions have covered thermal stress
+slip,\cite{sone1972flow,li2010thermophoresis,chang2012effects} nonspherical
+particles,\cite{chang2010thermophoretic,chang2010thermophoresis} chemical reactions at the particle
+surface,\cite{hsieh2012thermophoresis} near-critical vapor\cite{wu2015thermophoresis} and the related
+photophoresis.\cite{mackowski1989photophoresis}
+
+In practice, aerosol particles move near other particles and near walls. Reed and Morrison\cite{reed1975particle}
+examined two spheres and a sphere normal to a plane wall in bipolar coordinates, but they could not obtain results for
+gaps smaller than 9\% of the particle radius. S.\,H. Chen\cite{chen1999thermophoretic} obtained asymptotic formulas for
+a sphere moving normal to a plane wall or a free surface by the method of reflections and found the boundary effect on
+thermophoresis to be weaker than on gravitational settling. Chen and Keh\cite{chen1995axisymmetric} solved both
+problems exactly in spherical bipolar coordinates,\cite{stimson1926motion} allowing the wall to have
+temperature-jump, slip and creep coefficients different from those of the particle. They found that the wall
+retardation increases steadily as the particle approaches the wall and that the wall effect on thermophoresis is much
+weaker than on sedimentation. The thermophoretic motion of a sphere has also been analyzed perpendicular to two plane
+walls (Keh and Chang\cite{keh2006thermophoresis} found that a particle with $\ks=100$ and $\Cts=0.02$ moves up to 54\%
+faster near an isothermal wall than far from it), parallel to one or two walls,\cite{keh2003thermophoresis} inside a
+spherical cavity\cite{keh1998boundary} and a microtube,\cite{li2017thermophoresis} for interacting
+particles,\cite{keh1995particle} and for cylinders near walls.\cite{wang2010boundary} Keh and
+Hsu\cite{keh2005photophoresis} analyzed the photophoresis of a sphere normal to an isothermal plane wall by Hankel
+transforms and boundary collocation. They found that the wall either enhances or reduces the temperature gradient on
+the particle surface and also increases the viscous retardation, so that a particle of high conductivity can move
+faster than far from the wall (more than seven times faster for $\ks=100$, $\Cts=0.2$ and a separation parameter of
+0.9). The same combination of Fourier--Bessel integrals and
+collocation\cite{obrien1968form,gluckman1971new,ganatos1980strong} has been applied to the slow motion of slip spheres
+near walls,\cite{chen1995slip,chang2006slow}%
+\TODO{P.\,Y. Chen and H.\,J. Keh, J. Chin. Inst. Chem. Eng. 34, 123 (2003), DOI 10.6967/jcice.200301.0123: no BibTeX served for this DOI, add to references.bib by hand and cite here}
+to electrophoresis and diffusiophoresis near walls and in
+pores,\cite{keh1988electrophoresis,keh1996electrophoresis,chen2005diffusiophoresis,chang2008diffusiophoresis,keh2008diffusiophoresis}
+and to thermocapillary droplets between walls.\cite{keh2002thermocapillary,chang2006thermocapillary}
+
+In all the plane-wall analyses above, the wall was described by a single thermal condition at its surface: it was
+isothermal, insulated, or held at the far-field temperature
+distribution,\cite{chen1995axisymmetric,keh2005photophoresis,keh2003thermophoresis} and the temperature jump, slip
+and thermal creep were applied at the surface of a bare wall,\cite{chen1995axisymmetric} or the wall was taken as both
+isothermal and without slip.\cite{keh2006thermophoresis} To our knowledge, no analysis of thermophoresis, or of any
+other phoretic motion, has treated a wall covered by a layer of finite thickness and finite thermal conductivity, which
+is the situation of a fouled or coated surface. Such a coating changes the wall boundary conditions in a basic way.
+Heat must now be conducted through the coating to the substrate, so the wall surface is neither isothermal nor
+insulated, and its temperature varies along the wall under the influence of the particle. The temperature jump and
+the thermal creep at the wall surface, which on a bare isothermal wall are driven only by the jump, are then driven by
+a surface temperature that the particle itself disturbs.
+
+In this work we formulate and solve the thermophoresis of an aerosol sphere normal to such a coated wall, with
+conduction in a coating of arbitrary thickness and conductivity on an isothermal substrate, and with temperature jump,
+frictional slip and thermal creep at the coating surface. Four results are new. First, the coating enters the
+solution through a single closed-form thermal reflection factor, which contains the isothermal and insulated walls as
+limits and shows that a thin coating acts as an added temperature jump equal to its thermal resistance. Second, the
+thermal effect of the coating on the particle and the flow driven by thermal creep along the coating are separated,
+and the second is shown to dominate. Third, the effects of all the wall conditions (coating thickness and
+conductivity, and temperature jump, frictional slip and thermal creep at the coating surface) are determined one by
+one, together with those of the particle properties, for separations up to $a/b=0.99$. Fourth, a coated cold wall is
+found to accelerate poorly conducting particles but to slow, and in some cases to stop, conducting ones, which then
+remain at a stable distance from the wall. \Cref{sec:formulation} states the problem, \cref{sec:method} gives the
+solution method with its convergence and validation, \cref{sec:results} presents and discusses the results, and
+\cref{sec:conclusions} summarizes the findings.

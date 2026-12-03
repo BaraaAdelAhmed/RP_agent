@@ -1,9 +1,20 @@
 {
-  "stage": "novelty",
-  "novelty_approved": false,
-  "structure_approved": false,
-  "working_title": "",
+  "stage": "review",
+  "novelty_approved": true,
+  "structure_approved": true,
+  "working_title": "Cold but repellent: thermal creep on a low-conductivity coating arrests the thermophoretic deposition of an aerosol sphere",
   "novelty_verdict": "Novel",
-  "approvals": [],
+  "approvals": [
+    {
+      "gate": "novelty",
+      "quote": "I approve the novelty and the title and structure; Samar corresponding, reduce the number of subsections as you can by merging them",
+      "verified_by_hook": false
+    },
+    {
+      "gate": "structure",
+      "quote": "I approve the novelty and the title and structure; Samar corresponding, reduce the number of subsections as you can by merging them",
+      "verified_by_hook": false
+    }
+  ],
   "draft1_status": ""
 }
