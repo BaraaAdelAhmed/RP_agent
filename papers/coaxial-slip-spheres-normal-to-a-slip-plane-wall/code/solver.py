@@ -72,7 +72,7 @@ def rotate(f, phi):
 # ---------------------------------------------------------------------------------------------------------------
 # Wall field of each singular solution (Eqs. XY, sigma and Appendix C)
 # ---------------------------------------------------------------------------------------------------------------
-def _gl_nodes(T, width=2.0, order=24):
+def _gl_nodes(T, width=5.0, order=24):
     x, w = np.polynomial.legendre.leggauss(order)
     edges = np.arange(0.0, T + width, width)
     t = ((edges[:-1, None] + edges[1:, None]) / 2 + (edges[1:, None] - edges[:-1, None]) / 2 * x).ravel()
@@ -227,3 +227,48 @@ def H_coeffs(a1_z0, spacing, a2_a1=1.0, ba1=INF, ba2=INF, bwa=INF, M=40, wall=Tr
     Fa, _ = solve([a1, a2], [0.0, d12], [1.0, 0.0], [l1, l2], z0, lw, M, wall=wall)
     Fb, _ = solve([a1, a2], [0.0, d12], [0.0, 1.0], [l1, l2], z0, lw, M, wall=wall)
     return Fa[0] / F0[0], Fb[0] / F0[1], Fa[1] / F0[0], Fb[1] / F0[1]
+
+
+def stream_function(a, c, x, z0, ell_w, M, rho, z, wall=True):
+    """Stokes stream function psi(rho, z) of a solution x returned by solve() (laboratory frame)."""
+    rho = np.asarray(rho, float).ravel()
+    z = np.asarray(z, float).ravel()
+    N = len(a)
+    ns = np.arange(2, M + 2)
+    psi = np.zeros_like(rho)
+    for j in range(N):
+        B = x[2 * M * j:2 * M * j + M]
+        D = x[2 * M * j + M:2 * M * (j + 1)]
+        r = np.hypot(rho, z - c[j])
+        mu = (z - c[j]) / np.where(r > 0, r, 1)
+        s2 = 1 - mu * mu
+        P, dP = legendre_table(mu, M + 1)
+        for q, n in enumerate(ns):
+            G = s2 * dP[n - 1] / (n * (n - 1))
+            psi += (B[q] * r ** (1.0 - n) + D[q] * r ** (3.0 - n)) * G
+        if not wall:
+            continue
+        h = z0 + c[j]
+        nmax = M + 1
+        T = nmax + 12 * np.sqrt(nmax) + 60
+        t, wt = _gl_nodes(T)
+        lns = np.array([-lgamma(n + 1) for n in ns])
+        sgn = np.array([(-1.0) ** n for n in ns])
+        for p in range(len(rho)):
+            w = z[p] + z0
+            L = h + w
+            k = t / L
+            sig = 2.0 / (1.0 + 2.0 * ell_w * k) if np.isfinite(ell_w) else np.zeros_like(k)
+            base = sgn[:, None] * np.exp(lns[:, None] + (ns[:, None] - 2) * np.log(k)[None, :] - t[None, :])
+            kh = k * h
+            kXB = -(k * k)[None, :] * base
+            kYB = sig[None, :] * kXB
+            kD = base * ((3 - ns[:, None]) * (ns[:, None] - 1) + (2 * ns[:, None] - 3) * kh[None, :])
+            Dp = base * ((2 * ns[:, None] - 3) * kh[None, :] - ns[:, None] * (ns[:, None] - 2))
+            kXD = -kD
+            kYD = -(kD - (1 - sig)[None, :] * Dp)
+            kX = B @ kXB + D @ kXD
+            kY = B @ kYB + D @ kYD
+            prof = (kX + kY * k * w) / k          # psi_w(k, w) (e^{-kw} included in base)
+            psi[p] += np.sum(prof * rho[p] * j1(k * rho[p]) * wt / L)
+    return psi

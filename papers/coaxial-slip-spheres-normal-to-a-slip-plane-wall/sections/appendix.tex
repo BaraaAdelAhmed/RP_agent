@@ -1,7 +1,10 @@
-\section{Fields of the singular solutions}\label{app:fields}
+\section{Fields of the singular solutions and of the wall}\label{app:fields}
 
-The collocation equations \cref{eq:collocation} need the velocity and the shear rate of each singular solution at an
-arbitrary point. For a stream function $\psi=r^mG_n(\mu)$ about a sphere centre, with $\mu=\cos\theta$ and $m=1-n$
+This appendix gives everything needed to assemble the collocation equations \cref{eq:collocation}: the velocity and
+shear rate of each singular solution in closed form, its Hankel representation, from which the wall spectral functions
+\cref{eq:XY,eq:sigma} follow, and the wall field at an arbitrary point.
+
+The collocation equations need the velocity and the shear rate of each singular solution at an arbitrary point. For a stream function $\psi=r^mG_n(\mu)$ about a sphere centre, with $\mu=\cos\theta$ and $m=1-n$
 (coefficient $B$) or $m=3-n$ (coefficient $D$), the velocity components
 $v_r=-(r^2\sin\theta)^{-1}\partial\psi/\partial\theta$ and $v_\theta=(r\sin\theta)^{-1}\partial\psi/\partial r$ are
 \begin{equation}
@@ -30,8 +33,6 @@ to which the contributions of the other spheres and of the wall are added throug
 \cref{eq:app_wallfield}. For an isolated sphere only $n=2$ remains, and \crefrange{eq:app_own_normal}{eq:app_own_tangential}
 give $D_2=-\tfrac32aUf$, so that $F=4\pi\eta D_2$ recovers \cref{eq:basset}.
 
-\section{Hankel representation and the wall conditions}\label{app:hankel}
-
 The wall conditions are imposed in transform space. For $\psi=\int_0^\infty\hat\psi(k,z)\rho J_1(k\rho)\,\dd k$, with the profile $\hat\psi(k,z)$,
 \cref{eq:stream_cyl} gives
 \begin{equation}
@@ -58,8 +59,6 @@ $\partial\hat\psi_p/\partial z=k\hat\psi_p$ and $\partial^2\hat\psi_p/\partial z
 $\partial^2\hat\psi_p/\partial z^2=2k\,\partial\hat\psi_p/\partial z-k^2\hat\psi_p$ for $r^{3-n}G_n$. Solving the two conditions for $X$ and
 $Y$ with these relations gives \cref{eq:XY} and \cref{eq:sigma}.
 
-\section{Wall field at a collocation point}\label{app:wallfield}
-
 With the wall profile $\hat\psi_w(k,w)=(X+Ykw)\e^{-kw}$ and $\Lambda=\partial\hat\psi_w/\partial w=k[(Y-X)-Ykw]\e^{-kw}$, the wall field at a point
 $(\rho,z)$ is
 \begin{equation}
@@ -79,18 +78,10 @@ $e_{r_i\theta_i}=\sin\theta_i\cos\theta_i(e_{\rho\rho}-e_{zz})+\cos2\theta_i\,e_
 linear in the particle coefficients, each integral splits into one integral per coefficient, and these integrals form
 the wall part of $\mathscr{V}$, $\mathscr{W}$ and $\mathscr{S}$ in \cref{eq:collocation}.
 
-\section{Point-force theory}\label{app:pointforce}
-
-A Stokeslet of strength $\mathcal{F}$ along the unit vector $\bm{e}_z$ at height $h$ above the wall is the $n=2$
-term $D_2rG_2$ of \cref{eq:general_solution} with $\mathcal{F}=-4\pi\eta D_2$. Its wall field on the axis, obtained from \cref{eq:XY,eq:app_wallfield}, reproduced
-\cref{eq:image} to six significant figures for $z/h$ between 1 and 2.7, for the no-slip wall and for the free surface.
-For a no-slip wall the image velocity at the Stokeslet itself is $-3\mathcal{F}/(16\pi\eta h)$, and with $\mathcal{F}=6\pi\eta afU$ this
-gives the self-correction $\tfrac98fa/h$ in \cref{eq:pf_F1}; the free surface gives $\tfrac34fa/h$. The direct
-interaction $\mathcal{F}_2/(4\pi\eta d_{12})$ and the cross-image $u^{\img}(h_1;h_2)$ complete \cref{eq:pf_F1}. The error is
-$O(\epsilon^2)$ in \cref{eq:pf_drag} because the next terms are the finite-size (Fax\'en) correction, of relative order $(a/h)^2$, and the
-second reflections, of order $\epsilon^2$.
-
 \section{Lubrication with Navier slip}\label{app:lubrication}
+
+This appendix derives the slip-lubrication results \cref{eq:lub_flux,eq:lub_reynolds,eq:lub_extensional} of
+\cref{sec:lubrication}.
 
 In the gap between sphere 1 and the wall, the radial velocity $v_\rho$ satisfies
 $\eta\,\partial^2v_\rho/\partial w^2=\dd p/\dd\rho$ for $0<w<\chi(\rho)$, where $w=z+z_0$ is the height above the wall,
@@ -126,25 +117,3 @@ $\pi\eta a_1^2U_1(1/\ell_s+1/\ell_w)\ln(L/\delta)$ from the friction, where the 
 of $\ell_s$, $\ell_w$ and $a_1$, bounds the region of plug flow. The cut-off enters only through $\ln L$, that is, in
 the $O(1)$ term. Dividing by $6\pi\eta a_1U_1$ gives \cref{eq:lub_extensional}; the friction term alone reproduces the
 logarithmic limit of \cref{eq:lub_reynolds}.
-
-\section{Numerical implementation and convergence}\label{app:numerics}
-
-The equations were solved in Python 3.12 with NumPy 2.5 and SciPy 1.18. The Legendre polynomials and their derivatives
-were computed by upward recurrence, and $G_n$ was evaluated as $(1-\mu^2)P'_{n-1}(\mu)/[n(n-1)]$, which keeps its
-relative accuracy near the poles. The columns of the collocation matrix were scaled to unit maximum before the system was
-solved by Gaussian elimination with partial pivoting. The $k$ integrals were evaluated by composite Gauss--Legendre
-quadrature with 40 nodes per panel, on geometrically graded panels between $k=0$ and $k=1/a_1$ and uniform panels up to a
-limit chosen so that $k^{M+3}e^{-k(2z_0-a_1)}$ had decayed by a factor $e^{60}$ below its maximum. The integrals start at
-$k=0$: the $n=2$ functions in \crefrange{eq:wall_profiles}{eq:XY} contain $1/k$ terms that cancel in every velocity
-and stress integrand, which tends to a finite, nonzero limit (the image of the Stokeslet). A lower cut-off therefore
-removes part of the wall correction; with a cut-off at $ka_1=10^{-3}$, the drag on a single no-slip sphere fell below the
-exact value by 0.7\% at $z_0/a_1=1.1276$.
-
-The truncation $M$ was increased, in steps of 10 below $M=100$ and of 30 above, until the relative change of
-every force $F_i$ between two successive values of $M$ was below $2\times10^{-6}$;
-the largest value needed was $M=196$, for $(a_1+a_2)/d_{12}=0.999$. The rate of convergence is governed by the smallest
-gap in the problem, the particle--particle gaps $d_{ij}-a_i-a_j$ and the wall gap $\delta=z_0-a_1$. When these gaps are
-not small, the boundary data vary smoothly on each surface and the series converge rapidly (\cref{tab:convergence},
-cases C1, C2, C4). As a gap closes, the lubrication region produces sharp angular gradients of the velocity and stress,
-higher harmonics are needed and the convergence slows (case C3), which is why the near-contact cases of
-\crefrange{tab:H_noslip}{tab:H_a05} list larger values of $M$.

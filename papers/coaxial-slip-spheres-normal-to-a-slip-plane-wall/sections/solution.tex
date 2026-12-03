@@ -33,7 +33,7 @@ decays for $z\to\infty$, the growing exponentials having been discarded. The unk
 and $Y(k)$.
 
 On the side of sphere $j$ that faces the wall ($z<c_j$), each singular solution has a Hankel representation
-(\cref{app:hankel}),
+(\cref{app:fields}),
 \begin{equation}
 r_j^{1-n}G_n(\cos\theta_j)=s_n\int_0^\infty k^{n-1}\e^{k(z-c_j)}\rho J_1(k\rho)\,\dd k,
 \label{eq:hankel_B}
@@ -54,7 +54,7 @@ with $s_n=(-1)^n/n!$. On the wall plane $z=-z_0$, where $z-c_j=-h_j$, these give
 where $\mathscr{D}'_{jn}$ is the $z$ derivative of the profile of $r_j^{3-n}G_n$. The two wall conditions
 \cref{eq:bc_wall} must hold at every $\rho$, and since the Hankel transform is invertible they must hold for every $k$
 separately. Substituting \cref{eq:general_solution} with \cref{eq:hankel_B,eq:hankel_D} into \cref{eq:bc_wall} gives two
-linear equations for $X$ and $Y$, whose solution is (\cref{app:hankel})
+linear equations for $X$ and $Y$, whose solution is (\cref{app:fields})
 \begin{equation}
 X(k)=-\sum_{j=1}^{N}\sum_{n=2}^{\infty}\left(B_{jn}\mathscr{B}_{jn}+D_{jn}\mathscr{D}_{jn}\right),\qquad
 Y(k)=-\sum_{j=1}^{N}\sum_{n=2}^{\infty}\left\{B_{jn}\sigma\mathscr{B}_{jn}
@@ -87,7 +87,7 @@ e_{r_i\theta_i}=\tfrac12\left(e_{\theta_j\theta_j}-e_{r_jr_j}\right)\sin2\varphi
 \label{eq:rotation}
 \end{equation}
 where $e_{r\theta}$ is the shear component of the rate of strain, so that $\tau_{r\theta}=2\eta e_{r\theta}$; the wall
-field at the same point is given in \cref{app:wallfield}. Substitution into \cref{eq:bc_particle} gives, at each
+field at the same point is given in \cref{app:fields}. Substitution into \cref{eq:bc_particle} gives, at each
 collocation point $\theta_m$ on sphere $i$, with $r_j$ and $\theta_j$ obtained from \cref{eq:local_coordinates},
 \begin{subequations}\label{eq:collocation}
 \begin{align}
@@ -107,9 +107,21 @@ The series were truncated after $M$ terms ($n=2,\ldots,M+1$) and \cref{eq:colloc
 each sphere, which gives $2MN$ equations for $2MN$ unknowns. The points were placed on the two quarter-circles
 $\theta_0\le\theta_m\le\pi/2-\theta_0$ and $\pi/2+\theta_0\le\theta_m\le\pi-\theta_0$, with $M/2$ equally spaced
 points on each and the offset $\theta_0=0.01^\circ$, so that the poles and the equator, where the equations become
-linearly dependent, were avoided. Because the representation is complete and the data on each sphere are smooth, the
-forces converge as $M$ increases; $M$ was raised until they changed by less than $2\times10^{-6}$, and the
-implementation is described in \cref{app:numerics}.
+linearly dependent, were avoided. The Legendre polynomials and their derivatives were computed by upward recurrence,
+and $G_n$ was evaluated as $(1-\mu^2)P'_{n-1}(\mu)/[n(n-1)]$, which keeps its relative accuracy near the poles. The
+columns of the collocation matrix were scaled to unit maximum before the system was solved by Gaussian elimination with
+partial pivoting. The $k$ integrals of \cref{app:fields} were evaluated by composite Gauss--Legendre quadrature up to a
+limit at which the factor $k^{M+3}\e^{-k(2z_0-a_1)}$ had decayed by $\e^{60}$ below its maximum. The integrals must
+start at $k=0$: the $n=2$ profiles in \cref{eq:wall_profiles} contain $1/k$ terms that cancel in every velocity and
+stress integrand, which tends to a finite, nonzero limit, the image of the Stokeslet, so that a lower cut-off removes
+part of the wall correction (a cut-off at $ka_1=10^{-3}$ lowered the drag on a single sphere at $z_0/a_1=1.1276$ by
+0.7\%). Because the representation is complete and the data on each sphere are smooth, the forces converge as $M$
+increases; $M$ was raised, in steps of 10 below $M=100$ and of 30 above, until the relative change of every force
+between two successive values was below $2\times10^{-6}$. The results were obtained with two independent codes: the
+original one, written in Python with NumPy and SciPy, and a second implementation that evaluates the $k$ integrals in
+the scaled variable $k(h_j+w)$, where $w$ is the height of the field point above the wall
+(deposited with the data of this paper); the two agreed to all the digits given in the
+tables.
 
 \subsection{Forces, resistance and mobility}\label{sec:forces}
 

@@ -26,9 +26,13 @@ u^{\img}(z;h)=-\frac{\mathcal{F}}{8\pi\eta}\,\frac{2}{z+h}\quad\text{(free surfa
 \label{eq:image}
 \end{equation}
 where $h$ is the height of the Stokeslet above the wall; the first expression follows from the image system of
-Blake~\cite{blake1971note} and the second from a mirror Stokeslet of opposite sign. Both expressions agreed with the wall
-field of \cref{eq:general_solution,eq:XY,eq:sigma} for the $n=2$ Stokeslet solution to six significant figures
-(\cref{app:pointforce}). With $\mathcal{F}_j=6\pi\eta a_jf_jU_j$ at leading order, the drag on sphere 1 becomes
+Blake~\cite{blake1971note} and the second from a mirror Stokeslet of opposite sign. The Stokeslet is the
+term $D_2rG_2$ of \cref{eq:general_solution} with $\mathcal{F}=-4\pi\eta D_2$, and its wall field on the axis, obtained
+from \cref{eq:XY,eq:sigma}, reproduced both expressions to six significant figures for $z/h$ between 1 and 2.7. At the
+Stokeslet itself the no-slip image velocity is $-3\mathcal{F}/(16\pi\eta h)$, which gives the self-correction of the
+drag, and the direct velocity $\mathcal{F}_2/(4\pi\eta d_{12})$ of the other Stokeslet together with its image
+$u^{\img}(h_1;h_2)$ gives the interaction. With $\mathcal{F}_j=6\pi\eta a_jf_jU_j$ at leading order, the drag on sphere
+1 becomes
 \begin{equation}
 \frac{F_1}{\Fz{1}}=1-\frac32\frac{a_2f_2}{d_{12}}\frac{U_2}{U_1}
 +\frac34a_1f_1\left[\frac{2}{2h_1}+\frac{4h_1^2}{(2h_1)^3}\right]
@@ -40,7 +44,9 @@ surface; the drag on sphere 2 follows by exchanging the indices. For a single sp
 $F/\Fz{}=1+\tfrac98f(a/h)$ near a no-slip wall and $1+\tfrac34f(a/h)$ near a free surface; the first coefficient is that
 of Lorentz \TODO{citation needed: Lorentz (1907)} multiplied by the Basset factor and the leading term of the exact result of Brenner~\cite{brenner1961slow}. A wall
 with finite slip length $\eta/\beta_w$ behaves as a no-slip wall at leading order, because its slip length becomes
-negligible compared with $h$ as $h\to\infty$.
+negligible compared with $h$ as $h\to\infty$. The error is $O(\epsilon^2)$ because the next terms are the finite-size
+(Fax\'en) correction, of relative order $(a/h)^2$, and the second reflections between the spheres and the wall, of
+order $\epsilon^2$.
 
 \begin{table}[htbp]
 \centering
@@ -54,14 +60,7 @@ Case & $a_1/z_0$ & $(a_1+a_2)/d_{12}$ & \multicolumn{2}{c}{$F_1/\Fz{1}$} & \mult
 \cmidrule(lr){4-5}\cmidrule(lr){6-7}
  & & & Collocation & Point force & Collocation & Point force\\
 \midrule
-No slip & 0.025 & 0.05 & 1.00905 & 1.00868 & 0.99438 & 0.99462\\
-No slip & 0.05 & 0.1 & 1.01895 & 1.01736 & 0.98831 & 0.98924\\
-No slip & 0.1 & 0.2 & 1.04213 & 1.03472 & 0.97520 & 0.97847\\
-No slip & 0.2 & 0.3 & 1.16773 & 1.12780 & 0.98811 & 0.99923\\
-$\beta a/\eta=1$ & 0.05 & 0.1 & 1.01388 & 1.01302 & 0.99138 & 0.99193\\
-$a_2/a_1=2$ & 0.05 & 0.1 & 1.01660 & 1.01660 & 1.02607 & 1.02517\\
-Free surface & 0.05 & 0.1 & 0.98876 & 0.98750 & 0.96888 & 0.96875\\
-Free surface & 0.1 & 0.2 & 0.98087 & 0.97500 & 0.93854 & 0.93750\\
+\input{tables/pointforce.tex}
 \bottomrule
 \end{tabular}
 \end{table}
