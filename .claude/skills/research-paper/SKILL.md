@@ -90,6 +90,13 @@ The author needs strong confidence that the idea is new and has a clear strong p
 - For every section, list the planned subsections and 2–5 bullets on what each will contain. Plan the figures and
   tables now: for each, give what is plotted (x-axis, y-axis, curves, baselines) or tabulated, and the claim it
   supports. Save all of this to `notes/outline.md`.
+- **Parametric figures (at least 6):** identify the paper's main output quantities (for example the drag force and
+  its in-phase and out-of-phase parts, the particle or flow velocity, or whatever the problem's key observable is)
+  and the physical parameters they depend on most strongly. Plan at least 6 different figures that show how the main
+  quantity responds to these parameters: each figure varies one key parameter along the x-axis and shows a family of
+  curves for a second one, so that together they cover every important parameter and every regime. These come in
+  addition to the schematic, validation, flow-field or any other figures the paper needs. For each, state the
+  parameter values of the curves, chosen so that every curve is visible (`docs/paper-standards.md` §4).
 - Ask the author to pick a title and approve the structure. Once they explicitly do, run
   `rp.py approve <slug> structure --quote "<their words>"`, then `rp.py stage <slug> drafting --title "<title>"`.
 
@@ -134,7 +141,9 @@ How much to write in each section:
   in `notes/figure_review.md` what physics alone predicts (limits, signs, monotonicity, scalings, bounds, literature
   values), compare, and investigate every disagreement in the computation instead of explaining it away. Make every
   figure to the quality rules of §4 (smooth curves with enough points, legends outside the data when crowded, print
-  size, consistent styles) and render it to look at it. The main schematic (§5) shows the geometry, regions,
+  size, consistent styles, parameter values chosen so that every curve is distinguishable, plotted data saved to
+  `figures/data/`), run `rp.py curves` and fix every VISIBILITY warning by choosing different parameter values, and
+  render the figure to look at it. Produce the at least 6 parametric figures of the outline. The main schematic (§5) shows the geometry, regions,
   parameters and forcing only: no boundary or interface conditions, no equations.
   **RESULTS INTEGRITY — never fabricate data.** Numbers, curves and table entries may come only from (a) Python
   scripts you actually ran (numerical evaluation of the derived expressions, Monte Carlo simulation of the formulated

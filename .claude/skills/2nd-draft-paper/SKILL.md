@@ -98,8 +98,9 @@ and why it matters physically or practically. Rank them. Points must survive the
 
 ## Stage 4 — Figures → `notes/figure_plan.md`
 1. **Inventory** (`rp.py figures`): for every figure, list the parameters it varies and holds fixed, the quantity
-   plotted, the claim it supports, and its weaknesses (redundant with another figure, too few curves, missing regime,
-   no comparison).
+   plotted, the claim it supports, and its weaknesses (redundant with another figure, too few curves, curves too close
+   to tell apart, missing regime, no comparison). Check that at least 6 parametric figures show how the main output
+   quantity responds to its most important parameters; add the missing ones.
 2. **Gaps:** from the inventory and the strongest points, decide which new figures would strengthen the paper. Always
    consider:
    - **Streamlines** (or velocity / vorticity fields) with **at least 4 panels**, chosen to show the physical contrast
@@ -116,9 +117,33 @@ and why it matters physically or practically. Rank them. Points must survive the
    - Any other figure that a referee would expect for the strongest points.
 3. **Budget:** merge or remove weak or redundant figures so the set stays focused; justify each change.
 4. **Make them:** write each figure's script under `code/` (or `figures/`), generate it to the quality rules of
-   §4 (dense sampling, legends outside crowded axes, print size), render it (`rp.py render --figures`) and look at it,
+   §4 (dense sampling, legends outside crowded axes, print size, parameter values far enough apart that every curve
+   is visible, data saved to `figures/data/`), run `rp.py curves` and fix its VISIBILITY warnings, render it
+   (`rp.py render --figures`) and look at it,
    and pass it through the physics review of §3 into `notes/figure_review.md` before writing any discussion. Then
    integrate it: caption, first citation before the float, and discussion in flowing prose per §6.
+
+## Stage 4b — Changes of behaviour → `notes/behaviour_changes.md`
+The places where a curve changes its behaviour are usually where the physics is most interesting and where errors
+hide. Examine every one of them exactly, and make the whole manuscript consistent about them.
+1. **Find them:** make sure every figure script saves its data (`figures/data/`, standards §4), then run
+   `rp.py curves <slug>`. It lists each extremum, sign change, crossing between curves and inflection. Add the changes
+   it cannot see: a change of scaling or slope (from one asymptotic regime to another), a plateau, an onset or
+   saturation, a change in the dependence on a parameter (non-monotonic families of curves), and any change in a
+   table or flow-field figure.
+2. **Locate each one precisely:** compute its exact position (root finding on the solution, not reading the plot)
+   and how it moves with the other parameters; check it does not move under refinement (it is not a numerical
+   artefact).
+3. **Explain it:** the physical mechanism (which effect overtakes which, and why there) and the mathematical reason
+   (which terms balance, which asymptotic regime begins, which factor changes sign), with a scaling law or a
+   closed-form estimate of the location where possible, and literature that reports the same or the classical
+   counterpart.
+4. **Review it throughout the manuscript:** search every place that mentions or depends on it: abstract and keywords,
+   Introduction contributions, results text, captions, tables, regime map, conclusion and appendices. Make the value,
+   the wording, the explanation and the parameter range identical everywhere; add it where a reader needs it and it
+   is missing; remove or correct statements that contradict it.
+5. Record a table: figure/curve, kind of change, exact location and dependence, verified (yes/how), mechanism, and
+   every place it is stated in the manuscript.
 
 ## Stage 5 — References
 1. Map citations (`rp.py cites`). For each citation, check that the cited work supports that exact sentence (read
@@ -144,6 +169,7 @@ them and that each opens with a sentence saying what it establishes.
    `rp.py symbols` (every symbol defined at first appearance), `rp.py diff`.
 2. Re-check number consistency after all changes.
 3. Write `notes/draft2_report.md`: the referee verdict before and after, every issue with its response, the 5
-   strongest points and where each now appears, the old and new title, the keywords, figures added/merged/removed, reference
+   strongest points and where each now appears, the old and new title, the keywords, the changes of behaviour with
+   their locations and explanations, figures added/merged/removed, reference
    changes, mathematics moved to appendices, and everything the authors should still check.
 4. Commit and push. Tell the author what to open first: `notes/draft2_report.md`, then the PDF.

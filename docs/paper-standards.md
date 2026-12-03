@@ -78,6 +78,19 @@ For every figure, before discussing it, write down in `notes/figure_review.md`:
   too); the same parameter value keeps the same colour and style in every figure.
 - **Legends:** never covering data. With more than about four entries, or whenever space is tight, place the legend
   outside the axes (to the right or above), use a shared legend for multi-panel figures, or label curves directly.
+- **Every curve visible (choosing parameter values):** pick the values of the varied parameter so that each curve is
+  clearly separated from its neighbours over the plotted range. If two values give curves that lie on top of each
+  other, or nearly so, replace one with a value further away (for example spread the values logarithmically across
+  the physical range, and include values on both sides of a regime change), rather than keeping values that look
+  evenly spaced but print as one line. Use at most about five or six curves per panel; when one curve must be compared
+  closely with another, add an inset or a zoomed panel. Check with `rp.py curves` (below) and by looking at the
+  rendered figure.
+- **Save the plotted data:** every figure script also writes the data of each panel to
+  `figures/data/<figure-file-stem>__<panel>.csv` (first line `# xscale=log yscale=linear`, then a header with the x
+  column and one column per curve named by its legend label). `python3 scripts/rp.py curves <slug>` reads these files
+  and reports curves too close to tell apart, curves with too few points, and every behaviour change along the
+  curves (extrema, sign changes, crossings between curves, inflections), so figures can be checked and changes of
+  behaviour located exactly.
 - **Captions:** self-contained: what is plotted, the fixed parameter values, and what the reader should notice.
 - After regenerating, render the figure (`rp.py render <slug> --figures`) and look at it at print size.
 

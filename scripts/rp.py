@@ -28,6 +28,10 @@
   python3 scripts/rp.py chapter-init <project>  # chapter/ with standalone wrapper, macros.tex, sections/, figs/
   (then add --main chapter/main_chapter.tex to check, compile, symbols, lint, layout, render, figures, cites)
 
+  Figure data (all skills):
+  python3 scripts/rp.py curves <project> [--figure fig3] [--sep 3]   # from figures/data/*.csv: curves too close to
+      tell apart, too few points, and every behaviour change (extrema, sign changes, crossings, inflections)
+
   Layout and figures (all skills):
   python3 scripts/rp.py layout <project> [--log main.log]  # overfull equations/tables from the LaTeX log + static estimate
   python3 scripts/rp.py render <project> [--pages 1-4] [--figures]  # PNGs of PDF pages / figure files to look at
@@ -45,7 +49,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from rp_agent import literature, texscan  # noqa: E402
+from rp_agent import curves, literature, texscan  # noqa: E402
 from rp_agent.project import STAGE_LABELS, STAGES, Project  # noqa: E402
 
 LAST_PROMPT = ROOT / ".claude" / "last_user_prompt.txt"
@@ -570,6 +574,32 @@ def cmd_chapter_init(a):
           f"--main chapter/main_chapter.tex on check, compile, symbols, lint, layout, render, figures, cites.")
 
 
+def cmd_curves(a):
+    p = existing(a.project)
+    data_dir = p.root / "figures" / "data"
+    files = sorted(data_dir.glob("*.csv")) if data_dir.exists() else []
+    figs = [Path(f).stem for f in re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}",
+                                             "\n".join(tl.text for tl in texscan.collect(p.root, main_rel(a))))]
+    missing = [f for f in figs if not any(c.name.startswith(f + "__") or c.stem == f for c in files)
+               and "schematic" not in f]
+    if missing:
+        print("Figures without saved plot data in figures/data/ (make their scripts write <stem>__<panel>.csv): "
+              + ", ".join(missing))
+    if not files:
+        return
+    for f in files:
+        if a.figure and a.figure not in f.name:
+            continue
+        r = curves.analyse(f, sep_tol=a.sep / 100)
+        print(f"\n== {f.name}  (x = {r['x']}; curves: {', '.join(r['curves'])})")
+        for w in r["warnings"]:
+            print("  VISIBILITY: " + w)
+        for c in r["changes"]:
+            print("  change:     " + c)
+        if not r["warnings"] and not r["changes"]:
+            print("  no visibility problems; monotone curves with no crossings")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -603,6 +633,10 @@ def main():
     s = sub.add_parser("cites"); s.add_argument("project"); s.add_argument("--main"); s.set_defaults(f=cmd_cites)
     s = sub.add_parser("chapter-init"); s.add_argument("project"); s.add_argument("--force", action="store_true")
     s.set_defaults(f=cmd_chapter_init)
+    s = sub.add_parser("curves"); s.add_argument("project"); s.add_argument("--main")
+    s.add_argument("--figure", help="only data files whose name contains this"); s.add_argument("--sep", type=float,
+                                                                                              default=3.0)
+    s.set_defaults(f=cmd_curves)
     a = ap.parse_args()
     a.f(a)
 
