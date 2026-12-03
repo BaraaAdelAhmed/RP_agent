@@ -1,0 +1,892 @@
+=================== main.tex
+diff --git a/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/versions/v1/main.tex b/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/main.tex
+index e214d36..2c172d0 100644
+--- a/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/versions/v1/main.tex
++++ b/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/main.tex
+@@ -54,7 +54,9 @@
+
+% ---------------------------------------------------------------------------------------------
+% Candidate [-titles (notes/title_options.md); the-]{+titles. 2nd draft: title 0+} chosen [-one (1,-]{+(notes/draft2_report.md);+} the [-co-author's title)-]{+1st-draft title (1)+} is [-active.-]{+kept below.+}
+{+% 0. A low-conductivity coating arrests the thermophoretic deposition of conducting aerosol spheres+}
+{+%    on a cold wall                                                                    [CHOSEN, 2nd draft]+}
+% 1. Cold but repellent: thermal creep on a low-conductivity coating arrests the thermophoretic
+%    deposition of an aerosol sphere                                                   [-[CHOSEN]-]{+[1st draft]+}
+% 2. Thermophoresis of an aerosol sphere normal to a plane wall covered by a coating of finite
+%    thickness and conductivity
+@@ -65,6 +67,6 @@
+% 5. Coated walls in thermophoresis: thermal creep, particle conductivity and arrested deposition
+% ---------------------------------------------------------------------------------------------
+[-\title{Cold but repellent: thermal creep on a-]{+\title{A+} low-conductivity coating arrests the thermophoretic deposition of [-an-]{+conducting+} aerosol [-sphere}-]{+spheres+}
+{+on a cold wall}+}
+
+\author[1]{M. El Sayed}
+
+=================== numbers.tex
+diff --git a/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/versions/v1/numbers.tex b/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/numbers.tex
+index 88bf7e8..8cc76ed 100644
+--- a/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/versions/v1/numbers.tex
++++ b/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/numbers.tex
+@@ -3,4 +3,12 @@
+\newcommand{\valArrestCmwHalf}{0.922}  % (a/b)_e, $\Cmw=0.05$ [code/arrest.py]
+\newcommand{\valArrestCmwZero}{0.871}  % (a/b)_e, $\Cmw=0$ [code/arrest.py]
+{+\newcommand{\valArrestConsKsHundredCtFiftieth}{0.461}  % (a/b)_e, $\ks=100$, $\Cts=0.02$ [code/arrest.py]+}
+{+\newcommand{\valArrestConsKsHundredCtTenth}{0.708}  % (a/b)_e, $\ks=100$, $\Cts=0.1$ [code/arrest.py]+}
+{+\newcommand{\valArrestConsKsHundredCtTwentieth}{0.578}  % (a/b)_e, $\ks=100$, $\Cts=0.05$ [code/arrest.py]+}
+{+\newcommand{\valArrestConsKsHundredCtZero}{0.323}  % (a/b)_e, $\ks=100$, $\Cts=0$ [code/arrest.py]+}
+{+\newcommand{\valArrestConsKsTenCtFiftieth}{0.720}  % (a/b)_e, $\ks=10$, $\Cts=0.02$ [code/arrest.py]+}
+{+\newcommand{\valArrestConsKsTenCtTenth}{0.853}  % (a/b)_e, $\ks=10$, $\Cts=0.1$ [code/arrest.py]+}
+{+\newcommand{\valArrestConsKsTenCtTwentieth}{0.775}  % (a/b)_e, $\ks=10$, $\Cts=0.05$ [code/arrest.py]+}
+{+\newcommand{\valArrestConsKsTenCtZero}{0.678}  % (a/b)_e, $\ks=10$, $\Cts=0$ [code/arrest.py]+}
+\newcommand{\valArrestCtSmall}{0.786}  % (a/b)_e, $\Cts=0.02$ [code/arrest.py]
+\newcommand{\valArrestCtTenth}{0.893}  % (a/b)_e, $\Cts=0.1$ [code/arrest.py]
+@@ -8,4 +16,12 @@
+\newcommand{\valArrestDTen}{0.957}  % (a/b)_e, $d/a=10$ [code/arrest.py]
+\newcommand{\valArrestDTenKcSmall}{0.942}  % (a/b)_e, $d/a=10$, $\kc=0.01$ [code/arrest.py]
+{+\newcommand{\valArrestDepKsHundredCtFiftieth}{0.584}  % (a/b)_e, $\ks=100$, $\Cts=0.02$ [code/arrest.py]+}
+{+\newcommand{\valArrestDepKsHundredCtTenth}{0.854}  % (a/b)_e, $\ks=100$, $\Cts=0.1$ [code/arrest.py]+}
+{+\newcommand{\valArrestDepKsHundredCtTwentieth}{0.721}  % (a/b)_e, $\ks=100$, $\Cts=0.05$ [code/arrest.py]+}
+{+\newcommand{\valArrestDepKsHundredCtZero}{0.410}  % (a/b)_e, $\ks=100$, $\Cts=0$ [code/arrest.py]+}
+{+\newcommand{\valArrestDepKsTenCtFiftieth}{0.869}  % (a/b)_e, $\ks=10$, $\Cts=0.02$ [code/arrest.py]+}
+{+\newcommand{\valArrestDepKsTenCtTenth}{0.978}  % (a/b)_e, $\ks=10$, $\Cts=0.1$ [code/arrest.py]+}
+{+\newcommand{\valArrestDepKsTenCtTwentieth}{0.919}  % (a/b)_e, $\ks=10$, $\Cts=0.05$ [code/arrest.py]+}
+{+\newcommand{\valArrestDepKsTenCtZero}{0.828}  % (a/b)_e, $\ks=10$, $\Cts=0$ [code/arrest.py]+}
+\newcommand{\valArrestKsHundred}{0.875}  % (a/b)_e, $\ks=100$ [code/arrest.py]
+\newcommand{\valArrestKsHundredCtSmall}{0.486}  % (a/b)_e, $\ks=100$, $\Cts=0.02$ [code/arrest.py]
+@@ -26,4 +42,10 @@
+\newcommand{\valCmwUncZero}{0.368}  %  [code/quoted.py]
+\newcommand{\valConvDiffMax}{\ensuremath{1.6\times10^{-9}}}  % max |U/U0(N=100) - U/U0(N=140)| at a/b=0.99, reference coated and uncoated [code/tables.py]
+{+\newcommand{\valConvLawConst}{1.9}  % mean of c/(1-a/b)^(1/2) over three cases, a/b = 0.9-0.99 [code/convergence.py]+}
+{+\newcommand{\valConvLawSpread}{11}  % max deviation of c/(1-a/b)^(1/2) from its mean (%) [code/convergence.py]+}
+{+\newcommand{\valConvNeedNine}{28}  % N at which |e| < 1e-6 at a/b = 0.9 for all three cases [code/convergence.py]+}
+{+\newcommand{\valConvNeedNinetyNine}{84}  % N at which |e| < 1e-6 at a/b = 0.99 for all three cases [code/convergence.py]+}
+{+\newcommand{\valConvRateHalf}{0.68}  % smallest fitted rate c at a/b = 0.5 [code/convergence.py]+}
+{+\newcommand{\valConvRateNinetyNine}{0.18}  % smallest fitted rate c in |e| ~ exp(-cN) at a/b = 0.99 (three cases) [code/convergence.py]+}
+\newcommand{\valCreepRatio}{2.9}  % creep effect coated/uncoated, ks=10 [code/quoted.py]
+\newcommand{\valCtCoatFifth}{0.166}  % fig4b a/b=0.9 Ct=0.2 [code/quoted.py]
+@@ -71,4 +93,7 @@
+\newcommand{\valDUncTen}{0.558}  % uncoated ks=10.0 a/b=0.9 [code/quoted.py]
+\newcommand{\valDUncTenth}{0.617}  % uncoated ks=0.1 a/b=0.9 [code/quoted.py]
+{+\newcommand{\valDepKsTen}{0.392}  % U/U0 at a/b=0.9, deposit kc=1.5 d=10, ks=10 [code/quoted.py]+}
+{+\newcommand{\valDepKsTenNineNine}{0.112}  % U/U0 at a/b=0.99, deposit, ks=10 [code/quoted.py]+}
+{+\newcommand{\valDepKsTenth}{0.714}  % U/U0 at a/b=0.9, deposit, ks=0.1 [code/quoted.py]+}
+\newcommand{\valDevChenKeh}{0.0001}  % max deviation from Chen & Keh (1995) Table 3, listed entries, 4 d.p. [code/tables.py]
+\newcommand{\valDevKehChang}{0.00001}  % max deviation from Keh & Chang (2006) Table 1, listed entries, 5 d.p. [code/tables.py]
+@@ -76,6 +101,15 @@
+\newcommand{\valDivideKsHundred}{1.29}  % axial stagnation above particle (from centre), coated_ks100 [code/fields.py]
+\newcommand{\valDivideUnc}{2.29}  % axial stagnation above particle (from centre), uncoated_ks10 [code/fields.py]
+{+\newcommand{\valErrBudgetN}{\ensuremath{3\times10^{-8}}}  % max |U/U0(default N) - U/U0(N=160)| over the three cases and four a/b [code/convergence.py]+}
+\newcommand{\valGapCmwHalf}{0.085}  % (b-a)/a at arrest, $\Cmw=0.05$ [code/arrest.py]
+\newcommand{\valGapCmwZero}{0.148}  % (b-a)/a at arrest, $\Cmw=0$ [code/arrest.py]
+{+\newcommand{\valGapConsKsHundredCtFiftieth}{1.171}  % (b-a)/a at arrest, $\ks=100$, $\Cts=0.02$ [code/arrest.py]+}
+{+\newcommand{\valGapConsKsHundredCtTenth}{0.413}  % (b-a)/a at arrest, $\ks=100$, $\Cts=0.1$ [code/arrest.py]+}
+{+\newcommand{\valGapConsKsHundredCtTwentieth}{0.729}  % (b-a)/a at arrest, $\ks=100$, $\Cts=0.05$ [code/arrest.py]+}
+{+\newcommand{\valGapConsKsHundredCtZero}{2.099}  % (b-a)/a at arrest, $\ks=100$, $\Cts=0$ [code/arrest.py]+}
+{+\newcommand{\valGapConsKsTenCtFiftieth}{0.389}  % (b-a)/a at arrest, $\ks=10$, $\Cts=0.02$ [code/arrest.py]+}
+{+\newcommand{\valGapConsKsTenCtTenth}{0.173}  % (b-a)/a at arrest, $\ks=10$, $\Cts=0.1$ [code/arrest.py]+}
+{+\newcommand{\valGapConsKsTenCtTwentieth}{0.290}  % (b-a)/a at arrest, $\ks=10$, $\Cts=0.05$ [code/arrest.py]+}
+{+\newcommand{\valGapConsKsTenCtZero}{0.475}  % (b-a)/a at arrest, $\ks=10$, $\Cts=0$ [code/arrest.py]+}
+\newcommand{\valGapCtSmall}{0.272}  % (b-a)/a at arrest, $\Cts=0.02$ [code/arrest.py]
+\newcommand{\valGapCtTenth}{0.119}  % (b-a)/a at arrest, $\Cts=0.1$ [code/arrest.py]
+@@ -83,12 +117,32 @@
+\newcommand{\valGapDTen}{0.045}  % (b-a)/a at arrest, $d/a=10$ [code/arrest.py]
+\newcommand{\valGapDTenKcSmall}{0.061}  % (b-a)/a at arrest, $d/a=10$, $\kc=0.01$ [code/arrest.py]
+{+\newcommand{\valGapDepKsHundredCtFiftieth}{0.711}  % (b-a)/a at arrest, $\ks=100$, $\Cts=0.02$ [code/arrest.py]+}
+{+\newcommand{\valGapDepKsHundredCtTenth}{0.171}  % (b-a)/a at arrest, $\ks=100$, $\Cts=0.1$ [code/arrest.py]+}
+{+\newcommand{\valGapDepKsHundredCtTwentieth}{0.388}  % (b-a)/a at arrest, $\ks=100$, $\Cts=0.05$ [code/arrest.py]+}
+{+\newcommand{\valGapDepKsHundredCtZero}{1.438}  % (b-a)/a at arrest, $\ks=100$, $\Cts=0$ [code/arrest.py]+}
+{+\newcommand{\valGapDepKsTenCtFiftieth}{0.151}  % (b-a)/a at arrest, $\ks=10$, $\Cts=0.02$ [code/arrest.py]+}
+{+\newcommand{\valGapDepKsTenCtTenth}{0.023}  % (b-a)/a at arrest, $\ks=10$, $\Cts=0.1$ [code/arrest.py]+}
+{+\newcommand{\valGapDepKsTenCtTwentieth}{0.088}  % (b-a)/a at arrest, $\ks=10$, $\Cts=0.05$ [code/arrest.py]+}
+{+\newcommand{\valGapDepKsTenCtZero}{0.207}  % (b-a)/a at arrest, $\ks=10$, $\Cts=0$ [code/arrest.py]+}
+\newcommand{\valGapKsHundred}{0.143}  % (b-a)/a at arrest, $\ks=100$ [code/arrest.py]
+\newcommand{\valGapKsHundredCtSmall}{1.060}  % (b-a)/a at arrest, $\ks=100$, $\Cts=0.02$ [code/arrest.py]
+\newcommand{\valGapMfpCmwHalf}{0.93}  % gap/l at arrest, $\Cmw=0.05$ [code/arrest.py]
+\newcommand{\valGapMfpCmwZero}{1.61}  % gap/l at arrest, $\Cmw=0$ [code/arrest.py]
+{+\newcommand{\valGapMfpConsKsHundredCtFiftieth}{128}  % gap/l at arrest, $\ks=100$, $\Cts=0.02$ [code/arrest.py]+}
+{+\newcommand{\valGapMfpConsKsHundredCtTenth}{9.00}  % gap/l at arrest, $\ks=100$, $\Cts=0.1$ [code/arrest.py]+}
+{+\newcommand{\valGapMfpConsKsHundredCtTwentieth}{32}  % gap/l at arrest, $\ks=100$, $\Cts=0.05$ [code/arrest.py]+}
+{+\newcommand{\valGapMfpConsKsTenCtFiftieth}{42}  % gap/l at arrest, $\ks=10$, $\Cts=0.02$ [code/arrest.py]+}
+{+\newcommand{\valGapMfpConsKsTenCtTenth}{3.76}  % gap/l at arrest, $\ks=10$, $\Cts=0.1$ [code/arrest.py]+}
+{+\newcommand{\valGapMfpConsKsTenCtTwentieth}{13}  % gap/l at arrest, $\ks=10$, $\Cts=0.05$ [code/arrest.py]+}
+\newcommand{\valGapMfpCtSmall}{30}  % gap/l at arrest, $\Cts=0.02$ [code/arrest.py]
+\newcommand{\valGapMfpCtTenth}{2.60}  % gap/l at arrest, $\Cts=0.1$ [code/arrest.py]
+\newcommand{\valGapMfpDTen}{0.50}  % gap/l at arrest, $d/a=10$ [code/arrest.py]
+\newcommand{\valGapMfpDTenKcSmall}{0.67}  % gap/l at arrest, $d/a=10$, $\kc=0.01$ [code/arrest.py]
+{+\newcommand{\valGapMfpDepKsHundredCtFiftieth}{78}  % gap/l at arrest, $\ks=100$, $\Cts=0.02$ [code/arrest.py]+}
+{+\newcommand{\valGapMfpDepKsHundredCtTenth}{3.74}  % gap/l at arrest, $\ks=100$, $\Cts=0.1$ [code/arrest.py]+}
+{+\newcommand{\valGapMfpDepKsHundredCtTwentieth}{17}  % gap/l at arrest, $\ks=100$, $\Cts=0.05$ [code/arrest.py]+}
+{+\newcommand{\valGapMfpDepKsTenCtFiftieth}{16}  % gap/l at arrest, $\ks=10$, $\Cts=0.02$ [code/arrest.py]+}
+{+\newcommand{\valGapMfpDepKsTenCtTenth}{0.50}  % gap/l at arrest, $\ks=10$, $\Cts=0.1$ [code/arrest.py]+}
+{+\newcommand{\valGapMfpDepKsTenCtTwentieth}{3.82}  % gap/l at arrest, $\ks=10$, $\Cts=0.05$ [code/arrest.py]+}
+\newcommand{\valGapMfpKsHundred}{1.56}  % gap/l at arrest, $\ks=100$ [code/arrest.py]
+\newcommand{\valGapMfpKsHundredCtSmall}{115}  % gap/l at arrest, $\ks=100$, $\Cts=0.02$ [code/arrest.py]
+@@ -116,4 +170,7 @@
+\newcommand{\valKpUncTenth}{0.617}  % fig2a a/b=0.9 ks=0.1 [code/quoted.py]
+\newcommand{\valKsCross}{1.250}  % ks where coated = uncoated, a/b=0.9 (computed) [code/quoted.py]
+{+\newcommand{\valKsMaxHalf}{1.71}  % k* of the maximum of U/U0 over k*, bare wall, a/b=0.5 [code/quoted.py]+}
+{+\newcommand{\valKsMaxNeutralAb}{0.639}  % a/b where dU/dk* = 0 at k* = 1/(1-Ct*), bare wall [code/quoted.py]+}
+{+\newcommand{\valKsMaxNineNine}{0.72}  % k* of the maximum of U/U0 over k*, bare wall, a/b=0.99 [code/quoted.py]+}
+\newcommand{\valKsNeutral}{1.250}  % 1/(1-Ct*), reference Ct* [code/quoted.py]
+\newcommand{\valMapMaxTen}{49}  % largest |dU| %, ks=10.0 [code/quoted.py]
+@@ -159,4 +216,14 @@
+\newcommand{\valRangeksUncHi}{0.626}  % max U/U0 at a/b=0.9 over ks, Unc [code/ranges.py]
+\newcommand{\valRangeksUncLo}{0.490}  % min U/U0 at a/b=0.9 over ks, Unc [code/ranges.py]
+{+\newcommand{\valReflCubicRef}{0.391}  % coefficient of (a/b)^3, k* = 10, Ct* = 0.2 [code/asymptotics.py]+}
+{+\newcommand{\valReflDiffHalf}{0.002}  % max |exact - reflection| at a/b = 0.5 [code/asymptotics.py]+}
+{+\newcommand{\valReflDiffThird}{\ensuremath{5\times10^{-4}}}  % max |exact - reflection| for a/b <= 0.3, four cases [code/asymptotics.py]+}
+{+\newcommand{\valRegimeBareArrests}{0}  % grid points with an arrest, bare wall [code/regime.py]+}
+{+\newcommand{\valRegimeCoatCtMax}{0.13}  % largest Ct* on the grid with an arrest at gap >= 5 l, coating [code/regime.py]+}
+{+\newcommand{\valRegimeCoatKsMin}{3.2}  % smallest k* on the grid with gap >= 5 l at Ct* = 0.01, coating [code/regime.py]+}
+{+\newcommand{\valRegimeCoatRadMin}{1.1}  % radius (um, air at 25 C, l = 67 nm) for that Ct*, coating [code/regime.py]+}
+{+\newcommand{\valRegimeDepCtMax}{0.07}  % largest Ct* on the grid with an arrest at gap >= 5 l, deposit [code/regime.py]+}
+{+\newcommand{\valRegimeDepKsMin}{4.6}  % smallest k* on the grid with gap >= 5 l at Ct* = 0.01, deposit [code/regime.py]+}
+{+\newcommand{\valRegimeDepRadMin}{2.0}  % radius (um, air at 25 C, l = 67 nm) for that Ct*, deposit [code/regime.py]+}
+\newcommand{\valSepCoatCreepTen}{0.166}  %  [code/quoted.py]
+\newcommand{\valSepCoatCreepTenth}{0.911}  %  [code/quoted.py]
+@@ -219,5 +286,6 @@
+\newcommand{\valTwUncVar}{0.09}  % variation 0 -> 2.5a, uncoated ks=10 [code/fields.py]
+\newcommand{\valTwWarmKsHundred}{0.40}  % axis minus rho=2.4a, ks=100 [code/fields.py]
+[-\newcommand{\valUminKsHundredCtSmall}{\ensuremath{-2.90}}-]{+\newcommand{\valUminKsHundredCtSmall}{\ensuremath{-4.24}}+}  % U/U0 at a/b=0.9, ks=100, Ct=0.02, coated [code/tables.py]
+{+\newcommand{\valUncKsTenNineNine}{0.258}  % U/U0 at a/b=0.99, uncoated, ks=10 [code/quoted.py]+}
+\newcommand{\valUzeroKsHundredCtSmall}{\ensuremath{-0.055}}  % U0/Us, ks=100, Ct=0.02 [code/tables.py]
+\newcommand{\valUzeroRef}{\ensuremath{-0.31}}  % U0/Us reference case [code/tables.py]
+
+=================== references.bib
+diff --git a/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/versions/v1/references.bib b/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/references.bib
+index 4fdd852..3c480f2 100644
+--- a/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/versions/v1/references.bib
++++ b/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/references.bib
+@@ -757,2 +757,115 @@
+  pages = {313--333}
+}
+
+{+@article{spagnolie2012hydrodynamics,+}
+{+  title = {Hydrodynamics of self-propulsion near a boundary: predictions and accuracy of far-field approximations},+}
+{+  volume = {700},+}
+{+  ISSN = {1469-7645},+}
+{+  url = {http://dx.doi.org/10.1017/jfm.2012.101},+}
+{+  DOI = {10.1017/jfm.2012.101},+}
+{+  journal = {Journal of Fluid Mechanics},+}
+{+  publisher = {Cambridge University Press (CUP)},+}
+{+  author = {Spagnolie, Saverio E. and Lauga, Eric},+}
+{+  year = {2012},+}
+{+  month = Apr,+}
+{+  pages = {105--147}+}
+{+}+}
+
+{+@book{torquato2002random,+}
+{+  title = {Random Heterogeneous Materials},+}
+{+  ISBN = {9781475763553},+}
+{+  ISSN = {0939-6047},+}
+{+  url = {http://dx.doi.org/10.1007/978-1-4757-6355-3},+}
+{+  DOI = {10.1007/978-1-4757-6355-3},+}
+{+  journal = {Interdisciplinary Applied Mathematics},+}
+{+  publisher = {Springer New York},+}
+{+  author = {Torquato, Salvatore},+}
+{+  year = {2002}+}
+{+}+}
+
+{+@article{faltas2026coupled,+}
+{+  title = {Coupled thermophoretic and thermocapillary effects on the motion of a particle near an immiscible fluid interface},+}
+{+  volume = {80},+}
+{+  ISSN = {2214-157X},+}
+{+  url = {http://dx.doi.org/10.1016/j.csite.2026.107852},+}
+{+  DOI = {10.1016/j.csite.2026.107852},+}
+{+  journal = {Case Studies in Thermal Engineering},+}
+{+  publisher = {Elsevier BV},+}
+{+  author = {Faltas, M.S. and Ashmawy, E.A. and Nashwan, M.G. and Ahmed, Baraa A. and El-Sayed, M.},+}
+{+  year = {2026},+}
+{+  month = Apr,+}
+{+  pages = {107852}+}
+{+}+}
+
+{+@article{chen2025slow,+}
+{+  title = {Slow Motion of a Spherical Particle Perpendicular to Two Planar Walls with Slip Surfaces},+}
+{+  volume = {10},+}
+{+  ISSN = {2311-5521},+}
+{+  url = {http://dx.doi.org/10.3390/fluids10110287},+}
+{+  DOI = {10.3390/fluids10110287},+}
+{+  number = {11},+}
+{+  journal = {Fluids},+}
+{+  publisher = {MDPI AG},+}
+{+  author = {Chen, Yi C. and Keh, Huan J.},+}
+{+  year = {2025},+}
+{+  month = Nov,+}
+{+  pages = {287}+}
+{+}+}
+
+{+@article{jansen2025experiments,+}
+{+  title = {Experiments on the thermophoretic force on particles in the transition regime of rarefied flows},+}
+{+  volume = {111},+}
+{+  ISSN = {2470-0053},+}
+{+  url = {http://dx.doi.org/10.1103/physreve.111.035106},+}
+{+  DOI = {10.1103/physreve.111.035106},+}
+{+  number = {3},+}
+{+  journal = {Physical Review E},+}
+{+  publisher = {American Physical Society (APS)},+}
+{+  author = {Jansen, Rick D. M. and Reinartz, Ralf R. L. and Zhu, Haoyu and Kunnen, Rudie P. J. and Clercx, Herman J. H.},+}
+{+  year = {2025},+}
+{+  month = Mar+}
+{+}+}
+
+{+@article{rohne2025statistical,+}
+{+  title = {Statistical distribution of elevation from a planar interface of phoretically active microparticles},+}
+{+  volume = {25},+}
+{+  ISSN = {1473-0189},+}
+{+  url = {http://dx.doi.org/10.1039/d4lc01092b},+}
+{+  DOI = {10.1039/d4lc01092b},+}
+{+  number = {16},+}
+{+  journal = {Lab on a Chip},+}
+{+  publisher = {Royal Society of Chemistry (RSC)},+}
+{+  author = {Rohne, Fabian and Muñoz, Daniela Vasquez and Meier, Isabel and Lomadze, Nino and Santer, Svetlana and Bekir, Marek},+}
+{+  year = {2025},+}
+{+  pages = {4106--4118}+}
+{+}+}
+
+{+@article{goldman1967slow,+}
+{+  title = {Slow viscous motion of a sphere parallel to a plane wall---I Motion through a quiescent fluid},+}
+{+  volume = {22},+}
+{+  ISSN = {0009-2509},+}
+{+  url = {http://dx.doi.org/10.1016/0009-2509(67)80047-2},+}
+{+  DOI = {10.1016/0009-2509(67)80047-2},+}
+{+  number = {4},+}
+{+  journal = {Chemical Engineering Science},+}
+{+  publisher = {Elsevier BV},+}
+{+  author = {Goldman, A.J. and Cox, R.G. and Brenner, H.},+}
+{+  year = {1967},+}
+{+  month = Apr,+}
+{+  pages = {637--651}+}
+{+}+}
+
+{+@article{tsalikis2024new,+}
+{+  title = {A new equation for the mean free path of air},+}
+{+  volume = {58},+}
+{+  ISSN = {1521-7388},+}
+{+  url = {http://dx.doi.org/10.1080/02786826.2024.2333859},+}
+{+  DOI = {10.1080/02786826.2024.2333859},+}
+{+  number = {8},+}
+{+  journal = {Aerosol Science and Technology},+}
+{+  publisher = {Informa UK Limited},+}
+{+  author = {Tsalikis, Dimitrios G. and Mavrantzas, Vlasis G. and Pratsinis, Sotiris E.},+}
+{+  year = {2024},+}
+{+  month = Apr,+}
+{+  pages = {930--941}+}
+{+}+}
+
+=================== sections/abstract.tex
+diff --git a/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/versions/v1/sections/abstract.tex b/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/sections/abstract.tex
+index 03b6b58..31f5ef0 100644
+--- a/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/versions/v1/sections/abstract.tex
++++ b/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/sections/abstract.tex
+@@ -2,25 +2,32 @@
+\begin{itemize}
+  \item Context: thermophoresis drives soot onto cooled walls (e.g.\ exhaust gas recirculation coolers); once deposition
+  starts, particles approach a wall covered by a [-low-conductivity deposit,-]{+deposit that conducts heat about as poorly as the gas,+} not a bare
+  {+metal+} wall.
+  \item Gap and model: first analysis (to our knowledge) of a sphere moving normal to a wall coated by a layer of finite
+  thickness and conductivity on an isothermal substrate, with temperature jump, frictional slip and thermal creep at the
+  coating surface, in the slip-flow regime.
+  \item Method and validation: Hankel transforms and boundary collocation; 134 published values for the uncoated wall
+  reproduced up to [-$a/b=0.99$.-]{+$a/b=0.99$; geometric convergence (error below $\valErrBudgetN$); agreement with an independent+}
+{+  one-reflection far-field solution to order $(a/b)^5$.+}
+{+  \item Result 1 (arrest): with all surface coefficients scaled with the Knudsen number, an uncoated cold wall stops no+}
+{+  particle, whereas a coating, including a soot-like deposit ($\kc=1.5$), stops conducting particles larger than about+}
+{+  $\valRegimeDepRadMin$~$\mu$m at a stable gap inside the slip-flow range ($\valGapMfpDepKsTenCtFiftieth$ and+}
+{+  $\valGapMfpDepKsHundredCtFiftieth$ mean free paths for $\ks=10$ and 100 at $\Cts=0.02$); the particle hovers on the+}
+{+  counter-flow that creep along the coating drives.+}
+{+  \item Result 2 (neutral conductivity): the coating accelerates poorly conducting particles (by a factor+}
+{+  \valSepFactorNine{} for $\ks=0.1$ at $a/b=0.9$) and slows conducting ones; the switch is exactly at $\ks(1-\Cts)=1$,+}
+{+  where the particle does not disturb the temperature field and the wall's thermal condition has no effect.+}
+  \item Result [-1:-]{+3 (reflection factor):+} the coating enters through one closed-form thermal reflection factor; a thin
+  coating is an added temperature jump equal to its thermal [-resistance (verified to $\valThinDiff$).-]{+resistance, a thick one acts through its conductivity+}
+{+  alone, and far from the wall the coating first appears at order $(a/b)^4$.+}
+  \item Result [-2:-]{+4 (creep controls):+} for $\ks=10$ at [-$a/b=0.9$,-]{+$a/b=0.9$+} a coating of thickness $a$ and conductivity $0.1k$ lowers
+  $U/U_0$ from \valSepUncCreepTen{} to \valSepCoatCreepTen, about \valSepCreepShare\% of the drop from creep along the
+  [-coating.-]
+[-  \item Result 3: the coating reorders-]{+coating;+} the[-parameters:-] particle conductivity becomes {+the+} controlling {+parameter+} (range \valRangeksCoat{} [-vs-]{+against+}
+  \valRangeksUnc{} near a bare [-wall);-]{+wall) and+} the wall temperature jump[-becomes-] irrelevant (\valRangeCtwCoat).
+  \item[-Result 4: the coating accelerates poorly conducting particles (factor \valSepFactorNine{} for $\ks=0.1$) and-]
+[-  slows conducting ones; the switch is exactly at $\ks(1-\Cts)=1$, where the particle does not disturb the-]
+[-  temperature field and the wall's thermal condition has no effect.-]
+[-  \item Result 5: the velocity can change sign and the particle stops at a stable distance; for particles much larger-]
+[-  than the mean free path ($\Cts=0.02$) the stop lies \valGapMfpCtSmall--\valGapMfpKsHundredCtSmall{} mean free-]
+[-  paths from the coating, inside the slip-flow range.-]
+[-  \item-] Implication: a low-conductivity deposit may limit its own growth for conducting [-particles.-]{+particles and speed it up for+}
+{+  poorly conducting ones.+}
+\end{itemize}
+{+\par\medskip\noindent Keywords: thermophoresis; aerosol deposition; wall effects; slip flow; thermal creep;+}
+{+heat exchanger fouling; boundary collocation+}
+
+% Thermophoresis drives soot and other aerosol particles onto cooled walls, but once deposition starts the particles
+
+=================== sections/analysis.tex
+diff --git a/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/versions/v1/sections/analysis.tex b/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/sections/analysis.tex
+index 63c2637..128ee4a 100644
+--- a/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/versions/v1/sections/analysis.tex
++++ b/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/sections/analysis.tex
+@@ -180,6 +180,6 @@ $\e^{-(2\bs-1)\tau}$ on the particle surface; they were truncated at $\tau_\inft
+evaluated by composite 16-point Gauss--Legendre quadrature on subintervals graded toward $\tau=0$ (and toward
+$\tau=1/\ds$) and of length 1.5 for $\tau>1$. The calculations were made in Python 3.13 with NumPy 2.5 and SciPy 1.18; the code, the test suite and the scripts
+that produce every table and figure are available from the [-authors.\TODO{the co-author's manuscript also reported a-]{+authors. An independent implementation in+} Wolfram Mathematica [-implementation agreeing-]{+gave the+}
+{+same $U/U_0$+} to {+within+} $10^{-9}$ for [-$N=4$; keep only if M. El Sayed confirms}-]{+a test case with every parameter nonzero ($N=4$).+} The isotherms and streamlines in
+\cref{sec:mechanism} were obtained by evaluating \cref{eq:T_expansion,eq:Psi} on a grid with the same quadrature.
+In the coating, the disturbance arriving at the wall is $Ea\int A(\tau)\,\e^{\tau(z+\bs)}J_0(\tau\rho)\,\dd\tau$ with
+@@ -211,4 +211,22 @@ for $0.9<a/b\le0.97$ and $N=100$ for $a/b>0.97$. Raising $N$ from 100 to 140 cha
+uncoated wall.
+
+{+\Cref{fig:convergence} shows the error of $U/U_0$ against a solution with $N=160$ for the reference coating and for the+}
+{+most demanding case found, a highly conducting particle with a small jump coefficient ($\ks=100$, $\Cts=0.02$). The+}
+{+error fell geometrically, $|e|\propto\e^{-cN}$, until it reached the round-off level near $10^{-14}$. The fitted rate+}
+{+was $c\approx\valConvLawConst(1-a/b)^{1/2}$ to within \valConvLawSpread\% for $0.9\le a/b\le0.99$, so the number of+}
+{+points needed for a given accuracy grows only as $(1-a/b)^{-1/2}$ as the gap closes; at $a/b=0.99$ the slowest rate+}
+{+was \valConvRateNinetyNine, and $N=\valConvNeedNinetyNine$ gave an error below $10^{-6}$ in all three cases. With the+}
+{+values of $N$ used here, the error in these cases was below $\valErrBudgetN$ at every separation tested, and the+}
+{+quadrature adds at most $\valQuadDiff$, so the tables and curves are accurate to the digits shown.+}
+
+{+\begin{figure}[t]+}
+{+  \centering+}
+{+  \includegraphics[width=\textwidth]{figures/figconv.pdf}+}
+{+  \caption{Convergence of $U/U_0$ with the number of collocation points $N$: error relative to $N=160$ at+}
+{+  $a/b=0.5$, 0.9, 0.95 and 0.99. (a) Reference coated wall; (b) coated wall with $\ks=100$, $\Cts=2\Cms=0.02$.+}
+{+  Dotted line, error $10^{-6}$.}+}
+{+  \label{fig:convergence}+}
+{+\end{figure}+}
+
+\begin{table}[t]
+  \centering
+@@ -244,4 +262,33 @@ agreement in these different regimes verifies the thermal solution and the frict
+thermal creep terms of the present code.
+
+{+No published result exists for the coated wall, so the coated solution was checked against an independent far-field+}
+{+approximation (\cref{app:reflections}). Far from the wall the particle is a temperature dipole and, being force-free,+}
+{+a source dipole of the flow; one reflection of these two fields from the coated wall, with $\Phi(\tau)$ kept exact,+}
+{+gives $U/U_0$ in closed form, \cref{eq:refl_U}, with an error of order $(a/b)^5$. For small $a/b$ it reduces to+}
+{+\begin{equation}+}
+{+  \frac{U}{U_0} = 1-\Bigl(\frac{R_1}{4}+\frac12\Bigr)\Bigl(\frac ab\Bigr)^3+}
+{+  +\Bigl[\frac34R_1C_e+\frac32\Cmw-\frac32\,\frac{\sigma R_1C_e}{U_0/U_s}\Bigr]\Bigl(\frac ab\Bigr)^4+O\Bigl(\frac ab\Bigr)^5,+}
+{+  \qquad C_e=\Ctw+\frac{\ds}{\kc},+}
+{+  \label{eq:refl_series}+}
+{+\end{equation}+}
+{+where $R_1$ is the dipole coefficient of the isolated particle, \cref{eq:iso_R1}. The $(a/b)^3$ term, from the+}
+{+reflected temperature gradient and the reflected source dipole, is the same for every wall, because at wavelengths+}
+{+much longer than the coating thickness every coated wall reflects like an isothermal one ($\Phi\to-1$ as $\tau\to0$).+}
+{+The coating first appears at order $(a/b)^4$, through the resistance $C_e$ that drives both the thermal reflection and+}
+{+the creep along the wall. \Cref{fig:asymptotic} compares the two solutions. The collocation results approached the+}
+{+far-field approximation as $(a/b)^5$ in all four cases [\cref{fig:asymptotic}(b)], and the two differed by less than+}
+{+$\valReflDiffThird$ for $a/b\le0.3$; the approximation then deteriorated, by up to $\valReflDiffHalf$ at $a/b=0.5$,+}
+{+because the higher reflections and the size of the particle come into play. This agreement verifies the reflection+}
+{+factor, the creep along the coating and the wall slip of the coated solution independently of the code.+}
+
+{+\begin{figure}[t]+}
+{+  \centering+}
+{+  \includegraphics[width=\textwidth]{figures/figasym.pdf}+}
+{+  \caption{Collocation solution (solid) versus the one-reflection far-field approximation \cref{eq:refl_U} (dashed) for+}
+{+  the uncoated and reference coated walls ($\ks=10$ and 0.1) and a soot-like deposit ($\kc=1.5$, $d/a=10$, $\ks=10$);+}
+{+  other parameters as in the reference case. (a) $U/U_0$; (b) difference between the two, with a line of slope 5.}+}
+{+  \label{fig:asymptotic}+}
+{+\end{figure}+}
+
+\begin{table}[t]
+  \centering
+
+=================== sections/appendix.tex
+diff --git a/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/versions/v1/sections/appendix.tex b/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/sections/appendix.tex
+index 3c01c2c..b6ecead 100644
+--- a/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/versions/v1/sections/appendix.tex
++++ b/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/sections/appendix.tex
+@@ -1,7 +1,8 @@
+\section{Wall [-functions and-]{+functions,+} collocation [-integrals}\label{app:wall}-]{+integrals and the far-field approximation}\label{app:wall}+}
+
+This appendix derives the functions $\alpha_n$, $\hat\alpha_n$, $\beta_n$, $\hat\beta_n$, $\gamma_m$ and
+$\hat\gamma_m$ of \cref{eq:FH} from the wall conditions \cref{eq:bc_wall_v}, and the integrals of
+[-\cref{eq:colloc_v1,eq:colloc_v2}.-]{+\cref{eq:colloc_v1,eq:colloc_v2}, and the one-reflection far-field approximation used to check the solution+}
+{+independently (\cref{app:reflections}).+} All quantities are dimensionless, as in \cref{sec:method}.
+
+\subsection{Particle part of the flow near the wall}\label{app:particle_part}
+@@ -129,2 +130,56 @@ reflected temperature $W_m$ is $\zeta^{-1}\partial W_m/\partial\theta$ on $\zeta
+We checked the shear-rate expression above against a finite-difference evaluation of the wall field near $\zeta=1$
+(agreement to within $10^{-9}$).
+
+{+\subsection{Far-field approximation by one reflection}\label{app:reflections}+}
+
+{+This subsection derives the far-field approximation \cref{eq:refl_U,eq:refl_series} used in \cref{sec:numerics} to check+}
+{+the coated solution. It uses only the isolated particle and the wall conditions, not the collocation solution.+}
+{+Lengths are scaled by $a$, temperature disturbances by $Ea$ and velocities by $U_s$, the particle center is at the+}
+{+origin and the coating surface at $z=-\bs$.+}
+
+{+Far from the particle, its temperature disturbance is the dipole $R_1z/r^3$ of the isolated particle,+}
+{+\cref{eq:iso_R1}. Its flow is a source dipole: for a force-free sphere moving with velocity $U$ the stokeslet+}
+{+vanishes, and the condition $v_r=U\cos\theta$ at $r=1$ fixes the decaying irrotational field+}
+{+$\bm v=\nabla\varphi$, $\varphi=-\tfrac12Uz/r^3$, whatever the slip coefficients. On the wall side ($z<0$),+}
+{+$z/r^3=-\int_0^\infty\tau\e^{\tau z}J_0(\tau\rho)\,\dd\tau$. By \cref{eq:Phi}, the wall reflects each component+}
+{+$\e^{\tau(z+\bs)}$ of the temperature disturbance into $\Phi\,\e^{-\tau(z+\bs)}$, so the reflected temperature and the+}
+{+total disturbance at the coating surface are+}
+{+\begin{equation}+}
+{+  T_{\mathrm{ref}} = -R_1\int_0^\infty\tau\,\Phi(\tau)\,\e^{-\tau(z+2\bs)}J_0(\tau\rho)\,\dd\tau, \qquad+}
+{+  T'_w = -R_1\int_0^\infty\tau\,[1+\Phi(\tau)]\,\e^{-\tau\bs}J_0(\tau\rho)\,\dd\tau.+}
+{+  \notag+}
+{+\end{equation}+}
+{+A sphere translates only in response to the first-order (uniform-gradient) part of a harmonic temperature field, which+}
+{+equals its gradient at the center. The reflected gradient at the particle, $\partial T_{\mathrm{ref}}/\partial z$ at+}
+{+the origin, is $R_1I_T$ with $I_T=\int_0^\infty\tau^2\Phi\,\e^{-2\bs\tau}\dd\tau$, and the thermophoretic velocity is+}
+{+$U_0(1+R_1I_T)$.+}
+
+{+The reflected flow is a Stokes flow in $z>-\bs$ that decays away from the wall. With $\zeta=z+\bs$, each Fourier--Bessel+}
+{+component of its stream function is $\rho J_1(\tau\rho)\,f(\zeta)$ with $f=(\alpha+\beta\tau\zeta)\e^{-\tau\zeta}$,+}
+{+so that $v_z=-\tau fJ_0(\tau\rho)$ and $v_\rho=f'J_1(\tau\rho)$. The incident source dipole has+}
+{+$v_z=\tfrac12U\int\tau^2\e^{\tau z}J_0\,\dd\tau$ and $v_\rho=-\tfrac12U\int\tau^2\e^{\tau z}J_1\,\dd\tau$. The+}
+{+conditions \cref{eq:bc_wall_v} at $\zeta=0$, no penetration and+}
+{+$v_\rho=\Cmw\,\partial v_\rho/\partial z+\sigma\,\partial T'_w/\partial\rho$, give for each $\tau$+}
+{+\begin{equation}+}
+{+  \alpha = \tfrac12U\tau\e^{-\bs\tau}, \qquad+}
+{+  \beta = \frac{U\tau\e^{-\bs\tau}+s(\tau)/\tau}{1+2\Cmw\tau}, \qquad s(\tau)=\sigma R_1\tau^2[1+\Phi(\tau)]\e^{-\bs\tau},+}
+{+  \notag+}
+{+\end{equation}+}
+{+where $s$ is the creep along the coating. The reflected velocity at the particle center is+}
+{+$-\int_0^\infty\tau(\alpha+\beta\tau\bs)\e^{-\bs\tau}\dd\tau=-\tfrac12UI_H+v_c$, with+}
+{+\begin{equation}+}
+{+  I_H=\int_0^\infty\tau^2\Bigl(1+\frac{2\bs\tau}{1+2\Cmw\tau}\Bigr)\e^{-2\bs\tau}\dd\tau, \qquad+}
+{+  v_c=-\bs\sigma R_1\int_0^\infty\frac{\tau^3[1+\Phi(\tau)]}{1+2\Cmw\tau}\,\e^{-2\bs\tau}\dd\tau .+}
+{+  \notag+}
+{+\end{equation}+}
+{+For $\Cmw=0$ the first part is the wall-induced velocity of a source dipole normal to a no-slip+}
+{+wall.\cite{spagnolie2012hydrodynamics} A force-free particle moves with the ambient flow at its center plus its+}
+{+thermophoretic velocity, so $U=U_0(1+R_1I_T)-\tfrac12UI_H+v_c$, or+}
+{+\begin{equation}+}
+{+  \frac{U}{U_0}=\frac{1+R_1I_T+v_c/U_0}{1+\tfrac12I_H}.+}
+{+  \label{eq:refl_U}+}
+{+\end{equation}+}
+{+The neglected terms are the Fax\'en corrections, of relative order $(a/b)^2$, and the second reflections, so the error+}
+{+is of order $(a/b)^5$. For $\bs$ much larger than $\ds$ and $C_e=\Ctw+\ds/\kc$, $\Phi=-1+2C_e\tau+O(\tau^2)$, which gives+}
+{+$I_T=-\tfrac14{\bs}^{-3}+\tfrac34C_e{\bs}^{-4}$, $I_H={\bs}^{-3}-3\Cmw{\bs}^{-4}$ and $v_c=-\tfrac32\sigma R_1C_e{\bs}^{-4}$ to+}
+{+this order, and hence \cref{eq:refl_series}.+}
+
+=================== sections/conclusion.tex
+diff --git a/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/versions/v1/sections/conclusion.tex b/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/sections/conclusion.tex
+index b4ec6a0..a7f80a5 100644
+--- a/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/versions/v1/sections/conclusion.tex
++++ b/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/sections/conclusion.tex
+@@ -4,34 +4,40 @@
+\begin{itemize}
+  \item Problem solved: quasisteady thermophoresis of an aerosol sphere normal to a wall covered by a coating of finite
+  thickness and [-conductivity,-]{+conductivity on an isothermal substrate,+} slip-flow [-regime;-]{+regime, with+} jump, slip and creep at the coating
+  [-surface. Not-]{+surface; not+} treated before for thermophoresis or, to our knowledge, any phoretic
+  motion.\cite{chen1995axisymmetric,keh2005photophoresis,keh2003thermophoresis}
+  \item [-Method:-]{+Verified solution:+} Hankel transforms and boundary collocation; 134 published uncoated-wall values
+  reproduced;\cite{chen1995axisymmetric,keh2006thermophoresis} [-every table and figure regenerated by a tested code.-]
+[-  \item Reflection factor: the coating enters through a single closed-form $\Phi(\tau)$ between the isothermal and-]
+[-  insulated limits; a thin coating adds its thermal resistance $\ds/\kc$-]{+geometric convergence at rate about+}
+{+  $\valConvLawConst(1-a/b)^{1/2}$ per collocation point, error below $\valErrBudgetN$; independent one-reflection+}
+{+  far-field solution agreeing+} to {+order $(a/b)^5$; an independent Mathematica implementation agreeing to $10^{-9}$.+}
+{+  \item Arrest (main result): with all surface coefficients scaled with+} the [-temperature jump (to-]
+[-  $\valThinDiff$);-]{+Knudsen number,+} the [-effect saturates at $d\approx a$.-]
+[-  \item Role-]{+uncoated cold wall+}
+{+  stopped no particle (\valRegimeBareArrests{}+} of {+325 points), whereas+} the [-parameters-]{+reference coating and a soot-like deposit+}
+{+  ($\kc=1.5$, $d/a=10$) stopped conducting particles ($\ks\ge\valRegimeCoatKsMin$ and $\valRegimeDepKsMin$+} at[-$a/b=0.9$: particle conductivity from minor (\valRangeksUnc) to controlling-]
+[-  (\valRangeksCoat); wall creep slows-] the [-particle \valCreepRatio{} times more-]{+smallest $\Cts$) larger+}
+  than [-on-]{+about $\valRegimeCoatRadMin$--$\valRegimeDepRadMin$~$\mu$m in air at+} a [-bare wall; wall slip raises-]{+stable gap of at least $5\ell$; for+}
+{+  $\Cts=0.02$+} the [-velocity strongly;-]{+deposit holds+} the [-wall temperature jump, which lowers $U/U_0$-]{+particle $\valGapMfpDepKsTenCtFiftieth$ ($\ks=10$) and+}
+{+  $\valGapMfpDepKsHundredCtFiftieth$ ($\ks=100$) mean free paths+} from [-\valCtwUncZero{} to \valCtwUncFour{} on a-]
+[-  bare wall ($0\le\Ctw\le0.4$), changes it by only \valRangeCtwCoat{}-]{+its surface. The particle hovers+} on the
+  [-reference coating.-]
+[-  \item Opposite effects: $\ks=10$, $U/U_0$ from \valSepUncCreepTen{} to \valSepCoatCreepTen{} (about-]
+[-  \valSepCreepShare\% from-]{+counter-flow that+} creep along the [-coating); $\ks=0.1$, from \valSepUncCreepTenth{} to \valSepCoatCreepTenth{}-]
+[-  (factor \valSepFactorNine; \valSepFactorNineNine{} at $a/b=0.99$).-]{+coating drives, as self-propelled particles do above walls. For $\Cts=0.2$ the+}
+{+  stopping gaps lie inside the Knudsen layer and indicate only the trend.+}
+  \item Neutral conductivity: at $\ks(1-\Cts)=1$ the particle leaves the gradient undisturbed, and coated and uncoated
+  walls give the same velocity at every separation (to $10^{-14}$); the coating accelerates particles below this value
+  {+(factor \valSepFactorNine{} for $\ks=0.1$ at $a/b=0.9$, \valSepFactorNineNine{} at $a/b=0.99$)+} and slows those [-above it.-]{+above.+}
+{+  \item Reflection factor: the coating enters through one closed-form $\Phi(\tau)$ between the isothermal and insulated+}
+{+  limits; a thin coating adds its thermal resistance $\ds/\kc$ to the temperature jump (to $\valThinDiff$); the effect+}
+{+  saturates at $d\approx a$, so thick deposits act through their conductivity and surface coefficients alone; far from+}
+{+  the wall the coating first appears at order $(a/b)^4$.+}
+{+  \item Creep controls: for $\ks=10$ at $a/b=0.9$ the coating lowers $U/U_0$ from \valSepUncCreepTen{} to+}
+{+  \valSepCoatCreepTen{}, about \valSepCreepShare\% of it through creep along the coating; the particle conductivity+}
+{+  becomes the controlling parameter (range \valRangeksCoat{} against \valRangeksUnc{} near a bare wall), wall creep slows+}
+{+  the particle \valCreepRatio{} times more than on a bare wall, and the wall temperature jump, which lowers $U/U_0$+}
+{+  from \valCtwUncZero{} to \valCtwUncFour{} on a bare wall, changes it by only \valRangeCtwCoat.+}
+  \item Mechanism: a conducting particle warms the coating beneath it, creep drives gas toward the axis and up against
+  the particle, {+and+} a stagnation point forms $\valStagCoat a$ above the coating; a poorly conducting particle cools the
+  [-coating beneath it-]{+coating,+} and the creep pushes gas and particle toward the wall.[-\item Arrest: for high $\ks$, small $\Cts$, a no-slip coating surface or strong creep, the velocity changes sign and-]
+[-  the particle stops at a stable gap of $\valGapRef a$ to $\valGapKsHundredCtSmall a$; inside the slip-flow range-]
+[-  (gap $\gg\ell$) for $\Cts\le0.02$ (\valGapMfpCtSmall--\valGapMfpKsHundredCtSmall{} mean free paths), only indicative-]
+[-  for $\Cts=0.2$ (\valGapMfpRef{} mean free paths). No arrest near the uncoated wall within the model's range.-]
+  \item Implication: a low-conductivity deposit may limit its own growth for particles that conduct heat better than
+  the gas (EGR coolers) and speed up {+the+} deposition of poorly conducting ones; models [-treating-]{+that treat+} a fouled wall as
+  isothermal may misjudge the deposition rate in either direction.
+  \item Next steps:[-first-reflection closed form containing $\Phi$;-] porous and rough [-deposits;-]{+deposits and the creep coefficient of a deposit surface ($\sigma$); thermal stress+}
+{+  slip;+} two coated walls and motion parallel to a coated wall; [-thermal stress slip on the wall creep; transition-regime (kinetic)-]{+a kinetic (transition-regime)+} treatment of the[-arrest-] gap for
+  [-$\Cts\ge0.1$.-]{+$\Cts\ge0.1$; experiments with particles of contrasting conductivity near clean and fouled cold plates.+}
+\end{itemize}
+
+
+=================== sections/declarations.tex
+diff --git a/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/versions/v1/sections/declarations.tex b/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/sections/declarations.tex
+index c58c8ed..7d56948 100644
+--- a/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/versions/v1/sections/declarations.tex
++++ b/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/sections/declarations.tex
+@@ -1,5 +1,5 @@
+[-\section*{Acknowledgments}-]{+\section*{Funding}+}
+
+[-\TODO{Funding and acknowledgments, if any.}-]{+This research received no external funding.+}
+
+\section*{Author declarations}
+
+=================== sections/introduction.tex
+diff --git a/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/versions/v1/sections/introduction.tex b/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/sections/introduction.tex
+index 9e60eb5..374af8e 100644
+--- a/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/versions/v1/sections/introduction.tex
++++ b/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/sections/introduction.tex
+@@ -22,7 +22,7 @@
+  \item Key observation: once deposition has started, the particles approach not a bare metal wall but a wall covered
+  by a layer of finite thickness and low conductivity, which may itself change the rate of further deposition.
+  \item {[new]} [-Typical-]{+Measured+} EGR soot deposits [-have thermal conductivities close to that of the gas, a few-]{+conduct heat about 1.5+} times [-$0.04$\,W\,m$^{-1}$\,K$^{-1}$ (Lance-]{+better than air (41 against+}
+{+  26\,mW\,m$^{-1}$\,K$^{-1}$, Lance+} et [-al.\cite{lance2009direct}),-]{+al.\cite{lance2009direct}) and are many particle radii thick; thin layers of oil or+}
+{+  condensed hydrocarbons conduct heat less well;+} so $k_c/k=O(0.1$--$1)$ and a[-deposit a few particle-]
+[-  radii-] thick {+deposit+} is the realistic [-case.\TODO{confirm the deposit conductivity range against Lance et al. (2009) before keeping this point}-]{+case.+}
+\end{itemize}
+
+@@ -84,17 +84,23 @@
+  conductivity on an isothermal substrate; jump, slip and creep at the coating surface), solved by Hankel transforms
+  and boundary collocation and validated against 134 published values.
+  \item Contribution [-1:-]{+1 (arrest): with all surface coefficients scaled with the Knudsen number, an uncoated cold wall+}
+{+  stops no particle, whereas a coating, including a soot-like deposit, stops conducting particles larger than about+}
+{+  1--2\,$\mu$m at a stable gap inside the slip-flow range; the particle hovers on the counter-flow driven by creep+}
+{+  along the coating, a balance known so far only for self-propelled particles.\cite{uspal2015self,rohne2025statistical}+}
+{+  \item Contribution 2 (neutral conductivity): the coating accelerates particles with $\ks(1-\Cts)<1$ and slows those+}
+{+  above; at the neutral value the particle leaves the temperature field undisturbed and the wall's thermal condition+}
+{+  has no effect at any separation.+}
+{+  \item Contribution 3 (reflection factor):+} the coating enters through a single closed-form thermal reflection factor
+  $\Phi(\tau)$, with the isothermal and insulated walls as limits; a thin coating [-acts as an added temperature jump equal to-]{+adds+} its thermal [-resistance.-]{+resistance to the+}
+{+  temperature jump, a thick one acts through its conductivity alone, and far from the wall the coating first appears+}
+{+  at order $(a/b)^4$.+}
+  \item Contribution [-2:-]{+4 (creep controls):+} the thermal effect of the coating and the flow driven by creep along the
+  coating are separated; the creep dominates for a conducting [-particle.-]
+[-  \item Contribution 3: the effect of every wall and particle parameter is mapped for $a/b$ up to 0.99 and ranked; the-]
+[-  coating-]{+particle,+} promotes the particle conductivity from a
+  minor to the controlling parameter and makes the wall temperature jump irrelevant.
+  \item[-{[new]}-] Contribution [-4: the switch between the two occurs exactly at $\ks(1-\Cts)=1$, where the particle-]
+[-  leaves the temperature field undisturbed-]{+5 (verification): geometric convergence with an error budget up to $a/b=0.99$,+} and [-the wall's thermal condition has no effect at any separation.-]{+an independent+}
+{+  one-reflection far-field solution that agrees to order $(a/b)^5$.+}
+  \item [-Contribution 5: a coated cold wall accelerates poorly conducting particles but slows,-]{+Recent related work: coupled thermophoretic+} and [-in some cases stops,-]
+[-  conducting ones at-]{+thermocapillary motion near an immiscible fluid+}
+{+  interface (Faltas et al.\cite{faltas2026coupled}) and slow motion normal to two slip walls (Chen et+}
+{+  al.\cite{chen2025slow}) treat other boundaries; none includes conduction through+} a [-stable distance; {[new]} the arrest lies inside the slip-flow range (gap $\gg\ell$) for-]
+[-  small Knudsen numbers.-]{+wall layer.+}
+  \item Outline: \cref{sec:formulation} states the model; \cref{sec:method} gives the solution, its convergence and
+  validation; \cref{sec:parameters} shows how the coating changes the role of each parameter; \cref{sec:mechanism}
+
+=================== sections/problem_formulation.tex
+diff --git a/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/versions/v1/sections/problem_formulation.tex b/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/sections/problem_formulation.tex
+index 4583e6b..4659ee1 100644
+--- a/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/versions/v1/sections/problem_formulation.tex
++++ b/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/sections/problem_formulation.tex
+@@ -122,4 +122,33 @@ the coating adds two, $\kc$ and $\ds$, and changes the meaning of three, $\Ctw$,
+surface whose temperature the particle disturbs.
+
+{+The parameters take the following values in practice. For air at 25$^\circ$C and 1~atm the kinetic-theory mean free+}
+{+path, $\ell=(\eta/p)(\pi R_gT/2M)^{1/2}$ with $p$ the pressure, $R_g$ the gas constant and $M$ the molar mass, is+}
+{+67~nm; it is the definition with which $C_t=2.18$ and $C_m=1.14$ are used,\cite{talbot1980thermophoresis} although+}
+{+molecular-dynamics simulations give a different value.\cite{tsalikis2024new} Then $\Cts=0.2$ corresponds to a particle+}
+{+radius of about 0.7~$\mu$m and $\Cts=0.02$ to about 7~$\mu$m. Since $\ell/a$ enters all four surface coefficients, a+}
+{+particle of another size in the same gas changes $\Cts$, $\Cms$, $\Ctw$ and $\Cmw$ together. The parametric study of+}
+{+\cref{sec:parameters} varies them one at a time, as in earlier work,\cite{chen1995axisymmetric,keh2005photophoresis}+}
+{+whereas the comparison of particle sizes in \cref{sec:arrest} scales them together, with $\Ctw=\Cts$ and+}
+{+$\Cmw=\Cms=\Cts/2$. The conductivity ratio $\ks$ ranges from a few for organic and polymer particles to several+}
+{+hundred for salt particles such as NaCl.\cite{chen1995axisymmetric,schadt1961thermal} Soot deposits from diesel exhaust+}
+{+are about 98\% porous and conduct heat at about 41~mW\,m$^{-1}$\,K$^{-1}$ at 25$^\circ$C (Lance et+}
+{+al.\cite{lance2009direct}), against 26~mW\,m$^{-1}$\,K$^{-1}$ for air, so $\kc\approx1.5$. A porous layer whose+}
+{+solid conducts better than the gas cannot conduct worse than the series arrangement of its phases, which for such+}
+{+porosities is within a few percent of the gas,\cite{torquato2002random} so $\kc$ is rarely much below 1 unless the pores+}
+{+are smaller than $\ell$. The reference coating with $\kc=0.1$ is therefore an idealized, strongly insulating layer+}
+{+chosen because it makes the coating effects large; \cref{sec:arrest} repeats the main results for a soot-like deposit with+}
+{+$\kc=1.5$ and $d/a=10$, since deposits are much thicker than the particles that form them.+}
+
+{+The neglected effects can be estimated for a gradient $E=10^4$~K\,m$^{-1}$ in air. The velocity scale is then+}
+{+$U_s=C_s\nu E/T_0\approx0.6$~mm\,s$^{-1}$, and $|U_0|$ is a fraction of it [\cref{eq:U0}]. A particle of unit density+}
+{+and radius 0.7~$\mu$m settles at about 0.06~mm\,s$^{-1}$, but one of 7~$\mu$m at about 6~mm\,s$^{-1}$, so for large+}
+{+particles the results apply to walls along which gravity acts, such as vertical walls; a translation parallel to a+}
+{+plane wall produces no force normal to it in Stokes flow.\cite{goldman1967slow} The P\'eclet number of Brownian+}
+{+motion, $|U_0|a/D$ with $D$ the Brownian diffusivity, is of order 10 for $a=0.7$~$\mu$m and $10^3$ for 7~$\mu$m, so+}
+{+Brownian motion blurs the stopping positions of the smaller particles but not of the larger ones. Finally, for the+}
+{+soot deposit (thermal diffusivity about $1.6\times10^{-6}$~m$^2$\,s$^{-1}$), conduction across a layer ten particle+}
+{+radii thick takes less than a tenth of the time the particle needs to move one radius, so the coating responds+}
+{+quasisteadily.+}
+
+\begin{table}[t]
+  \centering
+
+=================== sections/results.tex
+diff --git a/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/versions/v1/sections/results.tex b/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/sections/results.tex
+index 1d08b4f..2c6e3e4 100644
+--- a/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/versions/v1/sections/results.tex
++++ b/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/sections/results.tex
+@@ -27,6 +27,16 @@ slower, and the particle with $\ks=100$ reversed its direction at $a/b=\valArres
+
+\Cref{fig:kp} shows the same effect over the whole range $10^{-2}\le\ks\le10^3$. Near the uncoated wall
+[\cref{fig:kp}(a)], $U/U_0$ depended only weakly on [-$\ks$, with a shallow maximum near $\ks=1$;-]{+$\ks$;+} at $a/b=0.9$ it varied between \valRangeksUncLo{} and
+\valRangeksUncHi. {+Each curve has a shallow maximum, which moved from $\ks=\valKsMaxHalf$ at $a/b=0.5$ to+}
+{+\valKsMaxNineNine{} at $a/b=0.99$. The far-field result \cref{eq:refl_series} shows why. The reflected temperature+}
+{+gradient, of order $(a/b)^3$, raises the velocity of a conducting particle ($R_1<0$) and lowers that of a poorly+}
+{+conducting one, whereas the creep along the wall, of order $(a/b)^4$, does the opposite. Both vanish at the+}
+{+conductivity $1/(1-\Cts)$ for which $R_1=0$, and the maximum lies exactly there at $a/b=\valKsMaxNeutralAb$; farther+}
+{+from the wall the thermal reflection wins and the maximum lies at larger $\ks$, nearer to it the creep wins. The same competition makes the curves of \cref{fig:kp_ab}(a) cross between+}
+{+$a/b\approx0.1$ and 0.5: a more conducting particle is faster far from the wall and slower near it. The+}
+{+one-reflection solution \cref{eq:refl_U} reproduces these crossings, and the curves of \cref{fig:ct_ab}(a) cross for+}
+{+the same reason below $a/b\approx0.15$, where the differences are below $10^{-3}$.+}
+
+Near the coated wall [\cref{fig:kp}(b)], $U/U_0$ fell monotonically with $\ks$, mostly between
+$\ks=1$ and 100, from \valRangeksCoatHi{} at $\ks=0.01$ to \valRangeksCoatLo{} at $\ks=1000$ for $a/b=0.9$. The velocity changed sign
+at $\ks=\valKpRootNine$, \valKpRootNineFive{} and \valKpRootNineNine{} for $a/b=0.9$, 0.95 and 0.99. The coating thus turns the particle conductivity from a minor
+@@ -103,8 +113,10 @@ at every separation, from \valDLoKsTenthNine{} at $d/a=10^{-3}$ to \valDHiKsTent
+\valDLoKsTenthNineNine{} to \valDHiKsTenthNineNine{} for $a/b=0.99$. For $\ks=10$ [\cref{fig:d}(b)] it fell, from
+\valRangeDCoatHi{} to \valRangeDCoatLo{} at $a/b=0.9$, and at $a/b=0.99$ it changed sign at $d/a=\valDRootNineNine$. In both panels most of the change took place between $d/a=0.01$ and 1, and the curves were nearly flat
+beyond $d/a=1$. [-\finding{The-]{+The+} saturation follows from \cref{eq:Phi}. The temperature disturbance of the particle reaches
+the wall through components $\e^{-\tau(z+2\bs)}$, which weight wavenumbers $\tau$ of order $1/b$. Once $d$ exceeds
+about $b$, which near the wall is about $a$, $\tanh(\tau\ds)$ is close to 1 and the coating behaves as the
+semi-infinite layer of limit [-(iii).}\TODO{supporting reference needed}-]{+(iii); for thin layers, $\tanh(\tau\ds)\approx\tau\ds$ and only $\ds/\kc$ matters+}
+{+[\cref{eq:Phi_thin}]. Real deposits, which are many particle radii thick, therefore act on an approaching particle only+}
+{+through their conductivity and their surface coefficients, not through their thickness.+}
+
+\begin{figure}[t]
+@@ -123,5 +135,8 @@ insulated wall (\valThickNoCreepPct\%). With creep [\cref{fig:thick}(b)] the sam
+\valThickCreepKcTen, \valThickCreepKcOne, \valThickCreepKcTenth{} and \valThickCreepKcHundredth{} (\valThickCreepPct\%),
+and the walls with $\kc=0.1$ and 0.01 reversed the motion at $a/b=\valArrestDTen$ and \valArrestDTenKcSmall. Even a coating more conductive than the gas ($\kc=10$) slowed the particle, because the
+uncoated wall is perfectly conducting [limit (i) of $\Phi$]. The {+curve for $\kc=1$ is close to a realistic soot+}
+{+deposit ($\kc\approx1.5$, \cref{sec:geometry}): with creep it lowered $U/U_0$ at $a/b=0.9$ from \valThickCreepIso{}+}
+{+to \valThickCreepKcOne, a reduction by a factor of almost two, so the effects found for the reference coating are not+}
+{+confined to unrealistically insulating layers. The+} thermal condition of a thick wall therefore acts on
+the particle mainly through the thermal creep that it allows along the wall surface.
+
+@@ -175,5 +190,7 @@ coated wall [\cref{fig:sigma_ab}(b), from \valSigCoatZero{} to \valSigCoatTwo],
+uncoated wall never reversed the motion (\valSigUncTwoNineNine{} at $a/b=0.99$ for $\sigma=2$), whereas on the coated
+wall the sign changed at $a/b=\valArrestRef$, \valArrestSigmaOneHalf{} and \valArrestSigmaTwo{} for $\sigma=1$, 1.5
+and 2. {+Because $U$ is linear in $\sigma$, the creep ratio at which the velocity vanishes follows from two solutions;+}
+{+on the coated wall it was $\sigma=\valSigRootNine$, \valSigRootNineFive{} and \valSigRootNineNine{} for $a/b=0.9$,+}
+{+0.95 and 0.99.+}
+
+\begin{figure}[t]
+@@ -185,19 +202,4 @@ and 2.
+\end{figure}
+
+[-\Cref{fig:sigma} shows the linear dependence on $\sigma$ at all separations. Near the uncoated wall-]
+[-[\cref{fig:sigma}(a)] the lines were shallow (at $a/b=0.5$, from \valSigUncZeroFive{} to \valSigUncTwoFive{} between-]
+[-$\sigma=0$ and 2; at $a/b=0.99$, from \valSigUncZeroNineNine{} to \valSigUncTwoNineNine). Near the coated wall-]
+[-[\cref{fig:sigma}(b)] they were much steeper (from \valSigCoatZeroFive{} to \valSigCoatTwoFive{} at $a/b=0.5$), and-]
+[-they crossed zero at $\sigma=\valSigRootNine$, \valSigRootNineFive{} and \valSigRootNineNine{} for $a/b=0.9$, 0.95-]
+[-and 0.99.-]
+
+[-\begin{figure}[t]-]
+[-  \centering-]
+[-  \includegraphics[width=\textwidth]{figures/fig12.pdf}-]
+[-  \caption{$U/U_0$ versus the wall creep ratio $\sigma$. Curves: $a/b=0.5$, 0.7, 0.8, 0.9, 0.95 and 0.99. (a) Uncoated-]
+[-  wall; (b) coated wall ($d/a=1$, $\kc=0.1$).}-]
+[-  \label{fig:sigma}-]
+[-\end{figure}-]
+
+\Cref{fig:cmw_ab} shows that frictional slip at the wall raised $U/U_0$ on both walls, consistent with a weaker viscous
+retardation of the particle by a slipping wall. At $a/b=0.9$, $U/U_0$ rose from \valCmwUncZero{} to \valCmwUncFifth{} between
+@@ -323,35 +325,30 @@ axis opposes the motion of the particle toward the coated wall.
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig19.pdf}
+  \caption{Streamlines in the laboratory frame at [-$a/b=0.7$ for $\ks=10$.-]{+$a/b=0.7$.+} (a) Uncoated [-wall; (b)-]{+wall, $\ks=10$; (b)--(d)+} coated wall
+  ($d/a=1$, [-$\kc=0.1$).-]{+$\kc=0.1$) with $\ks=10$, 0.1 and 100.+} Solid lines, [-streamlines;-]{+streamlines (levels spaced geometrically from the+}
+{+  largest $|\Psi|$ of each panel);+} dashed line, $\Psi=0$; blue arrows, flow direction; orange arrow, particle
+  [-velocity.}-]{+velocity; tan, coating; gray, substrate.}+}
+  \label{fig:stream}
+\end{figure}
+
+[-\Cref{fig:stream_kp} shows-]{+Panels (c) and (d) of \cref{fig:stream} show+} that the particle conductivity reverses the creep. Just above the coating surface, the gas
+under the poorly conducting particle was colder than farther out ($\valTwAxisKsTenth Ea$ on the axis and
+$\valTwFarKsTenth Ea$ at $\rho=2.4a$), because the particle diverts the heat flux around itself; the creep then drives gas away from the axis,
+the flow below the particle is directed toward the wall everywhere, and neither a dividing streamline nor a
+stagnation point appears [-[\cref{fig:stream_kp}(a)].-]{+[\cref{fig:stream}(c)].+} Under the highly conducting particle, which concentrates the heat
+flux, the gas was warmer by $\valTwWarmKsHundred Ea$ than farther out ($\valTwAxisKsHundred Ea$ on the axis and
+$\valTwFarKsHundred Ea$ at $\rho=2.4a$), the stagnation point rose to $\valStagKsHundred a$ above the coating, and the
+dividing streamline crossed the axis at $z=\valDivideKsHundred a$
+[-[\cref{fig:stream_kp}(b)].-]{+[\cref{fig:stream}(d)].+} These two patterns explain why the coating accelerates poorly conducting particles and slows
+conducting ones (\crefrange{fig:kp_ab}{fig:kc}).
+
+[-\begin{figure}[t]-]
+[-  \centering-]
+[-  \includegraphics[width=\textwidth]{figures/fig20.pdf}-]
+[-  \caption{Streamlines in the laboratory frame at $a/b=0.7$ near the coated wall ($d/a=1$, $\kc=0.1$). (a) $\ks=0.1$;-]
+[-  (b) $\ks=100$. Solid lines, streamlines; dashed line, $\Psi=0$; blue arrows, flow direction; orange arrow,-]
+[-  particle velocity.}-]
+[-  \label{fig:stream_kp}-]
+[-\end{figure}-]
+
+\subsection{Ranking of the parameters}\label{sec:ranking}
+
+\Cref{tab:coated} lists $U/U_0$ for the coated wall for four particle conductivities and two [-values of $\Cts$.-]{+particle sizes,+}
+{+$\Cts=0.2$ and 0.02; for the larger particle all surface coefficients are ten times smaller (\cref{sec:geometry}).+} For
+$\Cts=0.02$ the sign changed at [-$a/b=\valArrestCtSmall$-]{+$a/b=\valArrestConsKsTenCtFiftieth$+} for $\ks=10$ and at
+[-$a/b=\valArrestKsHundredCtSmall$-]{+$a/b=\valArrestConsKsHundredCtFiftieth$+} (a gap of [-$\valGapKsHundredCtSmall-]{+$\valGapConsKsHundredCtFiftieth+} a$) for $\ks=100$, and $U/U_0$
+reached \valUminKsHundredCtSmall{} at $a/b=0.9$ for $\ks=100$. For a highly conducting particle with a small temperature jump, $U_0$ itself is small: \cref{eq:U0}
+gives $U_0/U_s=\valUzeroKsHundredCtSmall$ for $\ks=100$ and $\Cts=0.02$, compared with \valUzeroRef{} for $\ks=10$ and
+$\Cts=0.2$. The creep along the coating does not decrease with $\ks$, so the flow it drives can exceed the isolated
+@@ -360,6 +357,6 @@ velocity.
+\begin{table}[t]
+  \centering
+  \caption{Normalized velocity $U/U_0$ of a sphere moving normal to the coated wall ($d/a=1$, $\kc=0.1$, [-$\Ctw=2\Cmw=0.2$, $\sigma=1$).}-]{+$\sigma=1$)+}
+{+  for two particle sizes: $\Cts=2\Cms=\Ctw=2\Cmw=0.2$ and 0.02.}+}
+  \label{tab:coated}
+  \small
+@@ -404,21 +401,41 @@ properties and the wall slip, and the wall temperature jump becomes irrelevant.
+Whenever $U/U_0$ changes from positive to negative as $a/b$ increases, the particle moves toward the wall at larger
+distances and away from it at smaller distances. It therefore slows down as it approaches the wall and stops where
+$U=0$, and this position is stable.[-Near the coated wall the particle stops at a gap of $\valGapRef a$ in the reference-]
+[-case, $\valGapSigmaTwo a$ for $\sigma=2$, $\valGapCmwZero a$ for a no-slip coating surface, $\valGapCtZero a$ for-]
+[-$\Cts=0$, and $\valGapKsHundredCtSmall a$ for $\ks=100$ with $\Cts=0.02$. No such arrest occurs near the uncoated wall within the range of the model.-] \finding{The arrested particle hovers on the flow that the wall itself drives. The
+creep along the coating, produced by the temperature disturbance of the particle, pumps gas toward the axis and
+against the particle [-(\cref{fig:stream});-]{+[\cref{fig:stream}(b,d)];+} it balances the thermophoretic drive at a height that is stable because
+the counter-flow strengthens as the gap closes. [-Uspal et al.\cite{uspal2015self} showed-]
+[-that wall-induced-]{+Wall-induced+} phoretic flows can hold self-propelled (active) colloids
+at a stable height above a planar [-wall.-]{+wall, as shown by Uspal et al.,\cite{uspal2015self} and such hovering is observed+}
+{+for light-driven active particles.\cite{rohne2025statistical}+} Here the same balance arises for a passive particle in an
+imposed gradient, and it needs only a wall that conducts heat less well than a bare metal surface.}
+\Cref{tab:equilibrium} lists the stable positions found in this [-work.-]{+work in three groups.+}
+
+{+The model holds for small Knudsen numbers based on both the particle radius and the gap, and the stopping positions+}
+{+must be judged on the second. Since $\ell/a=\Cts/C_t$, the gap in mean free paths is $(b-a)/\ell=[(b-a)/a]\,C_t/\Cts$,+}
+{+listed in the last column of \cref{tab:equilibrium}. Near the reference coating, the reference particle ($\Cts=0.2$,+}
+{+$a/\ell\approx11$) stops only $\valGapRef a$, or $\valGapMfpRef$ mean free paths, from the coating, inside the Knudsen+}
+{+layer, and the other variations of the first group stop within about two mean free paths. These positions indicate+}
+{+the trend but not the position, as do all results for $0.9<a/b\le0.99$ at $\Cts=0.2$, where the continuum+}
+{+description of the gap may fail;\cite{keh2005photophoresis} they are reported, as in earlier+}
+{+work,\cite{chen1995axisymmetric,keh2005photophoresis} for completeness and for comparison.+}
+
+{+The second group of \cref{tab:equilibrium} shows that larger particles stop farther away, in particle radii and still+}
+{+more in mean free paths. For a particle ten times larger than the reference one in the same gas, all four surface+}
+{+coefficients are ten times smaller ($\Cts=0.02$), and the gap is $\valGapConsKsTenCtFiftieth a$, or+}
+{+$\valGapMfpConsKsTenCtFiftieth\ell$, for $\ks=10$ and $\valGapConsKsHundredCtFiftieth a$, or+}
+{+$\valGapMfpConsKsHundredCtFiftieth\ell$, for $\ks=100$, well inside the slip-flow range. In the continuum limit, where+}
+{+all slip and jump coefficients vanish but thermal creep remains, the particle stops at $\valGapConsKsTenCtZero a$ and+}
+{+$\valGapConsKsHundredCtZero a$. The arrest is therefore a robust prediction for particles much larger than the mean+}
+{+free path, which are also those whose motion near walls the slip-flow model describes best. The third group repeats+}
+{+these cases for a soot-like deposit ($\kc=1.5$, $d/a=10$, \cref{sec:geometry}). The deposit stops the particles closer+}
+{+to the surface than the reference coating, but for $\Cts=0.02$ still at $\valGapMfpDepKsTenCtFiftieth\ell$ for+}
+{+$\ks=10$ and $\valGapMfpDepKsHundredCtFiftieth\ell$ for $\ks=100$.+}
+
+\begin{table}[t]
+  \centering
+  \caption{Stable positions of the particle near the coated wall, where $U=0$, {+in three groups, each+} ordered by the
+  gap in mean free paths. $(a/b)_e$, separation parameter; $(b-a)/a$, gap in particle radii; $(b-a)/\ell$, gap in
+  mean free paths, from $a/\ell=C_t/\Cts$ with $C_t=2.18$ (the slip-flow model requires $(b-a)/\ell\gg1$). [-Parameters-]{+In the+}
+{+  second and third groups the wall coefficients scale with those of the particle; parameters+} not listed take their
+  reference values.}
+  \label{tab:equilibrium}
+  \small
+@@ -432,29 +449,42 @@ the stable positions found in this work.
+\end{table}
+
+{+\Cref{fig:regime} maps where the arrest occurs over the plane of particle conductivity and particle size, with the+}
+{+surface coefficients scaled consistently, for $a/b\le0.99$. \finding{Near the uncoated wall the particle was arrested+}
+{+nowhere in this plane [\cref{fig:regime}(a)], whereas both coatings arrested every sufficiently conducting particle+}
+{+over a wide range of sizes [\cref{fig:regime}(b,c)].} The bare-wall result agrees with the monotone+}
+{+retardation found by Chen and Keh\cite{chen1995axisymmetric} near an isothermal wall. The arrest region lies entirely on the conducting side of the+}
+{+neutral line $\ks(1-\Cts)=1$, where the coating slows the particle, and the stopping gap grows in mean free paths as the+}
+{+particle grows. Inside the slip-flow range (gap at least $5\ell$), arrest required $\ks\ge\valRegimeCoatKsMin$ for the+}
+{+reference coating and $\ks\ge\valRegimeDepKsMin$ for the deposit at the smallest $\Cts$ shown, and particles larger+}
+{+than about $\valRegimeCoatRadMin$ and $\valRegimeDepRadMin$~$\mu$m in air at atmospheric pressure ($\Cts\le\valRegimeCoatCtMax$+}
+{+and $\valRegimeDepCtMax$). Earlier sections varied the wall coefficients independently of the particle's. Held at+}
+{+$\Ctw=2\Cmw=0.2$ while $\Cts$ is reduced, they make even the uncoated wall stop a highly conducting particle; such a+}
+{+wall needs slip and jump coefficients ten times those of the particle, whereas a wall with the same accommodation as+}
+{+the particle never stops it (\cref{fig:regime}).+}
+
+{+\begin{figure}[t]+}
+{+  \centering+}
+{+  \includegraphics[width=\textwidth]{figures/figregime.pdf}+}
+{+  \caption{Regime map of the arrest over the particle conductivity $\ks$ and size ($\Cts=\Ctw=2\Cms=2\Cmw$; right axis,+}
+{+  particle radius in air at 25$^\circ$C and 1~atm), $\sigma=1$. (a) Uncoated wall; (b) reference coating ($\kc=0.1$,+}
+{+  $d/a=1$); (c) soot-like deposit ($\kc=1.5$, $d/a=10$). Gray, no stable position for $a/b\le0.99$; colors, the gap at+}
+{+  the stable position in mean free paths. Dashed line, neutral conductivity $\ks(1-\Cts)=1$, left of which the coating+}
+{+  accelerates the particle.}+}
+{+  \label{fig:regime}+}
+{+\end{figure}+}
+
+A cold wall covered by a low-conductivity layer can thus hold a conducting particle at a finite distance instead of
+collecting it, while it collects a poorly conducting particle faster than a bare wall. For the fouling of cooled
+surfaces such as EGR coolers,\cite{park2018parametric,hoard2008diesel} these results suggest that [-a-]{+the soot+} deposit
+[-of low-]
+[-conductivity-]{+itself+} slows the further deposition of particles that conduct heat better than the gas, and may stop [-it-]{+that of large+}
+{+ones+} near [-the-]{+its+} surface. This self-limiting mechanism may contribute to the saturation of the fouling effect observed in
+laboratory tests,\cite{park2018parametric} together with removal mechanisms that are not included here.
+
+The model [-holds for small Knudsen numbers based on both the particle radius and the gap, and the arrest positions-]
+[-must be judged on the second. Since $\ell/a=\Cts/C_t$, the gap in mean free paths is $(b-a)/\ell=[(b-a)/a]\,C_t/\Cts$,-]
+[-listed in the last column of \cref{tab:equilibrium}. The reference particle ($\Cts=0.2$, $a/\ell\approx11$) stops only $\valGapMfpRef$ mean-]
+[-free paths from the coating, where the slip-flow description of the gap does not hold. The other arrests with-]
+[-$\Cts=0.1$ or 0.2 lie at gaps of one to a few mean free paths, so they indicate the trend but not the position. For a larger particle with $\Cts=0.02$ ($a/\ell\approx109$) the gap is-]
+[-$\valGapMfpCtSmall\ell$ for $\ks=10$ and $\valGapMfpKsHundredCtSmall\ell$ for $\ks=100$, well inside the slip-flow range,-]
+[-and for $\Cts=0$ (the continuum limit $\ell/a\to0$) the arrest at $\valGapCtZero a$ needs no slip-flow correction at-]
+[-all. The arrest is therefore a robust prediction for particles much larger than the mean free path, which are also-]
+[-those whose thermophoresis near walls is best described by the present model. Since the mean free path of air at-]
+[-25$^\circ$C and 1~atm is about 67~nm,\TODO{confirm 67~nm; 68~nm is the usual value at 25$^\circ$C} $\Cts=0.02$-]
+[-corresponds around atmospheric pressure to a particle radius of about 7~$\mu$m, and $\Cts=0.2$ to about-]
+[-0.7~$\mu$m.\cite{keh2006thermophoresis} Keh and Hsu\cite{keh2005photophoresis} pointed out that the continuum-]
+[-description of the gap may fail at $a/b>0.9$ when $\Cms=0.1$; the results for $0.9<a/b\le0.99$ at $\Cts=0.2$ are-]
+[-reported, as in earlier work,\cite{chen1995axisymmetric,keh2005photophoresis} for completeness and for comparison.-]{+has further limits.+} The coating was taken as a homogeneous solid layer with a flat surface on an isothermal
+substrate, whereas real deposits are porous and [-rough. Unless varied,-]{+rough, and+} the [-ratios $\Cts/\Cms$-]{+creep coefficient of a deposit surface,+} and [-$\Ctw/\Cmw$ were fixed at 2,-]{+hence+}
+{+$\sigma$, is not known; the arrest weakens as $\sigma$ decreases (\cref{fig:sigma_ab})+} and [-thermal-]{+disappears without wall+}
+{+creep (\cref{fig:separation}). Thermal+} stress slip, which may change the creep on both
+surfaces,\cite{sone1972flow,li2010thermophoresis,chang2012effects} was [-neglected.-]{+neglected, and for Knudsen numbers of order one+}
+{+the slip-flow description gives way to the transition regime, where thermophoretic forces have recently been+}
+{+measured.\cite{jansen2025experiments}+} Finally, the results are for an isolated particle; the coating effect on a cloud
+of particles may differ because of particle interactions.\cite{keh1995particle}
+
+=================== tables/coated.tex
+diff --git a/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/versions/v1/tables/coated.tex b/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/tables/coated.tex
+index 0b5e8f4..d96e9c3 100644
+--- a/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/versions/v1/tables/coated.tex
++++ b/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/tables/coated.tex
+@@ -1,12 +1,12 @@
+% generated by code/tables.py
+0.1 & 0.9998 & 0.9996 & 0.9989 & 0.9985 & 0.9997 & 0.9995 & [-0.9978-]{+0.9977+} & [-0.9920-]{+0.9918+} \\
+0.2 & 0.9988 & 0.9967 & 0.9901 & 0.9865 & [-0.9985-]{+0.9984+} & [-0.9963-]{+0.9961+} & [-0.9802-]{+0.9790+} & [-0.9274-]{+0.9225+} \\
+0.3 & 0.9971 & 0.9894 & 0.9662 & 0.9535 & [-0.9959-]{+0.9957+} & [-0.9879-]{+0.9870+} & [-0.9322-]{+0.9257+} & [-0.7509-]{+0.7256+} \\
+0.4 & 0.9943 & 0.9756 & 0.9206 & 0.8910 & [-0.9915-]{+0.9908+} & [-0.9721-]{+0.9694+} & [-0.8416-]{+0.8217+} & [-0.4218-]{+0.3432+} \\
+0.5 & 0.9900 & 0.9532 & 0.8477 & 0.7915 & [-0.9846-]{+0.9831+} & [-0.9463-]{+0.9397+} & [-0.6998-]{+0.6521+} & [-$-0.0845$-]{+$-0.2714$+} \\
+0.6 & 0.9833 & 0.9191 & 0.7419 & 0.6486 & [-0.9741-]{+0.9711+} & [-0.9070-]{+0.8934+} & [-0.5016-]{+0.4050+} & [-$-0.7694$-]{+$-1.1449$+} \\
+0.7 & 0.9726 & 0.8686 & 0.5974 & 0.4570 & [-0.9577-]{+0.9519+} & [-0.8486-]{+0.8227+} & [-0.2490-]{+0.0753+} & [-$-1.5928$-]{+$-2.2589$+} \\
+0.8 & 0.9535 & 0.7925 & 0.4078 & 0.2136 & [-0.9299-]{+0.9186+} & [-0.7602-]{+0.7137+} & [-$-0.0400$-]{+$-0.3204$+} & [-$-2.4250$-]{+$-3.4716$+} \\
+0.9 & 0.9109 & 0.6662 & 0.1661 & $-0.0770$ & [-0.8714-]{+0.8480+} & [-0.6127-]{+0.5331+} & [-$-0.3036$-]{+$-0.6833$+} & [-$-2.8974$-]{+$-4.2382$+} \\
+0.95 & 0.8586 & 0.5570 & 0.0247 & $-0.2264$ & [-0.8008-]{+0.7649+} & [-0.4833-]{+0.3858+} & [-$-0.3618$-]{+$-0.7295$+} & [-$-2.6461$-]{+$-3.8727$+} \\
+0.99 & 0.7183 & 0.3764 & $-0.0870$ & $-0.2964$ & [-0.6096-]{+0.5626+} & [-0.2693-]{+0.1865+} & [-$-0.2534$-]{+$-0.4812$+} & [-$-1.5601$-]{+$-2.2640$+} \\
+
+=================== tables/equilibrium.tex
+diff --git a/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/versions/v1/tables/equilibrium.tex b/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/tables/equilibrium.tex
+index 6542598..1fce6e7 100644
+--- a/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/versions/v1/tables/equilibrium.tex
++++ b/home/user/rp_agent/papers/thermophoresis-of-an-aerosol-sphere-normal-to-a-coated-wall/tables/equilibrium.tex
+@@ -1,13 +1,30 @@
+% generated by code/arrest.py; {+three groups, each+} sorted by gap/l
+{+\multicolumn{4}{l}{Reference coating ($\kc=0.1$, $d/a=1$), $\Cts=0.2$ unless listed} \\+}
+{+\quad+} Reference case & \valArrestRef & \valGapRef & \valGapMfpRef \\
+{+\quad+} $d/a=10$ & \valArrestDTen & \valGapDTen & \valGapMfpDTen \\
+{+\quad+} $d/a=10$, $\kc=0.01$ & \valArrestDTenKcSmall & \valGapDTenKcSmall & \valGapMfpDTenKcSmall \\
+{+\quad+} $\Cmw=0.05$ & \valArrestCmwHalf & \valGapCmwHalf & \valGapMfpCmwHalf \\
+{+\quad+} $\sigma=1.5$ & \valArrestSigmaOneHalf & \valGapSigmaOneHalf & \valGapMfpSigmaOneHalf \\
+{+\quad+} $\ks=100$ & \valArrestKsHundred & \valGapKsHundred & \valGapMfpKsHundred \\
+{+\quad+} $\Cmw=0$ & \valArrestCmwZero & \valGapCmwZero & \valGapMfpCmwZero \\
+{+\quad+} $\sigma=2$ & \valArrestSigmaTwo & \valGapSigmaTwo & \valGapMfpSigmaTwo \\
+{+\addlinespace+}
+{+\multicolumn{4}{l}{Reference coating, larger particles ($\Ctw=\Cts$, $\Cmw=\Cms=\Cts/2$)} \\+}
+{+\quad $\ks=10$,+} $\Cts=0.1$ & [-\valArrestCtTenth-]{+\valArrestConsKsTenCtTenth & \valGapConsKsTenCtTenth & \valGapMfpConsKsTenCtTenth \\+}
+{+\quad $\ks=100$, $\Cts=0.1$ & \valArrestConsKsHundredCtTenth & \valGapConsKsHundredCtTenth+} & [-\valGapCtTenth-]{+\valGapMfpConsKsHundredCtTenth \\+}
+{+\quad $\ks=10$, $\Cts=0.05$ & \valArrestConsKsTenCtTwentieth & \valGapConsKsTenCtTwentieth+} & [-\valGapMfpCtTenth-]{+\valGapMfpConsKsTenCtTwentieth+} \\
+{+\quad $\ks=100$, $\Cts=0.05$ & \valArrestConsKsHundredCtTwentieth & \valGapConsKsHundredCtTwentieth & \valGapMfpConsKsHundredCtTwentieth \\+}
+{+\quad $\ks=10$,+} $\Cts=0.02$ & [-\valArrestCtSmall-]{+\valArrestConsKsTenCtFiftieth+} & [-\valGapCtSmall-]{+\valGapConsKsTenCtFiftieth+} & [-\valGapMfpCtSmall-]{+\valGapMfpConsKsTenCtFiftieth+} \\
+{+\quad+} $\ks=100$, $\Cts=0.02$ & [-\valArrestKsHundredCtSmall-]{+\valArrestConsKsHundredCtFiftieth+} & [-\valGapKsHundredCtSmall-]{+\valGapConsKsHundredCtFiftieth+} & [-\valGapMfpKsHundredCtSmall-]{+\valGapMfpConsKsHundredCtFiftieth+} \\
+{+\quad $\ks=10$, $\Cts=0$ & \valArrestConsKsTenCtZero & \valGapConsKsTenCtZero & $\infty$ \\+}
+{+\quad $\ks=100$, $\Cts=0$ & \valArrestConsKsHundredCtZero & \valGapConsKsHundredCtZero & $\infty$ \\+}
+{+\addlinespace+}
+{+\multicolumn{4}{l}{Soot-like deposit ($\kc=1.5$, $d/a=10$; $\Ctw=\Cts$, $\Cmw=\Cms=\Cts/2$)} \\+}
+{+\quad $\ks=10$, $\Cts=0.1$ & \valArrestDepKsTenCtTenth & \valGapDepKsTenCtTenth & \valGapMfpDepKsTenCtTenth \\+}
+{+\quad $\ks=100$, $\Cts=0.1$ & \valArrestDepKsHundredCtTenth & \valGapDepKsHundredCtTenth & \valGapMfpDepKsHundredCtTenth \\+}
+{+\quad $\ks=10$, $\Cts=0.05$ & \valArrestDepKsTenCtTwentieth & \valGapDepKsTenCtTwentieth & \valGapMfpDepKsTenCtTwentieth \\+}
+{+\quad $\ks=10$, $\Cts=0.02$ & \valArrestDepKsTenCtFiftieth & \valGapDepKsTenCtFiftieth & \valGapMfpDepKsTenCtFiftieth \\+}
+{+\quad $\ks=100$, $\Cts=0.05$ & \valArrestDepKsHundredCtTwentieth & \valGapDepKsHundredCtTwentieth & \valGapMfpDepKsHundredCtTwentieth \\+}
+{+\quad $\ks=100$, $\Cts=0.02$ & \valArrestDepKsHundredCtFiftieth & \valGapDepKsHundredCtFiftieth & \valGapMfpDepKsHundredCtFiftieth \\+}
+{+\quad $\ks=10$, $\Cts=0$ & \valArrestDepKsTenCtZero & \valGapDepKsTenCtZero & $\infty$ \\+}
+{+\quad $\ks=100$,+} $\Cts=0$ & [-\valArrestCtZero-]{+\valArrestDepKsHundredCtZero+} & [-\valGapCtZero-]{+\valGapDepKsHundredCtZero+} & $\infty$ \\
