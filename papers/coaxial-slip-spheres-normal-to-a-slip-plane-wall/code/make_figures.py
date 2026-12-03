@@ -127,7 +127,7 @@ def fig_contact():
     # (c) regime map from the lubrication theory
     ax = fig.add_subplot(gs[1, :])
     n = 61
-    u = np.logspace(-2, 4, n)
+    u = np.logspace(-2, 4.5, n)
     LS, LW = np.meshgrid(u, u, indexing="ij")
     d = 1e-3
     C = np.zeros_like(LS)
@@ -148,8 +148,8 @@ def fig_contact():
     kw = dict(color="w", ha="center", va="center", fontsize=10)
     ax.text(0.06, 0.06, r"$1/\delta$", **kw)
     ax.text(3e3, 0.06, r"$1/(4\delta)$", **kw)
-    ax.text(0.06, 3e3, r"$1/(4\delta)$", **kw)
-    ax.text(3e3, 3e3, r"$\ln(1/\delta)$", **kw)
+    ax.text(0.08, 1e3, r"$1/(4\delta)$", **kw)
+    ax.text(8e3, 1e4, r"$\ln(1/\delta)$", **kw)
     # computed cases of panels (a)-(b) at delta = 1e-3 a1 (finite slip lengths only)
     for c, b in zip(COL[1:4], [0.1, 1.0, 10.0]):
         ax.plot([1e3 * 1.0], [1e3 / b], "o", mfc=c, mec="w", ms=6)
