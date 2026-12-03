@@ -39,6 +39,9 @@ class ProjectState:
     approvals: list[dict] = field(default_factory=list)
     # 1st-draft skill: "" (not started) -> "audit" (edits locked) -> "editing" -> "done"
     draft1_status: str = ""
+    # respond-to-reviewers skill: current round and "" -> "plan" (revised .tex locked) -> "editing" -> "done"
+    revision_round: int = 0
+    revision_status: str = ""
 
 
 class Project:

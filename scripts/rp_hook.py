@@ -64,6 +64,15 @@ def main() -> None:
                   "restructuring plan (`python3 scripts/rp.py approve <project> draftplan --quote \"...\"`).",
                   file=sys.stderr)
             sys.exit(2)
+        if state.get("revision_status") == "plan" and "revisions" in rel.parts and "revised" in rel.parts:
+            print("Reviewer responses are still a plan: the revised manuscript is locked until the user approves the "
+                  "suggested responses and modifications (`python3 scripts/rp.py approve <project> revplan --quote "
+                  "\"...\"`).", file=sys.stderr)
+            sys.exit(2)
+    if "revisions" in rel.parts and "submitted" in rel.parts:
+        print("revisions/<round>/submitted/ is the frozen submitted version used for latexdiff; never edit it.",
+              file=sys.stderr)
+        sys.exit(2)
     if "versions" in rel.parts:
         print("versions/ holds the pre-edit snapshot used for the diff; never edit it.", file=sys.stderr)
         sys.exit(2)

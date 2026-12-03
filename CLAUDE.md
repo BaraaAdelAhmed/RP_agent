@@ -10,6 +10,8 @@ This repository helps an academic author turn a research idea into a structured 
   (`.claude/skills/2nd-draft-paper/SKILL.md`).
 - When the user wants to turn a finished paper into a thesis chapter, use the `paper-to-chapter` skill
   (`.claude/skills/paper-to-chapter/SKILL.md`); the chapter lives in `papers/<slug>/chapter/`.
+- When the user has received reviewers' reports or a decision letter, use the `respond-to-reviewers` skill
+  (`.claude/skills/respond-to-reviewers/SKILL.md`); revision rounds live in `papers/<slug>/revisions/`.
 - When the user wants an interactive explanatory figure of how something works (an isometric illustration of a
   mechanism, system or algorithm, or an A4 PDF of one), use the `anatomy` skill
   (`.claude/skills/anatomy/SKILL.md`, third-party, MIT, from github.com/wheresryan22/anatomy). It needs Node.js

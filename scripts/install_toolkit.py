@@ -19,7 +19,7 @@ from pathlib import Path
 
 SRC = Path(__file__).resolve().parent.parent
 
-SKILLS = ["research-paper", "1st-draft-paper", "2nd-draft-paper", "paper-to-chapter"]
+SKILLS = ["research-paper", "1st-draft-paper", "2nd-draft-paper", "paper-to-chapter", "respond-to-reviewers"]
 FILES = [
     "scripts/rp.py",
     "scripts/rp_hook.py",
@@ -32,6 +32,7 @@ FILES = [
     "rp_agent/curves.py",
     "rp_agent/numbers.py",
     "rp_agent/overlap.py",
+    "rp_agent/revision.py",
     "docs/paper-standards.md",
 ]
 GITIGNORE = [
@@ -55,6 +56,8 @@ This repository contains the research-paper toolkit. Use its skills:
 - First draft, polish, or language/consistency revision of an existing paper: `1st-draft-paper` skill.
 - Second draft or referee-level revision: `2nd-draft-paper` skill.
 - Turn a finished paper into a thesis chapter: `paper-to-chapter` skill (the chapter lives in `papers/<slug>/chapter/`).
+- Answer reviewers' reports (response letter, marked and clean revision): `respond-to-reviewers` skill (rounds live
+  in `papers/<slug>/revisions/`).
 - Papers live in `papers/<slug>/`. When resuming, run `python3 scripts/rp.py status <slug>` first.
 - All skills follow `docs/paper-standards.md`. Toolkit files are updated by re-running
   `scripts/install_toolkit.py` from rp_agent; edit them there, not here.

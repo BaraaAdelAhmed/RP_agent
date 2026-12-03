@@ -34,6 +34,13 @@
   python3 scripts/rp.py test <project>          # run tests/test_*.py (classical limits of the solver)
   python3 scripts/rp.py build <project>         # tests -> pipeline.txt scripts -> figures -> numbers -> checks
 
+  respond-to-reviewers skill:
+  python3 scripts/rp.py revision-init <project> [--round N] [--style reviewer|yellow|latexdiff] [--journal J]
+      # revisions/roundN/: reviews/, submitted/ (frozen), revised/ (with \rev macros), letter/ (response, cover)
+  python3 scripts/rp.py approve <project> revplan --quote "<user's words>"   # unlocks revised/
+  python3 scripts/rp.py revision-build <project> [--style ...]  # marked + clean manuscript, letter; checks
+  python3 scripts/rp.py revision-done <project>
+
   Self-overlap (2nd-draft skill):
   python3 scripts/rp.py overlap <project> [--prior files/folders] [--min-run 12]  # verbatim runs shared with the
       author's earlier papers (other projects in papers/ + inputs/prior/) -> notes/overlap_report.md
@@ -165,7 +172,11 @@ def cmd_approve(a):
         verified = False
     if a.gate == "structure" and not p.state.novelty_approved:
         die("Novelty must be approved before the structure.")
-    if a.gate == "draftplan":
+    if a.gate == "revplan":
+        if p.state.revision_status != "plan":
+            die("Run `rp.py revision-init` and present the planned responses before approving them.")
+        p.state.revision_status = "editing"
+    elif a.gate == "draftplan":
         if p.state.draft1_status != "audit":
             die("Run `rp.py draft1-start` and present the audit and restructuring plan before approving it.")
         p.state.draft1_status = "editing"
@@ -931,6 +942,190 @@ def cmd_overlap(a):
     sys.exit(1 if flagged else 0)
 
 
+# ------------------------------------------------------------------ respond-to-reviewers
+
+from rp_agent import revision as rprev  # noqa: E402
+
+
+def _paper_macros(main_text: str) -> list[str]:
+    preamble = main_text.split("\\begin{document}")[0]
+    keep = []
+    for line in preamble.splitlines():
+        line_nc = re.sub(r"(?<!\\)%.*", "", line).strip()
+        if re.match(r"\\(newcommand|renewcommand|providecommand|DeclareMathOperator|DeclareUnicodeCharacter)", line_nc) \
+                and line_nc.count("{") == line_nc.count("}") and "finding" not in line_nc and "\\rev" not in line_nc:
+            keep.append(line_nc)
+    return keep
+
+
+def _round_dir(p: Project, n: int) -> Path:
+    return p.root / "revisions" / f"round{n}"
+
+
+def _base_files(p: Project, base_dir: Path) -> list[Path]:
+    files = []
+    for tl in texscan.collect(base_dir, "main.tex"):
+        f = (base_dir / tl.file).resolve()
+        if f not in files:
+            files.append(f)
+    inside = [f for f in files if base_dir.resolve() in f.parents]
+    return [f for f in inside if f.name not in ("numbers.tex", "revision_macros.tex", "macros.tex")]
+
+
+def _relocate_main(text: str, with_macros: bool) -> str:
+    """Make a root main.tex work from revisions/roundN/<dir>/ (three levels down)."""
+    up = "../../../"
+    text = re.sub(r"\\bibliography\{(?!\.\./)([^}]*)\}",
+                  lambda m: "\\bibliography{" + ",".join(up + b.strip() for b in m.group(1).split(",")) + "}", text)
+    text = re.sub(r"\\input\{(?:\./)?numbers(\.tex)?\}", r"\\input{" + up + "numbers}", text)
+    extra = "\\graphicspath{{" + up + "}{./}}\n"
+    if "\\usepackage{xcolor}" not in text and "{xcolor}" not in text:
+        extra = "\\usepackage{xcolor}\n" + extra
+    if with_macros:
+        extra += "\\input{revision_macros}\n"
+    return text.replace("\\begin{document}", extra + "\\begin{document}", 1)
+
+
+def cmd_revision_init(a):
+    p = existing(a.project)
+    n = a.round or (p.state.revision_round + 1)
+    rd = _round_dir(p, n)
+    if rd.exists() and not a.force:
+        die(f"{rd.relative_to(p.root)} already exists (use --force to recreate its folders; existing files are kept).")
+    if n == 1:
+        base = p.root
+    else:
+        base = _round_dir(p, n - 1) / "revised"
+        if not (base / "main.tex").exists():
+            die(f"Round {n - 1} has no revised manuscript to start from.")
+    for d in ("reviews", "submitted", "revised", "letter"):
+        (rd / d).mkdir(parents=True, exist_ok=True)
+    files = _base_files(p, base)
+    for f in files:
+        rel = f.relative_to(base.resolve())
+        txt = f.read_text(errors="replace")
+        if n > 1:
+            txt = rprev.accept_marks(txt)          # last round's changes become plain text
+        for dest, macros in (("submitted", False), ("revised", True)):
+            out = rd / dest / rel
+            if out.exists() and a.force:
+                continue
+            t = txt
+            if rel.name == "main.tex":
+                if n == 1:
+                    t = _relocate_main(t, macros)
+                elif not macros:
+                    t = t.replace("\\input{revision_macros}\n", "")
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(t)
+    (rd / "revised" / "revision_macros.tex").write_text(rprev.REVISION_MACROS)
+    main_text = (rd / "revised" / "main.tex").read_text()
+    (rd / "letter" / "macros.tex").write_text("% The paper's notation macros, for the letter.\n"
+                                              + "\n".join(_paper_macros(main_text)) + "\n")
+    letter = rd / "letter" / "response_letter.tex"
+    if not letter.exists():
+        letter.write_text(rprev.LETTER.replace("ROUND", str(n)).replace("TITLE", p.state.working_title or "TITLE"))
+    cover = rd / "letter" / "cover_letter.tex"
+    if not cover.exists():
+        cover.write_text(rprev.COVER.replace("TITLE", p.state.working_title or "TITLE"))
+    if n > 1:
+        prev = _round_dir(p, n - 1) / "letter" / "response_letter.tex"
+        if prev.exists():
+            shutil.copy2(prev, rd / "letter" / f"previous_round{n - 1}_letter.tex")
+    cfg = rd / "config.json"
+    conf = _json.loads(cfg.read_text()) if cfg.exists() else {}
+    conf.update({"round": n, **({"style": a.style} if a.style else {}), **({"journal": a.journal} if a.journal else {})})
+    cfg.write_text(_json.dumps(conf, indent=1))
+    p.state.revision_round, p.state.revision_status = n, "plan"
+    p.save_state()
+    rel = _os.path.relpath(rd, ROOT)
+    print(f"Round {n} set up in {rel}/:\n  reviews/   put the decision letter and reports here\n"
+          f"  submitted/ frozen copy of the version the reviewers saw ({len(files)} files; never edit)\n"
+          f"  revised/   the manuscript to revise (locked until the plan is approved)\n"
+          f"  letter/    response_letter.tex, cover_letter.tex\n"
+          f"Highlight style: {conf.get('style') or 'NOT SET (ask the author: reviewer | yellow | latexdiff)'}")
+
+
+def cmd_revision_build(a):
+    p = existing(a.project)
+    n = a.round or p.state.revision_round
+    rd = _round_dir(p, n)
+    if not rd.exists():
+        die("No revision round set up; run `rp.py revision-init` first.")
+    cfg = rd / "config.json"
+    conf = _json.loads(cfg.read_text()) if cfg.exists() else {}
+    if a.style:
+        conf["style"] = a.style
+        cfg.write_text(_json.dumps(conf, indent=1))
+    style = conf.get("style")
+    if style not in rprev.STYLES:
+        die("Highlight style not set. Ask the author which the journal wants, then pass --style reviewer | yellow | "
+            "latexdiff.")
+    rv = rd / "revised"
+    (rv / "main_clean.tex").write_text("\\def\\revstyle{clean}\\input{main}\n")
+    notes = []
+    if style in ("reviewer", "yellow"):
+        (rv / "main_marked.tex").write_text(f"\\def\\revstyle{{{style}}}\\input{{main}}\n")
+    elif shutil.which("latexdiff"):
+        proc = subprocess.run(["latexdiff", "--flatten", "--type=CFONT", str(rd / "submitted" / "main.tex"),
+                               str(rv / "main.tex")], capture_output=True, text=True, cwd=rv)
+        if proc.returncode == 0:
+            (rv / "main_marked.tex").write_text("\\def\\revstyle{lines}\n" + proc.stdout)
+        else:
+            notes.append("latexdiff failed: " + proc.stderr[-400:])
+    else:
+        (rv / "main_marked.tex").write_text("\\def\\revstyle{lines}\\input{main}\n")
+        notes.append("latexdiff is not installed here, so main_marked.tex has line numbers but no marks yet. On a "
+                     "machine with LaTeX (or Overleaf), inside revised/: latexdiff --flatten ../submitted/main.tex "
+                     "main.tex > diff.tex, then put \\def\\revstyle{lines} as the first line of diff.tex and use it "
+                     "as main_marked.tex.")
+    # Compile when LaTeX is available: marked first (the letter reads its page and line numbers), then the rest.
+    built = []
+    if shutil.which("pdflatex"):
+        def latex(cwd, name, bib=True):
+            stem = name[:-4]
+            seq = [["pdflatex", "-interaction=nonstopmode", name]]
+            if bib and shutil.which("bibtex"):
+                seq += [["bibtex", stem]]
+            seq += [["pdflatex", "-interaction=nonstopmode", name]] * 2
+            for c in seq:
+                subprocess.run(c, cwd=cwd, capture_output=True, text=True, timeout=600)
+            ok = (cwd / f"{stem}.pdf").exists()
+            built.append(f"{_os.path.relpath(cwd, p.root)}/{stem}.pdf" + ("" if ok else " (FAILED: see the .log)"))
+        latex(rv, "main_marked.tex")
+        latex(rv, "main_clean.tex")
+        latex(rd / "letter", "response_letter.tex", bib=False)
+        latex(rd / "letter", "cover_letter.tex", bib=False)
+    else:
+        notes.append("No LaTeX here: compile on Overleaf in this order: revised/main_marked.tex, revised/main_clean.tex, "
+                     "then letter/response_letter.tex (it reads page/line numbers from main_marked.aux).")
+    chk = subprocess.run([sys.executable, __file__, "check", p.name, "--main",
+                          str((rv / "main.tex").relative_to(p.root))], capture_output=True, text=True)
+    lt = rprev.count_letter((rd / "letter" / "response_letter.tex").read_text())
+    print(f"Round {n}, style '{style}'.")
+    print("Manuscript check: " + (chk.stdout.strip().splitlines() or ["?"])[-1])
+    print(f"Letter: {len(lt['comments'])} comments; without response: {', '.join(lt['missing_response']) or 'none'}; "
+          f"without modification: {', '.join(lt['missing_modification']) or 'none'}; planning view "
+          f"{'ON (switch to planningfalse for the final letter)' if lt['planning_on'] else 'off'}.")
+    for b in built:
+        print("Built: " + b)
+    for n_ in notes:
+        print("Note: " + n_)
+
+
+def cmd_revision_done(a):
+    p = existing(a.project)
+    rd = _round_dir(p, p.state.revision_round)
+    lt = rprev.count_letter((rd / "letter" / "response_letter.tex").read_text()) if rd.exists() else None
+    if lt and (lt["missing_response"] or lt["planning_on"]):
+        die("Not finished: " + ("comments without a response: " + ", ".join(lt["missing_response"]) + ". "
+                                if lt["missing_response"] else "") +
+            ("the letter still shows the planning view (set \\planningfalse)." if lt["planning_on"] else ""))
+    p.state.revision_status = "done"
+    p.save_state()
+    print(f"Round {p.state.revision_round} marked done.")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -943,7 +1138,7 @@ def main():
     s = sub.add_parser("addref"); s.add_argument("project"); s.add_argument("identifier"); s.add_argument("--key")
     s.set_defaults(f=cmd_addref)
     s = sub.add_parser("rmref"); s.add_argument("project"); s.add_argument("key"); s.set_defaults(f=cmd_rmref)
-    s = sub.add_parser("approve"); s.add_argument("project"); s.add_argument("gate", choices=["novelty", "structure", "draftplan"])
+    s = sub.add_parser("approve"); s.add_argument("project"); s.add_argument("gate", choices=["novelty", "structure", "draftplan", "revplan"])
     s.add_argument("--quote", required=True); s.set_defaults(f=cmd_approve)
     s = sub.add_parser("stage"); s.add_argument("project"); s.add_argument("stage", choices=STAGES)
     s.add_argument("--title"); s.add_argument("--verdict"); s.set_defaults(f=cmd_stage)
@@ -981,6 +1176,13 @@ def main():
     s.add_argument("--min-run", type=int, default=12); s.add_argument("--show", type=int, default=5)
     s.add_argument("--no-projects", action="store_true", help="do not compare with the other projects in papers/")
     s.set_defaults(f=cmd_overlap)
+    s = sub.add_parser("revision-init"); s.add_argument("project"); s.add_argument("--round", type=int)
+    s.add_argument("--style", choices=rprev.STYLES); s.add_argument("--journal"); s.add_argument("--force",
+                                                                                                 action="store_true")
+    s.set_defaults(f=cmd_revision_init)
+    s = sub.add_parser("revision-build"); s.add_argument("project"); s.add_argument("--round", type=int)
+    s.add_argument("--style", choices=rprev.STYLES); s.set_defaults(f=cmd_revision_build)
+    s = sub.add_parser("revision-done"); s.add_argument("project"); s.set_defaults(f=cmd_revision_done)
     a = ap.parse_args()
     a.f(a)
 

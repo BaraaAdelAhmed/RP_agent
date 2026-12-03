@@ -85,6 +85,19 @@ Every paper can be rebuilt from scratch with one command, and every quoted numbe
 - **Rebuild:** `rp.py build <project>` runs tests → pipeline → figure check → numbers → LaTeX checks, and writes
   `notes/build_report.md` ending in REPRODUCED or NOT CLEAN.
 
+### Responding to reviewers
+
+`/respond-to-reviewers <project>` handles a revision round in `papers/<project>/revisions/roundN/`:
+1. It numbers every comment (E.1, R1.1, R2.1, …) in a LaTeX response letter. Under each comment it writes a
+   classification, a one-line understanding, and a suggested response and modification.
+2. It asks you to approve the plan before any change is made.
+3. It makes the changes in a new `revised/` copy, marking each change with its reviewer and comment ID.
+4. It writes the final responses, giving the page, line and section of every change.
+5. It produces the marked manuscript in the journal's style (a colour per reviewer, yellow for all, or latexdiff),
+   the clean manuscript and a cover letter.
+
+Later rounds start from the previous revision.
+
 ## Using the skills in another repository
 
 Install the toolkit into any repository with `python3 scripts/install_toolkit.py <path-to-repo>`, and re-run the
