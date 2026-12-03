@@ -1,8 +1,9 @@
-\section{Wall functions and collocation integrals}\label{app:wall}
+\section{Wall functions, collocation integrals and the far-field approximation}\label{app:wall}
 
 This appendix derives the functions $\alpha_n$, $\hat\alpha_n$, $\beta_n$, $\hat\beta_n$, $\gamma_m$ and
 $\hat\gamma_m$ of \cref{eq:FH} from the wall conditions \cref{eq:bc_wall_v}, and the integrals of
-\cref{eq:colloc_v1,eq:colloc_v2}. All quantities are dimensionless, as in \cref{sec:method}.
+\cref{eq:colloc_v1,eq:colloc_v2}, and the one-reflection far-field approximation used to check the solution
+independently (\cref{app:reflections}). All quantities are dimensionless, as in \cref{sec:method}.
 
 \subsection{Particle part of the flow near the wall}\label{app:particle_part}
 
@@ -129,9 +130,9 @@ reflected temperature $W_m$ is $\zeta^{-1}\partial W_m/\partial\theta$ on $\zeta
 We checked the shear-rate expression above against a finite-difference evaluation of the wall field near $\zeta=1$
 (agreement to within $10^{-9}$).
 
-\section{Far-field approximation by one reflection}\label{app:reflections}
+\subsection{Far-field approximation by one reflection}\label{app:reflections}
 
-This appendix derives the far-field approximation \cref{eq:refl_U,eq:refl_series} used in \cref{sec:numerics} to check
+This subsection derives the far-field approximation \cref{eq:refl_U,eq:refl_series} used in \cref{sec:numerics} to check
 the coated solution. It uses only the isolated particle and the wall conditions, not the collocation solution.
 Lengths are scaled by $a$, temperature disturbances by $Ea$ and velocities by $U_s$, the particle center is at the
 origin and the coating surface at $z=-\bs$.
