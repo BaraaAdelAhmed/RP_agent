@@ -1,0 +1,201 @@
+\section{Problem formulation}\label{sec:formulation}
+
+When several spheres move toward a wall along a common normal, the force on each one depends on every other surface in
+the flow: the neighbouring spheres, which push fluid ahead of them or drag it along, and the wall, which blocks the
+displaced fluid and reflects the disturbance back. If the fluid slips on these surfaces, the strength of each of these
+interactions changes. To separate these effects, the number of spheres, their sizes, spacings and velocities, the slip of each sphere
+and the slip of the wall are kept as independent parameters, and the question becomes how the force on each sphere
+depends on them.
+
+\subsection{Geometry and coordinate systems}\label{sec:geometry}
+
+We consider $N$ spheres of radii $a_i$ ($i=1,\ldots,N$) whose centres $O_1,O_2,\ldots,O_N$ lie on the $z$ axis, normal
+to an infinite plane wall (\cref{fig:geometry}). The centre of sphere 1, the sphere nearest to the wall, is the
+origin, and the wall is the plane $z=-z_0$. The centre of sphere $j$ is at $z=c_j$, with $c_1=0$ and
+$c_{j+1}=c_j+d_{j,j+1}$, where $d_{ij}$ is the centre-to-centre distance of spheres $i$ and $j$; in particular $d_{12}$
+is the separation of the first two spheres and $d_{2j}$ that of sphere 2 and a general upper sphere $j$. The height of
+centre $j$ above the wall is $h_j=z_0+c_j$. Sphere $i$ translates with velocity $U_i$ along the $z$ axis through a
+Newtonian fluid of viscosity $\eta$ that is at rest far from the particles. Cylindrical coordinates $(\rho,\phi,z)$ are
+centred at sphere 1, and spherical coordinates $(r_i,\theta_i,\phi)$ are centred at sphere $i$, with $\theta_i$ measured
+from the positive $z$ direction. The local coordinates of sphere $j$ are related to the cylindrical ones by
+\begin{equation}
+r_j=\left[\rho^2+(z-c_j)^2\right]^{1/2},\qquad \cos\theta_j=\frac{z-c_j}{r_j}.
+\label{eq:local_coordinates}
+\end{equation}
+Since the configuration and the imposed motion are axisymmetric, no quantity depends on the azimuthal angle $\phi$,
+and the velocity has no azimuthal component.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[b]{0.52\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.0, line cap=round, line join=round, >={Latex[length=2mm,width=1.2mm]}]
+    % Wall
+    \fill[gray!18] (-3.2,0.18) -- (2.2,0.18) -- (3.3,-0.57) -- (-2.1,-0.57) -- cycle;
+    \draw[black!70, thick] (-3.2,0.18) -- (2.2,0.18) -- (3.3,-0.57) -- (-2.1,-0.57) -- cycle;
+    % Axis
+    \draw[->, thick] (0,1.18) -- (0,5.8) node[right] {$z$};
+    % Spheres
+    \draw[black!70, line width=0.7pt, fill=gray!8] (0,1.18) circle (0.58);
+    \draw[black!70, line width=0.7pt, fill=gray!8] (0,2.82) circle (0.50);
+    \draw[black!70, line width=0.7pt, fill=gray!8] (0,4.72) circle (0.44);
+    % Centres
+    \fill (0,1.18) circle (1.1pt);
+    \fill (0,2.82) circle (1.1pt);
+    \fill (0,4.72) circle (1.1pt);
+    \node[below=0.5pt] at (0.22,1.22) {$O_1$};
+    \node[below=0.5pt, fill=white, fill opacity=0.88, text opacity=1, inner sep=0.6pt] at (0.245,2.86) {$O_2$};
+    \node[fill=white, fill opacity=0.88, text opacity=1, inner sep=0.6pt] at (-0.22,4.52) {$O_j$};
+    % Velocities
+    \draw[->, thick, purple!75!black] (0,1.18) -- (0,2.2) node[pos=0.88, right] {$U_1$};
+    \draw[->, thick, purple!75!black] (0,2.82) -- (0,3.7) node[pos=0.88,right] {$U_2$};
+    \draw[->, thick, purple!75!black] (0,4.72) -- (0,5.45) node[pos=0.88,right] {$U_j$};
+    % Stickiness parameters
+    \node[blue!55!black, font=\small] at (-0.62,0.66) {$\beta_1$};
+    \node[blue!55!black, font=\small] at (-0.55,2.36) {$\beta_2$};
+    \node[blue!55!black, font=\small] at (-0.52,4.30) {$\beta_j$};
+    \node[blue!55!black, font=\small] at (-0.6,-0.2) {$\beta_w$};
+    % Distances
+    \draw[<->, thick] (-1.00,1.18) -- (-1.00,2.82) node[midway,left] {$d_{12}$};
+    \draw[<->, thick] (-1.00,2.82) -- (-1.00,4.72) node[midway,left] {$d_{2j}$};
+    \draw[<->, thick] (0.75,-0.2) -- (0.75,1.18) node[midway,right] {$z_0$};
+    % Radii
+    \draw[-{Latex[length=1.4mm,width=0.9mm]}, thick] (0,1.18) -- (-0.53,1.38) node[pos=0.72,above left=-0.5pt] {$a_1$};
+    \draw[-{Latex[length=1.4mm,width=0.9mm]}, thick] (0,2.82) -- (-0.48,2.97) node[pos=0.72,above left=-0.5pt] {$a_2$};
+    \draw[-{Latex[length=1.4mm,width=0.9mm]}, thick] (0,4.72) -- (-0.40,4.87) node[pos=0.72,above left=-0.5pt] {$a_j$};
+    % Cylindrical coordinate at sphere 1
+    \draw[->, thick, teal!70!black] (0,1.18) -- (1.15,1.18) node[below right=-6pt] {$\rho$};
+    % Field point
+    \coordinate (P) at (2.35,3.70);
+    \fill[black] (P) circle (1.2pt);
+    \node[above right=-1pt] at (P) {$P$};
+    \draw[->, thick, red!70!black] (0,1.18) -- (P) node[pos=0.54, below right=-1pt] {$r_1$};
+    \draw[->, thick, red!70!black] (0,2.82) -- (P) node[pos=0.55, above=-1pt] {$r_2$};
+    \draw[->, thick, red!70!black] (0,4.72) -- (P) node[pos=0.58, above=-1pt] {$r_j$};
+    % Polar angles
+    \draw[red!70!black, thick] (0,1.55) arc[start angle=90,end angle=48,radius=0.37];
+    \node[red!70!black, fill=white, fill opacity=0.88, text opacity=1, inner sep=0.6pt] at (0.2,1.74) {$\theta_1$};
+    \draw[red!70!black, thick] (0,3.10) arc[start angle=90,end angle=20,radius=0.28];
+    \node[red!70!black, fill=white, fill opacity=0.88, text opacity=1, inner sep=0.6pt] at (0.34,3.25) {$\theta_2$};
+    \draw[red!70!black, thick] (0,4.97) arc[start angle=90,end angle=-24,radius=0.25];
+    \node[red!70!black, fill=white, fill opacity=0.88, text opacity=1, inner sep=0.6pt] at (0.52,4.98) {$\theta_j$};
+    \node at (0.28,4.02) {$\vdots$};
+    \node[font=\bfseries] at (-2.9,5.6) {(a)};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.44\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.0, line cap=round, line join=round, >={Latex[length=2mm,width=1.2mm]}]
+    % Wall
+    \fill[gray!18] (-2.6,0.18) -- (1.8,0.18) -- (2.7,-0.57) -- (-1.7,-0.57) -- cycle;
+    \draw[black!70, thick] (-2.6,0.18) -- (1.8,0.18) -- (2.7,-0.57) -- (-1.7,-0.57) -- cycle;
+    \draw[->, thick] (0,1.18) -- (0,4.6) node[right] {$z$};
+    % Spheres
+    \draw[black!70, line width=0.7pt, fill=gray!8] (0,1.18) circle (0.58);
+    \draw[black!70, line width=0.7pt, fill=gray!8] (0,3.02) circle (0.70);
+    \fill (0,1.18) circle (1.1pt);
+    \fill (0,3.02) circle (1.1pt);
+    % Velocities
+    \draw[->, thick, purple!75!black] (0,1.18) -- (0,2.05) node[pos=0.85, right] {$U_1$};
+    \draw[->, thick, purple!75!black] (0,3.02) -- (0,4.05) node[pos=0.85,right] {$U_2$};
+    % Stickiness parameters
+    \node[blue!55!black, font=\small] at (-0.62,0.66) {$\beta_1$};
+    \node[blue!55!black, font=\small] at (-0.72,2.36) {$\beta_2$};
+    \node[blue!55!black, font=\small] at (-0.6,-0.2) {$\beta_w$};
+    % Distances
+    \draw[<->, thick] (-1.10,1.18) -- (-1.10,3.02) node[midway,left] {$d_{12}$};
+    \draw[<->, thick] (0.85,-0.2) -- (0.85,1.18) node[midway,right] {$z_0$};
+    % Radii
+    \draw[-{Latex[length=1.4mm,width=0.9mm]}, thick] (0,1.18) -- (-0.53,1.38) node[pos=0.72,above left=-0.5pt] {$a_1$};
+    \draw[-{Latex[length=1.4mm,width=0.9mm]}, thick] (0,3.02) -- (-0.66,3.25) node[pos=0.72,above left=-0.5pt] {$a_2$};
+    \draw[->, thick, teal!70!black] (0,1.18) -- (1.15,1.18) node[below right=-6pt] {$\rho$};
+    \node[font=\bfseries] at (-2.3,4.5) {(b)};
+\end{tikzpicture}
+\end{minipage}
+\caption{Geometry of coaxial spheres translating normal to a plane wall. (a) Chain of $N$ spheres; (b) two spheres.
+$a_i$, radii; $U_i$, velocities; $d_{ij}$, centre-to-centre distances; $z_0$, distance from the wall to the centre of
+sphere 1; $1/\beta_i$ and $1/\beta_w$, Navier slip coefficients of the spheres and the wall. A field point $P$ is
+located by the spherical coordinates $(r_i,\theta_i)$ about each centre $O_i$ and by the cylindrical coordinates
+$(\rho,z)$ centred at $O_1$.}
+\label{fig:geometry}
+\end{figure}
+
+\subsection{Governing equations and boundary conditions}\label{sec:governing}
+
+The particles are small and slow, so that the particle Reynolds number $Re=\rho_fU_ca_1/\eta$, formed with the fluid
+density $\rho_f$ and a characteristic particle velocity $U_c$, is small. For a particle of radius $a_1=10\,\mu$m moving
+at $U_c=10\,\mu$m/s in water ($\rho_f=10^3$\,kg/m$^3$, $\eta=10^{-3}$\,Pa\,s), $Re=10^{-4}$, and $Re=10^{-2}$ when both
+values are ten times larger; in air ($\rho_f\approx1.2$\,kg/m$^3$, $\eta\approx1.8\times10^{-5}$\,Pa\,s) the first case
+gives $Re\approx7\times10^{-6}$. For colloidal suspensions, microfluidic devices and aerosols the inertia of the fluid is
+therefore negligible, and because the configuration changes on the time scale $a_1/U_c$, much longer than the viscous
+time $\rho_fa_1^2/\eta$, the flow is quasi-steady. The fluid velocity $\bm{v}$ and pressure $p$ then satisfy the Stokes
+and continuity equations
+\begin{equation}
+\eta\nabla^2\bm{v}=\nabla p,\qquad \nabla\cdot\bm{v}=0,
+\label{eq:stokes}
+\end{equation}
+where $\nabla$ is the gradient operator. For axisymmetric flow, continuity is satisfied identically by the Stokes
+stream function $\psi(\rho,z)$, defined so that the cylindrical velocity components $v_\rho$ and $v_z$ are
+\begin{equation}
+v_\rho=\frac{1}{\rho}\frac{\partial\psi}{\partial z},\qquad
+v_z=-\frac{1}{\rho}\frac{\partial\psi}{\partial\rho},
+\label{eq:stream_cyl}
+\end{equation}
+and, in the spherical coordinates of sphere $i$, the radial and polar components are
+$v_{r}=-(r_i^2\sin\theta_i)^{-1}\partial\psi/\partial\theta_i$ and
+$v_{\theta}=(r_i\sin\theta_i)^{-1}\partial\psi/\partial r_i$. Taking the curl of \cref{eq:stokes} eliminates the pressure
+and leaves the fourth-order equation
+\begin{equation}
+E^2(E^2\psi)=0,\qquad
+E^2=\frac{\partial^2}{\partial\rho^2}-\frac{1}{\rho}\frac{\partial}{\partial\rho}+\frac{\partial^2}{\partial z^2},
+\label{eq:biharmonic}
+\end{equation}
+in which $E^2$ is the axisymmetric Stokes operator. The stress is $\bm{\tau}=-p\bm{I}+2\eta\bm{e}$, where $\bm{I}$ is the
+identity tensor and $\bm{e}=\frac12[\nabla\bm{v}+(\nabla\bm{v})^{T}]$ the rate-of-strain tensor, the superscript $T$
+denoting the transpose.
+
+On each particle surface the fluid cannot penetrate the particle, and it slides along the surface with a velocity
+proportional to the local shear stress, the Navier slip condition used by Lai and Keh~\cite{lai2026slow} and by Chen and
+Keh~\cite{chen2025slow}:
+\begin{equation}
+r_i=a_i:\qquad v_{r_i}=U_i\cos\theta_i,\qquad
+v_{\theta_i}=-U_i\sin\theta_i+\frac{1}{\beta_i}\tau_{r_i\theta_i},\qquad
+\tau_{r\theta}=\eta\left[r\frac{\partial}{\partial r}\left(\frac{v_\theta}{r}\right)+\frac{1}{r}\frac{\partial v_r}{\partial\theta}\right],
+\label{eq:bc_particle}
+\end{equation}
+where $1/\beta_i$ is the slip coefficient of sphere $i$ and $\tau_{r\theta}$ the shear stress on a sphere. The wall is
+impermeable and the fluid slips on it in the same way, with the slip coefficient $1/\beta_w$ and the wall shear stress
+$\tau_{z\rho}$,
+\begin{equation}
+z=-z_0:\qquad v_z=0,\qquad v_\rho=\frac{1}{\beta_w}\tau_{z\rho},\qquad
+\tau_{z\rho}=\eta\left(\frac{\partial v_\rho}{\partial z}+\frac{\partial v_z}{\partial\rho}\right),
+\label{eq:bc_wall}
+\end{equation}
+and the fluid is at rest far from the particles,
+\begin{equation}
+v_\rho=v_z=0\qquad\text{as}\qquad(\rho^2+z^2)^{1/2}\to\infty.
+\label{eq:far_field}
+\end{equation}
+The ratio $\eta/\beta$ is the slip length, the distance below the surface at which the linearly extrapolated tangential
+velocity would vanish: $\beta_i\to\infty$ gives a no-slip sphere and $\beta_i=0$ a perfectly slipping sphere (a gas
+bubble), and $\beta_w\to\infty$ gives a no-slip wall and $\beta_w=0$ a free surface. For $\beta_i,\beta_w\ge0$ the
+boundary-value problem \cref{eq:biharmonic,eq:bc_particle,eq:bc_wall,eq:far_field} has at most one solution, because
+the difference of two solutions would dissipate energy in the fluid and on the slipping surfaces at a total rate that
+the homogeneous boundary data force to vanish~\cite{happel1983low}.
+
+\subsection{Dimensionless parameters}\label{sec:parameters}
+
+Without the wall and the other spheres, sphere $j$ experiences the drag derived by Basset~\cite{basset1888treatise},
+\begin{equation}
+\Fz{j}=-6\pi\eta a_jU_jf_j,\qquad f_j=\frac{\beta_ja_j+2\eta}{\beta_ja_j+3\eta},
+\label{eq:basset}
+\end{equation}
+which lies between the Stokes drag ($f_j=1$) and the drag on a bubble ($f_j=\frac23$) and is used to normalize the drag
+forces. Following Lai and Keh~\cite{lai2026slow}, the slip of each sphere is described by the stickiness parameter
+$\beta_ia_i/\eta$, the ratio of the radius to the slip length, and the slip of the wall by $\beta_wa_1/\eta$; both run
+from 0 (perfect slip) to $\infty$ (no slip). When the two spheres are identical we write $a=a_1=a_2$ and
+$\beta=\beta_1=\beta_2$. The wall distance and the spacing are described by $a_1/z_0$ and $(a_1+a_2)/d_{12}$, which run
+from 0 (wall or particles far away) to 1 (contact), and the remaining parameters are the size ratio $a_2/a_1$ and the
+velocity ratio $U_2/U_1$. Chen and Keh~\cite{chen2025slow} scaled the wall stickiness with the particle--wall distance,
+$\beta_wz_0/\eta=(\beta_wa_1/\eta)/(a_1/z_0)$; the scaling with $a_1$ used here keeps the wall unchanged as the particle
+approaches it, so that a curve at fixed $\beta_wa_1/\eta$ describes one particle approaching one wall.

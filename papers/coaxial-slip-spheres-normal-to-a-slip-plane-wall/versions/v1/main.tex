@@ -1,0 +1,102 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.6in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+% the Crossref record of Elasmi et al. (2003) carries a broken character in "f\"ur"; map it here (references.bib is tool-managed)
+\DeclareUnicodeCharacter{FFFD}{\"u}
+\DeclareUnicodeCharacter{2010}{-}
+\usepackage{amsmath,amsfonts,amssymb,bm,mathtools,mathrsfs}
+\usepackage{cite}
+\usepackage{booktabs,tabularx,multirow}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, patterns, positioning}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[labelsep=period]{caption}
+\usepackage{subcaption}
+\usepackage{placeins}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink]{cleveref}
+\crefname{equation}{Eq.}{Eqs.}
+\Crefname{equation}{Eq.}{Eqs.}
+\creflabelformat{equation}{(#2#1#3)}
+\crefrangelabelformat{equation}{(#3#1#4)--(#5#2#6)}
+\crefname{figure}{Fig.}{Figs.}
+\Crefname{figure}{Fig.}{Figs.}
+\crefname{table}{Table}{Tables}
+\Crefname{table}{Table}{Tables}
+\crefname{section}{Sec.}{Secs.}
+\Crefname{section}{Sec.}{Secs.}
+\crefname{subsection}{Sec.}{Secs.}
+\Crefname{subsection}{Sec.}{Secs.}
+\crefname{appendix}{Appendix}{Appendices}
+\Crefname{appendix}{Appendix}{Appendices}
+\captionsetup[figure]{labelfont=bf, labelformat=simple, labelsep=period, justification=justified, singlelinecheck=false}
+\captionsetup[table]{labelfont=bf, labelsep=period, justification=justified, singlelinecheck=false}
+\renewcommand{\figurename}{Fig}
+\graphicspath{{figures/}}
+\setlength{\emergencystretch}{2em}
+
+\newcommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}
+\newif\ifshowfindings \showfindingstrue   % \showfindingsfalse for submission: findings print in black
+\newcommand{\finding}[1]{\ifshowfindings\textcolor{blue}{#1}\else#1\fi}
+\newcommand{\figplaceholder}[1]{\fbox{\parbox[c][0.28\textwidth][c]{0.9\linewidth}{\centering\small #1}}}
+
+% notation
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Fz}[1]{F_{#1}^{(0)}}
+\newcommand{\img}{\mathrm{img}}
+\newcommand{\e}{\mathrm{e}}
+
+% ---------------------------------------------------------------------------------------------
+% Candidate titles (notes/title_options.md); the chosen one (2, the co-author's title) is active.
+% 1. Hydrodynamic interaction of a chain of slip spherical particles moving along their line of
+%    centres near a slip plane wall                                  (title of the structure file)
+% 2. Coaxial slip spheres translating normal to a slip plane wall: wall screening of the pair
+%    interaction and slip-controlled lubrication                                         [CHOSEN]
+% 3. Wall screening and slip-controlled lubrication in the approach of slip spheres to a slip
+%    plane wall
+% 4. Creeping motion of a chain of slip spheres normal to a slip wall: closed-form wall spectral
+%    functions and boundary collocation
+% 5. How do slipping particles approach a slipping wall? Pair interaction and near-contact
+%    resistance of coaxial spheres
+% ---------------------------------------------------------------------------------------------
+\title{\textbf{Coaxial slip spheres translating normal to a slip plane wall: wall screening of the pair
+interaction and slip-controlled lubrication}}
+
+\author{
+M. El Sayed$^{2}$, A. S. Aamer$^{1}$, Baraa A. Ahmed$^{2}$, Samar A. Mahrous$^{2,*}$\\
+    \small $^{1}$Department of Mathematics and Computer Science, Faculty of Science, Alexandria University, Alexandria, Egypt\\
+    \small $^{2}$Institute of Basic and Applied Science, College of Engineering, Arab Academy for Science, \\
+    \small Technology and Maritime Transport, Alexandria, Egypt\\
+    \small $^{*}$Corresponding author: samar.mahrous@aast.edu
+}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+\noindent\textbf{Key words:} low-Reynolds-number flows, particle/fluid flow, suspensions
+
+\noindent\rule{\textwidth}{1.2pt}
+
+\input{sections/introduction}
+\input{sections/formulation}
+\input{sections/solution}
+\input{sections/asymptotics}
+\input{sections/validation}
+\input{sections/results}
+\input{sections/conclusion}
+\input{sections/declarations}
+
+\appendix
+\input{sections/appendix}
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}
