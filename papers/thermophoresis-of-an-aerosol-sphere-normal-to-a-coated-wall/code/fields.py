@@ -118,7 +118,7 @@ record("TwUncVar", S["uncoated_ks10"]["T0"] - S["uncoated_ks10"]["T25"], "{:.2f}
 for k, nm in (("coated_ks0.1", "KsTenth"), ("coated_ks100", "KsHundred")):
     record(f"TwAxis{nm}", S[k]["T0"], "{:.2f}", f"gas T on coating, axis, {k}")
     record(f"TwFar{nm}", S[k]["T24"], "{:.2f}", f"gas T on coating, rho=2.4a, {k}")
-for k, nm in (("coated_ks10", "Coat"), ("coated_ks100", "KsHundred")):
+for k, nm in (("uncoated_ks10", "Unc"), ("coated_ks10", "Coat"), ("coated_ks100", "KsHundred")):
     if S[k]["stag"]:
         record(f"Stag{nm}", max(S[k]["stag"]), "{:.2f}", f"stagnation point above coating on axis, {k}")
 for k, nm in (("uncoated_ks10", "Unc"), ("coated_ks10", "Coat"), ("coated_ks100", "KsHundred")):

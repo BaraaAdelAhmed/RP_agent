@@ -1,6 +1,7 @@
-\section{Results and discussion}\label{sec:results}
+\section{How the coating changes the role of each parameter}\label{sec:parameters}
 
-Unless stated otherwise, the results are for the reference case $\ks=10$, $\Cts=2\Cms=0.2$, $\kc=0.1$, $d/a=1$,
+Near a bare wall the thermophoretic velocity depends weakly on most parameters, so the first question is how much a
+coating changes that picture and which parameters it promotes or demotes. Unless stated otherwise, the results are for the reference case $\ks=10$, $\Cts=2\Cms=0.2$, $\kc=0.1$, $d/a=1$,
 $\Ctw=0.2$, $\Cmw=0.1$ and $\sigma=1$, in which the coating conducts heat ten times less than the gas and the wall has
 the same surface coefficients as the particle. Each figure has two panels with the same axes and the same set of
 curves, and one quantity differs between them. Most parameters are shown twice, first with $a/b$ on the horizontal
@@ -8,7 +9,13 @@ axis and then with the parameter itself on that axis at six separations. In most
 wall, which is the situation of the earlier studies,\cite{keh2005photophoresis,keh2006thermophoresis} and panel (b)
 is the coated wall, so that each figure shows directly what the coating changes.
 
-\subsection{Particle properties near uncoated and coated walls}\label{sec:particle}
+\subsection{Particle conductivity and slip}\label{sec:particle}
+
+\Cref{fig:kp_ab} shows the effect of the particle conductivity. Near the uncoated wall [\cref{fig:kp_ab}(a)] the four
+curves lie close together: at $a/b=0.9$, $U/U_0$ was \valKpUncTenth, \valKpUncOne, \valKpUncTen{} and \valKpUncHundred{} for $\ks=0.1$, 1, 10 and 100,
+within a range of only \valRangeksUnc{} over $10^{-2}\le\ks\le10^3$, and all curves remained positive up to $a/b=0.99$. Near the coated wall [\cref{fig:kp_ab}(b)] the
+same particles behaved in completely different ways: at $a/b=0.9$, $U/U_0$ was \valKpCoatTenth, \valKpCoatOne, \valKpCoatTen{} and \valKpCoatHundred. The poorly conducting particle moved faster than near the uncoated wall, the conducting ones much
+slower, and the particle with $\ks=100$ reversed its direction at $a/b=\valArrestKsHundred$ (that with $\ks=10$ at $a/b=\valArrestRef$).
 
 \begin{figure}[t]
   \centering
@@ -18,12 +25,20 @@ is the coated wall, so that each figure shows directly what the coating changes.
   \label{fig:kp_ab}
 \end{figure}
 
-\Cref{fig:kp_ab} shows the effect of the particle conductivity. Near the uncoated wall [\cref{fig:kp_ab}(a)] the four
-curves lie close together: at $a/b=0.9$, $U/U_0$ was 0.617, 0.626, 0.558 and 0.499 for $\ks=0.1$, 1, 10 and 100, a
-spread of only 0.13, and all curves remained positive up to $a/b=0.99$. Near the coated wall [\cref{fig:kp_ab}(b)] the
-same particles behaved in completely different ways: at $a/b=0.9$, $U/U_0$ was 0.911, 0.666, 0.166 and $-0.077$, a
-spread of 0.99. The poorly conducting particle moved faster than near the uncoated wall, the conducting ones much
-slower, and the particle with $\ks=100$ reversed its direction at $a/b=0.875$ (that with $\ks=10$ at $a/b=0.958$).
+\Cref{fig:kp} shows the same effect over the whole range $10^{-2}\le\ks\le10^3$. Near the uncoated wall
+[\cref{fig:kp}(a)], $U/U_0$ depended only weakly on $\ks$, with a shallow maximum near $\ks=1$; at $a/b=0.9$ it varied
+between \valRangeksUncLo{} and \valRangeksUncHi. Near the coated wall [\cref{fig:kp}(b)], $U/U_0$ fell monotonically with $\ks$, mostly between
+$\ks=1$ and 100, from \valRangeksCoatHi{} at $\ks=0.01$ to \valRangeksCoatLo{} at $\ks=1000$ for $a/b=0.9$. The velocity changed sign
+at $\ks=\valKpRootNine$, \valKpRootNineFive{} and \valKpRootNineNine{} for $a/b=0.9$, 0.95 and 0.99. The coating thus turns the particle conductivity from a minor
+parameter into the controlling one. \finding{At every separation, and with or without wall creep, the coating
+accelerated the particle for $\ks<\valKsCross$ and slowed it for larger $\ks$. This crossover is the conductivity
+$\ks=1/(1-\Cts)$ (\valKsNeutral{} for $\Cts=0.2$) at which the dipole coefficient $R_1$ of the isolated particle,
+\cref{eq:iso_R1}, vanishes: the particle together with its temperature-jump layer then leaves the uniform gradient
+undisturbed, as a sphere whose conductivity matches that of the surrounding medium does in classical
+conduction,\cite{batchelor1977thermal} so that no temperature disturbance reaches the wall and its thermal condition,
+coated or not, cannot affect the motion. A particle with $\ks(1-\Cts)<1$ diverts the heat flux around itself and
+cools the coating beneath it, whereas one with $\ks(1-\Cts)>1$ draws the flux through itself and warms the coating
+beneath it, and the coating creep then acts in opposite directions (\cref{sec:creep}).}
 
 \begin{figure}[t]
   \centering
@@ -33,12 +48,14 @@ slower, and the particle with $\ks=100$ reversed its direction at $a/b=0.875$ (t
   \label{fig:kp}
 \end{figure}
 
-\Cref{fig:kp} shows the same effect over the whole range $10^{-2}\le\ks\le10^3$. Near the uncoated wall
-[\cref{fig:kp}(a)], $U/U_0$ depended only weakly on $\ks$, with a shallow maximum near $\ks=1$; at $a/b=0.9$ it varied
-between 0.490 and 0.626. Near the coated wall [\cref{fig:kp}(b)], $U/U_0$ fell monotonically with $\ks$, mostly between
-$\ks=1$ and 100, from 0.955 at $\ks=0.01$ to $-0.112$ at $\ks=1000$ for $a/b=0.9$. The velocity changed sign at
-$\ks=31$, 11.9 and 6.4 for $a/b=0.9$, 0.95 and 0.99. The coating thus turns the particle conductivity from a minor
-parameter into the controlling one.
+\Cref{fig:ct_ab} shows that smaller slip and jump coefficients at the particle surface strengthen the wall effect on
+both walls, but only the coated wall reverses the motion. Near the uncoated wall [\cref{fig:ct_ab}(a)], $U/U_0$ at
+$a/b=0.9$ was \valCtUncZero, \valCtUncSmall, \valCtUncTenth{} and \valCtUncFifth{} for $\Cts=0$, 0.02, 0.1 and 0.2, and it stayed positive up to $a/b=0.99$.
+Near the coated wall [\cref{fig:ct_ab}(b)] the corresponding values were \valCtCoatZero, \valCtCoatSmall, \valCtCoatTenth{} and \valCtCoatFifth, and
+the sign changed at $a/b=\valArrestCtZero$, \valArrestCtSmall, \valArrestCtTenth{} and \valArrestRef. For small $\Cts$ the
+velocity reached a minimum near $a/b=\valCtZeroMinAb$ (\valCtZeroMin{} for $\Cts=0$) and then rose toward zero
+(\valCtZeroNineNine{} at $a/b=0.99$), because the viscous resistance
+in the closing gap retards the motion in either direction.
 
 \begin{figure}[t]
   \centering
@@ -48,13 +65,13 @@ parameter into the controlling one.
   \label{fig:ct_ab}
 \end{figure}
 
-\Cref{fig:ct_ab} shows that smaller slip and jump coefficients at the particle surface strengthen the wall effect on
-both walls, but only the coated wall reverses the motion. Near the uncoated wall [\cref{fig:ct_ab}(a)], $U/U_0$ at
-$a/b=0.9$ was 0.303, 0.380, 0.509 and 0.558 for $\Cts=0$, 0.02, 0.1 and 0.2, and it stayed positive up to $a/b=0.99$.
-Near the coated wall [\cref{fig:ct_ab}(b)] the corresponding values were $-0.422$, $-0.304$, $-0.018$ and 0.166, and
-the sign changed at $a/b=0.746$, 0.786, 0.893 and 0.958. For small $\Cts$ the velocity reached a minimum near
-$a/b=0.95$ ($-0.431$ for $\Cts=0$) and then rose toward zero ($-0.207$ at $a/b=0.99$), because the viscous resistance
-in the closing gap retards the motion in either direction.
+\Cref{fig:ct} shows the same effect against $\Cts$. Near the uncoated wall [\cref{fig:ct}(a)] $U/U_0$ rose smoothly
+with $\Cts$ at every separation, from \valRangeCtUncLo{} at $\Cts=0$ to \valRangeCtUncHi{} at $\Cts=0.5$ for $a/b=0.9$, and stayed positive even
+at $a/b=0.99$ (\valCtUncLoNineNine--\valCtUncHiNineNine). Near the coated wall [\cref{fig:ct}(b)] the rise was much steeper, from \valRangeCtCoatLo{} to
+\valRangeCtCoatHi{} at $a/b=0.9$, and the velocity changed sign at $\Cts=\valCtRootNine$ for $a/b=0.9$ and
+\valCtRootNineNine{} for $a/b=0.99$. At $a/b=0.99$ the curve has a shallow minimum (\valCtMinNineNine{} near
+$\Cts=\valCtMinAtNineNine$), the near-contact behavior seen in
+\cref{fig:ct_ab}(b).
 
 \begin{figure}[t]
   \centering
@@ -64,14 +81,15 @@ in the closing gap retards the motion in either direction.
   \label{fig:ct}
 \end{figure}
 
-\Cref{fig:ct} shows the same effect against $\Cts$. Near the uncoated wall [\cref{fig:ct}(a)] $U/U_0$ rose smoothly
-with $\Cts$ at every separation, from 0.303 at $\Cts=0$ to 0.596 at $\Cts=0.5$ for $a/b=0.9$, and stayed positive even
-at $a/b=0.99$ (0.060--0.298). Near the coated wall [\cref{fig:ct}(b)] the rise was much steeper, from $-0.422$ to
-0.427 at $a/b=0.9$, and the velocity changed sign at $\Cts=0.108$ for $a/b=0.9$ and 0.309 for $a/b=0.99$. At
-$a/b=0.99$ the curve has a shallow minimum ($-0.255$ near $\Cts=0.025$), the near-contact behavior seen in
-\cref{fig:ct_ab}(b).
+\subsection{Coating thickness and conductivity}\label{sec:coating}
 
-\subsection{The coating and the conditions at its surface}\label{sec:coating}
+\Cref{fig:d_ab} shows the effect of the coating thickness for a poorly conducting and a conducting particle. The
+thickness acts in opposite directions on the two. For $\ks=0.1$ [\cref{fig:d_ab}(a)], $U/U_0$ at $a/b=0.9$ rose from
+\valDUncTenth{} on the uncoated wall to \valDHundredthKsTenth, \valDTenthKsTenth, \valDThirdKsTenth{} and
+\valDOneKsTenth{} for $d/a=0.01$, 0.1, 0.3 and 1. For $\ks=10$ [\cref{fig:d_ab}(b)], it fell from \valDUncTen{} to
+\valDHundredthKsTen, \valDTenthKsTen, \valDThirdKsTen{} and \valDOneKsTen, and for $d/a=1$ it changed sign at
+$a/b=\valArrestRef$. In both cases the effect saturated at $d/a\approx1$: a coating ten times thicker ($d/a=10$)
+changed $U/U_0$ by at most \valDSat{} at any separation, so a coating of thickness $a$ already acts as a thick wall.
 
 \begin{figure}[t]
   \centering
@@ -81,12 +99,14 @@ $a/b=0.99$ the curve has a shallow minimum ($-0.255$ near $\Cts=0.025$), the nea
   \label{fig:d_ab}
 \end{figure}
 
-\Cref{fig:d_ab} shows the effect of the coating thickness for a poorly conducting and a conducting particle. The
-thickness acts in opposite directions on the two. For $\ks=0.1$ [\cref{fig:d_ab}(a)], $U/U_0$ at $a/b=0.9$ rose from
-0.617 on the uncoated wall to 0.646, 0.778, 0.863 and 0.911 for $d/a=0.01$, 0.1, 0.3 and 1. For $\ks=10$
-[\cref{fig:d_ab}(b)], it fell from 0.558 to 0.501, 0.301, 0.209 and 0.166, and for $d/a=1$ it changed sign at
-$a/b=0.958$. In both cases the effect saturated at $d/a\approx1$: a coating ten times thicker ($d/a=10$) changed
-$U/U_0$ by about 0.01 at most at every separation, so a coating of thickness $a$ already acts as a thick wall.
+\Cref{fig:d} shows the thickness effect on a logarithmic axis. For $\ks=0.1$ [\cref{fig:d}(a)], $U/U_0$ rose with $d/a$
+at every separation, from \valDLoKsTenthNine{} at $d/a=10^{-3}$ to \valDHiKsTenthNine{} at $d/a=10$ for $a/b=0.9$, and from
+\valDLoKsTenthNineNine{} to \valDHiKsTenthNineNine{} for $a/b=0.99$. For $\ks=10$ [\cref{fig:d}(b)] it fell, from
+\valRangeDCoatHi{} to \valRangeDCoatLo{} at $a/b=0.9$, and at $a/b=0.99$ it changed sign at $d/a=\valDRootNineNine$. In both panels most of the change took place between $d/a=0.01$ and 1, and the curves were nearly flat
+beyond $d/a=1$. \finding{The saturation follows from \cref{eq:Phi}: the temperature disturbance of the particle reaches
+the wall through components $\e^{-\tau(z+2\bs)}$, which weight wavenumbers $\tau$ of order $1/b$, so that
+$\tanh(\tau\ds)$ is close to 1 once $d$ exceeds about $b$, which near the wall is about $a$, and the coating then
+behaves as the semi-infinite layer of limit (iii).}\TODO{supporting reference needed}
 
 \begin{figure}[t]
   \centering
@@ -96,11 +116,15 @@ $U/U_0$ by about 0.01 at most at every separation, so a coating of thickness $a$
   \label{fig:d}
 \end{figure}
 
-\Cref{fig:d} shows the thickness effect on a logarithmic axis. For $\ks=0.1$ [\cref{fig:d}(a)], $U/U_0$ rose with $d/a$
-at every separation, from 0.620 at $d/a=10^{-3}$ to 0.921 at $d/a=10$ for $a/b=0.9$, and from 0.330 to 0.729 for
-$a/b=0.99$. For $\ks=10$ [\cref{fig:d}(b)] it fell, from 0.552 to 0.159 at $a/b=0.9$, and at $a/b=0.99$ it changed sign
-at $d/a=0.116$. In both panels most of the change took place between $d/a=0.01$ and 1, and the curves were nearly flat
-beyond $d/a=1$.
+\Cref{fig:thick} compares the thermal conditions of a thick wall, from the isothermal wall of earlier studies to a
+nearly insulated wall ($\kc=0.01$, for which $\Phi$ is close to 1), without and with thermal creep along it. Without
+creep [\cref{fig:thick}(a)], the thermal condition changed $U/U_0$ moderately: at $a/b=0.9$ it was \valThickNoCreepIso, \valThickNoCreepKcTen,
+\valThickNoCreepKcOne, \valThickNoCreepKcTenth{} and \valThickNoCreepKcHundredth{} from the isothermal to the nearly
+insulated wall (\valThickNoCreepPct\%). With creep [\cref{fig:thick}(b)] the same sequence gave \valThickCreepIso,
+\valThickCreepKcTen, \valThickCreepKcOne, \valThickCreepKcTenth{} and \valThickCreepKcHundredth{} (\valThickCreepPct\%),
+and the walls with $\kc=0.1$ and 0.01 reversed the motion at $a/b=\valArrestDTen$ and \valArrestDTenKcSmall. Even a coating more conductive than the gas ($\kc=10$) slowed the particle, because the
+uncoated wall is perfectly conducting [limit (i) of $\Phi$]. The thermal condition of a thick wall therefore acts on
+the particle mainly through the thermal creep that it allows along the wall surface.
 
 \begin{figure}[t]
   \centering
@@ -110,14 +134,12 @@ beyond $d/a=1$.
   \label{fig:thick}
 \end{figure}
 
-\Cref{fig:thick} compares the thermal conditions of a thick wall, from the isothermal wall of earlier studies to a
-nearly insulated wall ($\kc=0.01$, for which $\Phi$ is close to 1), without and with thermal creep along it. Without
-creep [\cref{fig:thick}(a)], the thermal condition changed $U/U_0$ moderately: at $a/b=0.9$ it was 0.688, 0.674, 0.607,
-0.533 and 0.518 from the isothermal to the nearly insulated wall ($-25\%$). With creep [\cref{fig:thick}(b)] the same
-sequence gave 0.558, 0.522, 0.349, 0.159 and 0.119 ($-79\%$), and the walls with $\kc=0.1$ and 0.01 reversed the motion
-at $a/b=0.957$ and 0.942. Even a coating more conductive than the gas ($\kc=10$) slowed the particle, because the
-uncoated wall is perfectly conducting [limit (i) of $\Phi$]. The thermal condition of a thick wall therefore acts on
-the particle mainly through the thermal creep that it allows along the wall surface.
+\Cref{fig:kc} shows that the coating conductivity also acts in opposite directions on the two particles. For $\ks=0.1$
+[\cref{fig:kc}(a)], $U/U_0$ decreased as $\kc$ increased, from \valKcLoKsTenth{} at $\kc=0.01$ to \valKcHiKsTenth{} at $\kc=100$ for
+$a/b=0.9$, approaching the uncoated value (\valDUncTenth). For $\ks=10$ [\cref{fig:kc}(b)] it increased, from
+\valRangeKcCoatLo{} to \valRangeKcCoatHi{} at $a/b=0.9$, and at $a/b=0.95$ and 0.99 it became negative below
+$\kc=\valKcRootNineFive$ and \valKcRootNineNine. Most of the change occurred
+between $\kc=0.1$ and 10.
 
 \begin{figure}[t]
   \centering
@@ -127,26 +149,33 @@ the particle mainly through the thermal creep that it allows along the wall surf
   \label{fig:kc}
 \end{figure}
 
-\Cref{fig:kc} shows that the coating conductivity also acts in opposite directions on the two particles. For $\ks=0.1$
-[\cref{fig:kc}(a)], $U/U_0$ decreased as $\kc$ increased, from 0.969 at $\kc=0.01$ to 0.618 at $\kc=100$ for
-$a/b=0.9$, approaching the uncoated value (0.617). For $\ks=10$ [\cref{fig:kc}(b)] it increased, from 0.119 to 0.555
-at $a/b=0.9$, and at $a/b=0.95$ and 0.99 it became negative below $\kc=0.05$ and 0.41. Most of the change occurred
-between $\kc=0.1$ and 10.
+\Cref{fig:map} maps the change of the velocity caused by the coating over all coatings at $a/b=0.8$. For the poorly
+conducting particle [\cref{fig:map}(a)] every coating increased the velocity, by up to \valMapMaxTenth\% for thick, poorly
+conducting coatings; for the conducting particle [\cref{fig:map}(b)] every coating decreased it, by up to
+\valMapMaxTen\%. In both maps the
+contours in the lower left part follow lines of constant $d/\kc$, as predicted by the thin-coating limit,
+\cref{eq:Phi_thin}: for $\ks=10$, $\Delta U$ was \valMapThinA\%, \valMapThinB\% and \valMapThinC\% for $d/\kc=1$ with
+$\kc=0.01$, 0.032 and 0.1.
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{fig10.pdf}
   \caption{Velocity change due to the coating, $\Delta U=100\,[U-U(d=0)]/U(d=0)$ (\%), over the coating conductivity
-  $\kc$ and thickness $d/a$ at $a/b=0.8$. (a) $\ks=0.1$; (b) $\ks=10$.}
+  $\kc$ and thickness $d/a$ at $a/b=0.8$. (a) $\ks=0.1$; (b) $\ks=10$. Labelled contours in percent.}
   \label{fig:map}
 \end{figure}
 
-\Cref{fig:map} maps the change of the velocity caused by the coating over all coatings at $a/b=0.8$. For the poorly
-conducting particle [\cref{fig:map}(a)] every coating increased the velocity, by up to 31\% for thick, poorly conducting
-coatings; for the conducting particle [\cref{fig:map}(b)] every coating decreased it, by up to 49\%. In both maps the
-contours in the lower left part follow lines of constant $d/\kc$, as predicted by the thin-coating limit,
-\cref{eq:Phi_thin}: for $\ks=10$, $\Delta U$ was $-26.5\%$, $-26.5\%$ and $-26.4\%$ for $d/\kc=1$ with $\kc=0.01$,
-0.032 and 0.1.
+
+\subsection{Slip, creep and jump at the coating surface}\label{sec:wallsurface}
+
+The three surface conditions of the coating were varied separately. \Cref{fig:sigma_ab} shows the wall thermal creep.
+On both walls $U/U_0$ decreased linearly with $\sigma$, since the creep enters the problem linearly through $\gamma_m$
+and $\hat\gamma_m$, but at different rates. At $a/b=0.9$, $U/U_0$ fell by \valSepCreepUncTen{} per unit of $\sigma$ on the
+uncoated wall [\cref{fig:sigma_ab}(a), from \valSigUncZero{} to \valSigUncTwo] and by \valSepCreepCoatTen{} on the
+coated wall [\cref{fig:sigma_ab}(b), from \valSigCoatZero{} to \valSigCoatTwo], \valCreepRatio{} times faster. The
+uncoated wall never reversed the motion (\valSigUncTwoNineNine{} at $a/b=0.99$ for $\sigma=2$), whereas on the coated
+wall the sign changed at $a/b=\valArrestRef$, \valArrestSigmaOneHalf{} and \valArrestSigmaTwo{} for $\sigma=1$, 1.5
+and 2.
 
 \begin{figure}[t]
   \centering
@@ -156,12 +185,12 @@ contours in the lower left part follow lines of constant $d/\kc$, as predicted b
   \label{fig:sigma_ab}
 \end{figure}
 
-The three surface conditions of the coating were varied separately. \Cref{fig:sigma_ab} shows the wall thermal creep.
-On both walls $U/U_0$ decreased linearly with $\sigma$, since the creep enters the problem linearly through $\gamma_m$
-and $\hat\gamma_m$, but at very different rates. At $a/b=0.9$, $U/U_0$ fell by 0.130 per unit of $\sigma$ on the
-uncoated wall [\cref{fig:sigma_ab}(a), from 0.688 to 0.428] and by 0.371 on the coated wall [\cref{fig:sigma_ab}(b),
-from 0.537 to $-0.205$], 2.9 times faster. The uncoated wall never reversed the motion (0.121 at $a/b=0.99$ for
-$\sigma=2$), whereas on the coated wall the sign changed at $a/b=0.958$, 0.893 and 0.836 for $\sigma=1$, 1.5 and 2.
+\Cref{fig:sigma} shows the linear dependence on $\sigma$ at all separations. Near the uncoated wall
+[\cref{fig:sigma}(a)] the lines were shallow (at $a/b=0.5$, from \valSigUncZeroFive{} to \valSigUncTwoFive{} between
+$\sigma=0$ and 2; at $a/b=0.99$, from \valSigUncZeroNineNine{} to \valSigUncTwoNineNine). Near the coated wall
+[\cref{fig:sigma}(b)] they were much steeper (from \valSigCoatZeroFive{} to \valSigCoatTwoFive{} at $a/b=0.5$), and
+they crossed zero at $\sigma=\valSigRootNine$, \valSigRootNineFive{} and \valSigRootNineNine{} for $a/b=0.9$, 0.95
+and 0.99.
 
 \begin{figure}[t]
   \centering
@@ -171,10 +200,13 @@ $\sigma=2$), whereas on the coated wall the sign changed at $a/b=0.958$, 0.893 a
   \label{fig:sigma}
 \end{figure}
 
-\Cref{fig:sigma} shows the linear dependence on $\sigma$ at all separations. Near the uncoated wall
-[\cref{fig:sigma}(a)] the lines were shallow (at $a/b=0.5$, from 0.957 to 0.924 between $\sigma=0$ and 2; at
-$a/b=0.99$, from 0.396 to 0.121). Near the coated wall [\cref{fig:sigma}(b)] they were much steeper (from 0.936 to
-0.760 at $a/b=0.5$), and they crossed zero at $\sigma=1.45$, 1.07 and 0.72 for $a/b=0.9$, 0.95 and 0.99.
+\Cref{fig:cmw_ab} shows that frictional slip at the wall raised $U/U_0$ on both walls, consistent with a weaker viscous
+retardation of the particle by a slipping wall. At $a/b=0.9$, $U/U_0$ rose from \valCmwUncZero{} to \valCmwUncFifth{} between
+$\Cmw=0$ and 0.2 on the uncoated wall [\cref{fig:cmw_ab}(a)] and from \valCmwCoatZero{} to \valCmwCoatFifth{} on the
+coated wall [\cref{fig:cmw_ab}(b)]. A no-slip coating surface reversed the motion at $a/b=\valArrestCmwZero$, and
+$\Cmw=0.05$ at $a/b=\valArrestCmwHalf$. On the uncoated wall, a no-slip surface with creep also reversed the motion,
+but only at $a/b=\valCmwUncRoot$, a gap of $\valCmwUncRootGap a$, where the continuum
+model is doubtful.
 
 \begin{figure}[t]
   \centering
@@ -184,12 +216,11 @@ $a/b=0.99$, from 0.396 to 0.121). Near the coated wall [\cref{fig:sigma}(b)] the
   \label{fig:cmw_ab}
 \end{figure}
 
-\Cref{fig:cmw_ab} shows that frictional slip at the wall raised $U/U_0$ on both walls, consistent with a weaker viscous
-retardation of the particle by a slipping wall. At $a/b=0.9$, $U/U_0$ rose from 0.368 to 0.635 between $\Cmw=0$ and
-0.2 on the uncoated wall [\cref{fig:cmw_ab}(a)] and from $-0.108$ to 0.285 on the coated wall [\cref{fig:cmw_ab}(b)].
-A no-slip coating surface reversed the motion at $a/b=0.871$, and $\Cmw=0.05$ at $a/b=0.922$. On the uncoated wall, a
-no-slip surface with creep also reversed the motion, but only at $a/b=0.981$, a gap of $0.02a$, where the continuum
-model is doubtful.
+\Cref{fig:cmw} shows the wall slip on the $\Cmw$ axis. On both walls $U/U_0$ rose steeply for small $\Cmw$ and more
+slowly beyond $\Cmw\approx0.1$. At $a/b=0.9$ it rose from \valCmwUncZero{} to \valCmwUncQuarter{} on the uncoated wall
+[\cref{fig:cmw}(a)] and from \valCmwCoatZero{} to \valCmwCoatQuarter{} on the coated wall [\cref{fig:cmw}(b)], where
+the sign changed at $\Cmw=\valCmwRootNine$, \valCmwRootNineFive{} and \valCmwRootNineNine{} for $a/b=0.9$, 0.95 and
+0.99. On the uncoated wall a sign change appeared only at $a/b=0.99$ and $\Cmw<\valCmwUncRootNineNine$.
 
 \begin{figure}[t]
   \centering
@@ -199,10 +230,16 @@ model is doubtful.
   \label{fig:cmw}
 \end{figure}
 
-\Cref{fig:cmw} shows the wall slip on the $\Cmw$ axis. On both walls $U/U_0$ rose steeply for small $\Cmw$ and more
-slowly beyond $\Cmw\approx0.1$. At $a/b=0.9$ it rose from 0.368 to 0.660 on the uncoated wall [\cref{fig:cmw}(a)] and
-from $-0.108$ to 0.324 on the coated wall [\cref{fig:cmw}(b)], where the sign changed at $\Cmw=0.027$, 0.087 and 0.177
-for $a/b=0.9$, 0.95 and 0.99. On the uncoated wall a sign change appeared only at $a/b=0.99$ and $\Cmw<0.007$.
+\Cref{fig:ctw_ab} shows the temperature jump at the wall surface. On the uncoated wall [\cref{fig:ctw_ab}(a)],
+$U/U_0$ at $a/b=0.9$ fell from \valCtwUncZero{} to \valCtwUncFour{} as $\Ctw$ rose from 0 to 0.4, because the jump is the only cause of a
+nonuniform wall surface temperature, and with it of wall creep. On a thin coating with $\ds/\kc=0.1$
+[\cref{fig:ctw_ab}(b)], each curve coincides with the uncoated curve for $\Ctw$ larger by 0.1 (for example, \valCtwThinZero{}
+for $\Ctw=0$ on the coating and \valCtwUncTenth{} for $\Ctw=0.1$ on the bare wall), which is the series-resistance behavior predicted by
+\cref{eq:Phi_thin}. \finding{A thin coating thus acts on the gas as an interfacial thermal resistance in series with
+the Knudsen-layer jump, the continuum counterpart of the thermal boundary (Kapitza) resistance at solid
+interfaces;\cite{swartz1989thermal} only the sum $\Ctw+\ds/\kc$ enters, so a thin fouling layer cannot be told apart
+from a larger temperature jump at a bare wall.} On the reference coating, whose resistance $\ds/\kc=10$ is much larger than $\Ctw$, the jump
+hardly matters (\cref{fig:ctw}), and the frictional slip and the thermal creep control the motion.
 
 \begin{figure}[t]
   \centering
@@ -212,13 +249,11 @@ for $a/b=0.9$, 0.95 and 0.99. On the uncoated wall a sign change appeared only a
   \label{fig:ctw_ab}
 \end{figure}
 
-\Cref{fig:ctw_ab} shows the temperature jump at the wall surface. On the uncoated wall [\cref{fig:ctw_ab}(a)],
-$U/U_0$ at $a/b=0.9$ fell from 0.763 to 0.458 as $\Ctw$ rose from 0 to 0.4, because the jump is the only cause of a
-nonuniform wall surface temperature, and with it of wall creep. On a thin coating with $\ds/\kc=0.1$
-[\cref{fig:ctw_ab}(b)], each curve coincides with the uncoated curve for $\Ctw$ larger by 0.1 (for example, 0.639 for
-$\Ctw=0$ on the coating and for $\Ctw=0.1$ on the bare wall), which is the series-resistance behavior predicted by
-\cref{eq:Phi_thin}. On the reference coating, whose resistance $\ds/\kc=10$ is much larger than $\Ctw$, the jump
-hardly matters (\cref{fig:ctw}), and the frictional slip and the thermal creep control the motion.
+\Cref{fig:ctw} makes the contrast between the two walls explicit. On the uncoated wall [\cref{fig:ctw}(a)], $U/U_0$
+fell steadily with $\Ctw$ at every separation (from \valCtwUncZero{} to \valCtwUncHalf{} at $a/b=0.9$ and from \valCtwUncZeroNineNine{}
+to \valCtwUncHalfNineNine{} at $a/b=0.99$). On the reference coating [\cref{fig:ctw}(b)] the lines are flat: over
+$0\le\Ctw\le0.5$, $U/U_0$ changed only from \valCtwCoatZero{} to \valCtwCoatHalf{} at $a/b=0.9$ and from
+\valCtwCoatZeroNineNine{} to \valCtwCoatHalfNineNine{} at $a/b=0.99$.
 
 \begin{figure}[t]
   \centering
@@ -228,84 +263,100 @@ hardly matters (\cref{fig:ctw}), and the frictional slip and the thermal creep c
   \label{fig:ctw}
 \end{figure}
 
-\Cref{fig:ctw} makes the contrast between the two walls explicit. On the uncoated wall [\cref{fig:ctw}(a)], $U/U_0$
-fell steadily with $\Ctw$ at every separation (from 0.763 to 0.424 at $a/b=0.9$ and from 0.516 to 0.118 at
-$a/b=0.99$). On the reference coating [\cref{fig:ctw}(b)] the lines are flat: over $0\le\Ctw\le0.5$, $U/U_0$ changed
-only from 0.168 to 0.164 at $a/b=0.9$ and from $-0.085$ to $-0.090$ at $a/b=0.99$.
+\section{Why the coating slows or accelerates the particle, and when it stops it}\label{sec:mechanism}
 
-\subsection{How the coating slows or accelerates the particle, and the arrest of deposition}\label{sec:mechanism}
+\Cref{sec:parameters} showed that the coating reverses the effect of the wall on poorly and highly conducting
+particles and can make the velocity change sign. The cause lies in the temperature and flow fields near the coating,
+and once it is identified the parameters can be ranked and the positions where the particle stops can be located.
+
+\subsection{Thermal effect versus creep along the coating}\label{sec:creep}
+
+\Cref{fig:separation} separates the two effects of the coating by switching the wall creep off. For $\ks=10$
+[\cref{fig:separation}(a)], $U/U_0$ at $a/b=0.9$ was \valSepUncNoCreepTen{} and \valSepUncCreepTen{} on the
+uncoated wall without and with creep (cases B and A of Chen and Keh\cite{chen1995axisymmetric}), and
+\valSepCoatNoCreepTen{} and \valSepCoatCreepTen{} on the coated wall. Without creep the coating reduced $U/U_0$ by
+\valSepThermalTen{} (\valSepThermalPct\%), through the temperature field around the particle alone; with creep, the
+reduction caused by the creep itself grew from \valSepCreepUncTen{} on the uncoated wall to \valSepCreepCoatTen{} on
+the coated wall. Of the total reduction caused by the coating (\valSepTotalTen), about \valSepCreepShare\% therefore
+came from the stronger wall creep and about \valSepThermalShare\% from the thermal driving force. For $\ks=0.1$
+[\cref{fig:separation}(b)] both effects changed sign: without creep the coating raised $U/U_0$ from
+\valSepUncNoCreepTenth{} to \valSepCoatNoCreepTenth, and the creep raised it further, by \valSepCreepUncTenth{} on the
+uncoated wall and by \valSepCreepCoatTenth{} on the coated wall, to \valSepCoatCreepTenth. Relative to the uncoated
+wall, the coating thus accelerated this particle by a factor of \valSepFactorNine{} at $a/b=0.9$ and
+\valSepFactorNineNine{} at $a/b=0.99$.
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{fig17.pdf}
   \caption{Separation of the thermal and creep effects of the coating: $U/U_0$ versus $a/b$ for uncoated and coated
-  ($d/a=1$, $\kc=0.1$) walls with $\sigma=0$ and 1. (a) $\ks=10$; (b) $\ks=0.1$. Dotted line, $U/U_0=1$.}
+  ($d/a=1$, $\kc=0.1$) walls with $\sigma=0$ and 1. (a) $\ks=10$; (b) $\ks=0.1$. Gray, uncoated; orange, coated; dashed, $\sigma=0$;
+  solid, $\sigma=1$. Dotted line, $U/U_0=1$.}
   \label{fig:separation}
-\end{figure}
-
-\Cref{fig:separation} separates the two effects of the coating by switching the wall creep off. For $\ks=10$
-[\cref{fig:separation}(a)], $U/U_0$ at $a/b=0.9$ was 0.688 and 0.558 on the uncoated wall without and with creep
-(cases B and A of Chen and Keh\cite{chen1995axisymmetric}), and 0.537 and 0.166 on the coated wall. Without creep the
-coating reduced $U/U_0$ by 0.151 (22\%), through the temperature field around the particle alone; with creep, the
-reduction caused by the creep itself grew from 0.130 on the uncoated wall to 0.371 on the coated wall. Of the total
-reduction caused by the coating (0.392), about 60\% therefore came from the stronger wall creep and about 40\% from the
-thermal driving force. For $\ks=0.1$ [\cref{fig:separation}(b)] both effects changed sign: without creep the coating
-raised $U/U_0$ from 0.575 to 0.722, and the creep raised it further, by 0.042 on the uncoated wall and by 0.189 on the
-coated wall, to 0.911. Relative to the uncoated wall, the coating thus accelerated this particle by a factor of 1.48
-at $a/b=0.9$ and 2.20 at $a/b=0.99$.
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\textwidth]{fig18.pdf}
-  \caption{Temperature field at $a/b=0.7$ for $\ks=10$, $(T-T_0)/Ea$ (color) with isotherms at intervals of 0.2.
-  (a) Uncoated wall; (b) coated wall ($d/a=1$, $\kc=0.1$). Thick line, wall surface.}
-  \label{fig:temperature}
 \end{figure}
 
 \Cref{fig:temperature} shows the temperature fields. The isotherms are distorted by the particle, whose conductivity is
 ten times that of the gas. Inside the low-conductivity coating [\cref{fig:temperature}(b)] the temperature gradient is
 ten times that in the gas, so the coating takes up a large part of the temperature difference between the gas and the
 substrate, and near the coating surface the isotherms are no longer parallel to the wall. Along the coating surface,
-the gas temperature fell from $-1.070Ea$ under the particle to $-1.395Ea$ at $\rho=2.5a$, a variation of $0.32Ea$,
-compared with $0.09Ea$ on the uncoated wall [\cref{fig:temperature}(a)]. Thermal creep, which is directed toward the
+the gas temperature fell from $\valTwCoatAxis Ea$ under the particle to $\valTwCoatFar Ea$ at $\rho=2.5a$, a
+variation of $\valTwCoatVar Ea$, compared with $\valTwUncVar Ea$ on the uncoated wall [\cref{fig:temperature}(a)]. Thermal creep, which is directed toward the
 hot side,\cite{chen1995axisymmetric} therefore drives the gas along the coating toward the axis.
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\textwidth]{fig19.pdf}
-  \caption{Streamlines in the laboratory frame at $a/b=0.7$ for $\ks=10$. (a) Uncoated wall; (b) coated wall ($d/a=1$,
-  $\kc=0.1$). Solid lines, streamlines; dashed line, $\Psi=0$; arrows, flow direction; orange arrow, particle
-  velocity.}
-  \label{fig:stream}
+  \includegraphics[width=\textwidth]{fig18.pdf}
+  \caption{Temperature field at $a/b=0.7$ for $\ks=10$, $(T-T_0)/Ea$ (color) with isotherms at intervals of 0.2 in
+  the gas and 1 in the coating, where the color scale saturates. (a) Uncoated wall; (b) coated wall ($d/a=1$,
+  $\kc=0.1$). Thick line, wall surface; gray, substrate.}
+  \label{fig:temperature}
 \end{figure}
 
 \Cref{fig:stream} shows the corresponding streamlines. Near both walls there is an inner recirculation around the
 particle and an outer region separated from it by the dividing streamline $\Psi=0$, as described by Chen and
 Keh\cite{chen1995axisymmetric} for an uncoated wall. The dividing streamline crossed the axis above the particle at
-$z\approx2.3a$ for the uncoated wall and $1.5a$ for the coated wall. Below the particle, the coated wall produced a flow
+$z=\valDivideUnc a$ for the uncoated wall and $\valDivideCoat a$ for the coated wall. Below the particle, the coated wall produced a flow
 along the coating toward the axis, which turns away from the wall along the axis and meets the gas pushed down by the
-particle at a stagnation point $0.15a$ above the coating surface [\cref{fig:stream}(b)]. Near the uncoated wall
-[\cref{fig:stream}(a)], any reverse flow on the axis was confined within $0.02a$ of the wall. The upward flow on the
+particle at a stagnation point $\valStagCoat a$ above the coating surface [\cref{fig:stream}(b)]. Near the uncoated wall
+[\cref{fig:stream}(a)], any reverse flow on the axis was confined within $\valStagUnc a$ of the wall. The upward flow on the
 axis opposes the motion of the particle toward the coated wall.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig19.pdf}
+  \caption{Streamlines in the laboratory frame at $a/b=0.7$ for $\ks=10$. (a) Uncoated wall; (b) coated wall ($d/a=1$,
+  $\kc=0.1$). Solid lines, streamlines; dashed line, $\Psi=0$; blue arrows, flow direction; orange arrow,
+  particle velocity.}
+  \label{fig:stream}
+\end{figure}
+
+\Cref{fig:stream_kp} shows that the particle conductivity reverses the creep. Just above the coating surface, the gas
+under the poorly conducting particle was colder than farther out ($\valTwAxisKsTenth Ea$ on the axis and
+$\valTwFarKsTenth Ea$ at $\rho=2.4a$), because the particle diverts the heat flux around itself; the creep then drives gas away from the axis,
+the flow below the particle is directed toward the wall everywhere, and neither a dividing streamline nor a
+stagnation point appears [\cref{fig:stream_kp}(a)]. Under the highly conducting particle, which concentrates the heat
+flux, the gas was warmer by $\valTwWarmKsHundred Ea$ than farther out ($\valTwAxisKsHundred Ea$ on the axis and
+$\valTwFarKsHundred Ea$ at $\rho=2.4a$), the stagnation point rose to $\valStagKsHundred a$ above the coating, and the
+dividing streamline crossed the axis at $z=\valDivideKsHundred a$
+[\cref{fig:stream_kp}(b)]. These two patterns explain why the coating accelerates poorly conducting particles and slows
+conducting ones (\crefrange{fig:kp_ab}{fig:kc}).
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{fig20.pdf}
   \caption{Streamlines in the laboratory frame at $a/b=0.7$ near the coated wall ($d/a=1$, $\kc=0.1$). (a) $\ks=0.1$;
-  (b) $\ks=100$. Solid lines, streamlines; dashed line, $\Psi=0$; arrows, flow direction; orange arrow, particle
-  velocity.}
+  (b) $\ks=100$. Solid lines, streamlines; dashed line, $\Psi=0$; blue arrows, flow direction; orange arrow,
+  particle velocity.}
   \label{fig:stream_kp}
 \end{figure}
 
-\Cref{fig:stream_kp} shows that the particle conductivity reverses the creep. Just above the coating surface, the gas
-under the poorly conducting particle was colder than farther out ($-1.80Ea$ on the axis and $-1.46Ea$ at
-$\rho=2.4a$), because the particle diverts the heat flux around itself; the creep then drives gas away from the axis,
-the flow below the particle is directed toward the wall everywhere, and neither a dividing streamline nor a
-stagnation point appears [\cref{fig:stream_kp}(a)]. Under the highly conducting particle, which concentrates the heat
-flux, the gas was warmer by $0.40Ea$ than farther out ($-0.97Ea$ on the axis and $-1.37Ea$ at $\rho=2.4a$), the
-stagnation point rose to $0.25a$ above the coating, and the dividing streamline crossed the axis at $z\approx1.3a$
-[\cref{fig:stream_kp}(b)]. These two patterns explain why the coating accelerates poorly conducting particles and slows
-conducting ones (\crefrange{fig:kp_ab}{fig:kc}).
+\subsection{Ranking of the parameters}\label{sec:ranking}
+
+\Cref{tab:coated} lists $U/U_0$ for the coated wall for four particle conductivities and two values of $\Cts$. For
+$\Cts=0.02$ the sign changed at $a/b=\valArrestCtSmall$ for $\ks=10$ and at $a/b=\valArrestKsHundredCtSmall$ (a gap of
+$\valGapKsHundredCtSmall a$) for $\ks=100$, and $U/U_0$ reached \valUminKsHundredCtSmall{} at $a/b=0.9$ for $\ks=100$. For a highly conducting particle with a small temperature jump,
+$U_0$ itself is small (\cref{eq:U0} gives $U_0/U_s=\valUzeroKsHundredCtSmall$ for $\ks=100$ and $\Cts=0.02$, compared with
+\valUzeroRef{} for $\ks=10$ and $\Cts=0.2$), while the creep along the coating does not decrease with $\ks$, so the creep-driven flow can
+exceed the isolated velocity.
 
 \begin{table}[t]
   \centering
@@ -319,27 +370,18 @@ conducting ones (\crefrange{fig:kp_ab}{fig:kc}).
     \cmidrule(lr){2-5}\cmidrule(l){6-9}
     $a/b$ & $\ks=0.1$ & 1 & 10 & 100 & 0.1 & 1 & 10 & 100 \\
     \midrule
-    0.1  & 0.9998 & 0.9996 & 0.9989    & 0.9985    & 0.9997 & 0.9995 & 0.9978    & 0.9920 \\
-    0.2  & 0.9988 & 0.9967 & 0.9901    & 0.9865    & 0.9985 & 0.9963 & 0.9802    & 0.9274 \\
-    0.3  & 0.9971 & 0.9894 & 0.9662    & 0.9535    & 0.9959 & 0.9879 & 0.9322    & 0.7509 \\
-    0.4  & 0.9943 & 0.9756 & 0.9206    & 0.8910    & 0.9915 & 0.9721 & 0.8416    & 0.4218 \\
-    0.5  & 0.9900 & 0.9532 & 0.8477    & 0.7915    & 0.9846 & 0.9463 & 0.6998    & $-0.0845$ \\
-    0.6  & 0.9833 & 0.9191 & 0.7419    & 0.6486    & 0.9741 & 0.9070 & 0.5016    & $-0.7694$ \\
-    0.7  & 0.9726 & 0.8686 & 0.5974    & 0.4570    & 0.9577 & 0.8486 & 0.2490    & $-1.5928$ \\
-    0.8  & 0.9535 & 0.7925 & 0.4078    & 0.2136    & 0.9299 & 0.7602 & $-0.0400$ & $-2.4250$ \\
-    0.9  & 0.9109 & 0.6662 & 0.1661    & $-0.0770$ & 0.8714 & 0.6127 & $-0.3036$ & $-2.8974$ \\
-    0.95 & 0.8586 & 0.5570 & 0.0247    & $-0.2264$ & 0.8008 & 0.4833 & $-0.3618$ & $-2.6461$ \\
-    0.99 & 0.7183 & 0.3764 & $-0.0870$ & $-0.2964$ & 0.6096 & 0.2693 & $-0.2534$ & $-1.5601$ \\
+    \input{tables/coated}
     \bottomrule
   \end{tabular}
 \end{table}
 
-\Cref{tab:coated} lists $U/U_0$ for the coated wall for four particle conductivities and two values of $\Cts$. For
-$\Cts=0.02$ the sign changed at $a/b=0.786$ for $\ks=10$ and at $a/b=0.486$ (a gap of $1.06a$) for $\ks=100$, and
-$U/U_0$ reached $-2.90$ at $a/b=0.9$ for $\ks=100$. For a highly conducting particle with a small temperature jump,
-$U_0$ itself is small (\cref{eq:U0} gives $U_0/U_s=-0.055$ for $\ks=100$ and $\Cts=0.02$, compared with $-0.31$ for
-$\ks=10$ and $\Cts=0.2$), while the creep along the coating does not decrease with $\ks$, so the creep-driven flow can
-exceed the isolated velocity.
+\Cref{tab:ranges} compares the ranges of $U/U_0$ at $a/b=0.9$ over the full range of each parameter near the two walls.
+Near the uncoated wall, no parameter changed $U/U_0$ by more than \valRangeCtwUnc, and the particle conductivity
+changed it by only \valRangeksUnc. Near the coated wall, the particle conductivity changed it by \valRangeksCoat, the
+particle slip coefficient by \valRangeCtCoat{} and the wall creep ratio by \valRangeSigmaCoat, each enough to reverse
+the motion, while the wall temperature jump changed it by only \valRangeCtwCoat. The coating therefore
+reorders the parameters: the particle properties and the wall creep control the motion, followed by the coating
+properties and the wall slip, and the wall temperature jump becomes irrelevant.
 
 \begin{table}[t]
   \centering
@@ -353,57 +395,42 @@ exceed the isolated velocity.
     \cmidrule(lr){3-4}\cmidrule(l){5-6}
     Parameter & Range & $U/U_0$ & Change & $U/U_0$ & Change \\
     \midrule
-    $\ks$         & $10^{-2}$--$10^{3}$ & 0.490 to 0.626 & 0.136 & $-0.112$ to 0.955 & 1.067 \\
-    $\Cts=2\Cms$  & 0--0.5              & 0.303 to 0.596 & 0.293 & $-0.422$ to 0.427 & 0.849 \\
-    $\sigma$      & 0--2                & 0.428 to 0.688 & 0.260 & $-0.205$ to 0.537 & 0.742 \\
-    $\kc$         & $10^{-2}$--$10^{2}$ & --             & --    & 0.119 to 0.555    & 0.436 \\
-    $\Cmw$        & 0--0.25             & 0.368 to 0.660 & 0.292 & $-0.108$ to 0.324 & 0.432 \\
-    $d/a$         & $10^{-3}$--10       & --             & --    & 0.159 to 0.552    & 0.393 \\
-    $\Ctw$        & 0--0.5              & 0.424 to 0.763 & 0.339 & 0.164 to 0.168    & 0.005 \\
+    \input{tables/ranges}
     \bottomrule
   \end{tabular}
 \end{table}
 
-\Cref{tab:ranges} compares the ranges of $U/U_0$ at $a/b=0.9$ over the full range of each parameter near the two walls.
-Near the uncoated wall, every parameter changed $U/U_0$ by less than 0.35, and the particle conductivity, by only 0.14.
-Near the coated wall, the particle conductivity changed it by 1.07, the particle slip coefficient by 0.85 and the wall
-creep ratio by 0.74, each enough to reverse the motion, while the wall temperature jump changed it by only
-0.005.\TODO{Fig.~16 text gives 0.168 to 0.164 (0.004); confirm 0.005 from the unrounded values} The coating therefore
-reorders the parameters: the particle properties and the wall creep control the motion, followed by the coating
-properties and the wall slip, and the wall temperature jump becomes irrelevant.
-
-\begin{table}[t]
-  \centering
-  \caption{Stable equilibrium positions of the particle near the coated wall, where $U=0$. $(a/b)_e$, separation
-  parameter; $(b-a)/a$, gap. Parameters not listed take their reference values.}
-  \label{tab:equilibrium}
-  \small
-  \begin{tabular}{lcc}
-    \toprule
-    Case & $(a/b)_e$ & $(b-a)/a$ \\
-    \midrule
-    Reference case             & 0.958 & 0.043 \\
-    $d/a=10$                   & 0.957 & 0.045 \\
-    $d/a=10$, $\kc=0.01$       & 0.942 & 0.062 \\
-    $\Cmw=0.05$                & 0.922 & 0.085 \\
-    $\Cts=0.1$                 & 0.893 & 0.120 \\
-    $\sigma=1.5$               & 0.893 & 0.120 \\
-    $\ks=100$                  & 0.875 & 0.143 \\
-    $\Cmw=0$                   & 0.871 & 0.148 \\
-    $\sigma=2$                 & 0.836 & 0.196 \\
-    $\Cts=0.02$                & 0.786 & 0.272 \\
-    $\Cts=0$                   & 0.746 & 0.341 \\
-    $\ks=100$, $\Cts=0.02$     & 0.486 & 1.060 \\
-    \bottomrule
-  \end{tabular}
-\end{table}
+\subsection{Arrest of deposition and the limits of the slip-flow model}\label{sec:arrest}
 
 Whenever $U/U_0$ changes from positive to negative as $a/b$ increases, the particle moves toward the wall at larger
 distances and away from it at smaller distances. It therefore slows down as it approaches the wall and stops where
-$U=0$, and this position is stable. Near the coated wall the particle stops at a gap of $0.043a$ in the reference case,
-$0.20a$ for $\sigma=2$, $0.15a$ for a no-slip coating surface, $0.34a$ for $\Cts=0$, and $1.06a$ for $\ks=100$ with
-$\Cts=0.02$. No such arrest occurs near the uncoated wall within the range of the model. \Cref{tab:equilibrium} lists
+$U=0$, and this position is stable. Near the coated wall the particle stops at a gap of $\valGapRef a$ in the reference
+case, $\valGapSigmaTwo a$ for $\sigma=2$, $\valGapCmwZero a$ for a no-slip coating surface, $\valGapCtZero a$ for
+$\Cts=0$, and $\valGapKsHundredCtSmall a$ for $\ks=100$ with $\Cts=0.02$. No such arrest occurs near the uncoated wall within the range of the model. \finding{The arrested particle hovers on
+the flow that the wall itself drives: the creep along the coating, produced by the temperature disturbance of the
+particle, pumps gas toward the axis and against the particle (\cref{fig:stream}), and it balances the thermophoretic
+drive at a height that is stable because the counter-flow strengthens as the gap closes. Uspal et al.\cite{uspal2015self} showed
+that wall-induced phoretic flows can hold self-propelled (active) colloids at a stable height above a planar wall. Here
+the same balance arises for a passive particle in an imposed gradient, and it needs only a wall that conducts heat
+less well than a bare metal surface.} \Cref{tab:equilibrium} lists
 the stable positions found in this work.
+
+\begin{table}[t]
+  \centering
+  \caption{Stable positions of the particle near the coated wall, where $U=0$, ordered by the gap in mean free paths.
+  $(a/b)_e$, separation parameter; $(b-a)/a$, gap in particle radii; $(b-a)/\ell$, gap in mean free paths, from
+  $a/\ell=C_t/\Cts$ with $C_t=2.18$ (the slip-flow model requires $(b-a)/\ell\gg1$). Parameters not listed take
+  their reference values.}
+  \label{tab:equilibrium}
+  \small
+  \begin{tabular}{lccc}
+    \toprule
+    Case & $(a/b)_e$ & $(b-a)/a$ & $(b-a)/\ell$ \\
+    \midrule
+    \input{tables/equilibrium}
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 A cold wall covered by a low-conductivity layer can thus hold a conducting particle at a finite distance instead of
 collecting it, while it collects a poorly conducting particle faster than a bare wall. For the fouling of cooled
@@ -412,14 +439,22 @@ conductivity slows the further deposition of particles that conduct heat better 
 surface. This self-limiting mechanism may contribute to the saturation of the fouling effect observed in laboratory
 tests,\cite{park2018parametric} together with removal mechanisms that are not included here.
 
-The model holds for small Knudsen numbers based on both the particle radius and the gap. Since the mean free path of
-air molecules at 25$^\circ$C and 1~atm is about 67~nm,\TODO{confirm 67~nm; 68~nm is the usual value at 25$^\circ$C}
-results of this kind apply around atmospheric pressure to particles of about 0.5~$\mu$m or
-larger.\cite{keh2006thermophoresis} Keh and Hsu\cite{keh2005photophoresis} pointed out that the continuum description
-of the gap may fail at $a/b>0.9$ when $\Cms=0.1$. The results for $0.9<a/b\le0.99$ are reported, as in earlier
-work,\cite{chen1995axisymmetric,keh2005photophoresis} for completeness and for comparison; the sign changes at
-$a/b\le0.9$ (for high $\ks$, small $\Cts$, a no-slip coating surface or strong creep) lie inside the range of
-validity, whereas those at $a/b=0.92$--0.96 should be taken as indicative. The coating was taken as a homogeneous solid
+The model holds for small Knudsen numbers based on both the particle radius and the gap, and the arrest positions
+must be judged on the second. Since $\ell/a=\Cts/C_t$, the gap in mean free paths is $(b-a)/\ell=[(b-a)/a]\,C_t/\Cts$,
+listed in the last column of \cref{tab:equilibrium}. For the reference particle ($\Cts=0.2$, $a/\ell\approx11$) the
+particle stops only $\valGapMfpRef$ mean free paths from the coating, where the slip-flow description of the gap does
+not hold, and the arrests with $\Cts=0.1$ or 0.2 lie at gaps of one to a few mean free paths; they indicate the
+trend but not the position. For a larger particle with $\Cts=0.02$ ($a/\ell\approx109$) the gap is
+$\valGapMfpCtSmall\ell$ for $\ks=10$ and $\valGapMfpKsHundredCtSmall\ell$ for $\ks=100$, well inside the slip-flow range,
+and for $\Cts=0$ (the continuum limit $\ell/a\to0$) the arrest at $\valGapCtZero a$ needs no slip-flow correction at
+all. The arrest is therefore a robust prediction for particles much larger than the mean free path, which are also
+those whose thermophoresis near walls is best described by the present model. Since the mean free path of air at
+25$^\circ$C and 1~atm is about 67~nm,\TODO{confirm 67~nm; 68~nm is the usual value at 25$^\circ$C} $\Cts=0.02$
+corresponds around atmospheric pressure to a particle radius of about 7~$\mu$m, and $\Cts=0.2$ to about
+0.7~$\mu$m.\cite{keh2006thermophoresis} Keh and Hsu\cite{keh2005photophoresis} pointed out that the continuum
+description of the gap may fail at $a/b>0.9$ when $\Cms=0.1$; the results for $0.9<a/b\le0.99$ at $\Cts=0.2$ are
+reported, as in earlier work,\cite{chen1995axisymmetric,keh2005photophoresis} for completeness and for comparison.
+The coating was taken as a homogeneous solid
 layer with a flat surface on an isothermal substrate, whereas real deposits are porous and rough. Unless varied, the
 ratios $\Cts/\Cms$ and $\Ctw/\Cmw$ were fixed at 2, and thermal stress slip, which may change the creep on both
 surfaces,\cite{sone1972flow,li2010thermophoresis,chang2012effects} was neglected. Finally, the results are for an

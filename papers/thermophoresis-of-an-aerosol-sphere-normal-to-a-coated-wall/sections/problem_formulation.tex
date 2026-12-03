@@ -1,4 +1,9 @@
-\section{Problem formulation}\label{sec:formulation}
+\section{Coated-wall model and governing equations}\label{sec:formulation}
+
+A particle approaching a fouled or coated wall sees a surface whose temperature is not imposed but results from
+conduction through the coating. The simplest model that contains this physics adds a conducting layer to the
+slip-flow description that is known to reproduce thermophoresis near bare walls, and keeps every other assumption of
+that description.
 
 \subsection{Geometry and assumptions}\label{sec:geometry}
 
@@ -9,10 +14,15 @@ thickness $d$ and thermal conductivity $k_c$ on a substrate whose surface is kep
 origins of the circular cylindrical coordinates $(\rho,\phi,z)$ and the spherical coordinates $(r,\theta,\phi)$ are at
 the particle center; the coating surface lies at $z=-b$ and the substrate surface at $z=-(b+d)$. Far from the
 particle, the gas has a uniform temperature gradient $E\ez$ with $E>0$, so that the wall is on the cold side and the
-particle moves toward it with velocity $U\ez$ ($U<0$).
+particle moves toward it with velocity $U\ez$ ($U<0$); $T_0$ is the gas temperature that the plane $z=0$ would have
+without the particle, and $\ez$ is the unit vector normal to the wall, pointing into the gas.
 
-The Knudsen numbers $\ell/a$ and $\ell/(b-a)$ are assumed small, so that the gas is a continuum with thin Knudsen
-layers at the particle and coating surfaces, and the P\'eclet and Reynolds numbers are also small. The coating is a
+The Knudsen numbers $\ell/a$ and $\ell/(b-a)$ are assumed small, so that the gas is a continuum except in thin
+Knudsen layers, about one mean free path thick, next to the particle and coating surfaces; the effect of these layers
+is represented by the slip, jump and creep conditions below. The P\'eclet and Reynolds numbers are also small, so that
+convection of heat and momentum is negligible, and the motion is quasisteady because the times for heat conduction and
+viscous diffusion over a particle radius are much shorter than the time in which the particle moves a distance
+comparable with $b$. The coating is a
 homogeneous solid layer with a flat surface, and the substrate, usually a metal whose conductivity is much larger than
 those of the gas and the coating, is taken as isothermal. Gravity, Brownian motion and thermal radiation are
 neglected, and thermal stress slip\cite{sone1972flow,chang2012effects} is not considered.
@@ -41,7 +51,7 @@ temperature gradient:\cite{chen1995axisymmetric,keh2005photophoresis}
   \label{eq:bc_particle_T}
 \end{equation}
 The same two conditions, with a temperature-jump coefficient $C_{tw}$, hold at the coating surface, and the coating
-meets the substrate at the substrate temperature:
+meets the substrate at its temperature:
 \begin{gather}
   z=-b: \qquad k\frac{\partial T}{\partial z} = k_c\frac{\partial T_c}{\partial z}, \qquad
   T-T_c = C_{tw}\ell\,\frac{\partial T}{\partial z},
@@ -61,10 +71,11 @@ caused by the particle.
 
 \subsection{Flow field and the isolated particle}\label{sec:flow}
 
-For this axisymmetric Stokes flow, the stream function $\Psi$ satisfies\cite{keh2005photophoresis,happel1983low}
+The gas velocity $\bm{v}$, with components $(v_\rho,v_z)$ or $(v_r,v_\theta)$, is axisymmetric, and the Stokes stream
+function $\Psi$ satisfies\cite{keh2005photophoresis,happel1983low}
 \begin{equation}
-  E^4\Psi = E^2(E^2\Psi) = 0, \qquad
-  E^2 = \rho\,\frac{\partial}{\partial\rho}\!\left(\frac{1}{\rho}\frac{\partial}{\partial\rho}\right)
+  \mathcal{E}^4\Psi = \mathcal{E}^2(\mathcal{E}^2\Psi) = 0, \qquad
+  \mathcal{E}^2 = \rho\,\frac{\partial}{\partial\rho}\!\left(\frac{1}{\rho}\frac{\partial}{\partial\rho}\right)
       + \frac{\partial^2}{\partial z^2}, \qquad
   v_\rho = \frac{1}{\rho}\frac{\partial\Psi}{\partial z}, \qquad
   v_z = -\frac{1}{\rho}\frac{\partial\Psi}{\partial\rho}.
@@ -74,17 +85,18 @@ At the particle surface, the boundary conditions of Brock\cite{keh2005photophore
 slip and thermal creep are
 \begin{equation}
   r=a: \qquad v_r = U\cos\theta, \qquad
-  v_\theta = -U\sin\theta + \frac{C_m\ell}{\eta}\,\tau_{r\theta} + \frac{C_s\nu}{T_0}\,\frac{1}{r}\frac{\partial T}{\partial\theta},
+  v_\theta = -U\sin\theta + \frac{C_m\ell}{\eta}\,\Pi_{r\theta} + \frac{C_s\nu}{T_0}\,\frac{1}{r}\frac{\partial T}{\partial\theta},
   \label{eq:bc_particle_v}
 \end{equation}
-with $\tau_{r\theta}=\eta[r\,\partial(v_\theta/r)/\partial r+r^{-1}\partial v_r/\partial\theta]$. At the coating
+where $\Pi_{r\theta}=\eta[r\,\partial(v_\theta/r)/\partial r+r^{-1}\partial v_r/\partial\theta]$ is the shear stress. At the coating
 surface, the gas does not penetrate the wall and slips along it with frictional slip and thermal creep,
 \begin{equation}
   z=-b: \qquad v_z = 0, \qquad
   v_\rho = C_{mw}\ell\,\frac{\partial v_\rho}{\partial z} + \frac{C_{sw}\nu}{T_0}\,\frac{\partial T}{\partial\rho},
   \label{eq:bc_wall_v}
 \end{equation}
-and the gas is at rest far from the particle. Since the particle is freely suspended, the net force on it vanishes.
+where $C_{mw}$ and $C_{sw}$ are the frictional-slip and thermal-creep coefficients of the coating surface, and the gas is
+at rest far from the particle. Since the particle is freely suspended, the net force on it vanishes.
 
 In the absence of the wall, the thermophoretic velocity of the particle
 is\cite{chen1995axisymmetric,keh2006thermophoresis,brock1962theory}
@@ -93,18 +105,19 @@ is\cite{chen1995axisymmetric,keh2006thermophoresis,brock1962theory}
   \label{eq:U0}
 \end{equation}
 with $\ks=k_p/k$, $\Cts=C_t\ell/a$ and $\Cms=C_m\ell/a$; it is recovered from the present solution when the wall is
-removed (\cref{app:isolated}). The normalized velocity $U/U_0$ depends on the separation parameter $a/b$, on $\ks$,
+removed [\cref{eq:iso_U} in \cref{app:isolated}]. The normalized velocity $U/U_0$ depends on the separation parameter $a/b$, on $\ks$,
 $\Cts$ and $\Cms$, on the coating parameters $\kc=k_c/k$ and $\ds=d/a$, and on the wall parameters
 $\Ctw=C_{tw}\ell/a$, $\Cmw=C_{mw}\ell/a$ and $\sigma=C_{sw}/C_s$. Following Keh and Hsu,\cite{keh2005photophoresis} we
 used $\Cts/\Cms=2$ (rounded from $2.18/1.14=1.91$) and, unless stated otherwise, the same ratio for the wall,
-$\Ctw/\Cmw=2$; in \cref{sec:coating} the wall coefficients $\Ctw$ and $\Cmw$ are varied separately. The governing
+$\Ctw/\Cmw=2$; in \cref{sec:wallsurface} the wall coefficients $\Ctw$ and $\Cmw$ are varied separately. The governing
 equations and every boundary condition, \cref{eq:laplace,eq:bc_particle_T,eq:bc_coating_T,eq:bc_substrate,eq:stokes,eq:bc_particle_v,eq:bc_wall_v},
 are linear in the temperature disturbance and the velocity, and reversing $E$ reverses both; $U/U_0$ is therefore the
 same for a particle that approaches the wall and for one that recedes from
-it.\cite{chen1995axisymmetric,keh2005photophoresis}
-
-\Cref{tab:parameters} collects the dimensionless parameters, their definitions, the ranges covered in this work and
-their values in the reference case of \cref{sec:results}; the dimensional symbols are listed in \cref{app:nomenclature}.
+it.\cite{chen1995axisymmetric,keh2005photophoresis} \Cref{tab:parameters} collects the dimensionless parameters with
+the ranges covered and their values in the reference case used throughout \cref{sec:parameters,sec:mechanism}; the
+dimensional symbols are listed in \cref{app:nomenclature}. The model thus has nine dimensionless parameters, of which
+the coating adds two, $\kc$ and $\ds$, and changes the meaning of three, $\Ctw$, $\Cmw$ and $\sigma$, which now act on a
+surface whose temperature the particle disturbs.
 
 \begin{table}[t]
   \centering
@@ -115,7 +128,7 @@ their values in the reference case of \cref{sec:results}; the dimensional symbol
     \toprule
     Symbol & Definition & Meaning & Range & Reference \\
     \midrule
-    $a/b$    & $a/b$           & separation parameter                       & 0.02--0.99          & -- \\
+    $a/b$    & $a/b$           & separation parameter                       & 0.01--0.99          & -- \\
     $\ks$    & $k_p/k$         & particle-to-gas conductivity ratio         & $10^{-2}$--$10^{3}$ & 10 \\
     $\Cts$   & $C_t\ell/a$     & temperature jump at the particle           & 0--0.5              & 0.2 \\
     $\Cms$   & $C_m\ell/a$     & frictional slip at the particle            & $\Cts/2$            & 0.1 \\

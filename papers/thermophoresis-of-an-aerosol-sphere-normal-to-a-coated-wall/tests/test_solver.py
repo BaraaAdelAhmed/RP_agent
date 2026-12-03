@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "code"))
-from solver import solve, reflection_factor, isolated_velocity  # noqa: E402
+from solver import solve, reflection_factor, isolated_velocity, REF  # noqa: E402
 from rp_agent.numbers import close  # noqa: E402
 
 BARE = dict(d=0.0)
@@ -73,3 +73,12 @@ def test_linear_in_sigma():
     """Wall creep enters linearly (gamma_m): U is linear in sigma."""
     u0, u1, u2 = (solve(0.9, sigma=s) for s in (0.0, 1.0, 2.0))
     close(u2 - u1, u1 - u0, rtol=1e-8, what="linearity in sigma")
+
+
+def test_thermally_neutral_particle():
+    """k*(1 - Ct*) = 1: zero temperature disturbance (R_1 = 0), so the wall's thermal condition has no effect."""
+    for Ct in (0.02, 0.2):
+        p = dict(ks=1 / (1 - Ct), Ct=Ct, Cm=Ct / 2)
+        ref = solve(0.95, **dict(REF, d=0.0, **p))
+        for extra in (dict(), dict(d=10.0, kc=0.01), dict(sigma=2.0, d=0.1, kc=1.0)):
+            close(solve(0.95, **dict(REF, **p, **extra)), ref, rtol=1e-10, what=f"neutral particle Ct={Ct} {extra}")

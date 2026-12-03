@@ -1,0 +1,164 @@
+{
+ "DivideCoat": {
+  "value": 1.4837013917083512,
+  "fmt": "{:.1f}",
+  "text": "1.5",
+  "desc": "axial stagnation above particle (from centre), coated_ks10",
+  "unit": "",
+  "source": "code/fields.py",
+  "recorded_at": 1796299595.2027361
+ },
+ "DivideKsHundred": {
+  "value": 1.2859279352044648,
+  "fmt": "{:.1f}",
+  "text": "1.3",
+  "desc": "axial stagnation above particle (from centre), coated_ks100",
+  "unit": "",
+  "source": "code/fields.py",
+  "recorded_at": 1796299595.2066631
+ },
+ "DivideUnc": {
+  "value": 2.2885322287789935,
+  "fmt": "{:.1f}",
+  "text": "2.3",
+  "desc": "axial stagnation above particle (from centre), uncoated_ks10",
+  "unit": "",
+  "source": "code/fields.py",
+  "recorded_at": 1796299595.186732
+ },
+ "KcInfDiff": {
+  "value": 3.358224535121579e-07,
+  "fmt": "{:.0e}",
+  "text": "\\ensuremath{3\\times10^{-7}}",
+  "desc": "|U/U0(kc=1e6) - U/U0(uncoated)|, a/b = 0.5, 0.9, 0.99",
+  "unit": "",
+  "source": "code/checks.py",
+  "recorded_at": 1796299830.9039733
+ },
+ "QuadDiff": {
+  "value": 3.093081346605686e-13,
+  "fmt": "{:.0e}",
+  "text": "\\ensuremath{3\\times10^{-13}}",
+  "desc": "max change of U/U0 at a/b=0.99, subintervals halved and 24 nodes",
+  "unit": "",
+  "source": "code/checks.py",
+  "recorded_at": 1796299828.480209
+ },
+ "StagCoat": {
+  "value": 0.168130027958322,
+  "fmt": "{:.2f}",
+  "text": "0.17",
+  "desc": "stagnation point above coating on axis, coated_ks10",
+  "unit": "",
+  "source": "code/fields.py",
+  "recorded_at": 1796299595.1708236
+ },
+ "StagKsHundred": {
+  "value": 0.25242157023582323,
+  "fmt": "{:.2f}",
+  "text": "0.25",
+  "desc": "stagnation point above coating on axis, coated_ks100",
+  "unit": "",
+  "source": "code/fields.py",
+  "recorded_at": 1796299595.174935
+ },
+ "ThinDiff": {
+  "value": 1.2760807166500854e-07,
+  "fmt": "{:.1e}",
+  "text": "\\ensuremath{1.3\\times10^{-7}}",
+  "desc": "thin coating vs added jump, a/b = 0.8 and 0.95",
+  "unit": "",
+  "source": "code/checks.py",
+  "recorded_at": 1796299832.0316656
+ },
+ "TwAxisKsHundred": {
+  "value": -0.9775933698546551,
+  "fmt": "{:.2f}",
+  "text": "\\ensuremath{-0.98}",
+  "desc": "gas T on coating, axis, coated_ks100",
+  "unit": "",
+  "source": "code/fields.py",
+  "recorded_at": 1796299595.158666
+ },
+ "TwAxisKsTenth": {
+  "value": -1.8117755095556352,
+  "fmt": "{:.2f}",
+  "text": "\\ensuremath{-1.81}",
+  "desc": "gas T on coating, axis, coated_ks0.1",
+  "unit": "",
+  "source": "code/fields.py",
+  "recorded_at": 1796299595.1506848
+ },
+ "TwCoatAxis": {
+  "value": -1.070465647386532,
+  "fmt": "{:.3f}",
+  "text": "\\ensuremath{-1.070}",
+  "desc": "gas T on coating surface, axis, ks=10, a/b=0.7",
+  "unit": "",
+  "source": "code/fields.py",
+  "recorded_at": 1796299595.1368058
+ },
+ "TwCoatFar": {
+  "value": -1.394668197266722,
+  "fmt": "{:.3f}",
+  "text": "\\ensuremath{-1.395}",
+  "desc": "gas T on coating surface, rho=2.5a, ks=10",
+  "unit": "",
+  "source": "code/fields.py",
+  "recorded_at": 1796299595.139563
+ },
+ "TwCoatVar": {
+  "value": 0.32420254988019015,
+  "fmt": "{:.2f}",
+  "text": "0.32",
+  "desc": "variation 0 -> 2.5a, coated ks=10",
+  "unit": "",
+  "source": "code/fields.py",
+  "recorded_at": 1796299595.1426494
+ },
+ "TwColdKsTenth": {
+  "value": 0.3440575328078739,
+  "fmt": "{:.2f}",
+  "text": "0.34",
+  "desc": "rho=2.4a minus axis, ks=0.1",
+  "unit": "",
+  "source": "code/fields.py",
+  "recorded_at": 1796299595.2146463
+ },
+ "TwFarKsHundred": {
+  "value": -1.380571247624108,
+  "fmt": "{:.2f}",
+  "text": "\\ensuremath{-1.38}",
+  "desc": "gas T on coating, rho=2.4a, coated_ks100",
+  "unit": "",
+  "source": "code/fields.py",
+  "recorded_at": 1796299595.1627343
+ },
+ "TwFarKsTenth": {
+  "value": -1.4677179767477613,
+  "fmt": "{:.2f}",
+  "text": "\\ensuremath{-1.47}",
+  "desc": "gas T on coating, rho=2.4a, coated_ks0.1",
+  "unit": "",
+  "source": "code/fields.py",
+  "recorded_at": 1796299595.1547487
+ },
+ "TwUncVar": {
+  "value": 0.09063429768717834,
+  "fmt": "{:.2f}",
+  "text": "0.09",
+  "desc": "variation 0 -> 2.5a, uncoated ks=10",
+  "unit": "",
+  "source": "code/fields.py",
+  "recorded_at": 1796299595.148465
+ },
+ "TwWarmKsHundred": {
+  "value": 0.40297787776945304,
+  "fmt": "{:.2f}",
+  "text": "0.40",
+  "desc": "axis minus rho=2.4a, ks=100",
+  "unit": "",
+  "source": "code/fields.py",
+  "recorded_at": 1796299595.2106404
+ }
+}

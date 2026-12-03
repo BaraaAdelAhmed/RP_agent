@@ -1,10 +1,13 @@
-\section{Solution method}\label{sec:method}
+\section{Hankel-transform collocation solution}\label{sec:method}
 
+The particle surface is a sphere and the wall is a plane, so no single coordinate system fits both boundaries; the
+solution combines spherical harmonics, which satisfy the conditions on the particle, with Fourier--Bessel (Hankel)
+integrals, which satisfy those on the wall exactly, and fixes the coefficients by collocation on the particle surface.
 Hereafter lengths are scaled by $a$ (so that $\zeta=r/a$, and $\rho$ and $z$ are dimensionless), temperature
 disturbances by $Ea$, velocities by $U_s=C_s\nu E/T_0$ and the stream function by $U_sa^2$; $\bs=b/a$,
 $\mu=\cos\theta$ and $s=\sin\theta$.
 
-\subsection{Temperature field}\label{sec:method_T}
+\subsection{Temperature field and the reflection factor}\label{sec:method_T}
 
 Following Keh and Hsu,\cite{keh2005photophoresis} the gas temperature was written as spherical harmonics centered on
 the particle plus Fourier--Bessel integrals that represent the reflection at the wall,
@@ -13,7 +16,8 @@ the particle plus Fourier--Bessel integrals that represent the reflection at the
   T_p = T_0 + Ea\sum_{n=0}^{\infty}\bar R_n\,\zeta^n P_n(\mu),
   \label{eq:T_expansion}
 \end{equation}
-where $P_n$ is the Legendre polynomial of order $n$, and $R_n$ and $\bar R_n$ are unknown coefficients. On the wall
+where $P_n$ is the Legendre polynomial of order $n$, $R_n$ and $\bar R_n$ are unknown coefficients and $W_n$ is the
+reflection of the $n$th multipole at the wall. On the wall
 side of the particle ($z<0$),
 \begin{equation}
   \zeta^{-n-1}P_n(\mu) = \frac{(-1)^n}{n!}\int_0^\infty \tau^n\,\e^{\tau z}J_0(\tau\rho)\,\dd\tau,
@@ -21,13 +25,14 @@ side of the particle ($z<0$),
 \end{equation}
 which follows from $\int_0^\infty \e^{-\tau|z|}J_0(\tau\rho)\,\dd\tau=(\rho^2+z^2)^{-1/2}$ by differentiation with
 respect to $z$. The wall turns each component $\e^{\tau(z+\bs)}$ into a reflected component
-$\Phi(\tau)\,\e^{-\tau(z+\bs)}$, so that
+$\Phi(\tau)\,\e^{-\tau(z+\bs)}$, where $\tau$ is the radial wavenumber of the Hankel transform and $\Phi$ the ratio of
+the reflected to the incident amplitude, so that
 \begin{equation}
   W_n(\rho,z) = \frac{(-1)^n}{n!}\int_0^\infty \tau^n\,\Phi(\tau)\,\e^{-\tau(z+2\bs)}J_0(\tau\rho)\,\dd\tau.
   \label{eq:Wn}
 \end{equation}
 Solving Laplace's equation in the coating with the conditions \cref{eq:bc_coating_T,eq:bc_substrate} gives the
-thermal reflection factor of the coated wall (\cref{app:phi}),
+thermal reflection factor of the coated wall [\cref{eq:phi_system} in \cref{app:phi}],
 \begin{equation}
   \Phi(\tau) = \frac{\tanh(\tau\ds)-\kc(1-\Ctw\tau)}{\tanh(\tau\ds)+\kc(1+\Ctw\tau)}.
   \label{eq:Phi}
@@ -51,7 +56,7 @@ $\partial(\zeta^{-n-1}P_n)/\partial\zeta=-(n+1)P_n(\mu)$. The reflected terms fo
 $\partial/\partial\zeta=\mu\,\partial/\partial z+s\,\partial/\partial\rho$ and $\dd J_0(x)/\dd x=-J_1(x)$:
 $W_n=\int_0^\infty X_n\tau\,\e^{-\tau\mu}J_0(\tau s)\,\dd\tau$ and $\partial W_n/\partial\zeta=-H_n^{(1)}$, so that
 $W_n-\Cts\,\partial W_n/\partial\zeta=H_n^{(2)}$, with $H_n^{(1)}$, $H_n^{(2)}$ and $X_n$ defined in
-\crefrange{eq:H1}{eq:Xn} below. Substitution of \cref{eq:T_expansion} into the conditions \cref{eq:bc_particle_T} at
+\cref{eq:H1,eq:H2,eq:Xn} below. Substitution of \cref{eq:T_expansion} into the conditions \cref{eq:bc_particle_T} at
 $\zeta=1$ then gives
 \begin{gather}
   \sum_{n=0}^{N-1}\Bigl\{\bigl[1+(n+1)\Cts\bigr]P_n(\mu)+H_n^{(2)}(\theta)\Bigr\}R_n
@@ -70,7 +75,7 @@ where the series were truncated after $N$ terms and
   \label{eq:Xn}
 \end{gather}
 
-\subsection{Flow field}\label{sec:method_flow}
+\subsection{Flow field and the force-free condition}\label{sec:method_flow}
 
 The stream function was written as the sum of a particle part and a wall
 part,\cite{keh2005photophoresis,happel1983low}
@@ -90,7 +95,7 @@ and its shear rate on $\zeta=1$ is
 $r\,\partial(v_\theta/r)/\partial r+r^{-1}\partial v_r/\partial\theta=\sum_n[2(n^2-1)B_n+2n(n-2)D_n]G_n/s$. The
 thermal creep on the particle surface, $\zeta^{-1}\partial T/\partial\theta$ on $\zeta=1$, is found in the same way:
 the far field contributes $-s$, the $m$th multipole $-m(m+1)G_{m+1}R_m/s$ by the second identity, and the reflected
-field $K_m^{(6)}R_m$ (\cref{app:wall}). The wall part of \cref{eq:Psi} gives
+field $K_m^{(6)}R_m$, with $K_m^{(6)}$ given by \cref{eq:K6}. The wall part of \cref{eq:Psi} gives
 \begin{equation}
   v_z^{(w)} = \int_0^\infty \tau M J_0(\tau\rho)\,\dd\tau, \qquad
   v_\rho^{(w)} = \int_0^\infty \tau L J_1(\tau\rho)\,\dd\tau,
@@ -103,13 +108,15 @@ after Hankel transformation, fix $F$ and $H$ as linear combinations of the coeff
   H = \sum_n\bigl(B_n\hat\alpha_n+D_n\hat\beta_n\bigr)+\sum_m R_m\hat\gamma_m,
   \label{eq:FH}
 \end{equation}
-with the functions listed in \cref{app:wall}. The terms in $R_m$ describe the flow driven by thermal creep along the
+with the functions $\alpha_n,\dots,\hat\gamma_m$ given by \cref{eq:alpha,eq:beta,eq:betahat,eq:gamma} and derived in \cref{app:wall}. The terms in $R_m$ describe the flow driven by thermal creep along the
 wall; they vanish for $\sigma=0$ and for an uncoated wall without temperature jump ($\Phi=-1$), where the gas
 temperature on the wall is uniform.
 
 Of the terms in \cref{eq:Psi}, only the Stokeslet $D_2\zeta G_2$ exerts a net force on the particle,
-$F_z=4\pi\eta aU_sD_2$;\cite{keh2005photophoresis,happel1983low} the wall part is a regular Stokes flow around the
-particle and contributes no net force. The force-free condition therefore gives $D_2=0$, and $U$ replaces $D_2$ among
+$F_z=4\pi\eta aU_sD_2$,\cite{keh2005photophoresis,happel1983low} where the Stokeslet is the flow due to a point force
+at the particle center. The other particle terms decay too fast to carry a force, and the wall part of \cref{eq:Psi}
+is free of singularities inside the sphere, so that its stress has zero divergence there and its traction integrates
+to zero over the particle surface (Happel and Brenner\cite{happel1983low}). The force-free condition therefore gives $D_2=0$, and $U$ replaces $D_2$ among
 the unknowns. Applying \cref{eq:bc_particle_v} at $\zeta=1$ with the series truncated after $N$ terms gives
 \begin{equation}
   \sum_{n=2}^{N+1}\Bigl\{\bigl[-P_{n-1}(\mu)+K_n^{(1)}(\theta)\bigr]B_n+\bigl[-P_{n-1}(\mu)+L_n^{(1)}(\theta)\bigr]D_n\Bigr\}
@@ -123,46 +130,52 @@ the unknowns. Applying \cref{eq:bc_particle_v} at $\zeta=1$ with the series trun
   \label{eq:colloc_v2}
 \end{multline}
 with $D_2=0$. The right-hand side of \cref{eq:colloc_v2} contains the thermal creep produced by the far-field gradient
-and by the temperature disturbance of the particle; the integrals $K$ and $L$ are given in \cref{app:wall}. $U/U_0$
+and by the temperature disturbance of the particle; the integrals $K$ and $L$ are the operators \cref{eq:Nop,eq:Top} applied to these functions. $U/U_0$
 then follows from \cref{eq:U0}.
 
 \subsection{Numerical procedure, convergence and validation}\label{sec:numerics}
 
-\Cref{eq:colloc_T1,eq:colloc_T2,eq:colloc_v1,eq:colloc_v2} were applied at $N$ points on the generating arc of the
+The two representations converge on the whole particle surface: the multipole form \cref{eq:multipole_hankel} is used
+only on the wall side ($z<0$), and the reflected terms $W_n$ and the wall part of $\Psi$ contain $\e^{-\tau(z+2\bs)}$,
+which decays for every $z>-2\bs$ and hence on and around the particle. Because the conduction and Stokes problems with
+these linear boundary conditions have unique solutions,\cite{happel1983low} the coefficients found by collocation
+approximate the exact solution as $N$ grows. \Cref{eq:colloc_T1,eq:colloc_T2,eq:colloc_v1,eq:colloc_v2} were applied
+at $N$ points on the generating arc of the
 particle. As in the work of Keh and Hsu,\cite{keh2005photophoresis} the points $\theta=0$, $\pi/2$ and $\pi$, where
 the equations become singular, were replaced by points shifted by $\delta=0.01^\circ$, and the remaining points
-divide the two quarter arcs into equal segments:
+divide the two quarter arcs into equal segments,
 \begin{equation}
   \theta_j = \delta+\frac{(j-1)(\pi-4\delta)}{N-2}, \qquad \theta_{j+N/2}=\theta_j+\frac{\pi}{2}, \qquad j=1,\dots,N/2.
   \label{eq:colloc_points}
 \end{equation}
-The thermal system was solved first for $R_n$ and $\bar R_n$, and the flow system then for
-$B_2,\dots,B_{N+1}$, $D_3,\dots,D_{N+1}$ and $U$. The $\tau$ integrals decay at least as fast as
+At the points \cref{eq:colloc_points}, the thermal system, $2N$ equations for the $2N$ unknowns $R_n$ and $\bar R_n$ ($n<N$), was solved first, and the flow
+system, $2N$ equations for $B_2,\dots,B_{N+1}$, $D_3,\dots,D_{N+1}$ and $U$, then; both were solved by Gaussian
+elimination with partial pivoting. The $\tau$ integrals decay at least as fast as
 $\e^{-(2\bs-1)\tau}$ on the particle surface; they were truncated at $\tau_\infty=\max\{30,\,4(N+10)/(2\bs-1)\}$ and
 evaluated by composite 16-point Gauss--Legendre quadrature on subintervals graded toward $\tau=0$ (and toward
-$\tau=1/\ds$) and of length 1.5 for $\tau>1$. The calculations were made in Python 3.12 with NumPy 2.5 and SciPy
-1.18;\TODO{confirm the software versions} an independent implementation in Wolfram Mathematica gave the same $U/U_0$
-to within $10^{-9}$ for a test case with every parameter nonzero ($N=4$). The isotherms and streamlines in
+$\tau=1/\ds$) and of length 1.5 for $\tau>1$. The calculations were made in Python 3.13 with NumPy 2.5 and SciPy 1.18; the code, the test suite and the scripts
+that produce every table and figure are available from the authors.\TODO{the co-author's manuscript also reported a
+Wolfram Mathematica implementation agreeing to $10^{-9}$ for $N=4$; keep only if M. El Sayed confirms} The isotherms and streamlines in
 \cref{sec:mechanism} were obtained by evaluating \cref{eq:T_expansion,eq:Psi} on a grid with the same quadrature,
-together with the temperature in the coating (\cref{app:phi}).
+together with the temperature in the coating, \cref{eq:Tc}.
 
 Besides the validation below, the solution was checked in three ways. First, halving the subinterval length and using
-24 nodes per subinterval changed $U/U_0$ at $a/b=0.99$ by less than $10^{-8}$, and the same rule agreed with adaptive
-Gauss--Kronrod quadrature to within $1.3\times10^{-10}$ in four test cases. Second, for $\kc=10^6$ the coated wall
-gave the same $U/U_0$ as the uncoated wall to all digits, as limit (i) requires. Third, a thin coating with
+24 nodes per subinterval changed $U/U_0$ at $a/b=0.99$ by at most $\valQuadDiff$ in four cases that include the
+extremes of $\ks$, $\kc$ and $\ds$. Second, for $\kc=10^6$ the coated wall gave the $U/U_0$ of the uncoated wall to
+within $\valKcInfDiff$, the size of the $O(1/\kc)$ correction, as limit (i) requires. Third, a thin coating with
 $\ds=10^{-3}$ and $\kc=10^{-2}$ ($\ds/\kc=0.1$) gave the same $U/U_0$ as an uncoated wall with $\Ctw$ raised from 0.2
-to 0.3 and $\Cmw$ kept at 0.1, to within $1.3\times10^{-7}$ at $a/b=0.8$ and 0.95. This last check tests the coating
+to 0.3 and $\Cmw$ kept at 0.1, to within $\valThinDiff$ at $a/b=0.8$ and 0.95. This last check tests the coating
 and the wall creep together, because on the uncoated wall the creep comes only from the temperature jump
 [\cref{eq:Phi_thin}].
 
 The number of collocation points needed increases as the particle approaches the wall.\cite{keh2005photophoresis}
 \Cref{tab:convergence} lists $U/U_0$ for $N$ between 8 and 128 at $a/b=0.2$, 0.5, 0.8, 0.9, 0.95 and 0.99 for the
-reference case of \cref{sec:results} and for the uncoated wall. The converged $N$, defined as the smallest value from
+reference case ($\ks=10$, $\Cts=2\Cms=0.2$, $\kc=0.1$, $\ds=1$, $\Ctw=2\Cmw=0.2$, $\sigma=1$) and for the uncoated wall. The converged $N$, defined as the smallest value from
 which all larger $N$ change $U/U_0$ by less than $5\times10^{-5}$, was 8 for $a/b\le0.5$, 16 for $a/b=0.8$ and 0.9,
 16--24 for $a/b=0.95$ and 48 for $a/b=0.99$. Convergence for $\ks=0.1$ or 100, $\kc=0.01$ and $\ds=10$ was checked up
-to $a/b=0.9$ and was as fast. All the results in \cref{sec:results} were computed with $N=40$ for $a/b\le0.9$, $N=80$
-for $0.9<a/b\le0.97$ and $N=100$ for $a/b>0.97$. For every curve in \crefrange{fig:kp_ab}{fig:separation}, raising $N$
-to 140 changed $U/U_0$ at $a/b=0.99$ by less than $10^{-7}$.
+to $a/b=0.9$ and was as fast. All the results in \cref{sec:parameters,sec:mechanism} were computed with $N=40$ for $a/b\le0.9$, $N=80$
+for $0.9<a/b\le0.97$ and $N=100$ for $a/b>0.97$. Raising $N$ from 100 to 140 changed $U/U_0$ at $a/b=0.99$ by $\valConvDiffMax$ for the reference coated and the
+uncoated wall.
 
 \begin{table}[t]
   \centering
@@ -177,21 +190,7 @@ to 140 changed $U/U_0$ at $a/b=0.99$ by less than $10^{-7}$.
     \cmidrule(l){2-8}
     $a/b$ & 8 & 16 & 24 & 32 & 48 & 64 & 128 \\
     \midrule
-    \multicolumn{8}{l}{(a) Coated wall, reference case} \\
-    0.2  & $\mathbf{0.9901}$ & 0.9901 & 0.9901 & 0.9901 & 0.9901 & 0.9901 & 0.9901 \\
-    0.5  & $\mathbf{0.8478}$ & 0.8477 & 0.8477 & 0.8477 & 0.8477 & 0.8477 & 0.8477 \\
-    0.8  & 0.4074 & $\mathbf{0.4078}$ & 0.4078 & 0.4078 & 0.4078 & 0.4078 & 0.4078 \\
-    0.9  & 0.1584 & $\mathbf{0.1662}$ & 0.1661 & 0.1661 & 0.1661 & 0.1661 & 0.1661 \\
-    0.95 & $-0.0021$ & $\mathbf{0.0247}$ & 0.0247 & 0.0247 & 0.0247 & 0.0247 & 0.0247 \\
-    0.99 & $-0.0878$ & $-0.0813$ & $-0.0887$ & $-0.0861$ & $\mathbf{-0.0870}$ & $-0.0870$ & $-0.0870$ \\
-    \midrule
-    \multicolumn{8}{l}{(b) Uncoated wall, case A of Chen and Keh} \\
-    0.2  & $\mathbf{0.9965}$ & 0.9965 & 0.9965 & 0.9965 & 0.9965 & 0.9965 & 0.9965 \\
-    0.5  & $\mathbf{0.9403}$ & 0.9403 & 0.9403 & 0.9403 & 0.9403 & 0.9403 & 0.9403 \\
-    0.8  & 0.7192 & $\mathbf{0.7200}$ & 0.7200 & 0.7200 & 0.7200 & 0.7200 & 0.7200 \\
-    0.9  & 0.5474 & $\mathbf{0.5584}$ & 0.5584 & 0.5584 & 0.5584 & 0.5584 & 0.5584 \\
-    0.95 & 0.3799 & 0.4323 & $\mathbf{0.4326}$ & 0.4326 & 0.4326 & 0.4326 & 0.4326 \\
-    0.99 & 0.0604 & 0.1859 & 0.2690 & 0.2558 & $\mathbf{0.2584}$ & 0.2584 & 0.2584 \\
+    \input{tables/convergence}
     \bottomrule
   \end{tabular}
 \end{table}
@@ -224,18 +223,7 @@ thermal creep terms of the present code.
     \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
     $\ks$ & $a/b$ & Ref. & Present & Ref. & Present & Ref. & Present \\
     \midrule
-    1   & 0.8  & 0.7627 & 0.7627 & 0.7568 & 0.7568 & 0.6976 & 0.6976 \\
-    1   & 0.9  & 0.6257 & 0.6257 & 0.6173 & 0.6173 & 0.5089 & 0.5089 \\
-    1   & 0.95 & 0.5120 & 0.5120 & 0.5027 & 0.5027 & 0.3517 & 0.3517 \\
-    1   & 0.99 & 0.3345 & 0.3345 & 0.3262 & 0.3262 & 0.1228 & 0.1228 \\
-    10  & 0.8  & 0.7200 & 0.7200 & 0.8078 & 0.8078 & 0.7881 & 0.7881 \\
-    10  & 0.9  & 0.5584 & 0.5584 & 0.6883 & 0.6883 & 0.6474 & 0.6474 \\
-    10  & 0.95 & 0.4326 & 0.4326 & 0.5811 & 0.5811 & 0.5031 & 0.5031 \\
-    10  & 0.99 & 0.2584 & 0.2584 & 0.3956 & 0.3956 & 0.2105 & 0.2105 \\
-    100 & 0.8  & 0.6806 & 0.6806 & 0.8242 & 0.8242 & 0.8204 & 0.8204 \\
-    100 & 0.9  & 0.4993 & 0.4993 & 0.7136 & 0.7136 & 0.7057 & 0.7057 \\
-    100 & 0.95 & 0.3646 & 0.3646 & 0.6108 & 0.6108 & 0.5743 & 0.5743 \\
-    100 & 0.99 & 0.1944 & 0.1944 & 0.4235 & 0.4235 & 0.2574 & 0.2574 \\
+    \input{tables/valid_02}
     \bottomrule
   \end{tabular}
 \end{table}
@@ -253,18 +241,7 @@ thermal creep terms of the present code.
     \cmidrule(lr){3-4}\cmidrule(l){5-6}
     $\ks$ & $a/b$ & Ref. & Present & Ref. & Present \\
     \midrule
-    10   & 0.8  & 0.7952 & 0.7952 & 0.8452 & 0.8452 \\
-    10   & 0.9  & 0.6702 & 0.6702 & 0.7657 & 0.7657 \\
-    10   & 0.95 & 0.5614 & 0.5614 & 0.6974 & 0.6974 \\
-    10   & 0.99 & 0.3629 & 0.3629 & 0.5297 & 0.5297 \\
-    100  & 0.8  & 0.7073 & 0.7073 & 0.9400 & 0.9400 \\
-    100  & 0.9  & 0.5342 & 0.5342 & 1.0076 & 1.0077 \\
-    100  & 0.95 & 0.4036 & 0.4036 & 1.1284 & 1.1284 \\
-    100  & 0.99 & 0.2214 & 0.2214 & 1.2465 & 1.2465 \\
-    1000 & 0.8  & 0.6392 & 0.6392 & 0.9770 & 0.9770 \\
-    1000 & 0.9  & 0.4231 & 0.4231 & 1.1153 & 1.1153 \\
-    1000 & 0.95 & 0.2648 & 0.2648 & 1.3341 & 1.3341 \\
-    1000 & 0.99 & 0.0785 & 0.0785 & 1.6176 & 1.6176 \\
+    \input{tables/valid_002}
     \bottomrule
   \end{tabular}
 \end{table}
@@ -281,18 +258,7 @@ thermal creep terms of the present code.
     \cmidrule(lr){3-4}\cmidrule(l){5-6}
     $\ks$ & $a/b$ & Ref. & Present & Ref. & Present \\
     \midrule
-    0   & 0.8  & 0.61631 & 0.61631 & 0.62079 & 0.62079 \\
-    0   & 0.9  & 0.38584 & 0.38584 & 0.39821 & 0.39821 \\
-    0   & 0.95 & 0.21993 & 0.21993 & 0.24005 & 0.24005 \\
-    0   & 0.99 & 0.04960 & 0.04960 & 0.07243 & 0.07243 \\
-    10  & 0.8  & 0.84398 & 0.84398 & 0.84659 & 0.84659 \\
-    10  & 0.9  & 0.76067 & 0.76067 & 0.77318 & 0.77318 \\
-    10  & 0.95 & 0.69576 & 0.69576 & 0.71327 & 0.71327 \\
-    10  & 0.99 & 0.56758 & 0.56758 & 0.51996 & 0.51996 \\
-    100 & 0.8  & 0.89311 & 0.89310 & 0.95155 & 0.95155 \\
-    100 & 0.9  & 0.86725 & 0.86725 & 1.05829 & 1.05829 \\
-    100 & 0.95 & 0.88977 & 0.88977 & 1.26159 & 1.26159 \\
-    100 & 0.99 & 1.13484 & 1.13484 & 1.54030 & 1.54030 \\
+    \input{tables/valid_kc}
     \bottomrule
   \end{tabular}
 \end{table}

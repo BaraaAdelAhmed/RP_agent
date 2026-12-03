@@ -2,7 +2,7 @@
 
 This appendix derives the functions $\alpha_n$, $\hat\alpha_n$, $\beta_n$, $\hat\beta_n$, $\gamma_m$ and
 $\hat\gamma_m$ of \cref{eq:FH} from the wall conditions \cref{eq:bc_wall_v}, and the integrals of
-\cref{eq:colloc_v1,eq:colloc_v2}. All quantities are dimensionless, as in \cref{sec:method}, and $C=\Cmw$ for brevity.
+\cref{eq:colloc_v1,eq:colloc_v2}. All quantities are dimensionless, as in \cref{sec:method}.
 
 \subsection{Particle part of the flow near the wall}\label{app:particle_part}
 
@@ -12,7 +12,7 @@ $\nabla\varphi_n$ with $\varphi_n=\zeta^{-n}P_{n-1}(\mu)/n$. \Cref{eq:multipole_
 gives
 \begin{equation}
   \varphi_n = \frac{(-1)^{n-1}}{n!}\int_0^\infty \tau^{n-1}\e^{\tau z}J_0(\tau\rho)\,\dd\tau,
-  \label{eq:phin}
+  \notag
 \end{equation}
 and differentiation with $\dd J_0(x)/\dd x=-J_1(x)$ gives
 \begin{equation}
@@ -25,12 +25,12 @@ The $D_n$ terms are not irrotational. Writing $v_z=v_r\mu-v_\theta s$ with \cref
 recurrences $(2n-1)\mu P_{n-1}=nP_n+(n-1)P_{n-2}$ and $(2n-1)G_n=P_{n-2}-P_n$, we obtain
 \begin{equation}
   v_z = -\frac{2n-3}{n}\,z\,\zeta^{-n}P_{n-1}(\mu)+\frac{n-3}{n}\,\zeta^{1-n}P_{n-2}(\mu).
-  \label{eq:Dn_vz}
+  \notag
 \end{equation}
 Both terms have the representation \cref{eq:multipole_hankel}, and the radial component then follows from continuity,
 \begin{equation}
   \frac{1}{\rho}\frac{\partial(\rho v_\rho)}{\partial\rho}+\frac{\partial v_z}{\partial z}=0,
-  \label{eq:continuity}
+  \notag
 \end{equation}
 with $\dd[xJ_1(x)]/\dd x=xJ_0(x)$. The result is
 \begin{equation}
@@ -41,16 +41,16 @@ with $\dd[xJ_1(x)]/\dd x=xJ_0(x)$. The result is
 \begin{equation}
   \hat f_n^{(1)} = \frac{(-1)^{n-1}\tau^{n-3}}{n!}\bigl[(2n-3)\tau z+n(n-2)\bigr]\e^{\tau z}, \qquad
   \hat f_n^{(2)} = \frac{(-1)^{n}\tau^{n-3}}{n!}\bigl[(2n-3)\tau z+(n-1)(n-3)\bigr]\e^{\tau z}.
-  \label{eq:fhat}
+  \notag
 \end{equation}
 On the wall, $z=-\bs$, these functions become
 \begin{gather}
   e_n(\tau) = \frac{(-1)^n\tau^{n-1}}{n!}\,\e^{-\bs\tau},
-  \label{eq:en}\\
+  \notag\\
   f_n^{(1)}(\tau) = \frac{(-1)^n\tau^{n-3}}{n!}\bigl[(2n-3)\bs\tau-n(n-2)\bigr]\e^{-\bs\tau},
-  \label{eq:f1}\\
+  \notag\\
   f_n^{(2)}(\tau) = \frac{(-1)^{n-1}\tau^{n-3}}{n!}\bigl[(2n-3)\bs\tau-(n-1)(n-3)\bigr]\e^{-\bs\tau},
-  \label{eq:f2}
+  \notag
 \end{gather}
 and differentiation of \cref{eq:Bn_wall,eq:Dn_wall} with respect to $z$ gives
 $\partial v_\rho/\partial z=\int\tau^2e_nJ_1\,\dd\tau$ for the $B_n$ terms and
@@ -63,21 +63,21 @@ On the wall, the wall part \cref{eq:v_wall} of the flow is, with $F'=F\e^{\bs\ta
 \begin{gather}
   v_z = -\int_0^\infty \tau\bigl(F'-\bs\tau H'\bigr)J_0\,\dd\tau, \qquad
   v_\rho = -\int_0^\infty \tau\bigl[F'-(1+\bs\tau)H'\bigr]J_1\,\dd\tau,
-  \label{eq:wall_v}\\
+  \notag\\
   \frac{\partial v_\rho}{\partial z} = -\int_0^\infty \tau^2\bigl[(2+\bs\tau)H'-F'\bigr]J_1\,\dd\tau.
-  \label{eq:wall_dvdz}
+  \notag
 \end{gather}
 Let a term of the particle part have, on the wall, $v_z=\int\tau pJ_0\,\dd\tau$, $v_\rho=\int\tau qJ_1\,\dd\tau$ and
 $\partial v_\rho/\partial z=\int\tau^2\hat qJ_1\,\dd\tau$, and let the gas temperature on the wall be
 $\int\tau gJ_0\,\dd\tau$, so that $\partial T/\partial\rho=-\int\tau^2gJ_1\,\dd\tau$. The conditions $v_z=0$ and
-$v_\rho-C\,\partial v_\rho/\partial z=\sigma\,\partial T/\partial\rho$ on $z=-\bs$ hold for every $\rho$ only if the
+$v_\rho-\Cmw\,\partial v_\rho/\partial z=\sigma\,\partial T/\partial\rho$ on $z=-\bs$ hold for every $\rho$ only if the
 integrands vanish for every $\tau$ (uniqueness of the Hankel transform), which gives
 \begin{equation}
-  F'-\bs\tau H' = p, \qquad (1+2C\tau)H' = p\,(1+C\tau)-q+C\tau\hat q-\sigma\tau g.
+  F'-\bs\tau H' = p, \qquad (1+2\Cmw\tau)H' = p\,(1+\Cmw\tau)-q+\Cmw\tau\hat q-\sigma\tau g.
   \label{eq:wall_system}
 \end{equation}
-For the $B_n$ terms, $p=-e_n$, $q=\hat q=e_n$ and $g=0$, so that $H'=-2e_n/(1+2C\tau)$ and
-$F'=-e_n(1+2\bs\tau+2C\tau)/(1+2C\tau)$. For the $D_n$ terms, $p=f_n^{(2)}$, $q=f_n^{(1)}$,
+For the $B_n$ terms, $p=-e_n$, $q=\hat q=e_n$ and $g=0$, so that $H'=-2e_n/(1+2\Cmw\tau)$ and
+$F'=-e_n(1+2\bs\tau+2\Cmw\tau)/(1+2\Cmw\tau)$. For the $D_n$ terms, $p=f_n^{(2)}$, $q=f_n^{(1)}$,
 $\hat q=2f_n^{(1)}+f_n^{(2)}$ and $g=0$. The creep forcing of the $m$th temperature harmonic has $p=q=\hat q=0$ and,
 from \cref{eq:T_expansion} at $z=-\bs$, $g=e_m(1+\Phi)$. With $w(\tau)=-\e^{-\bs\tau}/(1+2\Cmw\tau)$, the solutions of
 \cref{eq:wall_system} are
@@ -106,7 +106,7 @@ from $M-L=-H\e^{-\tau z}$). For one Fourier--Bessel component the terms in $M$ c
 \begin{equation}
   r\frac{\partial}{\partial r}\Bigl(\frac{v_\theta}{r}\Bigr)+\frac{1}{r}\frac{\partial v_r}{\partial\theta}
   = -2\tau L\Bigl\{\bigl[\mu+\tau(\mu^2-s^2)\bigr]J_1(\tau s)-2\tau\mu sJ_0(\tau s)\Bigr\}.
-  \label{eq:shear_wall}
+  \notag
 \end{equation}
 For a pair of functions $(F,H)$, with $M=-\e^{-\tau\mu}(F+\tau\mu H)$ and $L=-\e^{-\tau\mu}[F+(\tau\mu-1)H]$, the normal
 velocity and the tangential velocity minus the frictional-slip term are therefore
@@ -159,7 +159,7 @@ Without the wall ($\bs\to\infty$) all the wall integrals vanish, and the far fie
 the temperature and the term $n=2$ of the flow. \Cref{eq:colloc_T1,eq:colloc_T2} then reduce to
 \begin{equation}
   (1+2\Cts)R_1-\bar R_1 = -(1-\Cts), \qquad 2R_1+\ks\bar R_1 = 1,
-  \label{eq:iso_T}
+  \notag
 \end{equation}
 so that
 \begin{equation}
@@ -169,7 +169,7 @@ so that
 With $D_2=0$ and $G_2=s^2/2$, \cref{eq:colloc_v1,eq:colloc_v2} for $n=2$ become
 \begin{equation}
   -\mu B_2-\mu U = 0, \qquad -\frac{(1+6\Cms)\,s}{2}\,B_2+sU = -s(1+R_1),
-  \label{eq:iso_v}
+  \notag
 \end{equation}
 where the right-hand side contains the creep of the far field ($-s$) and of the first harmonic
 ($-2G_2R_1/s=-sR_1$). Hence $B_2=-U$ and

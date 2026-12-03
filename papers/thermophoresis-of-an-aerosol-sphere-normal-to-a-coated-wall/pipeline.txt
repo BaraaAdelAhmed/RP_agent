@@ -1,7 +1,10 @@
 # data and numbers first, figures last (run by `rp.py build`)
 code/curves.py          # Figs. 2-17 data -> figures/data/*.csv, fig10_*.npz (~30 000 solves, 4 processes)
 code/arrest.py          # Table 8: arrest positions, gap in mean free paths
+code/ranges.py          # Table 7 from the curve data
 code/tables.py          # Tables 2-7 -> tables/*.tex
+code/quoted.py          # numbers quoted in the discussion of Figs. 2-17
 code/fields.py          # Figs. 18-20 data, wall temperatures, axial stagnation points
+code/checks.py          # accuracy checks quoted in Sec. 3.3
 figures/make_figures.py # Figs. 2-20
 figures/schematic.py    # Fig. 1
