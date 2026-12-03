@@ -21,9 +21,9 @@
   hours.\cite{park2018parametric}
   \item Key observation: once deposition has started, the particles approach not a bare metal wall but a wall covered
   by a layer of finite thickness and low conductivity, which may itself change the rate of further deposition.
-  \item {[new]} Typical EGR soot deposits have thermal conductivities close to that of the gas, a few times
-  $0.04$\,W\,m$^{-1}$\,K$^{-1}$ (Lance et al.\cite{lance2009direct}), so $k_c/k=O(0.1$--$1)$ and a deposit a few particle
-  radii thick is the realistic case.\TODO{confirm the deposit conductivity range against Lance et al. (2009) before keeping this point}
+  \item {[new]} Measured EGR soot deposits conduct heat about 1.5 times better than air (41 against
+  26\,mW\,m$^{-1}$\,K$^{-1}$, Lance et al.\cite{lance2009direct}) and are many particle radii thick; thin layers of oil or
+  condensed hydrocarbons conduct heat less well; so $k_c/k=O(0.1$--$1)$ and a thick deposit is the realistic case.
 \end{itemize}
 
 \subsection{Particles near walls: what is known}\label{sec:intro_known}
@@ -83,19 +83,25 @@
   \item This work: thermophoresis of an aerosol sphere normal to a coated wall (coating of arbitrary thickness and
   conductivity on an isothermal substrate; jump, slip and creep at the coating surface), solved by Hankel transforms
   and boundary collocation and validated against 134 published values.
-  \item Contribution 1: the coating enters through a single closed-form thermal reflection factor $\Phi(\tau)$, with the
-  isothermal and insulated walls as limits; a thin coating acts as an added temperature jump equal to its thermal
-  resistance.
-  \item Contribution 2: the thermal effect of the coating and the flow driven by creep along the coating are separated;
-  the creep dominates for a conducting particle.
-  \item Contribution 3: the effect of every wall and particle parameter is mapped for $a/b$ up to 0.99 and ranked; the
-  coating promotes the particle conductivity from a minor to the controlling parameter and makes the wall
-  temperature jump irrelevant.
-  \item {[new]} Contribution 4: the switch between the two occurs exactly at $\ks(1-\Cts)=1$, where the particle
-  leaves the temperature field undisturbed and the wall's thermal condition has no effect at any separation.
-  \item Contribution 5: a coated cold wall accelerates poorly conducting particles but slows, and in some cases stops,
-  conducting ones at a stable distance; {[new]} the arrest lies inside the slip-flow range (gap $\gg\ell$) for
-  small Knudsen numbers.
+  \item Contribution 1 (arrest): with all surface coefficients scaled with the Knudsen number, an uncoated cold wall
+  stops no particle, whereas a coating, including a soot-like deposit, stops conducting particles larger than about
+  1--2\,$\mu$m at a stable gap inside the slip-flow range; the particle hovers on the counter-flow driven by creep
+  along the coating, a balance known so far only for self-propelled particles.\cite{uspal2015self,rohne2025statistical}
+  \item Contribution 2 (neutral conductivity): the coating accelerates particles with $\ks(1-\Cts)<1$ and slows those
+  above; at the neutral value the particle leaves the temperature field undisturbed and the wall's thermal condition
+  has no effect at any separation.
+  \item Contribution 3 (reflection factor): the coating enters through a single closed-form thermal reflection factor
+  $\Phi(\tau)$, with the isothermal and insulated walls as limits; a thin coating adds its thermal resistance to the
+  temperature jump, a thick one acts through its conductivity alone, and far from the wall the coating first appears
+  at order $(a/b)^4$.
+  \item Contribution 4 (creep controls): the thermal effect of the coating and the flow driven by creep along the
+  coating are separated; the creep dominates for a conducting particle, promotes the particle conductivity from a
+  minor to the controlling parameter and makes the wall temperature jump irrelevant.
+  \item Contribution 5 (verification): geometric convergence with an error budget up to $a/b=0.99$, and an independent
+  one-reflection far-field solution that agrees to order $(a/b)^5$.
+  \item Recent related work: coupled thermophoretic and thermocapillary motion near an immiscible fluid
+  interface (Faltas et al.\cite{faltas2026coupled}) and slow motion normal to two slip walls (Chen et
+  al.\cite{chen2025slow}) treat other boundaries; none includes conduction through a wall layer.
   \item Outline: \cref{sec:formulation} states the model; \cref{sec:method} gives the solution, its convergence and
   validation; \cref{sec:parameters} shows how the coating changes the role of each parameter; \cref{sec:mechanism}
   explains the mechanism, ranks the parameters and locates the arrest; \cref{sec:conclusions} concludes.

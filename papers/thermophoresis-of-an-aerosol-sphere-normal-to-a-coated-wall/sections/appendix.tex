@@ -128,3 +128,57 @@ reflected temperature $W_m$ is $\zeta^{-1}\partial W_m/\partial\theta$ on $\zeta
 \end{equation}
 We checked the shear-rate expression above against a finite-difference evaluation of the wall field near $\zeta=1$
 (agreement to within $10^{-9}$).
+
+\section{Far-field approximation by one reflection}\label{app:reflections}
+
+This appendix derives the far-field approximation \cref{eq:refl_U,eq:refl_series} used in \cref{sec:numerics} to check
+the coated solution. It uses only the isolated particle and the wall conditions, not the collocation solution.
+Lengths are scaled by $a$, temperature disturbances by $Ea$ and velocities by $U_s$, the particle center is at the
+origin and the coating surface at $z=-\bs$.
+
+Far from the particle, its temperature disturbance is the dipole $R_1z/r^3$ of the isolated particle,
+\cref{eq:iso_R1}. Its flow is a source dipole: for a force-free sphere moving with velocity $U$ the stokeslet
+vanishes, and the condition $v_r=U\cos\theta$ at $r=1$ fixes the decaying irrotational field
+$\bm v=\nabla\varphi$, $\varphi=-\tfrac12Uz/r^3$, whatever the slip coefficients. On the wall side ($z<0$),
+$z/r^3=-\int_0^\infty\tau\e^{\tau z}J_0(\tau\rho)\,\dd\tau$. By \cref{eq:Phi}, the wall reflects each component
+$\e^{\tau(z+\bs)}$ of the temperature disturbance into $\Phi\,\e^{-\tau(z+\bs)}$, so the reflected temperature and the
+total disturbance at the coating surface are
+\begin{equation}
+  T_{\mathrm{ref}} = -R_1\int_0^\infty\tau\,\Phi(\tau)\,\e^{-\tau(z+2\bs)}J_0(\tau\rho)\,\dd\tau, \qquad
+  T'_w = -R_1\int_0^\infty\tau\,[1+\Phi(\tau)]\,\e^{-\tau\bs}J_0(\tau\rho)\,\dd\tau.
+  \notag
+\end{equation}
+A sphere translates only in response to the first-order (uniform-gradient) part of a harmonic temperature field, which
+equals its gradient at the center. The reflected gradient at the particle, $\partial T_{\mathrm{ref}}/\partial z$ at
+the origin, is $R_1I_T$ with $I_T=\int_0^\infty\tau^2\Phi\,\e^{-2\bs\tau}\dd\tau$, and the thermophoretic velocity is
+$U_0(1+R_1I_T)$.
+
+The reflected flow is a Stokes flow in $z>-\bs$ that decays away from the wall. With $\zeta=z+\bs$, each Fourier--Bessel
+component of its stream function is $\rho J_1(\tau\rho)\,f(\zeta)$ with $f=(\alpha+\beta\tau\zeta)\e^{-\tau\zeta}$,
+so that $v_z=-\tau fJ_0(\tau\rho)$ and $v_\rho=f'J_1(\tau\rho)$. The incident source dipole has
+$v_z=\tfrac12U\int\tau^2\e^{\tau z}J_0\,\dd\tau$ and $v_\rho=-\tfrac12U\int\tau^2\e^{\tau z}J_1\,\dd\tau$. The
+conditions \cref{eq:bc_wall_v} at $\zeta=0$, no penetration and
+$v_\rho=\Cmw\,\partial v_\rho/\partial z+\sigma\,\partial T'_w/\partial\rho$, give for each $\tau$
+\begin{equation}
+  \alpha = \tfrac12U\tau\e^{-\bs\tau}, \qquad
+  \beta = \frac{U\tau\e^{-\bs\tau}+s(\tau)/\tau}{1+2\Cmw\tau}, \qquad s(\tau)=\sigma R_1\tau^2[1+\Phi(\tau)]\e^{-\bs\tau},
+  \notag
+\end{equation}
+where $s$ is the creep along the coating. The reflected velocity at the particle center is
+$-\int_0^\infty\tau(\alpha+\beta\tau\bs)\e^{-\bs\tau}\dd\tau=-\tfrac12UI_H+v_c$, with
+\begin{equation}
+  I_H=\int_0^\infty\tau^2\Bigl(1+\frac{2\bs\tau}{1+2\Cmw\tau}\Bigr)\e^{-2\bs\tau}\dd\tau, \qquad
+  v_c=-\bs\sigma R_1\int_0^\infty\frac{\tau^3[1+\Phi(\tau)]}{1+2\Cmw\tau}\,\e^{-2\bs\tau}\dd\tau .
+  \notag
+\end{equation}
+For $\Cmw=0$ the first part is the wall-induced velocity of a source dipole normal to a no-slip
+wall.\cite{spagnolie2012hydrodynamics} A force-free particle moves with the ambient flow at its center plus its
+thermophoretic velocity, so $U=U_0(1+R_1I_T)-\tfrac12UI_H+v_c$, or
+\begin{equation}
+  \frac{U}{U_0}=\frac{1+R_1I_T+v_c/U_0}{1+\tfrac12I_H}.
+  \label{eq:refl_U}
+\end{equation}
+The neglected terms are the Fax\'en corrections, of relative order $(a/b)^2$, and the second reflections, so the error
+is of order $(a/b)^5$. For $\bs$ much larger than $\ds$ and $C_e=\Ctw+\ds/\kc$, $\Phi=-1+2C_e\tau+O(\tau^2)$, which gives
+$I_T=-\tfrac14{\bs}^{-3}+\tfrac34C_e{\bs}^{-4}$, $I_H={\bs}^{-3}-3\Cmw{\bs}^{-4}$ and $v_c=-\tfrac32\sigma R_1C_e{\bs}^{-4}$ to
+this order, and hence \cref{eq:refl_series}.

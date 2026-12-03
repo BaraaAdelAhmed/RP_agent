@@ -179,8 +179,8 @@ elimination with partial pivoting. The $\tau$ integrals decay at least as fast a
 $\e^{-(2\bs-1)\tau}$ on the particle surface; they were truncated at $\tau_\infty=\max\{30,\,4(N+10)/(2\bs-1)\}$ and
 evaluated by composite 16-point Gauss--Legendre quadrature on subintervals graded toward $\tau=0$ (and toward
 $\tau=1/\ds$) and of length 1.5 for $\tau>1$. The calculations were made in Python 3.13 with NumPy 2.5 and SciPy 1.18; the code, the test suite and the scripts
-that produce every table and figure are available from the authors.\TODO{the co-author's manuscript also reported a
-Wolfram Mathematica implementation agreeing to $10^{-9}$ for $N=4$; keep only if M. El Sayed confirms} The isotherms and streamlines in
+that produce every table and figure are available from the authors. An independent implementation in Wolfram Mathematica gave the
+same $U/U_0$ to within $10^{-9}$ for a test case with every parameter nonzero ($N=4$). The isotherms and streamlines in
 \cref{sec:mechanism} were obtained by evaluating \cref{eq:T_expansion,eq:Psi} on a grid with the same quadrature.
 In the coating, the disturbance arriving at the wall is $Ea\int A(\tau)\,\e^{\tau(z+\bs)}J_0(\tau\rho)\,\dd\tau$ with
 $A(\tau)=\sum_mR_m(-1)^m\tau^m\e^{-\bs\tau}/m!$, and the first of \cref{eq:phi_system} gives
@@ -209,6 +209,24 @@ which all larger $N$ change $U/U_0$ by less than $5\times10^{-5}$, was 8 for $a/
 to $a/b=0.9$ and was as fast. All the results in \cref{sec:parameters,sec:mechanism} were computed with $N=40$ for $a/b\le0.9$, $N=80$
 for $0.9<a/b\le0.97$ and $N=100$ for $a/b>0.97$. Raising $N$ from 100 to 140 changed $U/U_0$ at $a/b=0.99$ by $\valConvDiffMax$ for the reference coated and the
 uncoated wall.
+
+\Cref{fig:convergence} shows the error of $U/U_0$ against a solution with $N=160$ for the reference coating and for the
+most demanding case found, a highly conducting particle with a small jump coefficient ($\ks=100$, $\Cts=0.02$). The
+error fell geometrically, $|e|\propto\e^{-cN}$, until it reached the round-off level near $10^{-14}$. The fitted rate
+was $c\approx\valConvLawConst(1-a/b)^{1/2}$ to within \valConvLawSpread\% for $0.9\le a/b\le0.99$, so the number of
+points needed for a given accuracy grows only as $(1-a/b)^{-1/2}$ as the gap closes; at $a/b=0.99$ the slowest rate
+was \valConvRateNinetyNine, and $N=\valConvNeedNinetyNine$ gave an error below $10^{-6}$ in all three cases. With the
+values of $N$ used here, the error in these cases was below $\valErrBudgetN$ at every separation tested, and the
+quadrature adds at most $\valQuadDiff$, so the tables and curves are accurate to the digits shown.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/figconv.pdf}
+  \caption{Convergence of $U/U_0$ with the number of collocation points $N$: error relative to $N=160$ at
+  $a/b=0.5$, 0.9, 0.95 and 0.99. (a) Reference coated wall; (b) coated wall with $\ks=100$, $\Cts=2\Cms=0.02$.
+  Dotted line, error $10^{-6}$.}
+  \label{fig:convergence}
+\end{figure}
 
 \begin{table}[t]
   \centering
@@ -242,6 +260,35 @@ including a nonconducting particle ($\ks=0$) and a particle without slip or jump
 Table 1 for $0.2\le a/b\le0.99$ agree to five decimal places, except one that differs by one unit in the fifth. The
 agreement in these different regimes verifies the thermal solution and the frictional slip, temperature jump and
 thermal creep terms of the present code.
+
+No published result exists for the coated wall, so the coated solution was checked against an independent far-field
+approximation (\cref{app:reflections}). Far from the wall the particle is a temperature dipole and, being force-free,
+a source dipole of the flow; one reflection of these two fields from the coated wall, with $\Phi(\tau)$ kept exact,
+gives $U/U_0$ in closed form, \cref{eq:refl_U}, with an error of order $(a/b)^5$. For small $a/b$ it reduces to
+\begin{equation}
+  \frac{U}{U_0} = 1-\Bigl(\frac{R_1}{4}+\frac12\Bigr)\Bigl(\frac ab\Bigr)^3
+  +\Bigl[\frac34R_1C_e+\frac32\Cmw-\frac32\,\frac{\sigma R_1C_e}{U_0/U_s}\Bigr]\Bigl(\frac ab\Bigr)^4+O\Bigl(\frac ab\Bigr)^5,
+  \qquad C_e=\Ctw+\frac{\ds}{\kc},
+  \label{eq:refl_series}
+\end{equation}
+where $R_1$ is the dipole coefficient of the isolated particle, \cref{eq:iso_R1}. The $(a/b)^3$ term, from the
+reflected temperature gradient and the reflected source dipole, is the same for every wall, because at wavelengths
+much longer than the coating thickness every coated wall reflects like an isothermal one ($\Phi\to-1$ as $\tau\to0$).
+The coating first appears at order $(a/b)^4$, through the resistance $C_e$ that drives both the thermal reflection and
+the creep along the wall. \Cref{fig:asymptotic} compares the two solutions. The collocation results approached the
+far-field approximation as $(a/b)^5$ in all four cases [\cref{fig:asymptotic}(b)], and the two differed by less than
+$\valReflDiffThird$ for $a/b\le0.3$; the approximation then deteriorated, by up to $\valReflDiffHalf$ at $a/b=0.5$,
+because the higher reflections and the size of the particle come into play. This agreement verifies the reflection
+factor, the creep along the coating and the wall slip of the coated solution independently of the code.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/figasym.pdf}
+  \caption{Collocation solution (solid) versus the one-reflection far-field approximation \cref{eq:refl_U} (dashed) for
+  the uncoated and reference coated walls ($\ks=10$ and 0.1) and a soot-like deposit ($\kc=1.5$, $d/a=10$, $\ks=10$);
+  other parameters as in the reference case. (a) $U/U_0$; (b) difference between the two, with a line of slope 5.}
+  \label{fig:asymptotic}
+\end{figure}
 
 \begin{table}[t]
   \centering

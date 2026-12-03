@@ -89,7 +89,8 @@ record("DevKehChang", dev, "{:.5f}", "max deviation from Keh & Chang (2006) Tabl
 # ---- Table 6: coated wall ----
 ABC = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.99]
 KS = [0.1, 1, 10, 100]
-tasks = [(ab, dict(COATED, ks=ks, Ct=ct, Cm=ct / 2)) for ab in ABC for ct in (0.2, 0.02) for ks in KS]
+# Ct* = 0.02 is a particle ten times larger in the same gas: the wall coefficients scale with l/a as well
+tasks = [(ab, dict(COATED, ks=ks, Ct=ct, Cm=ct / 2, Ctw=ct, Cmw=ct / 2)) for ab in ABC for ct in (0.2, 0.02) for ks in KS]
 r = np.array(pmap(tasks)).reshape(len(ABC), 8)
 write("coated.tex", [f"{ab:g} & " + " & ".join(f4(x) for x in r[i]) + r" \\" for i, ab in enumerate(ABC)])
 k = ABC.index(0.9)

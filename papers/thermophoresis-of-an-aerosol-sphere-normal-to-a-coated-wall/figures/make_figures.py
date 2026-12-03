@@ -1,4 +1,4 @@
-"""Figs. 2-20 from figures/data (written by code/curves.py and code/fields.py)."""
+"""All data figures from figures/data (written by code/curves.py, fields.py, convergence.py, asymptotics.py, regime.py)."""
 import os, sys
 import numpy as np, matplotlib
 matplotlib.use("Agg")
@@ -65,7 +65,8 @@ def two_panel(stem, unity=None, colors=None, styles=None):
     fig.savefig(os.path.join(HERE, f"{stem}.pdf")); plt.close(fig)
 
 
-for stem in ("fig02", "fig03", "fig04", "fig05", "fig06", "fig07", "fig09", "fig11", "fig12", "fig13", "fig14",
+# fig12 (U/U0 linear in sigma) is not drawn: the linearity is stated in the text; its data feed Table 8
+for stem in ("fig02", "fig03", "fig04", "fig05", "fig06", "fig07", "fig09", "fig11", "fig13", "fig14",
              "fig15", "fig16"):
     two_panel(stem)
 # Fig. 8: isothermal wall in black, then coatings ordered by conductivity
@@ -177,12 +178,99 @@ def stream_panel(ax, f, pan, ylo):
     ax.set_xlabel(r"$\rho/a$"); ax.text(0.0, 1.02, f"({pan})", transform=ax.transAxes)
 
 
-for stem, keys in (("fig19", ("uncoated_ks10", "coated_ks10")), ("fig20", ("coated_ks0.1", "coated_ks100"))):
-    fig, axes = plt.subplots(1, 2, figsize=(7.0, 3.6), gridspec_kw={"wspace": 0.12})
-    ff = [load(k) for k in keys]
-    ylo = -max(float(f["b"]) + float(f["d"]) for f in ff) - 0.12
-    for ax, f, pan in zip(axes, ff, "ab"):
-        stream_panel(ax, f, pan, ylo)
-    axes[0].set_ylabel(r"$z/a$"); axes[1].set_yticklabels([])
-    fig.savefig(os.path.join(HERE, f"{stem}.pdf")); plt.close(fig)
+fig, axes = plt.subplots(2, 2, figsize=(7.0, 7.4), gridspec_kw={"wspace": 0.08, "hspace": 0.16})
+keys = ("uncoated_ks10", "coated_ks10", "coated_ks0.1", "coated_ks100")
+ff = [load(k) for k in keys]
+ylo = -max(float(f["b"]) + float(f["d"]) for f in ff) - 0.12
+for ax, f, pan in zip(axes.ravel(), ff, "abcd"):
+    stream_panel(ax, f, pan, ylo)
+for ax in axes[:, 0]:
+    ax.set_ylabel(r"$z/a$")
+for ax in axes[:, 1]:
+    ax.set_yticklabels([])
+for ax in axes[0]:
+    ax.set_xlabel("")
+fig.savefig(os.path.join(HERE, "fig19.pdf")); plt.close(fig)
+
+# ---- convergence with the number of collocation points ----
+fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.75), gridspec_kw={"wspace": 0.25})
+for ax, (pan, case) in zip(axes, (("a", "coated"), ("b", "coatedKsHundred"))):
+    cols, arr, head = read_csv("convergence", case)
+    cc = ordered(len(cols) - 1)
+    for i in range(len(cols) - 1):
+        ax.semilogy(arr[:, 0], arr[:, i + 1], color=cc[i], ls=STYLES[i], marker="o", ms=2.5, label=label(cols[i + 1]))
+    ax.axhline(1e-6, color=GREY, lw=0.6, ls=":")
+    ax.set_ylim(1e-16, 1); ax.set_xlim(0, arr[:, 0].max())
+    ax.set_xlabel(r"$N$"); ax.set_ylabel(r"$|U/U_0(N)-U/U_0(160)|$")
+    ax.text(0.0, 1.03, f"({pan})", transform=ax.transAxes, ha="left", va="bottom")
+    ax.tick_params(direction="in", top=True, right=True)
+h, l = axes[0].get_legend_handles_labels()
+fig.legend(h, l, loc="lower center", bbox_to_anchor=(0.5, 0.98), ncol=len(l), handlelength=2.4)
+fig.savefig(os.path.join(HERE, "figconv.pdf")); plt.close(fig)
+
+# ---- exact versus far-field (one reflection) ----
+OKABE = ["#0072B2", "#D55E00", "#009E73", "#CC79A7"]
+CASE_LABEL = {"uncoated k*=10": r"uncoated, $k^*=10$", "coated k*=10": r"coated, $k^*=10$",
+              "coated k*=0.1": r"coated, $k^*=0.1$", "deposit k*=10": r"deposit, $k^*=10$"}
+fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.75), gridspec_kw={"wspace": 0.27})
+cols, arr, _ = read_csv("asymptotic", "a")
+n = (len(cols) - 1) // 2
+for i in range(n):
+    nm = cols[1 + i].replace("exact ", "")
+    axes[0].plot(arr[:, 0], arr[:, 1 + i], color=OKABE[i], ls="-", label=CASE_LABEL[nm])
+    axes[0].plot(arr[:, 0], arr[:, 1 + n + i], color=OKABE[i], ls="--", lw=1.0)
+axes[0].set_xlim(0, arr[:, 0].max()); axes[0].axhline(0, color=GREY, lw=0.4)
+axes[0].set_xlabel(r"$a/b$"); axes[0].set_ylabel(r"$U/U_0$")
+cols, arr, _ = read_csv("asymptotic", "b")
+for i in range(len(cols) - 1):
+    axes[1].loglog(arr[:, 0], np.maximum(arr[:, i + 1], 1e-16), color=OKABE[i], ls="-")
+x = np.array([0.03, 0.3]); axes[1].loglog(x, 0.5 * x ** 5, color="k", lw=0.8, ls=":")
+axes[1].text(0.05, 0.5 * 0.05 ** 5 * 12, r"$\propto(a/b)^5$", fontsize=8)
+from matplotlib.ticker import NullFormatter
+axes[1].set_xticks([0.03, 0.1, 0.3, 0.9]); axes[1].set_xticklabels(["0.03", "0.1", "0.3", "0.9"])
+axes[1].xaxis.set_minor_formatter(NullFormatter())
+axes[1].set_xlim(0.03, arr[:, 0].max()); axes[1].set_ylim(1e-10, 1)
+axes[1].set_xlabel(r"$a/b$"); axes[1].set_ylabel(r"$|U/U_0-(U/U_0)_{\mathrm{refl}}|$")
+for ax, pan in zip(axes, "ab"):
+    ax.text(0.0, 1.03, f"({pan})", transform=ax.transAxes, ha="left", va="bottom")
+    ax.tick_params(direction="in", top=True, right=True, which="both")
+h, l = axes[0].get_legend_handles_labels()
+h.append(plt.Line2D([], [], color="k", ls="--", lw=1.0)); l.append("one reflection")
+fig.legend(h, l, loc="lower center", bbox_to_anchor=(0.5, 0.98), ncol=len(l), handlelength=2.2, columnspacing=1.0)
+fig.savefig(os.path.join(HERE, "figasym.pdf")); plt.close(fig)
+
+# ---- regime map: arrest in the (k*, Ct*) plane ----
+from matplotlib.colors import BoundaryNorm, ListedColormap
+LEVELS = [0, 5, 20, 50, 1e4]
+CMAP = ListedColormap(["#fdd0a2", "#fd8d3c", "#d94801", "#7f2704"])
+fig, axes = plt.subplots(1, 3, figsize=(7.0, 2.7), gridspec_kw={"wspace": 0.12})
+for ax, (pan, w, title) in zip(axes, (("a", "bare", "uncoated wall"), ("b", "coating", r"coating, $k_c^*=0.1$, $d/a=1$"),
+                                      ("c", "deposit", r"deposit, $k_c^*=1.5$, $d/a=10$"))):
+    z = np.load(os.path.join(DATA, f"regime_{w}.npz"))
+    ks, ct, G = z["ks"], z["ct"], z["gap_mfp"]
+    ax.set_facecolor("#f0f0f0")
+    ax.pcolormesh(ks, ct, np.ma.masked_invalid(G), cmap=CMAP, norm=BoundaryNorm(LEVELS, CMAP.N), shading="nearest")
+    if w != "bare":
+        c = np.geomspace(ct.min(), ct.max(), 50)
+        ax.plot(1 / (1 - c), c, color="k", ls="--", lw=1.0)
+        ax.text(0.33, 0.013, "accel-\nerated", fontsize=7, ha="center", va="bottom", color="0.25")
+    else:
+        ax.text(10, 0.055, "no arrest\nanywhere", fontsize=8, ha="center", va="center", color="0.25")
+    ax.set_xscale("log"); ax.set_yscale("log")
+    ax.set_xlim(ks.min(), ks.max()); ax.set_ylim(ct.min(), ct.max())
+    ax.set_xticks([0.1, 1, 10, 100]); ax.set_xticklabels(["0.1", "1", "10", "100"])
+    ax.set_xlabel(r"$k^*$"); ax.set_title(f"({pan}) {title}", fontsize=8.5, loc="left")
+    ax.tick_params(direction="in", top=True, which="both")
+axes[0].set_ylabel(r"$C_t^*=C_{tw}^*=2C_m^*=2C_{mw}^*$")
+for ax in axes[1:]:
+    ax.set_yticklabels([], minor=True); ax.set_yticklabels([])
+sec = axes[2].secondary_yaxis("right", functions=(lambda c: 2.18 * 0.067 / c, lambda r: 2.18 * 0.067 / r))
+sec.set_ylabel(r"$a$ ($\mu$m), air at 25$^\circ$C, 1 atm")
+from matplotlib.patches import Patch
+hs = [Patch(fc="#f0f0f0", ec="0.6", lw=0.4, label="no arrest")] + [
+    Patch(fc=CMAP(i), label=lab) for i, lab in enumerate([r"arrest, gap $<5\ell$", r"$5$--$20\ell$", r"$20$--$50\ell$",
+                                                           r"$>50\ell$"])]
+fig.legend(handles=hs, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=5, handlelength=1.4, columnspacing=1.0)
+fig.savefig(os.path.join(HERE, "figregime.pdf")); plt.close(fig)
+
 print("figures written")

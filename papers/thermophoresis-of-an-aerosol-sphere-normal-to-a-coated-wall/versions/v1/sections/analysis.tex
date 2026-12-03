@@ -1,0 +1,297 @@
+\section{Hankel-transform collocation solution}\label{sec:method}
+
+The particle surface is a sphere and the wall is a plane, so no single coordinate system fits both boundaries; the
+solution combines spherical harmonics, which satisfy the conditions on the particle, with Fourier--Bessel (Hankel)
+integrals, which satisfy those on the wall exactly, and fixes the coefficients by collocation on the particle surface.
+Hereafter lengths are scaled by $a$ (so that $\zeta=r/a$, and $\rho$ and $z$ are dimensionless), temperature
+disturbances by $Ea$, velocities by $U_s=C_s\nu E/T_0$ and the stream function by $U_sa^2$; $\bs=b/a$,
+$\mu=\cos\theta$ and $s=\sin\theta$.
+
+\subsection{Temperature field and the reflection factor}\label{sec:method_T}
+
+Following Keh and Hsu,\cite{keh2005photophoresis} the gas temperature was written as spherical harmonics centered on
+the particle plus Fourier--Bessel integrals that represent the reflection at the wall,
+\begin{equation}
+  T = T_0 + Ea\left\{ z + \sum_{n=0}^{\infty} R_n\bigl[\zeta^{-n-1}P_n(\mu) + W_n(\rho,z)\bigr]\right\}, \qquad
+  T_p = T_0 + Ea\sum_{n=0}^{\infty}\bar R_n\,\zeta^n P_n(\mu),
+  \label{eq:T_expansion}
+\end{equation}
+where $P_n$ is the Legendre polynomial of order $n$, $R_n$ and $\bar R_n$ are unknown coefficients and $W_n$ is the
+reflection of the $n$th multipole at the wall. On the wall
+side of the particle ($z<0$),
+\begin{equation}
+  \zeta^{-n-1}P_n(\mu) = \frac{(-1)^n}{n!}\int_0^\infty \tau^n\,\e^{\tau z}J_0(\tau\rho)\,\dd\tau,
+  \label{eq:multipole_hankel}
+\end{equation}
+which follows from $\int_0^\infty \e^{-\tau|z|}J_0(\tau\rho)\,\dd\tau=(\rho^2+z^2)^{-1/2}$ by differentiation with
+respect to $z$. The wall turns each component $\e^{\tau(z+\bs)}$ into a reflected component
+$\Phi(\tau)\,\e^{-\tau(z+\bs)}$, where $\tau$ is the radial wavenumber of the Hankel transform and $\Phi$ the ratio of
+the reflected to the incident amplitude, so that
+\begin{equation}
+  W_n(\rho,z) = \frac{(-1)^n}{n!}\int_0^\infty \tau^n\,\Phi(\tau)\,\e^{-\tau(z+2\bs)}J_0(\tau\rho)\,\dd\tau.
+  \label{eq:Wn}
+\end{equation}
+The factor $\Phi$ follows from Laplace's equation in the coating. For one Fourier--Bessel component, the disturbance
+is $[\e^{\tau(z+\bs)}+\Phi\,\e^{-\tau(z+\bs)}]J_0(\tau\rho)$ in the gas and, because it must vanish at the
+isothermal substrate \cref{eq:bc_substrate}, $Q\sinh[\tau(z+\bs+\ds)]J_0(\tau\rho)$ in the coating, with $Q$ an
+amplitude. The flux and jump conditions \cref{eq:bc_coating_T} at $z=-\bs$ then give
+\begin{equation}
+  \tau(1-\Phi) = \kc\,\tau\,Q\cosh(\tau\ds), \qquad (1+\Phi)-Q\sinh(\tau\ds) = \Ctw\,\tau\,(1-\Phi),
+  \label{eq:phi_system}
+\end{equation}
+and eliminating $Q$ gives the thermal reflection factor of the coated wall,
+\begin{equation}
+  \Phi(\tau) = \frac{\tanh(\tau\ds)-\kc(1-\Ctw\tau)}{\tanh(\tau\ds)+\kc(1+\Ctw\tau)}.
+  \label{eq:Phi}
+\end{equation}
+All the thermal properties of the coating enter the problem through $\Phi$. Since the denominator of \cref{eq:Phi} is
+positive, $1+\Phi=2[\tanh(\tau\ds)+\kc\Ctw\tau]/[\tanh(\tau\ds)+\kc(1+\Ctw\tau)]\ge0$ and
+$1-\Phi=2\kc/[\tanh(\tau\ds)+\kc(1+\Ctw\tau)]>0$, so that $-1\le\Phi<1$. Its limits
+are as follows. (i) For $\ds\to0$ or $\kc\to\infty$, $\Phi\to-(1-\Ctw\tau)/(1+\Ctw\tau)$, the uncoated isothermal wall
+with a temperature jump; with $\Ctw=0$, $\Phi=-1$. (ii) For $\kc\to0$ with $\ds>0$, $\Phi\to1$, an insulated wall.
+(iii) For $\ds\to\infty$, $\Phi\to[1-\kc(1-\Ctw\tau)]/[1+\kc(1+\Ctw\tau)]$, a semi-infinite wall of conductivity
+$k_c$. (iv) For $\kc=1$ and $\Ctw=0$, $\Phi=-\e^{-2\tau\ds}$: the coating is thermally identical to the gas, and the
+wall acts as an isothermal plane at $z=-(\bs+\ds)$ while the flow still sees the solid surface at $z=-\bs$. (v) For a
+thin coating ($\tau\ds\ll1$, so that $\tanh\tau\ds\approx\tau\ds$),
+\begin{equation}
+  \Phi \approx -\frac{1-(\Ctw+\ds/\kc)\,\tau}{1+(\Ctw+\ds/\kc)\,\tau},
+  \label{eq:Phi_thin}
+\end{equation}
+which is the uncoated wall with the temperature-jump coefficient increased by $\ds/\kc$, the thermal resistance of the
+coating.
+
+On the particle surface $\zeta=1$, where $z=\mu$ and $\rho=s$, the multipole terms give $\zeta^{-n-1}P_n=P_n(\mu)$ and
+$\partial(\zeta^{-n-1}P_n)/\partial\zeta=-(n+1)P_n(\mu)$. The reflected terms follow from \cref{eq:Wn} with
+$\partial/\partial\zeta=\mu\,\partial/\partial z+s\,\partial/\partial\rho$ and $\dd J_0(x)/\dd x=-J_1(x)$:
+$W_n=\int_0^\infty X_n\tau\,\e^{-\tau\mu}J_0(\tau s)\,\dd\tau$ and $\partial W_n/\partial\zeta=-H_n^{(1)}$, so that
+$W_n-\Cts\,\partial W_n/\partial\zeta=H_n^{(2)}$, with $H_n^{(1)}$, $H_n^{(2)}$ and $X_n$ defined in
+\cref{eq:H1,eq:H2,eq:Xn} below. Substitution of \cref{eq:T_expansion} into the conditions \cref{eq:bc_particle_T} at
+$\zeta=1$ then gives
+\begin{gather}
+  \sum_{n=0}^{N-1}\Bigl\{\bigl[1+(n+1)\Cts\bigr]P_n(\mu)+H_n^{(2)}(\theta)\Bigr\}R_n
+    - \sum_{n=0}^{N-1}P_n(\mu)\,\bar R_n = -(1-\Cts)\,\mu,
+  \label{eq:colloc_T1}\\
+  \sum_{n=0}^{N-1}\Bigl[(n+1)P_n(\mu)+H_n^{(1)}(\theta)\Bigr]R_n + \ks\sum_{n=0}^{N-1}nP_n(\mu)\,\bar R_n = \mu,
+  \label{eq:colloc_T2}
+\end{gather}
+where the series were truncated after $N$ terms and
+\begin{gather}
+  H_n^{(1)}(\theta) = \int_0^\infty X_n(\tau)\,\tau^2\e^{-\tau\mu}\bigl[\mu J_0(\tau s)+sJ_1(\tau s)\bigr]\dd\tau,
+  \label{eq:H1}\\
+  H_n^{(2)}(\theta) = \int_0^\infty X_n(\tau)\,\e^{-\tau\mu}\bigl[\tau(1+\Cts\tau\mu)J_0(\tau s)+\Cts\tau^2sJ_1(\tau s)\bigr]\dd\tau,
+  \label{eq:H2}\\
+  X_n(\tau) = \frac{(-1)^n}{n!}\,\tau^{n-1}\e^{-2\bs\tau}\,\Phi(\tau).
+  \label{eq:Xn}
+\end{gather}
+
+\subsection{Flow field and the force-free condition}\label{sec:method_flow}
+
+The stream function was written as the sum of a particle part and a wall
+part,\cite{keh2005photophoresis,happel1983low}
+\begin{equation}
+  \Psi = \sum_{n=2}^{\infty}\bigl(B_n\zeta^{-n+1}+D_n\zeta^{-n+3}\bigr)G_n(\mu)
+       + \rho\int_0^\infty\bigl[F(\tau)+\tau zH(\tau)\bigr]\e^{-\tau z}J_1(\tau\rho)\,\dd\tau,
+  \label{eq:Psi}
+\end{equation}
+where $G_n$ is the Gegenbauer polynomial of the first kind of order $n$ and degree $-1/2$. With
+$\dd G_n/\dd\mu=-P_{n-1}(\mu)$ and $(1-\mu^2)\,\dd P_{n-1}/\dd\mu=n(n-1)G_n(\mu)$, the particle part gives
+\begin{equation}
+  v_r = -\sum_{n=2}^{\infty}\bigl(B_n\zeta^{-n-1}+D_n\zeta^{-n+1}\bigr)P_{n-1}(\mu), \qquad
+  v_\theta = \sum_{n=2}^{\infty}\bigl[(1-n)B_n\zeta^{-n-1}+(3-n)D_n\zeta^{-n+1}\bigr]\frac{G_n(\mu)}{s},
+  \label{eq:v_particle}
+\end{equation}
+and its shear rate on $\zeta=1$ is
+$r\,\partial(v_\theta/r)/\partial r+r^{-1}\partial v_r/\partial\theta=\sum_n[2(n^2-1)B_n+2n(n-2)D_n]G_n/s$. The
+thermal creep on the particle surface, $\zeta^{-1}\partial T/\partial\theta$ on $\zeta=1$, is found in the same way:
+the far field contributes $-s$, the $m$th multipole $-m(m+1)G_{m+1}R_m/s$ by the second identity, and the reflected
+field $K_m^{(6)}R_m$, with $K_m^{(6)}$ given by \cref{eq:K6}. The wall part of \cref{eq:Psi} gives
+\begin{equation}
+  v_z^{(w)} = \int_0^\infty \tau M J_0(\tau\rho)\,\dd\tau, \qquad
+  v_\rho^{(w)} = \int_0^\infty \tau L J_1(\tau\rho)\,\dd\tau,
+  \label{eq:v_wall}
+\end{equation}
+with $M=-\e^{-\tau z}(F+\tau zH)$ and $L=-\e^{-\tau z}[F+(\tau z-1)H]$. The wall conditions \cref{eq:bc_wall_v},
+after Hankel transformation, fix $F$ and $H$ as linear combinations of the coefficients,
+\begin{equation}
+  F = \sum_n\bigl(B_n\alpha_n+D_n\beta_n\bigr)+\sum_m R_m\gamma_m, \qquad
+  H = \sum_n\bigl(B_n\hat\alpha_n+D_n\hat\beta_n\bigr)+\sum_m R_m\hat\gamma_m,
+  \label{eq:FH}
+\end{equation}
+with the functions $\alpha_n,\dots,\hat\gamma_m$ given by \cref{eq:alpha,eq:beta,eq:betahat,eq:gamma} and derived in \cref{app:wall}. The terms in $R_m$ describe the flow driven by thermal creep along the
+wall; they vanish for $\sigma=0$ and for an uncoated wall without temperature jump ($\Phi=-1$), where the gas
+temperature on the wall is uniform.
+
+Of the terms in \cref{eq:Psi}, only the Stokeslet $D_2\zeta G_2$ exerts a net force on the particle,
+$F_z=4\pi\eta aU_sD_2$,\cite{keh2005photophoresis,happel1983low} where the Stokeslet is the flow due to a point force
+at the particle center. The other particle terms decay too fast to carry a force, and the wall part of \cref{eq:Psi}
+is free of singularities inside the sphere, so that its stress has zero divergence there and its traction integrates
+to zero over the particle surface (Happel and Brenner\cite{happel1983low}). The force-free condition therefore gives $D_2=0$, and $U$ replaces $D_2$ among
+the unknowns. Applying \cref{eq:bc_particle_v} at $\zeta=1$ with the series truncated after $N$ terms gives
+\begin{equation}
+  \sum_{n=2}^{N+1}\Bigl\{\bigl[-P_{n-1}(\mu)+K_n^{(1)}(\theta)\bigr]B_n+\bigl[-P_{n-1}(\mu)+L_n^{(1)}(\theta)\bigr]D_n\Bigr\}
+    - \mu U = -\sum_{m=0}^{N-1}R_mK_m^{(3)}(\theta),
+  \label{eq:colloc_v1}
+\end{equation}
+\begin{multline}
+  \sum_{n=2}^{N+1}\biggl\{\biggl[\frac{\bigl(1-n-2\Cms(n^2-1)\bigr)G_n(\mu)}{s}+K_n^{(4)}(\theta)\biggr]B_n\\
+    +\biggl[\frac{\bigl(3-n-2\Cms n(n-2)\bigr)G_n(\mu)}{s}+L_n^{(4)}(\theta)\biggr]D_n\biggr\} + sU\\
+  = -s+\sum_{m=0}^{N-1}R_m\biggl[K_m^{(6)}(\theta)-\frac{m(m+1)G_{m+1}(\mu)}{s}-K_m^{(7)}(\theta)\biggr],
+  \label{eq:colloc_v2}
+\end{multline}
+with $D_2=0$. The right-hand side of \cref{eq:colloc_v2} contains the thermal creep produced by the far-field gradient
+and by the temperature disturbance of the particle; the integrals $K$ and $L$ are the operators \cref{eq:Nop,eq:Top} applied to these functions. $U/U_0$
+then follows from \cref{eq:U0}.
+
+Far from the wall ($\bs\to\infty$) all the wall integrals vanish, and the far field excites only the harmonic $n=1$
+of the temperature and the term $n=2$ of the flow. \Cref{eq:colloc_T1,eq:colloc_T2} then reduce to
+$(1+2\Cts)R_1-\bar R_1=-(1-\Cts)$ and $2R_1+\ks\bar R_1=1$, so that
+\begin{equation}
+  R_1 = \frac{1-\ks+\ks\Cts}{2+\ks+2\ks\Cts}, \qquad 1+R_1 = \frac{3(1+\ks\Cts)}{2+\ks+2\ks\Cts}.
+  \label{eq:iso_R1}
+\end{equation}
+With $D_2=0$ and $G_2=s^2/2$, \cref{eq:colloc_v1,eq:colloc_v2} for $n=2$ become $-\mu B_2-\mu U=0$ and
+$-(1+6\Cms)sB_2/2+sU=-s(1+R_1)$, where the right-hand side contains the creep of the far field ($-s$) and of the
+first harmonic ($-2G_2R_1/s=-sR_1$). Hence $B_2=-U$ and
+\begin{equation}
+  U = -\frac{2(1+R_1)}{3(1+2\Cms)} = -\frac{2(1+\ks\Cts)}{(1+2\Cms)(2+\ks+2\ks\Cts)},
+  \label{eq:iso_U}
+\end{equation}
+which is \cref{eq:U0} in units of $U_s$, so that the solution gives $U/U_0\to1$ as $a/b\to0$.
+
+\subsection{Numerical procedure, convergence and validation}\label{sec:numerics}
+
+The two representations converge on the whole particle surface: the multipole form \cref{eq:multipole_hankel} is used
+only on the wall side ($z<0$), and the reflected terms $W_n$ and the wall part of $\Psi$ contain $\e^{-\tau(z+2\bs)}$,
+which decays for every $z>-2\bs$ and hence on and around the particle. Because the conduction and Stokes problems with
+these linear boundary conditions have unique solutions,\cite{happel1983low} the coefficients found by collocation
+approximate the exact solution as $N$ grows. \Cref{eq:colloc_T1,eq:colloc_T2,eq:colloc_v1,eq:colloc_v2} were applied
+at $N$ points on the generating arc of the
+particle. As in the work of Keh and Hsu,\cite{keh2005photophoresis} the points $\theta=0$, $\pi/2$ and $\pi$, where
+the equations become singular, were replaced by points shifted by $\delta=0.01^\circ$, and the remaining points
+divide the two quarter arcs into equal segments,
+\begin{equation}
+  \theta_j = \delta+\frac{(j-1)(\pi-4\delta)}{N-2}, \qquad \theta_{j+N/2}=\theta_j+\frac{\pi}{2}, \qquad j=1,\dots,N/2.
+  \label{eq:colloc_points}
+\end{equation}
+At the points \cref{eq:colloc_points}, the thermal system, $2N$ equations for the $2N$ unknowns $R_n$ and $\bar R_n$ ($n<N$), was solved first, and the flow
+system, $2N$ equations for $B_2,\dots,B_{N+1}$, $D_3,\dots,D_{N+1}$ and $U$, then; both were solved by Gaussian
+elimination with partial pivoting. The $\tau$ integrals decay at least as fast as
+$\e^{-(2\bs-1)\tau}$ on the particle surface; they were truncated at $\tau_\infty=\max\{30,\,4(N+10)/(2\bs-1)\}$ and
+evaluated by composite 16-point Gauss--Legendre quadrature on subintervals graded toward $\tau=0$ (and toward
+$\tau=1/\ds$) and of length 1.5 for $\tau>1$. The calculations were made in Python 3.13 with NumPy 2.5 and SciPy 1.18; the code, the test suite and the scripts
+that produce every table and figure are available from the authors.\TODO{the co-author's manuscript also reported a
+Wolfram Mathematica implementation agreeing to $10^{-9}$ for $N=4$; keep only if M. El Sayed confirms} The isotherms and streamlines in
+\cref{sec:mechanism} were obtained by evaluating \cref{eq:T_expansion,eq:Psi} on a grid with the same quadrature.
+In the coating, the disturbance arriving at the wall is $Ea\int A(\tau)\,\e^{\tau(z+\bs)}J_0(\tau\rho)\,\dd\tau$ with
+$A(\tau)=\sum_mR_m(-1)^m\tau^m\e^{-\bs\tau}/m!$, and the first of \cref{eq:phi_system} gives
+$Q=(1-\Phi)/[\kc\cosh(\tau\ds)]$ for each component, so that
+\begin{equation}
+  T_c = T_c^{(0)}+Ea\int_0^\infty A(\tau)\,\frac{1-\Phi(\tau)}{\kc\cosh(\tau\ds)}\,
+        \sinh\bigl[\tau(z+\bs+\ds)\bigr]J_0(\tau\rho)\,\dd\tau,
+  \label{eq:Tc}
+\end{equation}
+where $T_c^{(0)}$ is the undisturbed coating temperature of \cref{eq:T0}.
+
+Besides the validation below, the solution was checked in three ways. First, halving the subinterval length and using
+24 nodes per subinterval changed $U/U_0$ at $a/b=0.99$ by at most $\valQuadDiff$ in four cases that include the
+extremes of $\ks$, $\kc$ and $\ds$. Second, for $\kc=10^6$ the coated wall gave the $U/U_0$ of the uncoated wall to
+within $\valKcInfDiff$, the size of the $O(1/\kc)$ correction, as limit (i) requires. Third, a thin coating with
+$\ds=10^{-3}$ and $\kc=10^{-2}$ ($\ds/\kc=0.1$) gave the same $U/U_0$ as an uncoated wall with $\Ctw$ raised from 0.2
+to 0.3 and $\Cmw$ kept at 0.1, to within $\valThinDiff$ at $a/b=0.8$ and 0.95. This last check tests the coating
+and the wall creep together, because on the uncoated wall the creep comes only from the temperature jump
+[\cref{eq:Phi_thin}].
+
+The number of collocation points needed increases as the particle approaches the wall.\cite{keh2005photophoresis}
+\Cref{tab:convergence} lists $U/U_0$ for $N$ between 8 and 128 at $a/b=0.2$, 0.5, 0.8, 0.9, 0.95 and 0.99 for the
+reference case ($\ks=10$, $\Cts=2\Cms=0.2$, $\kc=0.1$, $\ds=1$, $\Ctw=2\Cmw=0.2$, $\sigma=1$) and for the uncoated wall. The converged $N$, defined as the smallest value from
+which all larger $N$ change $U/U_0$ by less than $5\times10^{-5}$, was 8 for $a/b\le0.5$, 16 for $a/b=0.8$ and 0.9,
+16--24 for $a/b=0.95$ and 48 for $a/b=0.99$. Convergence for $\ks=0.1$ or 100, $\kc=0.01$ and $\ds=10$ was checked up
+to $a/b=0.9$ and was as fast. All the results in \cref{sec:parameters,sec:mechanism} were computed with $N=40$ for $a/b\le0.9$, $N=80$
+for $0.9<a/b\le0.97$ and $N=100$ for $a/b>0.97$. Raising $N$ from 100 to 140 changed $U/U_0$ at $a/b=0.99$ by $\valConvDiffMax$ for the reference coated and the
+uncoated wall.
+
+\begin{table}[t]
+  \centering
+  \caption{Convergence of $U/U_0$ with the number of collocation points $N$. (a) Coated wall, reference case
+  ($\ks=10$, $\Cts=2\Cms=0.2$, $\kc=0.1$, $d/a=1$, $\Ctw=2\Cmw=0.2$, $\sigma=1$); (b) uncoated wall, case A of Chen
+  and Keh\cite{chen1995axisymmetric} ($\ks=10$, $\Cts=0.2$). Bold: converged value (tolerance $5\times10^{-5}$).}
+  \label{tab:convergence}
+  \small
+  \begin{tabular}{lrrrrrrr}
+    \toprule
+    & \multicolumn{7}{c}{$N$} \\
+    \cmidrule(l){2-8}
+    $a/b$ & 8 & 16 & 24 & 32 & 48 & 64 & 128 \\
+    \midrule
+    \tablebody{tables/convergence.tex}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+For an uncoated wall ($d=0$), the present problem reduces to that solved by Chen and Keh\cite{chen1995axisymmetric}
+in spherical bipolar coordinates. \Cref{tab:valid_02,tab:valid_002} compare the two sets of results for walls with the
+slip, jump and creep coefficients of the particle (case A), the same wall without creep (case B) and, in
+\cref{tab:valid_02}, a wall without slip, jump or creep (case C). \Cref{tab:valid_02} covers $\Cts=0.2$ and $\ks=1$, 10
+and 100. \Cref{tab:valid_002} covers the smaller Knudsen number $\Cts=0.02$ and $\ks$ up to 1000, for which the velocity
+without wall creep exceeds its value far from the wall (up to $U/U_0=1.62$). All 36 values of \cref{tab:valid_02} agree
+to the four decimal places reported by Chen and Keh. For $\Cts=0.02$, all 56 values of their Table 3 for cases A and B
+($\ks=1$ to 1000, $0.2\le a/b\le0.99$) agree to within one unit in the fourth decimal place; \cref{tab:valid_002} lists
+those for $a/b\ge0.8$ and $\ks\ge10$, where the wall effect is largest. \Cref{tab:valid_kc} compares the present
+results with the five-digit values of Keh and Chang\cite{keh2006thermophoresis} for an isothermal wall without slip,
+including a nonconducting particle ($\ks=0$) and a particle without slip or jump ($\Cts=0$). All 42 values of their
+Table 1 for $0.2\le a/b\le0.99$ agree to five decimal places, except one that differs by one unit in the fifth. The
+agreement in these different regimes verifies the thermal solution and the frictional slip, temperature jump and
+thermal creep terms of the present code.
+
+\begin{table}[t]
+  \centering
+  \caption{Normalized velocity $U/U_0$ of a sphere moving normal to an uncoated wall ($d=0$) for $\Cts=2\Cms=0.2$.
+  Case A: $\Ctw=\Cts$, $\Cmw=\Cms$, $\sigma=1$; case B: as A with $\sigma=0$; case C: $\Ctw=\Cmw=\sigma=0$. Ref.: Chen and
+  Keh\cite{chen1995axisymmetric} (Table 3).}
+  \label{tab:valid_02}
+  \small
+  \begin{tabular}{rlcccccc}
+    \toprule
+    & & \multicolumn{2}{c}{Case A} & \multicolumn{2}{c}{Case B} & \multicolumn{2}{c}{Case C} \\
+    \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+    $\ks$ & $a/b$ & Ref. & Present & Ref. & Present & Ref. & Present \\
+    \midrule
+    \tablebody{tables/valid_02.tex}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[t]
+  \centering
+  \caption{Normalized velocity $U/U_0$ of a sphere moving normal to an uncoated wall ($d=0$) for $\Cts=2\Cms=0.02$.
+  Case A: $\Ctw=\Cts$, $\Cmw=\Cms$, $\sigma=1$; case B: as A with $\sigma=0$. Ref.: Chen and
+  Keh\cite{chen1995axisymmetric} (Table 3).}
+  \label{tab:valid_002}
+  \small
+  \begin{tabular}{rlcccc}
+    \toprule
+    & & \multicolumn{2}{c}{Case A} & \multicolumn{2}{c}{Case B} \\
+    \cmidrule(lr){3-4}\cmidrule(l){5-6}
+    $\ks$ & $a/b$ & Ref. & Present & Ref. & Present \\
+    \midrule
+    \tablebody{tables/valid_002.tex}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[t]
+  \centering
+  \caption{Normalized velocity $U/U_0$ of a sphere moving normal to an uncoated, isothermal wall without slip or
+  creep ($d=0$, $\Ctw=\Cmw=\sigma=0$). Ref.: Keh and Chang\cite{keh2006thermophoresis} (Table 1).}
+  \label{tab:valid_kc}
+  \small
+  \begin{tabular}{rlcccc}
+    \toprule
+    & & \multicolumn{2}{c}{$\Cts=2\Cms=0$} & \multicolumn{2}{c}{$\Cts=2\Cms=0.02$} \\
+    \cmidrule(lr){3-4}\cmidrule(l){5-6}
+    $\ks$ & $a/b$ & Ref. & Present & Ref. & Present \\
+    \midrule
+    \tablebody{tables/valid_kc.tex}
+    \bottomrule
+  \end{tabular}
+\end{table}

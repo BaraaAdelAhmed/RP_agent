@@ -1,10 +1,13 @@
 # data and numbers first, figures last (run by `rp.py build`)
-code/curves.py          # Figs. 2-17 data -> figures/data/*.csv, fig10_*.npz (~30 000 solves, 4 processes)
-code/arrest.py          # Table 8: arrest positions, gap in mean free paths
-code/ranges.py          # Table 7 from the curve data
-code/tables.py          # Tables 2-7 -> tables/*.tex
-code/quoted.py          # numbers quoted in the discussion of Figs. 2-17
-code/fields.py          # Figs. 18-20 data, wall temperatures, axial stagnation points
-code/checks.py          # accuracy checks quoted in Sec. 3.3
-figures/make_figures.py # Figs. 2-20
+code/curves.py          # parametric figure data -> figures/data/*.csv, fig10_*.npz (~30 000 solves, 4 processes)
+code/arrest.py          # Table 9: stable positions, gap in mean free paths
+code/ranges.py          # Table 8 from the curve data
+code/tables.py          # Tables 3-7 -> tables/*.tex
+code/quoted.py          # numbers quoted in the discussion of the parametric figures
+code/fields.py          # temperature and streamline fields, wall temperatures, axial stagnation points
+code/checks.py          # accuracy checks quoted in Sec. 3
+code/convergence.py     # convergence with N, error budget (figconv)
+code/asymptotics.py     # exact vs one-reflection far field (figasym)
+code/regime.py          # regime map of the arrest in the (k*, Ct*) plane (figregime; cached per point)
+figures/make_figures.py # all data figures
 figures/schematic.py    # Fig. 1

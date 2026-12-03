@@ -1,0 +1,39 @@
+% Abstract as guide points (authors' request); the co-author's prose (versions/v0) is kept commented below.
+\begin{itemize}
+  \item Context: thermophoresis drives soot onto cooled walls (e.g.\ exhaust gas recirculation coolers); once deposition
+  starts, particles approach a wall covered by a low-conductivity deposit, not a bare wall.
+  \item Gap and model: first analysis (to our knowledge) of a sphere moving normal to a wall coated by a layer of finite
+  thickness and conductivity on an isothermal substrate, with temperature jump, frictional slip and thermal creep at the
+  coating surface, in the slip-flow regime.
+  \item Method and validation: Hankel transforms and boundary collocation; 134 published values for the uncoated wall
+  reproduced up to $a/b=0.99$.
+  \item Result 1: the coating enters through one closed-form thermal reflection factor; a thin coating is an added
+  temperature jump equal to its thermal resistance (verified to $\valThinDiff$).
+  \item Result 2: for $\ks=10$ at $a/b=0.9$, a coating of thickness $a$ and conductivity $0.1k$ lowers $U/U_0$ from
+  \valSepUncCreepTen{} to \valSepCoatCreepTen, about \valSepCreepShare\% of the drop from creep along the coating.
+  \item Result 3: the coating reorders the parameters: particle conductivity becomes controlling (range
+  \valRangeksCoat{} vs \valRangeksUnc{} near a bare wall); the wall temperature jump becomes irrelevant
+  (\valRangeCtwCoat).
+  \item Result 4: the coating accelerates poorly conducting particles (factor \valSepFactorNine{} for $\ks=0.1$) and
+  slows conducting ones; the switch is exactly at $\ks(1-\Cts)=1$, where the particle does not disturb the
+  temperature field and the wall's thermal condition has no effect.
+  \item Result 5: the velocity can change sign and the particle stops at a stable distance; for particles much larger
+  than the mean free path ($\Cts=0.02$) the stop lies \valGapMfpCtSmall--\valGapMfpKsHundredCtSmall{} mean free
+  paths from the coating, inside the slip-flow range.
+  \item Implication: a low-conductivity deposit may limit its own growth for conducting particles.
+\end{itemize}
+
+% Thermophoresis drives soot and other aerosol particles onto cooled walls, but once deposition starts the particles
+% approach a wall covered by a low-conductivity deposit or protective layer. We analyze, to our knowledge for the first
+% time, the thermophoretic motion of an aerosol sphere normal to a plane wall covered by a coating of finite thickness
+% and conductivity, with conduction through the coating to an isothermal substrate and with temperature jump,
+% frictional slip and thermal creep at the coating surface. The fields were solved by Hankel transforms and boundary
+% collocation, and the solution reproduces 134 published values for an uncoated wall up to a separation parameter
+% $a/b=0.99$. The coating enters through a closed-form thermal reflection factor, and a thin coating acts as an added
+% temperature jump equal to its thermal resistance. For a particle with $\ks=10$ at $a/b=0.9$, a coating of thickness
+% $a$ and conductivity $0.1k$ reduces the normalized velocity from 0.558 to 0.166, about 60\% of this through thermal
+% creep along the coating surface. On a thick coating the wall temperature jump hardly matters, whereas wall slip and
+% creep control the motion. The coating accelerates poorly conducting particles (by 48\% for $\ks=0.1$) but slows
+% conducting ones, and for high particle conductivity, small slip coefficients or strong wall creep the velocity changes
+% sign at $a/b$ between 0.49 and 0.96, and the particle stops at a stable distance from the cold wall. A
+% low-conductivity deposit may therefore limit its own growth, as in the fouling of exhaust gas recirculation coolers.

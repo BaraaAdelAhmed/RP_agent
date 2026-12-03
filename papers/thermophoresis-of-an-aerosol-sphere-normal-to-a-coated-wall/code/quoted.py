@@ -184,7 +184,25 @@ def jobs():
         return [("KsCross", 10 ** brentq(f, -1, 1.5, xtol=1e-10), F3, "ks where coated = uncoated, a/b=0.9 (computed)"),
                 ("KsNeutral", 1 / (1 - COATED["Ct"]), F3, "1/(1-Ct*), reference Ct*")]
 
-    return [g_neutral, g_fig02, g_fig03, g_fig04, g_fig05, g_fig06, g_fig07, g_fig08, g_fig09, g_fig10, g_fig11, g_fig12, g_fig13,
+    def g_kmax():
+        # bare wall: the maximum of U/U0 over k* passes through the neutral conductivity 1/(1 - Ct*) at this a/b
+        kn = 1 / (1 - UNCOATED["Ct"])
+        sl = lambda ab: U(ab, UNCOATED, ks=kn * (1 + 1e-4)) - U(ab, UNCOATED, ks=kn * (1 - 1e-4))
+        out = [("KsMaxNeutralAb", brentq(sl, 0.3, 0.8, xtol=1e-7), F3, "a/b where dU/dk* = 0 at k* = 1/(1-Ct*), bare wall")]
+        for nm, ab in (("Half", 0.5), ("NineNine", 0.99)):
+            m = minimize_scalar(lambda q: -U(ab, UNCOATED, ks=10 ** q), bounds=(-1, 1), method="bounded",
+                                options={"xatol": 1e-6})
+            out.append((f"KsMax{nm}", 10 ** m.x, "{:.2f}", f"k* of the maximum of U/U0 over k*, bare wall, a/b={ab}"))
+        return out
+
+    def g_deposit():
+        dep = dict(COATED, kc=1.5, d=10.0)
+        return [("DepKsTen", U(0.9, dep), F3, "U/U0 at a/b=0.9, deposit kc=1.5 d=10, ks=10"),
+                ("DepKsTenth", U(0.9, dep, ks=0.1), F3, "U/U0 at a/b=0.9, deposit, ks=0.1"),
+                ("DepKsTenNineNine", U(0.99, dep), F3, "U/U0 at a/b=0.99, deposit, ks=10"),
+                ("UncKsTenNineNine", U(0.99, UNCOATED), F3, "U/U0 at a/b=0.99, uncoated, ks=10")]
+
+    return [g_neutral, g_kmax, g_deposit, g_fig02, g_fig03, g_fig04, g_fig05, g_fig06, g_fig07, g_fig08, g_fig09, g_fig10, g_fig11, g_fig12, g_fig13,
             g_fig14, g_fig15, g_fig16, g_fig17]
 
 

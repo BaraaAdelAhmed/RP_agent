@@ -121,6 +121,35 @@ dimensional and auxiliary symbols are listed in \cref{tab:nomenclature}. The mod
 the coating adds two, $\kc$ and $\ds$, and changes the meaning of three, $\Ctw$, $\Cmw$ and $\sigma$, which now act on a
 surface whose temperature the particle disturbs.
 
+The parameters take the following values in practice. For air at 25$^\circ$C and 1~atm the kinetic-theory mean free
+path, $\ell=(\eta/p)(\pi R_gT/2M)^{1/2}$ with $p$ the pressure, $R_g$ the gas constant and $M$ the molar mass, is
+67~nm; it is the definition with which $C_t=2.18$ and $C_m=1.14$ are used,\cite{talbot1980thermophoresis} although
+molecular-dynamics simulations give a different value.\cite{tsalikis2024new} Then $\Cts=0.2$ corresponds to a particle
+radius of about 0.7~$\mu$m and $\Cts=0.02$ to about 7~$\mu$m. Since $\ell/a$ enters all four surface coefficients, a
+particle of another size in the same gas changes $\Cts$, $\Cms$, $\Ctw$ and $\Cmw$ together. The parametric study of
+\cref{sec:parameters} varies them one at a time, as in earlier work,\cite{chen1995axisymmetric,keh2005photophoresis}
+whereas the comparison of particle sizes in \cref{sec:arrest} scales them together, with $\Ctw=\Cts$ and
+$\Cmw=\Cms=\Cts/2$. The conductivity ratio $\ks$ ranges from a few for organic and polymer particles to several
+hundred for salt particles such as NaCl.\cite{chen1995axisymmetric,schadt1961thermal} Soot deposits from diesel exhaust
+are about 98\% porous and conduct heat at about 41~mW\,m$^{-1}$\,K$^{-1}$ at 25$^\circ$C (Lance et
+al.\cite{lance2009direct}), against 26~mW\,m$^{-1}$\,K$^{-1}$ for air, so $\kc\approx1.5$. A porous layer whose
+solid conducts better than the gas cannot conduct worse than the series arrangement of its phases, which for such
+porosities is within a few percent of the gas,\cite{torquato2002random} so $\kc$ is rarely much below 1 unless the pores
+are smaller than $\ell$. The reference coating with $\kc=0.1$ is therefore an idealized, strongly insulating layer
+chosen to show the coating effects clearly; \cref{sec:arrest} repeats the main results for a soot-like deposit with
+$\kc=1.5$ and $d/a=10$, since deposits are much thicker than the particles that form them.
+
+The neglected effects can be estimated for a gradient $E=10^4$~K\,m$^{-1}$ in air. The velocity scale is then
+$U_s=C_s\nu E/T_0\approx0.6$~mm\,s$^{-1}$, and $|U_0|$ is a fraction of it [\cref{eq:U0}]. A particle of unit density
+and radius 0.7~$\mu$m settles at about 0.06~mm\,s$^{-1}$, but one of 7~$\mu$m at about 6~mm\,s$^{-1}$, so for large
+particles the results apply to walls along which gravity acts, such as vertical walls; a translation parallel to a
+plane wall produces no force normal to it in Stokes flow.\cite{goldman1967slow} The P\'eclet number of Brownian
+motion, $|U_0|a/D$ with $D$ the Brownian diffusivity, is of order 10 for $a=0.7$~$\mu$m and $10^3$ for 7~$\mu$m, so
+Brownian motion blurs the stopping positions of the smaller particles but not of the larger ones. Finally, for the
+soot deposit (thermal diffusivity about $1.6\times10^{-6}$~m$^2$\,s$^{-1}$), conduction across a layer ten particle
+radii thick takes less than a tenth of the time the particle needs to move one radius, so the coating responds
+quasisteadily.
+
 \begin{table}[t]
   \centering
   \caption{Dimensionless parameters of the problem.}

@@ -82,3 +82,13 @@ def test_thermally_neutral_particle():
         ref = solve(0.95, **dict(REF, d=0.0, **p))
         for extra in (dict(), dict(d=10.0, kc=0.01), dict(sigma=2.0, d=0.1, kc=1.0)):
             close(solve(0.95, **dict(REF, **p, **extra)), ref, rtol=1e-10, what=f"neutral particle Ct={Ct} {extra}")
+
+
+def test_far_field_reflections():
+    """Far from the wall the solver agrees with one reflection (code/reflections.py, derived independently) to
+    O((a/b)^5): thermal reflection with Phi exact, source-dipole reflection by a slipping wall, wall creep."""
+    from reflections import reflections
+    for kw in (dict(d=0.0), dict(), dict(ks=0.1), dict(kc=1.5, d=10.0), dict(ks=100.0, Ct=0.02, Cm=0.01)):
+        p = dict(REF, **kw)
+        for ab in (0.05, 0.1):
+            assert abs(solve(ab, **p) - reflections(ab, **p)) < 10 * ab ** 5, (kw, ab)
