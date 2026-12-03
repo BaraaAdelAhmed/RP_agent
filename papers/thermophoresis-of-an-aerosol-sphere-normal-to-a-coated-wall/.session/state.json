@@ -14,7 +14,12 @@
       "gate": "structure",
       "quote": "I approve the novelty and the title and structure; Samar corresponding, reduce the number of subsections as you can by merging them",
       "verified_by_hook": false
+    },
+    {
+      "gate": "draftplan",
+      "quote": "I approve the audit and plan; write the solver",
+      "verified_by_hook": false
     }
   ],
-  "draft1_status": "audit"
+  "draft1_status": "editing"
 }
