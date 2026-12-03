@@ -1,0 +1,129 @@
+\section{Problem formulation}\label{sec:formulation}
+
+\subsection{Geometry and assumptions}\label{sec:geometry}
+
+We consider the quasisteady thermophoretic motion of a spherical particle of radius $a$ and thermal conductivity
+$k_p$ in a gas of thermal conductivity $k$, viscosity $\eta$ and density $\rho_f$ (kinematic viscosity
+$\nu=\eta/\rho_f$), normal to an infinite plane wall (\cref{fig:geometry}). The wall consists of a coating of
+thickness $d$ and thermal conductivity $k_c$ on a substrate whose surface is kept at a uniform temperature $T_s$. The
+origins of the circular cylindrical coordinates $(\rho,\phi,z)$ and the spherical coordinates $(r,\theta,\phi)$ are at
+the particle center; the coating surface lies at $z=-b$ and the substrate surface at $z=-(b+d)$. Far from the
+particle, the gas has a uniform temperature gradient $E\ez$ with $E>0$, so that the wall is on the cold side and the
+particle moves toward it with velocity $U\ez$ ($U<0$).
+
+The Knudsen numbers $\ell/a$ and $\ell/(b-a)$ are assumed small, so that the gas is a continuum with thin Knudsen
+layers at the particle and coating surfaces, and the P\'eclet and Reynolds numbers are also small. The coating is a
+homogeneous solid layer with a flat surface, and the substrate, usually a metal whose conductivity is much larger than
+those of the gas and the coating, is taken as isothermal. Gravity, Brownian motion and thermal radiation are
+neglected, and thermal stress slip\cite{sone1972flow,chang2012effects} is not considered.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{schematic.pdf}
+  \caption{Geometry of the problem. (a) Three-dimensional view of the particle above the coated wall; (b) meridian
+  section with the notation. $E\ez$, far-field temperature gradient; $U\ez$, particle velocity.}
+  \label{fig:geometry}
+\end{figure}
+
+\subsection{Temperature field}\label{sec:temperature}
+
+The temperature distributions in the gas, $T$, inside the particle, $T_p$, and in the coating, $T_c$, satisfy
+Laplace's equation,
+\begin{equation}
+  \nabla^2 T = 0, \qquad \nabla^2 T_p = 0, \qquad \nabla^2 T_c = 0.
+  \label{eq:laplace}
+\end{equation}
+At the particle surface, the normal heat flux is continuous and the temperature jump is proportional to the normal
+temperature gradient:\cite{chen1995axisymmetric,keh2005photophoresis}
+\begin{equation}
+  r=a: \qquad k\frac{\partial T}{\partial r} = k_p\frac{\partial T_p}{\partial r}, \qquad
+  T-T_p = C_t\ell\,\frac{\partial T}{\partial r}.
+  \label{eq:bc_particle_T}
+\end{equation}
+The same two conditions, with a temperature-jump coefficient $C_{tw}$, hold at the coating surface, and the coating
+meets the substrate at the substrate temperature:
+\begin{gather}
+  z=-b: \qquad k\frac{\partial T}{\partial z} = k_c\frac{\partial T_c}{\partial z}, \qquad
+  T-T_c = C_{tw}\ell\,\frac{\partial T}{\partial z},
+  \label{eq:bc_coating_T}\\
+  z=-(b+d): \qquad T_c = T_s.
+  \label{eq:bc_substrate}
+\end{gather}
+Far from the particle, $T\to T_0+Ez$. In the absence of the particle, the temperature is
+\begin{equation}
+  T^{(0)} = T_0+Ez \quad (z\ge -b), \qquad
+  T_c^{(0)} = T_0 - E\,(b+C_{tw}\ell) + \frac{k}{k_c}\,E\,(z+b) \quad (-b-d\le z\le -b),
+  \label{eq:T0}
+\end{equation}
+which satisfies \cref{eq:bc_coating_T,eq:bc_substrate} with $T_s=T_0-E(b+C_{tw}\ell+kd/k_c)$. This field depends only
+on $z$, so it produces no thermal creep along the wall; the wall creep is driven only by the temperature disturbance
+caused by the particle.
+
+\subsection{Flow field and the isolated particle}\label{sec:flow}
+
+For this axisymmetric Stokes flow, the stream function $\Psi$ satisfies\cite{keh2005photophoresis,happel1983low}
+\begin{equation}
+  E^4\Psi = E^2(E^2\Psi) = 0, \qquad
+  E^2 = \rho\,\frac{\partial}{\partial\rho}\!\left(\frac{1}{\rho}\frac{\partial}{\partial\rho}\right)
+      + \frac{\partial^2}{\partial z^2}, \qquad
+  v_\rho = \frac{1}{\rho}\frac{\partial\Psi}{\partial z}, \qquad
+  v_z = -\frac{1}{\rho}\frac{\partial\Psi}{\partial\rho}.
+  \label{eq:stokes}
+\end{equation}
+At the particle surface, the boundary conditions of Brock\cite{keh2005photophoresis,brock1962theory} with frictional
+slip and thermal creep are
+\begin{equation}
+  r=a: \qquad v_r = U\cos\theta, \qquad
+  v_\theta = -U\sin\theta + \frac{C_m\ell}{\eta}\,\tau_{r\theta} + \frac{C_s\nu}{T_0}\,\frac{1}{r}\frac{\partial T}{\partial\theta},
+  \label{eq:bc_particle_v}
+\end{equation}
+with $\tau_{r\theta}=\eta[r\,\partial(v_\theta/r)/\partial r+r^{-1}\partial v_r/\partial\theta]$. At the coating
+surface, the gas does not penetrate the wall and slips along it with frictional slip and thermal creep,
+\begin{equation}
+  z=-b: \qquad v_z = 0, \qquad
+  v_\rho = C_{mw}\ell\,\frac{\partial v_\rho}{\partial z} + \frac{C_{sw}\nu}{T_0}\,\frac{\partial T}{\partial\rho},
+  \label{eq:bc_wall_v}
+\end{equation}
+and the gas is at rest far from the particle. Since the particle is freely suspended, the net force on it vanishes.
+
+In the absence of the wall, the thermophoretic velocity of the particle
+is\cite{chen1995axisymmetric,keh2006thermophoresis,brock1962theory}
+\begin{equation}
+  U_0 = -\frac{2C_s\nu E}{T_0}\,\frac{1+\ks\Cts}{(1+2\Cms)(2+\ks+2\ks\Cts)},
+  \label{eq:U0}
+\end{equation}
+with $\ks=k_p/k$, $\Cts=C_t\ell/a$ and $\Cms=C_m\ell/a$; it is recovered from the present solution when the wall is
+removed (\cref{app:isolated}). The normalized velocity $U/U_0$ depends on the separation parameter $a/b$, on $\ks$,
+$\Cts$ and $\Cms$, on the coating parameters $\kc=k_c/k$ and $\ds=d/a$, and on the wall parameters
+$\Ctw=C_{tw}\ell/a$, $\Cmw=C_{mw}\ell/a$ and $\sigma=C_{sw}/C_s$. Following Keh and Hsu,\cite{keh2005photophoresis} we
+used $\Cts/\Cms=2$ (rounded from $2.18/1.14=1.91$) and, unless stated otherwise, the same ratio for the wall,
+$\Ctw/\Cmw=2$; in \cref{sec:coating} the wall coefficients $\Ctw$ and $\Cmw$ are varied separately. The governing
+equations and every boundary condition, \cref{eq:laplace,eq:bc_particle_T,eq:bc_coating_T,eq:bc_substrate,eq:stokes,eq:bc_particle_v,eq:bc_wall_v},
+are linear in the temperature disturbance and the velocity, and reversing $E$ reverses both; $U/U_0$ is therefore the
+same for a particle that approaches the wall and for one that recedes from
+it.\cite{chen1995axisymmetric,keh2005photophoresis}
+
+\Cref{tab:parameters} collects the dimensionless parameters, their definitions, the ranges covered in this work and
+their values in the reference case of \cref{sec:results}; the dimensional symbols are listed in \cref{app:nomenclature}.
+
+\begin{table}[t]
+  \centering
+  \caption{Dimensionless parameters of the problem.}
+  \label{tab:parameters}
+  \small
+  \begin{tabular}{lllcc}
+    \toprule
+    Symbol & Definition & Meaning & Range & Reference \\
+    \midrule
+    $a/b$    & $a/b$           & separation parameter                       & 0.02--0.99          & -- \\
+    $\ks$    & $k_p/k$         & particle-to-gas conductivity ratio         & $10^{-2}$--$10^{3}$ & 10 \\
+    $\Cts$   & $C_t\ell/a$     & temperature jump at the particle           & 0--0.5              & 0.2 \\
+    $\Cms$   & $C_m\ell/a$     & frictional slip at the particle            & $\Cts/2$            & 0.1 \\
+    $\kc$    & $k_c/k$         & coating-to-gas conductivity ratio          & $10^{-2}$--$10^{2}$ & 0.1 \\
+    $\ds$    & $d/a$           & coating thickness                          & 0--10               & 1 \\
+    $\Ctw$   & $C_{tw}\ell/a$  & temperature jump at the coating surface    & 0--0.5              & 0.2 \\
+    $\Cmw$   & $C_{mw}\ell/a$  & frictional slip at the coating surface     & 0--0.25             & 0.1 \\
+    $\sigma$ & $C_{sw}/C_s$    & wall-to-particle thermal creep ratio       & 0--2                & 1 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
