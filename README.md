@@ -48,6 +48,7 @@ The Introduction stays as guide points for you to write.
 - it adds figures: streamlines with at least 4 panels, error analysis, a regime map, asymptotic-vs-exact overlays and
   a comparison with published data;
 - it audits where every reference is cited;
+- it checks the text for verbatim overlap with your earlier papers and rewrites or cites the overlapping passages;
 - it moves non-essential mathematics to appendices.
 
 ### Thesis chapter

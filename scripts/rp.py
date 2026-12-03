@@ -34,6 +34,10 @@
   python3 scripts/rp.py test <project>          # run tests/test_*.py (classical limits of the solver)
   python3 scripts/rp.py build <project>         # tests -> pipeline.txt scripts -> figures -> numbers -> checks
 
+  Self-overlap (2nd-draft skill):
+  python3 scripts/rp.py overlap <project> [--prior files/folders] [--min-run 12]  # verbatim runs shared with the
+      author's earlier papers (other projects in papers/ + inputs/prior/) -> notes/overlap_report.md
+
   Figure data (all skills):
   python3 scripts/rp.py curves <project> [--figure fig3] [--sep 3]   # from figures/data/*.csv: curves too close to
       tell apart, too few points, and every behaviour change (extrema, sign changes, crossings, inflections)
@@ -57,6 +61,7 @@ sys.path.insert(0, str(ROOT))
 
 from rp_agent import curves, literature, texscan  # noqa: E402
 from rp_agent import numbers as rpnumbers  # noqa: E402
+from rp_agent import overlap as rpoverlap  # noqa: E402
 from rp_agent.project import STAGE_LABELS, STAGES, Project  # noqa: E402
 
 LAST_PROMPT = ROOT / ".claude" / "last_user_prompt.txt"
@@ -863,6 +868,69 @@ def cmd_build(a):
     sys.exit(0 if ok else 1)
 
 
+def cmd_overlap(a):
+    p = existing(a.project)
+    ms = rpoverlap.from_tex_project(p.root, main_rel(a), p.name)
+    if not ms.words:
+        die("No manuscript text found.")
+    sources = []
+    if not a.no_projects:
+        for other in Project.list_all():
+            if other == p.name:
+                continue
+            o = Project.open(other)
+            for mf in ("main.tex", "chapter/main_chapter.tex"):
+                if (o.root / mf).exists():
+                    d = rpoverlap.from_tex_project(o.root, mf, f"papers/{other}/{mf}")
+                    if d.words:
+                        sources.append(d)
+    prior_paths = [p.root / "inputs" / "prior"] + [Path(x) for x in (a.prior or [])]
+    skipped = []
+    for pp in prior_paths:
+        files = [pp] if pp.is_file() else (sorted(f for f in pp.rglob("*") if f.is_file()) if pp.exists() else [])
+        for f in files:
+            d = rpoverlap.from_file(f)
+            if d and d.words:
+                sources.append(d)
+            elif f.suffix.lower() not in {".png", ".jpg", ".jpeg", ".gif", ".bib"}:
+                skipped.append(f.name)
+    if not sources:
+        die("No earlier texts to compare with. Put the author's earlier papers (PDF, .tex, .docx, .txt) in "
+            f"papers/{p.name}/inputs/prior/ or pass --prior <file or folder>.")
+    results = sorted((rpoverlap.compare(ms, s, a.min_run) for s in sources), key=lambda r: -r["coverage"])
+    lines = [f"# Self-overlap report — {p.name}", "",
+             f"Manuscript: {len(ms.words)} words (prose only; equations, citations and labels removed). "
+             f"Verbatim runs of {a.min_run}+ words are listed.", "",
+             "| Source | Shared 8-word sequences (% of manuscript) | Verbatim runs ≥ min | Words in those runs |",
+             "|---|---|---|---|"]
+    for r in results:
+        lines.append(f"| {r['source']} | {100*r['coverage']:.1f}% | {len(r['runs'])} | {r['words_in_runs']} |")
+    for r in results:
+        if not r["runs"]:
+            continue
+        lines += ["", f"## {r['source']}", ""]
+        for run in r["runs"]:
+            lines.append(f"- **{run['words']} words** at `{run['at']}` (source {run['source_at']}): \"{run['text'][:400]}\"")
+    if skipped:
+        lines += ["", "Not readable (skipped): " + ", ".join(skipped)]
+    worst = max(results, key=lambda r: r["coverage"])
+    flagged = [r for r in results if r["runs"]]
+    verdict = ("CLEAN: no verbatim runs at or above the threshold." if not flagged else
+               f"REWRITE NEEDED: {sum(len(r['runs']) for r in flagged)} verbatim run(s) in {len(flagged)} source(s); "
+               f"highest overlap {100*worst['coverage']:.1f}% with {worst['source']}.")
+    lines += ["", "## Verdict", "", verdict]
+    (p.root / "notes").mkdir(exist_ok=True)
+    out = p.root / "notes" / "overlap_report.md"
+    out.write_text("\n".join(lines) + "\n")
+    print("\n".join(lines[:6 + len(results)]))
+    for r in flagged:
+        print(f"\n{r['source']}: {len(r['runs'])} run(s); longest:")
+        for run in r["runs"][:a.show]:
+            print(f"  {run['words']:3d} words at {run['at']}: {run['text'][:160]}...")
+    print(f"\n{verdict}\nFull report: {_os.path.relpath(out, ROOT)}")
+    sys.exit(1 if flagged else 0)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -908,6 +976,11 @@ def main():
     s = sub.add_parser("build"); s.add_argument("project"); s.add_argument("--main")
     s.add_argument("--timeout", type=int, default=3600); s.add_argument("--keep-going", action="store_true")
     s.set_defaults(f=cmd_build)
+    s = sub.add_parser("overlap"); s.add_argument("project"); s.add_argument("--main")
+    s.add_argument("--prior", nargs="*", help="earlier papers: files or folders (PDF, .tex, .docx, .txt, .md)")
+    s.add_argument("--min-run", type=int, default=12); s.add_argument("--show", type=int, default=5)
+    s.add_argument("--no-projects", action="store_true", help="do not compare with the other projects in papers/")
+    s.set_defaults(f=cmd_overlap)
     a = ap.parse_args()
     a.f(a)
 

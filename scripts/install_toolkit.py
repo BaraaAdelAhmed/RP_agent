@@ -31,6 +31,7 @@ FILES = [
     "rp_agent/texscan.py",
     "rp_agent/curves.py",
     "rp_agent/numbers.py",
+    "rp_agent/overlap.py",
     "docs/paper-standards.md",
 ]
 GITIGNORE = [

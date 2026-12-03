@@ -1,6 +1,6 @@
 ---
 name: 2nd-draft-paper
-description: Second revision of a LaTeX paper in papers/ after the 1st draft. A severe referee review of the method and physical findings (independent verification, convergence and error budget, realistic parameters, scoop check, number consistency) with fixes; extraction of the paper's 5 strongest points and their placement in the title, abstract, conclusion and body; a parametric-figure inventory and new figures (streamlines with 4+ panels, error analysis, regime map, asymptotic-vs-exact overlays, comparison with published data); a reference audit; and moving non-essential mathematics to appendices. Use when the user asks for a second draft or a referee-level revision.
+description: Second revision of a LaTeX paper in papers/ after the 1st draft. A severe referee review of the method and physical findings (independent verification, convergence and error budget, realistic parameters, scoop check, number consistency) with fixes; extraction of the paper's 5 strongest points and their placement in the title, abstract, conclusion and body; a parametric-figure inventory and new figures (streamlines with 4+ panels, error analysis, regime map, asymptotic-vs-exact overlays, comparison with published data); a reference audit; a self-overlap (text-recycling) check against the author's earlier papers; and moving non-essential mathematics to appendices. Use when the user asks for a second draft or a referee-level revision.
 ---
 
 # 2nd draft paper
@@ -34,7 +34,9 @@ at the end.
 
 ## Stage 0 — Set up
 `rp.py status <slug>`; read `notes/novelty_report.md`, `notes/key_findings.md`, `notes/figure_review.md` and
-`notes/draft1_report.md` if present; `rp.py snapshot <slug>`.
+`notes/draft1_report.md` if present; `rp.py snapshot <slug>`. Ask the author once for their earlier papers and
+theses on related topics (PDF, .tex, .docx or .txt) to place in `papers/<slug>/inputs/prior/` for the self-overlap
+check (Stage 6b); the other projects in `papers/` are compared automatically. If they have none, continue.
 
 **Reproducibility first:** run `python3 scripts/rp.py build <slug>` before any change. If the paper has no
 `tests/`, `pipeline.txt` or recorded numbers yet, create them now (`docs/paper-standards.md` §7): tests for every
@@ -170,12 +172,35 @@ cases) moves to an appendix, written there in full with every step, and the body
 result and its meaning with a pointer to the appendix. Check that the appendices are ordered as the body refers to
 them and that each opens with a sentence saying what it establishes.
 
+## Stage 6b — Self-overlap (text recycling) → `notes/overlap_report.md`
+Journals screen submissions against the authors' own published work; reused wording, even one's own, is flagged as
+text recycling.
+1. Run `python3 scripts/rp.py overlap <slug>` (add `--prior <file or folder>` for papers stored elsewhere). It compares
+   the manuscript's prose (equations, citations, labels, preamble and author block removed) with every other project
+   in `papers/` and every file in `inputs/prior/`, and lists each verbatim run of 12 or more words with its location
+   in both texts, plus the share of the manuscript found in each source.
+2. For every run, decide:
+   - **Introduction, abstract, results, discussion, conclusion:** rewrite it in new words, restructuring the sentence
+     around this paper's argument (not a synonym swap); if the idea itself comes from the earlier paper, cite it as
+     you would any other work ("as shown in our earlier analysis of … [n]").
+   - **Methods and formulation** (a model, boundary conditions or a numerical scheme shared with an earlier paper):
+     short standard descriptions may stay close when the earlier paper is cited at that point; long passages are
+     shortened to the essentials with the citation, or rewritten.
+   - **Standard terminology or fixed phrases** (names of methods, conditions, definitions of groups): keep, and note
+     it as accepted in the report.
+3. Check figures and tables too: a figure or table reused or adapted from an earlier paper is cited in its caption
+   ("adapted from [n]"); a published figure may need the publisher's permission, so list it for the author.
+4. Re-run until no run of 12+ words remains except those accepted in step 2, and the share found in any single
+   source is below about 5%. Record every run with its decision in the report.
+
 ## Stage 7 — Verify and hand over
 1. `rp.py compile` (or `check`), `rp.py layout`, `rp.py lint` (all "House style" lists empty or justified),
-   `rp.py symbols` (every symbol defined at first appearance), `rp.py diff`.
+   `rp.py symbols` (every symbol defined at first appearance), `rp.py overlap` (no unaccepted verbatim runs),
+   `rp.py diff`.
 2. Re-check number consistency after all changes.
 3. Write `notes/draft2_report.md`: the referee verdict before and after, every issue with its response, the 5
    strongest points and where each now appears, the old and new title, the keywords, the changes of behaviour with
    their locations and explanations, figures added/merged/removed, reference
-   changes, mathematics moved to appendices, and everything the authors should still check.
+   changes, mathematics moved to appendices, the self-overlap result (sources compared, runs rewritten, cited or
+   accepted, reused figures needing permission), and everything the authors should still check.
 4. Commit and push. Tell the author what to open first: `notes/draft2_report.md`, then the PDF.

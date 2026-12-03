@@ -11,7 +11,7 @@ The four skills (`/research-paper`, `/1st-draft-paper`, `/2nd-draft-paper`, `/pa
 | `.claude/skills/` (the 4 skills) | The slash commands |
 | `.claude/settings.json` (merged) | The approval locks (hooks). Settings the repository already has are kept |
 | `scripts/rp.py`, `scripts/rp_hook.py`, `scripts/install_toolkit.py` | Literature search, verified references, checks, the hook script |
-| `rp_agent/` (7 small Python files) | Used by `rp.py`; standard library only, nothing to `pip install` |
+| `rp_agent/` (8 small Python files) | Used by `rp.py`; standard library only, nothing to `pip install` |
 | `docs/paper-standards.md` | House style, maths, figure and layout rules |
 | `CLAUDE.md` (merged) | A marked toolkit section is added; the rest of the file is untouched |
 | `.gitignore` (merged) | LaTeX build files and scratch output |
