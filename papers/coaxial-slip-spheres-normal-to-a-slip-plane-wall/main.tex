@@ -16,6 +16,21 @@
 \usepackage{subcaption}
 \usepackage{placeins}
 \usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink]{cleveref}
+\crefname{equation}{Eq.}{Eqs.}
+\Crefname{equation}{Eq.}{Eqs.}
+\creflabelformat{equation}{(#2#1#3)}
+\crefrangelabelformat{equation}{(#3#1#4)--(#5#2#6)}
+\crefname{figure}{Fig.}{Figs.}
+\Crefname{figure}{Fig.}{Figs.}
+\crefname{table}{Table}{Tables}
+\Crefname{table}{Table}{Tables}
+\crefname{section}{Sec.}{Secs.}
+\Crefname{section}{Sec.}{Secs.}
+\crefname{subsection}{Sec.}{Secs.}
+\Crefname{subsection}{Sec.}{Secs.}
+\crefname{appendix}{Appendix}{Appendices}
+\Crefname{appendix}{Appendix}{Appendices}
 \captionsetup[figure]{labelfont=bf, labelformat=simple, labelsep=period, justification=justified, singlelinecheck=false}
 \captionsetup[table]{labelfont=bf, labelsep=period, justification=justified, singlelinecheck=false}
 \renewcommand{\figurename}{Fig}
@@ -23,12 +38,15 @@
 \setlength{\emergencystretch}{2em}
 
 \newcommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}
+\newif\ifshowfindings \showfindingstrue   % \showfindingsfalse for submission: findings print in black
+\newcommand{\finding}[1]{\ifshowfindings\textcolor{blue}{#1}\else#1\fi}
 \newcommand{\figplaceholder}[1]{\fbox{\parbox[c][0.28\textwidth][c]{0.9\linewidth}{\centering\small #1}}}
 
 % notation
 \newcommand{\dd}{\mathrm{d}}
 \newcommand{\Fz}[1]{F_{#1}^{(0)}}
 \newcommand{\img}{\mathrm{img}}
+\newcommand{\e}{\mathrm{e}}
 
 % ---------------------------------------------------------------------------------------------
 % Candidate titles (notes/title_options.md); the chosen one (2, the co-author's title) is active.
@@ -69,7 +87,7 @@ M. El Sayed$^{2}$, A. S. Aamer$^{1}$, Baraa A. Ahmed$^{2}$, Samar A. Mahrous$^{2
 \input{sections/introduction}
 \input{sections/formulation}
 \input{sections/solution}
-\input{sections/two_particle}
+\input{sections/asymptotics}
 \input{sections/validation}
 \input{sections/results}
 \input{sections/conclusion}

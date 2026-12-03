@@ -1,5 +1,5 @@
 % Conclusion: guide points from Sec. 8 of the co-author manuscript (the authors write the prose).
-\section{Concluding remarks}\label{sec:conclusions}
+\section{Conclusions}\label{sec:conclusions}
 
 \begin{itemize}
   \item Summary of the method: semi-analytical solution for a chain of coaxial slip spheres translating along their line
@@ -11,7 +11,7 @@
         contact, both derived here.
   \item Answer 1, wall screening: the coupling coefficient $-H_{12}$ fell by 23\% for identical spheres and by 35\% for
         $a_2/a_1=2$ between the unbounded fluid and $a_1/z_0=0.9$; near the wall the drag on the nearer sphere became
-        almost independent of the spacing, the size and the slip of its neighbour.
+        almost independent of the spacing and the size of its neighbour.
   \item Answer 2, near-contact resistance set by which surfaces slip: $1/\delta$ when sphere and wall are both no-slip,
         $1/(4\delta)$ when exactly one slips, logarithmic when both slip; slip acts once the slip length is comparable
         with the gap. In the logarithmic regime the Reynolds equation with slip underestimates the growth by up to a
@@ -19,17 +19,19 @@
         $(a_1/6)(1/\ell_s+1/\ell_w)+\tfrac13$ agreed with the collocation solution to within 2\% and with the
         bubble-pair results of Lai and Keh.
   \item Answer 3, the farther sphere carries most of the sensitivity: its drag passed through a maximum with spacing
-        only when it was not larger than the nearer sphere; its sensitivity to wall slip grew with its size; slip on
+        only when it was not larger than the nearer sphere (computed at $a_1/z_0=0.5$); its sensitivity to wall slip grew with its size; slip on
         either sphere reduced the drag on its neighbour, because a slipping sphere entrains less fluid.
-  \item Correction of an earlier estimate: a second sphere moving with the same velocity lowers the drag on the sphere
+  \item Comparison with earlier results: a second sphere moving with the same velocity lowers the drag on the sphere
         next to the wall at every spacing, including the wall gap $0.01a_1$ where Elasmi et al.~\cite{elasmi2003stokes}
-        reported a maximum.
-  \item Use: tabulated $H_{ij}$ (Tables~\ref{tab:H_noslip}--\ref{tab:H_a05}) for resistance and mobility calculations,
+        reported a maximum; the difference (0.35\%) lies within the sensitivity of their results to the number of
+        Stokeslets (1.3\%).
+  \item Use: tabulated $H_{ij}$ (\crefrange{tab:H_noslip}{tab:H_a05}) for resistance and mobility calculations through
+        \cref{eq:resistance,eq:mobility},
         e.g.\ a sedimenting pair of hydrophobic particles approaching a slipping surface; closed-form point-force and
         lubrication estimates at the two ends of the range; the formulation applies unchanged to longer chains.
   \item Limitations: axisymmetric motion only; no convergence for two perfectly slipping spheres almost in contact
         ($2a/d_{12}=0.999$) with up to 300 terms.
   \item Future work: chains inclined to the wall (three-dimensional wall spectral functions); a matched combination of
-        the collocation solution with the lubrication theory of Sec.~\ref{sec:lubrication} for gaps below $10^{-3}$
+        the collocation solution with the lubrication theory of \cref{sec:lubrication} for gaps below $10^{-3}$
         radii; comparison with measured settling velocities of particle pairs near surfaces of known slip length.
 \end{itemize}

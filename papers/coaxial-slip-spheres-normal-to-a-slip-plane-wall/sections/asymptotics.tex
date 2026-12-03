@@ -1,0 +1,116 @@
+\section{Asymptotic limits: far field and near contact}\label{sec:asymptotics}
+
+The collocation solution needs an independent check where the interactions are weakest, when the spheres and the wall
+are far apart, and where they are strongest, when a gap closes. Both limits can be solved without collocation, and they
+also give closed-form estimates of the interactions that hold outside the range of the computations.
+
+\subsection{Far field: point-force theory}\label{sec:pointforce}
+
+When the spheres are far from the wall and from each other compared with their radii, each sphere acts on the fluid as
+a Stokeslet whose strength $\mathcal{F}_j=-F_j$ is the force the sphere exerts on the fluid, and it responds to the
+velocity induced at its centre by the other Stokeslets and by their wall images. By Fax\'en's law~\cite{happel1983low},
+the drag on sphere $i$ in an ambient velocity $u_i$ along the axis is $\Fz{i}(1-u_i/U_i)$ to leading order. The
+curvature of the ambient flow contributes only at relative order $(a_i/h_i)^2$, so that
+\begin{equation}
+\frac{F_i}{\Fz{i}}=1-\frac{u_i}{U_i}+O(\epsilon^2),
+\label{eq:pf_drag}
+\end{equation}
+where $u_i$ is the ambient velocity at the centre of sphere $i$ and $\epsilon$ is the largest of $a_i/h_i$ and
+$a_i/d_{12}$. A Stokeslet of strength $\mathcal{F}$ along the axis induces the axial velocity $\mathcal{F}/(4\pi\eta d)$ on the
+axis at a distance $d$. The wall reflects this flow. The reflected field can be represented by singular
+solutions placed at the mirror image of the Stokeslet below the wall (the wall image), and on the axis at height $z$
+above the wall it induces the velocity
+\begin{equation}
+u^{\img}(z;h)=-\frac{\mathcal{F}}{8\pi\eta}\left[\frac{2}{z+h}+\frac{4hz}{(z+h)^3}\right]\quad\text{(no-slip wall)},\qquad
+u^{\img}(z;h)=-\frac{\mathcal{F}}{8\pi\eta}\,\frac{2}{z+h}\quad\text{(free surface)},
+\label{eq:image}
+\end{equation}
+where $h$ is the height of the Stokeslet above the wall; the first expression follows from the image system of
+Blake~\cite{blake1971note} and the second from a mirror Stokeslet of opposite sign. Both expressions agreed with the wall
+field of \cref{eq:general_solution,eq:XY,eq:sigma} for the $n=2$ Stokeslet solution to six significant figures
+(\cref{app:pointforce}). With $\mathcal{F}_j=6\pi\eta a_jf_jU_j$ at leading order, the drag on sphere 1 becomes
+\begin{equation}
+\frac{F_1}{\Fz{1}}=1-\frac32\frac{a_2f_2}{d_{12}}\frac{U_2}{U_1}
++\frac34a_1f_1\left[\frac{2}{2h_1}+\frac{4h_1^2}{(2h_1)^3}\right]
++\frac34a_2f_2\frac{U_2}{U_1}\left[\frac{2}{h_1+h_2}+\frac{4h_1h_2}{(h_1+h_2)^3}\right]+O(\epsilon^2)
+\label{eq:pf_F1}
+\end{equation}
+for a no-slip wall, and the same expression with the brackets replaced by $2/(2h_1)$ and $2/(h_1+h_2)$ for a free
+surface; the drag on sphere 2 follows by exchanging the indices. For a single sphere, \cref{eq:pf_F1} reduces to
+$F/\Fz{}=1+\tfrac98f(a/h)$ near a no-slip wall and $1+\tfrac34f(a/h)$ near a free surface; the first coefficient is that
+of Lorentz \TODO{citation needed: Lorentz (1907)} multiplied by the Basset factor and the leading term of the exact result of Brenner~\cite{brenner1961slow}. A wall
+with finite slip length $\eta/\beta_w$ behaves as a no-slip wall at leading order, because its slip length becomes
+negligible compared with $h$ as $h\to\infty$.
+
+\begin{table}[htbp]
+\centering
+\caption{Normalized drag in the far field: collocation solution and point-force theory \cref{eq:pf_F1}. $U_1=U_2$;
+no-slip spheres and wall unless stated.}
+\label{tab:pointforce}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{lcccccc}
+\toprule
+Case & $a_1/z_0$ & $(a_1+a_2)/d_{12}$ & \multicolumn{2}{c}{$F_1/\Fz{1}$} & \multicolumn{2}{c}{$F_2/\Fz{2}$}\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+ & & & Collocation & Point force & Collocation & Point force\\
+\midrule
+No slip & 0.025 & 0.05 & 1.00905 & 1.00868 & 0.99438 & 0.99462\\
+No slip & 0.05 & 0.1 & 1.01895 & 1.01736 & 0.98831 & 0.98924\\
+No slip & 0.1 & 0.2 & 1.04213 & 1.03472 & 0.97520 & 0.97847\\
+No slip & 0.2 & 0.3 & 1.16773 & 1.12780 & 0.98811 & 0.99923\\
+$\beta a/\eta=1$ & 0.05 & 0.1 & 1.01388 & 1.01302 & 0.99138 & 0.99193\\
+$a_2/a_1=2$ & 0.05 & 0.1 & 1.01660 & 1.01660 & 1.02607 & 1.02517\\
+Free surface & 0.05 & 0.1 & 0.98876 & 0.98750 & 0.96888 & 0.96875\\
+Free surface & 0.1 & 0.2 & 0.98087 & 0.97500 & 0.93854 & 0.93750\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:pointforce} compares \cref{eq:pf_F1} with the collocation solution. The difference between the two
+decreased by a factor of 4.3--5.4 each time the distances were doubled, which is the behaviour of an $O(\epsilon^2)$
+error, and at $a_1/z_0=0.025$ and $(a_1+a_2)/d_{12}=0.05$ it was $4\times10^{-4}$. The point-force theory therefore
+describes the far field correctly, including the effects of particle slip, unequal size and a free surface, and it gives
+a closed-form estimate of the interactions when $\epsilon\lesssim0.05$.
+
+\subsection{Near contact: lubrication with slip}\label{sec:lubrication}
+
+When the gap $\delta=z_0-a_1$ between sphere 1 and the wall is small, the drag on sphere 1 is dominated by the pressure
+in the gap. In the lubrication approximation, valid for $\delta\ll a_1$ in the region $\rho\ll a_1$ that carries the
+force, the gap thickness is $\chi(\rho)=\delta+\rho^2/(2a_1)$, and Poiseuille flow between two surfaces with slip lengths $\ell_s=\eta/\beta_1$ and
+$\ell_w=\eta/\beta_w$ carries the flux (\cref{eq:app_lub_profile} in \cref{app:lubrication})
+\begin{equation}
+q=-\frac{\chi^3}{12\eta}\frac{\dd p}{\dd\rho}\,g(\chi),\qquad
+g(\chi)=\frac{\chi^2+4\chi(\ell_s+\ell_w)+12\ell_s\ell_w}{\chi(\chi+\ell_s+\ell_w)}.
+\label{eq:lub_flux}
+\end{equation}
+where $q$ is the radial volume flux per unit circumference and $p$ the pressure. Conservation of mass, $q=\rho U_1/2$, gives the pressure, and its integral over the gap gives
+\begin{equation}
+\frac{F_1}{6\pi\eta a_1U_1}=\frac{a_1}{\delta}f^{*},\qquad
+f^{*}=2\delta\int_\delta^\infty\frac{\chi-\delta}{\chi^3g(\chi)}\,\dd\chi,
+\label{eq:lub_reynolds}
+\end{equation}
+in which $f^{*}$ is the slip correction factor. For two no-slip surfaces $g=1$, $f^{*}=1$ and \cref{eq:lub_reynolds} is the leading term of the result of Cox and
+Brenner~\cite{cox1967slow}. When exactly one surface slips, $g\to4$ as $\chi/\ell\to0$, $\ell$ being the nonzero slip length, and $f^{*}\to\tfrac14$, so that the
+drag still diverges as $1/\delta$ but with a quarter of the no-slip coefficient; the free surface ($\ell_w\to\infty$)
+gives $f^{*}=\tfrac14$ at every gap. When both surfaces slip, $g\approx12\ell_s\ell_w/[\chi(\ell_s+\ell_w)]$ for
+$\chi\ll\ell_s,\ell_w$, the integrand of $f^{*}$ decays as $1/\chi^2$ rather than $1/\chi^3$, and the drag grows only
+logarithmically, as $\ln(\ell/\delta)$. The same flux factor appears in the analysis of thin films between hydrophobic
+surfaces by Vinogradova~\cite{vinogradova1995drainage}.
+
+The Reynolds equation, however, retains only the shear stresses in the gap. When both surfaces slip and
+$\delta\ll\ell_s,\ell_w$, the velocity is nearly uniform across the gap, and the in-plane extensional stresses of this
+plug flow become comparable with the slip friction; their ratio is of order $\ell/a_1$, which is not small when the slip
+lengths are comparable with the radius. Including them in the depth-integrated radial momentum balance
+\cref{eq:app_lub_momentum} gives
+\begin{equation}
+\frac{F_1}{6\pi\eta a_1U_1}=\left[\frac{a_1}{6}\left(\frac{1}{\ell_s}+\frac{1}{\ell_w}\right)+\frac13\right]
+\ln\frac{a_1}{\delta}+O(1)\qquad(\delta\ll\ell_s,\ell_w),
+\label{eq:lub_extensional}
+\end{equation}
+in which the first term is the logarithmic limit of \cref{eq:lub_reynolds} and the second is the extensional
+contribution. The second term dominates when both slip lengths exceed the radius, and it is the only term for a
+perfectly slipping sphere approaching a free surface. The three regimes, $1/\delta$, $1/(4\delta)$ and $\ln(1/\delta)$,
+and the coefficient in \cref{eq:lub_extensional} are compared with the collocation solution in \cref{sec:res_contact}. The two
+limits together bracket the computations: the point-force theory holds when every gap exceeds about twenty radii, the
+lubrication theory when the wall gap is below about a hundredth of a radius, and the collocation solution covers both
+and the range in between.

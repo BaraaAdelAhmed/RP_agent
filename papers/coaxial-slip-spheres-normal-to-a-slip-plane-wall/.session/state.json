@@ -14,7 +14,12 @@
       "gate": "structure",
       "quote": "Approve both; title: PDF title (Recommended)",
       "verified_by_hook": false
+    },
+    {
+      "gate": "draftplan",
+      "quote": "Approve the plan; gap symbol: \u03c7(r) (Recommended)",
+      "verified_by_hook": false
     }
   ],
-  "draft1_status": "audit"
+  "draft1_status": "done"
 }

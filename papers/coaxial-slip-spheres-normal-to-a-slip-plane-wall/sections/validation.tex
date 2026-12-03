@@ -1,14 +1,14 @@
-\section{Limiting cases and validation}\label{sec:validation}
+\section{Convergence and validation}\label{sec:validation}
 
 A collocation solution is only as good as its convergence and its agreement with independent results. Before the
 wall-bounded pair is interpreted, the solution is therefore tested where the answer is known: a single sphere near a
 no-slip wall or a free surface, spheres in an unbounded fluid, the far-field and near-contact theories of
-Sec.~\ref{sec:two_particle}, and the boundary-integral results of Elasmi et al.~\cite{elasmi2003stokes} for no-slip
+\cref{sec:asymptotics}, and the boundary-integral results of Elasmi et al.~\cite{elasmi2003stokes} for no-slip
 spheres near a no-slip wall.
 
 \subsection{Convergence and the single particle near a plane wall}\label{sec:val_single}
 
-Table~\ref{tab:convergence} shows the convergence of the drag with $M$ for four configurations. In cases C1, C2 and C4
+\Cref{tab:convergence} shows the convergence of the drag with $M$ for four configurations. In cases C1, C2 and C4 (configurations defined in the caption)
 the forces were fixed to six or seven significant figures by $M=20$--30. Case C3, with a wall gap of $0.053a_1$ and an
 interparticle gap of $0.105a_1$, needed $M=60$ for seven figures, and the slip case C4 converged as fast as the no-slip
 case C2.
@@ -39,7 +39,7 @@ $M$ & C1 & C2 & C3 & C4 & C1 & C2 & C3 & C4\\
 \end{table}
 
 Removing the second sphere ($d_{12}\to\infty$) leaves a single sphere translating normal to the wall.
-Table~\ref{tab:brenner} compares the drag on a single no-slip sphere near a no-slip wall with the exact solution of
+\Cref{tab:brenner} compares the drag on a single no-slip sphere near a no-slip wall with the exact solution of
 Brenner~\cite{brenner1961slow}, evaluated from its series, with the boundary-integral values of Elasmi et
 al.~\cite{elasmi2003stokes} and with the lubrication result of Cox and Brenner~\cite{cox1967slow},
 $F/\Fz{}=a/\delta+\tfrac15\ln(a/\delta)+0.971$. The present values agree with the exact solution to all digits shown,
@@ -69,7 +69,7 @@ $z_0/a_1$ & Exact~\cite{brenner1961slow} & Lubrication~\cite{cox1967slow} & Elas
 
 \subsection{Two particles in an unbounded fluid and near a free surface}\label{sec:val_unbounded}
 
-Removing the wall ($a_1/z_0\to0$) leaves two coaxial slip spheres in an unbounded fluid. Table~\ref{tab:laikeh} compares
+Removing the wall ($a_1/z_0\to0$) leaves two coaxial slip spheres in an unbounded fluid. \Cref{tab:laikeh} compares
 the correction coefficients for two identical slip spheres with table~1 of Lai and Keh~\cite{lai2026slow}. The two sets
 differ by at most $1\times10^{-5}$ for $2a/d_{12}\le0.9$, by at most $7\times10^{-4}$ for $2a/d_{12}=0.99$ and by at most
 $7\times10^{-5}$ in relative terms for $2a/d_{12}=0.999$ and $\beta a/\eta\ge1$. For perfectly slipping spheres at
@@ -116,9 +116,9 @@ $\infty$ & 0.5 & 1.16947 & 1.16947 & 0.42721 & 0.42721\\
 
 A sphere translating normal to a free surface ($\beta_w=0$) is equivalent to a pair of identical spheres a distance
 $2z_0$ apart translating with equal and opposite velocities, whose normalized drag is $H_{11}-H_{12}$ of the
-pair~\cite{lai2026slow}. Table~\ref{tab:freesurface} shows that the free-surface results reproduce these values with
+pair~\cite{lai2026slow}. \Cref{tab:freesurface} shows that the free-surface results reproduce these values with
 relative differences below $1.5\times10^{-5}$ for no-slip, partially slipping and perfectly slipping spheres. This test
-checks the wall slip condition, because the free surface is reached only through $\sigma=0$ in \eqref{eq:sigma}.
+checks the wall slip condition, because the free surface is reached only through $\sigma=0$ in \cref{eq:sigma}.
 
 \begin{table}[htbp]
 \centering
@@ -153,13 +153,13 @@ $\infty$ & 0.2 & 1.17560 & 1.17560\\
 \subsection{Comparison with Elasmi et al.\ and internal checks}\label{sec:val_elasmi}
 
 For finite wall slip no published benchmark exists, and three internal checks were used. First, the reciprocal relation
-\eqref{eq:reciprocal} held to $10^{-11}$ for unequal slip spheres near walls with $\beta_wa_1/\eta$ between 0.1 and 2.
+\cref{eq:reciprocal} held to $10^{-11}$ for unequal slip spheres near walls with $\beta_wa_1/\eta$ between 0.1 and 2.
 Second, the boundary conditions were evaluated at 997 points on each sphere between the collocation points and at 121
 points on the wall, for four configurations that included unequal radii, unequal slip, slip walls and a free surface;
 with $M=50$, the largest residual was $7\times10^{-8}U_i$ on the spheres and $5\times10^{-14}U_1$ on the wall. These
-residuals test the wall spectral functions, the rotation \eqref{eq:rotation} and the stress expressions of
-Appendix~\ref{app:fields} together. Third, the solution approached the point-force and lubrication limits of
-Secs.~\ref{sec:pointforce} and~\ref{sec:lubrication} (Tables~\ref{tab:pointforce} and~\ref{tab:nearcontact}).
+residuals test the wall spectral functions, the rotation \cref{eq:rotation} and the stress expressions of
+\cref{app:fields} together. Third, the solution approached the point-force and lubrication limits of
+\cref{sec:pointforce,sec:lubrication} (\cref{tab:pointforce,tab:nearcontact}).
 
 The comparison with Elasmi et al.~\cite{elasmi2003stokes} needs care, because their results depend on the number of
 Stokeslets placed near the gaps: at $z_0/a_1=1.1276$ their single-sphere drag changed from 9.134 to 9.251 between $M=9$
@@ -167,7 +167,7 @@ and $M=13$ (their table~1). For three equal no-slip spheres with $z_0=101a$ and 
 drags were 0.660, 0.451 and 0.659, against their 0.660, 0.445 and 0.659. For two equal spheres at the same wall distance,
 the present values exceeded the unbounded two-sphere values of Stimson and Jeffery~\cite{stimson1926motion} by
 1.5--2.0\%, the order of the wall correction, $O(a/z_0)\approx1\%$, that Elasmi et al.\ expected at this distance.
-Table~\ref{tab:validation_summary} collects the outcome of all the checks.
+\Cref{tab:validation_summary} collects the outcome of all the checks.
 
 \begin{table}[htbp]
 \centering
@@ -178,13 +178,13 @@ Table~\ref{tab:validation_summary} collects the outcome of all the checks.
 \toprule
 Limit imposed & Reference solution & Quantity compared & Outcome\\
 \midrule
-$d_{12}\to\infty$, no slip & Brenner~\cite{brenner1961slow}; Cox and Brenner~\cite{cox1967slow} & Single-sphere drag & All digits shown, $0.002\le\delta/a\le9$ (Table~\ref{tab:brenner})\\
-$a_1/z_0\to0$ & Lai and Keh~\cite{lai2026slow} & $H_{ij}$, two and three spheres & $\le10^{-5}$ for $2a/d_{12}\le0.9$ (Table~\ref{tab:laikeh})\\
-$\beta_w=0$, $d_{12}\to\infty$ & Lai and Keh~\cite{lai2026slow}, $H_{11}-H_{12}$ & Single-sphere drag & Relative difference $<1.5\times10^{-5}$ (Table~\ref{tab:freesurface})\\
-$\epsilon\to0$ & Point-force theory \eqref{eq:pf_F1} & $F_i/\Fz{i}$ & $O(\epsilon^2)$ difference (Table~\ref{tab:pointforce})\\
-$\delta\to0$ & Lubrication \eqref{eq:lub_reynolds}, \eqref{eq:lub_extensional} & Near-contact coefficient & Within 1.4\% and 2\% (Table~\ref{tab:nearcontact})\\
+$d_{12}\to\infty$, no slip & Brenner~\cite{brenner1961slow}; Cox and Brenner~\cite{cox1967slow} & Single-sphere drag & All digits shown, $0.002\le\delta/a\le9$ (\cref{tab:brenner})\\
+$a_1/z_0\to0$ & Lai and Keh~\cite{lai2026slow} & $H_{ij}$, two and three spheres & $\le10^{-5}$ for $2a/d_{12}\le0.9$ (\cref{tab:laikeh})\\
+$\beta_w=0$, $d_{12}\to\infty$ & Lai and Keh~\cite{lai2026slow}, $H_{11}-H_{12}$ & Single-sphere drag & Relative difference $<1.5\times10^{-5}$ (\cref{tab:freesurface})\\
+$\epsilon\to0$ & Point-force theory \cref{eq:pf_F1} & $F_i/\Fz{i}$ & $O(\epsilon^2)$ difference (\cref{tab:pointforce})\\
+$\delta\to0$ & Lubrication \cref{eq:lub_reynolds}, \cref{eq:lub_extensional} & Near-contact coefficient & Within 1.4\% and 2\% (\cref{tab:nearcontact})\\
 No slip, finite $z_0$, $d_{12}$ & Elasmi et al.~\cite{elasmi2003stokes} & Drag on each sphere & Within their Stokeslet-number sensitivity\\
-Finite $\beta_w$ & Reciprocity \eqref{eq:reciprocal}; residuals & $H_{12}a_2f_2-H_{21}a_1f_1$; BC residuals & $10^{-11}$; $7\times10^{-8}U_i$\\
+Finite $\beta_w$ & Reciprocity \cref{eq:reciprocal}; residuals & $H_{12}a_2f_2-H_{21}a_1f_1$; BC residuals & $10^{-11}$; $7\times10^{-8}U_i$\\
 \bottomrule
 \end{tabularx}
 \end{table}

@@ -1,15 +1,16 @@
-\section{Mathematical formulation}\label{sec:formulation}
+\section{Problem formulation}\label{sec:formulation}
 
 When several spheres move toward a wall along a common normal, the force on each one depends on every other surface in
 the flow: the neighbouring spheres, which push fluid ahead of them or drag it along, and the wall, which blocks the
 displaced fluid and reflects the disturbance back. If the fluid slips on these surfaces, the strength of each of these
-interactions changes. The formulation below therefore keeps the number of spheres, their sizes, spacings and velocities,
-the slip of each sphere and the slip of the wall as independent parameters.
+interactions changes. To separate these effects, the number of spheres, their sizes, spacings and velocities, the slip of each sphere
+and the slip of the wall are kept as independent parameters, and the question becomes how the force on each sphere
+depends on them.
 
 \subsection{Geometry and coordinate systems}\label{sec:geometry}
 
 We consider $N$ spheres of radii $a_i$ ($i=1,\ldots,N$) whose centres $O_1,O_2,\ldots,O_N$ lie on the $z$ axis, normal
-to an infinite plane wall (Fig.~\ref{fig:geometry}). The centre of sphere 1, the sphere nearest to the wall, is the
+to an infinite plane wall (\cref{fig:geometry}). The centre of sphere 1, the sphere nearest to the wall, is the
 origin, and the wall is the plane $z=-z_0$. The centre of sphere $j$ is at $z=c_j$, with $c_1=0$ and
 $c_{j+1}=c_j+d_{j,j+1}$, where $d_{ij}$ is the centre-to-centre distance of spheres $i$ and $j$; in particular $d_{12}$
 is the separation of the first two spheres and $d_{2j}$ that of sphere 2 and a general upper sphere $j$. The height of
@@ -121,40 +122,50 @@ $(\rho,z)$ centred at $O_1$.}
 
 \subsection{Governing equations and boundary conditions}\label{sec:governing}
 
-At low Reynolds number the motion is quasi-steady, and the velocity $\bm{v}$ and pressure $p$ of the fluid satisfy the
-Stokes and continuity equations
+The particles are small and slow, so that the particle Reynolds number $Re=\rho_fU_ca_1/\eta$, formed with the fluid
+density $\rho_f$ and a characteristic particle velocity $U_c$, is small. For a particle of radius $a_1=10\,\mu$m moving
+at $U_c=10\,\mu$m/s in water ($\rho_f=10^3$\,kg/m$^3$, $\eta=10^{-3}$\,Pa\,s), $Re=10^{-4}$, and $Re=10^{-2}$ when both
+values are ten times larger; in air ($\rho_f\approx1.2$\,kg/m$^3$, $\eta\approx1.8\times10^{-5}$\,Pa\,s) the first case
+gives $Re\approx7\times10^{-6}$. For colloidal suspensions, microfluidic devices and aerosols the inertia of the fluid is
+therefore negligible, and because the configuration changes on the time scale $a_1/U_c$, much longer than the viscous
+time $\rho_fa_1^2/\eta$, the flow is quasi-steady. The fluid velocity $\bm{v}$ and pressure $p$ then satisfy the Stokes
+and continuity equations
 \begin{equation}
-\eta\nabla^2\bm{v}=\nabla p,\qquad \nabla\cdot\bm{v}=0.
+\eta\nabla^2\bm{v}=\nabla p,\qquad \nabla\cdot\bm{v}=0,
 \label{eq:stokes}
 \end{equation}
-For axisymmetric flow, continuity is satisfied identically by the Stokes stream function $\psi(\rho,z)$, defined so that
-the cylindrical velocity components $v_\rho$ and $v_z$ are
+where $\nabla$ is the gradient operator. For axisymmetric flow, continuity is satisfied identically by the Stokes
+stream function $\psi(\rho,z)$, defined so that the cylindrical velocity components $v_\rho$ and $v_z$ are
 \begin{equation}
 v_\rho=\frac{1}{\rho}\frac{\partial\psi}{\partial z},\qquad
 v_z=-\frac{1}{\rho}\frac{\partial\psi}{\partial\rho},
 \label{eq:stream_cyl}
 \end{equation}
-and, in the spherical coordinates of sphere $i$,
+and, in the spherical coordinates of sphere $i$, the radial and polar components are
 $v_{r}=-(r_i^2\sin\theta_i)^{-1}\partial\psi/\partial\theta_i$ and
-$v_{\theta}=(r_i\sin\theta_i)^{-1}\partial\psi/\partial r_i$. Taking the curl of \eqref{eq:stokes} eliminates the
-pressure and gives the fourth-order equation
+$v_{\theta}=(r_i\sin\theta_i)^{-1}\partial\psi/\partial r_i$. Taking the curl of \cref{eq:stokes} eliminates the pressure
+and leaves the fourth-order equation
 \begin{equation}
 E^2(E^2\psi)=0,\qquad
 E^2=\frac{\partial^2}{\partial\rho^2}-\frac{1}{\rho}\frac{\partial}{\partial\rho}+\frac{\partial^2}{\partial z^2},
 \label{eq:biharmonic}
 \end{equation}
-where $E^2$ is the axisymmetric Stokes operator. The stress is $\bm{\tau}=-p\bm{I}+2\eta\bm{e}$, with $\bm{I}$ the
-identity and $\bm{e}=\frac12[\nabla\bm{v}+(\nabla\bm{v})^{T}]$ the rate-of-strain tensor.
+in which $E^2$ is the axisymmetric Stokes operator. The stress is $\bm{\tau}=-p\bm{I}+2\eta\bm{e}$, where $\bm{I}$ is the
+identity tensor and $\bm{e}=\frac12[\nabla\bm{v}+(\nabla\bm{v})^{T}]$ the rate-of-strain tensor, the superscript $T$
+denoting the transpose.
 
-On each particle surface the normal velocity of the fluid equals that of the particle, and the tangential slip velocity
-is proportional to the shear stress~\cite{lai2026slow,chen2025slow}:
+On each particle surface the fluid cannot penetrate the particle, and it slides along the surface with a velocity
+proportional to the local shear stress, the Navier slip condition used by Lai and Keh~\cite{lai2026slow} and by Chen and
+Keh~\cite{chen2025slow}:
 \begin{equation}
 r_i=a_i:\qquad v_{r_i}=U_i\cos\theta_i,\qquad
 v_{\theta_i}=-U_i\sin\theta_i+\frac{1}{\beta_i}\tau_{r_i\theta_i},\qquad
-\tau_{r\theta}=\eta\left[r\frac{\partial}{\partial r}\left(\frac{v_\theta}{r}\right)+\frac{1}{r}\frac{\partial v_r}{\partial\theta}\right].
+\tau_{r\theta}=\eta\left[r\frac{\partial}{\partial r}\left(\frac{v_\theta}{r}\right)+\frac{1}{r}\frac{\partial v_r}{\partial\theta}\right],
 \label{eq:bc_particle}
 \end{equation}
-The wall is impermeable and the fluid slips on it in the same way,
+where $1/\beta_i$ is the slip coefficient of sphere $i$ and $\tau_{r\theta}$ the shear stress on a sphere. The wall is
+impermeable and the fluid slips on it in the same way, with the slip coefficient $1/\beta_w$ and the wall shear stress
+$\tau_{z\rho}$,
 \begin{equation}
 z=-z_0:\qquad v_z=0,\qquad v_\rho=\frac{1}{\beta_w}\tau_{z\rho},\qquad
 \tau_{z\rho}=\eta\left(\frac{\partial v_\rho}{\partial z}+\frac{\partial v_z}{\partial\rho}\right),
@@ -165,9 +176,12 @@ and the fluid is at rest far from the particles,
 v_\rho=v_z=0\qquad\text{as}\qquad(\rho^2+z^2)^{1/2}\to\infty.
 \label{eq:far_field}
 \end{equation}
-The ratio $\eta/\beta$ is the slip length: $\beta_i\to\infty$ gives a no-slip sphere and $\beta_i=0$ a perfectly slipping
-sphere, and $\beta_w\to\infty$ gives a no-slip wall and $\beta_w=0$ a free surface. The conditions
-\eqref{eq:bc_particle}--\eqref{eq:far_field} close the boundary-value problem for \eqref{eq:biharmonic}.
+The ratio $\eta/\beta$ is the slip length, the distance below the surface at which the linearly extrapolated tangential
+velocity would vanish: $\beta_i\to\infty$ gives a no-slip sphere and $\beta_i=0$ a perfectly slipping sphere (a gas
+bubble), and $\beta_w\to\infty$ gives a no-slip wall and $\beta_w=0$ a free surface. For $\beta_i,\beta_w\ge0$ the
+boundary-value problem \cref{eq:biharmonic,eq:bc_particle,eq:bc_wall,eq:far_field} has at most one solution, because
+the difference of two solutions would dissipate energy in the fluid and on the slipping surfaces at a total rate that
+the homogeneous boundary data force to vanish~\cite{happel1983low}.
 
 \subsection{Dimensionless parameters}\label{sec:parameters}
 
@@ -176,17 +190,12 @@ Without the wall and the other spheres, sphere $j$ experiences the drag derived 
 \Fz{j}=-6\pi\eta a_jU_jf_j,\qquad f_j=\frac{\beta_ja_j+2\eta}{\beta_ja_j+3\eta},
 \label{eq:basset}
 \end{equation}
-which is used to normalize the drag forces. Following Lai and Keh~\cite{lai2026slow}, the slip of each sphere is
-described by the stickiness parameter $\beta_ia_i/\eta$ and the slip of the wall by $\beta_wa_1/\eta$; both run from 0
-(perfect slip) to $\infty$ (no slip). The wall distance and the spacing are described by $a_1/z_0$ and
-$(a_1+a_2)/d_{12}$, which run from 0 (wall or particles far away) to 1 (contact), and the remaining parameters are the
-size ratio $a_2/a_1$ and the velocity ratio $U_2/U_1$. Chen and Keh~\cite{chen2025slow} scaled the wall stickiness with
-the particle--wall distance; their parameter is $\beta_wz_0/\eta=(\beta_wa_1/\eta)/(a_1/z_0)$, whereas the scaling with
-$a_1$ used here keeps the wall unchanged as the particle approaches it.
-
-The creeping-flow approximation requires a small particle Reynolds number $Re=\rho_fU_ca_1/\eta$, where $\rho_f$ is the
-fluid density and $U_c$ a characteristic particle velocity. For a particle of radius $a_1=10\,\mu$m moving at
-$U_c=10\,\mu$m/s in water ($\rho_f=10^3$\,kg/m$^3$, $\eta=10^{-3}$\,Pa\,s), $Re=10^{-4}$; with $a_1=100\,\mu$m and
-$U_c=100\,\mu$m/s, $Re=10^{-2}$. In air ($\rho_f\approx1.2$\,kg/m$^3$, $\eta\approx1.8\times10^{-5}$\,Pa\,s) the first
-case gives $Re\approx7\times10^{-6}$. For colloidal suspensions, microfluidic devices and aerosols the inertia of the
-fluid is therefore negligible.
+which lies between the Stokes drag ($f_j=1$) and the drag on a bubble ($f_j=\frac23$) and is used to normalize the drag
+forces. Following Lai and Keh~\cite{lai2026slow}, the slip of each sphere is described by the stickiness parameter
+$\beta_ia_i/\eta$, the ratio of the radius to the slip length, and the slip of the wall by $\beta_wa_1/\eta$; both run
+from 0 (perfect slip) to $\infty$ (no slip). When the two spheres are identical we write $a=a_1=a_2$ and
+$\beta=\beta_1=\beta_2$. The wall distance and the spacing are described by $a_1/z_0$ and $(a_1+a_2)/d_{12}$, which run
+from 0 (wall or particles far away) to 1 (contact), and the remaining parameters are the size ratio $a_2/a_1$ and the
+velocity ratio $U_2/U_1$. Chen and Keh~\cite{chen2025slow} scaled the wall stickiness with the particle--wall distance,
+$\beta_wz_0/\eta=(\beta_wa_1/\eta)/(a_1/z_0)$; the scaling with $a_1$ used here keeps the wall unchanged as the particle
+approaches it, so that a curve at fixed $\beta_wa_1/\eta$ describes one particle approaching one wall.
