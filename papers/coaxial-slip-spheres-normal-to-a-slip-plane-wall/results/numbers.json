@@ -6,7 +6,7 @@
   "desc": "change of the drag on sphere 1 when a third sphere is added, percent",
   "unit": "",
   "source": "code/record_numbers.py",
-  "recorded_at": 1796308922.535088
+  "recorded_at": 1796310074.8675678
  },
  "ChainOne": {
   "value": 1.7920516597802045,
@@ -15,7 +15,7 @@
   "desc": "normalized drag, 3 identical spheres, a1/z0 = 0.5, 2a/d = 0.8",
   "unit": "",
   "source": "code/record_numbers.py",
-  "recorded_at": 1796308922.5234082
+  "recorded_at": 1796310074.8636644
  },
  "ChainThree": {
   "value": 0.8358278442056577,
@@ -24,7 +24,7 @@
   "desc": "normalized drag, 3 identical spheres, a1/z0 = 0.5, 2a/d = 0.8",
   "unit": "",
   "source": "code/record_numbers.py",
-  "recorded_at": 1796308922.527555
+  "recorded_at": 1796310074.8648489
  },
  "ChainTwo": {
   "value": 0.6479718901355089,
@@ -33,7 +33,7 @@
   "desc": "normalized drag, 3 identical spheres, a1/z0 = 0.5, 2a/d = 0.8",
   "unit": "",
   "source": "code/record_numbers.py",
-  "recorded_at": 1796308922.5269616
+  "recorded_at": 1796310074.8644342
  },
  "HotwoUnb": {
   "value": 1.0497515824917445,
@@ -42,7 +42,7 @@
   "desc": "-H12 unbounded, identical, spacing 0.8",
   "unit": "",
   "source": "code/record_numbers.py",
-  "recorded_at": 1796308902.3143592
+  "recorded_at": 1796310071.9088407
  },
  "HotwoWall": {
   "value": 0.8110821025783511,
@@ -51,7 +51,7 @@
   "desc": "-H12 at a1/z0 = 0.9",
   "unit": "",
   "source": "code/record_numbers.py",
-  "recorded_at": 1796308902.3310628
+  "recorded_at": 1796310071.9093914
  },
  "PairOne": {
   "value": 1.8006978761525974,
@@ -60,7 +60,7 @@
   "desc": "normalized drag, 2 identical spheres, a1/z0 = 0.5, 2a/d = 0.8",
   "unit": "",
   "source": "code/record_numbers.py",
-  "recorded_at": 1796308909.8274677
+  "recorded_at": 1796310072.9068847
  },
  "PairTwo": {
   "value": 0.9725641306703132,
@@ -69,7 +69,7 @@
   "desc": "normalized drag, 2 identical spheres, a1/z0 = 0.5, 2a/d = 0.8",
   "unit": "",
   "source": "code/record_numbers.py",
-  "recorded_at": 1796308909.829132
+  "recorded_at": 1796310072.9077053
  },
  "PointForceErr": {
   "value": 0.0003709303109313833,
@@ -87,7 +87,7 @@
   "desc": "screening, a2/a1 = 2, percent",
   "unit": "",
   "source": "code/record_numbers.py",
-  "recorded_at": 1796308902.3469355
+  "recorded_at": 1796310071.9110117
  },
  "ScreenAtwoUnb": {
   "value": 1.3117229774157004,
@@ -96,7 +96,7 @@
   "desc": "H12 a2/a1 unbounded, a2/a1 = 2",
   "unit": "",
   "source": "code/record_numbers.py",
-  "recorded_at": 1796308902.3392186
+  "recorded_at": 1796310071.9102464
  },
  "ScreenAtwoWall": {
   "value": 0.8519445260732208,
@@ -105,7 +105,7 @@
   "desc": "H12 a2/a1 at a1/z0 = 0.9",
   "unit": "",
   "source": "code/record_numbers.py",
-  "recorded_at": 1796308902.342977
+  "recorded_at": 1796310071.9106808
  },
  "ScreenEqual": {
   "value": 22.73580567955661,
@@ -114,7 +114,7 @@
   "desc": "screening of -H12, identical spheres, percent",
   "unit": "",
   "source": "code/record_numbers.py",
-  "recorded_at": 1796308902.331678
+  "recorded_at": 1796310071.9097703
  },
  "VortexAr": {
   "value": 4.631030639855426,
@@ -123,7 +123,7 @@
   "desc": "ring-vortex radius, identical spheres, no-slip wall",
   "unit": "",
   "source": "code/record_numbers.py",
-  "recorded_at": 1796308902.303812
+  "recorded_at": 1796310071.904192
  },
  "VortexAz": {
   "value": 3.22319261849671,
@@ -132,7 +132,7 @@
   "desc": "ring-vortex height",
   "unit": "",
   "source": "code/record_numbers.py",
-  "recorded_at": 1796308902.3070536
+  "recorded_at": 1796310071.9050252
  },
  "VortexCr": {
   "value": 3.226988248496804,
@@ -141,7 +141,7 @@
   "desc": "ring-vortex radius, a2/a1 = 0.5",
   "unit": "",
   "source": "code/record_numbers.py",
-  "recorded_at": 1796308902.3077283
+  "recorded_at": 1796310071.90551
  },
  "VortexCz": {
   "value": 1.4747041798095892,
@@ -150,6 +150,6 @@
   "desc": "ring-vortex height, a2/a1 = 0.5",
   "unit": "",
   "source": "code/record_numbers.py",
-  "recorded_at": 1796308902.310797
+  "recorded_at": 1796310071.9059176
  }
 }
