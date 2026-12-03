@@ -105,7 +105,35 @@ The schematic shows the physical configuration, not the mathematics:
 - Symbols identical to those in the text; minimal words; same fonts and colours as the other figures; scaled so that
   labels are legible at column width.
 
-## 6. House writing style (the author's rules — apply everywhere except the Introduction guide points)
+## 7. Reproducibility: tests, recorded numbers, one-command rebuild
+
+Every result in the paper must be regenerable from scratch by one command, and every quoted number must come from
+the computation, not from typing.
+
+- **Solver tests** (`papers/<slug>/tests/test_*.py`): plain functions named `test_*` that check the solver against
+  results it must reproduce: every classical limit the paper claims (for example the Stokes drag, the Brenner and
+  Faxén wall corrections, the unbounded oscillatory drag with its Basset term), symmetries and reciprocity, and
+  admissibility (dissipation not negative). Import the solver from `code/` and compare with
+  `from rp_agent.numbers import close` (`close(value, expected, rtol=..., what="...")`), with tolerances that
+  reflect the stated accuracy. Keep each test fast (seconds). `python3 scripts/rp.py test <slug>` runs them. Run them
+  after every change to the solver; a failing test means the code is wrong, so fix the code, never loosen the test
+  to make it pass without a stated reason.
+- **Recorded numbers:** every number the text quotes from a computation (crossover frequencies, peak values, ratios,
+  scaling exponents, errors, percentages) is recorded by the script that computes it,
+  `record("WocLow", value, fmt="{:.3f}", desc="...")` from `rp_agent.numbers` (names: letters only), and appears in
+  the LaTeX only as its macro `\valWocLow`. `python3 scripts/rp.py numbers <slug>` writes `numbers.tex` (which
+  `main.tex` must `\input` in its preamble) and reports macros used but never recorded, typed copies of recorded
+  numbers, other typed decimals in the abstract, results, conclusion and captions, and numbers older than the code
+  that produced them. Parameter values chosen by the authors (for example α_p = 10) may stay typed.
+- **Pipeline** (`papers/<slug>/pipeline.txt`): every script that produces results, numbers, tables or figures, one
+  per line, in run order (data first, figures last). Run scripts with `python3 scripts/rp.py run <slug> <script>`
+  (it runs them in their folder with the toolkit importable). Scripts read only files that earlier pipeline scripts
+  or the author's inputs produce.
+- **Rebuild:** `python3 scripts/rp.py build <slug>` runs the tests, then the pipeline, then checks that every figure
+  in the paper was regenerated, regenerates and checks the numbers, checks the figure data and the LaTeX, and writes
+  `notes/build_report.md` ending in "REPRODUCED" or "NOT CLEAN". A paper is finished only when the build reports
+  REPRODUCED.
+ (the author's rules — apply everywhere except the Introduction guide points)
 
 - **Section openings:** open each section with a strong paragraph that states the scientific question the section
   answers, why it matters at this point of the argument, and what is at stake physically. Never list or announce the

@@ -145,6 +145,11 @@ How much to write in each section:
   `figures/data/`), run `rp.py curves` and fix every VISIBILITY warning by choosing different parameter values, and
   render the figure to look at it. Produce the at least 6 parametric figures of the outline. The main schematic (§5) shows the geometry, regions,
   parameters and forcing only: no boundary or interface conditions, no equations.
+  REPRODUCIBILITY (`docs/paper-standards.md` §7): before computing results, write the solver tests
+  (`tests/test_*.py`, one per classical limit and admissibility check) and make them pass; record every number the
+  text quotes with `rp_agent.numbers.record` and write it only as its `\val...` macro (`\input{numbers}` in the
+  preamble); list the result and figure scripts in `pipeline.txt`; and finish Stage 4 with `rp.py build <slug>`
+  reporting REPRODUCED.
   **RESULTS INTEGRITY — never fabricate data.** Numbers, curves and table entries may come only from (a) Python
   scripts you actually ran (numerical evaluation of the derived expressions, Monte Carlo simulation of the formulated
   model; save each under `figures/` and run it from the project folder, installing numpy/matplotlib with pip if

@@ -36,6 +36,12 @@ at the end.
 `rp.py status <slug>`; read `notes/novelty_report.md`, `notes/key_findings.md`, `notes/figure_review.md` and
 `notes/draft1_report.md` if present; `rp.py snapshot <slug>`.
 
+**Reproducibility first:** run `python3 scripts/rp.py build <slug>` before any change. If the paper has no
+`tests/`, `pipeline.txt` or recorded numbers yet, create them now (`docs/paper-standards.md` §7): tests for every
+classical limit the paper claims, `record(...)` calls in the scripts for every number the text quotes, the text
+switched to the `\val...` macros, and a pipeline that regenerates every figure. Re-run the build after every change
+to code, numbers or figures, and finish only when it reports REPRODUCED.
+
 ## Stage 1 — Referee review → `notes/referee_report.md`
 Review as a demanding referee who wants to find what is wrong, not to confirm what is written. Write the report with,
 for each issue, the location, the evidence and a severity (**fatal**, **major**, **minor**):

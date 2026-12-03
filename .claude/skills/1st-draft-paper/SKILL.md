@@ -50,6 +50,12 @@ branch at the end of every pass.
    insist on). Keep it to what matters.
 3. `rp.py draft1-start <slug>`.
 
+**Reproducibility first:** run `python3 scripts/rp.py build <slug>` before any change. If the paper has no
+`tests/`, `pipeline.txt` or recorded numbers yet, create them now (`docs/paper-standards.md` §7): tests for every
+classical limit the paper claims, `record(...)` calls in the scripts for every number the text quotes, the text
+switched to the `\val...` macros, and a pipeline that regenerates every figure. Re-run the build after every change
+to code, numbers or figures, and finish only when it reports REPRODUCED.
+
 ## Pass 1 — Line-by-line audit (no edits) → `notes/draft_audit.md`
 Read every file in document order, line by line and word by word. Run `rp.py symbols`, `rp.py lint` and
 `rp.py check`. Then write the audit, every item with a location (`file:line`) and a severity (**critical**: wrong or

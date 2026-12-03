@@ -30,6 +30,7 @@ FILES = [
     "rp_agent/project.py",
     "rp_agent/texscan.py",
     "rp_agent/curves.py",
+    "rp_agent/numbers.py",
     "docs/paper-standards.md",
 ]
 GITIGNORE = [

@@ -73,6 +73,17 @@ All the skills follow `docs/paper-standards.md`, which covers:
 `rp.py layout` finds overflowing equations and tables from the LaTeX log (or an Overleaf `main.log`). `rp.py render`
 turns pages and figures into images so Claude can look at them.
 
+### Reproducibility (all skills)
+
+Every paper can be rebuilt from scratch with one command, and every quoted number comes from the computation
+(`docs/paper-standards.md` §7):
+- **Solver tests:** `tests/test_*.py` check the classical limits. Run them with `rp.py test <project>`.
+- **Recorded numbers:** scripts call `record("WocLow", value)`; the text uses `\valWocLow` from the generated
+  `numbers.tex`; `rp.py numbers <project>` catches typed or stale numbers.
+- **Pipeline:** `pipeline.txt` lists the scripts in run order.
+- **Rebuild:** `rp.py build <project>` runs tests → pipeline → figure check → numbers → LaTeX checks, and writes
+  `notes/build_report.md` ending in REPRODUCED or NOT CLEAN.
+
 ## Using the skills in another repository
 
 Install the toolkit into any repository with `python3 scripts/install_toolkit.py <path-to-repo>`, and re-run the
