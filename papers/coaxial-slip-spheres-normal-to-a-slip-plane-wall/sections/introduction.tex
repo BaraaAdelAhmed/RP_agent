@@ -1,0 +1,85 @@
+% Introduction: guide points only (the authors write the prose). Points taken from Sec. 1 of the co-author
+% manuscript, plus the points of the structure file (main.tex) that remain valid.
+\section{Introduction}\label{sec:intro}
+
+\subsection{Background and motivation}
+\begin{itemize}
+  \item The slow motion of small particles through a viscous fluid underlies sedimentation, flotation, coagulation,
+        filtration, suspension rheology and transport in microfluidic devices; the theory began with Stokes
+        \TODO{citation needed: Stokes (1851), Trans. Camb. Phil. Soc. 9:8--106, no database record; add by hand}.
+        Classical single-particle and pair results are collected by Happel and Brenner~\cite{happel1983low} and Kim
+        and Karrila~\cite{kim1991microhydrodynamics}; Feuillebois~\cite{feuillebois1989some} reviewed spheres near walls.
+  \item The no-slip condition is an assumption. In the Navier model the slip velocity is proportional to the local
+        shear stress, with slip coefficient $1/\beta$~\cite{happel1983low,lai2026slow}. Slip has been measured on
+        lyophobic and structured surfaces~\cite{pit2000direct,tretheway2002apparent,choi2006effective}, reviewed by
+        Neto et al.~\cite{neto2005boundary}; it is expected for aerosol particles in a rarefied
+        gas~\cite{chen1996axisymmetric,sharipov2003velocity,myong2005velocity} and on porous
+        particles~\cite{nir1976linear,chou2024axisymmetric}, and enters recent models in complex fluids and confined
+        flows~\cite{alotaibi2024hydrophobic,wang2023lattice}.
+  \item Basset~\cite{basset1888treatise}: a slip sphere of radius $a$ and velocity $U$ feels the drag
+        $-6\pi\eta aU(\beta a+2\eta)/(\beta a+3\eta)$ (Stokes' law for $\beta\to\infty$, gas bubble for $\beta=0$).
+        Because slip changes the flow around each particle, interactions of slip particles must be computed with
+        the slip included~\cite{anderson1989colloid,luo2007interception,lai2026slow}.
+  \item Typical applications: sedimenting pairs or short chains of hydrophobic or aerosol particles approaching a
+        surface that itself slips (superhydrophobic or gas--liquid boundaries, rarefied-gas deposition).
+\end{itemize}
+
+\subsection{Related work and the gap}
+\begin{itemize}
+  \item One sphere near a wall: Lorentz \TODO{citation needed: Lorentz (1907), Abh. Theor. Phys. 1:23--42} gave the
+        leading far-wall correction; Brenner~\cite{brenner1961slow} and Maude~\cite{maude1961end} the exact
+        bispherical solution for a no-slip sphere normal to a no-slip plane; Cox and Brenner~\cite{cox1967slow} the
+        lubrication form. With slip: Hocking~\cite{hocking1973effect}; Chen and Keh~\cite{chen2025slow} (one slip
+        sphere normal to one or two slip walls, Hankel transform plus collocation: drag increases monotonically
+        with wall stickiness and with $a/z_0$); Nashwan et al.~\cite{nashwan2022axisymmetric} (slip particle toward
+        an orifice).
+  \item Two or more particles in an unbounded fluid: Stimson and Jeffery~\cite{stimson1926motion}; Jeffrey and
+        Onishi~\cite{jeffrey1984calculation} (unequal spheres, twin multipoles); many-sphere formulations by
+        Beenakker et al.~\cite{beenakker1984many} and Cichocki et al.~\cite{cichocki1994friction}. Slip spheres:
+        bispherical solutions~\cite{hocking1973effect,reed1974particle,chen1995axisymmetric}, twin multipoles for
+        arbitrary orientation (Keh and Chen~\cite{keh1997low}), collocation for translating and rotating pairs
+        (Saad~\cite{saad2012motion}), interception in linear flow (Luo and Pozrikidis~\cite{luo2007interception}).
+        The interaction weakens as slip increases, strengthens as the gap narrows, and is stronger for smaller
+        particles~\cite{lai2026slow}.
+  \item Lai and Keh~\cite{lai2026slow} extended the collocation method of Gluckman et al.~\cite{gluckman1971new}
+        (used for coaxial droplets \TODO{citation needed: Chen and Keh (1992), J. Chin. Inst. Chem. Engrs 23:53--66},
+        droplet arrays~\cite{keh1992slow} and aerosol chains~\cite{chen1996axisymmetric}) to any number of slip
+        spheres: a third sphere changes the forces on the other two substantially, and long chains shield their
+        inner particles. Same family: rotation of coaxial slip spheres~\cite{tsai2023slow} and soft
+        spheres~\cite{chou2024axisymmetric}, oscillating slip pairs in a Brinkman medium~\cite{algatheem2025interaction},
+        porous pairs on the axis of a cylinder, more strongly coupled when unequal (Yao et al.~\cite{yao2018slow}).
+  \item Several particles near a wall: Wakiya \TODO{citation needed: Wakiya (1960), Res. Rep. Fac. Engng Niigata Univ.
+        9:31--40} (method of reflections, valid only at large spacings~\cite{elasmi2003stokes}); Bossis et
+        al.~\cite{bossis1991stokesian} (Stokesian dynamics); Cichocki et al.~\cite{cichocki2000friction} (multipoles
+        with wall images~\cite{cichocki1998image}, needing lubrication supplements). Elasmi et
+        al.~\cite{elasmi2003stokes}: several no-slip spheres normal to a no-slip wall by boundary integrals
+        (\TODO{citation needed: Ladyzhenskaya (1969), book, no database record}, \cite{youngren1975stokes,pozrikidis1992boundary}),
+        wall by Blake's image system~\cite{blake1971note} as in Hsu and Ganatos~\cite{hsu1989motion}, kernel
+        singularities as by Li et al.~\cite{li1988large}; the fluid between wall and nearer sphere increases its drag,
+        the second sphere decreases it; the drag on the farther sphere passes through a maximum with spacing; end
+        spheres of a chain carry more drag than middle ones; extension to non-spherical particles as for
+        drops~\cite{loewenberg1996numerical}.
+  \item Gap: these studies treat separately one slip sphere near slip walls, several slip spheres in an unbounded fluid,
+        and several no-slip spheres near a no-slip wall. Open questions: (i) does the wall weaken or strengthen the
+        coupling between the particles; (ii) how does the near-contact resistance depend on which surfaces slip;
+        (iii) how do the answers change when the particles differ in size or slip?
+\end{itemize}
+
+\subsection{Contributions and organisation}
+\begin{itemize}
+  \item A semi-analytical solution for a coaxial chain of slip spheres translating normal to a slip plane wall:
+        singular spherical solutions plus a Fourier--Bessel wall field whose two spectral functions are found in
+        closed form, the wall slip entering only through $\sigma(k)=2\beta_w/(\beta_w+2\eta k)$; collocation on the
+        particles; six-figure convergence for gaps down to $10^{-3}$ radii.
+  \item Two asymptotic theories derived here: a point-force theory for the far field (including particle slip,
+        unequal size and a free surface) and a slip-lubrication theory with extensional stresses near contact.
+  \item Wall screening of the pair interaction: $-H_{12}$ reduced by 23\% (identical spheres) and 35\%
+        ($a_2/a_1=2$) at $a_1/z_0=0.9$.
+  \item Three near-contact regimes, $1/\delta$, $1/(4\delta)$ and $\ln(1/\delta)$, and the extensional term
+        $\tfrac13\ln(a/\delta)$ that the Reynolds equation with slip omits (error up to a factor of 3).
+  \item Tabulated correction coefficients $H_{ij}$ for identical and unequal spheres, with and without slip.
+  \item Organisation: formulation (Sec.~\ref{sec:formulation}); general solution for a chain
+        (Sec.~\ref{sec:solution}); two-particle resistance relations and asymptotic limits
+        (Sec.~\ref{sec:two_particle}); validation (Sec.~\ref{sec:validation}); results for identical and unequal
+        spheres (Sec.~\ref{sec:results}); conclusions (Sec.~\ref{sec:conclusions}).
+\end{itemize}

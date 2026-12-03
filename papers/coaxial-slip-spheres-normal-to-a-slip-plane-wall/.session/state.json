@@ -1,0 +1,20 @@
+{
+  "stage": "review",
+  "novelty_approved": true,
+  "structure_approved": true,
+  "working_title": "Coaxial slip spheres translating normal to a slip plane wall: wall screening of the pair interaction and slip-controlled lubrication",
+  "novelty_verdict": "Likely novel (moderate confidence; quick scoop check)",
+  "approvals": [
+    {
+      "gate": "novelty",
+      "quote": "Approve both",
+      "verified_by_hook": false
+    },
+    {
+      "gate": "structure",
+      "quote": "Approve both; title: PDF title (Recommended)",
+      "verified_by_hook": false
+    }
+  ],
+  "draft1_status": ""
+}
