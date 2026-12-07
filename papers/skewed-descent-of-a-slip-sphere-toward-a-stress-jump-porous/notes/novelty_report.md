@@ -123,3 +123,63 @@ Adopt the 2021 paper's interface condition τ_zρ − τ′_zρ = (μσ/√K) q_
 unprimed quantities are on the fluid side. The idea doc wrote the jump with the opposite orientation, so align the sign
 with the 2021 paper so that f_n can be reused directly. Slip parameter: β* = aβ/μ, as in the 2021 paper (β* → ∞ is no
 slip).
+
+---
+
+## Addendum (2026-12-07): proposed droplet extension, with new search results
+
+### Extra searches
+| # | Query | Source | Relevant hits |
+|---|---|---|---|
+| 22 | viscous droplet moving near a porous medium interface Brinkman | OA/arXiv | none (drops *embedded in* porous media only) |
+| 23 | fluid sphere translating toward a permeable wall Stokes flow | OA/arXiv | none |
+| 24 | droplet approaching porous surface creeping flow drag | OA/arXiv | none |
+| 25 | spherical droplet parallel to a plane interface creeping motion | OA/arXiv | none relevant |
+| 26 | fluid sphere near a fluid-porous interface stress jump | OA/arXiv | **Faltas, Ashmawy et al. 2026 (Chin. J. Phys.)** |
+| 27 | liquid drop near Brinkman half-space translation | OA/arXiv | none |
+| 28 | droplet with slip interface Stokes flow near wall | OA/arXiv | interfacial-slip drops in unbounded flow only |
+| 29 | droplet motion near porous wall lubrication finite time drainage (`--year-from 2023`) | OA/arXiv | none |
+| W5 | viscous droplet / fluid sphere near Brinkman porous interface stress jump (Faltas, Sherief, Saad) | Web (extended) | only solid or porous particles |
+| W6 | "Rectilinear and rotary oscillations of a porous sphere near a Brinkman half-space" | Web | listing says **axisymmetric** oscillations |
+| 30–33 | droplet near / parallel to a wall, slip droplet | OA | Shapira & Haber 1990 (drop near a wall, used for validation) |
+
+### New closest work found
+- **Faltas, Ashmawy, Mahrous, Ragab et al. (2026), Chin. J. Phys. `\cite{faltas2026rectilinear}`.** Rectilinear and rotary
+  oscillations of a porous sphere near a Brinkman half-space with a stress jump. According to the ScienceDirect listing
+  the motions are **axisymmetric**, so this is not a parallel-mode solution. It does tighten the normal-mode
+  literature, and it must be cited.
+- **The author's own project `papers/oscillatory-soft-particle-near-brinkman-interface/`** treats parallel oscillation of
+  a core–shell sphere near a stress-jump Brinkman layer, using a dipolar (far-field) closure. That limits it to
+  ε ≥ 1, with no rotation–translation coupling and no lubrication regime. Its steady, shell-free limit gives the
+  far-field parallel drag of a slip sphere. **Cite it and state the difference clearly** (exact, near contact, coupled,
+  torque-free) to avoid self-overlap objections.
+
+### Droplet: what the search says
+No solution was found for a **viscous droplet** (or a bubble) near a fluid–porous (Brinkman, Darcy or stress-jump)
+interface, in either the normal or the parallel mode. Replacing the particle with a drop therefore makes **both** modes
+new, not just the parallel one.
+
+### Recommended form: a "slip droplet" (a viscous drop with Navier slip at its interface)
+Interior viscosity μ_i, viscosity ratio κ = μ_i/μ, interfacial slip coefficient β*. Spherical shape (small capillary
+number). One model that contains every classical particle:
+- κ → ∞: slip solid sphere (the original idea; recovers Faltas et al. 2021 for the normal mode);
+- β* → ∞ (no interfacial slip): clean Hadamard–Rybczynski drop;
+- κ → 0: spherical bubble; κ → ∞ with β* → ∞: no-slip solid.
+
+New physics: two separate mechanisms weaken the near-contact (lubrication) resistance, namely **interface mobility**
+(the drop) and **wall permeability** (the porous layer). The paper can show which one controls the approach, contact
+time and sliding/rolling of the drop, and whether their effects add. A torque-free drop "rolls" through its rigid
+internal rotation mode, so the rolling-direction question carries over. Applications become stronger: oil droplets on
+oil–water separation membranes, emulsion droplets on filter cakes and porous beds, droplets on mucus or biofilm layers.
+
+New strong point (if adopted): **the first exact resistance of a slip droplet near a stress-jump Brinkman interface, in
+both normal and parallel modes, which shows how interface mobility and wall permeability compete in controlling oblique
+deposition of drops, bubbles and particles onto porous beds.**
+
+Extra risks:
+1. Deformation: a spherical drop needs Ca ≪ δ near contact. State this limit and keep contact-time results above a
+   cut-off gap.
+2. Workload: interior Lamb coefficients in both modes. The normal mode must now be computed rather than reused. The
+   bipolar formulation for a drop (Lee & Leal type with an interior flow) is the heaviest piece.
+3. Validation adds Hadamard–Rybczynski (unbounded), Shapira & Haber (1990; drop near a rigid wall), and the
+   κ → ∞ reduction to Faltas et al. (2021).
