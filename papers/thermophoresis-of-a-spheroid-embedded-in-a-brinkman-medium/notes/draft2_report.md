@@ -2,7 +2,7 @@
 
 **No existing results were rerun** (per the author). New checks read only saved data or closed forms:
 `notes/checks/draft2_checks.py` → `draft2_checks.json`. Fig. 10 was replotted from saved data to add an overlay.
-Snapshot of the 1st draft: `versions/v1/`; word diff: `notes/draft2_word_diff_v1.txt` (from `rp.py diff`).
+Snapshot of the 1st draft: `versions/v1/`; word diff: `notes/draft1_word_diff_v1.txt` (from `rp.py diff`).
 
 ## Referee verdict
 Before: **major revision**. After: **minor revision**. Details and responses: `notes/referee_report.md`.
