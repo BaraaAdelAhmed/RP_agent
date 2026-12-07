@@ -26,7 +26,7 @@ def fig04():
 def fig05():
     """U* vs chi for several alpha (default surface parameters) and the ratio to the sphere."""
     x = np.linspace(0.6, 1.6, 201)
-    alphas = (0.0, 0.5, 2.0, 5.0, 20.0)
+    alphas = (0.0, 3.0, 10.0, 30.0)
     cols = family(x, {f"alpha={a:g}": a for a in alphas}, lambda c, al: U(c, al))
     write_csv("fig05", "a", x, cols, xname="chi")
     ratio = {k: v / U(1.0, float(k.split("=")[1])) for k, v in cols.items()}
@@ -44,7 +44,7 @@ def fig06():
 def fig07():
     """U* vs Ct* for several alpha; (a) prolate chi = 0.6, (b) oblate chi = 1.6."""
     x = np.linspace(0, 0.5, 201)
-    alphas = (0.0, 1.0, 5.0, 20.0)
+    alphas = (0.0, 3.0, 10.0, 30.0)
     for panel, chi in (("a", 0.6), ("b", 1.6)):
         cols = family(x, {f"alpha={a:g}": a for a in alphas}, lambda ct, al: U(chi, al, Ct=ct))
         write_csv("fig07", panel, x, cols, xname="Ctstar")
@@ -61,7 +61,7 @@ def fig08():
 def fig09():
     """U* vs Ch* for several alpha; (a) k* = 0.1, (b) k* = 10; oblate chi = 1.6."""
     x = np.linspace(0, 0.3, 201)
-    alphas = (0.0, 1.0, 5.0, 20.0)
+    alphas = (0.0, 3.0, 10.0, 30.0)
     for panel, kk in (("a", 0.1), ("b", 10.0)):
         cols = family(x, {f"alpha={a:g}": a for a in alphas}, lambda ch, al: U(1.6, al, k=kk, Ch=ch))
         write_csv("fig09", panel, x, cols, xname="Chstar")

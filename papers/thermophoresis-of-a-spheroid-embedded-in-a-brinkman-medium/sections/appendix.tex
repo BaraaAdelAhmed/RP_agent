@@ -100,8 +100,35 @@ The two terms have a direct interpretation: the Darcy resistance of the medium
 acts on the gas displaced by the particle and on the gas carried by its potential dipole, and the force-free
 condition balances these two volumes of gas.
 
-\section{Coefficients of the second-order solution}
+\section{Construction of the second-order systems and reference values}
 \label{app:coefficients}
 
-\TODO{insert the closed-form coefficients of the $O(\varepsilon)$ and $O(\varepsilon^2)$ temperature and
-stream-function modes from code/perturbation.py once the symbolic derivation is complete.}
+At order $j$ the unknowns are $a_n^{(j)}$, $b_n^{(j)}$ ($n=1,3,5$) for the temperature and $A_n^{(j)}$, $B_n^{(j)}$
+($n=2,4,6$) and $U^{(j)}$ for the flow. Substituting \cref{eq:Tseries} into the transferred conditions
+\cref{eq:jump,eq:flux} and collecting the coefficient of $\varepsilon^j$ gives two polynomials in $\zeta$ that must
+vanish identically; their coefficients give the linear equations of order $j$, in which the matrix is that of the
+sphere problem and the right-hand side contains the solutions of orders below $j$ multiplied by the coefficients of
+$r_0-1$, $n_r-1$ and $n_\theta$. The flow equations are formed in the same way from \cref{eq:nopen,eq:slip}, with the
+radial derivatives of $r^{1-n}$ and $S_n(r)$ at $r=1$ entering through \cref{eq:app-transfer}, the tangential
+condition divided by $\sin\theta$, and \cref{eq:forcefree2} added. The derivatives $S_n^{(m)}(1)$ are rational
+functions of $\alpha$ because $K_{n-1/2}$ is a finite sum of exponentials times powers. Each system is consistent, and
+it is solved by selecting a set of independent equations and checking that the remaining ones are satisfied. The
+procedure is implemented in exact arithmetic for the surface parameters and the coefficients of $r_0$, $n_r$ and
+$n_\theta$, with $S_n^{(m)}(1)$ either kept symbolic, which gives \cref{eq:U0,eq:U1hook}, or evaluated to $30$
+significant digits for a given $\alpha$, which gives the values of \cref{tab:coefficients}. The same values follow, to
+the eight digits shown, from central differences of the collocation velocity in $\varepsilon$.
+
+\begin{table}[h]
+  \centering
+  \caption{Reference values of the velocity coefficients of \cref{eq:Useries} from the second-order perturbation
+  solution, with $\Chs=0$.}
+  \label{tab:coefficients}
+  \small
+  \begin{tabular}{lcccc}
+    \toprule
+    Surface parameters & $\alpha$ & $\Us_0$ & $\Us_1$ & $\Us_2$ \\
+    \midrule
+    \tablebody{tables/coefficients.tex}
+    \bottomrule
+  \end{tabular}
+\end{table}

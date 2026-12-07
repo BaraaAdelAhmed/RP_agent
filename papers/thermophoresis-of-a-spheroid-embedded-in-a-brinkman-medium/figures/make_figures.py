@@ -23,7 +23,7 @@ LS = ["-", "--", "-", "-.", ":", (0, (5, 1, 1, 1, 1, 1))]
 CHI_STYLE = {"0.6": (OI[0], "-"), "0.8": (OI[6], "--"), "1": (OI[2], "-"), "1.25": (OI[1], "-."), "1.6": (OI[4], ":")}
 ALPHA_STYLE = {"0": (OI[2], "-"), "0.5": (OI[0], "--"), "1": (OI[6], (0, (5, 1, 1, 1, 1, 1))),
                "2": (OI[3], "-."), "5": (OI[1], (0, (3, 1, 1, 1))), "10": (OI[5], (0, (8, 2))),
-               "20": (OI[4], ":")}
+               "20": (OI[4], ":"), "3": (OI[3], "-."), "30": (OI[4], ":")}
 
 
 def chi_label(key):
@@ -165,8 +165,8 @@ def fig02():
     ax.legend(handles=hs, fontsize=6, frameon=False, loc="lower left", ncol=2)
     ax = axs[1]
     x, cols = read_csv("fig02", "b")
+    ax.loglog(x, cols["err1"], color=OI[0], ls="-", label=r"$O(\varepsilon)$, both shapes")
     for name, mk in (("oblate", "-"), ("prolate", "--")):
-        ax.loglog(x, cols[f"err1 {name}"], color=OI[0], ls=mk, label=rf"$O(\varepsilon)$, {name}")
         ax.loglog(x, cols[f"err2 {name}"], color=OI[4], ls=mk, label=rf"$O(\varepsilon^2)$, {name}")
     for p, y0, lab in ((2, 3e-6, "slope 2"), (3, 3e-11, "slope 3")):
         xx = np.array([0.012, 0.06])
@@ -188,9 +188,10 @@ def fig10():
         for key, y in cols.items():
             c, ls = KSET_STYLE[key]
             ax.plot(x, y, color=c, ls=ls, label=KSET_LABEL[key])
-        xm, cm = read_csv("fig10", mk)
-        for key, y in cm.items():
-            ax.plot(xm, y, "o", ms=3.5, mfc="none", mec=KSET_STYLE[key][0], mew=0.8)
+        dm = np.load(RESULTS / "fig10_markers.npz")
+        for key in ("creep only", "k=10"):
+            ax.plot(dm["alpha"], dm[f"u{1 if panel == 'a' else 2} {key}"], "o", ms=3.5, mfc="none",
+                    mec=KSET_STYLE[key][0], mew=0.8)
         ax.set_xscale("log"); ax.set_xlim(x[0], x[-1]); ax.axhline(0, color="0.7", lw=0.5, zorder=0)
         ax.set_xlabel(r"$\alpha$"); ax.set_ylabel(lab)
         panel_label(ax, f"({panel})")
@@ -233,10 +234,14 @@ def fig12():
                 c, ls = CHI_STYLE[v]
                 ax.plot(x, y, color=c, ls=ls, label=rf"$\chi={v}$")
         ax.set_xscale("log"); ax.set_xlim(x[0], x[-1]); ax.set_ylim(bottom=0)
+        from matplotlib.ticker import FixedLocator, FixedFormatter, NullFormatter
+        ax.xaxis.set_major_locator(FixedLocator([1, 2, 5, 10]))
+        ax.xaxis.set_major_formatter(FixedFormatter(["1", "2", "5", "10"]))
+        ax.xaxis.set_minor_formatter(NullFormatter())
         ax.set_xlabel(r"polar semi-axis $b$ ($\mu$m)")
         panel_label(ax, t)
     axs[0].set_ylabel(r"$|U|$ ($\mu$m s$^{-1}$)")
-    h, l = axs[0].get_legend_handles_labels()
+    h, l = axs[1].get_legend_handles_labels()
     fig.legend(h, l, loc="center right", frameon=False)
     fig.tight_layout(rect=(0, 0, 0.84, 1))
     save(fig, "fig12")

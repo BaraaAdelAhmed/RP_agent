@@ -118,3 +118,28 @@ Fig. 11 (regime map)
 - Disagreements: an apparent vertical seam at alpha ≈ 0.7 was a rendering artefact of contourf (data smooth;
   fixed with set_edgecolor("face")).
 - Verdict: physically valid.
+
+Fig. 2 (validation)
+- Shows: O(eps) error slope 2.00, O(eps²) error slope ≈ 3 (3.2 fitted over 0.01–0.05, fourth-order contamination);
+  the prolate O(eps²) error dips where it changes sign; at alpha = 10 the O(eps²) curve departs from collocation for
+  chi > 1.3.
+- Disagreements: first version used |eps| up to 0.6 (chi = 0.4, outside the collocation range) — corrected to 0.4.
+- Verdict: physically valid; both solutions confirmed to O(eps²).
+
+Fig. 10 (shape coefficients)
+- Shows: creep-only U1* = 0 at alpha → 0, minimum −0.419 at alpha ≈ 9.4, decay at large alpha, exactly the closed
+  form; perturbation markers on the finite-difference curves (difference 9e-8). Conducting particles: U1* < 0 already
+  at alpha = 0; |U1*| largest near k* = 1 (not monotone in k*), U1*/U0* grows with k* and saturates.
+- Disagreements: expectation "U1 ~ 1/alpha at large alpha" confirmed (−72/(5 alpha)).
+- Verdict: physically valid.
+
+Fig. 12 (dimensional)
+- Shows: velocities 20–270 um/s for 10 K/mm (U_c = 0.62 mm/s); decrease with b in the filter and in clear gas (slip
+  coefficients ∝ 1/b); in the 5 um filter the sphere follows the clear-gas curve at small b (alpha small), departs at
+  large b; prolate/oblate ratio grows from 2.0 to 5.7 over 0.7–10 um in the 1 um filter.
+- Disagreements: none.
+- Verdict: physically valid.
+
+Build (2026-12-07): `rp.py build` REPRODUCED. Curve sets changed for visibility: Figs. 5, 7, 9 now use
+alpha ∈ {0, 3, 10, 30}; Fig. 12(a) drops the clear-gas curve (it coincides with chi = 1). The 7 remaining
+visibility warnings are in Fig. 2(a), where perturbation and collocation curves are meant to coincide (validation).

@@ -54,11 +54,12 @@ for stronger deformation or large $\alpha$}, where \cref{fig:regime} below shows
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{fig02.pdf}
+  \includegraphics[width=\linewidth]{figures/fig02.pdf}
   \caption{Validation for $\ks=0.5$, $\Cts=\Cms=\Chs=0.1$. (a) $\Us$ against the aspect ratio for three values of
   $\alpha$: second-order (solid) and first-order (dotted) expansion, \cref{eq:Useries}, and boundary collocation
-  (circles). (b) Absolute difference between the expansion and the collocation at $\alpha=2$ for oblate (solid) and
-  prolate (dashed) particles, with reference slopes $2$ and $3$.}
+  (circles). (b) Absolute difference between the expansion and the collocation at $\alpha=2$: first order (the
+  oblate and prolate curves coincide) and second order for oblate (solid) and prolate (dashed) particles, with
+  reference slopes $2$ and $3$.}
   \label{fig:validation}
 \end{figure}
 
@@ -76,7 +77,7 @@ against $\valUHookOneTwo$ for the sphere and $\valUHookPtSixTwo$ for the prolate
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{fig03.pdf}
+  \includegraphics[width=\linewidth]{figures/fig03.pdf}
   \caption{Streamlines (lines) and speed $|\qv|/\Us$ (shading, logarithmic) in the frame of the medium for the
   insulating particle driven by creep alone ($\ks=\Cts=\Cms=\Chs=0$): (a, b) prolate $\chi=0.6$ and (c, d) oblate
   $\chi=1.6$, in a clear gas ($\alpha=0$) and at $\alpha=5$.}
@@ -100,7 +101,7 @@ matrix, with a correction that depends only on the added mass and the Brinkman r
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{fig04.pdf}
+  \includegraphics[width=\linewidth]{figures/fig04.pdf}
   \caption{(a) $\Us$ against $\alpha$ for the insulating particle driven by creep alone, for five aspect ratios.
   (b) The same velocities divided by that of the sphere, $9(1+\alpha)/(\alpha^2+9\alpha+9)$.}
   \label{fig:alpha}
@@ -110,13 +111,13 @@ For the default, conducting particle the shape matters already in a clear gas (\
 velocity falls from $\valUDefPtSixZero$ at $\chi=0.6$ to $\valUDefOneZero$ for the sphere and $\valUDefOnePtSixZero$
 at $\chi=1.6$, because a conducting particle short-circuits the tangential temperature gradient more effectively
 when its broad face is normal to the gradient. The permeability amplifies this ordering: the ratio of the prolate to
-the oblate velocity grows from $\valDefSpreadZero$ at $\alpha=0$ to $\valDefSpreadTwenty$ at $\alpha=20$
+the oblate velocity grows from $\valDefSpreadZero$ at $\alpha=0$ to $\valDefSpreadThirty$ at $\alpha=30$
 (\cref{fig:chi}(b)). The velocity is smooth through $\chi=1$, as it must be for a one-parameter family of shapes.
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{fig05.pdf}
-  \caption{(a) $\Us$ against the aspect ratio for five values of $\alpha$, default surface parameters
+  \includegraphics[width=\linewidth]{figures/fig05.pdf}
+  \caption{(a) $\Us$ against the aspect ratio for four values of $\alpha$, default surface parameters
   ($\ks=10$, $\Cts=0.1$, $\Cms=0.05$, $\Chs=0$). (b) The same velocities divided by that of the sphere at the same
   $\alpha$.}
   \label{fig:chi}
@@ -126,13 +127,17 @@ The shape coefficients of \cref{eq:Useries} summarise the coupling (\cref{fig:co
 driven by creep alone, $\Us_1$ follows \cref{eq:U1hook}: it is zero at $\alpha=0$, grows as $-\tfrac{4}{15}\alpha^2$,
 reaches its most negative value $\valUoneMin$ at $\alpha\approx\valUoneMinAlpha$ and decays as $-72/(5\alpha)$, with
 $\Us_1/\Us_0\to-8/5$. The coefficients obtained from central differences of the collocation solution and from the
-perturbation equations agree to $\valCoefDev$. For conducting particles $\Us_1$ is negative already at $\alpha=0$ and
-its magnitude grows with $\ks$. \TODO{describe $\Us_2$ and the dependence on $\ks$ after checking the final
-\cref{fig:coeffs}.}
+perturbation equations agree to $\valCoefDev$. For conducting particles $\Us_1$ is negative already at $\alpha=0$; its magnitude is
+largest for $\ks$ near one, but relative to the sphere velocity $\Us_0$, which falls with $\ks$, the coefficient grows
+with $\ks$ and saturates for $\ks\gtrsim10$. For every conductivity $|\Us_1|$ increases with $\alpha$ up to $\alpha$ of
+order $5$ to $10$ and then decreases, because the velocity itself decays in the Darcy limit. The second-order
+coefficient $\Us_2$ is positive except for a narrow range near $\alpha=1$ for nearly insulating particles, and it peaks
+where $|\Us_1|$ does: the shape effect is stronger for prolate than for oblate particles of the same $|\varepsilon|$,
+which is the asymmetry seen in \cref{fig:alpha}(b) and \cref{fig:chi}(b).
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{fig10.pdf}
+  \includegraphics[width=\linewidth]{figures/fig10.pdf}
   \caption{Shape coefficients (a) $\Us_1$ and (b) $\Us_2$ of \cref{eq:Useries} against $\alpha$, for the insulating
   particle driven by creep alone and for four conductivity ratios with $\Cts=0.1$, $\Cms=0.05$, $\Chs=0$. Lines:
   central differences of the collocation solution; circles: second-order perturbation solution.}
@@ -150,7 +155,7 @@ need the collocation solution.}
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{fig11.pdf}
+  \includegraphics[width=\linewidth]{figures/fig11.pdf}
   \caption{Shape effect $100(\Us/\Us_{\mathrm{sphere}}-1)$ (shading and labelled contours) in the
   $(\alpha,\chi)$ plane for (a) the insulating particle driven by creep alone and (b) the default parameters. Dashed:
   $1\%$ relative error of the second-order expansion.}
@@ -171,7 +176,7 @@ selectivity}.
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{fig06.pdf}
+  \includegraphics[width=\linewidth]{figures/fig06.pdf}
   \caption{$\Us$ against the conductivity ratio $\ks$ for five aspect ratios at (a) $\alpha=0.5$ and (b) $\alpha=5$;
   $\Cts=0.1$, $\Cms=0.05$, $\Chs=0$.}
   \label{fig:kstar}
@@ -190,7 +195,7 @@ the normal gradient of the gas temperature, which changes at $\ks\approx1$.
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{fig07.pdf}
+  \includegraphics[width=\linewidth]{figures/fig07.pdf}
   \caption{$\Us$ against the temperature-jump coefficient $\Cts$ for four values of $\alpha$, for (a) a prolate
   ($\chi=0.6$) and (b) an oblate ($\chi=1.6$) particle; $\ks=10$, $\Cms=0.05$, $\Chs=0$.}
   \label{fig:Ct}
@@ -198,7 +203,7 @@ the normal gradient of the gas temperature, which changes at $\ks\approx1$.
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{fig08.pdf}
+  \includegraphics[width=\linewidth]{figures/fig08.pdf}
   \caption{$\Us$ against the frictional-slip coefficient $\Cms$ for five aspect ratios at (a) $\alpha=0.5$ and
   (b) $\alpha=5$; $\ks=10$, $\Cts=0.1$, $\Chs=0$.}
   \label{fig:Cm}
@@ -206,7 +211,7 @@ the normal gradient of the gas temperature, which changes at $\ks\approx1$.
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{fig09.pdf}
+  \includegraphics[width=\linewidth]{figures/fig09.pdf}
   \caption{$\Us$ against the thermal-stress-slip coefficient $\Chs$ for four values of $\alpha$ for an oblate particle
   ($\chi=1.6$) with (a) $\ks=0.1$ and (b) $\ks=10$; $\Cts=0.1$, $\Cms=0.05$.}
   \label{fig:Ch}
@@ -215,17 +220,21 @@ the normal gradient of the gas temperature, which changes at $\ks\approx1$.
 \Cref{fig:dimensional} translates the results into dimensional velocities for air at $300$\,K in a gradient of
 $10$\,K\,mm$^{-1}$, for which the velocity scale is $U_c=\valUcMmPerS$\,mm\,s$^{-1}$. Because $\alpha$ is proportional to
 $b$ while $\Cts$ and $\Cms$ are inversely proportional to it, the velocity falls with particle size in a filter, while in a
-clear gas it depends on size only through the slip coefficients. In the denser filter ($\sqrt{K}=1\,\mu$m) a prolate
-particle with $b=10\,\mu$m moves $\valDimRatioLarge$ times faster than an oblate one of the same polar semi-axis.
-\TODO{after the final \cref{fig:dimensional}, state the size range in which shape selection is strongest and its
-relevance to thermophoretic precipitators and filter loading.}
+clear gas it depends on size only through the slip coefficients. In the denser filter ($\sqrt{K}=1\,\mu$m) the ratio of the prolate to the
+oblate velocity grows from $\valDimRatioSmall$ at $b=0.7\,\mu$m to $\valDimRatioLarge$ at $b=10\,\mu$m, and the sphere
+of $b=10\,\mu$m moves $\valDimSphereClearLarge$ times more slowly than in a clear gas. Shape selection is therefore
+strongest for the larger particles in dense media, which are also the particles for which the Brinkman screening
+length is shorter than the particle. \finding{In a thermophoretic precipitator with a fibrous or porous collector, or
+in a filter loaded under a temperature gradient, elongated particles aligned with the gradient would be deposited
+preferentially, at velocities several times those of flattened particles of the same size.}
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{fig12.pdf}
+  \includegraphics[width=\linewidth]{figures/fig12.pdf}
   \caption{Dimensional thermophoretic velocity against the polar semi-axis $b$ for aerosol spheroids in air at
   $300$\,K ($\ell=0.068\,\mu$m, $C_s=1.17$, $C_t=2.18$, $C_m=1.14$, $\ks=10$) in a gradient of $10$\,K\,mm$^{-1}$, in a
-  filter with (a) $\sqrt{K}=5\,\mu$m and (b) $\sqrt{K}=1\,\mu$m, $\mut=\mu$; dotted: sphere in a clear gas.}
+  filter with (a) $\sqrt{K}=5\,\mu$m and (b) $\sqrt{K}=1\,\mu$m, $\mut=\mu$; dotted in (b): sphere in a clear gas,
+  which in (a) lies on the curve $\chi=1$.}
   \label{fig:dimensional}
 \end{figure}
 

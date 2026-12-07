@@ -28,7 +28,7 @@ def coefs(al, kw):
     return u0, u1, u2
 
 
-a = np.logspace(-2, np.log10(30), 160)
+a = np.logspace(-2, np.log10(30), 220)
 c0, c1, c2 = {}, {}, {}
 for lab, kw in SETS.items():
     v = np.array([coefs(al, kw) for al in a])
@@ -39,14 +39,21 @@ write_csv("fig10", "b", a, c2, xscale="log", xname="alpha")
 # perturbation markers
 am = np.array([0.1, 1.0, 10.0])
 mk1, mk2, dev = {}, {}, 0.0
+rows = []
 for lab in ("creep only", "k=10"):
     kw = SETS[lab]
     vals = np.array([numeric(al, RAT[kw["k"]], RAT[kw["Ct"]], RAT[kw["Cm"]], RAT[kw["Ch"]]) for al in am])
     mk1[lab], mk2[lab] = vals[:, 1], vals[:, 2]
+    name = r"$\ks=0$, creep only" if lab == "creep only" else r"$\ks=10$, $\Cts=0.1$, $\Cms=0.05$"
+    for al, v in zip(am, vals):
+        rows.append(f"{name} & {al:g} & {v[0]:.8f} & {v[1]:.8f} & {v[2]:.8f} \\\\")
     fd = np.array([coefs(al, kw) for al in am])
     dev = max(dev, np.max(np.abs(fd[:, 1:] - vals[:, 1:])))
-write_csv("fig10", "markers1", am, mk1, xscale="log", xname="alpha")
-write_csv("fig10", "markers2", am, mk2, xscale="log", xname="alpha")
+from common import ROOT
+(ROOT / "tables").mkdir(exist_ok=True)
+(ROOT / "tables" / "coefficients.tex").write_text("\n".join(rows) + "\n")
+np.savez(ROOT / "results" / "fig10_markers.npz", alpha=am, **{f"u1 {k}": v for k, v in mk1.items()},
+         **{f"u2 {k}": v for k, v in mk2.items()})
 record("CoefDev", dev, fmt="{:.0e}", desc="max |difference| of U1*, U2* between perturbation and collocation (Fig. 10)")
 i = np.argmin(c1["creep only"])
 record("UoneMin", c1["creep only"][i], fmt="{:.3f}", desc="minimum of U1* for the creep-only particle (Fig. 10a)")

@@ -38,14 +38,16 @@ for al in ALPHAS:
     cols[f"colloc alpha={al:g}"] = np.array([colloc(c, al) for c in chi])
 write_csv("fig02", "a", chi, cols, xname="chi")
 
-eps = np.logspace(-2, np.log10(0.4), 40)     # chi = 0.6 ... 1.4, inside the collocation range
+eps = np.logspace(-2, np.log10(0.4), 200)     # chi = 0.6 ... 1.4, inside the collocation range
 al = 2.0
 U0, U1, U2 = pert(al)
-cols = {}
+cols, err1s = {}, {}
 for sgn, name in ((1, "oblate"), (-1, "prolate")):
     e = sgn * eps
     ex = np.array([colloc(1 + ei, al) for ei in e])
-    cols[f"err1 {name}"] = np.abs(U0 + e * U1 - ex)
+    if name == "oblate":    # the O(eps) error is even in eps to leading order: the prolate curve coincides
+        cols["err1"] = np.abs(U0 + e * U1 - ex)
+    err1s[name] = np.abs(U0 + e * U1 - ex)
     cols[f"err2 {name}"] = np.abs(U0 + e * U1 + e ** 2 * U2 - ex)
 write_csv("fig02", "b", eps, cols, xscale="log", yscale="log", xname="eps")
 
@@ -53,7 +55,8 @@ write_csv("fig02", "b", eps, cols, xscale="log", yscale="log", xname="eps")
 m = (eps >= 0.01) & (eps <= 0.05)
 for name in ("oblate", "prolate"):
     for o in (1, 2):
-        s = np.polyfit(np.log(eps[m]), np.log(cols[f"err{o} {name}"][m]), 1)[0]
+        y = err1s[name] if o == 1 else cols[f"err2 {name}"]
+        s = np.polyfit(np.log(eps[m]), np.log(y[m]), 1)[0]
         record(f"Slope{'One' if o == 1 else 'Two'}{name.capitalize()}", s, fmt="{:.2f}",
                desc=f"log-log slope of the O(eps^{o}) error vs |eps|, alpha=2, {name} (Fig. 2b)")
 WORD = {0.8: "PtEight", 1.25: "OnePtTwoFive", 0.6: "PtSix", 1.6: "OnePtSix"}

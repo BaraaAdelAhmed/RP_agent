@@ -10,7 +10,8 @@ expanded as
   \label{eq:expansion}
 \end{equation}
 and likewise for $T_p$, $\psi$ and $U$, and the conditions on $r=r_0$ are replaced by their Taylor polynomials about
-$r=1$, \cref{eq:app-transfer} of \cref{app:geometry}. The migration velocity then takes the form
+$r=1$, \cref{eq:app-transfer} of \cref{app:geometry}. Because the problem at each order is linear and is forced
+only by the solutions of lower order, the migration velocity is obtained as the power series
 \begin{equation}
   \Us=\Us_0(\alpha)+\varepsilon\,\Us_1(\alpha)+\varepsilon^2\,\Us_2(\alpha)+O(\varepsilon^3),
   \label{eq:Useries}
@@ -26,7 +27,7 @@ The fields that satisfy \cref{eq:laplace,eq:farT} are
   T_m=r\zeta+\sum_{n=1,3,5}a_n\,r^{-n-1}P_n(\zeta),\qquad T_p=\sum_{n=1,3,5}b_n\,r^nP_n(\zeta),
   \label{eq:Tseries}
 \end{equation}
-with $a_n=a_n^{(0)}+\varepsilon a_n^{(1)}+\varepsilon^2a_n^{(2)}$ and similarly for $b_n$. At zeroth order only the
+with $a_n=a_n^{(0)}+\varepsilon a_n^{(1)}+\varepsilon^2a_n^{(2)}$ and $b_n=b_n^{(0)}+\varepsilon b_n^{(1)}+\varepsilon^2b_n^{(2)}$. At zeroth order only the
 dipole is excited. At first order the factor $G_2$ of the surface displacement, multiplied by the $P_1$ forcing,
 excites $P_1$ and $P_3$; at second order the factor $G_2^2$ and the term in $G_4$ add $P_5$. Collecting the
 coefficients of each power of $\varepsilon$ and of each Legendre polynomial in \cref{eq:jump,eq:flux} gives linear
@@ -42,8 +43,8 @@ $\Delta_1=2+\ks+2\ks\Cts$ and $\Delta_3=4+3\ks+12\ks\Cts$,
   \label{eq:Tcoef}
 \end{equation}
 For $\ks=1$ and $\Cts=0$ all disturbance coefficients vanish, as they must when the particle does not disturb the
-conduction. The second-order coefficients are rational functions of $\ks$ and $\Cts$ of the same kind and are
-listed in \cref{app:coefficients}. Only the gas-side temperature $T_m$ drives the flow, through the creep term
+conduction. The second-order coefficients are rational functions of $\ks$ and $\Cts$ of the same kind; the structure of the
+second-order systems and reference values of the velocity coefficients are given in \cref{app:coefficients}. Only the gas-side temperature $T_m$ drives the flow, through the creep term
 $\sv\cdot\nabla T_m$ and the stress-slip term $\sv\cdot(\nabla\nabla T_m)\cdot\nv$ of \cref{eq:slip}; both are
 evaluated on $r=r_0$ with the transferred derivatives of \cref{eq:Tseries}.
 
@@ -87,8 +88,7 @@ which is the central closed-form result of the expansion: $\Us_1$ vanishes at $\
 $\alpha>0$, so an oblate particle ($\varepsilon>0$) is slowed and a prolate one ($\varepsilon<0$) speeded up by the
 medium. For general surface parameters the coefficients $\Us_1$ and $\Us_2$ follow from the same linear systems.
 They are rational functions of $\alpha$, $\ks$, $\Cts$, $\Cms$ and $\Chs$ too lengthy to be useful in print, and they
-are evaluated from the systems themselves in \cref{sec:results}. \TODO{if the general $O(\varepsilon)$ closed form
-is obtained in compact form, give it here and in \cref{app:coefficients}.}
+are evaluated from the systems themselves (\cref{app:coefficients}, \cref{tab:coefficients}).
 
 \subsection{Limiting cases and the added-mass law}
 \label{sec:limits}
@@ -123,7 +123,8 @@ force-free: by \cref{eq:app-F3} it carries the force $\alpha^2(-V_p+4\pi a_1)$, 
 $T_m$. For an insulating body, $4\pi a_1-V_p$ is the added mass $M$ of the body in potential flow along its axis,
 in units of the gas density times $b^3$, because the dipole of the disturbance temperature and that of the
 translating body's potential flow solve the same Neumann problem. The particle must therefore move relative to the
-potential solution with the additional velocity that cancels this force, which by linearity gives the exact result
+potential solution with the additional velocity that cancels this force, which, because the flow equations and the boundary conditions are linear in $U$ and in the slip forcing, is the
+velocity of the translation problem scaled to cancel $\alpha^2M$; the result is the exact law
 \begin{equation}
   \Us=1-\frac{\alpha^2M(\chi)}{R(\chi,\alpha)},
   \label{eq:addedmass}

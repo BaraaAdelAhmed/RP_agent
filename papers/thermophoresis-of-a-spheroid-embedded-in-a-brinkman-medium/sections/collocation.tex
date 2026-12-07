@@ -38,7 +38,9 @@ overdetermined linear systems, of size $2M\times2N$ for the temperature and for 
 least-squares sense after scaling each column to unit norm. Because the problem is linear in $U$ and in the thermal
 forcing, the flow system is solved for two right-hand sides, the translation with $U=1$ and no slip forcing and the
 slip forcing with $U=0$; their forces $F_U$ and $F_T$ from \cref{eq:force} give $U=-F_T/F_U$ through
-\cref{eq:forcefree}. The procedure is summarised in \cref{alg:colloc}.
+\cref{eq:forcefree}. The procedure is summarised in \cref{alg:colloc}. Its cost is dominated by the two dense
+least-squares solves of size $6N\times2N$, that is $O(N^3)$ operations; with the working truncation $N=40$ a velocity
+is obtained in about $15$\,ms on one processor core.
 
 \begin{algorithm}[t]
   \caption{Boundary collocation for the thermophoretic velocity of a spheroid}
@@ -53,9 +55,6 @@ slip forcing with $U=0$; their forces $F_U$ and $F_T$ from \cref{eq:force} give 
     \State $F_U$, $F_T\gets$ \cref{eq:force} for each; $U\gets-F_T/F_U$; \Return $\Us=-U$
   \end{algorithmic}
 \end{algorithm}
-
-The cost is dominated by two dense least-squares solves of size $6N\times2N$, that is $O(N^3)$ operations; with the
-working truncation $N=40$ a velocity is obtained in about $15$\,ms on one processor core.
 
 \subsection{Convergence and validation}
 \label{sec:colloc-validation}

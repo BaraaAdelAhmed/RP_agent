@@ -45,11 +45,11 @@ record("AddedMassDev", dev, fmt="{:.0e}", desc="max relative deviation of the ad
 
 # default parameters (Figs. 5-9)
 for chi in (0.6, 1.0, 1.6):
-    for al, an in ((0.0, "Zero"), (20.0, "Twenty")):
+    for al, an in ((0.0, "Zero"),):
         record(f"UDef{W[chi]}{an}", U(chi, al), fmt="{:.3f}", desc=f"U* default, chi={chi}, alpha={al} (Fig. 5)")
-r0 = U(0.6, 0.0) / U(1.6, 0.0); r20 = U(0.6, 20.0) / U(1.6, 20.0)
+r0 = U(0.6, 0.0) / U(1.6, 0.0); r30 = U(0.6, 30.0) / U(1.6, 30.0)
 record("DefSpreadZero", r0, fmt="{:.1f}", desc="U*(0.6)/U*(1.6), default, alpha=0 (Fig. 5)")
-record("DefSpreadTwenty", r20, fmt="{:.1f}", desc="U*(0.6)/U*(1.6), default, alpha=20 (Fig. 5)")
+record("DefSpreadThirty", r30, fmt="{:.1f}", desc="U*(0.6)/U*(1.6), default, alpha=30 (Fig. 5)")
 record("KinfSphere", U(1.0, 0.5, k=1e3), fmt="{:.3f}", desc="U* sphere, alpha=0.5, k*=1000 (Fig. 6a)")
 record("KinfClear", 2 * 0.1 / ((1 + 2 * 0.05) * (1 + 2 * 0.1)), fmt="{:.3f}",
        desc="clear-gas sphere limit k* -> infinity, 2Ct/((1+2Cm)(1+2Ct))")
