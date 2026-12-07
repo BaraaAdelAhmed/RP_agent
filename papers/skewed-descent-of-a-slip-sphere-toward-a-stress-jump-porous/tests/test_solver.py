@@ -91,3 +91,12 @@ def test_loads_from_coefficients_equal_quadrature():
         b = coefficients(1.4, kap, 10.0, alpha=10.0, eta_t=1.0, sigma=0.3, N=16, quadrature=True, nth=60)
         for k in ('f_n', 'f_t', 'rolling'):
             close(a[k], b[k], rtol=1e-8, what=f"{k} coefficient identity vs quadrature, kappa={kap}")
+
+
+def test_unbounded_slip_drop_closed_form():
+    # f_inf = (2 b + 3 k b + 6 k) / (3 (b + k b + 3 k)), Eq. (finf)
+    for k, b in ((1.0, 10.0), (0.1, 1.0), (10.0, 0.1), (3.0, 1e12)):
+        o = coefficients(5.0, k, b, wall='none', N=8)
+        f = (2 * b + 3 * k * b + 6 * k) / (3 * (b + k * b + 3 * k))
+        close(o['f_n'], f, rtol=1e-10, what=f"unbounded slip drop f_n, kappa={k}, beta*={b}")
+        close(o['f_t'], f, rtol=1e-10, what=f"unbounded slip drop f_t, kappa={k}, beta*={b}")
