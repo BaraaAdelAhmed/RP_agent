@@ -1,7 +1,8 @@
 """Checks on the data behind each figure (standard library only).
 
 Convention: every figure script also saves the plotted data of each panel as
-    figures/data/<figure-file-stem>__<panel>.csv      e.g. figures/data/fig3_spectra__a.csv
+    figure_src/data/<figure-file-stem>__<panel>.csv   e.g. figure_src/data/fig3_spectra__a.csv
+(figures/data/ is read too, for older projects)
 First line optionally: "# xscale=log yscale=linear xlabel=Wo ylabel=gamma_int"
 Header row: the x column name, then one column per curve, named by its legend label (e.g. "alpha_p=5").
 Rows: numbers; empty cells allowed when a curve is undefined there.

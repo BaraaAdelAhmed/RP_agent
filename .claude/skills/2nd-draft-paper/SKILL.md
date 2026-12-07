@@ -126,7 +126,7 @@ and why it matters physically or practically. Rank them. Points must survive the
 3. **Budget:** merge or remove weak or redundant figures so the set stays focused; justify each change.
 4. **Make them:** write each figure's script under `code/` (or `figures/`), generate it to the quality rules of
    §4 (dense sampling, legends outside crowded axes, print size, parameter values far enough apart that every curve
-   is visible, data saved to `figures/data/`), run `rp.py curves` and fix its VISIBILITY warnings, render it
+   is visible, data saved to `figure_src/data/`), run `rp.py curves` and fix its VISIBILITY warnings, render it
    (`rp.py render --figures`) and look at it,
    and pass it through the physics review of §3 into `notes/figure_review.md` before writing any discussion. Then
    integrate it: caption, first citation before the float, and discussion in flowing prose per §6.
@@ -134,7 +134,7 @@ and why it matters physically or practically. Rank them. Points must survive the
 ## Stage 4b — Changes of behaviour → `notes/behaviour_changes.md`
 The places where a curve changes its behaviour are usually where the physics is most interesting and where errors
 hide. Examine every one of them exactly, and make the whole manuscript consistent about them.
-1. **Find them:** make sure every figure script saves its data (`figures/data/`, standards §4), then run
+1. **Find them:** make sure every figure script saves its data (`figure_src/data/`, standards §4), then run
    `rp.py curves <slug>`. It lists each extremum, sign change, crossing between curves and inflection. Add the changes
    it cannot see: a change of scaling or slope (from one asymptotic regime to another), a plateau, an onset or
    saturation, a change in the dependence on a parameter (non-monotonic families of curves), and any change in a
@@ -201,6 +201,11 @@ text recycling.
    source is below about 5%. Record every run with its decision in the report.
 
 ## Stage 7 — Verify and hand over
+0. `rp.py tidy <slug>` (submission-ready source, `docs/paper-standards.md` §8): no dead code (blue notes kept), one
+   line per paragraph, tables inside their section files, only used figure files in `figures/` (everything else in
+   `figure_src/`), floats `[!htbp]`, margins and figure widths, equations aligned at the relation sign, numbered
+   appendix equations. Act on its notes, then compile and look at every page; pin with `[H]` any float that lands
+   more than a page from its first citation (one-column layouts only).
 1. `rp.py compile` (or `check`), `rp.py layout`, `rp.py lint` (all "House style" lists empty or justified),
    `rp.py symbols` (every symbol defined at first appearance), `rp.py overlap` (no unaccepted verbatim runs),
    `rp.py diff`.

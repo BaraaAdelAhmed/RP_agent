@@ -142,7 +142,7 @@ How much to write in each section:
   values), compare, and investigate every disagreement in the computation instead of explaining it away. Make every
   figure to the quality rules of §4 (smooth curves with enough points, legends outside the data when crowded, print
   size, consistent styles, parameter values chosen so that every curve is distinguishable, plotted data saved to
-  `figures/data/`), run `rp.py curves` and fix every VISIBILITY warning by choosing different parameter values, and
+  `figure_src/data/`), run `rp.py curves` and fix every VISIBILITY warning by choosing different parameter values, and
   render the figure to look at it. Produce the at least 6 parametric figures of the outline. The main schematic (§5) shows the geometry, regions,
   parameters and forcing only: no boundary or interface conditions, no equations.
   REPRODUCIBILITY (`docs/paper-standards.md` §7): before computing results, write the solver tests
@@ -152,7 +152,7 @@ How much to write in each section:
   reporting REPRODUCED.
   **RESULTS INTEGRITY — never fabricate data.** Numbers, curves and table entries may come only from (a) Python
   scripts you actually ran (numerical evaluation of the derived expressions, Monte Carlo simulation of the formulated
-  model; save each under `figures/` and run it from the project folder, installing numpy/matplotlib with pip if
+  model; save each script under `figure_src/` (or `code/`), writing only the figure files into `figures/`, and run it, installing numpy/matplotlib with pip if
   needed) or (b) data the author supplied. Ask the author before running long simulations. When an experiment needs
   resources you do not have, insert `\figplaceholder{...}` or table cells with `\TODO{...}` that say exactly what to
   run and plot, and phrase the discussion as the expected behaviour ("we expect ... because the decay in Eq. (12) ..."),
@@ -180,6 +180,10 @@ LaTeX conventions:
   Faltas et al. [12]", never "Ref. [12]"), no bold/italic or titled paragraphs, no theorem-like environments, and no step justified by a word alone ("by
   symmetry", "can be expressed as", "it follows that": say which symmetry, why it is linear, why the representation
   holds).
+- Write the source submission-ready from the start (`docs/paper-standards.md` §8): one line per paragraph, tables
+  written in the section files, figure scripts and data in `figure_src/` (only figure files in `figures/`), floats
+  `[!htbp]`, `geometry` margins of 2 cm for standard classes, figure widths from their natural size, multi-line
+  equations in `align` aligned at the relation sign, every appendix equation numbered.
 - Use `\label`/`\cref` consistently (eq:, fig:, tab:, sec:, app:). Use `\bm` for vectors and matrices, and the
   same symbols in every section.
 - The project must compile. Escape special characters; make sure every `\input` file exists and every figure either
@@ -189,6 +193,8 @@ LaTeX conventions:
   fit one column.
 
 ## Stage 5 — Check and hand over (stage "review")
+- Run `rp.py tidy <slug>` (submission-ready source, `docs/paper-standards.md` §8) and act on its notes (figures too
+  wide for their space, scripts that wrote table files).
 - Run `rp.py compile <slug>` (it falls back to static checks when LaTeX is not installed). Fix every problem it
   reports, then run it again until it is clean.
 - Run `rp.py layout <slug>` and fix every overfull equation or table; render the pages (`rp.py render <slug>`) and the

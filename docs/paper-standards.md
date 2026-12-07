@@ -97,7 +97,7 @@ For every figure, before discussing it, write down in `notes/figure_review.md`:
   closely with another, add an inset or a zoomed panel. Check with `rp.py curves` (below) and by looking at the
   rendered figure.
 - **Save the plotted data:** every figure script also writes the data of each panel to
-  `figures/data/<figure-file-stem>__<panel>.csv` (first line `# xscale=log yscale=linear`, then a header with the x
+  `figure_src/data/<figure-file-stem>__<panel>.csv` (first line `# xscale=log yscale=linear`, then a header with the x
   column and one column per curve named by its legend label). `python3 scripts/rp.py curves <slug>` reads these files
   and reports curves too close to tell apart, curves with too few points, and every behaviour change along the
   curves (extrema, sign changes, crossings between curves, inflections), so figures can be checked and changes of
@@ -116,35 +116,7 @@ The schematic shows the physical configuration, not the mathematics:
 - Symbols identical to those in the text; minimal words; same fonts and colours as the other figures; scaled so that
   labels are legible at column width.
 
-## 7. Reproducibility: tests, recorded numbers, one-command rebuild
-
-Every result in the paper must be regenerable from scratch by one command, and every quoted number must come from
-the computation, not from typing.
-
-- **Solver tests** (`papers/<slug>/tests/test_*.py`): plain functions named `test_*` that check the solver against
-  results it must reproduce: every classical limit the paper claims (for example the Stokes drag, the Brenner and
-  Faxén wall corrections, the unbounded oscillatory drag with its Basset term), symmetries and reciprocity, and
-  admissibility (dissipation not negative). Import the solver from `code/` and compare with
-  `from rp_agent.numbers import close` (`close(value, expected, rtol=..., what="...")`), with tolerances that
-  reflect the stated accuracy. Keep each test fast (seconds). `python3 scripts/rp.py test <slug>` runs them. Run them
-  after every change to the solver; a failing test means the code is wrong, so fix the code, never loosen the test
-  to make it pass without a stated reason.
-- **Recorded numbers:** every number the text quotes from a computation (crossover frequencies, peak values, ratios,
-  scaling exponents, errors, percentages) is recorded by the script that computes it,
-  `record("WocLow", value, fmt="{:.3f}", desc="...")` from `rp_agent.numbers` (names: letters only), and appears in
-  the LaTeX only as its macro `\valWocLow`. `python3 scripts/rp.py numbers <slug>` writes `numbers.tex` (which
-  `main.tex` must `\input` in its preamble) and reports macros used but never recorded, typed copies of recorded
-  numbers, other typed decimals in the abstract, results, conclusion and captions, and numbers older than the code
-  that produced them. Parameter values chosen by the authors (for example α_p = 10) may stay typed.
-- **Pipeline** (`papers/<slug>/pipeline.txt`): every script that produces results, numbers, tables or figures, one
-  per line, in run order (data first, figures last). Run scripts with `python3 scripts/rp.py run <slug> <script>`
-  (it runs them in their folder with the toolkit importable). Scripts read only files that earlier pipeline scripts
-  or the author's inputs produce.
-- **Rebuild:** `python3 scripts/rp.py build <slug>` runs the tests, then the pipeline, then checks that every figure
-  in the paper was regenerated, regenerates and checks the numbers, checks the figure data and the LaTeX, and writes
-  `notes/build_report.md` ending in "REPRODUCED" or "NOT CLEAN". A paper is finished only when the build reports
-  REPRODUCED.
- (the author's rules — apply everywhere except the Introduction guide points)
+## 6. House writing style (the author's rules — apply everywhere except the Introduction guide points)
 
 - **Section openings:** open each section with a strong paragraph that states the scientific question the section
   answers, why it matters at this point of the argument, and what is at stake physically. Never list or announce the
@@ -205,3 +177,59 @@ the computation, not from typing.
 
 `python3 scripts/rp.py lint <slug>` reports violations of these rules ("House style" sections); the symbol rule is
 checked against `rp.py symbols`, one symbol at a time.
+
+## 7. Reproducibility: tests, recorded numbers, one-command rebuild
+
+Every result in the paper must be regenerable from scratch by one command, and every quoted number must come from
+the computation, not from typing.
+
+- **Solver tests** (`papers/<slug>/tests/test_*.py`): plain functions named `test_*` that check the solver against
+  results it must reproduce: every classical limit the paper claims (for example the Stokes drag, the Brenner and
+  Faxén wall corrections, the unbounded oscillatory drag with its Basset term), symmetries and reciprocity, and
+  admissibility (dissipation not negative). Import the solver from `code/` and compare with
+  `from rp_agent.numbers import close` (`close(value, expected, rtol=..., what="...")`), with tolerances that
+  reflect the stated accuracy. Keep each test fast (seconds). `python3 scripts/rp.py test <slug>` runs them. Run them
+  after every change to the solver; a failing test means the code is wrong, so fix the code, never loosen the test
+  to make it pass without a stated reason.
+- **Recorded numbers:** every number the text quotes from a computation (crossover frequencies, peak values, ratios,
+  scaling exponents, errors, percentages) is recorded by the script that computes it,
+  `record("WocLow", value, fmt="{:.3f}", desc="...")` from `rp_agent.numbers` (names: letters only), and appears in
+  the LaTeX only as its macro `\valWocLow`. `python3 scripts/rp.py numbers <slug>` writes `numbers.tex` (which
+  `main.tex` must `\input` in its preamble) and reports macros used but never recorded, typed copies of recorded
+  numbers, other typed decimals in the abstract, results, conclusion and captions, and numbers older than the code
+  that produced them. Parameter values chosen by the authors (for example α_p = 10) may stay typed.
+- **Pipeline** (`papers/<slug>/pipeline.txt`): every script that produces results, numbers, tables or figures, one
+  per line, in run order (data first, figures last). Run scripts with `python3 scripts/rp.py run <slug> <script>`
+  (it runs them in their folder with the toolkit importable). Scripts read only files that earlier pipeline scripts
+  or the author's inputs produce.
+- **Rebuild:** `python3 scripts/rp.py build <slug>` runs the tests, then the pipeline, then checks that every figure
+  in the paper was regenerated, regenerates and checks the numbers, checks the figure data and the LaTeX, and writes
+  `notes/build_report.md` ending in "REPRODUCED" or "NOT CLEAN". A paper is finished only when the build reports
+  REPRODUCED.
+
+## 8. Submission-ready source
+
+What is submitted is `main.tex`, `sections/`, `references.bib` (and `numbers.tex`) and the `figures/` folder, so
+the source must be clean. Write it this way from the start, and run `python3 scripts/rp.py tidy <slug>` as the last
+step of every draft (it takes a snapshot first and writes `notes/tidy_report.md`):
+- **No dead code:** no commented-out text or code, no unused macros, theorem environments, counters or packages.
+  The blue-note switch (`\finding`, `\ifshowfindings`) and the `\val…` number macros stay.
+- **One line per paragraph:** never hard-wrap prose; each paragraph is one source line, and each equation row is one
+  line ending in `\\`. Blank lines separate paragraphs.
+- **Tables inside the text:** write each table directly in the section file where it appears; no `table_*.tex`
+  files and no `\input` of tables. Numbers in tables come from `\val…` macros (§7), not from generated table files.
+- **`figures/` holds only the figure files the paper uses.** Figure scripts, data, logs, previews and unused images
+  live in `figure_src/` (figure data for `rp.py curves` in `figure_src/data/`); scripts write the final figure files
+  into `../figures`.
+- **Floats float:** `\begin{figure}[!htbp]` and `\begin{table}[!htbp]` (full-width `figure*`/`table*`: `[!tp]`), not
+  `[t]`. Place each float right after the paragraph that first cites it. If, in the compiled PDF, a float lands more
+  than a page away from its first citation or out of order, pin it with `[H]` (`\usepackage{float}`; one-column
+  layouts only, never for `figure*`).
+- **Margins:** with a standard class (article, report), `\usepackage[margin=2cm]{geometry}`; journal classes (REVTeX,
+  elsarticle, IEEEtran) keep their own layout.
+- **Figure widths:** `width=r\linewidth` with r = (the figure's natural width) / (the available width), rounded to
+  0.05 and at most 1, so fonts print at their designed size (§4). A figure made wider than the space it goes into is
+  regenerated at the right width (or made full width), not shrunk.
+- **Aligned equations:** multi-line displays use `align`/`aligned` with every row aligned at its relation sign
+  (`&=`, `&\le`, …); `gather` is not used.
+- **Appendix equations are all numbered** (no starred environments, `\nonumber` or `\[ \]` after `\appendix`).

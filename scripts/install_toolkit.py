@@ -33,6 +33,7 @@ FILES = [
     "rp_agent/numbers.py",
     "rp_agent/overlap.py",
     "rp_agent/revision.py",
+    "rp_agent/tidy.py",
     "docs/paper-standards.md",
 ]
 GITIGNORE = [

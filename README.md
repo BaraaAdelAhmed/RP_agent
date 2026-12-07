@@ -98,6 +98,18 @@ Every paper can be rebuilt from scratch with one command, and every quoted numbe
 
 Later rounds start from the previous revision.
 
+### Submission-ready source
+
+`rp.py tidy <project>` is the last step of every draft (`docs/paper-standards.md` §8). It:
+- removes dead code, keeping the blue notes;
+- joins hard-wrapped lines;
+- writes tables directly into their section files;
+- leaves only the used figure files in `figures/`, moving scripts and data to `figure_src/`;
+- makes floats `[!htbp]`;
+- sets 2 cm margins for standard classes and sizes figures from their natural width;
+- aligns multi-line equations at the relation sign;
+- numbers every appendix equation.
+
 ## Using the skills in another repository
 
 Install the toolkit into any repository with `python3 scripts/install_toolkit.py <path-to-repo>`, and re-run the

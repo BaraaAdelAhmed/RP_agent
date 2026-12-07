@@ -34,6 +34,11 @@
   python3 scripts/rp.py test <project>          # run tests/test_*.py (classical limits of the solver)
   python3 scripts/rp.py build <project>         # tests -> pipeline.txt scripts -> figures -> numbers -> checks
 
+  Submission-ready source (all skills, final step):
+  python3 scripts/rp.py tidy <project> [--dry-run] [--margin 2cm]  # inline tables, figures/ = used figures only,
+      dead code removed, one line per paragraph, floats [!htbp], margins + figure widths, aligned equations,
+      numbered appendix equations (snapshot first; report in notes/tidy_report.md)
+
   respond-to-reviewers skill:
   python3 scripts/rp.py revision-init <project> [--round N] [--style reviewer|yellow|latexdiff] [--journal J]
       # revisions/roundN/: reviews/, submitted/ (frozen), revised/ (with \rev macros), letter/ (response, cover)
@@ -46,7 +51,7 @@
       author's earlier papers (other projects in papers/ + inputs/prior/) -> notes/overlap_report.md
 
   Figure data (all skills):
-  python3 scripts/rp.py curves <project> [--figure fig3] [--sep 3]   # from figures/data/*.csv: curves too close to
+  python3 scripts/rp.py curves <project> [--figure fig3] [--sep 3]   # from figure_src/data/*.csv: curves too close to
       tell apart, too few points, and every behaviour change (extrema, sign changes, crossings, inflections)
 
   Layout and figures (all skills):
@@ -606,14 +611,15 @@ def cmd_chapter_init(a):
 
 def cmd_curves(a):
     p = existing(a.project)
-    data_dir = p.root / "figures" / "data"
+    data_dir = next((d for d in (p.root / "figure_src" / "data", p.root / "figures" / "data") if d.exists()),
+                    p.root / "figure_src" / "data")
     files = sorted(data_dir.glob("*.csv")) if data_dir.exists() else []
     figs = [Path(f).stem for f in re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}",
                                              "\n".join(tl.text for tl in texscan.collect(p.root, main_rel(a))))]
     missing = [f for f in figs if not any(c.name.startswith(f + "__") or c.stem == f for c in files)
                and "schematic" not in f]
     if missing:
-        print("Figures without saved plot data in figures/data/ (make their scripts write <stem>__<panel>.csv): "
+        print("Figures without saved plot data in figure_src/data/ (make their scripts write <stem>__<panel>.csv): "
               + ", ".join(missing))
     if not files:
         return
@@ -860,7 +866,8 @@ def cmd_build(a):
     ok = ok and nrc == 0
 
     print("\n== 5. Figure data")
-    data_dir = p.root / "figures" / "data"
+    data_dir = next((d for d in (p.root / "figure_src" / "data", p.root / "figures" / "data") if d.exists()),
+                    p.root / "figure_src" / "data")
     vis = 0
     for f in sorted(data_dir.glob("*.csv")) if data_dir.exists() else []:
         r = curves.analyse(f)
@@ -1132,6 +1139,37 @@ def cmd_revision_done(a):
     print(f"Round {p.state.revision_round} marked done.")
 
 
+# ------------------------------------------------------------------ submission-ready source
+
+from rp_agent import tidy as rptidy  # noqa: E402
+
+
+def cmd_tidy(a):
+    p = existing(a.project)
+    if not (p.root / "main.tex").exists():
+        die("main.tex does not exist.")
+    write = not a.dry_run
+    if write:
+        cmd_snapshot(a)
+    print(("DRY RUN (nothing changed)\n" if not write else "") + f"Tidying papers/{p.name} for submission:")
+    report = [f"# Tidy report — {p.name}", ""]
+    for title, fn in rptidy.STEPS:
+        if title.startswith("Margins"):
+            log = rptidy.layout(p.root, write, a.margin)
+        else:
+            log = fn(p.root, write)
+        print(f"\n== {title}")
+        print("  " + "\n  ".join(log) if log else "  nothing to do")
+        report += [f"## {title}", ""] + [f"- {l}" for l in log or ["nothing to do"]] + [""]
+    if write:
+        (p.root / "notes").mkdir(exist_ok=True)
+        (p.root / "notes" / "tidy_report.md").write_text("\n".join(report))
+        chk = subprocess.run([sys.executable, __file__, "check", p.name], capture_output=True, text=True)
+        print("\nCheck after tidying: " + (chk.stdout.strip().splitlines() or ["?"])[-1])
+        print(f"Report: papers/{p.name}/notes/tidy_report.md. Compile and look at every page: floats, figure sizes, "
+              "aligned equations.")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -1189,6 +1227,8 @@ def main():
     s = sub.add_parser("revision-build"); s.add_argument("project"); s.add_argument("--round", type=int)
     s.add_argument("--style", choices=rprev.STYLES); s.set_defaults(f=cmd_revision_build)
     s = sub.add_parser("revision-done"); s.add_argument("project"); s.set_defaults(f=cmd_revision_done)
+    s = sub.add_parser("tidy"); s.add_argument("project"); s.add_argument("--dry-run", action="store_true")
+    s.add_argument("--margin", default="2cm"); s.set_defaults(f=cmd_tidy)
     a = ap.parse_args()
     a.f(a)
 

@@ -207,6 +207,11 @@ current format (guide bullets stay bullets) unless the author asks for prose. Le
 updating its contribution bullets and organisation paragraph to the new structure.
 
 ## Pass 6 — Verify and hand over
+0. `rp.py tidy <slug>` (submission-ready source, `docs/paper-standards.md` §8): no dead code (blue notes kept), one
+   line per paragraph, tables inside their section files, only used figure files in `figures/` (everything else in
+   `figure_src/`), floats `[!htbp]`, margins and figure widths, equations aligned at the relation sign, numbered
+   appendix equations. Act on its notes, then compile and look at every page; pin with `[H]` any float that lands
+   more than a page from its first citation (one-column layouts only).
 1. `rp.py compile <slug>` (or `check` without LaTeX) until clean; `rp.py lint`; `rp.py symbols` again to confirm
    every symbol is defined before use.
 2. `rp.py layout <slug>` until no equation or table overflows its column or the page; render the pages and look at
