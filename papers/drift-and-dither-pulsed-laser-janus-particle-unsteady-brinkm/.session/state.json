@@ -1,10 +1,16 @@
 {
-  "stage": "novelty",
-  "novelty_approved": false,
+  "stage": "structure",
+  "novelty_approved": true,
   "structure_approved": false,
   "working_title": "",
   "novelty_verdict": "Partially novel, moderate confidence (revised after El Sayed 2026 and El-Sapa 2026)",
-  "approvals": [],
+  "approvals": [
+    {
+      "gate": "novelty",
+      "quote": "I approve the novelty with P1, keep inertia",
+      "verified_by_hook": false
+    }
+  ],
   "draft1_status": "",
   "revision_round": 0,
   "revision_status": ""
