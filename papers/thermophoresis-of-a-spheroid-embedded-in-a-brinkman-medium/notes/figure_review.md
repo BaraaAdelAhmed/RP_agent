@@ -66,3 +66,55 @@ Fig. 11 (regime map of the shape effect)
 Fig. 12 (dimensional application)
 - U ∝ ∇T; for fixed filter, alpha ∝ b so larger particles feel more Darcy resistance; with Ct*, Cm* ∝ 1/b the
   slip-regime corrections fade with size.
+
+## After plotting (2026-12-07)
+
+Fig. 3 (streamlines + log10 |q|/U*)
+- Shows: closed dipole-like streamlines in all four panels; at alpha = 5 the speed decays faster away from the
+  particle (lighter shading at r ≈ 3) and is concentrated near the surface.
+- Disagreements with expectation: none. At alpha = 0 the flow is the potential dipole (U* = 1 for both shapes).
+- Verdict: physically valid.
+
+Fig. 4 (U* vs alpha, creep only)
+- Shows: all shapes give U* = 1 for alpha → 0 (to 1e-5 at alpha = 0.01); monotone decrease; prolate faster than
+  oblate at every alpha > 0; ratio to sphere 1.83 (chi = 0.6) and 0.56 (chi = 1.6) at alpha = 30.
+- Disagreements: the sign of the shape effect was not predicted beforehand; now explained by the added-mass law
+  U* = 1 − alpha² M/R (verified to 1e-6, tests/test_added_mass_law). Part of the effect at fixed b is the smaller
+  volume of prolate particles; at equal volume the ratio at alpha = 30 is still 1.41 (chi = 0.6) and 0.72
+  (chi = 1.6), so the effect is genuine shape, not size.
+- Verdict: physically valid.
+
+Fig. 5 (U* vs chi, default)
+- Shows: U* decreases with chi already at alpha = 0 (conducting particle, invariance does not hold), each curve
+  passes through the sphere value at chi = 1, ratio panel exactly 1 at chi = 1, spread grows with alpha.
+- Disagreements: none. Smooth through chi = 1.
+- Verdict: physically valid.
+
+Fig. 6 (U* vs k*)
+- Shows: monotone decrease with plateaus at both ends; the k* → ∞ plateau of the sphere at alpha = 0.5 is ≈ 0.15,
+  close to the clear-gas value 0.152; the shape ordering (prolate fastest) holds for all k*.
+- Disagreements: none.
+- Verdict: physically valid.
+
+Fig. 7 (U* vs Ct*)
+- Shows: monotone, concave increase (k* = 10 > 1), curves ordered by alpha.
+- Disagreements: none.
+- Verdict: physically valid.
+
+Fig. 8 (U* vs Cm*)
+- Shows: monotone decrease with Cm*, shape ordering preserved.
+- Disagreements: none.
+- Verdict: physically valid.
+
+Fig. 9 (U* vs Ch*)
+- Shows: exactly straight lines; negative slope for k* = 0.1, positive for k* = 10, as for the sphere.
+- Disagreements: none; the sign itself depends on the C_h convention still to be confirmed (TODO in the text).
+- Verdict: physically valid, conditional on the sign convention.
+
+Fig. 11 (regime map)
+- Shows: shape effect zero along chi = 1; creep-only case zero for alpha → 0 and growing for alpha ≳ 0.5;
+  default case nonzero already at alpha = 0. The O(eps²) 1 % error line lies near |eps| ≈ 0.27 for the default case at
+  small alpha and recedes to the corners for the creep-only case.
+- Disagreements: an apparent vertical seam at alpha ≈ 0.7 was a rendering artefact of contourf (data smooth;
+  fixed with set_edgecolor("face")).
+- Verdict: physically valid.

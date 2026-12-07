@@ -1,4 +1,5 @@
 """Streamline data for Fig. 3: lab-frame stream function around prolate and oblate spheroids, alpha = 0 and 5."""
+import os; [os.environ.setdefault(v, "1") for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS")]  # noqa: E702
 import numpy as np
 
 from common import HOOK, N_WORK, RESULTS

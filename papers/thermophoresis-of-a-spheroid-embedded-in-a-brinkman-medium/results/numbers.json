@@ -1,0 +1,425 @@
+{
+ "AddedMassDev": {
+  "value": 1.6286113323518545e-07,
+  "fmt": "{:.0e}",
+  "text": "\\ensuremath{2\\times10^{-7}}",
+  "desc": "max relative deviation of the added-mass law from collocation",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796644602.3165984
+ },
+ "ChNonlin": {
+  "value": 3.3306690738754696e-16,
+  "fmt": "{:.0e}",
+  "text": "\\ensuremath{3\\times10^{-16}}",
+  "desc": "deviation of U* from linearity in Ch* (Fig. 9)",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796644602.843123
+ },
+ "ChSlopeHigh": {
+  "value": 0.7686301371170147,
+  "fmt": "{:.2f}",
+  "text": "0.77",
+  "desc": "dU*/dCh*, chi=1.6, alpha=0, k*=10.0 (Fig. 9)",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796644602.7879133
+ },
+ "ChSlopeLow": {
+  "value": -0.9100667453522409,
+  "fmt": "{:.2f}",
+  "text": "\\ensuremath{-0.91}",
+  "desc": "dU*/dCh*, chi=1.6, alpha=0, k*=0.1 (Fig. 9)",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796644602.7678733
+ },
+ "CmLossFive": {
+  "value": 66.09442060085838,
+  "fmt": "{:.0f}",
+  "text": "66",
+  "desc": "relative reduction (%) of U* from Cm=0 to 0.5, sphere, alpha=5.0 (Fig. 8)",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796644602.7478483
+ },
+ "CmLossHalf": {
+  "value": 50.33860045146734,
+  "fmt": "{:.0f}",
+  "text": "50",
+  "desc": "relative reduction (%) of U* from Cm=0 to 0.5, sphere, alpha=0.5 (Fig. 8)",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796644602.7124443
+ },
+ "ConvRelDev": {
+  "value": 5.183500039635659e-06,
+  "fmt": "{:.1e}",
+  "text": "\\ensuremath{5.2\\times10^{-6}}",
+  "desc": "max relative change of U* between N=40 and N=48 (Table 2)",
+  "unit": "",
+  "source": "code/tables.py",
+  "recorded_at": 1796643212.7741466
+ },
+ "CtGainOnePtSix": {
+  "value": 4.313623026314112,
+  "fmt": "{:.1f}",
+  "text": "4.3",
+  "desc": "U*(Ct=0.5)/U*(Ct=0), chi=1.6, alpha=1 (Fig. 7)",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796644602.6785924
+ },
+ "CtGainPtSix": {
+  "value": 2.391316714579366,
+  "fmt": "{:.1f}",
+  "text": "2.4",
+  "desc": "U*(Ct=0.5)/U*(Ct=0), chi=0.6, alpha=1 (Fig. 7)",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796644602.6450121
+ },
+ "DefSpreadTwenty": {
+  "value": 7.12675581808496,
+  "fmt": "{:.1f}",
+  "text": "7.1",
+  "desc": "U*(0.6)/U*(1.6), default, alpha=20 (Fig. 5)",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796644602.4527082
+ },
+ "DefSpreadZero": {
+  "value": 2.0684879952358046,
+  "fmt": "{:.1f}",
+  "text": "2.1",
+  "desc": "U*(0.6)/U*(1.6), default, alpha=0 (Fig. 5)",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796644602.4516296
+ },
+ "KinfClear": {
+  "value": 0.15151515151515152,
+  "fmt": "{:.3f}",
+  "text": "0.152",
+  "desc": "clear-gas sphere limit k* -> infinity, 2Ct/((1+2Cm)(1+2Ct))",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796644602.470884
+ },
+ "KinfRatioFive": {
+  "value": 3.600867501313991,
+  "fmt": "{:.2f}",
+  "text": "3.60",
+  "desc": "U*(0.6)/U*(1.6) at k*=1000, alpha=5.0 (Fig. 6)",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796644602.6113462
+ },
+ "KinfRatioHalf": {
+  "value": 2.0682768477101288,
+  "fmt": "{:.2f}",
+  "text": "2.07",
+  "desc": "U*(0.6)/U*(1.6) at k*=1000, alpha=0.5 (Fig. 6)",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796644602.539702
+ },
+ "KinfSphere": {
+  "value": 0.14981221969437336,
+  "fmt": "{:.3f}",
+  "text": "0.150",
+  "desc": "U* sphere, alpha=0.5, k*=1000 (Fig. 6a)",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796644602.4699347
+ },
+ "KzeroRatioFive": {
+  "value": 1.8923328694440211,
+  "fmt": "{:.2f}",
+  "text": "1.89",
+  "desc": "U*(0.6)/U*(1.6) at k*=0.01, alpha=5.0 (Fig. 6)",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796644602.57763
+ },
+ "KzeroRatioHalf": {
+  "value": 1.088435226897308,
+  "fmt": "{:.2f}",
+  "text": "1.09",
+  "desc": "U*(0.6)/U*(1.6) at k*=0.01, alpha=0.5 (Fig. 6)",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796644602.5043986
+ },
+ "MassOnePtSix": {
+  "value": 9.291698672653347,
+  "fmt": "{:.2f}",
+  "text": "9.29",
+  "desc": "added mass chi=1.6",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796644602.0702243
+ },
+ "MassPtSix": {
+  "value": 0.4007589371378321,
+  "fmt": "{:.3f}",
+  "text": "0.401",
+  "desc": "added mass chi=0.6",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796644602.0695522
+ },
+ "MassRatio": {
+  "value": 23.185256301489975,
+  "fmt": "{:.0f}",
+  "text": "23",
+  "desc": "added mass ratio chi=1.6 / chi=0.6 at fixed b",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796644602.0688336
+ },
+ "PertErrChiOnePtSix": {
+  "value": 0.6053948950325251,
+  "fmt": "{:.2f}",
+  "text": "0.61",
+  "desc": "relative error (%) of the O(eps^2) velocity at chi=1.6, alpha=2 (Fig. 2)",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796644701.3619704
+ },
+ "PertErrChiOnePtTwoFive": {
+  "value": 0.021522826852135874,
+  "fmt": "{:.2f}",
+  "text": "0.02",
+  "desc": "relative error (%) of the O(eps^2) velocity at chi=1.25, alpha=2 (Fig. 2)",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796644701.3175027
+ },
+ "PertErrChiPtEight": {
+  "value": 0.004632821345716032,
+  "fmt": "{:.2f}",
+  "text": "0.00",
+  "desc": "relative error (%) of the O(eps^2) velocity at chi=0.8, alpha=2 (Fig. 2)",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796644701.2919433
+ },
+ "PertErrChiPtSix": {
+  "value": 0.09085337281760901,
+  "fmt": "{:.2f}",
+  "text": "0.09",
+  "desc": "relative error (%) of the O(eps^2) velocity at chi=0.6, alpha=2 (Fig. 2)",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796644701.3397856
+ },
+ "RatioEqVolOnePtSix": {
+  "value": 0.721958627992944,
+  "fmt": "{:.2f}",
+  "text": "0.72",
+  "desc": "U*/U*_sphere of equal volume, creep-only, chi=1.6, alpha=30",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796644602.0507474
+ },
+ "RatioEqVolPtSix": {
+  "value": 1.4118778994179921,
+  "fmt": "{:.2f}",
+  "text": "1.41",
+  "desc": "U*/U*_sphere of equal volume, creep-only, chi=0.6, alpha=30",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796644602.0324779
+ },
+ "RatioSameBOnePtSix": {
+  "value": 0.559639634227898,
+  "fmt": "{:.2f}",
+  "text": "0.56",
+  "desc": "U*/U*_sphere (same b), creep-only, chi=1.6, alpha=30 (Fig. 4b)",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796644602.049907
+ },
+ "RatioSameBPtSix": {
+  "value": 1.8272880149688484,
+  "fmt": "{:.2f}",
+  "text": "1.83",
+  "desc": "U*/U*_sphere (same b), creep-only, chi=0.6, alpha=30 (Fig. 4b)",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796644602.0316193
+ },
+ "ShapeHookOblateThirty": {
+  "value": -44.03604512141869,
+  "fmt": "{:.0f}",
+  "text": "\\ensuremath{-44}",
+  "desc": "shape effect (%) of the chi=1.6 creep-only particle at alpha=30 (Fig. 11a)",
+  "unit": "",
+  "source": "code/regime_error.py",
+  "recorded_at": 1796644502.6796286
+ },
+ "ShapeHookProlateThirty": {
+  "value": 82.72880098693116,
+  "fmt": "{:.0f}",
+  "text": "83",
+  "desc": "shape effect (%) of the chi=0.6 creep-only particle at alpha=30 (Fig. 11a)",
+  "unit": "",
+  "source": "code/regime_error.py",
+  "recorded_at": 1796644502.6788538
+ },
+ "SlopeOneOblate": {
+  "value": 1.9993542204789172,
+  "fmt": "{:.2f}",
+  "text": "2.00",
+  "desc": "log-log slope of the O(eps^1) error vs |eps|, alpha=2, oblate (Fig. 2b)",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796644701.2450156
+ },
+ "SlopeOneProlate": {
+  "value": 2.000076407347843,
+  "fmt": "{:.2f}",
+  "text": "2.00",
+  "desc": "log-log slope of the O(eps^1) error vs |eps|, alpha=2, prolate (Fig. 2b)",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796644701.2479846
+ },
+ "SlopeTwoOblate": {
+  "value": 3.2379237610775022,
+  "fmt": "{:.2f}",
+  "text": "3.24",
+  "desc": "log-log slope of the O(eps^2) error vs |eps|, alpha=2, oblate (Fig. 2b)",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796644701.2468476
+ },
+ "SlopeTwoProlate": {
+  "value": 2.386593408227537,
+  "fmt": "{:.2f}",
+  "text": "2.39",
+  "desc": "log-log slope of the O(eps^2) error vs |eps|, alpha=2, prolate (Fig. 2b)",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796644701.2491882
+ },
+ "UDefOnePtSixTwenty": {
+  "value": 0.01940944672596257,
+  "fmt": "{:.3f}",
+  "text": "0.019",
+  "desc": "U* default, chi=1.6, alpha=20.0 (Fig. 5)",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796644602.4006832
+ },
+ "UDefOnePtSixZero": {
+  "value": 0.18161171378224547,
+  "fmt": "{:.3f}",
+  "text": "0.182",
+  "desc": "U* default, chi=1.6, alpha=0.0 (Fig. 5)",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796644602.3836675
+ },
+ "UDefOneTwenty": {
+  "value": 0.05056653244685842,
+  "fmt": "{:.3f}",
+  "text": "0.051",
+  "desc": "U* default, chi=1.0, alpha=20.0 (Fig. 5)",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796644602.373743
+ },
+ "UDefOneZero": {
+  "value": 0.25974025974025927,
+  "fmt": "{:.3f}",
+  "text": "0.260",
+  "desc": "U* default, chi=1.0, alpha=0.0 (Fig. 5)",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796644602.3562129
+ },
+ "UDefPtSixTwenty": {
+  "value": 0.13832638738006384,
+  "fmt": "{:.3f}",
+  "text": "0.138",
+  "desc": "U* default, chi=0.6, alpha=20.0 (Fig. 5)",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796644602.3442514
+ },
+ "UDefPtSixZero": {
+  "value": 0.37566164975277566,
+  "fmt": "{:.3f}",
+  "text": "0.376",
+  "desc": "U* default, chi=0.6, alpha=0.0 (Fig. 5)",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796644602.326976
+ },
+ "UHookOnePtSixThirty": {
+  "value": 0.13243380657301404,
+  "fmt": "{:.3f}",
+  "text": "0.132",
+  "desc": "U* creep-only, chi=1.6, alpha=30.0 (Fig. 4)",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796644602.0143952
+ },
+ "UHookOnePtSixTwo": {
+  "value": 0.7495453119228851,
+  "fmt": "{:.3f}",
+  "text": "0.750",
+  "desc": "U* creep-only, chi=1.6, alpha=2.0 (Fig. 4)",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796644601.9970205
+ },
+ "UHookOneThirty": {
+  "value": 0.2366412213740447,
+  "fmt": "{:.3f}",
+  "text": "0.237",
+  "desc": "U* creep-only, chi=1.0, alpha=30.0 (Fig. 4)",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796644601.9796247
+ },
+ "UHookOneTwo": {
+  "value": 0.8709677419354847,
+  "fmt": "{:.3f}",
+  "text": "0.871",
+  "desc": "U* creep-only, chi=1.0, alpha=2.0 (Fig. 4)",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796644601.9618292
+ },
+ "UHookPtSixSmall": {
+  "value": 0.9999969030495923,
+  "fmt": "{:.5f}",
+  "text": "1.00000",
+  "desc": "U* creep-only, chi=0.6, alpha=0.01",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796644602.0678024
+ },
+ "UHookPtSixThirty": {
+  "value": 0.432411667664384,
+  "fmt": "{:.3f}",
+  "text": "0.432",
+  "desc": "U* creep-only, chi=0.6, alpha=30.0 (Fig. 4)",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796644601.9441426
+ },
+ "UHookPtSixTwo": {
+  "value": 0.9498463163231771,
+  "fmt": "{:.3f}",
+  "text": "0.950",
+  "desc": "U* creep-only, chi=0.6, alpha=2.0 (Fig. 4)",
+  "unit": "",
+  "source": "code/quoted.py",
+  "recorded_at": 1796644601.926389
+ }
+}

@@ -57,6 +57,20 @@ def _D_funcs():
     return out
 
 
+def numeric(alpha, k, Ct, Cm, Ch, prec=30):
+    """U*_0, U*_1, U*_2 at one alpha > 0: the same order-by-order equations as derive(), with the Brinkman
+    factors D_n^(j)(alpha) substituted as 30-digit numbers (exact rationals for the surface parameters)."""
+    P.ORDER = 2
+    par = {P.k: sp.Rational(k), P.Ct: sp.Rational(Ct), P.Cm: sp.Rational(Cm), P.Ch: sp.Rational(Ch)}
+    par.update({s: sp.Float(float(v), prec) for s, v in brinkman_D_numeric(float(alpha)).items()})
+    P.PARAMS = par
+    P.SIMP = lambda x: sp.N(x, prec)
+    P.RESID_NONZERO = lambda q: abs(complex(sp.N(q))) > 1e-15
+    tsol, Tm, inv = P.thermal()
+    fsol = P.flow(Tm, inv)
+    return [float(-fsol[P.Us[o]]) for o in range(3)]
+
+
 @lru_cache(maxsize=None)
 def functions(k, Ct, Cm, Ch):
     """Vectorised U*_j(alpha), j = 0, 1, 2, for the given surface parameters (derived on first use)."""

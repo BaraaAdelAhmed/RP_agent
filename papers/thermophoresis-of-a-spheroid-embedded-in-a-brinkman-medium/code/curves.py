@@ -2,9 +2,10 @@
 
 Writes figures/data/<figure>__<panel>.csv. Curves: at least 200 points, log spacing on log axes.
 """
+import os; [os.environ.setdefault(v, "1") for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS")]  # noqa: E702
 import numpy as np
 
-from common import CHIS, DEFAULT, HOOK, ALPHA_MAX, U, write_csv
+from common import CHIS, DEFAULT, HOOK, ALPHA_MAX, RESULTS, U, write_csv
 
 CHI_LAB = {c: f"chi={c:g}" for c in CHIS}
 
@@ -74,7 +75,7 @@ def regime():
         p = {kk: v for kk, v in par.items()}
         sph = np.array([U(1.0, al, **p) for al in a])
         G = np.array([[U(ci, al, **p) for al in a] for ci in c])
-        np.savez(f"../results/regime_{tag}.npz", alpha=a, chi=c, U=G, Usph=sph)
+        np.savez(RESULTS / f"regime_{tag}.npz", alpha=a, chi=c, U=G, Usph=sph)
 
 
 def _run(name):
