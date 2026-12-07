@@ -1,6 +1,6 @@
 # Build report — drift-and-dither-pulsed-laser-janus-particle-unsteady-brinkm
 
-Run at 2026-12-07 12:28
+Run at 2026-12-07 12:45
 
 ## 1. Solver tests
 
@@ -19,7 +19,7 @@ PASS  test_solver.py::test_stokes_branch_velocity_continuity  (0.0s)
 PASS  test_solver.py::test_stokes_drift_anderson  (0.0s)
 PASS  test_solver.py::test_stresslet_closed_form_vs_quadrature  (0.0s)
 PASS  test_solver.py::test_stresslet_stokes_far_field  (0.0s)
-PASS  test_solver.py::test_thermal_interface_conditions  (0.1s)
+PASS  test_solver.py::test_thermal_interface_conditions  (0.2s)
 PASS  test_solver.py::test_thermal_large_frequency_asymptote  (0.0s)
 ```
 
@@ -27,9 +27,9 @@ PASS  test_solver.py::test_thermal_large_frequency_asymptote  (0.0s)
 
 | Script | Exit | Time (s) |
 |---|---|---|
-| figures/schematic.py | 0 | 1.1 |
-| figures/convergence.py | 0 | 0.6 |
-| figures/make_figures.py | 0 | 10.8 |
+| figures/schematic.py | 0 | 2.4 |
+| figures/convergence.py | 0 | 0.5 |
+| figures/make_figures.py | 0 | 10.5 |
 
 ## 3. Figures
 

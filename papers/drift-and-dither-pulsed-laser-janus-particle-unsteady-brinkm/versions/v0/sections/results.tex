@@ -1,0 +1,278 @@
+\section{Results and discussion}
+\label{sec:results}
+
+The closed forms of \cref{sec:analysis} answer two practical questions about modulated heating. Does modulation
+change how the particle moves, beyond the average set by the mean power? And does it change what the particle does
+to the gel, the flow it drives and the heat it deposits? The answers depend on how the thermal wave, the network and
+the inertia of fluid and particle compete, which is set by $\OmT$, $\lambda$, $\kappa$ and $m^*\varepsilon$. We first
+fix realistic values of these groups and check the solution against known limits, and then follow the particle and
+the medium in turn.
+
+\subsection{Parameters, validation and convergence}
+\label{sec:setup}
+
+The baseline is a silica sphere of radius $1~\mu$m in a water-saturated gel (\cref{tab:params}). For water,
+$\OmT=1$ corresponds to $\omega=\valOmegaUnit$~s$^{-1}$, a modulation frequency of \valFreqUnitkHz~kHz; since the frequency scales as $\OmT^2$,
+the range $0.1\le\OmT\le30$ covers modulation from about 200~Hz to about 20~MHz, and larger particles shift it
+down as $a^{-2}$.
+Permeabilities of hydrogels and tissue between $10^{-15}$ and $10^{-12}$~m$^2$ give $1\le\lambda\le30$, and
+$\lambda=0$ is the liquid limit. Four materials span the conductivity ratio: polystyrene ($\kappa=0.2$,
+$\gamma=1$), silica ($\kappa=2.3$, $\gamma=6.1$), an oxide ceramic ($\kappa=20$, $\gamma=50$) and a highly conducting
+particle such as silicon ($\kappa=300$, $\gamma=850$); for solids in water $\gamma\approx2.6\kappa$, because their
+volumetric heat capacity is about $0.4$ times that of water. The density ratio of silica gives $m^*\varepsilon=2.1$,
+and $P=1/7$.
+
+\begin{table}[t]
+  \centering
+  \caption{Dimensionless parameters: baseline values and ranges explored.}
+  \label{tab:params}
+  \small
+  \begin{tabular}{llll}
+    \toprule
+    Group & Definition & Baseline & Range \\
+    \midrule
+    $\lambda$ & $a/\sqrt{\eta K}$ & 1 & 0--30 \\
+    $\OmT$ & $a\sqrt{\omega/\alpha_e}$ & 1 & 0.1--30 \\
+    $\kappa$ & $k_p/k_e$ & 2.3 (silica) & 0.1--1000 \\
+    $\gamma$ & $\alpha_p/\alpha_e$ & 6.1 (silica) & $\approx2.6\kappa$ \\
+    $m^*\varepsilon$ & $\rho_p\varepsilon/\rho$ & 2.1 & 1--18 \\
+    $P$ & $1/(\varepsilon\eta\mathrm{Pr})$ & 1/7 & -- \\
+    $\beta$ & modulation depth & 1 & 0--1 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\Cref{fig:validation} compares the three building blocks of the solution with independent results. The force on a
+rigid sphere, obtained by integrating the traction of the mode $n=1$ numerically, coincides with Brinkman's drag in
+steady flow and with the Stokes--Basset--added-mass force of an oscillating sphere in a liquid
+(\cref{fig:validation}a); the drift \cref{eq:Us} coincides with the squirmer speed of Nganguia and
+Pak\cite{nganguia2018squirming} for every $\kappa$ (\cref{fig:validation}b); and the surface amplitudes $c_1$ and
+$c_2$ computed with the stable recurrences of \cref{app:coeffs} coincide with an independent arbitrary-precision
+evaluation of the spherical Bessel and Hankel functions and approach the asymptote \cref{eq:cnhigh}
+(\cref{fig:validation}c). The test suite of the solver checks these limits and the boundary conditions, the
+closed-form stresslet against the Batchelor integral evaluated by quadrature, and the high-frequency limits
+\cref{eq:Uwhigh,eq:Sinf}. The truncated series for the fields converge as predicted in \cref{sec:closedforms}: from
+$N=32$ to $N=64$ the surface temperature at the cap pole changes by \valConvPoleErr\ in relative terms and the fields
+off the surface by at most \valConvFieldErr\ (\cref{tab:convergence} in \cref{app:traction}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_validation.pdf}
+  \caption{Validation. (a) Magnitude of the force on a rigid sphere, normalised by the Stokes drag, from the traction
+  integral (lines) against Brinkman's steady drag $1+\lambda+\lambda^2/9$ and the oscillating-sphere force of a
+  liquid (symbols), as functions of $\lambda$ (steady) or $M$ (oscillating, $\lambda=0$). (b) Drift $U_s$ against
+  the squirmer speed of Nganguia and Pak (symbols) for three conductivity ratios. (c) Surface amplitudes
+  $|c_n^\omega|/c_n^s$ for $n=1,2$ (silica) against an arbitrary-precision evaluation (symbols) and the
+  high-frequency asymptote \cref{eq:cnhigh} (dotted).}
+  \label{fig:validation}
+\end{figure}
+
+\subsection{Drift and dither of the particle}
+\label{sec:drift}
+
+The mean motion is set by the drift \cref{eq:Us}, shown in \cref{fig:drift}. Screening by the network reduces it
+monotonically, to \valDriftRatioLamThree\ of its liquid value at $\lambda=3$, \valDriftRatioLamTen\ at $\lambda=10$
+and \valDriftRatioLamThirty\ at $\lambda=30$, with the $\lambda^{-1}$ tail of \cref{sec:closedforms}. The network
+resists the translation of the particle through the term $\lambda^2/9$ of the drag but helps the slip through the
+term $\lambda$ of the thrust, and the resistance wins. The conductivity ratio only shifts the curves: polystyrene
+drifts \valDriftKappaRatio\ times faster than a particle with $\kappa=300$, which is the ratio of the factors
+$\kappa+2$. A gel slows a self-thermophoretic Janus particle in the same way as a squirmer with a tangential slip;
+the faster propulsion predicted by Leshansky\cite{leshansky2009enhanced} for swimmers that push on the network is not
+available to a phoretic particle.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=3.4in]{figures/fig_drift.pdf}
+  \caption{Drift $U_s$ (in units of $\Uref=\mu_T\bar q/k_e$) as a function of the Brinkman number $\lambda$ for
+  four conductivity ratios. The drift decreases monotonically with screening; $\kappa$ rescales it by $1/(\kappa+2)$.}
+  \label{fig:drift}
+\end{figure}
+
+The oscillating part of the velocity is shown in \cref{fig:dither_lambda} for silica. Up to $\OmT\approx1$ the
+particle follows the heating quasi-steadily; beyond, the dither falls, to one half of the drift at
+$\OmT=\valDitherHalfOm$ in a liquid and at $\OmT=\valDitherHalfOmLamThirty$ for $\lambda=30$, and decays as
+$\OmT^{-2}$ with a lag approaching $90^\circ$, as \cref{eq:Uwhigh} predicts. Screening moves the corner to higher
+frequency because the Darcy drag $\lambda^2$ dominates the inertia $M^2$ up to $M\approx\lambda$, so the mechanical
+factor remains close to its steady value; for $\lambda=30$ the hydrodynamic part of the lag has not developed within
+the plotted range. Over all screening numbers, frequencies and the four materials, $|U_\omega|/U_s$ never exceeds
+\valDitherMax: the dither is at most equal to the drift, so even with full modulation, $\beta=1$, the particle never
+moves backward. The thermal factor and the mechanical factor of \cref{eq:Uw} are both responses of dissipative
+systems without a restoring force, and each only attenuates and delays. In physical units the dither is small: for a
+drift of $5~\mu$m\,s$^{-1}$ at $\OmT=1$ and $\lambda=1$, the displacement amplitude during one cycle is
+\valDitherAmpPm~pm, so the modulation does not show up in particle tracking and the observable motion is the drift
+alone.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_dither_lambda.pdf}
+  \caption{Dither of a silica particle ($\kappa=2.3$, $\gamma=6.1$, $m^*\varepsilon=2.1$): (a) amplitude
+  $|U_\omega|/U_s$ and (b) phase lag $\varphi_U=\arg U_\omega$ as functions of $\OmT$ for four Brinkman numbers. The
+  dither never exceeds the drift and decays as $\OmT^{-2}$ with a lag tending to $90^\circ$.}
+  \label{fig:dither_lambda}
+\end{figure}
+
+The inertia of the particle sets the corner, as \cref{fig:dither_inertia} shows for $\lambda=1$ and density
+ratios from a neutrally buoyant polymer ($m^*\varepsilon=1$) through silica and magnetite to gold
+($m^*\varepsilon=18$). The thermal lag of $c_1$ alone (grey line) saturates at $45^\circ$; the rest of the lag is
+mechanical. For silica at $\OmT=1$ the total lag is only \valPhaseLamOneOmOne$^\circ$, and it reaches
+\valPhaseMaxLamOne$^\circ$ at the end of the range. A heavier particle lowers the corner and increases the lag. For
+gold the inertia of the particle dominates the denominator of \cref{eq:Uw} before the history force has grown, so the
+mechanical lag first approaches $90^\circ$ and the total lag overshoots $90^\circ$ near $\OmT\approx8$; at
+higher frequency the term $\Gamma$ of the thrust brings the mechanical part back to $45^\circ$ and the total to the
+$90^\circ$ of \cref{eq:Uwhigh}. The conductivity of the particle
+acts through the thermal factor only (\cref{fig:dither_kappa}): a conducting particle exchanges heat with its
+interior quickly and keeps its surface temperature closer to the quasi-steady value, so its dither decays later and
+lags less, in line with the effusivity factor $1+\kappa/\sqrt\gamma$ of \cref{eq:Uwhigh}. Together,
+\cref{fig:dither_lambda,fig:dither_inertia,fig:dither_kappa} show that for the motion of the particle, modulation
+at the same mean power only adds a small, delayed oscillation to the drift.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_dither_inertia.pdf}
+  \caption{Effect of particle inertia on the dither in a gel with $\lambda=1$ ($\kappa=2.3$, $\gamma=6.1$):
+  (a) amplitude and (b) phase lag for four values of $m^*\varepsilon$, from a neutrally buoyant particle to gold. The
+  grey line in (b) is the thermal lag $\arg c_1$ alone.}
+  \label{fig:dither_inertia}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_dither_kappa.pdf}
+  \caption{Effect of the particle material on the dither for $\lambda=1$ and $m^*\varepsilon=2.1$: (a) amplitude and
+  (b) phase lag for four conductivity ratios, with $\gamma=1$, 6.1, 50 and 850 respectively.}
+  \label{fig:dither_kappa}
+\end{figure}
+
+\subsection{Stirring and heating of the medium, and the limits of the model}
+\label{sec:stir}
+
+The particle stirs the gel through its force dipole, and here modulation does more than add a small oscillation.
+\Cref{fig:stresslet_lambda} shows the oscillating stresslet of a silica particle. At $\OmT=10$ in a liquid it retains
+\valSRatioOmTenLamZero\ of its steady value, while the dither has fallen to \valURatioOmTenLamZero\ of the drift:
+modulated heating keeps stirring the fluid at frequencies where the particle has stopped following it. The reason is
+in \cref{eq:Sratio}: the stresslet mode exerts no net force, so the inertia of the particle does not filter it, and
+the thinning viscous layer raises the force dipole in proportion to $|\Gamma|$ while the thermal wave lowers $c_2$
+in proportion to $\OmT^{-1}$. The two effects cancel at high frequency, and in a liquid $|S_\omega|/S_s$ tends to the
+constant \valSasymSilica\ of \cref{eq:Sinf} with a vanishing phase lag, as the curve for $\lambda=0$ shows. Screening
+removes this compensation: for $\lambda\gg M$ the hydrodynamic factor stays close to its steady value, the stresslet
+decays with the thermal factor alone (to \valSRatioOmThirtyLamThirty\ at $\OmT=30$ for $\lambda=30$) and lags by
+almost $45^\circ$. For silica the oscillating stresslet never exceeds the steady one by more than a fraction of a
+percent (maximum \valSmaxSilica), so the particle remains a puller throughout the cycle. The steady stresslet itself
+grows with screening, by a factor \valSsteadyRatioLamTen\ at $\lambda=10$, because the slip shears a thinner layer.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_stresslet_lambda.pdf}
+  \caption{Oscillating stresslet of a silica particle: (a) $|S_\omega|/S_s$ and (b) phase lag $\varphi_S=\arg
+  S_\omega$ as functions of $\OmT$ for four Brinkman numbers. In a liquid the ratio tends to the constant of
+  \cref{eq:Sinf}; screening makes it decay with the thermal factor.}
+  \label{fig:stresslet_lambda}
+\end{figure}
+
+The material of the particle decides whether the stress dipole can reverse (\cref{fig:stresslet_kappa}). A
+conducting particle keeps $c_2$ quasi-steady up to higher frequency, while the viscous layer already thins, so the
+hydrodynamic factor of \cref{eq:Sratio} wins: at $\lambda=1$ the oscillating stresslet exceeds the steady one by ten
+percent from $\OmT=\valSonsetKapHigh$ and reaches \valSmaxKapHigh\ times the steady value for $\kappa=300$ within the
+plotted range (\valSmaxKapTwenty\ for $\kappa=20$), leading the heating instead of lagging it. With
+$|S_\omega|/S_s=\valSmaxKapHigh$, any modulation depth above $\beta=\valMinDepthReversal$ makes the stresslet change
+sign during the cycle, and with $\beta=1$ the particle is a pusher for a fraction \valPusherFraction\ of each period
+although its average stress dipole is that of a puller. \Cref{fig:map} maps where this happens. The black contour
+encloses the region where $|S_\omega|$ exceeds $S_s$ by more than ten percent: in a liquid it starts at
+$\kappa=\valKapCritLamZero$, below the high-frequency criterion $\kappa>\valKapAsym$ of \cref{sec:closedforms}
+because at intermediate frequencies the thermal factor of a moderately conducting particle has not yet started to
+fall while the hydrodynamic factor already grows; for $\lambda=3$ the region starts at $\kappa=\valKapCritLamThree$
+and at higher frequency. The dashed contours show that the region lies mostly where the dither has fallen well
+below the drift. Modulation therefore
+gives a conducting particle a stirring pattern that alternates between puller and pusher at a fixed mean position, a
+regime that does not exist under steady heating, and the network of a gel suppresses it.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_stresslet_kappa.pdf}
+  \caption{Effect of the particle material on the oscillating stresslet for $\lambda=1$: (a) $|S_\omega|/S_s$ and
+  (b) phase lag for four conductivity ratios ($\gamma=1$, 6.1, 50, 850). Conducting particles have $|S_\omega|>S_s$
+  at high frequency, with a phase lead.}
+  \label{fig:stresslet_kappa}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_map.pdf}
+  \caption{Regime map in the plane of the thermal Womersley number $\OmT$ and the conductivity ratio $\kappa$, with
+  $\gamma=2.6\kappa$: colour, $\log_{10}(|S_\omega|/S_s)$; solid line, $|S_\omega|/S_s=1.1$, inside which the stress
+  dipole reverses during part of each cycle for modulation depths above $S_s/|S_\omega|$; dashed lines,
+  $|U_\omega|/U_s$. (a) Liquid, $\lambda=0$; (b) gel, $\lambda=3$.}
+  \label{fig:map}
+\end{figure}
+
+How far the oscillating stirring reaches is a separate question, because the surface stresslet is not the
+coefficient of a far field in a Brinkman medium. \Cref{fig:flow_reach} compares the radial velocity of the mode $n=2$
+on the equatorial plane with its steady value. In a liquid the steady stirring flow decays algebraically, while the
+oscillating one is confined to the viscous layer of thickness $1/\Re\Gamma$, so the ratio decreases with distance,
+faster at higher frequency: at $\OmT=9$ it has fallen to \valFlowRatioOmNineRTwo\ one radius from the surface. In a
+gel both flows are screened at the same rate as long as $M<\lambda$, and the ratio is nearly independent of distance
+beyond $r\approx1.5$. For silica the ratio stays below \valFlowRatioWorst\ everywhere: modulation localises the
+stirring rather than extending it. \Cref{fig:streamlines} shows the resulting flow in the laboratory frame for
+$\lambda=1$ and $\OmT=2$. The steady pattern is that of a self-propelled puller; at maximum heating ($t=0$) the same
+pattern is about twice as strong, and half a period later, with the laser at its minimum, the flow nearly vanishes
+but not completely, because the flow lags the heating.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_flow_reach.pdf}
+  \caption{Reach of the oscillating stirring: ratio of the oscillating to the steady radial velocity of the mode
+  $n=2$ on the equator, $\theta=\pi/2$, as a function of distance for four frequencies; silica, (a) $\lambda=0$,
+  (b) $\lambda=3$.}
+  \label{fig:flow_reach}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_streamlines.pdf}
+  \caption{Streamlines in the laboratory frame for a silica particle, $\lambda=1$, $\OmT=2$, $\beta=1$: (a) steady
+  (time-averaged) flow; (b)--(e) instantaneous flow at four phases of the heating. Solid and dashed lines are
+  streamlines of opposite circulation; the cap is shaded.}
+  \label{fig:streamlines}
+\end{figure}
+
+Modulation also changes where the gel is heated. \Cref{fig:heating} shows the oscillating temperature on the axis
+relative to the steady one. The ratio decays exponentially with distance at the rate $\OmT/\sqrt2$ of
+\cref{sec:closedforms}: at $\OmT=3$ it is \valHeatSurfOmThree\ at the cap pole and \valHeatTwoOmThree\ one radius
+further out. With $\beta=1$ the peak temperature at the pole reaches \valPeakRatioLowOm\ times the temperature under
+continuous heating at $\OmT=0.1$, but this excess is confined to a shell of thickness $\delta_T$ around the particle
+(\cref{fig:temperature}); farther away the medium sees only the mean power. The conductivity of the particle changes
+the surface value of the ratio but not the decay. A modulated laser therefore concentrates the temperature peaks next
+to the particle, which matters for temperature-sensitive surroundings such as cells, and the confinement tightens as
+the frequency rises.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_heating.pdf}
+  \caption{Excess heating on the axis on the cap side: $|\Theta^\omega_e|/\Theta^s_e$ as a function of the distance
+  $d$ from the centre for four frequencies; (a) silica, (b) polystyrene. The oscillating heating is confined within
+  about one thermal penetration depth.}
+  \label{fig:heating}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_temperature.pdf}
+  \caption{Amplitude of the temperature rise, normalised by its maximum, around a silica particle: (a) steady;
+  (b)--(d) oscillating part at three frequencies. The particle outline is drawn in white.}
+  \label{fig:temperature}
+\end{figure}
+
+These results rest on a linear theory, and its limits mark where they stop applying. The dither displacement of a few
+tens of picometres is far below the particle size, so the linearisation of the boundary conditions holds; the
+linearisation of the slip in the temperature requires temperature rises small enough for $\mu_T$ and $\mu$ to stay
+constant, which fails near the cap at high laser power. The model fixes the orientation of the cap and assumes that
+the illuminated hemisphere faces the beam; a particle that rotates out of the beam heats its cap less, and the drift
+then depends on orientation. Optical forces were left out: radiation pressure on the cap is proportional to $q(t)$
+and directed along the beam, so it adds the response of a rigid sphere driven by a harmonic force, a dither without
+thermal lag that superposes on the present one \TODO{authors: estimate the radiation-pressure force for the
+experimental beam and compare with the thermophoretic thrust $4\pi(1+\Gamma)c_1$}. The Brinkman description assumes
+a rigid matrix and pores smaller than the particle; in soft gels the network deforms with the flow, and the value of
+$\mu_T$ inside a gel is not known. Finally, the cap is treated as a surface source; for nanosecond pulses, as in the
+experiments of Khoshzaban et al.\cite{khoshzaban2025dynamics}, the heat capacity of the cap and the nonlinear
+heating of the liquid next to it become important. Within these limits, the stirring results are robust because they
+follow from the ratio \cref{eq:Sratio}, which does not depend on $\mu_T$ or on the mean power.
