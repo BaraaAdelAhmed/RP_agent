@@ -1,13 +1,18 @@
 {
-  "stage": "structure",
+  "stage": "drafting",
   "novelty_approved": true,
-  "structure_approved": false,
-  "working_title": "",
+  "structure_approved": true,
+  "working_title": "Thermophoresis of a slightly deformed aerosol spheroid embedded in a Brinkman medium",
   "novelty_verdict": "Novel (combination), ~75% confidence",
   "approvals": [
     {
       "gate": "novelty",
       "quote": "I approve the novelty, go ahead to titles and structure",
+      "verified_by_hook": false
+    },
+    {
+      "gate": "structure",
+      "quote": "I approve the structure, use Thermophoresis of a slightly deformed aerosol spheroid embedded in a Brinkman medium",
       "verified_by_hook": false
     }
   ],

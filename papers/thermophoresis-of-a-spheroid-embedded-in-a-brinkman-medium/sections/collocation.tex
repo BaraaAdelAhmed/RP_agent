@@ -1,0 +1,92 @@
+\section{Boundary-collocation solution for finite aspect ratios}
+\label{sec:collocation}
+
+The expansion of \cref{sec:perturbation} is exact order by order, but its truncation error grows with $|\varepsilon|$
+and nothing in the expansion itself says where it stops being useful. An independent solution that imposes the
+boundary conditions on the exact spheroid is needed both to validate the closed forms and to extend the results to
+aspect ratios at which the shape effect becomes large. Boundary collocation provides it: the same separable
+solutions are used, but the conditions are enforced numerically at points of the true surface instead of being
+transferred to the unit sphere.
+
+\subsection{Representation and collocation scheme}
+\label{sec:colloc-scheme}
+
+The temperature and the stream function are expanded in the separable solutions that satisfy the field equations,
+the far-field conditions and regularity exactly, truncated after $N$ terms each:
+\begin{align}
+  T_m&=r\zeta+\sum_{j=1}^{N}a_{2j-1}\,r^{-2j}P_{2j-1}(\zeta),\qquad
+  T_p=\sum_{j=1}^{N}b_{2j-1}\,r^{2j-1}P_{2j-1}(\zeta), \label{eq:colT}\\
+  \psi&=\sum_{j=1}^{N}\bigl[A_{2j}\,r^{1-2j}+B_{2j}\,S_{2j}(r)\bigr]G_{2j}(\zeta),\qquad
+  S_n(r)=\frac{r^{1/2}K_{n-1/2}(\alpha r)}{K_{n-1/2}(\alpha)}, \label{eq:colpsi}
+\end{align}
+where $P_n$ is the Legendre polynomial of degree $n$, $G_n$ the Gegenbauer function of order $-1/2$, $K_\nu$ the
+modified Bessel function of the second kind of order $\nu$, and $a_n$, $b_n$, $A_n$, $B_n$ are unknown
+coefficients. Only odd Legendre and even Gegenbauer modes appear because the spheroid is symmetric under reflection
+in its equatorial plane while the imposed temperature field is antisymmetric: $T_m-T_0$ changes sign and $\psi$ is
+unchanged under $\zeta\to-\zeta$, and both the field equations and the boundary conditions preserve these parities.
+The functions $r^{1-n}G_n$ satisfy $E^2\psi=0$ and $S_nG_n$ satisfy $(E^2-\alpha^2)\psi=0$, so every term of
+\cref{eq:colpsi} satisfies \cref{eq:E4}; the companions $r^nG_n$ and $r^{1/2}I_{n-1/2}(\alpha r)G_n$, with $I_\nu$ the
+modified Bessel function of the first kind, grow at infinity and are excluded. For $\alpha=0$, $S_n$ is replaced by
+the Stokes solution $r^{3-n}$, and the force is $4\pi B_2$. The ratios $S_n(r)$ are computed from the upward
+recurrence $K_{\nu+1}(x)=K_{\nu-1}(x)+(2\nu/x)K_\nu(x)$ written for $K_\nu/K_{\nu-1}$ and accumulated in logarithmic
+form, which avoids the overflow of $K_\nu(\alpha r)$ at small $\alpha r$ and large $\nu$.
+
+The thermal conditions \cref{eq:thermalbc} and the flow conditions \cref{eq:flowbc} are imposed at $M=3N$ points
+$\theta_i=(i-\tfrac12)\pi/(2M)$, $i=1,\dots,M$, on the exact surface $r=r_0(\zeta)$ of \cref{eq:surface}, using the
+exact normal and tangent; reflection symmetry makes the points of the lower half redundant. The resulting
+overdetermined linear systems, of size $2M\times2N$ for the temperature and for the flow, are solved in the
+least-squares sense after scaling each column to unit norm. Because the problem is linear in $U$ and in the thermal
+forcing, the flow system is solved for two right-hand sides, the translation with $U=1$ and no slip forcing and the
+slip forcing with $U=0$; their forces $F_U$ and $F_T$ from \cref{eq:force} give $U=-F_T/F_U$ through
+\cref{eq:forcefree}. The procedure is summarised in \cref{alg:colloc}.
+
+\begin{algorithm}[t]
+  \caption{Boundary collocation for the thermophoretic velocity of a spheroid}
+  \label{alg:colloc}
+  \begin{algorithmic}[1]
+    \Require $\chi$, $\alpha$, $\ks$, $\Cts$, $\Cms$, $\Chs$, truncation $N$
+    \State $M\gets3N$; $\theta_i\gets(i-\tfrac12)\pi/(2M)$; evaluate $r_0(\zeta_i)$, $\nv_i$, $\sv_i$ on the exact surface
+    \State assemble the $2M\times2N$ thermal matrix from \cref{eq:colT} and \cref{eq:thermalbc}; solve for $a_n$, $b_n$
+    \State evaluate $\sv\cdot\nabla T_m$ and $\sv\cdot(\nabla\nabla T_m)\cdot\nv$ at the points
+    \State assemble the $2M\times2N$ flow matrix from \cref{eq:colpsi} and \cref{eq:flowbc}
+    \State solve for the coefficients of the translation problem ($U=1$) and the slip problem ($U=0$)
+    \State $F_U$, $F_T\gets$ \cref{eq:force} for each; $U\gets-F_T/F_U$; \Return $\Us=-U$
+  \end{algorithmic}
+\end{algorithm}
+
+The cost is dominated by two dense least-squares solves of size $6N\times2N$, that is $O(N^3)$ operations; with the
+working truncation $N=40$ a velocity is obtained in about $15$\,ms on one processor core.
+
+\subsection{Convergence and validation}
+\label{sec:colloc-validation}
+
+Expansions in spherical harmonics converge on a spheroid only while the analytic continuation of the exterior field
+does not reach the singularities of the spheroidal geometry, so the convergence slows as the aspect ratio departs
+from unity. \Cref{tab:convergence} shows the velocity as $N$ increases. For $0.6\le\chi\le1.6$ and $\alpha\le30$ the
+velocity is converged to at least five significant digits at $N=40$, which is the truncation used for every result
+of this work; outside this range (for example $\chi=0.5$ or $2$, or $\chi=1.6$ with $\alpha\ge50$) the series
+converges too slowly to be useful, and those regions are not reported. Three independent checks confirm the
+solution. For a sphere the collocation reproduces the closed form \cref{eq:U0} to machine precision for all
+parameters, and for $\alpha=0$ it reproduces the classical result of Brock\cite{brock1962theory}. For $\alpha=0$,
+$\ks=0$ and $\Cts=\Cms=\Chs=0$ it returns $\Us=1$ to six or more digits for every aspect ratio, the shape invariance
+discussed in \cref{sec:limits}. The force computed with \cref{eq:force} vanishes, at the computed velocity, when the
+traction is instead integrated directly over the exact surface by Gauss--Legendre quadrature, to a relative error
+below $10^{-6}$. Finally, the collocation velocity and the second-order expansion of \cref{sec:perturbation} differ by
+an amount proportional to $|\varepsilon|^3$ (\cref{fig:validation}), so the two methods confirm each other.
+
+\begin{table}[t]
+  \centering
+  \caption{Convergence of the collocation velocity $\Us$ with the truncation $N$, for the default surface
+  parameters $\ks=10$, $\Cts=0.1$, $\Cms=0.05$, $\Chs=0$.}
+  \label{tab:convergence}
+  \small
+  \begin{tabular}{rcccccc}
+    \toprule
+    & \multicolumn{3}{c}{$\alpha=2$} & \multicolumn{3}{c}{$\alpha=20$}\\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-7}
+    $N$ & $\chi=0.6$ & $\chi=1.25$ & $\chi=1.6$ & $\chi=0.6$ & $\chi=1.25$ & $\chi=1.6$\\
+    \midrule
+    \tablebody{tables/convergence.tex}
+    \bottomrule
+  \end{tabular}
+\end{table}

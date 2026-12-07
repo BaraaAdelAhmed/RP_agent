@@ -66,7 +66,7 @@ Guide bullets: aerosol filtration context → clear-gas shape invariance vs no n
 ## 5. Results and Discussion
 5.1 Parameters, baselines and validation
     - Table 1: dimensionless parameters and realistic ranges for fibrous filters (α 0–20, k* 0.01–100 log, C_s 1.17,
-      C̃_t 0–0.5, C̃_m 0–0.5, C̃_h 0–0.3, χ 0.5–2). Baselines: sphere in Brinkman (FR2019), spheroid in a clear gas
+      C̃_t 0–0.5, C̃_m 0–0.5, C̃_h 0–0.3, χ 0.6–1.6). Baselines: sphere in Brinkman (FR2019), spheroid in a clear gas
       (Keh & Ou 2004), O(ε) clear-gas theory.
     - Table 2: comparison with published values (limits). Table 3: collocation convergence.
 5.2 Shape–permeability coupling
@@ -90,7 +90,7 @@ C. Derivation of the force formula in a Brinkman medium.
 Non-parametric:
 - Fig. 1 Schematic: oblate and prolate spheroid (two insets), semi-axes b and b(1+ε), axis z, E∞ arrow, fibrous
   medium shading with K, μ̃, k_A; particle k_p; U along −z. No boundary conditions.
-- Fig. 2 Validation: U* vs aspect ratio χ ∈ [0.5, 2] at α = 0 — collocation (markers), exact Keh & Ou 2004 (line),
+- Fig. 2 Validation: U* vs aspect ratio χ ∈ [0.6, 1.6] at α = 0 — collocation (markers), exact Keh & Ou 2004 (line),
   O(ε) and O(ε²) (dashed); claim: O(ε²) good to |ε| ≲ 0.3, collocation exact.
 - Fig. 3 Streamlines (4 panels, lab frame): oblate χ = 1.3 and prolate χ = 0.7, at α = 0 and α = 5, insulating,
   pure creep; claim: screening confines the disturbance, the pressure dipole survives.
@@ -101,7 +101,7 @@ k* = 0.1, C_s = 1.17, C̃_t = 0.1, C̃_m = 0.1, C̃_h = 0, α = 2, χ = 1.3. Cur
 `rp.py curves` in Stage 4.
 - P1 U* vs α (log, 10⁻²–10²), curves χ ∈ {0.6, 0.8, 1, 1.25, 1.6}, insulating pure creep (k* = 0, C̃_t = C̃_m = 0):
   curves coincide at α → 0 (invariance) and fan out for α ≳ 0.3 — the headline figure.
-- P2 U* vs χ (0.5–2), curves α ∈ {0, 0.5, 2, 5, 20}; collocation markers on perturbation lines; oblate/prolate
+- P2 U* vs χ (0.6–1.6), curves α ∈ {0, 0.5, 2, 5, 20}; collocation markers on perturbation lines; oblate/prolate
   asymmetry grows with α.
 - P3 U* vs k* (log, 10⁻²–10²), curves χ ∈ {0.6, 1, 1.6}, α = 2: conductivity reverses/attenuates shape effects.
 - P4 U* vs C̃_t (0–0.5), curves α ∈ {0, 1, 5, 20}.
@@ -112,3 +112,7 @@ k* = 0.1, C_s = 1.17, C̃_t = 0.1, C̃_m = 0.1, C̃_h = 0, α = 2, χ = 1.3. Cur
 - P8 Regime map in the (α, χ) plane: contours of |Λ − 1| (shape effect, %) with the line where O(ε²) error = 1%.
 - P9 Application: dimensional thermophoretic velocity vs particle polar semi-axis b (0.1–10 μm) in a filter of
   given K, for χ ∈ {0.5, 1, 2}; claim: shape-selective separation window.
+
+
+Note (Stage 4): collocation in spherical harmonics converges to 5–6 digits only for 0.6 ≤ χ ≤ 1.6 (N = 32);
+the plotted range of χ is restricted accordingly.
