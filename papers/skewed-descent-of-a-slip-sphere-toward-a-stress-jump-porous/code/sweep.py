@@ -10,6 +10,9 @@ OUT = HERE.parent / "data" / "coeffs"
 DEFAULT = dict(kappa=1.0, beta=10.0, alpha=10.0, sigma=0.3, eta=1.0)
 INF = float('inf')
 EPS_MIN, EPS_MAX = 0.03, 10.0
+# wavenumber panel width: 2.0 agrees with 0.5 to 4e-8 (f_n), 5e-7 (rolling) at eps = 0.05, N = 40
+# (notes/validation_findings.md); the first 700 cached solves used 0.5
+PANEL = 2.0
 
 
 def gaps(n):
@@ -45,6 +48,17 @@ def parameter_sets():
     return S
 
 
+MAP_ALPHA = (1.0, 3.0, 10.0, 30.0, 100.0)
+MAP_SIGMA = (-0.9, -0.5, 0.0, 0.5, 0.9)
+MAP_KAPPA = (0.0, 1.0, INF)
+MAP_EPS = 0.05
+
+
+def rolling_map_jobs():
+    """rolling ratio near contact on the (alpha, sigma) plane for the bubble, the drop and the slip solid"""
+    return [(pset(alpha=a, sigma=s, kappa=k), MAP_EPS) for k in MAP_KAPPA for a in MAP_ALPHA for s in MAP_SIGMA]
+
+
 def key(p, eps):
     s = json.dumps(dict(p, eps=float(eps)), sort_keys=True)
     return hashlib.sha1(s.encode()).hexdigest()[:16]
@@ -62,8 +76,8 @@ def solve_one(args):
     wall = 'noslip' if np.isinf(a) else None
     kap = 1e-8 if p['kappa'] == 0 else p['kappa']
     o = method2.coefficients(1.0 + eps, kap, p['beta'], alpha=(a if np.isfinite(a) else 10.0),
-                             eta_t=1.0 / p['eta'] ** 2, sigma=p['sigma'], wall=wall, N=trunc(eps))
-    rec = dict(p, eps=float(eps), N=trunc(eps), seconds=round(time.time() - t, 1),
+                             eta_t=1.0 / p['eta'] ** 2, sigma=p['sigma'], wall=wall, N=trunc(eps), panel=PANEL)
+    rec = dict(p, eps=float(eps), N=trunc(eps), panel=PANEL, seconds=round(time.time() - t, 1),
                **{k: float(v) for k, v in o.items()})
     f.write_text(json.dumps(rec, default=str))
     return rec
@@ -74,6 +88,7 @@ def jobs():
     for name, (p, n) in parameter_sets().items():
         for e in gaps(n):
             J.append((p, e))
+    J += rolling_map_jobs()
     seen, out = set(), []
     for p, e in J:
         k = key(p, e)
@@ -81,6 +96,11 @@ def jobs():
             seen.add(k); out.append((p, e))
     out.sort(key=lambda j: -j[1])          # wide gaps (cheap) first
     return out
+
+
+def load_one(p, eps):
+    f = OUT / f"{key(p, eps)}.json"
+    return json.loads(f.read_text()) if f.exists() else None
 
 
 def load(p, n):

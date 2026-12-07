@@ -34,7 +34,25 @@ where, following Faltas et al.~\cite{faltas2021axisymmetric}, $\eta = (\mu/\tild
 
 Three further assumptions complete the model. First, the drop remains spherical. The capillary number $Ca = \mu U/\gamma$, where $\gamma$ is the interfacial tension, measures the viscous stresses against the Laplace pressure; the largest gap pressure, reached for a rigid sphere near a rigid wall, is of order $\mu U/(a\varepsilon^2)$, so the deflection of the interface is small compared with the gap when $Ca \ll \varepsilon^3$, which holds down to the smallest clearance used here ($\varepsilon = 0.03$) for $Ca \lesssim 10^{-6}$, typical of micrometre emulsion drops. Second, the bed is rigid, homogeneous and isotropic, and the continuum Brinkman description is meaningful only on scales larger than the pore size, which is of order $\sqrt{K}$; since $\sqrt{K}/a = \eta/\alpha$, the description holds for clearances $\varepsilon \gg \eta/\alpha$, and the near-contact results are interpreted with this bound in mind (\cref{tab:applications}). Third, the drop interface carries no surfactant, so that the interfacial stresses are continuous in the tangential direction and any departure from the no-slip condition between the two liquids is represented by a Navier slip coefficient $\beta$, as in the slip-drop models of Das et al.~\cite{das2018influence} and Rahnama Falavarjani and Sala\v{c}~\cite{rahnamafalavarjani2023modeling}.
 
-The problem then depends on seven dimensionless groups: the clearance $\varepsilon$, the permeability parameter $\alpha$, the viscosity-ratio parameter $\eta$ and the stress-jump coefficient $\sigma$ of the bed, the viscosity ratio $\kappa$ and the slip parameter $\beta^* = \beta a/\mu$ of the drop, and the inclination $\theta$ of the driving force. \Cref{tab:applications} lists the ranges that these groups take in the applications that motivate the study. \TODO{Table 1 (application range): drop radius, permeability, viscosity ratio, $\alpha$, $\varepsilon_{\min} \approx \eta/\alpha$ and $Ca$ for oil drops on separation membranes, emulsion drops on filter cakes, bubbles on biofilms, carrier droplets near hydrogels and colloids on sediment beds, each value with its source.}
+The problem then depends on seven dimensionless groups: the clearance $\varepsilon$, the permeability parameter $\alpha$, the viscosity-ratio parameter $\eta$ and the stress-jump coefficient $\sigma$ of the bed, the viscosity ratio $\kappa$ and the slip parameter $\beta^* = \beta a/\mu$ of the drop, and the inclination $\theta$ of the driving force. \Cref{tab:applications} lists the applications that motivate the study and the quantities that fix these groups in each of them; the parameter ranges of \cref{sec:results} are chosen to cover them.
+
+\begin{table}[!htbp]
+\centering
+\caption{Applications and the dimensionless groups they imply: drop or particle radius $a$, permeability $K$ of the bed, viscosity ratio $\kappa$, permeability parameter $\alpha$ (with $\eta = 1$), the smallest clearance $\varepsilon_{\min} \approx \eta/\alpha$ at which the Brinkman continuum holds, and the capillary number $Ca$.}
+\label{tab:applications}
+\small
+\begin{tabular}{p{5.6cm}llllll}
+\toprule
+Application & $a$ & $K$ & $\kappa$ & $\alpha$ & $\varepsilon_{\min}$ & $Ca$ \\
+\midrule
+Oil drops on ceramic microfiltration membranes~\cite{nagasawa2020filtration} & \TODO{} & \TODO{} & \TODO{} & \TODO{} & \TODO{} & \TODO{} \\
+Carrier droplets near the endothelial glycocalyx~\cite{damiano2004motion} & \TODO{} & \TODO{} & \TODO{} & \TODO{} & \TODO{} & \TODO{} \\
+Bubbles and drops near bacterial biofilms~\cite{cogan2010multiphase} & \TODO{} & \TODO{} & \TODO{} & \TODO{} & \TODO{} & \TODO{} \\
+Emulsion drops on filter cakes & \TODO{} & \TODO{} & \TODO{} & \TODO{} & \TODO{} & \TODO{} \\
+Colloids settling on sediment beds & \TODO{} & \TODO{} & $\infty$ & \TODO{} & \TODO{} & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Conditions on the drop surface and at the porous interface}
 \label{sec:conditions}

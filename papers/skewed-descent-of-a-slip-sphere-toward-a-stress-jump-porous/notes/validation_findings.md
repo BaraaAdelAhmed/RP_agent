@@ -55,3 +55,5 @@ worded neutrally, after the author has looked at it.
   ε = 0.05: f_n = 3.16648/3.16649/3.16653 (N = 32/40/48); ε = 0.03: 3.3073/3.3076/3.3074 (N = 40/48/56), so
   four significant figures down to ε_min = 0.03.
 - Sweep started 2026-12-07 with 4 workers: 1032 solves (outline P1–P8, maps), cached in data/coeffs.
+- Wavenumber panel width: 2.0 (16 Gauss nodes per panel) agrees with 0.5 to 4e-8 (f_n), 7e-10 (f_t) and 5e-7
+  (rolling) at ε = 0.05, N = 40, and is 4× faster; the sweep used 0.5 for its first ~700 solves and 2.0 after.
