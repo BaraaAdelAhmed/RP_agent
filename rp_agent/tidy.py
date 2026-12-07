@@ -585,6 +585,37 @@ def number_appendix(root: Path, write: bool) -> list[str]:
         return in_app
 
     walk(root / "main.tex", False)
+    log += appendix_names(root, write)
+    return log
+
+
+APPENDIX_NAMES = ("\\crefname{appendix}{Appendix}{Appendices}\\Crefname{appendix}{Appendix}{Appendices}"
+                  "\\crefname{subappendix}{Appendix}{Appendices}\\Crefname{subappendix}{Appendix}{Appendices}")
+APPENDIX_ALIAS = "\\crefalias{section}{appendix}\\crefalias{subsection}{subappendix}"
+
+
+def appendix_names(root: Path, write: bool) -> list[str]:
+    """Make \\cref print "Appendix A" (not "Sec. A") for appendices and their subsections, in every class."""
+    main = root / "main.tex"
+    t = main.read_text(errors="replace")
+    if "cleveref" not in t or "\\appendix" not in "".join(f.read_text(errors="replace") for f in tex_files(root)):
+        return []
+    log, new = [], t
+    if "{subappendix}{Appendix}" not in new:
+        new = re.sub(r"\\crefname\{appendix\}\{[^}]*\}\{[^}]*\}\s*\n?|\\Crefname\{appendix\}\{[^}]*\}\{[^}]*\}\s*\n?",
+                     "", new)
+        new = new.replace("\\begin{document}", APPENDIX_NAMES + "\n\\begin{document}", 1)
+    files = {f: f.read_text(errors="replace") for f in tex_files(root)}
+    files[main] = new
+    for f, s in files.items():
+        if "\\appendix" in s and "crefalias{section}{appendix}" not in s:
+            s = re.sub(r"\\appendix\b", lambda m: "\\appendix\n" + APPENDIX_ALIAS, s, count=1)
+            files[f] = s
+    for f, s in files.items():
+        if s != f.read_text(errors="replace"):
+            log.append(f"{f.relative_to(root)}: appendices now referenced as \"Appendix A\" (not \"Sec. A\")")
+            if write:
+                f.write_text(s)
     return log
 
 

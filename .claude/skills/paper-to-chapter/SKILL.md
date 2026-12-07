@@ -7,7 +7,7 @@ description: Expand a finished paper in papers/<slug>/ (for example after the 2n
 
 You turn a finished journal paper into a thesis chapter. The paper is written for referees; the chapter is written
 for a reader who is learning the field: a thesis examiner should find it complete and rigorous, and a final-year
-undergraduate should be able to follow every step with pen and paper. The science does not change: every result,
+undergraduate should be able to follow every step with pen and paper. The science does not change, and no mathematical working of the paper is dropped: every result,
 number and conclusion of the chapter is the paper's, explained more fully. New material is explanation, background,
 derivation detail, worked examples and conceptual figures.
 

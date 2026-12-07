@@ -414,6 +414,10 @@ def style_check(lines: list[TexLine]) -> dict:
             if re.search(pat, low):
                 r["citation_wording"].append(f"{loc}: {why}: {tl.text.strip()[:90]}")
 
+    # Appendices referred to as sections by hand
+    for tl in body:
+        if re.search(r"\b(?:Sec\.|Section|Secs\.)\s*~?(?:\\ref\{app|[A-H]\b(?![a-z]))", tl.text):
+            r.setdefault("appendix_refs", []).append(f"{tl.file}:{tl.lineno}: {tl.text.strip()[:90]}")
     # Bridging words that must come with a justification (candidates; the reader judges each one).
     strong = BRIDGING_PHRASES[:-3]
     for tl in body:

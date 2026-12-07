@@ -24,6 +24,12 @@ The paper is judged as applied mathematics: the analysis must be complete and ch
   algebra, coefficient lists, matrix entries and convergence studies go to an appendix, **in full detail with every
   step**, and the main text points to it ("the coefficients are given in \cref{app:coeffs}"). An appendix is not a
   dumping ground: it has its own short introduction and the same notation.
+- **Never delete necessary mathematical working.** Expansions, series and asymptotic expansions, intermediate
+  steps, coefficient formulas and recurrence relations that a reader needs to reproduce a result (for example the
+  expansions behind the spheroid thermophoresis coefficients) are kept in full. Consolidating, restructuring or
+  moving mathematics means moving and merging it, never cutting it. A derivation may be shortened only where the
+  removed steps are trivial (one line of routine algebra) or are given in a cited reference, and the shortening is
+  listed in the draft report for the author.
 - **Few appendices, mathematics only:** appendices hold long mathematics and nothing else.
   - Discussion, physical interpretation, validation narrative, limitations and parameter choices belong in the body,
     next to the results they explain.
@@ -233,3 +239,7 @@ step of every draft (it takes a snapshot first and writes `notes/tidy_report.md`
 - **Aligned equations:** multi-line displays use `align`/`aligned` with every row aligned at its relation sign
   (`&=`, `&\le`, …); `gather` is not used.
 - **Appendix equations are all numbered** (no starred environments, `\nonumber` or `\[ \]` after `\appendix`).
+- **Appendices are called "Appendix A", "Appendix B", …** in every reference, never "Sec. A": refer to them with
+  `\cref{app:...}` and set the names once in the preamble (`\crefname{appendix}{Appendix}{Appendices}` and the same for
+  `subappendix`), with `\crefalias{section}{appendix}\crefalias{subsection}{subappendix}` right after `\appendix`, so
+  every document class prints "Appendix A". Never type "Sec. A" or "Section A" by hand.

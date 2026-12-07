@@ -184,7 +184,8 @@ LaTeX conventions:
   written in the section files, figure scripts and data in `figure_src/` (only figure files in `figures/`), floats
   `[!htbp]`, `geometry` margins of 2 cm for standard classes, figure widths from their natural size, multi-line
   equations in `align` aligned at the relation sign, every appendix equation numbered.
-- Use `\label`/`\cref` consistently (eq:, fig:, tab:, sec:, app:). Use `\bm` for vectors and matrices, and the
+- Use `\label`/`\cref` consistently (eq:, fig:, tab:, sec:, app:). Appendices print as "Appendix A" (standards §8:
+  `\crefname{appendix}`/`{subappendix}` and `\crefalias` after `\appendix`), never "Sec. A". Use `\bm` for vectors and matrices, and the
   same symbols in every section.
 - The project must compile. Escape special characters; make sure every `\input` file exists and every figure either
   exists or uses `\figplaceholder`.

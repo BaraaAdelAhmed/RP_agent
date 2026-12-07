@@ -140,6 +140,8 @@ approve or adjust the plan. Only when they explicitly approve, run `rp.py approv
 - Reduce and consolidate the appendices as planned (standards §1, "Few appendices, mathematics only"): bring every
   discussion and every short derivation back into the body, merge related appendices into one, and keep only long
   mathematics there. Update all `\cref`s to moved material. Check with `rp.py lint` (appendix list).
+  Never delete necessary mathematical working (expansions, series, intermediate steps, coefficient formulas,
+  recurrences): moving and merging is allowed, cutting is not (standards §1); list any shortening in the report.
 - Split equation blocks that hold several separate ideas into individual `equation` environments, each introduced by
   its own sentence; keep `subequations` only for one coupled system (§2).
 

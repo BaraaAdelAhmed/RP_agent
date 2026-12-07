@@ -173,6 +173,8 @@ proofs. Write it there in full with every step; the body keeps the statement, th
 with a pointer to the appendix.
 - **Short mathematics stays in the body**, where it is used: a few lines of derivation or a handful of equations are
   never moved, and never get a new appendix of their own.
+- Never delete necessary mathematical working (expansions, series, intermediate steps, coefficient formulas,
+  recurrences): moving and merging is allowed, cutting is not (standards §1); list any shortening in the report.
 - When something does move, add it to the existing appendix on the same topic rather than opening a new one; keep the
   total to two or three appendices (standards §1, "Few appendices, mathematics only").
 - Discussion never goes to an appendix; if any is there, bring it back into the body.
