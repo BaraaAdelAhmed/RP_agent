@@ -34,3 +34,15 @@ worded neutrally, after the author has looked at it.
 ## Author decisions (2026-12-07)
 - Approved the three creative angles in the outline.
 - Approved presenting Table 3 as corrected benchmarks for Faltas et al. (2021), worded neutrally.
+
+## Method II (focus-centred, bipolar-equivalent) — agreement and range
+- Rigid wall, no slip: Brenner f_n and method-I parallel coefficients reproduced at h/a = 1.5431 and 1.1276 to
+  6–7 digits (f_tt = 2.151578, g_rr = 1.387711 at h/a = 1.1276).
+- Slip sphere β* = 5, rigid wall: δ = 0.6 to 12 digits vs the stream-function bipolar solution; δ = 0.9:
+  6.39185; δ = 0.95: 10.5041 (N = 24, 32 agree to 5e-6).
+- Default drop (κ = 1, β* = 10, α = 10, σ = 0.3, η = 1): methods I and II agree to 7 digits at h/a = 2 and 1.25
+  (f_n = 1.4055454 / 2.2762062, f_t = 1.0372848 / 1.2432966). At h/a = 1.1: f_n = 2.866497, f_t = 1.351421.
+- Collocation needs the mixed point set (uniform θ ∪ uniform η); a pure bipolar set aliases the interior harmonics.
+- Reliable range of the full solution for the drop above the bed: ε = h/a − 1 ≳ 0.05. At ε = 0.01 the residual is
+  3e-2 and memory is the limit (Fourier nodes ∝ N/√ε). Below that, use lubrication theory matched to the full
+  solution (outline §4.3). f_n grows only weakly as ε → 0 (≈2.87 at ε = 0.1, ≈3.5 at ε = 0.01, not converged).

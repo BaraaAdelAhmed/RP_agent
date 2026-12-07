@@ -338,6 +338,8 @@ class Drop:
         th = np.pi * (np.arange(self.M) + 0.5) / self.M
         if self.pts == 'bipolar':
             th, _ = self._theta_map(th)
+        elif self.pts == 'mixed':
+            th = np.concatenate([th, self._theta_map(th)[0]])
         ph = np.full_like(th, self.phi0)
         n = np.stack([np.sin(th) * np.cos(ph), np.sin(th) * np.sin(ph), np.cos(th)])
         et = np.stack([np.cos(th) * np.cos(ph), np.cos(th) * np.sin(ph), -np.sin(th)])
@@ -395,7 +397,7 @@ class Drop:
         nph = nph or (4 if m == 0 else 8)
         mu_g, w_g = np.polynomial.legendre.leggauss(nth)
         thg = np.arccos(mu_g)
-        if self.pts == 'bipolar':
+        if self.pts in ('bipolar', 'mixed'):
             e = 0.5 * np.pi * (mu_g + 1)
             thg, dmu = self._theta_map(e)
             w_g = w_g * 0.5 * np.pi * dmu
@@ -419,7 +421,7 @@ class Drop:
 
 
 # ----------------------------------------------------------------------------------------------- coefficients
-def coefficients(h, kappa, beta, alpha=10.0, eta_t=1.0, sigma=0.0, wall=None, N=24, **kw):
+def coefficients(h, kappa, beta, alpha=10.0, eta_t=1.0, sigma=0.0, wall=None, N=24, nth=40, **kw):
     """Normalised resistance of the drop (6 pi mu a U units).
     Returns dict with f_n, f_t (torque-free tangential for a drop / or f_tt for solid), rolling ratio Om_y/U_x, and,
     for the solid (kappa = inf), the full tangential block f_tt, f_tr, g_rt, g_rr (Goldman-Cox-Brenner normalisation:
@@ -427,18 +429,18 @@ def coefficients(h, kappa, beta, alpha=10.0, eta_t=1.0, sigma=0.0, wall=None, N=
     d = Drop(h, kappa, beta, alpha, eta_t, sigma, wall, N=N, **kw)
     out = {}
     c = d.solve(0, U=(0, 0, 1))
-    F, T, Om = d.loads(0, c)
+    F, T, Om = d.loads(0, c, nth=nth)
     out['f_n'] = -F[2] / (6 * np.pi)
     out['resid_n'] = d._last['resid']
     if np.isinf(kappa):
-        c = d.solve(1, U=(1, 0, 0)); F1, T1, _ = d.loads(1, c); r1 = d._last['resid']
-        c = d.solve(1, Omega=(0, 1, 0)); F2, T2, _ = d.loads(1, c); r2 = d._last['resid']
+        c = d.solve(1, U=(1, 0, 0)); F1, T1, _ = d.loads(1, c, nth=nth); r1 = d._last['resid']
+        c = d.solve(1, Omega=(0, 1, 0)); F2, T2, _ = d.loads(1, c, nth=nth); r2 = d._last['resid']
         f_tt, f_tr = -F1[0] / (6 * np.pi), -F2[0] / (6 * np.pi)
         g_rt, g_rr = -T1[1] / (8 * np.pi), -T2[1] / (8 * np.pi)
         out.update(f_tt=f_tt, f_tr=f_tr, g_rt=g_rt, g_rr=g_rr, resid_t=max(r1, r2))
         out['rolling'] = -g_rt / g_rr
         out['f_t'] = f_tt + f_tr * out['rolling']
     else:
-        c = d.solve(1, U=(1, 0, 0)); F1, T1, Om1 = d.loads(1, c)
+        c = d.solve(1, U=(1, 0, 0)); F1, T1, Om1 = d.loads(1, c, nth=nth)
         out.update(f_t=-F1[0] / (6 * np.pi), rolling=Om1[1], torque=T1[1], resid_t=d._last['resid'])
     return out

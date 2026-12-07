@@ -26,8 +26,12 @@ def focus(h):
 
 
 def coefficients(h, kappa, beta, alpha=10.0, eta_t=1.0, sigma=0.0, wall=None, N=24, **kw):
-    """Same output as method1.coefficients, from the focus-centred (bipolar) representation."""
-    return _coefficients(h, kappa, beta, alpha, eta_t, sigma, wall, N=N, zs=focus(h), pts='bipolar', **kw)
+    """Same output as method1.coefficients, from the focus-centred (bipolar) representation. Collocation points
+    are the union of a uniform-theta set (resolving the interior harmonics on the far side) and a uniform-eta set
+    (resolving the gap); loads use an 80-point eta quadrature."""
+    kw.setdefault('M', 2 * N)
+    kw.setdefault('nth', 80)
+    return _coefficients(h, kappa, beta, alpha, eta_t, sigma, wall, N=N, zs=focus(h), pts='mixed', **kw)
 
 
 def bipolar_harmonic(n, m, rho, z, c):
