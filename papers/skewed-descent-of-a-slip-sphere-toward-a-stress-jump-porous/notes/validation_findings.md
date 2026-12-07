@@ -1,0 +1,32 @@
+# Validation findings (Stage 4, method I and the bipolar wall check)
+
+## Passed (tests/test_solver.py, 8 tests)
+- Unbounded limits are exact: Basset slip sphere (0.875 at β* = 5), Hadamard–Rybczynski (5/6), bubble (2/3).
+- Rigid sphere normal to a rigid wall: Brenner's (1961) series to 1e-7 (method I) and 1e-10 (bipolar).
+- Parallel mode far field: Faxén f_tt and g_rr at h/a = 10 to 2e-6; reciprocity f_tr = (4/3) g_rt to 1e-8,
+  also with Brinkman bed + stress jump + slip.
+- Fluid drop: torque vanishes (≈1e-15).
+- Small-slip reciprocal identity d f/d(1/β*) = −∫|t_t|² dS/(6π) at h/a = 5 to 0.1%.
+
+## Discrepancy with Faltas et al. (2021), Table 2 (slip sphere, β* = 5, normal approach)
+That paper validated only the no-slip rigid-wall limit (its Table 4). Its slip values near a solid wall
+(row α → ∞) differ from two independent solutions that agree with each other:
+
+| δ = a/h | method I (Lamb + Fourier, collocation) | bipolar (exact wall, independent) | Faltas et al. 2021 |
+|---|---|---|---|
+| 0.2 | 1.24207 | 1.24207 | 1.240417 |
+| 0.4 | 1.61724 | 1.61724 | 1.608083 |
+| 0.6 | 2.27755 | 2.27755 | 2.227444 |
+| 0.8 | 3.87820 | 3.87820 | 3.646187 |
+| 0.9 | 6.3919  | 6.392 (4 s.f.)  | 6.052888 |
+
+The difference grows from 0.13% at δ = 0.2 to 5.6% at δ = 0.9. The Brinkman rows of that table show the same
+trend (e.g. η = 0.5, α = 10, δ = 0.9: 4.976 here vs 4.699). Both solutions reproduce Brenner exactly in the
+no-slip limit and satisfy the reciprocal small-slip identity. The likely cause is under-resolution of the
+2021 collocation with slip at small gaps. In the paper, Table 3 should present this as a corrected benchmark,
+worded neutrally, after the author has looked at it.
+
+## Still to do
+- Parallel mode near contact: an independent check (method II bipolar m = 1; the GCB 1967 tables if the author
+  has the paper). Method I gives f_tt = 1.5674, g_rr = 1.0998 at h/a = 1.5431 and f_tt = 2.1516, g_rr = 1.3877 at
+  h/a = 1.1276; these are not yet checked against a source.

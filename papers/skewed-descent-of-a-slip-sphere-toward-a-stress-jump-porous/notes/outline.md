@@ -182,6 +182,18 @@ Figure count: schematic (Fig. 1), validation (Fig. 2), error analysis (Fig. 3), 
 eight figures, at least six required), trajectories (Fig. 9). Every result figure is produced by scripts in
 `figure_src/`, with data saved and `rp.py curves` run.
 
+## Creative angles (standards §5b) — proposed, awaiting author approval
+1. **Exact reciprocal identity for slip.** Lorentz reciprocity gives the first-order slip correction from the
+   no-slip solution alone: d f/d(1/β*) at β*→∞ equals −∫|t_t|² dS/(6π). Report it as a closed-form estimate,
+   check it against the full solution (already verified to 0.1% at h/a = 5), and show where it fails as the gap closes.
+2. **Dissipation budget.** The drag power 6π f U² splits into exterior viscous dissipation, interior (drop)
+   dissipation, interfacial slip work β|u_s|², Darcy dissipation in the bed and stress-jump work at the
+   interface. Plotting the shares against δ shows where the resistance comes from (gap squeeze, bed penetration
+   or slip), and why a slip droplet near a permeable bed loses its lubrication singularity.
+3. **Effective-gap master curve.** Near contact, collapse f_n (and f_tt) for all (β*, κ, α, σ) onto the rigid-wall
+   lubrication curve by using an effective gap ε_eff = ε + c₁ℓ_slip + c₂/α, with c₁ and c₂ fitted and then
+   explained. A design reading follows: which combination keeps the contact time finite.
+
 ## 6. Conclusion (guide bullets)
 - Summary of the method and its validation; the key quantitative takeaways (crossover clearances, contact-time scaling,
   approach angles, rolling map); limitations; future work (finite layer thickness H, deformable drops, soft/core–shell
