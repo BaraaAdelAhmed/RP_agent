@@ -1,0 +1,839 @@
+=================== references.bib
+diff --git a/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/versions/v0/references.bib b/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/references.bib
+index 4bde368..a26f4c9 100644
+--- a/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/versions/v0/references.bib
++++ b/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/references.bib
+@@ -241,2 +241,43 @@
+  pages = {269--276}
+}
+
+{+@article{morrison1970electrophoresis,+}
+{+  title = {Electrophoresis of a particle of arbitrary shape},+}
+{+  volume = {34},+}
+{+  ISSN = {0021-9797},+}
+{+  url = {http://dx.doi.org/10.1016/0021-9797(70)90171-2},+}
+{+  DOI = {10.1016/0021-9797(70)90171-2},+}
+{+  number = {2},+}
+{+  journal = {Journal of Colloid and Interface Science},+}
+{+  publisher = {Elsevier BV},+}
+{+  author = {Morrison, F.A},+}
+{+  year = {1970},+}
+{+  month = Oct,+}
+{+  pages = {210--214}+}
+{+}+}
+
+{+@book{batchelor2000introduction,+}
+{+  title = {An Introduction to Fluid Dynamics},+}
+{+  ISBN = {9780511800955},+}
+{+  url = {http://dx.doi.org/10.1017/CBO9780511800955},+}
+{+  DOI = {10.1017/cbo9780511800955},+}
+{+  publisher = {Cambridge University Press},+}
+{+  author = {Batchelor, G. K.},+}
+{+  year = {2000},+}
+{+  month = Feb+}
+{+}+}
+
+{+@article{neale1973creeping,+}
+{+  title = {Creeping flow relative to permeable spheres},+}
+{+  volume = {28},+}
+{+  ISSN = {0009-2509},+}
+{+  url = {http://dx.doi.org/10.1016/0009-2509(73)85070-5},+}
+{+  DOI = {10.1016/0009-2509(73)85070-5},+}
+{+  number = {10},+}
+{+  journal = {Chemical Engineering Science},+}
+{+  publisher = {Elsevier BV},+}
+{+  author = {Neale, Graham and Epstein, Norman and Nader, Walter},+}
+{+  year = {1973},+}
+{+  month = Oct,+}
+{+  pages = {1865--1874}+}
+{+}+}
+
+=================== sections/abstract.tex
+diff --git a/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/versions/v0/sections/abstract.tex b/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/sections/abstract.tex
+index c5cadde..b483ec2 100644
+--- a/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/versions/v0/sections/abstract.tex
++++ b/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/sections/abstract.tex
+@@ -16,8 +16,9 @@
+  \valRatioSameBPtSix{} and \valRatioSameBOnePtSix{} (\valRatioEqVolPtSix{} and \valRatioEqVolOnePtSix{} at equal volume);
+  conducting particles are the most shape-selective.
+  \item Key result 3: the free-particle Brinkman drag $6\pi(1+\alpha+\alpha^2/9)$, smaller than the[-frequently quoted-] fixed-sphere value
+  {+of Neale et al.\+} by the Darcy force on the particle volume.
+  \item {+Key result 4: with frictional slip the Darcy-limit decay changes from $\alpha^{-1}$ to $\alpha^{-2}$.+}
+{+  \item+} Implication: {+expected shape-selective+} thermophoretic [-separation by shape-]{+collection+} in filters and precipitators; the second-order
+  formula is accurate [-where-]{+to $1\%$ wherever+} the {+computed+} shape effect is below about [-$20\%$.-]{+$20\%$; benchmark values tabulated.+}
+\end{itemize}
+% Draft:
+
+=================== sections/analysis.tex
+diff --git a/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/versions/v0/sections/analysis.tex b/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/sections/analysis.tex
+index 571be24..5aa02ff 100644
+--- a/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/versions/v0/sections/analysis.tex
++++ b/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/sections/analysis.tex
+@@ -2,8 +2,9 @@
+\label{sec:perturbation}
+
+{+How much a small departure from the spherical shape changes the migration velocity, and whether the change depends+}
+{+on the permeability, can be answered in closed form.+} For a slightly deformed spheroid the boundary
+conditions can be transferred from $r=r_0(\zeta)$ to the unit sphere, where the separable solutions of
+\cref{eq:laplace,eq:E4} apply mode by [-mode. The expansion gives-]{+mode, so that+} the velocity {+is obtained+} in closed form at each order and[-shows directly how-] the
+{+coupling of+} deformation [-couples to the permeability.-]{+and permeability appears explicitly.+} Every field is expanded [-as-]{+in powers of $\varepsilon$,+}
+\begin{equation}
+  T_m=T_m^{(0)}+\varepsilon T_m^{(1)}+\varepsilon^2T_m^{(2)}+O(\varepsilon^3),
+@@ -11,27 +12,31 @@ expanded as
+\end{equation}
+and likewise for $T_p$, $\psi$ and $U$, and the conditions on $r=r_0$ are replaced by their Taylor polynomials about
+$r=1$, {+given in+} \cref{eq:app-transfer} of \cref{app:geometry}. [-Because-]{+Substituting \cref{eq:expansion} and its analogues+}
+{+into+} the [-problem-]{+transferred conditions gives,+} at each [-order is-]{+order, a+} linear [-and is-]{+problem+} forced only by the solutions of lower [-order, the-]{+order.+}
+{+The+} migration velocity {+of \cref{eq:Ustar}+} is [-obtained as-]{+therefore+} the power series
+\begin{equation}
+  \Us=\Us_0(\alpha)+\varepsilon\,\Us_1(\alpha)+\varepsilon^2\,\Us_2(\alpha)+O(\varepsilon^3),
+  \label{eq:Useries}
+\end{equation}
+in which $\Us_0$ is the velocity of a sphere of radius $b$ and $\Us_1$, $\Us_2$ are the shape [-coefficients;-]{+coefficients,+} each {+of+}
+{+which+} also depends on $\ks$, $\Cts$, $\Cms$ and $\Chs$.
+
+\subsection{Temperature field}
+\label{sec:pert-thermal}
+
+The [-fields-]{+temperatures+} that satisfy \cref{eq:laplace,eq:farT} {+and have the antisymmetry of the imposed field under+}
+{+$\zeta\to-\zeta$+} are
+\begin{equation}
+  T_m=r\zeta+\sum_{n=1,3,5}a_n\,r^{-n-1}P_n(\zeta),\qquad T_p=\sum_{n=1,3,5}b_n\,r^nP_n(\zeta),
+  \label{eq:Tseries}
+\end{equation}
+[-with-]{+where $P_n$ is the Legendre polynomial of degree $n$,+} $a_n=a_n^{(0)}+\varepsilon a_n^{(1)}+\varepsilon^2a_n^{(2)}$
+and $b_n=b_n^{(0)}+\varepsilon b_n^{(1)}+\varepsilon^2b_n^{(2)}$. At zeroth order only the dipole {+$P_1$+} is excited.
+At first order the[-factor $G_2$ of the-] surface [-displacement,-]{+displacement $2\varepsilon G_2$,+} multiplied by the $P_1$ forcing, excites $P_1$ and [-$P_3$;-]{+$P_3$,+}
+{+and+} at second order the factor $G_2^2$ and the term in $G_4$ {+of \cref{eq:surface}+} add $P_5$. Collecting the
+coefficients of each power of $\varepsilon$ and of each Legendre polynomial in \cref{eq:jump,eq:flux} [-gives-]{+gives, for every+}
+{+mode $n$ and order $j$, two+} linear equations for [-the coefficients of each order,-]{+$a_n^{(j)}$ and $b_n^{(j)}$+} whose {+determinant is proportional to+}
+{+$\Delta_n=(n+1)+n\ks+n(n+1)\ks\Cts$, which is positive for $\ks\ge0$ and $\Cts\ge0$. With $\Delta_1=2+\ks+2\ks\Cts$ and+}
+{+$\Delta_3=4+3\ks+12\ks\Cts$, the+} solution through first order [-is, with-]
+[-$\Delta_1=2+\ks+2\ks\Cts$ and $\Delta_3=4+3\ks+12\ks\Cts$,-]{+is+}
+\begin{equation}
+  \begin{aligned}
+@@ -43,14 +48,16 @@ $\Delta_1=2+\ks+2\ks\Cts$ and $\Delta_3=4+3\ks+12\ks\Cts$,
+  \label{eq:Tcoef}
+\end{equation}
+For $\ks=1$ and $\Cts=0$ [-all-]{+every+} disturbance [-coefficients vanish,-]{+coefficient in \cref{eq:Tcoef} vanishes,+} as [-they-]{+it+} must when the particle
+[-does not disturb-]{+conducts exactly like the medium. For an insulating particle $a_1^{(1)}=6/5$. This value coincides with the first-order+}
+{+change of the dipole $(M+V_p)/(4\pi)$ of a spheroid in potential flow, where $M$ is+} the [-conduction.-]{+added mass introduced in+}
+{+\cref{sec:limits}.+} The second-order coefficients are rational functions of $\ks$ and $\Cts$ of the same [-kind; the structure of the-]
+[-second-order systems and reference values of the velocity coefficients are given in \cref{app:coefficients}.-]{+kind.+} Only the
+gas-side temperature $T_m$ drives the flow, through the creep term $\sv\cdot\nabla T_m$ and the stress-slip term
+$\sv\cdot(\nabla\nabla T_m)\cdot\nv$ of [-\cref{eq:slip};-]{+\cref{eq:slip},+} both[-are-] evaluated on $r=r_0$ with the transferred derivatives
+of \cref{eq:Tseries}.
+
+\subsection{Flow field and migration velocity}
+\label{sec:pert-flow}
+
+The stream function that satisfies \cref{eq:E4}, decays at infinity and [-has the symmetry of the problem-]{+is even under $\zeta\to-\zeta$+} is
+\begin{equation}
+  \psi=\sum_{n=2,4,6}\bigl[A_n\,r^{1-n}+B_n\,S_n(r)\bigr]G_n(\zeta),\qquad
+@@ -58,20 +65,28 @@ The stream function that satisfies \cref{eq:E4}, decays at infinity and has the
+  \label{eq:psiseries}
+\end{equation}
+where {+$G_n$ is the Gegenbauer function of order $-1/2$ and $K_\nu$ the modified Bessel function of+} the {+second kind.+}
+{+The+} first family is the potential part, with $E^2(r^{1-n}G_n)=0$, and the second[-is-] the rotational Brinkman part, with
+$(E^2-\alpha^2)(S_nG_n)=0$. Because $K_{n-1/2}$ is a modified spherical Bessel function, $S_n$ [-is-]
+[-$e^{-\alpha(r-1)}$-]{+equals+}
+{+$\e^{-\alpha(r-1)}$+} times a rational function of $\alpha r$, and the derivatives [-$S_n^{(j)}(1)$ that-]{+$S_n^{(m)}(1)$ required by+} the
+transfer of the conditions[-requires-] are rational functions of $\alpha$; for example $S_2'(1)=-(\alpha^2+\alpha+1)/(\alpha+1)$.
+At each [-order,-]{+order $j$,+} \cref{eq:nopen,eq:slip} on [-$r=1$-]{+$r=1$, the latter divided by $\sin\theta$,+} give two equations per
+Gegenbauer mode, and the force-free condition [-\cref{eq:forcefree}, which with-]{+\cref{eq:forcefree} gives one more. With the far-field dipole of+}
+{+\cref{eq:psiseries}, $\lim_{r\to\infty}r\psi/\sin^2\theta=A_2/2$,+} \cref{eq:force} [-reads-]{+turns \cref{eq:forcefree} into+}
+\begin{equation}
+  U\,V_p+2\pi A_2=0,\qquad V_p=\tfrac{4\pi}{3}\bigl(1+2\varepsilon+\varepsilon^2\bigr),
+  \label{eq:forcefree2}
+\end{equation}
+[-gives one more, so the $2\times3$ coefficients $A_n^{(j)}$, $B_n^{(j)}$ of order $j$ and the velocity $U^{(j)}$ are-]
+[-determined by a linear system whose forcing contains the lower-order solutions.-]\Cref{eq:forcefree2} shows the third [-feature-]{+difficulty+} noted in \cref{sec:flow}: at every order the potential dipole $A_2$ [-must balance-]{+balances+} the
+Darcy force on the displaced volume, which itself changes with $\varepsilon$.
+
+{+The six coefficients $A_n^{(j)}$, $B_n^{(j)}$ and the velocity $U^{(j)}$ of order $j$ thus satisfy a linear system+}
+{+whose matrix is that of the sphere problem and whose right-hand side contains the lower-order solutions multiplied+}
+{+by the coefficients of $r_0-1$, $n_r-1$ and $n_\theta$. The system has a unique solution: each $2\times2$ block for+}
+{+$(A_n^{(j)},B_n^{(j)})$ is the system of a sphere with prescribed surface velocity, which is uniquely solvable because+}
+{+Brinkman flow with $\Cms\ge0$ dissipates energy, and the force row then fixes $U^{(j)}$ because the resistance of a+}
+{+translating sphere is positive. The procedure was implemented in exact arithmetic for the surface parameters and the+}
+{+geometric coefficients, with $S_n^{(m)}(1)$ either kept symbolic, which gives \cref{eq:U0,eq:U1hook}, or evaluated to+}
+{+$30$ significant digits at a given $\alpha$, which gives the benchmark values of \cref{tab:coefficients}.+} At zeroth
+order the system gives the velocity of a sphere in a Brinkman medium with all three slip effects,
+\begin{equation}
+  \Us_0=\frac{18(1+\alpha)\bigl[1+\ks\Cts-\Chs\bigl(1-\ks+\ks\Cts\bigr)\bigr]}
+@@ -79,15 +94,16 @@ At zeroth order the system gives the velocity of a sphere in a Brinkman medium w
+  \label{eq:U0}
+\end{equation}
+At first [-order the velocity of-]{+order, for+} the insulating particle driven by creep alone [-($\ks=\Cts=\Cms=\Chs=0$) is-]{+($\ks=\Cts=\Cms=\Chs=0$), it gives+}
+\begin{equation}
+  \Us_0=\frac{9(1+\alpha)}{\alpha^2+9\alpha+9},\qquad
+  [-\Us_1=-\frac{36\,\alpha^2(2\alpha+3)}{5\,(\alpha^2+9\alpha+9)^2},-]{+\Us_1=-\frac{36\,\alpha^2(2\alpha+3)}{5\,(\alpha^2+9\alpha+9)^2}.+}
+  \label{eq:U1hook}
+\end{equation}
+[-which-]{+\Cref{eq:U1hook}+} is the central closed-form result of the [-expansion:-]{+expansion. The coefficient+} $\Us_1$ vanishes at [-$\alpha=0$-]{+$\alpha=0$,+}
+{+behaves as $-\tfrac{4}{15}\alpha^2$ for $\alpha\ll1$ and as $-72/(5\alpha)$ for $\alpha\gg1$,+} and is negative for every
+$\alpha>0$, so {+that the medium slows+} an oblate particle ($\varepsilon>0$)[-is slowed-] and {+speeds up+} a prolate one
+[-($\varepsilon<0$) speeded up by-]{+($\varepsilon<0$). Since $\Us_1/\Us_0\to-8/5$ as $\alpha\to\infty$,+} the [-medium.-]{+relative shape effect grows from zero and+}
+{+saturates in the Darcy limit.+} For general surface parameters[-the coefficients-] $\Us_1$ and $\Us_2$[-follow from the same linear systems.-]
+[-They-] are rational functions of $\alpha$,
+$\ks$, $\Cts$, $\Cms$ and $\Chs$ too lengthy to be useful in print, and they are evaluated from the systems [-themselves (\cref{app:coefficients}, \cref{tab:coefficients}).-]{+themselves.+}
+
+\subsection{Limiting cases and the added-mass law}
+@@ -95,10 +111,10 @@ are evaluated from the systems themselves (\cref{app:coefficients}, \cref{tab:co
+
+Three limits check \cref{eq:U0}. For $\alpha\to0$ it reduces to
+$\Us_0=2[1+\ks\Cts-\Chs(1-\ks+\ks\Cts)]/[(1+2\Cms)\Delta_1]$, the velocity of a sphere in a clear gas with [-temperature-]
+[-jump, creep, frictional-]{+all+} slip
+[-and thermal stress slip; without-]{+effects. Without+} stress slip this is the result of Brock\cite{brock1962theory} for a freely moving sphere, [-for-]{+in+} which the
+frictional slip enters through [-$1+2\Cms$ (the-]{+$1+2\Cms$, whereas the+} factor $1+3\Cms$ of Brock's force belongs to a sphere held
+[-fixed).-]{+fixed.+} For [-$\ks=1$, $\Cts=0$-]{+$\ks=1$+} and [-$\Chs=0$-]{+$\Cts=\Chs=0$+} the particle does not disturb the temperature, and
+[-$\Us_0=6(1+\alpha)/[\alpha^2+9\alpha+9+\Cms(\alpha^3+3\alpha^2+18\alpha+18)]$-]
+[-decreases from-]{+$\Us_0=6(1+\alpha)/[\alpha^2+9\alpha+9+\Cms(\alpha^3+3\alpha^2+18\alpha+18)]$, which equals+} $2/3$ at $\alpha=0$
+[-in the absence of-]{+without+} slip. [-For $\alpha\to\infty$,-]{+In+} the Darcy [-limit,-]{+limit $\alpha\to\infty$,+}
+\begin{equation}
+  \Us_0\sim\frac{18\,[1+\ks\Cts-\Chs(1-\ks+\ks\Cts)]}{\Delta_1\,\alpha}\quad(\Cms=0),\qquad
+@@ -106,40 +122,42 @@ decreases from $2/3$ at $\alpha=0$ in the absence of slip. For $\alpha\to\infty$
+  \label{eq:Darcy}
+\end{equation}
+The change of exponent reflects how the creep transmits force to the gas. Without frictional slip the creep velocity is
+taken up by [-a-]{+the+} Brinkman {+layer, the viscous boundary+} layer of thickness $1/\alpha$ [-whose-]{+outside which the fibres suppress+}
+{+vorticity; its+} shear stress grows as $\alpha$, while the Darcy resistance grows as $\alpha^2$, so {+that+} the velocity
+decays as $1/\alpha$. [-With-]{+\finding{With+} frictional slip the tangential stress cannot exceed the creep velocity divided by
+[-$\Cms$;-]{+$\Cms$, so that+} once $\Cms\alpha\gtrsim1$ the driving force [-saturates,-]{+saturates+} and the velocity decays as [-$\alpha^{-2}$.-]{+$\alpha^{-2}$ instead+}
+{+of $\alpha^{-1}$.}+}
+
+The clearest effect of the deformation appears for the insulating particle driven by creep alone. In a clear gas the gas
+velocity relative to [-the-]{+such a+} particle is[-then-] the potential flow $\qv-U\ez=\nabla [-T_m$: it-]{+T_m$, which+} satisfies \cref{eq:nopen}
+because $\nv\cdot\nabla T_m=0$ on an insulating surface, {+satisfies+} \cref{eq:slip} because its tangential component is
+$\sv\cdot\nabla T_m$, and {+satisfies+} the Stokes equations with a uniform pressure, so {+that+} it exerts no force. The far
+field $\nabla T_m\to\ez$ then requires $U=-1$, that is $\Us=1$, for a particle of any [-shape, a-]{+shape. This+} shape invariance [-of-]{+has+}
+the same origin as that of electrophoresis with thin double [-layers. \TODO{cite Morrison (1970) for the electrophoretic-]
+[-invariance and check-]{+layers, shown by Morrison\cite{morrison1970electrophoresis}.+}
+{+\TODO{check+} whether Mohan and Brenner\cite{mohan2006thermophoretic} state the thermophoretic [-one.}-]{+invariance.}+} In a Brinkman
+medium the same potential flow still satisfies \cref{eq:brinkman}, now with the pressure [-$p=-\alpha^2\varphi$-]{+$p=-\alpha^2\varphi$,+} where
+[-$\varphi=T_m-r\zeta$,-]{+$\varphi=T_m-r\zeta$ is the potential of the disturbance,+} but it is no longer [-force-free: by-]{+force-free. By+} \cref{eq:app-F3} it carries
+the force [-$\alpha^2(-V_p+4\pi a_1)$,-]{+$\alpha^2(4\pi a_1-V_p)$,+} where $a_1$ is the dipole strength of $T_m$. [-For-]{+The disturbance temperature of+} an
+insulating [-body, $4\pi a_1-V_p$-]{+body and the potential of the same body translating through an ideal fluid solve the same Neumann problem,+}
+{+and the dipole of the latter equals $(M+V_p)/(4\pi)$ per unit velocity, as shown by Batchelor\cite{batchelor2000introduction}.+}
+{+Here $M$+} is the added mass[-$M$-] of the body [-in potential flow-]{+moving+} along its axis, {+that is the mass of fluid,+} in units of the gas density
+times $b^3$, [-because the dipole of the disturbance temperature and that of the-]
+[-translating body's potential flow solve-]{+whose inertia+} the [-same Neumann problem.-]{+body must overcome in addition to its own; hence $4\pi a_1-V_p=M$.+} The particle must
+therefore [-move-]{+move,+} relative to the potential [-solution-]{+solution,+} with the additional velocity [-that-]{+whose drag+} cancels [-this force, which, because-]{+$\alpha^2M$.+}
+{+Because+} the flow equations and the boundary conditions are linear in $U$ and in the slip forcing, {+this additional+}
+{+velocity is $\alpha^2M/R$, where $R=-F_z/U>0$+} is the [-velocity-]{+resistance+} of the [-translation problem scaled to cancel $\alpha^2M$;-]{+spheroid translating without slip through+} the
+{+medium, obtained from \cref{eq:force}. The+} result is the exact law
+\begin{equation}
+  [-\Us=1-\frac{\alpha^2M(\chi)}{R(\chi,\alpha)},-]{+\Us=1-\frac{\alpha^2M(\chi)}{R(\chi,\alpha)}.+}
+  \label{eq:addedmass}
+\end{equation}
+[-where $R=-F_z/U>0$ is the resistance of the spheroid translating without slip through the Brinkman medium, obtained-]
+[-from \cref{eq:force}.-]For a sphere $M=2\pi/3$ and $R=(2\pi/3)(\alpha^2+9\alpha+9)$ [-(\cref{eq:app-drag}),-]{+from \cref{eq:app-drag},+} and \cref{eq:addedmass}
+reproduces {+$\Us_0$ of+} \cref{eq:U1hook}. For a spheroid $M$ is the classical added mass computed by Lamb, which
+increases more than twentyfold from $\chi=0.6$ to $\chi=1.6$ at fixed $b$. [-The-]{+\TODO{cite Lamb, Hydrodynamics (Cambridge+}
+{+University Press), for the added-mass coefficients of spheroids.} \finding{The+} shape invariance is broken because the
+Darcy resistance acts on the potential flow [-that-]{+set up by+} the [-creep sets up,-]{+creep,+} whose strength is[-measured by-] the added mass, whereas the
+resistance $R$ also contains the viscous resistance of the Brinkman [-layer at the surface,-]{+layer,+} which depends on the aspect ratio in a
+different [-way.-]{+way.}+} As $\alpha\to\infty$, $R=\alpha^2M+O(\alpha)$, the term of order $\alpha$ being the resistance of
+the layer, so that $\Us\sim R_1(\chi)/[\alpha M(\chi)]$ with [-$R_1=\lim_{\alpha\to\infty}(R-\alpha^2M)/\alpha$; the-]{+$R_1=\lim_{\alpha\to\infty}(R-\alpha^2M)/\alpha$. The+}
+ratio {+$R_1/M$+} of layer resistance to added [-mass, $R_1/M$,-]{+mass+} is larger for a prolate particle, which is why it moves faster.
+\Cref{eq:addedmass} [-has been verified against-]{+agrees with+} the collocation solution {+of \cref{sec:collocation}+} to six significant digits for
+$0.6\le\chi\le1.6$ and $0.5\le\alpha\le10$.[-Expanding-]
+[-\cref{eq:U1hook} gives $\Us_1\approx-\tfrac{4}{15}\alpha^2$ for $\alpha\ll1$ and $\Us_1\sim-72/(5\alpha)$, with-]
+[-$\Us_1/\Us_0\to-8/5$, for $\alpha\gg1$: the relative shape effect grows from zero and saturates in the Darcy-]
+[-limit.-]
+
+=================== sections/appendix.tex
+diff --git a/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/versions/v0/sections/appendix.tex b/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/sections/appendix.tex
+index e8413fe..8d96a11 100644
+--- a/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/versions/v0/sections/appendix.tex
++++ b/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/sections/appendix.tex
+@@ -28,5 +28,5 @@ coordinates are $H_{rr}=T_{,rr}$, $H_{r\theta}=r^{-1}T_{,r\theta}-r^{-2}T_{,\the
+$H_{\theta\theta}=r^{-2}T_{,\theta\theta}+r^{-1}T_{,r}$. On a sphere, $n_r=1$ and $n_\theta=0$, and
+\cref{eq:app-ops2} reduces to $H_{r\theta}=\partial(r^{-1}T_{,\theta})/\partial r$, the form used by Brock.
+The {+same operators \cref{eq:app-ops1} act on the stream function in \cref{eq:slip}. The+} velocity components follow from \cref{eq:streamfn}, and the tangential viscous stress in \cref{eq:slip} is
+$\nv\cdot\bm{\Pi}\cdot\sv=n_rn_\theta(\Pi_{\theta\theta}-\Pi_{rr})+(n_r^2-n_\theta^2)\Pi_{r\theta}$, in which the
+pressure cancels because $\Pi_{\theta\theta}-\Pi_{rr}$ contains only velocity gradients:
+@@ -54,9 +54,9 @@ function to the modes $G_2$, $G_4$, $G_6$ at second order.
+
+In dimensionless form the momentum equation of \cref{eq:brinkman} reads $\nabla\cdot\bm{\Pi}=\alpha^2\qv$. Integrating
+its $z$ component over the gas between the particle surface $S_p$ and a sphere [-$S_R$-]{+$S_L$+} of large radius [-$R$,-]{+$L$,+} and using
+the divergence theorem, gives
+\begin{equation}
+  F_z=\oint_{S_p}\ez\cdot\bm{\Pi}\cdot\nv\,\dd S
+  [-=\oint_{S_R}\ez\cdot\bm{\Pi}\cdot\er\,\dd-]{+=\oint_{S_L}\ez\cdot\bm{\Pi}\cdot\er\,\dd+} S-\alpha^2\int_V q_z\,\dd V,
+  \label{eq:app-F1}
+\end{equation}
+@@ -65,18 +65,18 @@ $q_z=\qv\cdot\nabla z=\nabla\cdot(z\qv)$ and the divergence theorem once more. O
+condition \cref{eq:nopen} gives $\qv\cdot\nv=U\ez\cdot\nv$, and $\oint_{S_p}zU\ez\cdot\nv\,\dd S=UV_p$, the integral of
+$\nabla\cdot(zU\ez)=U$ over the particle. Far from the particle the modes $S_nG_n$ of $\psi$ decay exponentially, and
+the disturbance is the potential flow $\qv=\nabla\varphi$ of the dipole [-$\varphi=A\zeta/r^2$,-]{+$\varphi=D\zeta/r^2$,+} where the
+dipole strength is [-$A=\lim_{r\to\infty}r\psi/\sin^2\theta$-]{+$D=\lim_{r\to\infty}r\psi/\sin^2\theta$+} and higher potential multipoles decay too fast to
+contribute. On [-$S_R$, $q_r=-2A\zeta/R^3$,-]{+$S_L$, $q_r=-2D\zeta/L^3$,+} so that [-$\oint_{S_R}zq_r\,\dd-]{+$\oint_{S_L}zq_r\,\dd+} S=-8\pi [-A/3$-]{+D/3$+} and
+\begin{equation}
+  \int_Vq_z\,\dd V=-\frac{8\pi [-A}{3}-UV_p-]{+D}{3}-UV_p+} .
+  \label{eq:app-F2}
+\end{equation}
+In the potential far field the momentum equation reduces to $\nabla p=-\alpha^2\nabla\varphi$, so that
+$p=-\alpha^2\varphi$ up to a constant, while the viscous stresses decay as [-$R^{-4}$-]{+$L^{-4}$+} and contribute nothing in the limit.
+The surface integral in \cref{eq:app-F1} is therefore
+[-$\oint_{S_R}(-p)\zeta\,\dd S=\alpha^2A\oint\zeta^2\,\dd\Omega=4\pi\alpha^2A/3$,-]{+$\oint_{S_L}(-p)\zeta\,\dd S=\alpha^2D\oint\zeta^2\,\dd\Omega=4\pi\alpha^2D/3$,+} where $\dd\Omega$ is the element of
+solid angle. Adding [-the two contributions,-]{+this surface integral to $-\alpha^2$ times \cref{eq:app-F2},+}
+\begin{equation}
+  F_z=\alpha^2\left(UV_p+4\pi [-A\right),-]{+D\right),+}
+  \label{eq:app-F3}
+\end{equation}
+@@ -89,46 +89,13 @@ of the no-slip problem gives
+  \label{eq:app-drag}
+\end{equation}
+[-This-]{+\finding{This+} differs {+by $-\alpha^2V_pU=-4\pi\alpha^2U/3$+} from the frequently quoted Brinkman drag
+$-6\pi [-U(1+\alpha+\alpha^2/3)$ by-]
+[-$-\alpha^2V_pU=-4\pi\alpha^2U/3$. The frequently quoted value belongs to-]{+U(1+\alpha+\alpha^2/3)$, which Neale et al.\cite{neale1973creeping} obtained for+} a sphere held fixed while
+gas is driven through the matrix by a uniform pressure [-gradient, which-]{+gradient. That gradient+} exerts the additional force
+$\alpha^2V_pU$ on the volume of the particle. A particle that moves through fixed fibres in gas at rest far away, as
+in thermophoresis, is not subject to [-that gradient,-]{+it,+} and \cref{eq:app-drag} is the appropriate [-resistance.-]{+resistance.}+}
+\TODO{check which of the two drag expressions Faltas and Ragab\cite{faltas2019thermophoretic} and the later Brinkman
+thermophoresis studies use in the force balance; if they used the fixed-sphere value, state the consequence in
+\cref{sec:results} and the Introduction.}
+The two terms {+of \cref{eq:app-F3}+} have a direct interpretation: the Darcy resistance of the medium acts on the gas
+displaced by the particle and on the gas carried by its potential dipole, and the force-free condition balances these
+two volumes of gas.[-\section{Construction of the second-order systems and reference values}-]
+[-\label{app:coefficients}-]
+
+[-At order $j$ the unknowns are $a_n^{(j)}$, $b_n^{(j)}$ ($n=1,3,5$) for the temperature and $A_n^{(j)}$, $B_n^{(j)}$-]
+[-($n=2,4,6$) and $U^{(j)}$ for the flow. Substituting \cref{eq:Tseries} into the transferred conditions-]
+[-\cref{eq:jump,eq:flux} and collecting the coefficient of $\varepsilon^j$ gives two polynomials in $\zeta$ that must-]
+[-vanish identically; their coefficients give the linear equations of order $j$, in which the matrix is that of the-]
+[-sphere problem and the right-hand side contains the solutions of orders below $j$ multiplied by the coefficients of-]
+[-$r_0-1$, $n_r-1$ and $n_\theta$. The flow equations are formed in the same way from \cref{eq:nopen,eq:slip}, with the-]
+[-radial derivatives of $r^{1-n}$ and $S_n(r)$ at $r=1$ entering through \cref{eq:app-transfer}, the tangential-]
+[-condition divided by $\sin\theta$, and \cref{eq:forcefree2} added. The derivatives $S_n^{(m)}(1)$ are rational-]
+[-functions of $\alpha$ because $K_{n-1/2}$ is a finite sum of exponentials times powers. Each system is consistent, and-]
+[-it is solved by selecting a set of independent equations and checking that the remaining ones are satisfied. The-]
+[-procedure is implemented in exact arithmetic for the surface parameters and the coefficients of $r_0$, $n_r$ and-]
+[-$n_\theta$, with $S_n^{(m)}(1)$ either kept symbolic, which gives \cref{eq:U0,eq:U1hook}, or evaluated to $30$-]
+[-significant digits for a given $\alpha$, which gives the values of \cref{tab:coefficients}. The same values follow, to-]
+[-the eight digits shown, from central differences of the collocation velocity in $\varepsilon$.-]
+
+[-\begin{table}[h]-]
+[-  \centering-]
+[-  \caption{Reference values of the velocity coefficients of \cref{eq:Useries} from the second-order perturbation-]
+[-  solution, with $\Chs=0$.}-]
+[-  \label{tab:coefficients}-]
+[-  \small-]
+[-  \begin{tabular}{lcccc}-]
+[-    \toprule-]
+[-    Surface parameters & $\alpha$ & $\Us_0$ & $\Us_1$ & $\Us_2$ \\-]
+[-    \midrule-]
+[-    \tablebody{tables/coefficients.tex}-]
+[-    \bottomrule-]
+[-  \end{tabular}-]
+[-\end{table}-]
+
+=================== sections/collocation.tex
+diff --git a/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/versions/v0/sections/collocation.tex b/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/sections/collocation.tex
+index e0c385f..3f1be28 100644
+--- a/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/versions/v0/sections/collocation.tex
++++ b/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/sections/collocation.tex
+@@ -2,10 +2,10 @@
+\label{sec:collocation}
+
+The expansion of \cref{sec:perturbation} is exact order by order, but its truncation error grows with [-$|\varepsilon|$-]{+$|\varepsilon|$,+}
+and nothing in the expansion itself says where it stops being useful. An independent solution that imposes the
+boundary conditions on the exact spheroid is [-needed-]{+therefore needed,+} both to validate the closed forms and to [-extend-]{+reach+} the[-results to-]
+aspect ratios at which the shape effect becomes large. Boundary collocation provides it: {+it uses+} the same separable
+[-solutions are used,-]{+solutions,+} but {+enforces+} the conditions[-are enforced-] numerically at points of the true surface instead of [-being-]
+[-transferred-]{+transferring them+} to the
+unit sphere.
+
+\subsection{Representation and collocation scheme}
+@@ -20,7 +20,6 @@ the far-field conditions and regularity exactly, truncated after $N$ terms each:
+  S_n(r)=\frac{r^{1/2}K_{n-1/2}(\alpha r)}{K_{n-1/2}(\alpha)}, \label{eq:colpsi}
+\end{align}
+where [-$P_n$ is the Legendre polynomial of degree $n$,-]{+$P_n$,+} $G_n$ [-the Gegenbauer function of order $-1/2$, $K_\nu$ the-]
+[-modified Bessel function of the second kind-]{+and $K_{n-1/2}$ are those+} of [-order $\nu$,-]{+\cref{eq:Tseries,eq:psiseries}+} and $a_n$, $b_n$, $A_n$, $B_n$ are {+now+}
+unknown [-coefficients.-]{+coefficients of the full solution rather than of one order.+} Only odd Legendre and even Gegenbauer modes appear because the spheroid is symmetric under reflection
+in its equatorial plane while the imposed temperature field is antisymmetric: $T_m-T_0$ changes sign and $\psi$ is
+unchanged under $\zeta\to-\zeta$, and both the field equations and the boundary conditions preserve these parities.
+@@ -29,14 +28,15 @@ The functions $r^{1-n}G_n$ satisfy $E^2\psi=0$ and $S_nG_n$ satisfy $(E^2-\alpha
+modified Bessel function of the first kind, grow at infinity and are excluded. For $\alpha=0$, $S_n$ is replaced by
+the Stokes solution $r^{3-n}$, and the force is $4\pi B_2$. The ratios $S_n(r)$ are computed from the upward
+recurrence [-$K_{\nu+1}(x)=K_{\nu-1}(x)+(2\nu/x)K_\nu(x)$-]{+$K_{\nu+1}(x)=K_{\nu-1}(x)+(2\nu/x)K_\nu(x)$, valid for any argument $x>0$,+} written for {+the ratio+}
+$K_\nu/K_{\nu-1}$ and accumulated in logarithmic [-form, which-]{+form. This+} avoids the overflow of $K_\nu(\alpha r)$ at small $\alpha r$
+and large $\nu$.
+
+The thermal conditions \cref{eq:thermalbc} and the flow conditions \cref{eq:flowbc} are imposed at [-$M=3N$-]{+$N_c=3N$+} points
+[-$\theta_i=(i-\tfrac12)\pi/(2M)$, $i=1,\dots,M$,-]{+$\theta_i=(i-\tfrac12)\pi/(2N_c)$, $i=1,\dots,N_c$,+} on the exact surface $r=r_0(\zeta)$ of \cref{eq:surface}, using the
+exact normal and tangent; reflection symmetry makes the points of the lower half redundant. The resulting
+overdetermined linear systems, of size [-$2M\times2N$-]{+$2N_c\times2N$+} for the temperature and for the flow, are solved in the
+least-squares sense after scaling each column to unit norm. Because the problem is linear in $U$ and in the thermal
+forcing, the flow system is solved for two right-hand [-sides,-]{+sides:+} the translation with $U=1$ and no slip [-forcing-]{+forcing,+} and the
+slip forcing with [-$U=0$; their-]{+$U=0$. Their+} forces [-$F_U$-]{+$F_U=-R$+} and $F_T$ from \cref{eq:force} {+then+} give $U=-F_T/F_U$ through
+\cref{eq:forcefree}. The procedure is summarised in \cref{alg:colloc}. Its cost is dominated by the two dense
+least-squares solves of size $6N\times2N$, that is $O(N^3)$ operations; with the working truncation $N=40$ a velocity
+@@ -48,8 +48,8 @@ is obtained in about $15$\,ms on one processor core.
+  \begin{algorithmic}[1]
+    \Require $\chi$, $\alpha$, $\ks$, $\Cts$, $\Cms$, $\Chs$, truncation $N$
+    \State [-$M\gets3N$; $\theta_i\gets(i-\tfrac12)\pi/(2M)$;-]{+$N_c\gets3N$; $\theta_i\gets(i-\tfrac12)\pi/(2N_c)$;+} evaluate $r_0(\zeta_i)$, $\nv_i$, $\sv_i$ on the exact surface
+    \State assemble the [-$2M\times2N$-]{+$2N_c\times2N$+} thermal matrix from \cref{eq:colT} and \cref{eq:thermalbc}; solve for $a_n$, $b_n$
+    \State evaluate $\sv\cdot\nabla T_m$ and $\sv\cdot(\nabla\nabla T_m)\cdot\nv$ at the points
+    \State assemble the [-$2M\times2N$-]{+$2N_c\times2N$+} flow matrix from \cref{eq:colpsi} and \cref{eq:flowbc}
+    \State solve for the coefficients of the translation problem ($U=1$) and the slip problem ($U=0$)
+    \State $F_U$, $F_T\gets$ \cref{eq:force} for each; $U\gets-F_T/F_U$; \Return $\Us=-U$
+@@ -63,6 +63,6 @@ Expansions in spherical harmonics converge on a spheroid only while the analytic
+does not reach the singularities of the spheroidal geometry, so the convergence slows as the aspect ratio departs
+from unity. \Cref{tab:convergence} shows the velocity as $N$ increases. For $0.6\le\chi\le1.6$ and $\alpha\le30$ the
+velocity is converged to at least five significant digits at [-$N=40$, which-]{+$N=40$ (the largest change between $N=40$ and $N=48$+}
+{+is $\valConvRelDev$), and $N=40$+} is[-the truncation-] used for every result of this [-work; outside-]{+work. Outside+} this range (for example $\chi=0.5$ or $2$, or $\chi=1.6$ with $\alpha\ge50$) the series
+converges too slowly to be useful, and those regions are not reported. Three independent checks confirm the
+solution. For a sphere the collocation reproduces the closed form \cref{eq:U0} to machine precision for all
+@@ -71,6 +71,6 @@ $\ks=0$ and $\Cts=\Cms=\Chs=0$ it returns $\Us=1$ to six or more digits for ever
+discussed in \cref{sec:limits}. The force computed with \cref{eq:force} vanishes, at the computed velocity, when the
+traction is instead integrated directly over the exact surface by Gauss--Legendre quadrature, to a relative error
+below $10^{-6}$. Finally, the collocation velocity and the second-order expansion of \cref{sec:perturbation} differ by an amount
+proportional to $|\varepsilon|^3$ [-(\cref{fig:validation}),-]{+(\cref{fig:validation}(b)),+} so {+that+} the two methods confirm each other.
+
+\begin{table}[t]
+
+=================== sections/conclusion.tex
+diff --git a/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/versions/v0/sections/conclusion.tex b/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/sections/conclusion.tex
+index 80ab0fe..aff2099 100644
+--- a/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/versions/v0/sections/conclusion.tex
++++ b/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/sections/conclusion.tex
+@@ -11,4 +11,5 @@
+  \item Conducting particles: shape effect present in a clear gas and amplified by the medium (prolate/oblate ratio
+  from \valDefSpreadZero{} at $\alpha=0$ to \valDefSpreadThirty{} at $\alpha=30$); most shape-selective at large $\ks$.
+  {+\item Darcy limit: velocity decays as $\alpha^{-1}$ without and $\alpha^{-2}$ with frictional slip.+}
+  \item Free-particle Brinkman drag $6\pi(1+\alpha+\alpha^2/9)$ versus the fixed-sphere value; consequence for earlier
+  sphere results \TODO{after the comparison of \cref{sec:params}}.
+
+=================== sections/introduction.tex
+diff --git a/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/versions/v0/sections/introduction.tex b/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/sections/introduction.tex
+index b6f778d..56efd56 100644
+--- a/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/versions/v0/sections/introduction.tex
++++ b/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/sections/introduction.tex
+@@ -26,6 +26,9 @@
+  \item Slightly deformed bodies in Brinkman media (method): Madasu et al.\cite{madasu2021slow}; Madasu and
+  Sarkar\cite{madasu2023torque}.
+  \item Shape invariance of phoresis in an unbounded [-fluid and-]{+fluid: Morrison\cite{morrison1970electrophoresis}+}
+{+  (electrophoresis, thin double layers);+} its loss under [-screening:-]{+screening,+} electrophoretic [-analogue,-]{+analogue:+} Ganguly and
+  Gupta\cite{ganguly2026shape}. [-\TODO{citation needed: Morrison (1970), electrophoretic shape invariance.}-]{+Added mass and potential-flow dipoles: Batchelor\cite{batchelor2000introduction}.+}
+{+  \item Brinkman drag of a fixed sphere: Neale et al.\cite{neale1973creeping}; difference from a freely moving+}
+{+  particle (\cref{app:geometry}).+}
+  \item Gap: no analysis of a non-spherical particle in a Brinkman medium under thermophoresis; unknown whether the
+  clear-gas shape invariance survives screening.
+@@ -40,5 +43,6 @@
+  closed-form first-order coefficient \cref{eq:U1hook} (\cref{sec:limits}).
+  \item Force formula for a body of any shape in a Brinkman medium and the free-particle drag \cref{eq:app-drag}
+  [-(\cref{app:geometry}).-]{+(\cref{app:geometry}); Darcy-limit exponent changed by frictional slip, \cref{eq:Darcy}.+}
+{+  \item Benchmark values of the shape coefficients (\cref{tab:coefficients}).+}
+  \item Parametric study of conductivity and slip, regime map of the shape effect and accuracy of the expansion,
+  dimensional estimates for filters (\cref{sec:results}).
+
+=================== sections/problem_formulation.tex
+diff --git a/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/versions/v0/sections/problem_formulation.tex b/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/sections/problem_formulation.tex
+index aec3874..359f358 100644
+--- a/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/versions/v0/sections/problem_formulation.tex
++++ b/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/sections/problem_formulation.tex
+@@ -2,11 +2,11 @@
+\label{sec:formulation}
+
+An aerosol particle that crosses a fibrous filter in a temperature gradient is driven by the gas [-that creeps-]{+creeping+} along its
+surface from {+the+} cold {+side+} to [-hot, and it-]{+the hot side. Its motion+} is resisted both by the viscous gas around it and by the
+fibres that hold that gas back. Whether the shape of the particle matters for the resulting drift depends on how
+these two resistances share the load, so the[-formulation must keep the-] particle shape, the [-thermal-]{+temperature+} field it distorts and the porous
+resistance of the medium {+have to be kept+} together in one boundary-value problem. [-The-]{+That+} problem is posed [-below-]{+here+} for a
+spheroid of arbitrary aspect [-ratio;-]{+ratio, and+} the slight-deformation expansion of \cref{sec:perturbation} and the
+collocation solution of \cref{sec:collocation} are two ways of solving the same equations.
+
+\subsection{Geometry, porous medium and regime of validity}
+@@ -14,12 +14,12 @@ ratio; the slight-deformation expansion of \cref{sec:perturbation} and the collo
+
+Consider a rigid spheroidal aerosol particle whose symmetry axis is parallel to a uniform temperature gradient
+$E_\infty\ez$ imposed far from [-it, where-]{+it. Here+} $E_\infty>0$ is the magnitude of the gradient (in [-K\,m$^{-1}$)-]{+K\,m$^{-1}$),+} and $\ez$ is the
+unit vector of the $z$ axis, which points towards the hot side (\cref{fig:schematic}). The polar semi-axis of the
+particle, measured along $\ez$, is $b$, and its equatorial semi-axis is $b(1+\varepsilon)$, so that $\varepsilon>0$
+describes an oblate spheroid and $\varepsilon<0$ a prolate one;[-$\chi=1+\varepsilon$ denotes-] the aspect [-ratio-]
+[-(equatorial-]{+ratio, equatorial+} to polar [-semi-axis).-]{+semi-axis, is+}
+{+$\chi=1+\varepsilon$.+} Spherical coordinates $(r,\theta,\phi)$ are attached to the centre of the particle, with $r$
+the distance from the centre, $\theta$ the polar angle measured from $\ez$ and $\phi$ the azimuthal angle; $\er$ and
+$\et$ are the[-corresponding-] unit vectors {+in the directions of increasing $r$ and $\theta$,+} and $\zeta=\cos\theta$. The particle
+surface $S_p$ is then $r=b\,r_0(\zeta)$, with
+\begin{equation}
+  r_0(\zeta)=\left[\frac{1-\zeta^2}{(1+\varepsilon)^2}+\zeta^2\right]^{-1/2}
+@@ -28,28 +28,32 @@ $r=b\,r_0(\zeta)$, with
+\end{equation}
+where $G_2(\zeta)=(1-\zeta^2)/2$ and $G_4(\zeta)=(1-\zeta^2)(5\zeta^2-1)/8$ are Gegenbauer functions of the first kind
+of order $-1/2$. The expansion [-follows from-]{+is+} the binomial series of the exact [-expression-]{+expression,+} and[-has been checked-]
+[-numerically:-] its error decreases as
+$\varepsilon^3$.
+
+The particle is embedded in a homogeneous, isotropic and highly porous fibrous medium saturated by a gas of dynamic
+viscosity [-$\mu$,-]{+$\mu$ (in Pa\,s),+} density $\rho$ and kinematic viscosity $\nu=\mu/\rho$. Following
+Brinkman\cite{brinkman1949calculation}, the gas flow in the medium is described by an effective viscosity $\mut$ and [-a-]{+by+}
+{+the+} Darcy resistance [-$\mu/K$,-]{+$\mu/K$ that the fibres exert on the moving gas,+} where $K$ is the permeability of the fibre matrix
+(in m$^2$). The medium conducts heat with [-an-]{+the+} effective conductivity [-$k_A$,-]{+$k_A$ and+} the particle with {+the+} conductivity
+[-$k_p$,-]{+$k_p$ (both in W\,m$^{-1}$\,K$^{-1}$),+} and {+their ratio $\ks=k_p/k_A$ measures the relative conductivity of+} the
+{+particle. The+} gas and the fibres are taken to be in local thermal equilibrium, so that a single temperature $T_m$
+describes the [-medium and-]{+medium, while+} $T_p$ [-describes the particle. The ratio-]
+[-$\ks=k_p/k_A$ measures-]{+is+} the [-relative conductivity of-]{+temperature inside+} the particle.
+
+[-The analysis rests on the following-]{+Four+} assumptions, each justified by the scales of aerosol [-filtration. The-]{+filtration, define the regime of validity. First, the+}
+Reynolds and P\'eclet numbers based on $b$ and {+on+} the migration speed are small, because micrometre particles drift at
+speeds [-of order $\mu$m\,s$^{-1}$ to mm\,s$^{-1}$;-]{+between about $1\,\mu$m\,s$^{-1}$ and $1$\,mm\,s$^{-1}$;+} inertia and convective heat transport are therefore
+[-neglected-]{+neglected,+} and the fields are quasi-steady. [-The-]{+Second, the+} Knudsen number $\mathrm{Kn}=\ell/b$, with $\ell$ the mean free
+path of the gas molecules, is at most about [-$0.1$, which-]{+$0.1$. This+} is the slip-flow [-regime-]{+regime,+} in which the continuum equations hold
+[-with-]{+in+} the [-surface conditions-]{+gas and the kinetic effects+} of {+the Knudsen layer at the surface appear only as the+} temperature jump, thermal
+creep and velocity [-slip\cite{brock1962theory}. The-]{+slip of the boundary conditions\cite{brock1962theory}. Third, the+} spacing of the fibres exceeds
+$2b\max(1,1+\varepsilon)$, so that the particle moves through the open pores without touching the [-fibres-]{+fibres,+} and the
+medium [-can be treated-]{+acts+} as a continuum on the scale of the particle. [-Finally,-]{+Fourth,+} the[-axial temperature-] gradient [-and-]{+is parallel to+} the [-reflection symmetry-]{+axis+} of [-the-]{+a+} spheroid
+[-about-]{+that is symmetric under reflection in+} its equatorial [-plane make the-]{+plane. The+} problem {+is then+} axisymmetric about [-$\ez$;-]{+$\ez$, and no+}
+{+torque or lateral force can arise, so that+} the particle[-therefore-] translates along $\ez$ with[-a-] velocity $U\ez$ and does not
+rotate.
+
+Lengths are scaled by $b$, temperature differences by $E_\infty b$, velocities by the thermal-creep velocity
+$U_c=C_s\nu E_\infty/T_0$, [-where-]{+and stresses by $\mut U_c/b$. Here+} $C_s$ is the thermal-creep coefficient and $T_0$ the
+mean temperature of the medium at the particle [-centre, and stresses by $\mut U_c/b$.-]{+centre.+} The kinematic viscosity in $U_c$ is that of the gas, because
+thermal creep is produced by the gas molecules colliding with the particle surface, not by the fibres. The
+dimensionless groups of the problem are the conductivity ratio $\ks$, the permeability parameter
+@@ -58,12 +62,13 @@ dimensionless groups of the problem are the conductivity ratio $\ks$, the permea
+  \label{eq:alpha}
+\end{equation}
+which is the ratio of the particle size to the Brinkman screening length $(\mut K/\mu)^{1/2}$, {+the distance over which+}
+{+the fibres damp a viscous disturbance of the gas,+} and the three surface coefficients
+\begin{equation}
+  \Cts=\frac{C_t\ell}{b},\qquad \Cms=\frac{C_m\ell}{b},\qquad \Chs=\frac{C_h\ell}{C_s [-b},-]{+b}.+}
+  \label{eq:slipcoeffs}
+\end{equation}
+[-in which-]{+In \cref{eq:slipcoeffs}+} $C_t$, $C_m$ and $C_h$ are the temperature-jump, frictional-slip and thermal-stress-slip
+coefficients of the [-gas.-]{+gas, and every surface coefficient is proportional to the Knudsen number.+} All quantities are
+dimensionless from here on.
+
+\begin{figure}[t]
+@@ -85,13 +90,14 @@ With convective transport neglected, the temperatures in the medium and in the p
+  \label{eq:laplace}
+\end{equation}
+where [-$\nabla^2$-]{+$\nabla$+} is the {+gradient operator and $\nabla^2$ the+} Laplace operator. Far from the particle the imposed gradient
+is recovered, and the particle temperature is bounded at its centre,
+\begin{equation}
+  T_m\to r\zeta\quad(r\to\infty),\qquad |T_p|<\infty\quad(r\to0),
+  \label{eq:farT}
+\end{equation}
+[-where-]{+after+} the constant $T_0$ has been removed from both temperatures. On the particle surface [-the-]{+two conditions hold. The+} gas
+temperature differs from the particle temperature by the temperature [-jump of-]{+jump, a discontinuity across+} the Knudsen [-layer, which-]{+layer+}
+{+that+} is proportional to the normal temperature gradient on the gas side\cite{brock1962theory}, and the normal heat
+flux is continuous:
+\begin{subequations}
+  \label{eq:thermalbc}
+@@ -101,6 +107,6 @@ temperature gradient on the gas side\cite{brock1962theory}, and the normal heat
+  \end{align}
+\end{subequations}
+Here[-$\nabla$ is the gradient operator and-] $\nv=n_r\er+n_\theta\et$ is the unit normal of $S_p$ pointing into the medium. Its components follow from the
+gradient of [-$r-r_0(\zeta)$;-]{+$r-r_0(\zeta)$, and+} to second order in $\varepsilon$ they are
+\begin{equation}
+  n_r=1-2\varepsilon^2\zeta^2\sin^2\theta,\qquad
+@@ -108,8 +114,8 @@ medium. Its components follow from the gradient of $r-r_0(\zeta)$; to second ord
+  \label{eq:normal}
+\end{equation}
+[-and-]{+while+} the unit tangent in the meridian plane is $\sv=-n_\theta\er+n_r\et$. The derivation of \cref{eq:normal} and the
+surface forms of the operators $\nv\cdot\nabla$, $\sv\cdot\nabla$ and $\sv\cdot(\nabla\nabla)\cdot\nv$ are given in
+\cref{app:geometry}. Because \cref{eq:laplace,eq:farT,eq:thermalbc} do not involve the velocity, the thermal problem
+is solved [-first-]{+first,+} and its surface gradients then drive the flow.
+
+\subsection{Brinkman flow, slip conditions and the force-free condition}
+@@ -119,9 +125,10 @@ In the frame of the medium, where the fibres are at rest and the particle moves
+velocity $\qv$ and pressure $p$ satisfy the Brinkman equations\cite{brinkman1949calculation}
+\begin{equation}
+  \nabla\cdot\qv=0,\qquad \nabla^2\qv-\alpha^2\qv=\nabla [-p\qquad(r>r_0),-]{+p\qquad(r>r_0).+}
+  \label{eq:brinkman}
+\end{equation}
+[-which-]{+They+} reduce to the Stokes equations as $\alpha\to0$ and to Darcy's law away from boundaries as [-$\alpha\to\infty$.-]
+[-Axisymmetry-]{+$\alpha\to\infty$, the+}
+{+Darcy limit, in which the screening length is short compared with the particle. Because the flow is axisymmetric+} and
+[-continuity allow-]{+incompressible,+} $\qv$ [-to-]{+can+} be written through the Stokes stream function $\psi(r,\theta)$ as
+\begin{equation}
+  q_r=-\frac{1}{r^2\sin\theta}\frac{\partial\psi}{\partial\theta},\qquad
+@@ -129,6 +136,6 @@ Axisymmetry and continuity allow $\qv$ to be written through the Stokes stream f
+  \label{eq:streamfn}
+\end{equation}
+which satisfies the continuity equation identically. Taking the curl of the momentum equation in \cref{eq:brinkman}
+eliminates the pressure and gives
+\begin{equation}
+  E^2\left(E^2-\alpha^2\right)\psi=0,\qquad
+@@ -137,9 +144,9 @@ which satisfies the continuity equation identically. Taking the curl of the mome
+\end{equation}
+where $E^2$ is the axisymmetric Stokes operator. The disturbance created by the particle vanishes far from it,
+$\qv\to\bm{0}$ as $r\to\infty$, because the {+gas in the+} medium is at rest there.
+
+On the particle surface the gas cannot cross [-$S_p$, and its-]{+$S_p$. Its+} tangential velocity relative to the particle is the sum of
+{+three slip-flow contributions\cite{brock1962theory,li2017thermophoresis}:+} the thermal creep, the thermal stress slip
+and the frictional [-(viscous) slip of the slip-flow-]
+[-regime\cite{brock1962theory,li2017thermophoresis}:-]{+slip,+}
+\begin{subequations}
+  \label{eq:flowbc}
+@@ -150,15 +157,19 @@ regime\cite{brock1962theory,li2017thermophoresis}:
+  \end{align}
+\end{subequations}
+where [-$\bm{\Pi}=-p\bm{I}+\nabla\qv+(\nabla\qv)^{\mathsf T}$-]{+$\bm{\Pi}=-p\bm{I}+\nabla\qv+(\nabla\qv)^{\top}$+} is the dimensionless stress tensor of the [-gas in the-]
+[-medium,-]{+gas,+} $\bm{I}$ is the
+identity tensor and the superscript [-$\mathsf T$-]{+$\top$+} denotes the transpose. The first term on the right of \cref{eq:slip} is the
+thermal creep, {+the flow of gas along a surface from its cold to its hot side,+} which has unit coefficient because
+velocities are scaled by [-$U_c$; it-]
+[-drives gas from the cold to the hot side of the surface.-]{+$U_c$.+} The second term is the thermal stress slip, {+a weaker creep driven by the curvature of+}
+{+the temperature field,+} written in the coordinate-free form $\sv\cdot(\nabla\nabla T_m)\cdot\nv$, which reduces on a
+sphere to $\partial(r^{-1}\partial T_m/\partial\theta)/\partial r$. \TODO{confirm the sign convention of $C_h$ against
+Li and Keh\cite{li2017thermophoresis}; with the present sign a positive $\Chs$ slows an insulating sphere and speeds
+up a sphere more conducting than the medium ($\ks>1$).} The third term is the frictional slip,[-proportional to-] the [-tangential viscous stress, which-]{+velocity jump that a+}
+{+gas of finite mean free path sustains under shear. It+} is [-evaluated with-]{+written here as $C_m\ell$ times+} the [-effective viscosity $\mut$-]{+tangential rate of strain,+}
+{+which in dimensionless form equals $\nv\cdot\bm{\Pi}\cdot\sv$+} because the [-stress acting on-]{+pressure exerts no tangential traction;+} the
+[-surface is that-]{+coefficient $\Cms$+} of {+\cref{eq:slipcoeffs} is then exact. If the slip were instead taken proportional to+} the [-gas-]{+tangential+}
+{+stress divided by $\mu$, the coefficient would carry the additional factor $\mut/\mu$, which is close to one+} in the
+[-medium.-]{+highly porous media considered here.+}
+
+The particle velocity $U$ is not [-prescribed; it-]{+prescribed. It+} is fixed by the requirement that the particle be free of force,
+because the temperature gradient acts on the particle only through the gas at its surface and no external force is
+applied. The axial force exerted by the gas on the particle is
+@@ -169,9 +180,9 @@ applied. The axial force exerted by the gas on the particle is
+\end{equation}
+where $V_p$ is the particle volume. \Cref{eq:force} follows from integrating the momentum equation of
+\cref{eq:brinkman} over the gas between $S_p$ and a large sphere [-and using the divergence theorem: the-]{+(\cref{app:geometry}). The+} Darcy term {+then+} contributes
+the flux of $\qv$ through both surfaces, which is $UV_p$ on the particle and a multiple of the potential-dipole strength
+at infinity, and the pressure of that dipole contributes on the large [-sphere-]
+[-(\cref{app:geometry}). It-]{+sphere. The formula+} holds for any particle shape,
+and it [-has been verified against-]{+agrees with+} the direct integration of the traction $\bm{\Pi}\cdot\nv$ over the spheroid [-surface,-]{+surface+} to the accuracy
+of the collocation solution. The condition
+\begin{equation}
+  F_z=0
+@@ -180,5 +191,5 @@ the traction $\bm{\Pi}\cdot\nv$ over the spheroid surface, to the accuracy of th
+closes the problem. For $\alpha=0$ the factor $\alpha^2$ in \cref{eq:force} is compensated by the divergence of the
+dipole term, and the force is instead $4\pi$ times the coefficient of the Stokeslet $rG_2(\zeta)$ in $\psi$
+(\cref{sec:collocation}). The [-dimensionless migration velocity-]{+quantity+} reported in this work is {+the dimensionless migration velocity+}
+\begin{equation}
+  \Us=-\frac{U}{U_c}=\Us(\varepsilon,\alpha,\ks,\Cts,\Cms,\Chs),
+@@ -187,13 +198,13 @@ dipole term, and the force is instead $4\pi$ times the coefficient of the Stokes
+which is positive when the particle moves towards the cold side, as it does for every parameter set considered here.
+
+Three features make this problem harder than {+either of+} its two [-parents.-]{+parents, the sphere in a Brinkman medium and the+}
+{+spheroid in a clear gas.+} First, the surface [-does-]{+is+} not[-coincide with-] a coordinate surface of [-a coordinate-]{+any+} system in which both
+\cref{eq:laplace} and \cref{eq:E4} [-separate: spheroidal-]{+separate. Spheroidal+} coordinates separate Laplace's equation and, for $\alpha=0$,
+the Stokes equation, which is how Keh and Ou\cite{keh2004thermophoresis} obtained exact results in a clear gas, but the
+Brinkman operator $E^2-\alpha^2$ does not separate in them. Second, on a non-spherical surface each Legendre mode of the
+temperature and each Gegenbauer mode of the stream function is coupled to its neighbours through $r_0(\zeta)$ and
+$\nv$, so that the thermal creep of the leading mode excites higher flow modes. Third, the particle volume in
+\cref{eq:force} depends on $\varepsilon$, so that the Darcy force of the particle's own motion enters the force balance
+at every order in the deformation. The first feature rules out an exact separable [-solution; the-]{+solution. The+} second and third are
+handled by the regular perturbation expansion of \cref{sec:perturbation}, valid for $|\varepsilon|\ll1$, and by the
+boundary collocation of \cref{sec:collocation}, valid for finite deformation.
+
+=================== sections/results.tex
+diff --git a/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/versions/v0/sections/results.tex b/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/sections/results.tex
+index 21fe4c8..919101b 100644
+--- a/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/versions/v0/sections/results.tex
++++ b/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/sections/results.tex
+@@ -2,15 +2,21 @@
+\label{sec:results}
+
+{+The closed forms of \cref{sec:perturbation} and the collocation of \cref{sec:collocation} now answer the physical+}
+{+questions of this work: how much the shape of an aerosol particle changes its thermophoretic velocity in a fibrous+}
+{+medium, through which mechanism, and for which particles and media the change matters. The answers are organised from+}
+{+the validation of the two methods, through the coupling of shape and permeability that is the central result, to the+}
+{+roles of conductivity and slip and the consequences for filters.+}
+
+\subsection{Parameters, [-baselines-]{+validation+} and [-validation}-]{+benchmark values}+}
+\label{sec:params}
+
+The dimensionless parameters and the ranges explored are listed in \cref{tab:params}. For air at atmospheric pressure
+and $300$\,K the mean free path is $\ell\approx0.068\,\mu$m, and the slip coefficients commonly used in aerosol
+thermophoresis are $C_s\approx1.17$, $C_t\approx2.18$ and [-$C_m\approx1.14$, so that for particles-]{+$C_m\approx1.14$. Particles+} with $b\ge0.7\,\mu$m
+($\mathrm{Kn}\le0.1$) [-the coefficients-]{+therefore have+} $\Cts\le0.22$ and [-$\Cms\le0.11$;-]{+$\Cms\le0.11$ by \cref{eq:slipcoeffs}, and+} the ranges in the
+table extend to $0.5$ {+only+} to display trends. A particle [-of size-]{+with+} $b=1\,\mu$m in a filter with $\sqrt{K}$ between $1$ and
+$10\,\mu$m has $\alpha$ between $0.1$ and $1$, [-and-]{+while+} dense media or larger particles reach $\alpha$ of order $10$. The
+default values $\ks=10$, $\Cts=0.1$, $\Cms=0.05$ and $\Chs=0$ describe a particle [-much-]{+about ten times+} more conducting than
+the medium, [-for example-]{+such as+} a [-salt or metal-oxide-]{+carbonaceous+} particle in a polymer-fibre [-filter;-]{+filter. The default+} $\Chs=0$ is chosen because the sign
+convention of the thermal stress slip remains to be confirmed (\cref{sec:flow}), and its effect is shown separately.
+The insulating particle driven by creep alone, $\ks=\Cts=\Cms=\Chs=0$, isolates the coupling between shape and
+@@ -36,20 +42,20 @@ permeability, since for it the shape has no effect in a clear gas.
+\end{table}
+
+Two baselines frame the results: the sphere in a Brinkman medium, \cref{eq:U0},[-which is-] recovered at $\chi=1$, and the
+spheroid in a clear gas, $\alpha=0$. \TODO{compare $\Us$ at $\alpha=0$ with the exact spheroidal-coordinate values of
+Keh and Ou\cite{keh2004thermophoresis} and the sphere values with Faltas and Ragab\cite{faltas2019thermophoretic} in a
+table of published data; note the drag difference of [-\cref{app:geometry}-]{+\cref{eq:app-drag}+} if their force balance used the fixed-sphere
+resistance.} \Cref{fig:validation} compares the expansion[-of \cref{sec:perturbation}-] with the collocation[-solution-] for a parameter set in which [-all-]{+every+} slip
+[-terms are-]{+term is+} active. [-The second-order velocity follows the-]
+[-collocation values closely over-]{+At $\alpha=2$+} the[-range of \cref{fig:validation}(a) for $\alpha\le2$, with a-] relative error[-at-]
+[-$\alpha=2$-] of {+the second-order velocity is+} $\valPertErrChiPtEight\%$ at
+$\chi=0.8$, $\valPertErrChiOnePtTwoFive\%$ at $\chi=1.25$, $\valPertErrChiPtSix\%$ at $\chi=0.6$ and
+$\valPertErrChiOnePtSix\%$ at [-$\chi=1.6$; for-]{+$\chi=1.6$, whereas at+} $\alpha=10$ [-it-]{+the expansion+} departs from the collocation[-values-] beyond
+[-$\chi\approx1.3$.-]{+$\chi\approx1.3$ (\cref{fig:validation}(a)).+} The error of the first-order result decreases as $|\varepsilon|^2$ and
+that of the second-order result as $|\varepsilon|^3$ [-(\cref{fig:validation}(b); the-]{+(\cref{fig:validation}(b)). The+} slopes fitted for oblate particles
+over $0.01\le|\varepsilon|\le0.05$ are $\valSlopeOneOblate$ and $\valSlopeTwoOblate$, the excess over $3$ coming from
+the fourth-order [-term;-]{+term, and+} the dip of the prolate second-order error near $|\varepsilon|=0.07$ [-is-]{+marks+} a change of sign
+of[-the error), which-]
+[-confirms-] that [-both-]{+error. Both+} solutions are {+therefore+} correct through second [-order. \finding{The-]{+order, and the+} expansion [-is therefore a quantitative-]
+[-description for $0.8\lesssim\chi\lesssim1.25$-]{+describes nearly+}
+{+spherical particles quantitatively, $0.8\lesssim\chi\lesssim1.25$,+} at moderate permeability [-parameters, and-]{+parameters. The benchmark+}
+{+values of \cref{tab:coefficients}, computed from the perturbation equations, agree to the eight digits shown with+}
+{+central differences of+} the collocation [-is needed-]{+velocity in $\varepsilon$, and are given+} for [-stronger deformation or large $\alpha$}, where \cref{fig:regime} below shows its limits.-]{+future comparison.+}
+
+\begin{figure}[t]
+@@ -64,4 +70,19 @@ for stronger deformation or large $\alpha$}, where \cref{fig:regime} below shows
+\end{figure}
+
+{+\begin{table}[t]+}
+{+  \centering+}
+{+  \caption{Benchmark values of the velocity coefficients of \cref{eq:Useries} from the second-order perturbation+}
+{+  solution, with $\Chs=0$.}+}
+{+  \label{tab:coefficients}+}
+{+  \small+}
+{+  \begin{tabular}{lcccc}+}
+{+    \toprule+}
+{+    Surface parameters & $\alpha$ & $\Us_0$ & $\Us_1$ & $\Us_2$ \\+}
+{+    \midrule+}
+{+    \tablebody{tables/coefficients.tex}+}
+{+    \bottomrule+}
+{+  \end{tabular}+}
+{+\end{table}+}
+
+\subsection{Coupling of shape and permeability}
+\label{sec:coupling}
+@@ -69,10 +90,9 @@ for stronger deformation or large $\alpha$}, where \cref{fig:regime} below shows
+\Cref{fig:streamlines} shows the flow around a prolate ($\chi=0.6$) and an oblate ($\chi=1.6$) insulating particle
+driven by creep alone, in a clear gas and at $\alpha=5$. In a clear gas the streamlines are those of the potential
+dipole $\nabla T_m$ of \cref{sec:limits}, and both particles move with $\Us=1$. At $\alpha=5$ the[-streamline pattern-] far [-from the particle-]{+field+} is still[-that of-]
+a dipole, because the rotational[-Brinkman-] modes of \cref{eq:psiseries} decay as [-$e^{-\alpha-]{+$\e^{-\alpha+} r}$, but the speed [-decays-]{+falls off+} faster
+with distance and is concentrated in [-a-]{+the Brinkman+} layer[-of thickness of order-]
+[-$1/\alpha$-] at the surface. The oblate particle, whose broad face is normal
+to the gradient, [-carries-]{+has+} the larger [-potential flow-]{+added mass+} relative to its [-size,-]{+resistance+} and[-it-] is slowed most: {+at $\alpha=2$+} its velocity [-falls to $\valUHookOnePtSixTwo$ at $\alpha=2$,-]{+is+}
+{+$\valUHookOnePtSixTwo$,+} against $\valUHookOneTwo$ for the sphere and $\valUHookPtSixTwo$ for the prolate particle.
+
+\begin{figure}[t]
+@@ -85,18 +105,17 @@ against $\valUHookOneTwo$ for the sphere and $\valUHookPtSixTwo$ for the prolate
+\end{figure}
+
+[-\Cref{fig:alpha} gives the velocity of-]{+The dependence on+} the [-same particle as a function of $\alpha$.-]{+permeability is shown in \cref{fig:alpha}.+} All aspect ratios share the velocity $\Us=1$ as
+[-$\alpha\to0$ (at $\alpha=0.01$-]{+$\alpha\to0$,+} the prolate particle [-has $\Us=\valUHookPtSixSmall$),-]{+having $\Us=\valUHookPtSixSmall$ at $\alpha=0.01$,+} and the curves separate once
+$\alpha$ exceeds about $0.3$. At $\alpha=30$ the prolate particle moves at $\valUHookPtSixThirty$, the sphere at
+$\valUHookOneThirty$ and the oblate particle at $\valUHookOnePtSixThirty$, {+which are+} ratios to the sphere of
+$\valRatioSameBPtSix$ and [-$\valRatioSameBOnePtSix$.-]{+$\valRatioSameBOnePtSix$ (\cref{fig:alpha}(b)).+} Part of this difference is a size effect,
+[-since-]{+because+} at fixed polar semi-axis the prolate particle has the smaller [-volume,-]{+volume+} and[-the permeability parameter of-] a sphere of equal volume [-is-]
+[-smaller. Compared with-]{+has a smaller+}
+{+permeability parameter. Against+} spheres of equal [-volume-]{+volume, however,+} the ratios are {+still+} $\valRatioEqVolPtSix$ and
+$\valRatioEqVolOnePtSix$, so {+that+} \finding{most of the effect is due to shape and not to size}. The mechanism is[-given by \cref{eq:addedmass}:-] the
+[-Darcy resistance acts on the potential flow set up by the creep, whose strength is-]{+added-mass law \cref{eq:addedmass}, which+} the [-added mass $M$, and-]{+collocation reproduces to a relative deviation of $\valAddedMassDev$ in+}
+{+every case tested:+} the added mass [-increases-]{+grows+} by a factor $\valMassRatio$ from $\chi=0.6$ to $\chi=1.6$ at fixed $b$, more
+steeply than the [-resistance of the particle. The law \cref{eq:addedmass} agrees with the collocation solution to a relative deviation-]
+[-of $\valAddedMassDev$ for every case tested.-]{+resistance.+} \finding{The shape invariance of thermophoresis[-of an insulating particle-] in a clear [-gas-]{+gas, which has the same origin+}
+{+as the electrophoretic invariance shown by Morrison\cite{morrison1970electrophoresis},+} is therefore a property of the
+[-unbounded fluid-]{+unscreened fluid,+} and[-is lost as soon as the fluid is screened by-] a porous [-matrix, with a correction that depends only on-]{+matrix destroys it in proportion to+} the added mass[-and the Brinkman resistance-] of the [-particle.}-]{+particle\cite{batchelor2000introduction}.}+}
+
+\begin{figure}[t]
+@@ -108,10 +127,10 @@ matrix, with a correction that depends only on the added mass and the Brinkman r
+\end{figure}
+
+For the default, conducting particle the shape matters already in a clear gas [-(\cref{fig:chi}): at-]{+(\cref{fig:chi}). At+} $\alpha=0$ the
+velocity falls from $\valUDefPtSixZero$ at $\chi=0.6$ to $\valUDefOneZero$ for the sphere and $\valUDefOnePtSixZero$ at
+$\chi=1.6$, because a conducting particle short-circuits the tangential temperature gradient more effectively when its
+broad face is normal to the gradient. The permeability amplifies this [-ordering:-]{+ordering,+} the ratio of the prolate to the oblate
+velocity [-grows-]{+growing+} from $\valDefSpreadZero$ at $\alpha=0$ to $\valDefSpreadThirty$ at $\alpha=30$ (\cref{fig:chi}(b)). The
+velocity is smooth through $\chi=1$, as it must be for a one-parameter family of shapes.
+
+\begin{figure}[t]
+@@ -125,14 +144,14 @@ the oblate velocity grows from $\valDefSpreadZero$ at $\alpha=0$ to $\valDefSpre
+
+The shape coefficients of \cref{eq:Useries} summarise the coupling (\cref{fig:coeffs}). For the insulating particle
+driven by creep alone, $\Us_1$ follows \cref{eq:U1hook}: it is zero at [-$\alpha=0$, grows as $-\tfrac{4}{15}\alpha^2$,-]{+$\alpha=0$ and+} reaches its most negative [-value $\valUoneMin$-]{+value,+}
+{+$\valUoneMin$,+} at [-$\alpha\approx\valUoneMinAlpha$ and decays as $-72/(5\alpha)$, with-]
+[-$\Us_1/\Us_0\to-8/5$.-]{+$\alpha\approx\valUoneMinAlpha$.+} The coefficients obtained from central differences of the
+collocation[-solution-] and from the perturbation equations agree to $\valCoefDev$. For conducting particles $\Us_1$ is negative
+already at [-$\alpha=0$; its-]{+$\alpha=0$. Its+} magnitude is largest for $\ks$ near one, but relative to the sphere velocity $\Us_0$, which
+falls with $\ks$, [-the coefficient-]{+it+} grows with $\ks$ and saturates for $\ks\gtrsim10$. For every conductivity $|\Us_1|$ increases
+with $\alpha$ up to $\alpha$ of order $5$ to $10$ and then decreases, because the velocity itself decays in the Darcy
+limit. The second-order coefficient $\Us_2$ is positive except [-for-]{+in+} a narrow range near $\alpha=1$ for nearly insulating
+particles, and it peaks where $|\Us_1|$ [-does:-]{+does. Since $\Us_1<0<\Us_2$,+} the [-shape effect is stronger-]{+first- and second-order terms add+} for
+{+$\varepsilon<0$ and partly cancel for $\varepsilon>0$, which is why+} prolate {+particles depart more from the sphere+} than[-for-]
+oblate [-particles-]{+ones+} of the same [-$|\varepsilon|$,-]
+[-which is the asymmetry seen-]{+$|\varepsilon|$+} in \cref{fig:alpha}(b) and \cref{fig:chi}(b).
+
+\begin{figure}[t]
+@@ -145,12 +164,13 @@ which is the asymmetry seen in \cref{fig:alpha}(b) and \cref{fig:chi}(b).
+\end{figure}
+
+The regime map of \cref{fig:regime} shows the shape [-effect,-]{+effect+} $100(\Us/\Us_{\mathrm{sphere}}-1)$, {+where+}
+{+$\Us_{\mathrm{sphere}}$ is the velocity of the sphere at the same $\alpha$,+} over the $(\alpha,\chi)$ plane. For the
+insulating particle driven by creep alone it [-is-]{+stays+} below $1\%$ for $\alpha\lesssim0.3$ at any aspect [-ratio,-]{+ratio+} and reaches
+$\valShapeHookProlateThirty\%$ for $\chi=0.6$ and $\valShapeHookOblateThirty\%$ for $\chi=1.6$ at $\alpha=30$. For the
+default particle the shape effect is [-of order-]{+between+} $30$ [-to-]{+and+} $45\%$ at $\chi=1.6$ and $0.6$ even in a clear gas, and {+it+} grows
+with $\alpha$. The dashed line marks where the second-order expansion deviates from the collocation by [-$1\%$: \finding{the expansion is accurate wherever-]{+$1\%$. In the+}
+{+cases computed it lies near+} the {+contour of a $20\%$+} shape effect {+or beyond it. The expansion+} is [-below about $20\%$, so-]
+[-that it serves as-]{+therefore+} a {+usable+}
+design formula for nearly spherical particles, [-while-]{+whereas+} strongly deformed particles in dense media [-need-]{+require+} the
+[-collocation solution.}-]{+collocation.+}
+
+\begin{figure}[t]
+@@ -168,10 +188,11 @@ need the collocation solution.}
+The conductivity ratio controls both the magnitude of the velocity and the size of the shape effect
+(\cref{fig:kstar}). The velocity decreases monotonically from the insulating plateau to the conducting one, with the
+transition at $\ks$ of order one. The conducting plateau is set by the temperature [-jump:-]{+jump, which keeps a tangential+}
+{+gradient on the gas side of a perfectly conducting particle:+} for the sphere at $\alpha=0.5$ it is $\valKinfSphere$,
+close to the clear-gas value $2\Cts/[(1+2\Cms)(1+2\Cts)]=\valKinfClear$. The ratio of the prolate to the oblate velocity
+increases with $\ks$, from $\valKzeroRatioHalf$ at $\ks=0.01$ to $\valKinfRatioHalf$ at $\ks=1000$ for [-$\alpha=0.5$,-]{+$\alpha=0.5$+}
+and from $\valKzeroRatioFive$ to $\valKinfRatioFive$ for [-$\alpha=5$,-]
+[-so \finding{highly-]{+$\alpha=5$. \finding{Highly+} conducting particles are {+thus+} the
+most shape-selective, and the permeability multiplies their [-selectivity}.-]{+selectivity.} \TODO{supporting reference needed: shape+}
+{+dependence of the thermophoresis of conducting spheroids in a clear gas, for example Keh and Ou\cite{keh2004thermophoresis}, to be checked.}+}
+
+\begin{figure}[t]
+@@ -183,20 +204,20 @@ selectivity}.
+\end{figure}
+
+The temperature jump insulates a conducting particle from the gas and restores the tangential gradient that drives the
+creep, so {+that+} the velocity increases with $\Cts$ [-(\cref{fig:Ct}),-]{+(\cref{fig:Ct}). Between $\Cts=0$ and $0.5$ at $\alpha=1$ it grows+} by
+a factor of $\valCtGainPtSix$ for $\chi=0.6$ and $\valCtGainOnePtSix$ for [-$\chi=1.6$ between $\Cts=0$ and $0.5$ at $\alpha=1$;-]{+$\chi=1.6$;+} the oblate particle, whose
+gradient is short-circuited most, gains most. The frictional slip reduces the velocity (\cref{fig:Cm}), by
+$\valCmLossHalf\%$ for the sphere at $\alpha=0.5$ and $\valCmLossFive\%$ at $\alpha=5$ between $\Cms=0$ and [-$0.5$; the-]{+$0.5$. The+}
+reduction is larger at large $\alpha$, in line with the change from $\alpha^{-1}$ to $\alpha^{-2}$ in \cref{eq:Darcy}.
+The thermal stress slip enters linearly (\cref{fig:Ch}), because neither the temperature field nor the resistance
+depends on [-it;-]{+it, and+} the computed velocities deviate from linearity by $\valChNonlin$. With the present sign convention
+the slope is $\valChSlopeLow$ for $\ks=0.1$ and $\valChSlopeHigh$ for $\ks=10$ at $\chi=1.6$ and [-$\alpha=0$, following-]{+$\alpha=0$. It follows+}
+the sign of the normal gradient of the gas [-temperature,-]{+temperature at the surface,+} which changes at $\ks\approx1$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig07.pdf}
+  \caption{$\Us$ against the temperature-jump coefficient $\Cts$ for [-four values of $\alpha$,-]{+$\alpha=0$, $3$, $10$ and $30$,+} for (a) a
+  prolate ($\chi=0.6$) and (b) an oblate ($\chi=1.6$) particle; $\ks=10$, $\Cms=0.05$, $\Chs=0$.}
+  \label{fig:Ct}
+\end{figure}
+@@ -213,6 +234,6 @@ the normal gradient of the gas temperature, which changes at $\ks\approx1$.
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig09.pdf}
+  \caption{$\Us$ against the thermal-stress-slip coefficient $\Chs$ for [-four values of $\alpha$-]{+$\alpha=0$, $3$, $10$ and $30$+} for an oblate
+  particle ($\chi=1.6$) with (a) $\ks=0.1$ and (b) $\ks=10$; $\Cts=0.1$, $\Cms=0.05$.}
+  \label{fig:Ch}
+\end{figure}
+@@ -220,12 +241,13 @@ the normal gradient of the gas temperature, which changes at $\ks\approx1$.
+\Cref{fig:dimensional} translates the results into dimensional velocities for air at $300$\,K in a gradient of
+$10$\,K\,mm$^{-1}$, for which the velocity scale is $U_c=\valUcMmPerS$\,mm\,s$^{-1}$. Because $\alpha$ is proportional to
+$b$ while $\Cts$ and $\Cms$ are inversely proportional to it, the velocity falls with particle size in a filter, [-while-]{+whereas+}
+in a clear gas it depends on size only through the slip coefficients. In the denser filter ($\sqrt{K}=1\,\mu$m) the
+ratio of the prolate to the oblate velocity grows from $\valDimRatioSmall$ at $b=0.7\,\mu$m to $\valDimRatioLarge$ at
+$b=10\,\mu$m, and the sphere [-of-]{+with+} $b=10\,\mu$m moves $\valDimSphereClearLarge$ times more slowly than in a clear gas.
+Shape selection is therefore strongest for the larger particles in dense media,[-which are also the particles-] for which the Brinkman screening length
+is shorter than the particle. [-\finding{In-]{+In+} a thermophoretic precipitator with a fibrous or porous collector, or in a filter loaded
+under a temperature gradient, elongated particles aligned with the gradient would [-be deposited-]
+[-preferentially, at velocities-]{+accordingly drift+} several times [-those of-]{+faster+}
+{+than+} flattened particles of the same [-size.}-]{+size and should be collected preferentially; this expected consequence remains to+}
+{+be tested experimentally.+}
+
+\begin{figure}[t]
+@@ -239,10 +261,10 @@ preferentially, at velocities several times those of flattened particles of the
+\end{figure}
+
+The results rest on assumptions whose failure would change them. The medium is treated as a continuum with a single
+Brinkman screening length, which requires the fibre spacing to exceed the particle size; for particles comparable to
+the fibre spacing, hindrance by individual fibres would add to the Darcy resistance. Local thermal equilibrium between
+gas and fibres is assumed,[-and-] the effective conductivity $k_A$ is taken as [-known;-]{+known, and+} the slip coefficients are those of
+a clean particle in the slip-flow regime, $\mathrm{Kn}\lesssim0.1$. Only translation along the symmetry axis has been
+[-considered;-]{+considered, whereas+} a spheroid inclined to the gradient also rotates and drifts [-sideways, and-]{+sideways;+} its response[-tensor-] would follow from
+the same method with non-axisymmetric modes. [-The-]{+Finally, the+} collocation is limited to $0.6\le\chi\le1.6$ and
+[-$\alpha\le30$; outside this range-]{+$\alpha\le30$, beyond which+} spheroidal or boundary-integral methods would be needed.

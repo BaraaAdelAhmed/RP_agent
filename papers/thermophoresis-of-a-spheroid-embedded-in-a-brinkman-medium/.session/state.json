@@ -14,9 +14,14 @@
       "gate": "structure",
       "quote": "I approve the structure, use Thermophoresis of a slightly deformed aerosol spheroid embedded in a Brinkman medium",
       "verified_by_hook": false
+    },
+    {
+      "gate": "draftplan",
+      "quote": "I approve the plan, go ahead with the first draft",
+      "verified_by_hook": false
     }
   ],
-  "draft1_status": "audit",
+  "draft1_status": "done",
   "revision_round": 0,
   "revision_status": ""
 }
