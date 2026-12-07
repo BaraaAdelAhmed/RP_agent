@@ -14,7 +14,9 @@ Database: `rp.py search` (OpenAlex + arXiv; Semantic Scholar rate-limited). Raw 
 | 0 | squirmer Brinkman medium swimming | Nganguia & Pak 2018 and follow-ups |
 | 1 | self-thermophoresis Janus particle Brinkman porous medium | nothing direct |
 | 2 | unsteady squirmer oscillating swimming speed | Magar & Pedley 2005 |
-| 3 | laser modulated Janus particle self-thermophoresis | Truong et al. 2026 (experiment, steady) |
+| 3 | laser modulated Janus particle self-thermophoresis | **El Sayed, Aamer, Ahmed & Mahrous 2026, IJHFF 122, 110806** `elsayed2026oscillatory` (author's own paper; full text read 2026-12-07) | Oscillatory thermocapillary migration of a rigid porous sphere in a clear viscous fluid under an imposed oscillating gradient. Same method: thermal Womersley numbers, Bessel thermal waves, unsteady Stokes outside, unsteady Brinkman inside, force balance with particle inertia (ρ_pf U = 3A + U), phase lag, pulsed-NIR motivation, MHz window. States explicitly that a modulated source splits into a mean drift plus zero-mean harmonics and that δ_t confines the heating | Forcing is an EXTERNAL uniform gradient (mode n = 1 only); medium outside is a CLEAR fluid; Marangoni (interfacial tension) mechanism, porous particle. We: SELF-generated cap flux (all Legendre modes → oscillating stresslet and higher modes), thermophoretic slip on a rigid surface, Brinkman medium OUTSIDE |
+| **El-Sapa, Faltas & Ragab 2026, Phys. Fluids 38, 093608** `elsapa2026time` (full text read 2026-12-07) | Start-up (Laplace + Stehfest) of a porous sphere in an unbounded Brinkman medium under a suddenly applied external force, with particle inertia; recovers Feng et al. (1998) rigid-sphere Brinkman drag. Future work names "thermal effects ... slip conditions" | Passive, externally forced, no thermal field, no slip. Its rigid limit (λ₁ → ∞) gives our unsteady Brinkman drag with inertia, i.e. our 'no slip, imposed motion' validation (Laplace σ ↔ −iω). Signals that this group may move to thermally driven problems next |
+| Truong et al. 2026 (experiment, steady) |
 | 4 | time-periodic self-diffusiophoresis Janus particle unsteady | nothing direct |
 | 5 | self-propelled phoretic particle porous medium Brinkman | Brinkman swimmer collectives |
 | 6 | unsteady Brinkman equation oscillating sphere force | El-Sapa group (passive spheres) |
@@ -33,6 +35,8 @@ unsteady Stokes; El-Sapa–Faltas–Ragab 2026; unsteady squirmer in Brinkman; s
 (found Zhang et al. 2025, Phys. Fluids 37, 122009); history force for phoretic swimmers; Janus self-thermophoresis in
 hydrogels. Abstract pages fetched for Zhang et al. 2025, Redaelli et al. 2023, Wang & Ardekani 2012.
 
+Update 2026-12-07 (after the author supplied two papers): both read in full; see the two bold rows in section 3.
+
 ## 3. Closest prior work
 
 | Work | What it does | Difference from this idea |
@@ -46,46 +50,66 @@ hydrogels. Abstract pages fetched for Zhang et al. 2025, Redaelli et al. 2023, W
 | Truong et al. 2026 `truong2026light`; Khoshzaban et al. 2025 `khoshzaban2025dynamics` | Experiments: light-driven self-thermophoretic Janus nanoparticles; ns-pulsed lasers on Au-Janus particles | Experimental motivation for modulated/pulsed heating; no theory of the frequency response |
 | Guzmán-Lastra & Lushi 2025 `guzmanlastra2025microswimmer`; Fouxon et al. 2022 `fouxon2022lamb` | Swimmers in Brinkman flows; general unsteady Stokes solution around a sphere | Methods / context |
 
-## 4. Verdict
-**Novel (as a combination), moderate-to-high confidence (~75%).** No paper found treats self-thermophoresis under
-time-periodic heating, in either a viscous fluid or a Brinkman medium, nor any self-phoretic particle in an unsteady
-Brinkman medium. The ingredients are all known separately, so the novelty lies in their coupling and in the
-frequency-response results.
+## 4. Verdict (revised 2026-12-07 after reading the two supplied papers)
+**Partially novel, moderate confidence (~60%).** The configuration itself is still unpublished as far as the search
+shows: no paper treats a self-heated (cap-flux) Janus particle under modulated heating, and no paper treats any
+self-phoretic particle in an unsteady Brinkman medium. But two of the three original "main messages" are no longer new:
 
-What overlaps:
-- The steady drift in a Brinkman medium is close to Zhang et al. 2025 (diffusiophoretic, numerical) and to the
-  Leshansky / Nganguia–Pak squirmer results once the slip modes are known. On its own it would be incremental; here
-  it is the ω → 0 limit and a validation, given in closed form.
-- The unsteady Brinkman drag on an oscillating sphere is classical (El-Sapa group and others); we reuse it.
+| Original message | Status after the two papers |
+|---|---|
+| 1. Modulation adds no net propulsion; the mean gives drift, the harmonics a zero-mean oscillation; frequency confines heat via δ_T | **Already stated** in El Sayed et al. 2026 (Introduction and Sec. 2.2, thermal skin effect in Sec. 6). Cannot be the headline; cite it and use it as the starting point |
+| 2. In Brinkman, the speed depends on permeability (Leshansky-type) | Known for squirmers (Leshansky 2009; Nganguia & Pak 2018) and numerically for self-diffusiophoresis (Zhang et al. 2025). New only as a closed form for a thermally set slip with the κ dependence; incremental |
+| 3. Phase lag and stresslet vs frequency, set by δ_T, viscous depth and Brinkman screening | Phase lag and an "ℓ_B ~ δ_t" resonance for the FORCE/VELOCITY are in El Sayed et al. 2026 (for a porous particle, clear fluid). The STRESSLET (mode 2), the higher modes and the screened far field are new, because they need a self-generated, multi-mode forcing |
 
-Risk on confidence: a thesis or a regional journal on "oscillatory thermophoresis in porous media" may exist that the
-databases do not index well. The author's own group (Faltas, El-Sapa, Saad) is the most likely source of overlap;
-please confirm nothing in the group's pipeline does this.
+Methodological overlap is high: thermal Womersley/Bessel waves and the inertial force balance (El Sayed et al.
+2026), the unsteady Brinkman drag with particle inertia (El-Sapa et al. 2026). A referee who knows both will ask what
+is new beyond "combine the two". The paper must answer that with physics the two do not have.
 
-## 5. The strong point
-Modulated laser heating of a Janus particle in a gel-like (Brinkman) medium shakes the particle without speeding it
-up: the net speed is fixed by the mean power, while the modulation frequency controls a phase-lagged dither and
-confines the heated region to a thermal penetration depth — a closed-form result that tells experimentalists what a
-pulsed laser can and cannot buy.
+Scoop risk: El-Sapa et al. 2026 lists thermal effects and slip as their next step. A thermophoretic (externally
+heated, passive) sphere in an unsteady Brinkman medium from that group is plausible within months; it would not be a
+self-propelled Janus particle, but it would take the "unsteady Brinkman + thermal" novelty.
 
-Contribution bullets:
-1. An exact linear solution (Legendre modes; spherical Bessel–Hankel thermal waves; K_{n+1/2} unsteady-Brinkman flow
-   modes) for a modulated-heating Janus sphere with particle inertia, with the hydrodynamic force derived from the
-   traction.
-2. A closed-form drift speed U_s(λ, κ) showing how Brinkman screening changes self-thermophoretic propulsion,
-   recovering Bickel et al. (2013) and Leshansky (2009) in limits.
-3. The frequency response of the dither: amplitude |U_ω|, phase lag φ and oscillating stresslet S(ω), controlled by
-   the thermal Womersley number Ω_T, λ and κ.
-4. A quantitative heat-confinement result (peak temperature rise at distance d vs ω) and a visibility criterion
-   comparing |U_ω|/ω with the drift per cycle 2πU_s/ω, for a ≈ 0.5–2 μm gold-capped silica particles.
+Self-overlap risk: same author team as El Sayed et al. 2026. The formulation text (Womersley numbers, Bessel
+solutions, force balance) must be rewritten, not reused (check with the 2nd-draft self-overlap pass).
 
-## 6. Reviewer risks and answers
+## 5. The strong point (revised)
+A self-heated Janus particle is not a particle in an imposed gradient: its cap heating excites every Legendre mode at
+once, so in an unsteady Brinkman medium the modulation drives not only a phase-lagged oscillation of the particle but
+an oscillating force dipole (stresslet) whose sign, phase and screened reach are set by the competition between the
+thermal penetration depth √(α/ω), the Brinkman length √K and the viscous depth — physics that an external gradient
+(El Sayed et al. 2026) or an external force (El-Sapa et al. 2026) cannot produce.
+
+Contribution bullets (revised):
+1. Exact multi-mode solution for a cap-heated Janus sphere with modulated flux in an unsteady Brinkman medium
+   (thermophoretic slip on a rigid surface, particle inertia, force from the traction) — the self-propelled
+   counterpart of the externally driven problems of El Sayed et al. (2026) and El-Sapa et al. (2026).
+2. Closed-form steady drift U_s(λ, κ) of a self-thermophoretic Janus particle in a Brinkman medium (the thermal,
+   analytical counterpart of the numerical self-diffusiophoretic result of Zhang et al. 2025), recovering
+   Bickel et al. (2013) and Leshansky (2009).
+3. The oscillating stresslet S(ω) and the screened oscillating flow field: when the particle switches between
+   pusher-like and puller-like stirring within a cycle, and how far the stirring reaches as √K, δ_T and the viscous
+   depth compete. This is the result neither supplied paper can give (their forcing is a single n = 1 mode).
+4. Experimental read-outs: drift-to-dither visibility ratio |U_ω|/(2πU_s) and peak medium heating at distance d vs
+   ω for a ≈ 0.5–2 μm gold-capped silica particles in a hydrogel-like medium.
+
+## 6. Reviewer risks and answers (revised)
 | Objection | Answer in the paper |
 |---|---|
-| "Linear theory, so zero net dither is obvious" | Say so upfront; the contribution is the amplitude, phase lag, stresslet and heat confinement, and the negative result that modulation adds no propulsion |
-| "The steady part is Zhang 2025 / Leshansky with a different driver" | Present it as the ω → 0 limit, in closed form, with the κ dependence that a thermal problem adds |
-| "Unsteady terms are negligible for micron particles" | Give the window: Ω_T = O(1) at ω ≈ 10⁵–10⁶ rad/s for a ≈ 1 μm; M² = Pr Ω_T² so viscous unsteadiness is not negligible there |
-| "Orientation and beam geometry" | State the fixed-orientation assumption with rotational-diffusion time vs laser period, and the collimated-beam caveat |
-| "Brinkman applies to the solvent only, thermal properties of the matrix?" | Use effective medium conductivity/diffusivity, local thermal equilibrium; discuss in limitations |
-| "Slip coefficient μ_T and its sign" | Take a liquid-phase model (Würger 2010); present results scaled by U_ref so the sign enters only as a direction |
-| "Is the force correct with slip in Brinkman?" | Derive from the traction; check against classical oscillating-sphere drag and Leshansky steady speed |
+| "Drift + zero-mean dither is already in El Sayed et al. 2026" | Cite it explicitly as the starting observation; claim only the multi-mode (stresslet, far-field) and Brinkman-medium results |
+| "This is El Sayed 2026 + El-Sapa 2026 combined" | Show quantitatively what is new: the mode-2 stresslet, a sign switch of the stirring within the cycle (if the computation shows one), and a medium-heating map; show the n = 1 velocity is NOT the full story |
+| "Linear theory, so zero net dither is obvious" | Say so upfront; the contribution is amplitude, phase, stresslet and heat confinement |
+| "Steady part = Zhang 2025 / Leshansky with a different driver" | It is the ω → 0 limit and a validation, in closed form, with the κ dependence |
+| "Unsteady terms negligible for micron particles" | Window: Ω_T = O(1) at ω ≈ 10⁵–10⁶ rad/s for a ≈ 1 μm; M² = Pr Ω_T² |
+| "Orientation / beam geometry" | Fixed-orientation assumption with rotational diffusion time vs period; collimated-beam caveat |
+| "Effective thermal properties of the matrix" | Local thermal equilibrium, effective conductivity/diffusivity |
+| "Slip coefficient μ_T and its sign" | Scale by U_ref; sign sets direction only; Würger (2010) for estimates |
+| "Is the force correct with slip in Brinkman?" | Derive from the traction; check against El-Sapa et al. 2026 (rigid limit, σ → −iω), Feng et al. 1998 and Leshansky 2009 |
+
+## 7. Pivots to raise the novelty (for the author to choose)
+- **P1 (recommended): same model, re-centred headline.** Lead with the oscillating stresslet and the screened stirring
+  field (bullet 3) and the medium-heating map; demote drift/dither to the framework. Least work, clear separation
+  from both papers.
+- **P2: add a second, independent frequency effect — the thermophoretic slip mobility depends on frequency.** Not
+  supported by a standard model; risky. Not recommended without a literature basis.
+- **P3: Janus particle near a wall or interface in the Brinkman medium** (bispherical or reflection). Much stronger
+  novelty, much more work; better as the group's next paper.
