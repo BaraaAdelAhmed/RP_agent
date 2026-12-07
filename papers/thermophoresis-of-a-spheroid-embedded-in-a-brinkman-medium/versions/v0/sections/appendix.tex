@@ -1,0 +1,134 @@
+\section{Surface operators, transfer of the boundary conditions and the force formula}
+\label{app:geometry}
+
+\subsection*{Normal, tangent and surface operators}
+
+The particle surface is the level set $f(r,\theta)=r-r_0(\zeta)=0$ of \cref{eq:surface}. Its gradient is
+$\nabla f=\er-r^{-1}(\dd r_0/\dd\theta)\,\et=\er+r^{-1}\sin\theta\,r_0'(\zeta)\,\et$, where the prime denotes
+differentiation with respect to $\zeta$, so that on $r=r_0$ the unit normal pointing into the medium has the components
+\begin{equation}
+  n_r=\left[1+\frac{(1-\zeta^2)\,r_0'^2}{r_0^2}\right]^{-1/2},\qquad
+  n_\theta=\frac{\sin\theta\,r_0'}{r_0}\,n_r .
+  \label{eq:app-normal}
+\end{equation}
+With $r_0'=-2\varepsilon\zeta-3\varepsilon^2\zeta(1-2\zeta^2)+O(\varepsilon^3)$ obtained by differentiating
+\cref{eq:surface}, and $\sin^2\theta=1-\zeta^2$, expanding \cref{eq:app-normal} to $O(\varepsilon^2)$ gives
+\cref{eq:normal}; the bracket $2\varepsilon+\varepsilon^2(8G_2-3)$ there is $-n_\theta/(\zeta\sin\theta)$, which equals
+$-r_0'/r_0$ to this order. The unit tangent in a meridian plane, oriented in the direction of increasing $\theta$,
+is $\sv=-n_\theta\er+n_r\et$. For an axisymmetric scalar $T(r,\theta)$ the three surface operators of
+\cref{eq:thermalbc,eq:slip} are
+\begin{align}
+  \nv\cdot\nabla T&=n_r\,T_{,r}+\frac{n_\theta}{r}\,T_{,\theta},\qquad
+  \sv\cdot\nabla T=-n_\theta\,T_{,r}+\frac{n_r}{r}\,T_{,\theta}, \label{eq:app-ops1}\\
+  \sv\cdot(\nabla\nabla T)\cdot\nv&=n_rn_\theta\bigl(H_{\theta\theta}-H_{rr}\bigr)+\bigl(n_r^2-n_\theta^2\bigr)H_{r\theta},
+  \label{eq:app-ops2}
+\end{align}
+where a comma denotes partial differentiation and the components of the Hessian $\nabla\nabla T$ in spherical
+coordinates are $H_{rr}=T_{,rr}$, $H_{r\theta}=r^{-1}T_{,r\theta}-r^{-2}T_{,\theta}$ and
+$H_{\theta\theta}=r^{-2}T_{,\theta\theta}+r^{-1}T_{,r}$. On a sphere, $n_r=1$ and $n_\theta=0$, and
+\cref{eq:app-ops2} reduces to $H_{r\theta}=\partial(r^{-1}T_{,\theta})/\partial r$, the form used by Brock.
+The velocity components follow from \cref{eq:streamfn}, and the tangential viscous stress in \cref{eq:slip} is
+$\nv\cdot\bm{\Pi}\cdot\sv=n_rn_\theta(\Pi_{\theta\theta}-\Pi_{rr})+(n_r^2-n_\theta^2)\Pi_{r\theta}$, in which the
+pressure cancels because $\Pi_{\theta\theta}-\Pi_{rr}$ contains only velocity gradients:
+$\Pi_{rr}=-p+2q_{r,r}$, $\Pi_{\theta\theta}=-p+2(r^{-1}q_{\theta,\theta}+r^{-1}q_r)$ and
+$\Pi_{r\theta}=r\,\partial(q_\theta/r)/\partial r+r^{-1}q_{r,\theta}$.
+
+\subsection*{Transfer of the conditions to the unit sphere}
+
+In the perturbation solution every field $g$ (a temperature, a velocity component or one of their derivatives) that
+appears in a boundary condition on $r=r_0(\zeta)$ is replaced by its Taylor polynomial about $r=1$,
+\begin{equation}
+  g\bigl(r_0(\zeta),\theta\bigr)=g(1,\theta)+(r_0-1)\,g_{,r}(1,\theta)+\tfrac12(r_0-1)^2\,g_{,rr}(1,\theta)
+  +O(\varepsilon^3),
+  \label{eq:app-transfer}
+\end{equation}
+with $r_0-1=2\varepsilon G_2-\tfrac35\varepsilon^2(G_2+4G_4)$ from \cref{eq:surface}. Substituting
+$g=g^{(0)}+\varepsilon g^{(1)}+\varepsilon^2g^{(2)}$, together with \cref{eq:normal}, into
+\cref{eq:thermalbc,eq:flowbc} and collecting powers of $\varepsilon$ gives a sequence of conditions on $r=1$: at
+each order the unknown field appears exactly as in the sphere problem, and the lower-order fields appear as known
+forcing. Products of $P_1$ with $G_2$ and $G_4$, and of $G_2$ with $G_2$, are reduced with the recurrences of the
+Legendre and Gegenbauer functions, which limits the temperature to the modes $P_1$, $P_3$, $P_5$ and the stream
+function to the modes $G_2$, $G_4$, $G_6$ at second order.
+
+\subsection*{The force on a body of any shape in a Brinkman medium}
+
+In dimensionless form the momentum equation of \cref{eq:brinkman} reads $\nabla\cdot\bm{\Pi}=\alpha^2\qv$. Integrating
+its $z$ component over the gas between the particle surface $S_p$ and a sphere $S_R$ of large radius $R$, and using
+the divergence theorem, gives
+\begin{equation}
+  F_z=\oint_{S_p}\ez\cdot\bm{\Pi}\cdot\nv\,\dd S
+  =\oint_{S_R}\ez\cdot\bm{\Pi}\cdot\er\,\dd S-\alpha^2\int_V q_z\,\dd V,
+  \label{eq:app-F1}
+\end{equation}
+where $V$ is the gas volume between the two surfaces. The volume integral is evaluated with
+$q_z=\qv\cdot\nabla z=\nabla\cdot(z\qv)$ and the divergence theorem once more. On $S_p$ the no-penetration
+condition \cref{eq:nopen} gives $\qv\cdot\nv=U\ez\cdot\nv$, and $\oint_{S_p}zU\ez\cdot\nv\,\dd S=UV_p$, the integral of
+$\nabla\cdot(zU\ez)=U$ over the particle. Far from the particle the modes $S_nG_n$ of $\psi$ decay exponentially, and
+the disturbance is the potential flow $\qv=\nabla\varphi$ of the dipole $\varphi=A\zeta/r^2$, where the
+dipole strength is $A=\lim_{r\to\infty}r\psi/\sin^2\theta$ and higher potential multipoles decay too fast to
+contribute. On $S_R$, $q_r=-2A\zeta/R^3$, so that $\oint_{S_R}zq_r\,\dd S=-8\pi A/3$ and
+\begin{equation}
+  \int_Vq_z\,\dd V=-\frac{8\pi A}{3}-UV_p .
+  \label{eq:app-F2}
+\end{equation}
+In the potential far field the momentum equation reduces to $\nabla p=-\alpha^2\nabla\varphi$, so that
+$p=-\alpha^2\varphi$ up to a constant, while the viscous stresses decay as $R^{-4}$ and contribute nothing in the limit.
+The surface integral in \cref{eq:app-F1} is therefore
+$\oint_{S_R}(-p)\zeta\,\dd S=\alpha^2A\oint\zeta^2\,\dd\Omega=4\pi\alpha^2A/3$, where $\dd\Omega$ is the element of
+solid angle. Adding the two contributions,
+\begin{equation}
+  F_z=\alpha^2\left(UV_p+4\pi A\right),
+  \label{eq:app-F3}
+\end{equation}
+which is \cref{eq:force}. Neither the shape of $S_p$ nor the slip conditions enter the derivation, and for the
+spheroids of this work \cref{eq:app-F3} agrees with the direct integration of the traction over $S_p$
+(\cref{sec:colloc-validation}). For a sphere translating without slip the solution $\psi=[A_2r^{-1}+B_2S_2(r)]G_2$
+of the no-slip problem gives
+\begin{equation}
+  F_z=-6\pi U\left(1+\alpha+\frac{\alpha^2}{9}\right)=-\frac{2\pi U}{3}\left(\alpha^2+9\alpha+9\right).
+  \label{eq:app-drag}
+\end{equation}
+This differs from the frequently quoted Brinkman drag $-6\pi U(1+\alpha+\alpha^2/3)$ by
+$-\alpha^2V_pU=-4\pi\alpha^2U/3$. The frequently quoted value belongs to a sphere held fixed while gas is driven
+through the matrix by a uniform pressure gradient, which exerts the additional force $\alpha^2V_pU$ on the volume of
+the particle. A particle that moves through fixed fibres in gas at rest far away, as in thermophoresis, is not
+subject to that gradient, and \cref{eq:app-drag} is the appropriate resistance.
+\TODO{check which of the two drag expressions Faltas and Ragab\cite{faltas2019thermophoretic} and the later Brinkman
+thermophoresis studies use in the force balance; if they used the fixed-sphere value, state the consequence in
+\cref{sec:results} and the Introduction.}
+The two terms have a direct interpretation: the Darcy resistance of the medium
+acts on the gas displaced by the particle and on the gas carried by its potential dipole, and the force-free
+condition balances these two volumes of gas.
+
+\section{Construction of the second-order systems and reference values}
+\label{app:coefficients}
+
+At order $j$ the unknowns are $a_n^{(j)}$, $b_n^{(j)}$ ($n=1,3,5$) for the temperature and $A_n^{(j)}$, $B_n^{(j)}$
+($n=2,4,6$) and $U^{(j)}$ for the flow. Substituting \cref{eq:Tseries} into the transferred conditions
+\cref{eq:jump,eq:flux} and collecting the coefficient of $\varepsilon^j$ gives two polynomials in $\zeta$ that must
+vanish identically; their coefficients give the linear equations of order $j$, in which the matrix is that of the
+sphere problem and the right-hand side contains the solutions of orders below $j$ multiplied by the coefficients of
+$r_0-1$, $n_r-1$ and $n_\theta$. The flow equations are formed in the same way from \cref{eq:nopen,eq:slip}, with the
+radial derivatives of $r^{1-n}$ and $S_n(r)$ at $r=1$ entering through \cref{eq:app-transfer}, the tangential
+condition divided by $\sin\theta$, and \cref{eq:forcefree2} added. The derivatives $S_n^{(m)}(1)$ are rational
+functions of $\alpha$ because $K_{n-1/2}$ is a finite sum of exponentials times powers. Each system is consistent, and
+it is solved by selecting a set of independent equations and checking that the remaining ones are satisfied. The
+procedure is implemented in exact arithmetic for the surface parameters and the coefficients of $r_0$, $n_r$ and
+$n_\theta$, with $S_n^{(m)}(1)$ either kept symbolic, which gives \cref{eq:U0,eq:U1hook}, or evaluated to $30$
+significant digits for a given $\alpha$, which gives the values of \cref{tab:coefficients}. The same values follow, to
+the eight digits shown, from central differences of the collocation velocity in $\varepsilon$.
+
+\begin{table}[h]
+  \centering
+  \caption{Reference values of the velocity coefficients of \cref{eq:Useries} from the second-order perturbation
+  solution, with $\Chs=0$.}
+  \label{tab:coefficients}
+  \small
+  \begin{tabular}{lcccc}
+    \toprule
+    Surface parameters & $\alpha$ & $\Us_0$ & $\Us_1$ & $\Us_2$ \\
+    \midrule
+    \tablebody{tables/coefficients.tex}
+    \bottomrule
+  \end{tabular}
+\end{table}

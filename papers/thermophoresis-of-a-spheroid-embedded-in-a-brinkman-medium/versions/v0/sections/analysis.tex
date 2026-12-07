@@ -1,0 +1,145 @@
+\section{Second-order perturbation solution and the breaking of shape invariance}
+\label{sec:perturbation}
+
+For a slightly deformed spheroid the boundary conditions can be transferred from $r=r_0(\zeta)$ to the unit sphere,
+where the separable solutions of \cref{eq:laplace,eq:E4} apply mode by mode. The expansion gives the velocity in
+closed form at each order and shows directly how the deformation couples to the permeability. Every field is
+expanded as
+\begin{equation}
+  T_m=T_m^{(0)}+\varepsilon T_m^{(1)}+\varepsilon^2T_m^{(2)}+O(\varepsilon^3),
+  \label{eq:expansion}
+\end{equation}
+and likewise for $T_p$, $\psi$ and $U$, and the conditions on $r=r_0$ are replaced by their Taylor polynomials about
+$r=1$, \cref{eq:app-transfer} of \cref{app:geometry}. Because the problem at each order is linear and is forced
+only by the solutions of lower order, the migration velocity is obtained as the power series
+\begin{equation}
+  \Us=\Us_0(\alpha)+\varepsilon\,\Us_1(\alpha)+\varepsilon^2\,\Us_2(\alpha)+O(\varepsilon^3),
+  \label{eq:Useries}
+\end{equation}
+in which $\Us_0$ is the velocity of a sphere of radius $b$ and $\Us_1$, $\Us_2$ are the shape coefficients; each also
+depends on $\ks$, $\Cts$, $\Cms$ and $\Chs$.
+
+\subsection{Temperature field}
+\label{sec:pert-thermal}
+
+The fields that satisfy \cref{eq:laplace,eq:farT} are
+\begin{equation}
+  T_m=r\zeta+\sum_{n=1,3,5}a_n\,r^{-n-1}P_n(\zeta),\qquad T_p=\sum_{n=1,3,5}b_n\,r^nP_n(\zeta),
+  \label{eq:Tseries}
+\end{equation}
+with $a_n=a_n^{(0)}+\varepsilon a_n^{(1)}+\varepsilon^2a_n^{(2)}$ and $b_n=b_n^{(0)}+\varepsilon b_n^{(1)}+\varepsilon^2b_n^{(2)}$. At zeroth order only the
+dipole is excited. At first order the factor $G_2$ of the surface displacement, multiplied by the $P_1$ forcing,
+excites $P_1$ and $P_3$; at second order the factor $G_2^2$ and the term in $G_4$ add $P_5$. Collecting the
+coefficients of each power of $\varepsilon$ and of each Legendre polynomial in \cref{eq:jump,eq:flux} gives linear
+equations for the coefficients of each order, whose solution through first order is, with
+$\Delta_1=2+\ks+2\ks\Cts$ and $\Delta_3=4+3\ks+12\ks\Cts$,
+\begin{equation}
+  \begin{aligned}
+    a_1^{(0)}&=\frac{1-\ks+\ks\Cts}{\Delta_1},\qquad b_1^{(0)}=\frac{3}{\Delta_1},\qquad
+    b_1^{(1)}=-\frac{12(\ks-1)}{5\Delta_1^2},\qquad b_3^{(1)}=\frac{24\ks\Cts}{5\Delta_1\Delta_3},\\
+    a_1^{(1)}&=\frac{6\bigl(4-3\ks-\ks^2+8\ks\Cts-2\ks^2\Cts+4\ks^2C_t^{*2}\bigr)}{5\Delta_1^2},\qquad
+    a_3^{(1)}=-\frac{6\bigl(4-\ks-3\ks^2+16\ks\Cts-6\ks^2\Cts+12\ks^2C_t^{*2}\bigr)}{5\Delta_1\Delta_3}.
+  \end{aligned}
+  \label{eq:Tcoef}
+\end{equation}
+For $\ks=1$ and $\Cts=0$ all disturbance coefficients vanish, as they must when the particle does not disturb the
+conduction. The second-order coefficients are rational functions of $\ks$ and $\Cts$ of the same kind; the structure of the
+second-order systems and reference values of the velocity coefficients are given in \cref{app:coefficients}. Only the gas-side temperature $T_m$ drives the flow, through the creep term
+$\sv\cdot\nabla T_m$ and the stress-slip term $\sv\cdot(\nabla\nabla T_m)\cdot\nv$ of \cref{eq:slip}; both are
+evaluated on $r=r_0$ with the transferred derivatives of \cref{eq:Tseries}.
+
+\subsection{Flow field and migration velocity}
+\label{sec:pert-flow}
+
+The stream function that satisfies \cref{eq:E4}, decays at infinity and has the symmetry of the problem is
+\begin{equation}
+  \psi=\sum_{n=2,4,6}\bigl[A_n\,r^{1-n}+B_n\,S_n(r)\bigr]G_n(\zeta),\qquad
+  S_n(r)=\frac{r^{1/2}K_{n-1/2}(\alpha r)}{K_{n-1/2}(\alpha)},
+  \label{eq:psiseries}
+\end{equation}
+where the first family is the potential part, with $E^2(r^{1-n}G_n)=0$, and the second is the rotational Brinkman
+part, with $(E^2-\alpha^2)(S_nG_n)=0$. Because $K_{n-1/2}$ is a modified spherical Bessel function, $S_n$ is
+$e^{-\alpha(r-1)}$ times a rational function of $\alpha r$, and the derivatives $S_n^{(j)}(1)$ that the transfer of
+the conditions requires are rational functions of $\alpha$; for example $S_2'(1)=-(\alpha^2+\alpha+1)/(\alpha+1)$.
+At each order, \cref{eq:nopen,eq:slip} on $r=1$ give two equations per Gegenbauer mode, and the force-free
+condition \cref{eq:forcefree}, which with \cref{eq:force} reads
+\begin{equation}
+  U\,V_p+2\pi A_2=0,\qquad V_p=\tfrac{4\pi}{3}\bigl(1+2\varepsilon+\varepsilon^2\bigr),
+  \label{eq:forcefree2}
+\end{equation}
+gives one more, so the $2\times3$ coefficients $A_n^{(j)}$, $B_n^{(j)}$ of order $j$ and the velocity $U^{(j)}$ are
+determined by a linear system whose forcing contains the lower-order solutions. \Cref{eq:forcefree2} shows the
+third feature noted in \cref{sec:flow}: at every order the potential dipole $A_2$ must balance the Darcy force on the
+displaced volume, which itself changes with $\varepsilon$.
+
+At zeroth order the system gives the velocity of a sphere in a Brinkman medium with all three slip effects,
+\begin{equation}
+  \Us_0=\frac{18(1+\alpha)\bigl[1+\ks\Cts-\Chs\bigl(1-\ks+\ks\Cts\bigr)\bigr]}
+  {\Delta_1\bigl[\alpha^2+9\alpha+9+\Cms\bigl(\alpha^3+3\alpha^2+18\alpha+18\bigr)\bigr]} .
+  \label{eq:U0}
+\end{equation}
+At first order the velocity of the insulating particle driven by creep alone ($\ks=\Cts=\Cms=\Chs=0$) is
+\begin{equation}
+  \Us_0=\frac{9(1+\alpha)}{\alpha^2+9\alpha+9},\qquad
+  \Us_1=-\frac{36\,\alpha^2(2\alpha+3)}{5\,(\alpha^2+9\alpha+9)^2},
+  \label{eq:U1hook}
+\end{equation}
+which is the central closed-form result of the expansion: $\Us_1$ vanishes at $\alpha=0$ and is negative for every
+$\alpha>0$, so an oblate particle ($\varepsilon>0$) is slowed and a prolate one ($\varepsilon<0$) speeded up by the
+medium. For general surface parameters the coefficients $\Us_1$ and $\Us_2$ follow from the same linear systems.
+They are rational functions of $\alpha$, $\ks$, $\Cts$, $\Cms$ and $\Chs$ too lengthy to be useful in print, and they
+are evaluated from the systems themselves (\cref{app:coefficients}, \cref{tab:coefficients}).
+
+\subsection{Limiting cases and the added-mass law}
+\label{sec:limits}
+
+Three limits check \cref{eq:U0}. For $\alpha\to0$ it reduces to
+$\Us_0=2[1+\ks\Cts-\Chs(1-\ks+\ks\Cts)]/[(1+2\Cms)\Delta_1]$, the velocity of a sphere in a clear gas with temperature
+jump, creep, frictional slip and thermal stress slip; without stress slip this is the result of
+Brock\cite{brock1962theory} for a freely moving sphere, for which the frictional slip enters through $1+2\Cms$ (the
+factor $1+3\Cms$ of Brock's force belongs to a sphere held fixed). For $\ks=1$, $\Cts=0$ and $\Chs=0$ the
+particle does not disturb the temperature, and $\Us_0=6(1+\alpha)/[\alpha^2+9\alpha+9+\Cms(\alpha^3+3\alpha^2+18\alpha+18)]$
+decreases from $2/3$ at $\alpha=0$ in the absence of slip. For $\alpha\to\infty$, the Darcy limit,
+\begin{equation}
+  \Us_0\sim\frac{18\,[1+\ks\Cts-\Chs(1-\ks+\ks\Cts)]}{\Delta_1\,\alpha}\quad(\Cms=0),\qquad
+  \Us_0\sim\frac{18\,[1+\ks\Cts-\Chs(1-\ks+\ks\Cts)]}{\Delta_1\,\Cms\,\alpha^2}\quad(\Cms>0).
+  \label{eq:Darcy}
+\end{equation}
+The change of exponent reflects how the creep transmits force to the gas. Without frictional slip the creep
+velocity is taken up by a Brinkman layer of thickness $1/\alpha$ whose shear stress grows as $\alpha$, while the Darcy
+resistance grows as $\alpha^2$, so the velocity decays as $1/\alpha$. With frictional slip the tangential stress
+cannot exceed the creep velocity divided by $\Cms$; once $\Cms\alpha\gtrsim1$ the driving force saturates, and the
+velocity decays as $\alpha^{-2}$.
+
+The clearest effect of the deformation appears for the insulating particle driven by creep alone. In a clear gas
+the gas velocity relative to the particle is then the potential flow $\qv-U\ez=\nabla T_m$: it satisfies
+\cref{eq:nopen} because $\nv\cdot\nabla T_m=0$ on an insulating surface, \cref{eq:slip} because its tangential
+component is $\sv\cdot\nabla T_m$, and the Stokes equations with a uniform pressure, so it exerts no force. The far
+field $\nabla T_m\to\ez$ then requires $U=-1$, that is $\Us=1$, for a particle of any shape, a shape invariance of the
+same origin as that of electrophoresis with thin double layers. \TODO{cite Morrison (1970) for the electrophoretic
+invariance and check whether Mohan and Brenner\cite{mohan2006thermophoretic} state the thermophoretic one.} In a Brinkman medium the same potential flow still satisfies
+\cref{eq:brinkman}, now with the pressure $p=-\alpha^2\varphi$ where $\varphi=T_m-r\zeta$, but it is no longer
+force-free: by \cref{eq:app-F3} it carries the force $\alpha^2(-V_p+4\pi a_1)$, where $a_1$ is the dipole strength of
+$T_m$. For an insulating body, $4\pi a_1-V_p$ is the added mass $M$ of the body in potential flow along its axis,
+in units of the gas density times $b^3$, because the dipole of the disturbance temperature and that of the
+translating body's potential flow solve the same Neumann problem. The particle must therefore move relative to the
+potential solution with the additional velocity that cancels this force, which, because the flow equations and the boundary conditions are linear in $U$ and in the slip forcing, is the
+velocity of the translation problem scaled to cancel $\alpha^2M$; the result is the exact law
+\begin{equation}
+  \Us=1-\frac{\alpha^2M(\chi)}{R(\chi,\alpha)},
+  \label{eq:addedmass}
+\end{equation}
+where $R=-F_z/U>0$ is the resistance of the spheroid translating without slip through the Brinkman medium, obtained
+from \cref{eq:force}. For a sphere $M=2\pi/3$ and $R=(2\pi/3)(\alpha^2+9\alpha+9)$
+(\cref{eq:app-drag}), and \cref{eq:addedmass} reproduces \cref{eq:U1hook}. For a spheroid $M$ is the classical
+added mass computed by Lamb, which increases more than twentyfold from $\chi=0.6$ to $\chi=1.6$ at fixed $b$. The
+shape invariance is broken because the Darcy resistance acts on the potential flow that the creep sets up, whose
+strength is measured by the added mass, whereas the resistance $R$ also contains the viscous resistance of the
+Brinkman layer at the surface, which depends on the aspect ratio in a different way. As $\alpha\to\infty$,
+$R=\alpha^2M+O(\alpha)$, the term of order $\alpha$ being the resistance of the layer, so that
+$\Us\sim R_1(\chi)/[\alpha M(\chi)]$ with $R_1=\lim_{\alpha\to\infty}(R-\alpha^2M)/\alpha$; the ratio of layer resistance
+to added mass, $R_1/M$, is larger for a prolate particle, which is why it moves faster. \Cref{eq:addedmass} has been verified against
+the collocation solution to six significant digits for $0.6\le\chi\le1.6$ and $0.5\le\alpha\le10$. Expanding
+\cref{eq:U1hook} gives $\Us_1\approx-\tfrac{4}{15}\alpha^2$ for $\alpha\ll1$ and $\Us_1\sim-72/(5\alpha)$, with
+$\Us_1/\Us_0\to-8/5$, for $\alpha\gg1$: the relative shape effect grows from zero and saturates in the Darcy
+limit.

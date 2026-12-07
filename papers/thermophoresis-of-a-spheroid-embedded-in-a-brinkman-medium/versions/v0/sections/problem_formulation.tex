@@ -1,0 +1,199 @@
+\section{Problem formulation: an aerosol spheroid in a thermally conducting Brinkman medium}
+\label{sec:formulation}
+
+An aerosol particle that crosses a fibrous filter in a temperature gradient is driven by the gas that creeps along its
+surface from cold to hot, and it is resisted both by the viscous gas around it and by the fibres that hold that gas
+back. Whether the shape of the particle matters for the resulting drift depends on how these two resistances share
+the load, so the formulation must keep the particle shape, the thermal field it distorts and the porous resistance
+of the medium together in one boundary-value problem. The problem is posed below for a spheroid of arbitrary aspect
+ratio; the slight-deformation expansion of \cref{sec:perturbation} and the collocation solution of
+\cref{sec:collocation} are two ways of solving the same equations.
+
+\subsection{Geometry, porous medium and regime of validity}
+\label{sec:geometry}
+
+Consider a rigid spheroidal aerosol particle whose symmetry axis is parallel to a uniform temperature gradient
+$E_\infty\ez$ imposed far from it, where $E_\infty>0$ is the magnitude of the gradient (in K\,m$^{-1}$) and $\ez$ is the
+unit vector of the $z$ axis, which points towards the hot side (\cref{fig:schematic}). The polar semi-axis of the
+particle, measured along $\ez$, is $b$, and its equatorial semi-axis is $b(1+\varepsilon)$, so that $\varepsilon>0$
+describes an oblate spheroid and $\varepsilon<0$ a prolate one; $\chi=1+\varepsilon$ denotes the aspect ratio
+(equatorial to polar semi-axis). Spherical coordinates $(r,\theta,\phi)$ are attached to the centre of the particle,
+with $r$ the distance from the centre, $\theta$ the polar angle measured from $\ez$ and $\phi$ the azimuthal angle;
+$\er$ and $\et$ are the corresponding unit vectors and $\zeta=\cos\theta$. The particle surface $S_p$ is then
+$r=b\,r_0(\zeta)$, with
+\begin{equation}
+  r_0(\zeta)=\left[\frac{1-\zeta^2}{(1+\varepsilon)^2}+\zeta^2\right]^{-1/2}
+  =1+2\varepsilon G_2(\zeta)-\tfrac{3}{5}\varepsilon^2\bigl[G_2(\zeta)+4G_4(\zeta)\bigr]+O(\varepsilon^3),
+  \label{eq:surface}
+\end{equation}
+where $G_2(\zeta)=(1-\zeta^2)/2$ and $G_4(\zeta)=(1-\zeta^2)(5\zeta^2-1)/8$ are Gegenbauer functions of the first kind
+of order $-1/2$. The expansion follows from the binomial series of the exact expression and has been checked
+numerically: its error decreases as $\varepsilon^3$.
+
+The particle is embedded in a homogeneous, isotropic and highly porous fibrous medium saturated by a gas of dynamic
+viscosity $\mu$, density $\rho$ and kinematic viscosity $\nu=\mu/\rho$. Following Brinkman\cite{brinkman1949calculation},
+the gas flow in the medium is described by an effective viscosity $\mut$ and a Darcy resistance $\mu/K$, where $K$ is
+the permeability of the fibre matrix (in m$^2$). The medium conducts heat with an effective conductivity $k_A$, the
+particle with conductivity $k_p$, and the gas and the fibres are taken to be in local thermal equilibrium, so that a
+single temperature $T_m$ describes the medium and $T_p$ describes the particle. The ratio
+$\ks=k_p/k_A$ measures the relative conductivity of the particle. The analysis rests on the following assumptions,
+each justified by the scales of aerosol filtration. The Reynolds and P\'eclet numbers based on $b$ and the migration
+speed are small, because micrometre particles drift at speeds of order $\mu$m\,s$^{-1}$ to mm\,s$^{-1}$; inertia and
+convective heat transport are therefore neglected and the fields are quasi-steady. The Knudsen number
+$\mathrm{Kn}=\ell/b$, with $\ell$ the mean free path of the gas molecules, is at most about $0.1$, which is the
+slip-flow regime in which the continuum equations hold with the surface conditions of temperature jump, thermal creep
+and velocity slip\cite{brock1962theory}. The spacing of the fibres exceeds $2b\max(1,1+\varepsilon)$, so that the
+particle moves through the open pores without touching the fibres and the medium can be treated as a continuum on the
+scale of the particle. Finally, the axial temperature gradient and the reflection symmetry of the spheroid about its
+equatorial plane make the problem axisymmetric about $\ez$; the particle therefore translates along $\ez$ with a
+velocity $U\ez$ and does not rotate.
+
+Lengths are scaled by $b$, temperature differences by $E_\infty b$, velocities by the thermal-creep velocity
+$U_c=C_s\nu E_\infty/T_0$, where $C_s$ is the thermal-creep coefficient and $T_0$ the mean temperature of the medium at
+the particle centre, and stresses by $\mut U_c/b$. The kinematic viscosity in $U_c$ is that of the gas, because
+thermal creep is produced by the gas molecules colliding with the particle surface, not by the fibres. The
+dimensionless groups of the problem are the conductivity ratio $\ks$, the permeability parameter
+\begin{equation}
+  \alpha=b\left(\frac{\mu}{\mut K}\right)^{1/2},
+  \label{eq:alpha}
+\end{equation}
+which is the ratio of the particle size to the Brinkman screening length $(\mut K/\mu)^{1/2}$, and the three surface
+coefficients
+\begin{equation}
+  \Cts=\frac{C_t\ell}{b},\qquad \Cms=\frac{C_m\ell}{b},\qquad \Chs=\frac{C_h\ell}{C_s b},
+  \label{eq:slipcoeffs}
+\end{equation}
+in which $C_t$, $C_m$ and $C_h$ are the temperature-jump, frictional-slip and thermal-stress-slip coefficients of
+the gas. All quantities are dimensionless from here on.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.6\linewidth]{figures/schematic.pdf}
+  \caption{An oblate ($\varepsilon>0$) and a prolate ($\varepsilon<0$) aerosol spheroid of polar semi-axis $b$ and
+  equatorial semi-axis $b(1+\varepsilon)$, with conductivity $k_p$, embedded in a fibrous medium of permeability
+  $K$, effective viscosity $\mut$ and effective conductivity $k_A$. A uniform temperature gradient
+  $E_\infty\ez$ points towards the hot side, and the particle migrates with velocity $U$ along the $z$ axis.}
+  \label{fig:schematic}
+\end{figure}
+
+\subsection{Thermal problem}
+\label{sec:thermal}
+
+With convective transport neglected, the temperatures in the medium and in the particle satisfy Laplace's equation,
+\begin{equation}
+  \nabla^2T_m=0\quad(r>r_0),\qquad \nabla^2T_p=0\quad(r<r_0),
+  \label{eq:laplace}
+\end{equation}
+where $\nabla^2$ is the Laplace operator. Far from the particle the imposed gradient is recovered, and the particle
+temperature is bounded at its centre,
+\begin{equation}
+  T_m\to r\zeta\quad(r\to\infty),\qquad |T_p|<\infty\quad(r\to0),
+  \label{eq:farT}
+\end{equation}
+where the constant $T_0$ has been removed from both temperatures. On the particle surface the gas temperature differs
+from the particle temperature by the temperature jump of the Knudsen layer, which is proportional to the normal
+temperature gradient on the gas side\cite{brock1962theory}, and the normal heat flux is continuous:
+\begin{subequations}
+  \label{eq:thermalbc}
+  \begin{align}
+    T_m-T_p&=\Cts\,\nv\cdot\nabla T_m, \label{eq:jump}\\
+    \nv\cdot\nabla T_m&=\ks\,\nv\cdot\nabla T_p \qquad\text{on } r=r_0(\zeta). \label{eq:flux}
+  \end{align}
+\end{subequations}
+Here $\nabla$ is the gradient operator and $\nv=n_r\er+n_\theta\et$ is the unit normal of $S_p$ pointing into the
+medium. Its components follow from the gradient of $r-r_0(\zeta)$; to second order in $\varepsilon$ they are
+\begin{equation}
+  n_r=1-2\varepsilon^2\zeta^2\sin^2\theta,\qquad
+  n_\theta=-\zeta\sin\theta\,\bigl[2\varepsilon+\varepsilon^2(8G_2-3)\bigr],
+  \label{eq:normal}
+\end{equation}
+and the unit tangent in the meridian plane is $\sv=-n_\theta\er+n_r\et$. The derivation of \cref{eq:normal} and the
+surface forms of the operators $\nv\cdot\nabla$, $\sv\cdot\nabla$ and $\sv\cdot(\nabla\nabla)\cdot\nv$ are given in
+\cref{app:geometry}. Because \cref{eq:laplace,eq:farT,eq:thermalbc} do not involve the velocity, the thermal problem
+is solved first and its surface gradients then drive the flow.
+
+\subsection{Brinkman flow, slip conditions and the force-free condition}
+\label{sec:flow}
+
+In the frame of the medium, where the fibres are at rest and the particle moves with velocity $U\ez$, the gas
+velocity $\qv$ and pressure $p$ satisfy the Brinkman equations\cite{brinkman1949calculation}
+\begin{equation}
+  \nabla\cdot\qv=0,\qquad \nabla^2\qv-\alpha^2\qv=\nabla p\qquad(r>r_0),
+  \label{eq:brinkman}
+\end{equation}
+which reduce to the Stokes equations as $\alpha\to0$ and to Darcy's law away from boundaries as $\alpha\to\infty$.
+Axisymmetry and continuity allow $\qv$ to be written through the Stokes stream function $\psi(r,\theta)$ as
+\begin{equation}
+  q_r=-\frac{1}{r^2\sin\theta}\frac{\partial\psi}{\partial\theta},\qquad
+  q_\theta=\frac{1}{r\sin\theta}\frac{\partial\psi}{\partial r},
+  \label{eq:streamfn}
+\end{equation}
+which satisfies the continuity equation identically. Taking the curl of the momentum equation in
+\cref{eq:brinkman} eliminates the pressure and gives
+\begin{equation}
+  E^2\left(E^2-\alpha^2\right)\psi=0,\qquad
+  E^2=\frac{\partial^2}{\partial r^2}+\frac{1-\zeta^2}{r^2}\frac{\partial^2}{\partial\zeta^2},
+  \label{eq:E4}
+\end{equation}
+where $E^2$ is the axisymmetric Stokes operator. The disturbance created by the particle vanishes far from it,
+$\qv\to\bm{0}$ as $r\to\infty$, because the medium is at rest there.
+
+On the particle surface the gas cannot cross $S_p$, and its tangential velocity relative to the particle is the sum
+of the thermal creep, the thermal stress slip and the frictional (viscous) slip of the slip-flow
+regime\cite{brock1962theory,li2017thermophoresis}:
+\begin{subequations}
+  \label{eq:flowbc}
+  \begin{align}
+    (\qv-U\ez)\cdot\nv&=0, \label{eq:nopen}\\
+    (\qv-U\ez)\cdot\sv&=\sv\cdot\nabla T_m+\Chs\,\sv\cdot(\nabla\nabla T_m)\cdot\nv
+      +\Cms\,\nv\cdot\bm{\Pi}\cdot\sv\qquad\text{on } r=r_0(\zeta), \label{eq:slip}
+  \end{align}
+\end{subequations}
+where $\bm{\Pi}=-p\bm{I}+\nabla\qv+(\nabla\qv)^{\mathsf T}$ is the dimensionless stress tensor of the gas in the
+medium, $\bm{I}$ is the identity tensor and the superscript $\mathsf T$ denotes the transpose. The first term on the
+right of \cref{eq:slip} is the thermal creep, which has unit coefficient because velocities are scaled by $U_c$; it
+drives gas from the cold to the hot side of the surface. The second term is the thermal stress slip, written in the
+coordinate-free form $\sv\cdot(\nabla\nabla T_m)\cdot\nv$, which reduces on a sphere to
+$\partial(r^{-1}\partial T_m/\partial\theta)/\partial r$. \TODO{confirm the sign convention of $C_h$ against Li and
+Keh\cite{li2017thermophoresis}; with the present sign a positive $\Chs$ slows an insulating sphere and speeds up a sphere more conducting than the medium ($\ks>1$).}
+The third term is the frictional slip, proportional to the tangential viscous stress, which is evaluated with the
+effective viscosity $\mut$ because the stress acting on the surface is that of the gas in the medium.
+
+The particle velocity $U$ is not prescribed; it is fixed by the requirement that the particle be free of force,
+because the temperature gradient acts on the particle only through the gas at its surface and no external force is
+applied. The axial force exerted by the gas on the particle is
+\begin{equation}
+  F_z=\alpha^2\left(U V_p+4\pi\lim_{r\to\infty}\frac{r\,\psi}{\sin^2\theta}\right),\qquad
+  V_p=\frac{4\pi}{3}(1+\varepsilon)^2,
+  \label{eq:force}
+\end{equation}
+where $V_p$ is the particle volume. \Cref{eq:force} follows from integrating the momentum equation of
+\cref{eq:brinkman} over the gas between $S_p$ and a large sphere and using the divergence theorem: the Darcy term
+contributes the flux of $\qv$ through both surfaces, which is $UV_p$ on the particle and a multiple of the
+potential-dipole strength at infinity, and the pressure of that dipole contributes on the large sphere
+(\cref{app:geometry}). It holds for any particle shape, and it has been verified against the direct integration of
+the traction $\bm{\Pi}\cdot\nv$ over the spheroid surface, to the accuracy of the collocation solution. The condition
+\begin{equation}
+  F_z=0
+  \label{eq:forcefree}
+\end{equation}
+closes the problem. For $\alpha=0$ the factor $\alpha^2$ in \cref{eq:force} is compensated by the divergence of the
+dipole term, and the force is instead $4\pi$ times the coefficient of the Stokeslet $rG_2(\zeta)$ in $\psi$
+(\cref{sec:collocation}). The dimensionless migration velocity reported in this work is
+\begin{equation}
+  \Us=-\frac{U}{U_c}=\Us(\varepsilon,\alpha,\ks,\Cts,\Cms,\Chs),
+  \label{eq:Ustar}
+\end{equation}
+which is positive when the particle moves towards the cold side, as it does for every parameter set considered here.
+
+Three features make this problem harder than its two parents. First, the surface does not coincide with a coordinate
+surface of a coordinate system in which both \cref{eq:laplace} and \cref{eq:E4} separate: spheroidal coordinates
+separate Laplace's equation and, for $\alpha=0$, the Stokes equation, which is how Keh and Ou\cite{keh2004thermophoresis}
+obtained exact results in a clear gas, but the Brinkman operator $E^2-\alpha^2$ does not separate in them. Second, on
+a non-spherical surface each Legendre mode of the temperature and each Gegenbauer mode of the stream function is
+coupled to its neighbours through $r_0(\zeta)$ and $\nv$, so that the thermal creep of the leading mode excites
+higher flow modes. Third, the particle volume in \cref{eq:force} depends on $\varepsilon$, so that the Darcy force of
+the particle's own motion enters the force balance at every order in the deformation. The first feature rules out an
+exact separable solution; the second and third are handled by the regular perturbation expansion of
+\cref{sec:perturbation}, valid for $|\varepsilon|\ll1$, and by the boundary collocation of \cref{sec:collocation},
+valid for finite deformation.
