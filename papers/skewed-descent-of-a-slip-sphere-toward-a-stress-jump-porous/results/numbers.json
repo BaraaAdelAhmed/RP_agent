@@ -1,4 +1,49 @@
 {
+ "BedShareN": {
+  "value": 37.37487670587329,
+  "fmt": "{:.0f}",
+  "text": "37",
+  "desc": "",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1796683184.1821692
+ },
+ "BedShareNHalf": {
+  "value": 8.435346358796188,
+  "fmt": "{:.0f}",
+  "text": "8",
+  "desc": "",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1796683184.2012038
+ },
+ "BedShareNOne": {
+  "value": 38.45702487451066,
+  "fmt": "{:.0f}",
+  "text": "38",
+  "desc": "",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1796683184.1863394
+ },
+ "BedShareT": {
+  "value": 9.225255570034822,
+  "fmt": "{:.0f}",
+  "text": "9",
+  "desc": "",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1796683184.1841676
+ },
+ "BedShareTOne": {
+  "value": 17.654270117849066,
+  "fmt": "{:.0f}",
+  "text": "18",
+  "desc": "",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1796683184.1886413
+ },
  "BetaFtHigh": {
   "value": 1.497126503832102,
   "fmt": "{:.2f}",
@@ -6,7 +51,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.9195395
+  "recorded_at": 1796683184.0603528
  },
  "BetaFtLow": {
   "value": 1.0924599405477045,
@@ -15,7 +60,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.9155388
+  "recorded_at": 1796683184.0580642
  },
  "BrennerAgree": {
   "value": 1.6500808361907815e-06,
@@ -26,6 +71,15 @@
   "source": "code/record_tables.py",
   "recorded_at": 1796682507.5846112
  },
+ "BudgetConsistency": {
+  "value": 1.3405600796101425e-06,
+  "fmt": "{:.0e}",
+  "text": "\\ensuremath{10^{-6}}",
+  "desc": "f from the budget solves vs the sweep",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1796683184.210016
+ },
  "CNormal": {
   "value": 1.7088365675899797,
   "fmt": "{:.2f}",
@@ -33,7 +87,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682582.1434515
+  "recorded_at": 1796683184.1694462
  },
  "CNormalMax": {
   "value": 1.8409576619046533,
@@ -42,7 +96,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682582.1554148
+  "recorded_at": 1796683184.1755965
  },
  "CNormalMin": {
   "value": 1.3030628785440452,
@@ -51,7 +105,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682582.151395
+  "recorded_at": 1796683184.173524
  },
  "ChiBubble": {
   "value": -0.013967104805929066,
@@ -60,7 +114,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.9514964
+  "recorded_at": 1796683184.0769825
  },
  "ChiDropThree": {
   "value": 0.04015428597719917,
@@ -69,7 +123,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.9475145
+  "recorded_at": 1796683184.0750864
  },
  "ChiDropWall": {
   "value": -0.02793778720081383,
@@ -78,7 +132,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.9435012
+  "recorded_at": 1796683184.0730805
  },
  "ChiDropWallAgree": {
   "value": 1.4552665956291122e-05,
@@ -87,7 +141,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.9887626
+  "recorded_at": 1796683184.1009743
  },
  "ChiDropWallCheck": {
   "value": -0.006575470559591253,
@@ -96,7 +150,7 @@
   "desc": "kappa=1, beta=10, rigid wall, eps=0.1, method II N=40",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.9866836
+  "recorded_at": 1796683184.0988874
  },
  "ChiDropWallNoSlip": {
   "value": -0.0017866220367471683,
@@ -105,7 +159,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.9944608
+  "recorded_at": 1796683184.1065016
  },
  "ChiSigNeg": {
   "value": -0.05249148040465876,
@@ -114,7 +168,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.955521
+  "recorded_at": 1796683184.0791433
  },
  "ChiSigPos": {
   "value": 0.05286340299234994,
@@ -123,7 +177,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.9594984
+  "recorded_at": 1796683184.0810971
  },
  "ChiSolidOne": {
   "value": 0.03649821421183842,
@@ -132,7 +186,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.9394934
+  "recorded_at": 1796683184.0710824
  },
  "ChiSolidTen": {
   "value": 0.06722253653371603,
@@ -141,7 +195,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.931554
+  "recorded_at": 1796683184.0667555
  },
  "ChiSolidWall": {
   "value": 0.027618237620119012,
@@ -150,7 +204,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.9354985
+  "recorded_at": 1796683184.0689716
  },
  "CollapseErr": {
   "value": 6.361832540215029,
@@ -159,7 +213,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682582.1473982
+  "recorded_at": 1796683184.1715224
  },
  "ConvFloor": {
   "value": 0.00014908026099480498,
@@ -168,7 +222,7 @@
   "desc": "max relative change N=32..56 at eps=0.03",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.7991025
+  "recorded_at": 1796683183.9979887
  },
  "ConvTenth": {
   "value": 6.377832417747697e-08,
@@ -177,7 +231,7 @@
   "desc": "max relative change N=32..56 at eps=0.1",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.8031697
+  "recorded_at": 1796683184.0001547
  },
  "CtRatioMax": {
   "value": 1.6228072816818484,
@@ -186,7 +240,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682582.1633894
+  "recorded_at": 1796683184.1799452
  },
  "CtRatioMin": {
   "value": 1.0731823630275679,
@@ -195,7 +249,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682582.1594331
+  "recorded_at": 1796683184.1777468
  },
  "CutoffAdd": {
   "value": 3.7245382312760182,
@@ -204,7 +258,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682582.1394684
+  "recorded_at": 1796683184.1672747
  },
  "DelayAlphaOne": {
   "value": 1.7297561652772604,
@@ -213,7 +267,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682582.0295925
+  "recorded_at": 1796683184.1141708
  },
  "DelayDrop": {
   "value": 3.282624500191478,
@@ -222,7 +276,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682582.0793617
+  "recorded_at": 1796683184.1296518
  },
  "DelayWall": {
   "value": 4.140488181740244,
@@ -231,7 +285,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682582.0633957
+  "recorded_at": 1796683184.1220703
  },
  "DriftDiff": {
   "value": 3.5668037671947594,
@@ -240,7 +294,7 @@
   "desc": "wall vs default bed, total lateral drift (%)",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682582.086443
+  "recorded_at": 1796683184.134778
  },
  "EtaFnHigh": {
   "value": 1.353427769643031,
@@ -249,7 +303,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.9275494
+  "recorded_at": 1796683184.0645301
  },
  "EtaFnLow": {
   "value": 8.251734602190238,
@@ -258,7 +312,34 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.9235117
+  "recorded_at": 1796683184.0624294
+ },
+ "ExtShareFar": {
+  "value": 87.93888915349153,
+  "fmt": "{:.0f}",
+  "text": "88",
+  "desc": "",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1796683184.1929877
+ },
+ "ExtShareN": {
+  "value": 43.847773365186725,
+  "fmt": "{:.0f}",
+  "text": "44",
+  "desc": "",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1796683184.1909282
+ },
+ "ExtShareWall": {
+  "value": 80.74896940998464,
+  "fmt": "{:.0f}",
+  "text": "81",
+  "desc": "",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1796683184.1949792
  },
  "FaltasMaxDev": {
   "value": 6.36316738438103,
@@ -294,7 +375,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.8675575
+  "recorded_at": 1796683184.0342977
  },
  "FinfDrop": {
   "value": 0.8115942028985508,
@@ -303,7 +384,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.8755133
+  "recorded_at": 1796683184.0381386
  },
  "FinfSolid": {
   "value": 0.9230769230769231,
@@ -312,7 +393,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.8715386
+  "recorded_at": 1796683184.0362558
  },
  "FloorColloc": {
   "value": 0.00013696368343008025,
@@ -321,7 +402,7 @@
   "desc": "M = 3N vs 2N, eps = 0.03",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.8108227
+  "recorded_at": 1796683184.0049062
  },
  "FloorQuad": {
   "value": 1.1653745677353555e-06,
@@ -330,7 +411,7 @@
   "desc": "panel 0.25/24 nodes vs 0.5/16",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.8151422
+  "recorded_at": 1796683184.0067894
  },
  "FnCAlphaOne": {
   "value": 1.1879503751720153,
@@ -339,7 +420,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.8311136
+  "recorded_at": 1796683184.013489
  },
  "FnCBubble": {
   "value": 2.427077271392548,
@@ -348,7 +429,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.851571
+  "recorded_at": 1796683184.0270238
  },
  "FnCDrop": {
   "value": 3.3075873680852346,
@@ -357,7 +438,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.8230143
+  "recorded_at": 1796683184.0102768
  },
  "FnCSolid": {
   "value": 4.301048183230793,
@@ -366,7 +447,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.8536417
+  "recorded_at": 1796683184.0286534
  },
  "FnCSolidWall": {
   "value": 16.1419564649441,
@@ -375,7 +456,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.849595
+  "recorded_at": 1796683184.0253007
  },
  "FnCWall": {
   "value": 12.594116809769085,
@@ -384,7 +465,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.839058
+  "recorded_at": 1796683184.017454
  },
  "FnRatioWall": {
   "value": 10.601551270982558,
@@ -393,7 +474,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.845438
+  "recorded_at": 1796683184.0215852
  },
  "FreeTime": {
   "value": 9.97,
@@ -402,7 +483,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682582.0914
+  "recorded_at": 1796683184.136852
  },
  "FtCAlphaOne": {
   "value": 1.0627945248008523,
@@ -411,7 +492,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.83508
+  "recorded_at": 1796683184.0154252
  },
  "FtCBubble": {
   "value": 1.0761365355394972,
@@ -420,7 +501,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.8595383
+  "recorded_at": 1796683184.0302713
  },
  "FtCDrop": {
   "value": 1.4284035288565908,
@@ -429,7 +510,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.8270714
+  "recorded_at": 1796683184.011943
  },
  "FtCSolid": {
   "value": 1.7761643881079396,
@@ -438,7 +519,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.8635194
+  "recorded_at": 1796683184.0323248
  },
  "FtCWall": {
   "value": 1.7384137980485204,
@@ -447,7 +528,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.8429835
+  "recorded_at": 1796683184.019499
  },
  "FtRatioWall": {
   "value": 1.6357007469287315,
@@ -456,7 +537,16 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.8475916
+  "recorded_at": 1796683184.0235715
+ },
+ "IntShareN": {
+  "value": 14.102446471729996,
+  "fmt": "{:.0f}",
+  "text": "14",
+  "desc": "",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1796683184.1970007
  },
  "LinErr": {
   "value": 1.9755614654794362,
@@ -465,7 +555,7 @@
   "desc": "max departure (%) of the delay from linearity in kappa/(1+kappa)",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682582.1274962
+  "recorded_at": 1796683184.1564944
  },
  "MapBubbleHundred": {
   "value": 0.6455185822530621,
@@ -474,7 +564,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682582.111384
+  "recorded_at": 1796683184.147878
  },
  "MapBubbleTen": {
   "value": 0.524522471119365,
@@ -483,7 +573,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682582.0994039
+  "recorded_at": 1796683184.1416125
  },
  "MapChiBubbleMin": {
   "value": -0.056864238285588044,
@@ -492,7 +582,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.9715369
+  "recorded_at": 1796683184.0876842
  },
  "MapChiSolidMax": {
   "value": 0.07787818635632765,
@@ -501,7 +591,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.9657974
+  "recorded_at": 1796683184.0856555
  },
  "MapEps": {
   "value": 0.05,
@@ -510,7 +600,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.975511
+  "recorded_at": 1796683184.0897877
  },
  "MapMin": {
   "value": 0.14930699395769606,
@@ -519,7 +609,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682582.0954113
+  "recorded_at": 1796683184.1388118
  },
  "MapSolidHundred": {
   "value": 0.9693123400627539,
@@ -528,7 +618,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682582.1074188
+  "recorded_at": 1796683184.1458035
  },
  "MapSolidTen": {
   "value": 0.7859153276283815,
@@ -537,7 +627,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682582.1033978
+  "recorded_at": 1796683184.1436508
  },
  "MethodAgreeMax": {
   "value": 5.252808350508786e-07,
@@ -555,7 +645,7 @@
   "desc": "leave-one-out error (%) of the PCHIP interpolant in ln alpha (delay)",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682582.1352136
+  "recorded_at": 1796683184.1629682
  },
  "PhiCAlphaOne": {
   "value": 48.182735060309625,
@@ -564,7 +654,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682582.0009787
+  "recorded_at": 1796683184.1103065
  },
  "PhiCDrop": {
   "value": 66.64257854034935,
@@ -573,7 +663,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682582.0692682
+  "recorded_at": 1796683184.1258173
  },
  "PhiCWall": {
   "value": 82.14090868893176,
@@ -582,7 +672,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682582.05495
+  "recorded_at": 1796683184.1176014
  },
  "ResidFloor": {
   "value": 0.004897385991893187,
@@ -591,7 +681,7 @@
   "desc": "boundary residual, eps = 0.03, N = 40",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.819163
+  "recorded_at": 1796683184.0085437
  },
  "SepBubbleMax": {
   "value": 0.7071657491130817,
@@ -600,7 +690,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682582.1234317
+  "recorded_at": 1796683184.1543698
  },
  "SepBubbleMin": {
   "value": 0.6640814182638323,
@@ -609,7 +699,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682582.1194527
+  "recorded_at": 1796683184.1522017
  },
  "SepErr": {
   "value": 6.49911129154408,
@@ -618,7 +708,7 @@
   "desc": "max spread (%) over alpha of the kappa factor of the delay",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682582.1155572
+  "recorded_at": 1796683184.1500978
  },
  "SigFnChange": {
   "value": 25.073182408391006,
@@ -627,7 +717,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.8995128
+  "recorded_at": 1796683184.0500784
  },
  "SigFnNeg": {
   "value": 1.482371753264064,
@@ -636,7 +726,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.8875325
+  "recorded_at": 1796683184.0443418
  },
  "SigFnPos": {
   "value": 1.8540495269304265,
@@ -645,7 +735,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.8915355
+  "recorded_at": 1796683184.0462596
  },
  "SigFtChange": {
   "value": 47.1407630331006,
@@ -654,7 +744,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.8955166
+  "recorded_at": 1796683184.0481646
  },
  "SigFtNeg": {
   "value": 0.8678560081818346,
@@ -663,7 +753,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.879562
+  "recorded_at": 1796683184.040157
  },
  "SigFtPos": {
   "value": 1.2769699524673594,
@@ -672,7 +762,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.883524
+  "recorded_at": 1796683184.04209
  },
  "SigNegFtMax": {
   "value": 0.8842264423094601,
@@ -681,7 +771,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.9062889
+  "recorded_at": 1796683184.0538964
  },
  "SigNegFtMaxEps": {
   "value": 0.7639548441604073,
@@ -690,7 +780,34 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.9115617
+  "recorded_at": 1796683184.0560648
+ },
+ "SlipIdErrFar": {
+  "value": 0.44212927150241166,
+  "fmt": "{:.1f}",
+  "text": "0.4",
+  "desc": "",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1796683184.2060537
+ },
+ "SlipIdErrMax": {
+  "value": 1.428659056386894,
+  "fmt": "{:.1f}",
+  "text": "1.4",
+  "desc": "",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1796683184.2037702
+ },
+ "SlipShareMax": {
+  "value": 7.045321735888862,
+  "fmt": "{:.0f}",
+  "text": "7",
+  "desc": "",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1796683184.199103
  },
  "SplineHoldout": {
   "value": 0.2094598250617974,
@@ -699,7 +816,7 @@
   "desc": "max hold-out spline error (%), families",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.6875207
+  "recorded_at": 1796683183.9088638
  },
  "SweepNGaps": {
   "value": 22.0,
@@ -708,7 +825,7 @@
   "desc": "clearances per parametric family",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.682166
+  "recorded_at": 1796683183.9060564
  },
  "TanRatioAlphaOne": {
   "value": 1.1177610981714596,
@@ -717,7 +834,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682582.0076036
+  "recorded_at": 1796683184.1122718
  },
  "TanRatioDrop": {
   "value": 2.3155833077035965,
@@ -726,7 +843,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682582.0753858
+  "recorded_at": 1796683184.1278186
  },
  "TanRatioWall": {
   "value": 7.244602420842943,
@@ -735,7 +852,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682582.0594761
+  "recorded_at": 1796683184.1197734
  },
  "TbFivConvFnAA": {
   "value": 7.609015300791278e-05,
@@ -3732,6 +3849,6 @@
   "desc": "max hold-out error (%) of the contact-time integral, map sets",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796682581.7430665
+  "recorded_at": 1796683183.9541903
  }
 }

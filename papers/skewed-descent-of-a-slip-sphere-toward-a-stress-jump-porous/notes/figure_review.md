@@ -103,3 +103,10 @@ behaves near contact like an impermeable wall displaced by a depth of order the 
 ε_eff − ε ∝ 1/α, and the tangential shift should follow the shear slip length η²/(α(1 + ση)). Shows: c_n = 1.71
 collapses f_n of drops and solids for α = 1–30 within 6.4 % (ε ≤ 1); c_t/(αℓ_s) between 1.1 and 1.6 over the σ and η
 families except σ = −0.9 (near the well-posedness bound). Verdict: valid.
+
+Fig. 14 (dissipation budget, creative). Expected: every term positive; D_bed → 0 far from the bed and for the wall;
+the bed share larger for the normal than for the tangential mode and larger for smaller α at a given ε; the
+first-order slip estimate error O(1/β*²) ~ 1 % at β* = 10. Shows: all positive; bed share at ε_c 37 % (normal) and 9 %
+(tangential) for α = 10, 38 % and 18 % for α = 1, zero at the wall; outer-liquid share 44 % at ε_c vs 81 % at the wall;
+the budget's own f matches the sweep to 1e-6; slip estimate within 0.4–1.4 %, no breakdown at contact (my earlier
+expectation of a breakdown near contact was not borne out; the error grows smoothly). Verdict: valid.

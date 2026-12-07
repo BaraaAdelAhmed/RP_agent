@@ -153,5 +153,31 @@ def effective_gap():
     R("CtRatioMin", min(t), "{:.1f}"); R("CtRatioMax", max(t), "{:.1f}")
 
 
+def budget():
+    C = json.loads((HERE.parent / "data" / "creative.json").read_text())
+    B = C["budget"]
+    sh = lambda case, e, mode, k: 100 * B[case][e][mode][k] / B[case][e][mode]["D_tot"]
+    R("BedShareN", sh("default", "0.03", "normal", "D_bed"), "{:.0f}")
+    R("BedShareT", sh("default", "0.03", "tangential", "D_bed"), "{:.0f}")
+    R("BedShareNOne", sh("alpha=1", "0.03", "normal", "D_bed"), "{:.0f}")
+    R("BedShareTOne", sh("alpha=1", "0.03", "tangential", "D_bed"), "{:.0f}")
+    R("ExtShareN", sh("default", "0.03", "normal", "D_ext"), "{:.0f}")
+    R("ExtShareFar", sh("default", "5.0", "normal", "D_ext"), "{:.0f}")
+    R("ExtShareWall", sh("wall", "0.03", "normal", "D_ext"), "{:.0f}")
+    R("IntShareN", sh("default", "0.03", "normal", "D_int"), "{:.0f}")
+    R("SlipShareMax", max(sh(c, e, m, "D_slip") for c in B for e in B[c] for m in ("normal", "tangential")), "{:.0f}")
+    R("BedShareNHalf", sh("default", "0.5", "normal", "D_bed"), "{:.0f}")
+    err = []
+    for e, v in C["slip"].items():
+        for m in ("normal", "tangential"):
+            est = v[m]["f"] - v[m]["I_tt"] / (6 * np.pi * 10.0)
+            err.append((abs(est / B["default"][e][m]["f"] - 1), float(e)))
+    R("SlipIdErrMax", 100 * max(err)[0], "{:.1f}")
+    R("SlipIdErrFar", 100 * min(err)[0], "{:.1f}")
+    fsw = derived.Curves("alpha=10.0")
+    R("BudgetConsistency", max(abs(v["normal"]["f"] / fsw.fn(float(e)) - 1) for e, v in B["default"].items()),
+      "{:.0e}", "f from the budget solves vs the sweep")
+
+
 if __name__ == "__main__":
-    setup(); convergence(); resistance(); rolling(); descent(); effective_gap()
+    setup(); convergence(); resistance(); rolling(); descent(); effective_gap(); budget()
