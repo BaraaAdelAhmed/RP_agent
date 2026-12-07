@@ -8,7 +8,7 @@ K, μ, μ̃, ε, ρ, k_e, α_e; cap flux q(t) f(θ), q(t) = q̄(1 + cos ωt), f 
 slip v_s = −μ_T ∇_s T; λ = a√(μ/(μ̃K)); Ω_T = a√(ω/α_e), Ω_Tp = a√(ω/α_p); M = a√(ωρ/(εμ̃));
 Γ = √(λ² − iM²); κ = k_p/k_e; m* = ρ_p/ρ (density ratio); σ_e = e^{iπ/4}Ω_T, σ_p = e^{iπ/4}Ω_Tp;
 scales a, q̄a/k_e, U_ref = μ_T q̄/k_e; time convention e^{−iωt}.
-Derived group: M²/Ω_T² = Pr/(εη) ≡ P (η = μ̃/μ, Pr = μ/(ρα_e)), so the independent groups are
+Derived group: M²/Ω_T² = 1/(Pr εη) ≡ P (η = μ̃/μ, Pr = ν/α_e; P ≈ 1/7 in water — corrected in Stage 4, was Pr/(εη)), so the independent groups are
 (λ, Ω_T, κ, α_p/α_e, m*, P).
 
 ---
@@ -124,3 +124,23 @@ Derived group: M²/Ω_T² = Pr/(εη) ≡ P (η = μ̃/μ, Pr = μ/(ρα_e)), so
 | 13 | Temperature fields (2–4 panels) | |Θ| at Ω_T = 0.1 and 5, κ = 0.2 and 20 | — | Confinement of the thermal wave |
 
 Curve values will be adjusted with `rp.py curves` if any pair is indistinguishable.
+
+
+---
+
+## As written (Stage 4, 2026-12-07) — differences from the plan above
+
+- Title 1 (approved). Results has three subsections (A setup/validation; B drift and dither; C stirring, heating and
+  limits) to respect the three-subsection rule; one appendix with two subsections (coefficients; traction, force,
+  stresslet, convergence).
+- Correction: P = 1/(Pr εη) ≈ 1/7, not 7. With it the silica stresslet is attenuated, not amplified; the stress
+  dipole reverses only for conducting particles (κ ≳ 6 in a liquid, ≳ 20 at λ = 3). Headline results now:
+  particle never reverses; stirring outlives swimming (S survives, U filtered by inertia); amplification and
+  puller–pusher alternation for conducting particles, suppressed by screening; heating and oscillating flow confined.
+- New closed forms: S = (8π/3)c₂(Γ²+3Γ+3)/(1+Γ); high-frequency limits of U_ω (Ω_T⁻², 90°) and S_ω/S_s (finite,
+  effusivity ratio); amplification criterion √P(2κ+3) > 3(1+κ/√γ).
+- Figures as built: 1 schematic; 2 validation (3 panels); 3 drift vs λ; 4 dither vs Ω_T (λ = 0, 2, 6, 30);
+  5 inertia (m*ε = 1, 2.1, 5, 18); 6 material (κ = 0.2, 2.3, 20, 300); 7 stresslet vs Ω_T (silica, λ set as Fig. 4);
+  8 stresslet vs material; 9 regime map (Ω_T, κ) for λ = 0 and 3; 10 reach of the mode-2 flow; 11 streamlines;
+  12 excess heating on the axis; 13 temperature fields. Table I symbols, Table II parameters, Table III convergence
+  (appendix).

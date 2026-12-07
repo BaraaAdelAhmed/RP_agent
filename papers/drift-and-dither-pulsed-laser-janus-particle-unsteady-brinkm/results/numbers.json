@@ -6,7 +6,7 @@
   "desc": "max relative change N=32 -> 64 off the surface",
   "unit": "",
   "source": "figures/convergence.py",
-  "recorded_at": 1796645026.9918702
+  "recorded_at": 1796646512.138928
  },
  "ConvPoleErr": {
   "value": 3.77551731652477e-05,
@@ -15,7 +15,7 @@
   "desc": "relative change of Theta_s at the cap pole from N=32 to 64",
   "unit": "",
   "source": "figures/convergence.py",
-  "recorded_at": 1796645026.990787
+  "recorded_at": 1796646512.1376674
  },
  "DitherAmpPm": {
   "value": 33.02307394133779,
@@ -24,25 +24,25 @@
   "desc": "dither displacement amplitude (pm), U_s = 5 um/s, Om=1, lam=1",
   "unit": "",
   "source": "figures/make_figures.py",
-  "recorded_at": 1796645452.8146808
+  "recorded_at": 1796646522.6768117
  },
  "DitherHalfOm": {
-  "value": 3.4351489792057515,
+  "value": 3.4646896505147002,
   "fmt": "{:.2f}",
-  "text": "3.44",
+  "text": "3.46",
   "desc": "Om_T at |U_w|/U_s = 0.5, lam = 0",
   "unit": "",
   "source": "figures/make_figures.py",
-  "recorded_at": 1796645423.990579
+  "recorded_at": 1796646514.4974725
  },
  "DitherHalfOmLamThirty": {
-  "value": 4.831629231912423,
+  "value": 4.813442514644058,
   "fmt": "{:.1f}",
   "text": "4.8",
   "desc": "Om_T at 0.5, lam = 30",
   "unit": "",
   "source": "figures/make_figures.py",
-  "recorded_at": 1796645423.9989784
+  "recorded_at": 1796646514.5118046
  },
  "DitherMax": {
   "value": 0.999999999997662,
@@ -51,16 +51,16 @@
   "desc": "max |U_w|/U_s over lam in [0,30], Om in [1e-3,100], four materials",
   "unit": "",
   "source": "figures/make_figures.py",
-  "recorded_at": 1796645424.2645755
+  "recorded_at": 1796646514.8110359
  },
  "DitherOverDrift": {
-  "value": 0.15915491374059307,
+  "value": 0.15912840105586612,
   "fmt": "{:.2f}",
   "text": "0.16",
   "desc": "max ratio of dither amplitude to drift per cycle",
   "unit": "",
   "source": "figures/make_figures.py",
-  "recorded_at": 1796645452.8230283
+  "recorded_at": 1796646522.6849413
  },
  "DriftKappaRatio": {
   "value": 137.27272727272725,
@@ -69,7 +69,7 @@
   "desc": "U_s(kap=0.2)/U_s(kap=300), lam=0",
   "unit": "",
   "source": "figures/make_figures.py",
-  "recorded_at": 1796645423.5769515
+  "recorded_at": 1796646514.1151366
  },
  "DriftRatioLamTen": {
   "value": 0.49748743718592964,
@@ -78,7 +78,7 @@
   "desc": "U_s(lam=10)/U_s(0)",
   "unit": "",
   "source": "figures/make_figures.py",
-  "recorded_at": 1796645423.571075
+  "recorded_at": 1796646514.1133668
  },
  "DriftRatioLamThirty": {
   "value": 0.23664122137404578,
@@ -87,7 +87,7 @@
   "desc": "U_s(lam=30)/U_s(0)",
   "unit": "",
   "source": "figures/make_figures.py",
-  "recorded_at": 1796645423.5740304
+  "recorded_at": 1796646514.114348
  },
  "DriftRatioLamThree": {
   "value": 0.7999999999999998,
@@ -96,7 +96,7 @@
   "desc": "U_s(lam=3)/U_s(0)",
   "unit": "",
   "source": "figures/make_figures.py",
-  "recorded_at": 1796645423.5675557
+  "recorded_at": 1796646514.1120567
  },
  "FlowRatioOmNineRTwo": {
   "value": 0.15920693008826056,
@@ -105,7 +105,7 @@
   "desc": "lam=0, Om=9, r=2",
   "unit": "",
   "source": "figures/make_figures.py",
-  "recorded_at": 1796645434.0063736
+  "recorded_at": 1796646516.9333456
  },
  "FlowRatioWorst": {
   "value": 0.9999985094574824,
@@ -114,7 +114,7 @@
   "desc": "max over r in (1,4], Om, lam in {0,3} of |v_r2^w|/|v_r2^s| at equator",
   "unit": "",
   "source": "figures/make_figures.py",
-  "recorded_at": 1796645434.0049307
+  "recorded_at": 1796646516.9318163
  },
  "FreqUnitkHz": {
   "value": 22.759156862141033,
@@ -123,7 +123,7 @@
   "desc": "f (kHz) at Om_T = 1, a = 1 micron",
   "unit": "",
   "source": "figures/make_figures.py",
-  "recorded_at": 1796645452.8135834
+  "recorded_at": 1796646522.6758265
  },
  "HeatSurfOmThree": {
   "value": 0.4042919482729953,
@@ -132,7 +132,7 @@
   "desc": "|Theta_w|/Theta_s at cap pole, Om=3",
   "unit": "",
   "source": "figures/make_figures.py",
-  "recorded_at": 1796645434.5784647
+  "recorded_at": 1796646517.562895
  },
  "HeatTwoOmThree": {
   "value": 0.05460438907126562,
@@ -141,7 +141,16 @@
   "desc": "same at d=2a",
   "unit": "",
   "source": "figures/make_figures.py",
-  "recorded_at": 1796645434.5795596
+  "recorded_at": 1796646517.5640767
+ },
+ "KapAsym": {
+  "value": 10.409508504047645,
+  "fmt": "{:.0f}",
+  "text": "10",
+  "desc": "kappa above which the high-frequency limit of |S_w|/S_s exceeds 1, lam=0, gam=2.6 kap",
+  "unit": "",
+  "source": "figures/make_figures.py",
+  "recorded_at": 1796646516.0030172
  },
  "KapCritLamThree": {
   "value": 19.952623149688808,
@@ -150,7 +159,7 @@
   "desc": "same, lam=3",
   "unit": "",
   "source": "figures/make_figures.py",
-  "recorded_at": 1796645449.2062457
+  "recorded_at": 1796646518.6973827
  },
  "KapCritLamZero": {
   "value": 5.62341325190349,
@@ -159,16 +168,16 @@
   "desc": "smallest kappa with |S_w| > 1.1 S_s for some Om <= 30, lam=0, gam=2.6 kap",
   "unit": "",
   "source": "figures/make_figures.py",
-  "recorded_at": 1796645449.2052338
+  "recorded_at": 1796646518.6963325
  },
  "MinDepthReversal": {
-  "value": 0.28300226547480223,
+  "value": 0.2830022654748047,
   "fmt": "{:.2f}",
   "text": "0.28",
   "desc": "smallest modulation depth giving stresslet reversal, kap=300, lam=1",
   "unit": "",
   "source": "figures/make_figures.py",
-  "recorded_at": 1796645433.5135057
+  "recorded_at": 1796646516.518902
  },
  "OmegaUnit": {
   "value": 143000.0,
@@ -177,7 +186,7 @@
   "desc": "omega (rad/s) at Om_T = 1 for a = 1 micron in water",
   "unit": "",
   "source": "figures/make_figures.py",
-  "recorded_at": 1796645452.8122067
+  "recorded_at": 1796646522.6746302
  },
  "PeakRatioLowOm": {
   "value": 1.9571404150241731,
@@ -186,7 +195,7 @@
   "desc": "peak modulated/CW at the pole, Om=0.1",
   "unit": "",
   "source": "figures/make_figures.py",
-  "recorded_at": 1796645434.5827267
+  "recorded_at": 1796646517.5674446
  },
  "PhaseLamOneOmOne": {
   "value": 9.398653960403774,
@@ -195,7 +204,7 @@
   "desc": "phase lag deg, lam=1, Om=1",
   "unit": "",
   "source": "figures/make_figures.py",
-  "recorded_at": 1796645424.266212
+  "recorded_at": 1796646514.8127408
  },
  "PhaseMaxLamOne": {
   "value": 87.90508916088373,
@@ -204,7 +213,7 @@
   "desc": "max phase lag deg, lam=1",
   "unit": "",
   "source": "figures/make_figures.py",
-  "recorded_at": 1796645424.2769973
+  "recorded_at": 1796646514.8240259
  },
  "PhaseMaxOmLamOne": {
   "value": 29.999999999999996,
@@ -213,70 +222,79 @@
   "desc": "Om at max phase lag, lam=1",
   "unit": "",
   "source": "figures/make_figures.py",
-  "recorded_at": 1796645424.2785196
+  "recorded_at": 1796646514.8252382
  },
  "PusherFraction": {
-  "value": 0.40866960378640416,
+  "value": 0.4086696037864034,
   "fmt": "{:.2f}",
   "text": "0.41",
   "desc": "fraction of a cycle with S(t) < 0, kap=300, lam=1, Om=30, m=1",
   "unit": "",
   "source": "figures/make_figures.py",
-  "recorded_at": 1796645433.5145724
+  "recorded_at": 1796646516.5199044
  },
  "SRatioOmTenLamZero": {
-  "value": 0.7562931199939272,
+  "value": 0.7562931199939291,
   "fmt": "{:.2f}",
   "text": "0.76",
   "desc": "|S_w|/S_s, silica, lam=0, Om=10",
   "unit": "",
   "source": "figures/make_figures.py",
-  "recorded_at": 1796645429.8598597
+  "recorded_at": 1796646515.9991148
  },
  "SRatioOmThirtyLamThirty": {
-  "value": 0.13397141404892407,
+  "value": 0.13397141404892401,
   "fmt": "{:.2f}",
   "text": "0.13",
   "desc": "|S_w|/S_s, silica, lam=30, Om=30",
   "unit": "",
   "source": "figures/make_figures.py",
-  "recorded_at": 1796645429.863813
+  "recorded_at": 1796646516.0009787
+ },
+ "SasymSilica": {
+  "value": 0.49579991099613563,
+  "fmt": "{:.2f}",
+  "text": "0.50",
+  "desc": "high-frequency limit of |S_w|/S_s, silica, lam=0 (closed form)",
+  "unit": "",
+  "source": "figures/make_figures.py",
+  "recorded_at": 1796646516.0020597
  },
  "SmaxKapHigh": {
-  "value": 3.5335406178543027,
+  "value": 3.533540617854271,
   "fmt": "{:.1f}",
   "text": "3.5",
   "desc": "max |S_w|/S_s, kap=300, lam=1, Om <= 30",
   "unit": "",
   "source": "figures/make_figures.py",
-  "recorded_at": 1796645432.967965
+  "recorded_at": 1796646516.5082974
  },
  "SmaxKapTwenty": {
-  "value": 1.642097756829852,
+  "value": 1.642129396033983,
   "fmt": "{:.2f}",
   "text": "1.64",
   "desc": "max |S_w|/S_s, kap=20, lam=1",
   "unit": "",
   "source": "figures/make_figures.py",
-  "recorded_at": 1796645433.5121636
+  "recorded_at": 1796646516.5179682
  },
  "SmaxSilica": {
-  "value": 1.0010320564379405,
+  "value": 1.0010322128687543,
   "fmt": "{:.3f}",
   "text": "1.001",
   "desc": "max |S_w|/S_s for silica, lam in {0,1,3,10,30}, Om <= 30",
   "unit": "",
   "source": "figures/make_figures.py",
-  "recorded_at": 1796645429.8569708
+  "recorded_at": 1796646515.997866
  },
  "SonsetKapHigh": {
-  "value": 4.4589770973824505,
+  "value": 4.481404746557166,
   "fmt": "{:.1f}",
   "text": "4.5",
   "desc": "first Om with |S_w| > 1.1 S_s, kap=300, lam=1",
   "unit": "",
   "source": "figures/make_figures.py",
-  "recorded_at": 1796645432.969418
+  "recorded_at": 1796646516.5092914
  },
  "SsteadyRatioLamTen": {
   "value": 4.030303030303029,
@@ -285,7 +303,7 @@
   "desc": "S_s(lam=10)/S_s(0)",
   "unit": "",
   "source": "figures/make_figures.py",
-  "recorded_at": 1796645429.8657146
+  "recorded_at": 1796646516.0041103
  },
  "URatioOmTenLamZero": {
   "value": 0.09321608798039031,
@@ -294,6 +312,6 @@
   "desc": "|U_w|/U_s, silica, lam=0, Om=10",
   "unit": "",
   "source": "figures/make_figures.py",
-  "recorded_at": 1796645429.8610423
+  "recorded_at": 1796646516.000081
  }
 }

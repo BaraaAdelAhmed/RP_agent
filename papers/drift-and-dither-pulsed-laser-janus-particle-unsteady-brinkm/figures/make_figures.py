@@ -28,7 +28,7 @@ plt.rcParams.update({"font.size": 8, "axes.labelsize": 8, "legend.fontsize": 7, 
                      "ytick.labelsize": 7, "lines.linewidth": 1.2, "font.family": "serif",
                      "mathtext.fontset": "cm", "savefig.bbox": "tight", "savefig.pad_inches": 0.02})
 
-OM = np.logspace(-2, np.log10(30), 400)
+OM = np.logspace(-1, np.log10(30), 400)
 
 
 def save_csv(stem, panel, x, xname, curves, xscale="log", yscale="linear"):
@@ -90,6 +90,7 @@ def fig_validation():
     label(ax[1], "(b)")
     # (c) thermal surface amplitude vs mpmath and high-frequency asymptote
     import mpmath as mp
+    mp.mp.dps = 30
     om = np.logspace(-1, 3, 300)
     for i, n in enumerate((1, 2)):
         c = np.array([S.surface_temp(n, o, KAP, GAM) for o in om]) / S.surface_temp(n, 0.0, KAP, GAM)
@@ -98,7 +99,9 @@ def fig_validation():
         asym = np.array([S.q_closed(n) / (-1j * a - 1j * KAP * b) for a, b in se_sp]) / S.surface_temp(n, 0.0, KAP, GAM)
         ax[2].loglog(om[om > 20], np.abs(asym[om > 20]), ":", color=COL[i])
         jm = lambda nn, z: mp.besselj(nn + 0.5, z) * mp.sqrt(mp.pi / (2 * z))
-        hm = lambda nn, z: mp.hankel1(nn + 0.5, z) * mp.sqrt(mp.pi / (2 * z))
+        # H^(1)_nu(z) = (2/(pi i)) e^{-i nu pi/2} K_nu(-i z): no cancellation for large Im z
+        hm = lambda nn, z: (2 / (mp.pi * 1j) * mp.exp(-1j * (nn + 0.5) * mp.pi / 2) * mp.besselk(nn + 0.5, -1j * z)
+                            * mp.sqrt(mp.pi / (2 * z)))
         ref = []
         for o in om[::30]:
             se, sp = S.wavenumbers(o, GAM)
@@ -177,7 +180,7 @@ def fig_dither():
     # Fig. 5: particle inertia
     fig, ax = plt.subplots(1, 2, figsize=(W2, 2.4))
     ca, cb = {}, {}
-    for i, me in enumerate([0.0, 1.0, 2.1, 10.0]):
+    for i, me in enumerate([1.0, 2.1, 5.0, 18.0]):
         u = np.array([U_ratio(1.0, o, me=me) for o in OM])
         ax[0].semilogx(OM, np.abs(u), color=COL[i], ls=LS[i], label=fr"$m^*\varepsilon={me:g}$")
         ax[1].semilogx(OM, np.degrees(np.angle(u)), color=COL[i], ls=LS[i])
@@ -215,7 +218,7 @@ def fig_dither():
         a.set_xlabel(r"$\Omega_T$")
         label(a, f"({lab})")
     ax[0].set_yscale("log")
-    ax[0].set_ylim(1e-3, 1.5)
+    ax[0].set_ylim(5e-3, 1.5)
     ax[0].legend(frameon=False, loc="lower left")
     fig.tight_layout()
     fig.savefig(HERE / "fig_dither_kappa.pdf")
@@ -256,6 +259,11 @@ def fig_stresslet():
     record("SRatioOmTenLamZero", abs(S_ratio(0.0, 10.0)), "{:.2f}", "|S_w|/S_s, silica, lam=0, Om=10")
     record("URatioOmTenLamZero", abs(U_ratio(0.0, 10.0)), "{:.2f}", "|U_w|/U_s, silica, lam=0, Om=10")
     record("SRatioOmThirtyLamThirty", abs(S_ratio(30.0, 30.0)), "{:.2f}", "|S_w|/S_s, silica, lam=30, Om=30")
+    sinf = np.sqrt(P) * (2 * KAP + 3) / (3 * (1 + KAP / np.sqrt(GAM)))
+    record("SasymSilica", sinf, "{:.2f}", "high-frequency limit of |S_w|/S_s, silica, lam=0 (closed form)")
+    from scipy.optimize import brentq
+    kas = brentq(lambda k: np.sqrt(P) * (2 * k + 3) - 3 * (1 + np.sqrt(k / 2.6)), 0.1, 1e3)
+    record("KapAsym", kas, "{:.0f}", "kappa above which the high-frequency limit of |S_w|/S_s exceeds 1, lam=0, gam=2.6 kap")
     record("SsteadyRatioLamTen", S.stresslet_closed(10, 0, KAP, GAM, P).real / S.stresslet_closed(0, 0, KAP, GAM, P).real,
            "{:.1f}", "S_s(lam=10)/S_s(0)")
 

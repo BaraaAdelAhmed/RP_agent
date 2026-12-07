@@ -155,3 +155,15 @@ def test_stresslet_closed_form_vs_quadrature():
         G = S.Gamma(lam, OmT, 1 / 7) if OmT > 0 else complex(lam)
         c2 = S.surface_temp(2, OmT, 2.3, 6.1)
         close(S.stresslet_from_c2(G, c2), S.stresslet_quadrature(G, c2), rtol=1e-11, what=f"S lam={lam} Om={OmT}")
+
+
+def test_high_frequency_asymptotes():
+    """M >> lambda: U_w -> 3i/(sqrt(P) Om^2 (1+2 m*eps)(1+kap/sqrt(gam))) (90 deg lag, Omega^-2) and
+    S_w/S_s -> sqrt(P)(2kap+3)(1+lam)/((lam^2+3lam+3)(1+kap/sqrt(gam))) (Sec. III C)."""
+    P, me, om = 1 / 7, 2.1, 2.0e4
+    for k, g, l in [(2.3, 6.1, 0.0), (300.0, 850.0, 0.0), (20.0, 50.0, 1.0), (0.2, 1.0, 3.0)]:
+        Upred = 3j / (np.sqrt(P) * om ** 2 * (1 + 2 * me) * (1 + k / np.sqrt(g)))
+        close(S.harmonic_velocity(l, om, k, g, P, me), Upred, rtol=2e-3, what=f"U asymptote kap={k}")
+        Spred = np.sqrt(P) * (2 * k + 3) * (1 + l) / ((l * l + 3 * l + 3) * (1 + k / np.sqrt(g)))
+        r = S.stresslet_closed(l, om, k, g, P) / S.stresslet_closed(l, 0.0, k, g, P)
+        close(r, Spred, rtol=5e-3, what=f"S asymptote kap={k} lam={l}")

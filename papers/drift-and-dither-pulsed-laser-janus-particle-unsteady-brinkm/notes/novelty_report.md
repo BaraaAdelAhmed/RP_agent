@@ -113,3 +113,12 @@ Contribution bullets (revised):
   supported by a standard model; risky. Not recommended without a literature basis.
 - **P3: Janus particle near a wall or interface in the Brinkman medium** (bispherical or reflection). Much stronger
   novelty, much more work; better as the group's next paper.
+
+## Addendum (Stage 4, 2026-12-07): effect of the corrected fluid-inertia group
+
+The fluid-inertia group was first taken as P = Pr/(εη) = 7; the correct value is 1/(Pr εη) ≈ 1/7. With it, the
+oscillating stresslet of a silica particle is attenuated rather than amplified, so the strong point "the stress dipole
+reverses during each cycle" holds only for conducting particles (κ ≳ 6 in a liquid, suppressed by Brinkman
+screening). The novelty verdict is unchanged; the distinguishing results become: the stirring outlives the swimming
+(the force-free stresslet mode is not filtered by particle inertia), the closed-form stresslet and its
+high-frequency limit set by the effusivity ratio, and the puller–pusher alternation of conducting particles.
