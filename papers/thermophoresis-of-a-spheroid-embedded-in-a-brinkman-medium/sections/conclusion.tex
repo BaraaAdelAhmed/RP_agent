@@ -7,16 +7,20 @@
   the two agree with errors of order $|\varepsilon|^3$.
   \item Main finding: the shape invariance of an insulating particle driven by creep is lost in a porous medium;
   exact law $\Us=1-\alpha^2M/R$ (added mass over Brinkman resistance) for any shape.
-  \item Closed-form coefficients: $\Us_1=-36\alpha^2(2\alpha+3)/[5(\alpha^2+9\alpha+9)^2]$, minimum $-0.419$ at
+  \item Closed-form coefficients: $\Us_1=-36\alpha^2(2\alpha+3)/[5(\alpha^2+9\alpha+9)^2]$, minimum \valUoneMin{} at
   $\alpha=9.24$; second-order error $c_3|\varepsilon|^3$, $c_3=1.6\times10^{-3}$; benchmark table.
   \item Magnitude: at most about $7\%$ in aerosol filters ($\alpha\le1$, $\chi=1.6$); ratios to the sphere
   \valRatioSameBPtSix{} and \valRatioSameBOnePtSix{} at $\alpha=30$ in matrices finer than the particle, mostly a
   shape and not a size effect.
   \item Conducting particles: shape effect present in a clear gas and amplified by the medium (prolate/oblate ratio
   from \valDefSpreadZero{} at $\alpha=0$ to \valDefSpreadThirty{} at $\alpha=30$); most shape-selective at large $\ks$ in relative terms; in filters the matrix adds less than $10\%$.
-  \item Darcy limit: velocity decays as $\alpha^{-1}$ without and $\alpha^{-2}$ with frictional slip.
-  \item Force $\alpha^2(UV_p+4\pi D)$ on any shape; free-particle Brinkman drag $6\pi(1+\alpha+\alpha^2/9)$ versus the fixed-sphere value; consequence for earlier
-  sphere results \TODO{after the comparison of \cref{sec:params}}.
+  \item Darcy limit: velocity decays as $\alpha^{-1}$ without and $\alpha^{-2}$ with frictional slip, as in the sphere
+  result of Faltas and Ragab; the mechanism is the saturation of the slip-limited stress.
+  \item Thermal stress slip (convention of Faltas and Ragab): reverses the migration of a conducting particle at
+  $\Chs\approx0.24$, nearly independent of $\alpha$ and shape.
+  \item Force $\alpha^2(UV_p+4\pi D)$ (as used by Faltas and Ragab) gives the free-particle drag
+  $6\pi(1+\alpha+\alpha^2/9)$, not the fixed-sphere value of Neale et al.; the sphere limit of this work reproduces
+  their velocity exactly.
   \item Limitations: Brinkman equation as the mean-field model of a sparse fibre matrix (solid fraction below
   $0.05$; realistic filters $\alpha\lesssim1$), local thermal equilibrium, axial
   translation only, slip-flow regime, collocation range.

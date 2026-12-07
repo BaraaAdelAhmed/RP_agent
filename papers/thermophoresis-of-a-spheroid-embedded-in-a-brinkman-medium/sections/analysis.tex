@@ -89,7 +89,7 @@ geometric coefficients, with $S_n^{(m)}(1)$ either kept symbolic, which gives \c
 $30$ significant digits at a given $\alpha$, which gives the benchmark values of \cref{tab:coefficients}. At zeroth
 order the system gives the velocity of a sphere in a Brinkman medium with all three slip effects,
 \begin{equation}
-  \Us_0=\frac{18(1+\alpha)\bigl[1+\ks\Cts-\Chs\bigl(1-\ks+\ks\Cts\bigr)\bigr]}
+  \Us_0=\frac{18(1+\alpha)\bigl[1+\ks\Cts+\Chs\bigl(1-\ks+\ks\Cts\bigr)\bigr]}
   {\Delta_1\bigl[\alpha^2+9\alpha+9+\Cms\bigl(\alpha^3+3\alpha^2+18\alpha+18\bigr)\bigr]} .
   \label{eq:U0}
 \end{equation}
@@ -109,22 +109,25 @@ $\ks$, $\Cts$, $\Cms$ and $\Chs$ too lengthy to be useful in print, and they are
 \subsection{Limiting cases and the added-mass law}
 \label{sec:limits}
 
-Three limits check \cref{eq:U0}. For $\alpha\to0$ it reduces to
-$\Us_0=2[1+\ks\Cts-\Chs(1-\ks+\ks\Cts)]/[(1+2\Cms)\Delta_1]$, the velocity of a sphere in a clear gas with all slip
+\Cref{eq:U0} coincides term by term with the velocity of a sphere in a Brinkman medium obtained by Faltas
+and Ragab\cite{faltas2019thermophoretic}, their eq.~(36), with $\Chs$ in their convention. Three limits check it
+further. For $\alpha\to0$ it reduces to
+$\Us_0=2[1+\ks\Cts+\Chs(1-\ks+\ks\Cts)]/[(1+2\Cms)\Delta_1]$, the velocity of a sphere in a clear gas with all slip
 effects. Without stress slip this is the result of Brock\cite{brock1962theory} for a freely moving sphere, in which the
 frictional slip enters through $1+2\Cms$, whereas the factor $1+3\Cms$ of Brock's force belongs to a sphere held
 fixed. For $\ks=1$ and $\Cts=\Chs=0$ the particle does not disturb the temperature, and
 $\Us_0=6(1+\alpha)/[\alpha^2+9\alpha+9+\Cms(\alpha^3+3\alpha^2+18\alpha+18)]$, which equals $2/3$ at $\alpha=0$
 without slip. In the Darcy limit $\alpha\to\infty$,
 \begin{equation}
-  \Us_0\sim\frac{18\,[1+\ks\Cts-\Chs(1-\ks+\ks\Cts)]}{\Delta_1\,\alpha}\quad(\Cms=0),\qquad
-  \Us_0\sim\frac{18\,[1+\ks\Cts-\Chs(1-\ks+\ks\Cts)]}{\Delta_1\,\Cms\,\alpha^2}\quad(\Cms>0).
+  \Us_0\sim\frac{18\,[1+\ks\Cts+\Chs(1-\ks+\ks\Cts)]}{\Delta_1\,\alpha}\quad(\Cms=0),\qquad
+  \Us_0\sim\frac{18\,[1+\ks\Cts+\Chs(1-\ks+\ks\Cts)]}{\Delta_1\,\Cms\,\alpha^2}\quad(\Cms>0).
   \label{eq:Darcy}
 \end{equation}
 The change of exponent reflects how the creep transmits force to the gas. Without frictional slip the creep velocity is
 taken up by the Brinkman layer, the viscous boundary layer of thickness $1/\alpha$ outside which the fibres suppress
 vorticity; its shear stress grows as $\alpha$, while the Darcy resistance grows as $\alpha^2$, so that the velocity
-decays as $1/\alpha$. \finding{With frictional slip the tangential stress cannot exceed the creep velocity divided by
+decays as $1/\alpha$. Both scalings are contained in the expansion of Faltas and
+Ragab\cite{faltas2019thermophoretic} for the sphere. \finding{The mechanism is that with frictional slip the tangential stress cannot exceed the creep velocity divided by
 $\Cms$, so that once $\Cms\alpha\gtrsim1$ the driving force saturates and the velocity decays as $\alpha^{-2}$ instead
 of $\alpha^{-1}$.}
 

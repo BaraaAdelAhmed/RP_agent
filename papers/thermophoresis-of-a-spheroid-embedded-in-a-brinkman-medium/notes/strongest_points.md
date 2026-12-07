@@ -14,11 +14,15 @@
    - In filters (α ≤ 1) the coupling changes the velocity by at most about 7% (χ = 1.6) and raises the conducting shape coefficient by < 10%.
    - In matrices finer than the particle (α = 30) the prolate and oblate particles move at 1.83 and 0.56 times the sphere; at equal volume, 1.41 and 0.72. The effect is mostly one of shape, not size.
    - Evidence: fig04, fig05, fig10, draft2_checks.json.
-4. **Free-particle Brinkman drag and a shape-free force formula.**
-   F = α²(UV_p + 4πD) for any body. A free sphere has drag 6π(1 + α + α²/9), smaller than the fixed-sphere value of Neale et al. (1973) by the Darcy force on the particle volume.
-   - Evidence: eq:app-F3, eq:app-drag, notes/checks/sphere_drag.py.
-   - Why it matters: the force balance in phoretic problems in Brinkman media must use the moving-particle resistance.
-5. **Darcy-limit scaling and conductivity selectivity.**
-   - With frictional slip the velocity decays as α⁻² instead of α⁻¹ (eq:Darcy).
-   - Conducting particles are the most shape-selective in relative terms: the prolate/oblate ratio rises from 1.09 to 2.07 at α = 0.5 as k* goes from 0.01 to 1000.
-   - Evidence: eq:Darcy, fig06.
+4. **Conducting particles: amplification by the matrix and reversal by thermal stress slip.**
+   - The prolate/oblate velocity ratio rises from 2.07 at α = 0 to 8.10 at α = 30 (k* = 10).
+   - With the convention of Faltas & Ragab (2019), a thermal stress slip Ch* ≈ 0.24 reverses the migration. The value is nearly independent of α (0.236 → 0.238) and of shape; for the sphere it is exactly (1+k*Ct*)/(k*−1−k*Ct*) = 0.25.
+   - Evidence: fig05, fig09, faltas2019_compare.py.
+5. **Exact crossover of the coupling.** The minimum of U1 is at α = 9.239, the root of α³−6α²−27α−27. It separates the −4α²/15 screening regime from the −72/(5α) Darcy decay, and it moves to α ≈ 4.8 at k* = 1 and 3.3 at k* = 10.
+   - Evidence: eq:U1hook, fig10a.
+
+Demoted after reading Faltas & Ragab (2019), Eur. Phys. J. Plus 134:475, which the author supplied:
+- The force formula F = μ̃α²(UV_p + 4π lim rψ/sin²θ) is their eq. (31), after Lawrence & Weinbaum.
+- The free drag −6πμ̃U(1+α+α²/9) is in their eq. (41).
+- The Darcy scalings 1/α and 1/(C̃m α²) are their eq. (37).
+- These are now credited to them and are no longer claimed as new. The physical explanation of the exponent change stays as our contribution.

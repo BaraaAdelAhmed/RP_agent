@@ -187,6 +187,7 @@ def _flow_columns(theta, R, nr, nt, n, alpha, kind, Cm):
 
 def solve(chi, alpha, k=0.0, Ct=0.0, Cm=0.0, Ch=0.0, N=12, M=None, full=False):
     """Thermophoretic velocity U* of the spheroid with aspect ratio chi = (equatorial)/(polar semi-axis)."""
+    Ch = -Ch  # Ch* in the convention of Chang & Keh / Faltas & Ragab (2019): the internal equations use -Ch*
     M = M or 3 * N
     theta = (np.arange(M) + 0.5) * (np.pi / 2) / M
     R, nr, nt = surface(theta, chi)

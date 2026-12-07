@@ -62,10 +62,16 @@ None moved. The body mathematics is short and in use, and the 1st-draft plan app
 - `layout`: no overflow candidates.
 - `lint`: house-style lists empty except the author-named citations; mean sentence 32.4 words.
 
+## Update after the Faltas & Ragab (2019) paper
+- **C_h sign resolved:** the paper now uses their convention, −Ch* with Ch* = C_mC_hℓ/(C_s b). The code, Fig. 9 data (exact linear transform) and numbers were updated; nothing was rerun. A conducting particle reverses at Ch* ≈ 0.24.
+- **Sphere limit:** eq:U0 is identical to their eq. (36) (symbolic check). The results text now says so.
+- **Drag:** they used the moving-body formula and the α²/9 drag, so there is no discrepancy.
+- **Credited to them:** the force formula, the free drag and the Darcy scalings are no longer claimed as new.
+- **New key results 4–5:** conducting-particle amplification and reversal; exact crossover at α = 9.239.
+
 ## For the authors to do
-1. Confirm the C_h sign against Li & Keh (2017).
-2. Add a published source for the free-sphere Brinkman drag (gel-electrophoresis literature). Check which drag Faltas & Ragab used.
-3. Add the published-data comparison table (Keh & Ou at α = 0; Faltas & Ragab sphere).
-4. Cite Lamb (Hydrodynamics) and check Mohan & Brenner on the invariance (2 TODOs).
-5. Put earlier papers or theses in `inputs/prior/` and rerun `rp.py overlap`.
-6. Compile on Overleaf and send main.log for the layout check. Run `rp.py build` when convenient: the `numbers` staleness warning is only the file-mtime artefact.
+1. Add the clear-gas comparison with Keh & Ou (2004) at α = 0 (the sphere comparison with Faltas & Ragab is done).
+2. Cite Lamb (Hydrodynamics) and check Mohan & Brenner on the invariance (2 TODOs).
+3. Put earlier papers or theses in `inputs/prior/` and rerun `rp.py overlap`.
+4. Compile on Overleaf and send main.log for the layout check.
+5. When convenient, run `rp.py build`. It will regenerate Fig. 2 and Fig. 9 under the new C_h convention, which should reproduce the converted data. The `numbers` staleness warning is otherwise only the file-mtime artefact.

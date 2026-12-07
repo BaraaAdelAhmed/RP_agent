@@ -21,8 +21,8 @@ for the particle to pass. Values of $\alpha$ of order $10$ require a matrix fine
 nanofibre or aerogel network. There the Brinkman equation gives only the mean resistance, and the results for
 $\alpha\gtrsim3$ show the asymptotic trend rather than the motion in a particular filter. The
 default values $\ks=10$, $\Cts=0.1$, $\Cms=0.05$ and $\Chs=0$ describe a particle about ten times more conducting than
-the medium, such as a carbonaceous particle in a polymer-fibre filter. The default $\Chs=0$ is chosen because the sign
-convention of the thermal stress slip remains to be confirmed (\cref{sec:flow}), and its effect is shown separately.
+the medium, such as a carbonaceous particle in a polymer-fibre filter. The default $\Chs=0$ isolates the three main effects, and the thermal stress slip, which enters linearly, is shown
+separately.
 The insulating particle driven by creep alone, $\ks=\Cts=\Cms=\Chs=0$, isolates the coupling between shape and
 permeability, since for it the shape has no effect in a clear gas.
 
@@ -40,16 +40,16 @@ permeability, since for it the shape has no effect in a clear gas.
     conductivity ratio $\ks$ & $k_p/k_A$ & $10^{-2}$--$10^{3}$ & $10$ \\
     temperature jump $\Cts$ & $C_t\ell/b$ & $0$--$0.5$ & $0.1$ \\
     frictional slip $\Cms$ & $C_m\ell/b$ & $0$--$0.5$ & $0.05$ \\
-    thermal stress slip $\Chs$ & $C_h\ell/(C_sb)$ & $0$--$0.3$ & $0$ \\
+    thermal stress slip $\Chs$ & $C_mC_h\ell/(C_sb)$ & $0$--$0.3$ & $0$ \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 Two baselines frame the results: the sphere in a Brinkman medium, \cref{eq:U0}, recovered at $\chi=1$, and the
-spheroid in a clear gas, $\alpha=0$. \TODO{compare $\Us$ at $\alpha=0$ with the exact spheroidal-coordinate values of
-Keh and Ou\cite{keh2004thermophoresis} and the sphere values with Faltas and Ragab\cite{faltas2019thermophoretic} in a
-table of published data; note the drag difference of \cref{eq:app-drag} if their force balance used the fixed-sphere
-resistance.} \Cref{fig:validation} compares the expansion with the collocation for a parameter set in which every slip
+spheroid in a clear gas, $\alpha=0$. The first baseline is published: \cref{eq:U0} is identical to the velocity of Faltas and
+Ragab\cite{faltas2019thermophoretic}, their eq.~(36), for all values of $\alpha$, $\ks$, $\Cts$, $\Cms$ and $\Chs$, so
+that the sphere limit of both methods is validated against an independent solution. \TODO{compare $\Us$ at $\alpha=0$
+with the exact spheroidal-coordinate values of Keh and Ou\cite{keh2004thermophoresis}.} \Cref{fig:validation} compares the expansion with the collocation for a parameter set in which every slip
 term is active. At $\alpha=2$ the relative error of the second-order velocity is $\valPertErrChiPtEight\%$ at
 $\chi=0.8$, $\valPertErrChiOnePtTwoFive\%$ at $\chi=1.25$, $\valPertErrChiPtSix\%$ at $\chi=0.6$ and
 $\valPertErrChiOnePtSix\%$ at $\chi=1.6$, whereas at $\alpha=10$ the expansion departs from the collocation beyond
@@ -67,7 +67,7 @@ central differences of the collocation velocity in $\varepsilon$, and are given 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{figures/fig02.pdf}
-  \caption{Validation for $\ks=0.5$, $\Cts=\Cms=\Chs=0.1$. (a) $\Us$ against the aspect ratio for three values of
+  \caption{Validation for $\ks=0.5$, $\Cts=\Cms=0.1$ and the test value $\Chs=-0.1$. (a) $\Us$ against the aspect ratio for three values of
   $\alpha$: second-order (solid) and first-order (dotted) expansion, \cref{eq:Useries}, and boundary collocation
   (circles). (b) Absolute difference between the expansion and the collocation at $\alpha=2$: first order (the
   oblate and prolate curves coincide) and second order for oblate (solid) and prolate (dashed) particles, with
@@ -231,9 +231,12 @@ gradient is short-circuited most, gains most. The frictional slip reduces the ve
 $\valCmLossHalf\%$ for the sphere at $\alpha=0.5$ and $\valCmLossFive\%$ at $\alpha=5$ between $\Cms=0$ and $0.5$. The
 reduction is larger at large $\alpha$, in line with the change from $\alpha^{-1}$ to $\alpha^{-2}$ in \cref{eq:Darcy}.
 The thermal stress slip enters linearly (\cref{fig:Ch}), because neither the temperature field nor the resistance
-depends on it, and the computed velocities deviate from linearity by $\valChNonlin$. With the present sign convention
-the slope is $\valChSlopeLow$ for $\ks=0.1$ and $\valChSlopeHigh$ for $\ks=10$ at $\chi=1.6$ and $\alpha=0$. It follows
-the sign of the normal gradient of the gas temperature at the surface, which changes at $\ks\approx1$.
+depends on it, and the computed velocities deviate from linearity by $\valChNonlin$. The slope is $\valChSlopeLow$ for $\ks=0.1$ and $\valChSlopeHigh$ for $\ks=10$ at $\chi=1.6$ and $\alpha=0$. It follows
+the sign of the normal gradient of the gas temperature at the surface, which changes at $\ks\approx1$. For the
+conducting particle the velocity therefore changes sign, at $\Chs=0.236$ in a clear gas and $0.238$ at $\alpha=30$
+(\cref{fig:Ch}(b)), so that a sufficiently strong thermal stress slip drives such a particle towards the hot side. For
+the sphere \cref{eq:U0} places this reversal at $\Chs=(1+\ks\Cts)/(\ks-1-\ks\Cts)=0.25$ for every $\alpha$, because
+the creep and the stress slip share the same Brinkman factor; the oblate shape moves it only slightly.
 
 \begin{figure}[t]
   \centering

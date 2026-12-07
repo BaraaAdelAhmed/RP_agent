@@ -21,8 +21,9 @@
 \begin{itemize}
   \item Thermophoresis of spheres in Brinkman media: Faltas and Ragab\cite{faltas2019thermophoretic,faltas2021thermophoresis};
   later extensions\cite{faltas2023thermophoresis,faltas2023thermophoresisa,ayman2024influence,faltas2026thermophoresis};
-  Nishad and Madasu\cite{nishad2025motion}. All spherical. \TODO{state which drag (moving or fixed sphere) these
-  works use; see \cref{app:geometry}.}
+  Nishad and Madasu\cite{nishad2025motion}. All spherical. Faltas and Ragab used the force formula of a freely
+  moving body (\cref{app:geometry}) and gave the sphere velocity with all slip effects and its Darcy and Stokes
+  limits, which the present solution recovers as $\varepsilon\to0$.
   \item Thermophoresis of non-spherical particles in a clear gas: Williams\cite{williams1986thermophoretic};
   Keh and Ou\cite{keh2004thermophoresis} (exact spheroidal coordinates); Mohan and Brenner\cite{mohan2006thermophoretic};
   Senchenko and Keh\cite{senchenko2007thermophoresis}; thermal stress slip: Li and Keh\cite{li2017thermophoresis}.
@@ -44,8 +45,10 @@
   (\cref{sec:perturbation,sec:collocation}).
   \item Brinkman screening breaks the clear-gas shape invariance; exact added-mass law \cref{eq:addedmass} and
   closed-form first-order coefficient \cref{eq:U1hook} (\cref{sec:limits}).
-  \item Force formula for a body of any shape in a Brinkman medium and the free-particle drag \cref{eq:app-drag}
-  (\cref{app:geometry}); Darcy-limit exponent changed by frictional slip, \cref{eq:Darcy}.
+  \item Exact crossover of the coupling at $\alpha=9.239$, the root of a cubic, separating screening of the clear-gas
+  flow from the Darcy decay, moving to smaller $\alpha$ for conducting particles (\cref{sec:coupling}).
+  \item Conducting particles: the clear-gas shape effect is amplified by the matrix, and the thermal stress slip can
+  reverse the migration (\cref{sec:slip}).
   \item Benchmark values of the shape coefficients (\cref{tab:coefficients}); second-order error proven
   $O(|\varepsilon|^3)$ (\cref{fig:validation}).
   \item Magnitude in realistic filters ($\alpha\lesssim1$: a few per cent) versus fine matrices ($\alpha\sim30$: a

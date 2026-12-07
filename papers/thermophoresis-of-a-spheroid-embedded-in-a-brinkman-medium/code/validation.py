@@ -13,7 +13,7 @@ from solver import solve
 from rp_agent.numbers import record
 
 PAR = ("1/2", "1/10", "1/10", "1/10")
-KW = dict(k=0.5, Ct=0.1, Cm=0.1, Ch=0.1)
+KW = dict(k=0.5, Ct=0.1, Cm=0.1, Ch=-0.1)  # test value; = +0.1 in the 1st-draft sign convention
 COEF = {}
 
 

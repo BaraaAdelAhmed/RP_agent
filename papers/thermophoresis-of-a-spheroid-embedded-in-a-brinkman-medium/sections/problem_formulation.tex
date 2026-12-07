@@ -66,7 +66,7 @@ dimensionless groups of the problem are the conductivity ratio $\ks$, the permea
 which is the ratio of the particle size to the Brinkman screening length $(\mut K/\mu)^{1/2}$, the distance over which
 the fibres damp a viscous disturbance of the gas, and the three surface coefficients
 \begin{equation}
-  \Cts=\frac{C_t\ell}{b},\qquad \Cms=\frac{C_m\ell}{b},\qquad \Chs=\frac{C_h\ell}{C_s b}.
+  \Cts=\frac{C_t\ell}{b},\qquad \Cms=\frac{C_m\ell}{b},\qquad \Chs=\frac{C_mC_h\ell}{C_s b}.
   \label{eq:slipcoeffs}
 \end{equation}
 In \cref{eq:slipcoeffs} $C_t$, $C_m$ and $C_h$ are the temperature-jump, frictional-slip and thermal-stress-slip
@@ -154,7 +154,7 @@ and the frictional slip,
   \label{eq:flowbc}
   \begin{align}
     (\qv-U\ez)\cdot\nv&=0, \label{eq:nopen}\\
-    (\qv-U\ez)\cdot\sv&=\sv\cdot\nabla T_m+\Chs\,\sv\cdot(\nabla\nabla T_m)\cdot\nv
+    (\qv-U\ez)\cdot\sv&=\sv\cdot\nabla T_m-\Chs\,\sv\cdot(\nabla\nabla T_m)\cdot\nv
       +\Cms\,\nv\cdot\bm{\Pi}\cdot\sv\qquad\text{on } r=r_0(\zeta), \label{eq:slip}
   \end{align}
 \end{subequations}
@@ -163,9 +163,10 @@ identity tensor and the superscript $\top$ denotes the transpose. The first term
 thermal creep, the flow of gas along a surface from its cold to its hot side, which has unit coefficient because
 velocities are scaled by $U_c$. The second term is the thermal stress slip, a weaker creep driven by the curvature of
 the temperature field, written in the coordinate-free form $\sv\cdot(\nabla\nabla T_m)\cdot\nv$, which reduces on a
-sphere to $\partial(r^{-1}\partial T_m/\partial\theta)/\partial r$. \TODO{confirm the sign convention of $C_h$ against
-Li and Keh\cite{li2017thermophoresis}; with the present sign a positive $\Chs$ slows an insulating sphere and speeds
-up a sphere more conducting than the medium ($\ks>1$).} The third term is the frictional slip, the velocity jump that a
+sphere to $\partial(r^{-1}\partial T_m/\partial\theta)/\partial r$. The sign and the product $C_mC_h$ in $\Chs$ follow the
+convention of Faltas and Ragab\cite{faltas2019thermophoretic}, whose sphere result is recovered exactly in
+\cref{sec:limits}. With this sign a positive $\Chs$ speeds up a sphere less conducting than the medium and slows a
+sphere more conducting than it. The third term is the frictional slip, the velocity jump that a
 gas of finite mean free path sustains under shear. It is written here as $C_m\ell$ times the tangential rate of strain,
 which in dimensionless form equals $\nv\cdot\bm{\Pi}\cdot\sv$ because the pressure exerts no tangential traction; the
 coefficient $\Cms$ of \cref{eq:slipcoeffs} is then exact. If the slip were instead taken proportional to the tangential

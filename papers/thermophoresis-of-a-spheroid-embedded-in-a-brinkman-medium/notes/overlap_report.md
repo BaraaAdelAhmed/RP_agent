@@ -1,6 +1,6 @@
 # Self-overlap report — thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium
 
-Manuscript: 7432 words (prose only; equations, citations and labels removed). Verbatim runs of 12+ words are listed.
+Manuscript: 7656 words (prose only; equations, citations and labels removed). Verbatim runs of 12+ words are listed.
 
 | Source | Shared 8-word sequences (% of manuscript) | Verbatim runs ≥ min | Words in those runs |
 |---|---|---|---|

@@ -18,18 +18,18 @@
   "recorded_at": 1796646632.579541
  },
  "ChSlopeHigh": {
-  "value": 0.7686301371170147,
+  "value": -0.7686301371170147,
   "fmt": "{:.2f}",
-  "text": "0.77",
+  "text": "\\ensuremath{-0.77}",
   "desc": "dU*/dCh*, chi=1.6, alpha=0, k*=10.0 (Fig. 9)",
   "unit": "",
   "source": "code/quoted.py",
   "recorded_at": 1796646632.5470812
  },
  "ChSlopeLow": {
-  "value": -0.9100667453522409,
+  "value": 0.9100667453522409,
   "fmt": "{:.2f}",
-  "text": "\\ensuremath{-0.91}",
+  "text": "0.91",
   "desc": "dU*/dCh*, chi=1.6, alpha=0, k*=0.1 (Fig. 9)",
   "unit": "",
   "source": "code/quoted.py",

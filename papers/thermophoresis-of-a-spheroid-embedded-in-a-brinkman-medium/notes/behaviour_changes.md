@@ -13,3 +13,4 @@ Source: `rp.py curves` on figures/data, plus the closed forms. Nothing was rerun
 | fig04, all χ | separation onset | curves separate for α ≳ 0.3; 3.6 % / 6.9 % at α = 1 | saved data | screening length comparable with the particle | results |
 | fig06 | plateaus in k* | k* → 0 and k* → ∞, transition at k* ~ 1 | figure review | short-circuit of the tangential gradient; temperature jump sets the plateau | results |
 | fig09 | linear in C_h* | exact (ChNonlin 3e-16) | numbers.json | linearity of the problem | results |
+| fig09b (new sign), k* = 10 | sign change of U* | Ch* = 0.236 (α = 0) to 0.238 (α = 30); sphere exactly (1+k*Ct*)/(k*−1−k*Ct*) = 0.25 | saved data (exact linear transform) + sympy | thermal stress slip opposes creep when the gas-side normal gradient changes sign (k* > 1) | results (Ch paragraph), abstract KR4, conclusion |

@@ -249,6 +249,7 @@ def functions():
 
 
 def velocity(eps, alpha, kk=0.0, ct=0.0, cm=0.0, ch=0.0, order=2):
+    ch = -ch  # Ch* in the convention of Chang & Keh / Faltas & Ragab (2019): the internal equations use -Ch*
     f = functions()
     return sum(f[j](alpha, kk, ct, cm, ch) * eps ** j for j in range(order + 1))
 

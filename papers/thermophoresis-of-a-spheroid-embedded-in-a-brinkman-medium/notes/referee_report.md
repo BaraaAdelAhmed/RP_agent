@@ -20,3 +20,18 @@ and `results/`, or use closed forms (`notes/checks/draft2_checks.py` → `draft2
 
 ## Convergence / error budget
 Collocation: N = 40, N_c = 3N. The relative change from N = 40 to 48 is ≤ 5.2e-6 (tables/convergence.tex, worst case). The perturbation error is c3|ε|³ with c3 = 1.6e-3 near the sphere. The expansion is within 1% of the collocation for 0.8 ≤ χ ≤ 1.25 at α ≤ 2. The plotted quantities therefore carry a numerical error < 1e-5, well below the line width.
+
+## Addendum: after reading Faltas & Ragab (2019), supplied by the author
+- **Item 4 (C_h sign): RESOLVED.**
+  - Their slip condition (eq. 21) has −C_m C_h ∂_r(r⁻¹∂_θT), opposite to our first-draft sign.
+  - The paper now uses their convention: −Ch* in eq:slip, with Ch* = C_mC_hℓ/(C_s b).
+  - The code entry points (solver.solve, perturbation.velocity) flip the sign, so a future build reproduces the new convention.
+  - The saved Fig. 9 data were converted exactly as U_new(c) = 2U(0) − U_old(c), since U* is linear in Ch* to 3e-16. The slopes ChSlopeLow/High were negated.
+  - The validation case (Fig. 2) is labelled Ch* = −0.1 (test value), and the code was changed to match.
+  - Physical check: in the new sign a conducting particle reverses at Ch* ≈ 0.24 (thermal-stress-slip negative thermophoresis).
+- **Item 5 (drag): RESOLVED.**
+  - Faltas & Ragab use the moving-body force formula (their eq. 31), and their drag (eq. 41) is the α²/9 value.
+  - There is no discrepancy with earlier sphere results. The appendix statement is no longer a "finding"; it credits them.
+- **New validation.** eq:U0 equals their eq. (36) identically (sympy difference = 0; notes/checks/faltas2019_compare.py). This is the published-data comparison for χ = 1.
+- **Novelty adjustment.** The force formula, free drag and Darcy scalings are prior work (their eqs. 31, 37, 41) and are now credited. Strongest points 4 and 5 were replaced (see strongest_points.md).
+- Verdict unchanged: **minor revision**.
