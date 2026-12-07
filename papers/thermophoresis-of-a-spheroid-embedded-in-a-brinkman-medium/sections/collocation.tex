@@ -34,8 +34,8 @@ and large $\nu$.
 The thermal conditions \cref{eq:thermalbc} and the flow conditions \cref{eq:flowbc} are imposed at $N_c=3N$ points
 $\theta_i=(i-\tfrac12)\pi/(2N_c)$, $i=1,\dots,N_c$, on the exact surface $r=r_0(\zeta)$ of \cref{eq:surface}, using the
 exact normal and tangent; reflection symmetry makes the points of the lower half redundant. The resulting
-overdetermined linear systems, of size $2N_c\times2N$ for the temperature and for the flow, are solved in the
-least-squares sense after scaling each column to unit norm. Because the problem is linear in $U$ and in the thermal
+overdetermined linear systems, of size $2N_c\times2N$ for the temperature and for the flow, are solved by least
+squares, with every column first normalised to unit length to improve the conditioning. Because the problem is linear in $U$ and in the thermal
 forcing, the flow system is solved for two right-hand sides: the translation with $U=1$ and no slip forcing, and the
 slip forcing with $U=0$. Their forces $F_U=-R$ and $F_T$ from \cref{eq:force} then give $U=-F_T/F_U$ through
 \cref{eq:forcefree}. The procedure is summarised in \cref{alg:colloc}. Its cost is dominated by the two dense

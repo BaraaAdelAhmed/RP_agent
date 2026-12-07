@@ -192,6 +192,8 @@ def fig10():
         for key in ("creep only", "k=10"):
             ax.plot(dm["alpha"], dm[f"u{1 if panel == 'a' else 2} {key}"], "o", ms=3.5, mfc="none",
                     mec=KSET_STYLE[key][0], mew=0.8)
+        if panel == "a":  # asymptotes of the closed form (eq:U1hook), creep only
+            xs = x[x <= 1.2]; ax.plot(xs, -4 * xs**2 / 15, ":", color="0.35", lw=1.1, label=r"$-4\alpha^2/15$")
         ax.set_xscale("log"); ax.set_xlim(x[0], x[-1]); ax.axhline(0, color="0.7", lw=0.5, zorder=0)
         ax.set_xlabel(r"$\alpha$"); ax.set_ylabel(lab)
         panel_label(ax, f"({panel})")

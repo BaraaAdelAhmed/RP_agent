@@ -1,0 +1,51 @@
+\section{Introduction}
+\label{sec:intro}
+% Guide points only: the authors write this section.
+
+\subsection{Thermophoresis of aerosols in fibrous media}
+\begin{itemize}
+  \item Thermophoresis: migration of particles from hot to cold gas, driven by thermal creep at the particle surface
+  in the slip-flow regime (Brock\cite{brock1962theory}); role in filtration, thermophoretic precipitators, soot
+  deposition, and particle sampling. \TODO{citation needed: review of aerosol thermophoresis and applications.}
+  \item Fibrous filters and porous media as Brinkman media (Brinkman\cite{brinkman1949calculation}): high porosity,
+  screening length $\sqrt{\mut K/\mu}$ comparable with micrometre particles. \TODO{citation needed: Brinkman model
+  for fibrous filters, validity at high porosity.}
+  \item Real aerosol particles (soot aggregates, fibres, crystals, droplets deformed by flow) are non-spherical;
+  the spheroid is the simplest shape with an aspect ratio. \TODO{citation needed: non-spherical aerosol particles.}
+\end{itemize}
+
+\subsection{Related work and gap}
+\begin{itemize}
+  \item Thermophoresis of spheres in Brinkman media: Faltas and Ragab\cite{faltas2019thermophoretic,faltas2021thermophoresis};
+  later extensions\cite{faltas2023thermophoresis,faltas2023thermophoresisa,ayman2024influence,faltas2026thermophoresis};
+  Nishad and Madasu\cite{nishad2025motion}. All spherical. \TODO{state which drag (moving or fixed sphere) these
+  works use; see \cref{app:geometry}.}
+  \item Thermophoresis of non-spherical particles in a clear gas: Williams\cite{williams1986thermophoretic};
+  Keh and Ou\cite{keh2004thermophoresis} (exact spheroidal coordinates); Mohan and Brenner\cite{mohan2006thermophoretic};
+  Senchenko and Keh\cite{senchenko2007thermophoresis}; thermal stress slip: Li and Keh\cite{li2017thermophoresis}.
+  \item Slightly deformed bodies in Brinkman media (method): Madasu et al.\cite{madasu2021slow}; Madasu and
+  Sarkar\cite{madasu2023torque}.
+  \item Shape invariance of phoresis in an unbounded fluid: Morrison\cite{morrison1970electrophoresis}
+  (electrophoresis, thin double layers); its loss under screening, electrophoretic analogue: Ganguly and
+  Gupta\cite{ganguly2026shape}. Added mass and potential-flow dipoles: Batchelor\cite{batchelor2000introduction}.
+  \item Brinkman drag of a fixed sphere: Neale et al.\cite{neale1973creeping}; difference from a freely moving
+  particle (\cref{app:geometry}).
+  \item Gap: no analysis of a non-spherical particle in a Brinkman medium under thermophoresis; unknown whether the
+  clear-gas shape invariance survives screening.
+\end{itemize}
+
+\subsection{Contributions and organisation}
+\begin{itemize}
+  \item First solution for thermophoresis of a spheroid in a Brinkman medium with temperature jump, thermal creep,
+  frictional slip and thermal stress slip: second-order closed-form perturbation and boundary collocation
+  (\cref{sec:perturbation,sec:collocation}).
+  \item Brinkman screening breaks the clear-gas shape invariance; exact added-mass law \cref{eq:addedmass} and
+  closed-form first-order coefficient \cref{eq:U1hook} (\cref{sec:limits}).
+  \item Force formula for a body of any shape in a Brinkman medium and the free-particle drag \cref{eq:app-drag}
+  (\cref{app:geometry}); Darcy-limit exponent changed by frictional slip, \cref{eq:Darcy}.
+  \item Benchmark values of the shape coefficients (\cref{tab:coefficients}).
+  \item Parametric study of conductivity and slip, regime map of the shape effect and accuracy of the expansion,
+  dimensional estimates for filters (\cref{sec:results}).
+  \item Organisation: \cref{sec:formulation} formulation; \cref{sec:perturbation} perturbation;
+  \cref{sec:collocation} collocation; \cref{sec:results} results; \cref{sec:conclusion} conclusions.
+\end{itemize}

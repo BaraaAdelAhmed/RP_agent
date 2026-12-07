@@ -1,0 +1,285 @@
+=================== main.tex
+diff --git a/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/versions/v1/main.tex b/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/main.tex
+index 79c963b..234cf33 100644
+--- a/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/versions/v1/main.tex
++++ b/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/main.tex
+@@ -59,5 +59,6 @@
+% ---------------------------------------------------------------------------------------------
+% Candidate titles (notes/title_options.md):
+% 1. Thermophoresis of a slightly deformed aerosol spheroid embedded in a Brinkman medium   [-[CHOSEN]-]{+[1st draft]+}
+{+% 0. Brinkman screening breaks the shape invariance of the thermophoresis of aerosol spheroids   [CHOSEN, 2nd draft]+}
+% 2. Second-order perturbation and boundary-collocation analysis of spheroid thermophoresis in a
+%    Darcy--Brinkman medium
+@@ -66,5 +67,7 @@
+% 5. Shape matters in porous media: thermophoresis of an aerosol spheroid embedded in a Brinkman medium
+% ---------------------------------------------------------------------------------------------
+[-\title{Thermophoresis-]{+% 2nd draft: previous title "Thermophoresis+} of a slightly deformed aerosol spheroid embedded in a Brinkman [-medium}-]{+medium";+}
+{+% new title states strongest point 1 (screening breaks shape invariance) with the system (aerosol spheroids).+}
+{+\title{Brinkman screening breaks the shape invariance of the thermophoresis of aerosol spheroids}+}
+
+\author[1]{A. S. Aamer}
+
+=================== references.bib
+diff --git a/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/versions/v1/references.bib b/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/references.bib
+index a26f4c9..d33410c 100644
+--- a/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/versions/v1/references.bib
++++ b/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/references.bib
+@@ -282,2 +282,62 @@
+  pages = {1865--1874}
+}
+
+{+@article{durlofsky1987analysis,+}
+{+  title = {Analysis of the Brinkman equation as a model for flow in porous media},+}
+{+  volume = {30},+}
+{+  ISSN = {0031-9171},+}
+{+  url = {http://dx.doi.org/10.1063/1.866465},+}
+{+  DOI = {10.1063/1.866465},+}
+{+  number = {11},+}
+{+  journal = {The Physics of Fluids},+}
+{+  publisher = {AIP Publishing},+}
+{+  author = {Durlofsky, L. and Brady, J. F.},+}
+{+  year = {1987},+}
+{+  month = Nov,+}
+{+  pages = {3329--3341}+}
+{+}+}
+
+{+@article{howells1974drag,+}
+{+  title = {Drag due to the motion of a Newtonian fluid through a sparse random array of small fixed rigid objects},+}
+{+  volume = {64},+}
+{+  ISSN = {1469-7645},+}
+{+  url = {http://dx.doi.org/10.1017/s0022112074002503},+}
+{+  DOI = {10.1017/s0022112074002503},+}
+{+  number = {3},+}
+{+  journal = {Journal of Fluid Mechanics},+}
+{+  publisher = {Cambridge University Press (CUP)},+}
+{+  author = {Howells, I. D.},+}
+{+  year = {1974},+}
+{+  month = July,+}
+{+  pages = {449--476}+}
+{+}+}
+
+{+@article{talbot1980thermophoresis,+}
+{+  title = {Thermophoresis of particles in a heated boundary layer},+}
+{+  volume = {101},+}
+{+  ISSN = {1469-7645},+}
+{+  url = {http://dx.doi.org/10.1017/S0022112080001905},+}
+{+  DOI = {10.1017/s0022112080001905},+}
+{+  number = {4},+}
+{+  journal = {Journal of Fluid Mechanics},+}
+{+  publisher = {Cambridge University Press (CUP)},+}
+{+  author = {Talbot, L. and Cheng, R. K. and Schefer, R. W. and Willis, D. R.},+}
+{+  year = {1980},+}
+{+  month = Dec,+}
+{+  pages = {737--758}+}
+{+}+}
+
+{+@article{spielman1968model,+}
+{+  title = {Model for predicting pressure drop and filtration efficiency in fibrous media},+}
+{+  volume = {2},+}
+{+  ISSN = {1520-5851},+}
+{+  url = {http://dx.doi.org/10.1021/es60016a003},+}
+{+  DOI = {10.1021/es60016a003},+}
+{+  number = {4},+}
+{+  journal = {Environmental Science \& Technology},+}
+{+  publisher = {American Chemical Society (ACS)},+}
+{+  author = {Spielman, Lloyd and Goren, S. L.},+}
+{+  year = {1968},+}
+{+  month = Apr,+}
+{+  pages = {279--287}+}
+{+}+}
+
+=================== sections/abstract.tex
+diff --git a/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/versions/v1/sections/abstract.tex b/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/sections/abstract.tex
+index b483ec2..2b051b0 100644
+--- a/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/versions/v1/sections/abstract.tex
++++ b/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/sections/abstract.tex
+@@ -11,14 +11,18 @@
+  aspect ratios $0.6$ to $1.6$ (errors of order $|\varepsilon|^3$).
+  \item Key result 1: the shape invariance is broken by the Brinkman screening; exact law $\Us=1-\alpha^2M/R$ in terms of
+  the added mass $M$ and the Brinkman resistance [-$R$; first-order coefficient-]
+[-  $\Us_1=-36\alpha^2(2\alpha+3)/[5(\alpha^2+9\alpha+9)^2]$.-]{+$R$, for any shape.+}
+  \item Key result 2: {+closed-form shape coefficients, e.g.\ $\Us_1=-36\alpha^2(2\alpha+3)/[5(\alpha^2+9\alpha+9)^2]$+}
+{+  (minimum $-0.419$ at $\alpha=9.24$), second-order error proven $O(|\varepsilon|^3)$, benchmark table.+}
+{+  \item Key result 3:+} prolate particles move faster than oblate ones; {+in filters ($\alpha\le1$) the coupling changes+}
+{+  the velocity by+} at [-$\alpha=30$-]{+most about $7\%$ at $\chi=1.6$, while in matrices finer than the particle ($\alpha=30$)+} the ratios
+  to the sphere are \valRatioSameBPtSix{} and \valRatioSameBOnePtSix{} (\valRatioEqVolPtSix{} and
+  \valRatioEqVolOnePtSix{} at equal [-volume);-]{+volume, mostly a shape effect);+} conducting particles are the most [-shape-selective.-]{+shape-selective+}
+{+  in relative terms.+}
+  \item Key result [-3:-]{+4: force $F=\alpha^2(UV_p+4\pi D)$ for any shape and+} the free-particle Brinkman drag $6\pi(1+\alpha+\alpha^2/9)$, smaller than the fixed-sphere value
+  of Neale et al.\ by the Darcy force on the particle volume.
+  \item Key result [-4:-]{+5:+} with frictional slip the Darcy-limit decay changes from $\alpha^{-1}$ to $\alpha^{-2}$.
+  \item Implication:[-expected-] shape-selective thermophoretic collection {+is expected mainly for conducting particles+} in [-filters-]{+filters,+}
+  and [-precipitators;-]{+for all particles in fine fibrous or gel-like matrices;+} the second-order formula is accurate to $1\%$ [-wherever the computed shape effect is below about $20\%$; benchmark values tabulated.-]{+for+}
+{+  $0.8\le\chi\le1.25$ at $\alpha\le2$.+}
+\end{itemize}
+% Draft:
+@@ -29,7 +33,7 @@
+% of its shape; we show that the Brinkman screening breaks this invariance and that the velocity obeys the exact law
+% U* = 1 - alpha^2 M/R, where M is the added mass of the particle and R its Brinkman resistance. Prolate particles
+% move faster than oblate [-ones, by up to-]{+ones. The coupling is a few per cent in aerosol filters but reaches+} a factor of three
+{+%+} in [-dense media,-]{+matrices finer than the particle,+} and conducting particles are the most[-%-] shape-selective. The results identify conditions under which filters and thermophoretic precipitators separate
+% aerosol particles by shape.
+\end{abstract}
+\par\medskip\noindent Keywords: [-thermophoresis; aerosol; spheroid; Brinkman medium;-]{+aerosol particles;+} porous media; {+thermophoresis;+} slip flow; [-shape effect-]{+Brinkman equation; spheroidal particles; added mass+}
+
+=================== sections/collocation.tex
+diff --git a/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/versions/v1/sections/collocation.tex b/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/sections/collocation.tex
+index 3f1be28..1a548af 100644
+--- a/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/versions/v1/sections/collocation.tex
++++ b/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/sections/collocation.tex
+@@ -35,6 +35,6 @@ The thermal conditions \cref{eq:thermalbc} and the flow conditions \cref{eq:flow
+$\theta_i=(i-\tfrac12)\pi/(2N_c)$, $i=1,\dots,N_c$, on the exact surface $r=r_0(\zeta)$ of \cref{eq:surface}, using the
+exact normal and tangent; reflection symmetry makes the points of the lower half redundant. The resulting
+overdetermined linear systems, of size $2N_c\times2N$ for the temperature and for the flow, are solved [-in the-]
+[-least-squares sense after scaling each-]{+by least+}
+{+squares, with every+} column {+first normalised+} to unit [-norm.-]{+length to improve the conditioning.+} Because the problem is linear in $U$ and in the thermal
+forcing, the flow system is solved for two right-hand sides: the translation with $U=1$ and no slip forcing, and the
+slip forcing with $U=0$. Their forces $F_U=-R$ and $F_T$ from \cref{eq:force} then give $U=-F_T/F_U$ through
+
+=================== sections/conclusion.tex
+diff --git a/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/versions/v1/sections/conclusion.tex b/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/sections/conclusion.tex
+index aff2099..6f59d25 100644
+--- a/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/versions/v1/sections/conclusion.tex
++++ b/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/sections/conclusion.tex
+@@ -7,12 +7,17 @@
+  the two agree with errors of order $|\varepsilon|^3$.
+  \item Main finding: the shape invariance of an insulating particle driven by creep is lost in a porous medium;
+  {+exact law+} $\Us=1-\alpha^2M/R$ (added mass over Brinkman [-resistance); prolate particles faster,-]{+resistance) for any shape.+}
+{+  \item Closed-form coefficients: $\Us_1=-36\alpha^2(2\alpha+3)/[5(\alpha^2+9\alpha+9)^2]$, minimum $-0.419$ at+}
+{+  $\alpha=9.24$; second-order error $c_3|\varepsilon|^3$, $c_3=1.6\times10^{-3}$; benchmark table.+}
+{+  \item Magnitude: at most about $7\%$ in aerosol filters ($\alpha\le1$, $\chi=1.6$);+} ratios to the sphere
+  \valRatioSameBPtSix{} and \valRatioSameBOnePtSix{} at [-$\alpha=30$,-]{+$\alpha=30$ in matrices finer than the particle,+} mostly a
+  shape and not a size effect.
+  \item Conducting particles: shape effect present in a clear gas and amplified by the medium (prolate/oblate ratio
+  from \valDefSpreadZero{} at $\alpha=0$ to \valDefSpreadThirty{} at $\alpha=30$); most shape-selective at large [-$\ks$.-]{+$\ks$ in relative terms; in filters the matrix adds less than $10\%$.+}
+  \item Darcy limit: velocity decays as $\alpha^{-1}$ without and $\alpha^{-2}$ with frictional slip.
+  \item [-Free-particle-]{+Force $\alpha^2(UV_p+4\pi D)$ on any shape; free-particle+} Brinkman drag $6\pi(1+\alpha+\alpha^2/9)$ versus the fixed-sphere value; consequence for earlier
+  sphere results \TODO{after the comparison of \cref{sec:params}}.
+  \item Limitations: [-continuum medium (fibre spacing larger than-]{+Brinkman equation as+} the [-particle),-]{+mean-field model of a sparse fibre matrix (solid fraction below+}
+{+  $0.05$; realistic filters $\alpha\lesssim1$),+} local thermal equilibrium, axial
+  translation only, slip-flow regime, collocation range.
+  \item Future work: inclined spheroids (rotation and lateral drift), larger aspect ratios (spheroidal or
+
+=================== sections/introduction.tex
+diff --git a/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/versions/v1/sections/introduction.tex b/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/sections/introduction.tex
+index 56efd56..f781da8 100644
+--- a/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/versions/v1/sections/introduction.tex
++++ b/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/sections/introduction.tex
+@@ -7,8 +7,11 @@
+  \item Thermophoresis: migration of particles from hot to cold gas, driven by thermal creep at the particle surface
+  in the slip-flow regime (Brock\cite{brock1962theory}); role in filtration, thermophoretic precipitators, soot
+  deposition, and particle [-sampling. \TODO{citation needed: review of aerosol thermophoresis-]{+sampling; the classical experiments+} and [-applications.}-]{+the slip-flow formula in a boundary layer are+}
+{+  due to Talbot et al.\cite{talbot1980thermophoresis}.+}
+  \item Fibrous filters and porous media as Brinkman media (Brinkman\cite{brinkman1949calculation}): high porosity,
+  screening length $\sqrt{\mut K/\mu}$ comparable with micrometre [-particles. \TODO{citation needed:-]{+particles; Spielman and+}
+{+  Goren\cite{spielman1968model} used the+} Brinkman [-model-]{+equation+} for fibrous filters, [-validity at high porosity.}-]{+and it is the mean-field model of a+}
+{+  sparse random array (Howells\cite{howells1974drag}), accurate for solid fractions below $0.05$ (Durlofsky and+}
+{+  Brady\cite{durlofsky1987analysis}).+}
+  \item Real aerosol particles (soot aggregates, fibres, crystals, droplets deformed by flow) are non-spherical;
+  the spheroid is the simplest shape with an aspect ratio. \TODO{citation needed: non-spherical aerosol particles.}
+@@ -44,5 +47,8 @@
+  \item Force formula for a body of any shape in a Brinkman medium and the free-particle drag \cref{eq:app-drag}
+  (\cref{app:geometry}); Darcy-limit exponent changed by frictional slip, \cref{eq:Darcy}.
+  \item Benchmark values of the shape coefficients [-(\cref{tab:coefficients}).-]{+(\cref{tab:coefficients}); second-order error proven+}
+{+  $O(|\varepsilon|^3)$ (\cref{fig:validation}).+}
+{+  \item Magnitude in realistic filters ($\alpha\lesssim1$: a few per cent) versus fine matrices ($\alpha\sim30$: a+}
+{+  factor of three between prolate and oblate), mostly a shape and not a size effect (\cref{sec:coupling}).+}
+  \item Parametric study of conductivity and slip, regime map of the shape effect and accuracy of the expansion,
+  dimensional estimates for filters (\cref{sec:results}).
+
+=================== sections/problem_formulation.tex
+diff --git a/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/versions/v1/sections/problem_formulation.tex b/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/sections/problem_formulation.tex
+index 359f358..314da61 100644
+--- a/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/versions/v1/sections/problem_formulation.tex
++++ b/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/sections/problem_formulation.tex
+@@ -46,7 +46,9 @@ neglected, and the fields are quasi-steady. Second, the Knudsen number $\mathrm{
+path of the gas molecules, is at most about $0.1$. This is the slip-flow regime, in which the continuum equations hold
+in the gas and the kinetic effects of the Knudsen layer at the surface appear only as the temperature jump, thermal
+creep and velocity slip of the boundary conditions\cite{brock1962theory}. Third, the[-spacing of the-] fibres [-exceeds-]
+[-$2b\max(1,1+\varepsilon)$, so that-]{+are fixed, sparse and thin compared with+} the [-particle moves through-]{+particle, with solid fraction below about $0.05$.+}
+{+The Brinkman equation then describes+} the [-open pores without touching-]{+flow around+} the [-fibres, and-]{+particle averaged over+} the [-medium acts-]{+random positions of the fibres:+}
+{+Howells\cite{howells1974drag} derived it+} as[-a continuum on-] the [-scale of-]{+leading approximation for a sparse random array, and Durlofsky and+}
+{+Brady\cite{durlofsky1987analysis} showed by simulation that it holds for solid fractions below about $0.05$. The+}
+{+particle is assumed not to touch a fibre during+} the [-particle.-]{+motion considered.+} Fourth, the gradient is parallel to the axis of a spheroid
+that is symmetric under reflection in its equatorial plane. The problem is then axisymmetric about $\ez$, and no
+torque or lateral force can arise, so that the particle translates along $\ez$ with velocity $U\ez$ and does not
+
+=================== sections/results.tex
+diff --git a/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/versions/v1/sections/results.tex b/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/sections/results.tex
+index 919101b..107551e 100644
+--- a/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/versions/v1/sections/results.tex
++++ b/home/user/rp_agent/papers/thermophoresis-of-a-spheroid-embedded-in-a-brinkman-medium/sections/results.tex
+@@ -16,5 +16,9 @@ thermophoresis are $C_s\approx1.17$, $C_t\approx2.18$ and $C_m\approx1.14$. Part
+($\mathrm{Kn}\le0.1$) therefore have $\Cts\le0.22$ and $\Cms\le0.11$ by \cref{eq:slipcoeffs}, and the ranges in the
+table extend to $0.5$ only to display trends. A particle with $b=1\,\mu$m in a filter with $\sqrt{K}$ between $1$ and
+$10\,\mu$m has $\alpha$ between $0.1$ and [-$1$, while dense media or larger particles reach-]{+$1$. This is the realistic range for aerosol filters, since in a sparse+}
+{+fibre array the screening length is comparable with the spacing of the fibres, which must exceed the particle size+}
+{+for the particle to pass. Values of+} $\alpha$ of order [-$10$.-]{+$10$ require a matrix finer than the particle, such as a+}
+{+nanofibre or aerogel network. There the Brinkman equation gives only the mean resistance, and the results for+}
+{+$\alpha\gtrsim3$ show the asymptotic trend rather than the motion in a particular filter.+} The
+default values $\ks=10$, $\Cts=0.1$, $\Cms=0.05$ and $\Chs=0$ describe a particle about ten times more conducting than
+the medium, such as a carbonaceous particle in a polymer-fibre filter. The default $\Chs=0$ is chosen because the sign
+@@ -51,8 +55,10 @@ $\chi=0.8$, $\valPertErrChiOnePtTwoFive\%$ at $\chi=1.25$, $\valPertErrChiPtSix\
+$\valPertErrChiOnePtSix\%$ at $\chi=1.6$, whereas at $\alpha=10$ the expansion departs from the collocation beyond
+$\chi\approx1.3$ (\cref{fig:validation}(a)). The error of the first-order result decreases as $|\varepsilon|^2$ and
+that of the second-order result as $|\varepsilon|^3$ (\cref{fig:validation}(b)). The [-slopes-]{+slope+} fitted [-for oblate particles-]
+[-over $0.01\le|\varepsilon|\le0.05$ are $\valSlopeOneOblate$ and $\valSlopeTwoOblate$,-]{+to+} the [-excess-]{+first-order error+} over [-$3$ coming from-]{+$0.01\le|\varepsilon|\le0.05$ is $\valSlopeOneOblate$. The+}
+{+second-order error follows $c_3|\varepsilon|^3\pm c_4\varepsilon^4$ on both branches to within $1\%$. The fit gives+}
+the {+same $c_3=1.635\times10^{-3}$ for oblate and prolate particles, and+} fourth-order [-term,-]{+coefficients of opposite sign,+}
+{+$c_4=0.021$ and $-0.024$, as a third-order term that changes sign with $\varepsilon$ requires. The large ratio+}
+{+$c_4/c_3$ raises the apparent oblate slope to $\valSlopeTwoOblate$,+} and the {+opposite sign produces the+} dip of the
+prolate[-second-order-] error near [-$|\varepsilon|=0.07$ marks a change of sign-]
+[-of-]{+$|\varepsilon|=0.07$, where+} that [-error.-]{+error changes sign.+} Both solutions are therefore correct through second order, and the expansion describes nearly
+spherical particles quantitatively, $0.8\lesssim\chi\lesssim1.25$, at moderate permeability parameters. The benchmark
+values of \cref{tab:coefficients}, computed from the perturbation equations, agree to the eight digits shown with
+@@ -107,5 +113,8 @@ $\valUHookOnePtSixTwo$, against $\valUHookOneTwo$ for the sphere and $\valUHookP
+The dependence on the permeability is shown in \cref{fig:alpha}. All aspect ratios share the velocity $\Us=1$ as
+$\alpha\to0$, the prolate particle having $\Us=\valUHookPtSixSmall$ at $\alpha=0.01$, and the curves separate once
+$\alpha$ exceeds about $0.3$. {+In the range of aerosol filters the separation stays moderate: relative to the sphere,+}
+{+the prolate and oblate particles move at $1.036$ and $0.931$ at $\alpha=1$, and at $1.144$ and $0.808$ at $\alpha=3$.+}
+{+Consistently, the closed forms of \cref{sec:pert-flow} give $\Us_1/\Us_0=-0.105$ at $\alpha=1$ and $-0.36$ at+}
+{+$\alpha=3$.+} At $\alpha=30$ the prolate particle moves at $\valUHookPtSixThirty$, the sphere at
+$\valUHookOneThirty$ and the oblate particle at $\valUHookOnePtSixThirty$, which are ratios to the sphere of
+$\valRatioSameBPtSix$ and $\valRatioSameBOnePtSix$ (\cref{fig:alpha}(b)). Part of this difference is a size effect,
+@@ -131,5 +140,8 @@ velocity falls from $\valUDefPtSixZero$ at $\chi=0.6$ to $\valUDefOneZero$ for t
+$\chi=1.6$, because a conducting particle short-circuits the tangential temperature gradient more effectively when its
+broad face is normal to the gradient. The permeability amplifies this ordering, the ratio of the prolate to the oblate
+velocity growing from $\valDefSpreadZero$ at $\alpha=0$ to $\valDefSpreadThirty$ at $\alpha=30$ (\cref{fig:chi}(b)).
+{+In realistic filters, $\alpha\le1$, the amplification is modest. The first-order shape coefficient of a particle with+}
+{+$\ks=10$ changes only from $-0.195$ in a clear gas to $-0.211$ at $\alpha=1$ (\cref{fig:coeffs}), so that the shape+}
+{+effect of a conducting particle there is mostly the clear-gas effect, increased by less than $10\%$ by the matrix.+} The
+velocity is smooth through $\chi=1$, as it must be for a one-parameter family of shapes.
+
+@@ -145,11 +157,17 @@ velocity is smooth through $\chi=1$, as it must be for a one-parameter family of
+The shape coefficients of \cref{eq:Useries} summarise the coupling (\cref{fig:coeffs}). For the insulating particle
+driven by creep alone, $\Us_1$ follows \cref{eq:U1hook}: it is zero at $\alpha=0$ and reaches its most negative value,
+[-$\valUoneMin$,-]{+$-0.4189$,+} at [-$\alpha\approx\valUoneMinAlpha$.-]{+$\alpha=9.239$, the positive root of $\alpha^3-6\alpha^2-27\alpha-27=0$. Below the minimum,+}
+{+$\Us_1\simeq-4\alpha^2/15$ grows with the Darcy force on the added mass (dotted line in \cref{fig:coeffs}(a)). Above+}
+{+it, $\Us_1\simeq-72/(5\alpha)$ decays with the velocity itself, which falls as $9/\alpha$. The minimum thus marks the+}
+{+crossover from the screening of a clear-gas flow to the Darcy regime, and the collocation places it at+}
+{+$\alpha\approx\valUoneMinAlpha$, within the spacing of its grid in $\alpha$. For conducting particles the minimum moves+}
+{+to smaller $\alpha$, to $\alpha\approx4.8$ at $\ks=1$ and $3.3$ at $\ks=10$, which suggests that the+}
+{+Darcy regime begins earlier when part of the driving is short-circuited by conduction.+} The coefficients obtained from central differences of the
+collocation and from the perturbation equations agree to $\valCoefDev$. For conducting particles $\Us_1$ is negative
+already at $\alpha=0$. Its magnitude is largest for $\ks$ near one, but relative to the sphere velocity $\Us_0$, which
+falls with $\ks$, it grows with $\ks$ and saturates for $\ks\gtrsim10$. For every conductivity $|\Us_1|$ increases
+with $\alpha$ up to $\alpha$ of order $5$ to $10$ and then decreases, because the velocity itself decays in the Darcy
+limit. The second-order coefficient $\Us_2$ is positive except in a narrow range[-near $\alpha=1$-] for nearly insulating particles,
+{+$\alpha<2.19$ without conduction and $0.36<\alpha<1.24$ at $\ks=0.1$,+} and it peaks where $|\Us_1|$ does. Since $\Us_1<0<\Us_2$, the first- and second-order terms add for
+$\varepsilon<0$ and partly cancel for $\varepsilon>0$, which is why prolate particles depart more from the sphere than
+oblate ones of the same $|\varepsilon|$ in \cref{fig:alpha}(b) and \cref{fig:chi}(b).
+@@ -160,5 +178,6 @@ oblate ones of the same $|\varepsilon|$ in \cref{fig:alpha}(b) and \cref{fig:chi
+  \caption{Shape coefficients (a) $\Us_1$ and (b) $\Us_2$ of \cref{eq:Useries} against $\alpha$, for the insulating
+  particle driven by creep alone and for four conductivity ratios with $\Cts=0.1$, $\Cms=0.05$, $\Chs=0$. Lines:
+  central differences of the collocation solution; circles: second-order perturbation [-solution.}-]{+solution; dotted in (a): the+}
+{+  small-$\alpha$ asymptote $-4\alpha^2/15$ of \cref{eq:U1hook} for the insulating particle.}+}
+  \label{fig:coeffs}
+\end{figure}
+@@ -193,5 +212,7 @@ close to the clear-gas value $2\Cts/[(1+2\Cms)(1+2\Cts)]=\valKinfClear$. The rat
+increases with $\ks$, from $\valKzeroRatioHalf$ at $\ks=0.01$ to $\valKinfRatioHalf$ at $\ks=1000$ for $\alpha=0.5$
+and from $\valKzeroRatioFive$ to $\valKinfRatioFive$ for $\alpha=5$. \finding{Highly conducting particles are thus the
+most [-shape-selective,-]{+shape-selective in relative terms,+} and the permeability multiplies their selectivity.} {+In absolute terms the+}
+{+first-order coefficient $\Us_1$ is largest near $\ks=1$ (\cref{fig:coeffs}(a)), because the velocity of a highly+}
+{+conducting particle is itself small.+} \TODO{supporting reference needed: shape
+dependence of the thermophoresis of conducting spheroids in a clear gas, for example Keh and Ou\cite{keh2004thermophoresis}, to be checked.}
+

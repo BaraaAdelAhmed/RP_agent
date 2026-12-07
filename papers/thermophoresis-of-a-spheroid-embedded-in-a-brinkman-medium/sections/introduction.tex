@@ -6,10 +6,13 @@
 \begin{itemize}
   \item Thermophoresis: migration of particles from hot to cold gas, driven by thermal creep at the particle surface
   in the slip-flow regime (Brock\cite{brock1962theory}); role in filtration, thermophoretic precipitators, soot
-  deposition, and particle sampling. \TODO{citation needed: review of aerosol thermophoresis and applications.}
+  deposition, and particle sampling; the classical experiments and the slip-flow formula in a boundary layer are
+  due to Talbot et al.\cite{talbot1980thermophoresis}.
   \item Fibrous filters and porous media as Brinkman media (Brinkman\cite{brinkman1949calculation}): high porosity,
-  screening length $\sqrt{\mut K/\mu}$ comparable with micrometre particles. \TODO{citation needed: Brinkman model
-  for fibrous filters, validity at high porosity.}
+  screening length $\sqrt{\mut K/\mu}$ comparable with micrometre particles; Spielman and
+  Goren\cite{spielman1968model} used the Brinkman equation for fibrous filters, and it is the mean-field model of a
+  sparse random array (Howells\cite{howells1974drag}), accurate for solid fractions below $0.05$ (Durlofsky and
+  Brady\cite{durlofsky1987analysis}).
   \item Real aerosol particles (soot aggregates, fibres, crystals, droplets deformed by flow) are non-spherical;
   the spheroid is the simplest shape with an aspect ratio. \TODO{citation needed: non-spherical aerosol particles.}
 \end{itemize}
@@ -43,7 +46,10 @@
   closed-form first-order coefficient \cref{eq:U1hook} (\cref{sec:limits}).
   \item Force formula for a body of any shape in a Brinkman medium and the free-particle drag \cref{eq:app-drag}
   (\cref{app:geometry}); Darcy-limit exponent changed by frictional slip, \cref{eq:Darcy}.
-  \item Benchmark values of the shape coefficients (\cref{tab:coefficients}).
+  \item Benchmark values of the shape coefficients (\cref{tab:coefficients}); second-order error proven
+  $O(|\varepsilon|^3)$ (\cref{fig:validation}).
+  \item Magnitude in realistic filters ($\alpha\lesssim1$: a few per cent) versus fine matrices ($\alpha\sim30$: a
+  factor of three between prolate and oblate), mostly a shape and not a size effect (\cref{sec:coupling}).
   \item Parametric study of conductivity and slip, regime map of the shape effect and accuracy of the expansion,
   dimensional estimates for filters (\cref{sec:results}).
   \item Organisation: \cref{sec:formulation} formulation; \cref{sec:perturbation} perturbation;

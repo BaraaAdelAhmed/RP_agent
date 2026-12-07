@@ -15,7 +15,11 @@ and $300$\,K the mean free path is $\ell\approx0.068\,\mu$m, and the slip coeffi
 thermophoresis are $C_s\approx1.17$, $C_t\approx2.18$ and $C_m\approx1.14$. Particles with $b\ge0.7\,\mu$m
 ($\mathrm{Kn}\le0.1$) therefore have $\Cts\le0.22$ and $\Cms\le0.11$ by \cref{eq:slipcoeffs}, and the ranges in the
 table extend to $0.5$ only to display trends. A particle with $b=1\,\mu$m in a filter with $\sqrt{K}$ between $1$ and
-$10\,\mu$m has $\alpha$ between $0.1$ and $1$, while dense media or larger particles reach $\alpha$ of order $10$. The
+$10\,\mu$m has $\alpha$ between $0.1$ and $1$. This is the realistic range for aerosol filters, since in a sparse
+fibre array the screening length is comparable with the spacing of the fibres, which must exceed the particle size
+for the particle to pass. Values of $\alpha$ of order $10$ require a matrix finer than the particle, such as a
+nanofibre or aerogel network. There the Brinkman equation gives only the mean resistance, and the results for
+$\alpha\gtrsim3$ show the asymptotic trend rather than the motion in a particular filter. The
 default values $\ks=10$, $\Cts=0.1$, $\Cms=0.05$ and $\Chs=0$ describe a particle about ten times more conducting than
 the medium, such as a carbonaceous particle in a polymer-fibre filter. The default $\Chs=0$ is chosen because the sign
 convention of the thermal stress slip remains to be confirmed (\cref{sec:flow}), and its effect is shown separately.
@@ -50,10 +54,12 @@ term is active. At $\alpha=2$ the relative error of the second-order velocity is
 $\chi=0.8$, $\valPertErrChiOnePtTwoFive\%$ at $\chi=1.25$, $\valPertErrChiPtSix\%$ at $\chi=0.6$ and
 $\valPertErrChiOnePtSix\%$ at $\chi=1.6$, whereas at $\alpha=10$ the expansion departs from the collocation beyond
 $\chi\approx1.3$ (\cref{fig:validation}(a)). The error of the first-order result decreases as $|\varepsilon|^2$ and
-that of the second-order result as $|\varepsilon|^3$ (\cref{fig:validation}(b)). The slopes fitted for oblate particles
-over $0.01\le|\varepsilon|\le0.05$ are $\valSlopeOneOblate$ and $\valSlopeTwoOblate$, the excess over $3$ coming from
-the fourth-order term, and the dip of the prolate second-order error near $|\varepsilon|=0.07$ marks a change of sign
-of that error. Both solutions are therefore correct through second order, and the expansion describes nearly
+that of the second-order result as $|\varepsilon|^3$ (\cref{fig:validation}(b)). The slope fitted to the first-order error over $0.01\le|\varepsilon|\le0.05$ is $\valSlopeOneOblate$. The
+second-order error follows $c_3|\varepsilon|^3\pm c_4\varepsilon^4$ on both branches to within $1\%$. The fit gives
+the same $c_3=1.635\times10^{-3}$ for oblate and prolate particles, and fourth-order coefficients of opposite sign,
+$c_4=0.021$ and $-0.024$, as a third-order term that changes sign with $\varepsilon$ requires. The large ratio
+$c_4/c_3$ raises the apparent oblate slope to $\valSlopeTwoOblate$, and the opposite sign produces the dip of the
+prolate error near $|\varepsilon|=0.07$, where that error changes sign. Both solutions are therefore correct through second order, and the expansion describes nearly
 spherical particles quantitatively, $0.8\lesssim\chi\lesssim1.25$, at moderate permeability parameters. The benchmark
 values of \cref{tab:coefficients}, computed from the perturbation equations, agree to the eight digits shown with
 central differences of the collocation velocity in $\varepsilon$, and are given for future comparison.
@@ -106,7 +112,10 @@ $\valUHookOnePtSixTwo$, against $\valUHookOneTwo$ for the sphere and $\valUHookP
 
 The dependence on the permeability is shown in \cref{fig:alpha}. All aspect ratios share the velocity $\Us=1$ as
 $\alpha\to0$, the prolate particle having $\Us=\valUHookPtSixSmall$ at $\alpha=0.01$, and the curves separate once
-$\alpha$ exceeds about $0.3$. At $\alpha=30$ the prolate particle moves at $\valUHookPtSixThirty$, the sphere at
+$\alpha$ exceeds about $0.3$. In the range of aerosol filters the separation stays moderate: relative to the sphere,
+the prolate and oblate particles move at $1.036$ and $0.931$ at $\alpha=1$, and at $1.144$ and $0.808$ at $\alpha=3$.
+Consistently, the closed forms of \cref{sec:pert-flow} give $\Us_1/\Us_0=-0.105$ at $\alpha=1$ and $-0.36$ at
+$\alpha=3$. At $\alpha=30$ the prolate particle moves at $\valUHookPtSixThirty$, the sphere at
 $\valUHookOneThirty$ and the oblate particle at $\valUHookOnePtSixThirty$, which are ratios to the sphere of
 $\valRatioSameBPtSix$ and $\valRatioSameBOnePtSix$ (\cref{fig:alpha}(b)). Part of this difference is a size effect,
 because at fixed polar semi-axis the prolate particle has the smaller volume and a sphere of equal volume has a smaller
@@ -130,7 +139,10 @@ For the default, conducting particle the shape matters already in a clear gas (\
 velocity falls from $\valUDefPtSixZero$ at $\chi=0.6$ to $\valUDefOneZero$ for the sphere and $\valUDefOnePtSixZero$ at
 $\chi=1.6$, because a conducting particle short-circuits the tangential temperature gradient more effectively when its
 broad face is normal to the gradient. The permeability amplifies this ordering, the ratio of the prolate to the oblate
-velocity growing from $\valDefSpreadZero$ at $\alpha=0$ to $\valDefSpreadThirty$ at $\alpha=30$ (\cref{fig:chi}(b)). The
+velocity growing from $\valDefSpreadZero$ at $\alpha=0$ to $\valDefSpreadThirty$ at $\alpha=30$ (\cref{fig:chi}(b)).
+In realistic filters, $\alpha\le1$, the amplification is modest. The first-order shape coefficient of a particle with
+$\ks=10$ changes only from $-0.195$ in a clear gas to $-0.211$ at $\alpha=1$ (\cref{fig:coeffs}), so that the shape
+effect of a conducting particle there is mostly the clear-gas effect, increased by less than $10\%$ by the matrix. The
 velocity is smooth through $\chi=1$, as it must be for a one-parameter family of shapes.
 
 \begin{figure}[t]
@@ -144,13 +156,19 @@ velocity is smooth through $\chi=1$, as it must be for a one-parameter family of
 
 The shape coefficients of \cref{eq:Useries} summarise the coupling (\cref{fig:coeffs}). For the insulating particle
 driven by creep alone, $\Us_1$ follows \cref{eq:U1hook}: it is zero at $\alpha=0$ and reaches its most negative value,
-$\valUoneMin$, at $\alpha\approx\valUoneMinAlpha$. The coefficients obtained from central differences of the
+$-0.4189$, at $\alpha=9.239$, the positive root of $\alpha^3-6\alpha^2-27\alpha-27=0$. Below the minimum,
+$\Us_1\simeq-4\alpha^2/15$ grows with the Darcy force on the added mass (dotted line in \cref{fig:coeffs}(a)). Above
+it, $\Us_1\simeq-72/(5\alpha)$ decays with the velocity itself, which falls as $9/\alpha$. The minimum thus marks the
+crossover from the screening of a clear-gas flow to the Darcy regime, and the collocation places it at
+$\alpha\approx\valUoneMinAlpha$, within the spacing of its grid in $\alpha$. For conducting particles the minimum moves
+to smaller $\alpha$, to $\alpha\approx4.8$ at $\ks=1$ and $3.3$ at $\ks=10$, which suggests that the
+Darcy regime begins earlier when part of the driving is short-circuited by conduction. The coefficients obtained from central differences of the
 collocation and from the perturbation equations agree to $\valCoefDev$. For conducting particles $\Us_1$ is negative
 already at $\alpha=0$. Its magnitude is largest for $\ks$ near one, but relative to the sphere velocity $\Us_0$, which
 falls with $\ks$, it grows with $\ks$ and saturates for $\ks\gtrsim10$. For every conductivity $|\Us_1|$ increases
 with $\alpha$ up to $\alpha$ of order $5$ to $10$ and then decreases, because the velocity itself decays in the Darcy
-limit. The second-order coefficient $\Us_2$ is positive except in a narrow range near $\alpha=1$ for nearly insulating
-particles, and it peaks where $|\Us_1|$ does. Since $\Us_1<0<\Us_2$, the first- and second-order terms add for
+limit. The second-order coefficient $\Us_2$ is positive except in a narrow range for nearly insulating particles,
+$\alpha<2.19$ without conduction and $0.36<\alpha<1.24$ at $\ks=0.1$, and it peaks where $|\Us_1|$ does. Since $\Us_1<0<\Us_2$, the first- and second-order terms add for
 $\varepsilon<0$ and partly cancel for $\varepsilon>0$, which is why prolate particles depart more from the sphere than
 oblate ones of the same $|\varepsilon|$ in \cref{fig:alpha}(b) and \cref{fig:chi}(b).
 
@@ -159,7 +177,8 @@ oblate ones of the same $|\varepsilon|$ in \cref{fig:alpha}(b) and \cref{fig:chi
   \includegraphics[width=\linewidth]{figures/fig10.pdf}
   \caption{Shape coefficients (a) $\Us_1$ and (b) $\Us_2$ of \cref{eq:Useries} against $\alpha$, for the insulating
   particle driven by creep alone and for four conductivity ratios with $\Cts=0.1$, $\Cms=0.05$, $\Chs=0$. Lines:
-  central differences of the collocation solution; circles: second-order perturbation solution.}
+  central differences of the collocation solution; circles: second-order perturbation solution; dotted in (a): the
+  small-$\alpha$ asymptote $-4\alpha^2/15$ of \cref{eq:U1hook} for the insulating particle.}
   \label{fig:coeffs}
 \end{figure}
 
@@ -192,7 +211,9 @@ gradient on the gas side of a perfectly conducting particle: for the sphere at $
 close to the clear-gas value $2\Cts/[(1+2\Cms)(1+2\Cts)]=\valKinfClear$. The ratio of the prolate to the oblate velocity
 increases with $\ks$, from $\valKzeroRatioHalf$ at $\ks=0.01$ to $\valKinfRatioHalf$ at $\ks=1000$ for $\alpha=0.5$
 and from $\valKzeroRatioFive$ to $\valKinfRatioFive$ for $\alpha=5$. \finding{Highly conducting particles are thus the
-most shape-selective, and the permeability multiplies their selectivity.} \TODO{supporting reference needed: shape
+most shape-selective in relative terms, and the permeability multiplies their selectivity.} In absolute terms the
+first-order coefficient $\Us_1$ is largest near $\ks=1$ (\cref{fig:coeffs}(a)), because the velocity of a highly
+conducting particle is itself small. \TODO{supporting reference needed: shape
 dependence of the thermophoresis of conducting spheroids in a clear gas, for example Keh and Ou\cite{keh2004thermophoresis}, to be checked.}
 
 \begin{figure}[t]
