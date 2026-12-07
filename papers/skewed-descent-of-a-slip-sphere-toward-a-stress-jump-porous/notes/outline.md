@@ -213,3 +213,31 @@ eight figures, at least six required), trajectories (Fig. 9). Every result figur
   GCB 1967 tangential coefficients; f_n against the Faltas et al. 2021 tables (κ → ∞); reciprocity; positive
   dissipation; agreement between the two methods.
 - `pipeline.txt`: coefficient tables → figures; every quoted number through `record()` as a `\val…` macro.
+
+## Changes made during Stage 4 (to report to the author at hand-over)
+- Method II (Sec. 4) is the focus-centred representation: bipolar harmonics singular at the inner focus are finite
+  combinations of focus multipoles (Laguerre–Hankel identity, Eq. (laguerre), proved for m = 0 and verified for
+  m = 1), so the exterior series is placed at z_s = (h² − 1)^{1/2} with the exact Fourier-space reflection. No
+  three-term recurrences are needed. A separate stream-function bipolar solution checks the normal mode at a rigid wall.
+- The figures cover ε from 0.03 to 10 (not 10⁻³ to 10), and ε_c = 0.03 (not 10⁻³): the full solution is converged to
+  four significant figures down to ε = 0.03, and the Brinkman continuum itself requires ε ≫ η/α (0.1 at α = 10).
+  Sec. 4.3 (near-contact asymptotics) becomes the approved creative angles: the small-slip identity, the
+  dissipation budget and an effective-gap reading of the near-contact data, within the computed range.
+- θ is the angle between the driving force and the normal to the bed (θ = 0: normal approach); tan φ = (f_n/f_t) tan θ.
+- Table 2 (rigid limit): methods I and II and Brenner; the GCB 1967 column needs the published table (author).
+- Table 4 (drops near a wall): methods I and II with the first-reflection estimate; Shapira & Haber (1990) values
+  were not available.
+- Table 6 (sensitivity): elasticities over a decade from the computed parameter families (no extra solves).
+- Fig. 12 (map): T_c on a 6 × 6 (κ, α) grid shown as an annotated heat map.
+- Results (2026-12-07, after the full sweep):
+  - Fig. 10 and Fig. 12 show the delay caused by the bed, ΔT = T_c cos θ − (ε_0 − ε_c), instead of T_c, which is
+    dominated by the free fall from ε_0 = 10; Table 6 uses ΔT likewise. Fig. 10(b) uses κ/(1+κ) on the x axis.
+  - Fig. 8 gained panels (c–e): χ at ε = 0.05 on the (α, σ) plane for the bubble, the drop and the slip solid
+    (the planned regime map of the rolling direction).
+  - Fig. 9(a) shows the remaining lateral travel x_c − x (log axes), so that the bending near the bed is visible.
+  - New Sec. 5.4 with Fig. 13 (effective depth of the bed, creative angle 3) and Fig. 14 (dissipation budget and
+    small-slip identity, creative angles 1–2); new Sec. 5.5 (range of validity).
+  - New result not in the outline: the stress-jump problem is well posed only for σ > −1/η (pole of the toroidal
+    reflection factor); near the bound f_t is non-monotonic and the rotation reverses.
+  - The planned "permeability-controlled vs mobility-controlled" regimes of the map were not borne out; instead the
+    delay separates into a drop factor and a bed factor (within 6 %) and is linear in κ/(1+κ) (within 2 %).

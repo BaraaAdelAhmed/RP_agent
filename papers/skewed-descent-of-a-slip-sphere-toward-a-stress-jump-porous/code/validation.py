@@ -52,6 +52,21 @@ def jobs():
                 for N in Ns:
                     J.append(dict(table=5, method=meth, h=1 + eps, kappa=k, beta=b_, wall=None, N=N, alpha=10.0,
                                   eta=1.0, sigma=0.3))
+    # Fig. 3: truncation ladder, method II, default solid particle over the default bed
+    for k in (0.0, INF):
+        for eps in (0.03, 0.1, 1.0):
+            for N in (16, 24, 32, 40, 48, 56):
+                J.append(dict(table="conv", method="II", h=1 + eps, kappa=k, beta=10.0, wall=None, N=N,
+                              alpha=10.0, eta=1.0, sigma=0.3))
+    # error floor at eps = 0.03 (bubble, normal mode): collocation set and wavenumber quadrature
+    for M, panel, nodes in ((80, 0.5, 16), (120, 0.5, 16), (80, 0.25, 24)):
+        J.append(dict(table="floor", method="II", h=1.03, kappa=0.0, beta=10.0, wall=None, N=40, mode=0, M=M,
+                      panel=panel, nodes=nodes, alpha=10.0, eta=1.0, sigma=0.3))
+    # rotation reversal of a drop at a rigid wall: independent check with both solutions
+    for meth, N in (("I", 36), ("II", 40)):
+        for b in (10.0, INF):
+            J.append(dict(table="roll", method=meth, h=1.1, kappa=1.0, beta=b, wall='noslip', N=N, alpha=10.0,
+                          eta=1.0, sigma=0.3))
     return J
 
 
@@ -65,9 +80,11 @@ def run(job):
     kap = 1e-8 if job['kappa'] == 0 else job['kappa']
     t = time.time()
     kw = dict(alpha=job['alpha'], eta_t=1 / job['eta'] ** 2, sigma=job['sigma'], wall=job['wall'], N=job['N'])
+    kw.update({k: job[k] for k in ('panel', 'nodes') if k in job})
     if job.get('mode') == 0:
         d = (method1.Drop(job['h'], kap, job['beta'], **kw) if job['method'] == "I" else
-             method1.Drop(job['h'], kap, job['beta'], zs=method2.focus(job['h']), pts='mixed', M=2 * job['N'], **kw))
+             method1.Drop(job['h'], kap, job['beta'], zs=method2.focus(job['h']), pts='mixed',
+                          M=job.get('M', 2 * job['N']), **kw))
         c = d.solve(0, U=(0, 0, 1))
         o = dict(f_n=8 * np.pi * c[0] / (6 * np.pi), resid_n=d._last['resid'])
     else:

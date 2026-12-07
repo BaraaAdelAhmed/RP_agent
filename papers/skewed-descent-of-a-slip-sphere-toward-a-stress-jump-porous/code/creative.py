@@ -92,24 +92,38 @@ def budget(h, kappa, beta, N=32, wall=None, rmax=40.0, **bed):
     return out
 
 
-def main():
-    res = {"budget": {}, "slip": {}}
-    eps_list = [0.03, 0.05, 0.1, 0.2, 0.5, 1.0, 2.0, 5.0]
-    for name, kw in (("default", dict(**DEF)), ("alpha=1", dict(DEF, alpha=1.0)),
-                     ("wall", dict(DEF, wall='noslip'))):
-        res["budget"][name] = {}
-        for e in eps_list:
-            t = time.time()
-            N = 24 if e >= 0.5 else 32 if e >= 0.1 else 40 if e >= 0.05 else 48
-            res["budget"][name][str(e)] = budget(1 + e, 1.0, 10.0, N=N, **kw)
-            print(name, e, {k: round(v["D_bed"] / v["D_tot"], 5) for k, v in res["budget"][name][str(e)].items()},
-                  f"{time.time() - t:.0f}s", flush=True)
-    for e in eps_list:
-        N = 24 if e >= 0.5 else 32 if e >= 0.1 else 40 if e >= 0.05 else 48
-        res["slip"][str(e)] = budget(1 + e, 1.0, float('inf'), N=N, **DEF)
-        print("slip", e, flush=True)
-    OUT.write_text(json.dumps(res, indent=1))
+CACHE = HERE.parent / "data" / "creative"
+EPS = [0.03, 0.05, 0.1, 0.2, 0.5, 1.0, 2.0, 5.0]
+CASES = {"default": dict(beta=10.0, **DEF), "alpha=1": dict(beta=10.0, **dict(DEF, alpha=1.0)),
+         "wall": dict(beta=10.0, **dict(DEF, wall='noslip')), "slip": dict(beta=float('inf'), **DEF)}
+
+
+def one(case, e):
+    """one cached entry: data/creative/<case>_<eps>.json"""
+    f = CACHE / f"{case}_{e:g}.json"
+    if f.exists():
+        return json.loads(f.read_text())
+    kw = dict(CASES[case]); beta = kw.pop("beta")
+    N = 24 if e >= 0.5 else 32 if e >= 0.1 else 40 if e >= 0.05 else 48
+    t = time.time()
+    r = budget(1 + e, 1.0, beta, N=N, **kw)
+    f.write_text(json.dumps(r))
+    print(case, e, {k: round(v["D_bed"] / v["D_tot"], 5) for k, v in r.items()}, f"{time.time() - t:.0f}s", flush=True)
+    return r
+
+
+def main(cases=None):
+    """python3 creative.py [case ...]: compute the missing entries of the given cases (all by default), then
+    assemble data/creative.json when every entry exists."""
+    CACHE.mkdir(parents=True, exist_ok=True)
+    for case in (cases or list(CASES)):
+        for e in EPS:
+            one(case, e)
+    if all((CACHE / f"{c}_{e:g}.json").exists() for c in CASES for e in EPS):
+        res = {"budget": {c: {str(e): one(c, e) for e in EPS} for c in ("default", "alpha=1", "wall")},
+               "slip": {str(e): one("slip", e) for e in EPS}}
+        OUT.write_text(json.dumps(res, indent=1))
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:] or None)

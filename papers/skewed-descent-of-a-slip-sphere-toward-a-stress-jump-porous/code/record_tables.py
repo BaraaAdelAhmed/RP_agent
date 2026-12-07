@@ -38,8 +38,10 @@ def one(**m):
 
 def table2():
     rows = []
+    worst = 0.0
     for i, h in enumerate((1.0453, 1.1276, 1.5431, 2.3524, 3.7622)):
         I, II = one(table=2, method="I", h=h), one(table=2, method="II", h=h)
+        worst = max(worst, abs(II['f_n'] / brenner(1 / h) - 1))
         c = []
         c.append(rec(f"TbTwoBr{L[i]}", brenner(1 / h), desc=f"Brenner f_n, h/a={h}"))
         c.append(rec(f"TbTwoFnII{L[i]}", II['f_n'], desc=f"f_n method II, h/a={h}"))
@@ -49,6 +51,7 @@ def table2():
         c.append(rec(f"TbTwoFtrII{L[i]}", II['f_tr'], fmt="{:.5f}"))
         c.append(rec(f"TbTwoGrtII{L[i]}", II['g_rt'], fmt="{:.5f}"))
         rows.append(f"{h} & " + " & ".join(c) + " \\\\")
+    rec("BrennerAgree", worst, fmt="{:.0e}", desc="max |f_n(II)/Brenner - 1| over Table 2")
     GEN.append("% Table 2 rows: h/a & Brenner & f_n(II) & f_tt(I) & f_tt(II) & g_rr(I) & g_rr(II) & f_tr(II) & g_rt(II)")
     GEN.extend(rows)
 
@@ -73,6 +76,9 @@ def table3():
         GEN.append(" & Method I & " + " & ".join(lines["I"]) + " \\\\")
         GEN.append(" & Method II & " + " & ".join(lines["II"]) + " \\\\ \\midrule")
     rec("FaltasMaxDev", 100 * worst, fmt="{:.1f}", desc="max deviation (%) of the 2021 Table 2 from method II")
+    import bipolar_wall
+    for i, d in ((3, 0.8), (4, 0.9)):
+        rec(f"TbThrBipolar{L[i]}", bipolar_wall.solve(d, 5.0)[0], desc="slip sphere at a rigid wall, bipolar stream function")
     rec("FaltasMethodAgree", agree, fmt="{:.0e}", desc="max relative difference I vs II on Table 3 entries")
     w1 = 0.0
     for a, row in B.FALTAS2021_TABLE1.items():
@@ -128,11 +134,12 @@ def table6():
     def Q(name):
         c = derived.Curves(name)
         return {"fn_c": c.fn(derived.EPS_C), "fn_1": c.fn(1.0), "ft_c": c.ft(derived.EPS_C), "ft_1": c.ft(1.0),
-                "ratio_c": c.fn(derived.EPS_C) / c.ft(derived.EPS_C), "Tc": c.contact_time()}
+                "ratio_c": c.fn(derived.EPS_C) / c.ft(derived.EPS_C),
+                "dT": c.contact_time() - (derived.EPS_0 - derived.EPS_C)}
     pairs = {"alpha": ("alpha=3.0", "alpha=30.0", np.log(10)), "kappa": ("kappa=0.1", "kappa=10.0", np.log(100)),
              "beta": ("beta=1.0", "alpha=10.0", np.log(10)), "eta": ("eta=0.5", "eta=2.0", np.log(4))}
-    GEN.append("% Table 6 rows: output & S_alpha & S_kappa & S_beta & S_eta & dQ/dsigma (alpha=3)")
-    outs = ["fn_c", "fn_1", "ft_c", "ft_1", "ratio_c", "Tc"]
+    GEN.append("% Table 6 rows: output & S_alpha & S_kappa & S_beta & S_eta & dlnQ/dsigma (alpha=3)")
+    outs = ["fn_c", "fn_1", "ft_c", "ft_1", "ratio_c", "dT"]
     sig = (Q("alpha=3,sigma=-0.5"), Q("alpha=3,sigma=0.5"))
     res = {o: [] for o in outs}
     for p, (lo, hi, dl) in pairs.items():
@@ -141,7 +148,7 @@ def table6():
             res[o].append(np.log(qh[o] / ql[o]) / dl)
     for i, o in enumerate(outs):
         c = [rec(f"TbSix{L[i]}{L[j]}", v, fmt="{:.3f}") for j, v in enumerate(res[o])]
-        c.append(rec(f"TbSix{L[i]}S", sig[1][o] - sig[0][o], fmt="{:.3f}"))
+        c.append(rec(f"TbSix{L[i]}S", np.log(sig[1][o] / sig[0][o]), fmt="{:.3f}"))  # d ln Q / d sigma, step 1
         GEN.append(f"{o} & " + " & ".join(c) + " \\\\")
 
 

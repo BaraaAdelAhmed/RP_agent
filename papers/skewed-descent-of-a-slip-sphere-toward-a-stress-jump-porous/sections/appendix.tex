@@ -1,7 +1,7 @@
 \section{Fourier-space representation and the reflection by the stress-jump bed}
 \label{app:fourier}
 
-This appendix gives the representation of the reflected, incident and Brinkman fields used in \cref{sec:representation,sec:collocation}, the amplitudes of the multipole families \eqref{eq:families}, and the linear system that the bed conditions \eqref{eq:bc_plane} impose at each wavenumber. Every field of azimuthal order $m$ that is a Stokes or Brinkman flow in a half-space is written through a vertical-velocity amplitude $W(z;\tau)$, a pressure amplitude $\hat{p}(z;\tau)$ and, for $m = 1$, a toroidal amplitude $C(z;\tau)$, all functions of the wavenumber $\tau$. For $m = 0$,
+This appendix gives the representation of the reflected, incident and Brinkman fields used in \cref{sec:representation,sec:collocation}, the amplitudes of the multipole families \cref{eq:families}, and the linear system that the bed conditions \cref{eq:bc_plane} impose at each wavenumber. Every field of azimuthal order $m$ that is a Stokes or Brinkman flow in a half-space is written through a vertical-velocity amplitude $W(z;\tau)$, a pressure amplitude $\hat{p}(z;\tau)$ and, for $m = 1$, a toroidal amplitude $C(z;\tau)$, all functions of the wavenumber $\tau$. For $m = 0$,
 \begin{equation}
 u_\varrho = -\frac{1}{2\pi}\int_0^\infty \tau A J_1(\tau\varrho)\,\dd\tau, \qquad u_z = \frac{1}{2\pi}\int_0^\infty \tau W J_0(\tau\varrho)\,\dd\tau, \qquad p = \frac{1}{2\pi}\int_0^\infty \tau\hat{p}\, J_0(\tau\varrho)\,\dd\tau,
 \label{eq:app_m0}
@@ -14,7 +14,7 @@ u_z &= -\frac{1}{2\pi}\int_0^\infty \tau W J_1(\tau\varrho)\cos\phi\,\dd\tau, \q
 \end{aligned}
 \label{eq:app_m1}
 \end{equation}
-In both modes the choice $A = W'/\tau$ makes the velocity divergence-free, because $\varrho^{-1}\partial_\varrho(\varrho J_1(\tau\varrho)) = \tau J_0(\tau\varrho)$ and the corresponding identities for $J_0$ and $J_2$ reduce the divergence to $\tau(W' - \tau A)$ times a Bessel function. Substituting \eqref{eq:app_m0} and \eqref{eq:app_m1} into the Stokes equations gives $W'' - \tau^2 W = \hat{p}'$ and $\hat{p}'' - \tau^2\hat{p} = 0$ for the poloidal part and $C'' - \tau^2 C = 0$ for the toroidal part, and into the Brinkman equation \eqref{eq:brinkman} gives $W'' - \xi^2 W = \eta^2\hat{q}'$ with $\hat{q}'' - \tau^2\hat{q} = 0$ and $C'' - \xi^2 C = 0$, where $\hat{q}$ is the amplitude of the pore pressure and $\xi = (\tau^2 + \alpha^2)^{1/2}$.
+In both modes the choice $A = W'/\tau$ makes the velocity divergence-free, because $\varrho^{-1}\partial_\varrho(\varrho J_1(\tau\varrho)) = \tau J_0(\tau\varrho)$ and the corresponding identities for $J_0$ and $J_2$ reduce the divergence to $\tau(W' - \tau A)$ times a Bessel function. Substituting \cref{eq:app_m0,eq:app_m1} into the Stokes equations gives $W'' - \tau^2 W = \hat{p}'$ and $\hat{p}'' - \tau^2\hat{p} = 0$ for the poloidal part and $C'' - \tau^2 C = 0$ for the toroidal part, and into the Brinkman \cref{eq:brinkman} gives $W'' - \xi^2 W = \eta^2\hat{q}'$ with $\hat{q}'' - \tau^2\hat{q} = 0$ and $C'' - \xi^2 C = 0$, where $\hat{q}$ is the amplitude of the pore pressure and $\xi = (\tau^2 + \alpha^2)^{1/2}$.
 
 The solutions that decay away from the plane are, in the clear liquid,
 \begin{equation}
@@ -26,7 +26,7 @@ for the reflected field, and, in the bed,
 W_v = -\tau Q\,\e^{\tau z} + E\,\e^{\xi z}, \qquad \hat{q} = \eta^{-2}\alpha^2 Q\,\e^{\tau z}, \qquad C_v = D\,\e^{\xi z},
 \label{eq:app_brinkman}
 \end{equation}
-with the amplitudes $P_r$, $B_r$, $C_r$, $Q$, $E$ and $D$. A member of \eqref{eq:families} placed at $z_s$ has, for $z < z_s$, the incident form
+with the amplitudes $P_r$, $B_r$, $C_r$, $Q$, $E$ and $D$. A member of \cref{eq:families} placed at $z_s$ has, for $z < z_s$, the incident form
 \begin{equation}
 W_i = \left[\tfrac{1}{2}P_i(z - z_s) + B_i\right]\e^{\tau(z - z_s)}, \qquad \hat{p}_i = P_i\,\e^{\tau(z - z_s)}, \qquad C_i\,\e^{\tau(z - z_s)},
 \label{eq:app_incident}
@@ -42,7 +42,7 @@ whose amplitudes follow from the Hankel representation of the Stokeslet, $\int_0
 \end{equation}
 with all amplitudes not listed equal to zero. The term $-k\nabla H_{k-1}/k!$ that the identity $\partial_z^k(z f) = z\partial_z^k f + k\partial_z^{k-1}f$ adds to $\bm{S}^{(0)}_k$ is responsible for the factor $1 - k$ in its $B_i$.
 
-The conditions \eqref{eq:bc_plane} at $z = 0$ become, after the transform, continuity of $W'$ (tangential velocity) and of $W$ (normal velocity), continuity of the normal stress and the stress jump. With $W = W_i + W_r$ and $\hat{p} = \hat{p}_i + \hat{p}_r$ in the liquid, and $S_j = \sigma\alpha/\eta$,
+The conditions \cref{eq:bc_plane} at $z = 0$ become, after the transform, continuity of $W'$ (tangential velocity) and of $W$ (normal velocity), continuity of the normal stress and the stress jump. With $W = W_i + W_r$ and $\hat{p} = \hat{p}_i + \hat{p}_r$ in the liquid, and $S_j = \sigma\alpha/\eta$,
 \begin{subequations}
 \label{eq:app_system}
 \begin{align}
@@ -52,7 +52,7 @@ W - W_v &= 0, \label{eq:app_s2}\\
 W'' + \tau^2 W - \eta^{-2}\left(W_v'' + \tau^2 W_v\right) - S_j W' &= 0, \label{eq:app_s4}
 \end{align}
 \end{subequations}
-all evaluated at $z = 0$. Inserting \eqref{eq:app_reflected}--\eqref{eq:app_incident} gives a $4\times4$ linear system for $(P_r, B_r, Q, E)$ whose right-hand side is linear in $(P_i, B_i)$, so that $P_r = r_{PP}P_i + r_{PB}B_i$ and $B_r = r_{BP}P_i + r_{BB}B_i$ with four reflection coefficients depending on $\tau$, $\alpha$, $\eta$ and $\sigma$ only. In matrix form,
+all evaluated at $z = 0$. Inserting \crefrange{eq:app_reflected}{eq:app_incident} gives a $4\times4$ linear system for $(P_r, B_r, Q, E)$ whose right-hand side is linear in $(P_i, B_i)$, so that $P_r = r_{PP}P_i + r_{PB}B_i$ and $B_r = r_{BP}P_i + r_{BB}B_i$ with four reflection coefficients depending on $\tau$, $\alpha$, $\eta$ and $\sigma$ only. In matrix form,
 \begin{equation}
 \begin{pmatrix}
 \tfrac{1}{2} & -\tau & \tau^2 & -\xi\\
@@ -64,7 +64,7 @@ all evaluated at $z = 0$. Inserting \eqref{eq:app_reflected}--\eqref{eq:app_inci
 = -\begin{pmatrix} W_i'\\ W_i\\ -\hat{p}_i + 2W_i'\\ W_i'' + \tau^2 W_i - S_j W_i'\end{pmatrix}_{z=0},
 \label{eq:app_matrix}
 \end{equation}
-where the incident values at $z = 0$ are, from \eqref{eq:app_incident}, $W_i = (B_i - \tfrac{1}{2}P_i z_s)\e^{-\tau z_s}$, $W_i' = [\tfrac{1}{2}P_i + \tau(B_i - \tfrac{1}{2}P_i z_s)]\e^{-\tau z_s}$, $W_i'' = [\tau P_i + \tau^2(B_i - \tfrac{1}{2}P_i z_s)]\e^{-\tau z_s}$ and $\hat{p}_i = P_i\e^{-\tau z_s}$. The toroidal amplitudes satisfy continuity of $C$ and the transformed stress jump $C' - \eta^{-2}C_v' = S_j C$, which give $C_r = t_C C_i\e^{-\tau z_s}$ with $t_C$ in \eqref{eq:toroidal}. For an impermeable rigid wall the system is replaced by $W = W' = 0$ and $C = 0$ at $z = 0$, which gives $B_r = -W_i(0)$, $P_r = 2(\tau B_r - W_i'(0))$ and $t_C = -1$, and reproduces the image system of a Stokeslet near a wall found by Blake; the solver reproduces Brenner's exact normal resistance~\cite{brenner1961slow} to $10^{-7}$ with these coefficients (\cref{sec:validation}).
+where the incident values at $z = 0$ are, from \cref{eq:app_incident}, $W_i = (B_i - \tfrac{1}{2}P_i z_s)\e^{-\tau z_s}$, $W_i' = [\tfrac{1}{2}P_i + \tau(B_i - \tfrac{1}{2}P_i z_s)]\e^{-\tau z_s}$, $W_i'' = [\tau P_i + \tau^2(B_i - \tfrac{1}{2}P_i z_s)]\e^{-\tau z_s}$ and $\hat{p}_i = P_i\e^{-\tau z_s}$. The toroidal amplitudes satisfy continuity of $C$ and the transformed stress jump $C' - \eta^{-2}C_v' = S_j C$, which give $C_r = t_C C_i\e^{-\tau z_s}$ with $t_C$ in \cref{eq:toroidal}. For an impermeable rigid wall the system is replaced by $W = W' = 0$ and $C = 0$ at $z = 0$, which gives $B_r = -W_i(0)$, $P_r = 2(\tau B_r - W_i'(0))$ and $t_C = -1$, and reproduces the image system of a Stokeslet near a wall found by Blake~\cite{blake1971note}; with these coefficients the solver reproduces the exact normal resistance of Brenner~\cite{brenner1961slow} to $\valBrennerAgree{}$ at the separations of \cref{tab:rigid}.
 
 \section{Symmetry of the resistance matrix}
 \label{app:reciprocity}
@@ -74,9 +74,9 @@ The relation $f_{tr} = \tfrac{4}{3}g_{rt}$ used in \cref{sec:modes,sec:validatio
 \nabla\cdot\left(\bm{u}^{(1)}\cdot\mathsf{T}^{(2)} - \bm{u}^{(2)}\cdot\mathsf{T}^{(1)}\right) = 0,
 \label{eq:app_lorentz}
 \end{equation}
-because the terms $\nabla\bm{u}^{(1)}:\mathsf{T}^{(2)}$ and $\nabla\bm{u}^{(2)}:\mathsf{T}^{(1)}$ are equal for incompressible Newtonian fluids of the same viscosity, and the same identity holds in the drop. In the bed $\nabla\cdot\tilde{\mathsf{T}}^{(j)} = \eta^{-2}\alpha^2\bm{v}^{(j)}$, so $\nabla\cdot(\bm{v}^{(1)}\cdot\tilde{\mathsf{T}}^{(2)} - \bm{v}^{(2)}\cdot\tilde{\mathsf{T}}^{(1)}) = \eta^{-2}\alpha^2(\bm{v}^{(1)}\cdot\bm{v}^{(2)} - \bm{v}^{(2)}\cdot\bm{v}^{(1)}) = 0$: the Darcy drag is a symmetric bilinear form and does not break the identity. Integrating \eqref{eq:app_lorentz} over the liquid, the drop and the bed, and using the decay of all fields at infinity, leaves the integrals over the plane and over $S$.
+because the terms $\nabla\bm{u}^{(1)}:\mathsf{T}^{(2)}$ and $\nabla\bm{u}^{(2)}:\mathsf{T}^{(1)}$ are equal for incompressible Newtonian fluids of the same viscosity, and the same identity holds in the drop. In the bed $\nabla\cdot\tilde{\mathsf{T}}^{(j)} = \eta^{-2}\alpha^2\bm{v}^{(j)}$, so $\nabla\cdot(\bm{v}^{(1)}\cdot\tilde{\mathsf{T}}^{(2)} - \bm{v}^{(2)}\cdot\tilde{\mathsf{T}}^{(1)}) = \eta^{-2}\alpha^2(\bm{v}^{(1)}\cdot\bm{v}^{(2)} - \bm{v}^{(2)}\cdot\bm{v}^{(1)}) = 0$: the Darcy drag is a symmetric bilinear form and does not break the identity. Integrating \cref{eq:app_lorentz} over the liquid, the drop and the bed, and using the decay of all fields at infinity, leaves the integrals over the plane and over $S$.
 
-On the plane, velocity and normal traction are continuous, and the tangential tractions differ by $S_j\bm{u}_t$, so the plane contributes $\int_{z=0} S_j(\bm{u}_t^{(1)}\cdot\bm{u}_t^{(2)} - \bm{u}_t^{(2)}\cdot\bm{u}_t^{(1)})\,\dd A = 0$, where $\dd A$ is the area element. On $S$, the slip condition \eqref{eq:bc_slip} gives $\bm{u}^{(j)} = \bm{u}_i^{(j)} + \beta^{*-1}\mathsf{P}\cdot\mathsf{T}^{(j)}\cdot\bm{n}$, and \eqref{eq:bc_stress} makes $(\mathsf{T}^{(j)} - \mathsf{T}_i^{(j)})\cdot\bm{n}$ normal to $S$. Since $\bm{u}_i^{(j)}\cdot\bm{n} = \bm{U}^{(j)}\cdot\bm{n}$,
+On the plane, velocity and normal traction are continuous, and the tangential tractions differ by $S_j\bm{u}_t$, so the plane contributes $\int_{z=0} S_j(\bm{u}_t^{(1)}\cdot\bm{u}_t^{(2)} - \bm{u}_t^{(2)}\cdot\bm{u}_t^{(1)})\,\dd A = 0$, where $\dd A$ is the area element. On $S$, the slip condition \cref{eq:bc_slip} gives $\bm{u}^{(j)} = \bm{u}_i^{(j)} + \beta^{*-1}\mathsf{P}\cdot\mathsf{T}^{(j)}\cdot\bm{n}$, and \cref{eq:bc_stress} makes $(\mathsf{T}^{(j)} - \mathsf{T}_i^{(j)})\cdot\bm{n}$ normal to $S$. Since $\bm{u}_i^{(j)}\cdot\bm{n} = \bm{U}^{(j)}\cdot\bm{n}$,
 \begin{equation}
 \int_S\left(\bm{u}^{(1)}\cdot\mathsf{T}^{(2)} - \bm{u}_i^{(1)}\cdot\mathsf{T}_i^{(2)}\right)\cdot\bm{n}\,\dd S = \bm{U}^{(1)}\cdot\int_S\left(\mathsf{T}^{(2)} - \mathsf{T}_i^{(2)}\right)\cdot\bm{n}\,\dd S + \frac{1}{\beta^*}\int_S\left(\mathsf{P}\cdot\mathsf{T}^{(1)}\cdot\bm{n}\right)\cdot\left(\mathsf{P}\cdot\mathsf{T}^{(2)}\cdot\bm{n}\right)\dd S.
 \label{eq:app_surface}
@@ -86,7 +86,7 @@ The interior traction has zero resultant, because the interior liquid is free of
 \bm{U}^{(1)}\cdot\bm{F}^{(2)} + \bm{\Omega}^{(1)}\cdot\bm{L}^{(2)} = \bm{U}^{(2)}\cdot\bm{F}^{(1)} + \bm{\Omega}^{(2)}\cdot\bm{L}^{(1)}.
 \label{eq:app_reciprocal}
 \end{equation}
-With $\bm{U}^{(1)} = \bm{e}_x$, $\bm{\Omega}^{(1)} = \bm{0}$ and $\bm{U}^{(2)} = \bm{0}$, $\bm{\Omega}^{(2)} = \bm{e}_y$, \eqref{eq:app_reciprocal} and \eqref{eq:resistance} give $-6\pi f_{tr} = -8\pi g_{rt}$, that is $f_{tr} = \tfrac{4}{3}g_{rt}$. Choosing the two flows equal in the same steps gives the dissipation identity $\bm{U}\cdot\bm{F} + \bm{\Omega}\cdot\bm{L} = -(\text{viscous, Darcy, slip and stress-jump dissipation})$, which is negative for $\sigma \ge 0$, so the resistance matrix is then positive definite.
+With $\bm{U}^{(1)} = \bm{e}_x$, $\bm{\Omega}^{(1)} = \bm{0}$ and $\bm{U}^{(2)} = \bm{0}$, $\bm{\Omega}^{(2)} = \bm{e}_y$, \cref{eq:app_reciprocal,eq:resistance} give $-6\pi f_{tr} = -8\pi g_{rt}$, that is $f_{tr} = \tfrac{4}{3}g_{rt}$. Choosing the two flows equal in the same steps gives the dissipation identity $\bm{U}\cdot\bm{F} + \bm{\Omega}\cdot\bm{L} = -(\text{viscous, Darcy, slip and stress-jump dissipation})$, which is negative for $\sigma \ge 0$, so the resistance matrix is then positive definite.
 
 \section{Bipolar harmonics, the Laguerre--Hankel identity and the stream-function check}
 \label{app:bipolar}
@@ -109,7 +109,7 @@ where the last step is the generating function of the Legendre polynomials, vali
 \frac{\sqrt{2}\,c}{(1-s)\left[\varrho^2 + (z - z_*)^2\right]^{1/2}} = \frac{\sqrt{2}\,c}{1-s}\int_0^\infty \e^{-k z_*}J_0(k\varrho)\e^{kz}\,\dd k = \sum_{n=0}^\infty s^n\,\sqrt{2}\,c\int_0^\infty \e^{-kc}L_n(2kc)J_0(k\varrho)\e^{kz}\,\dd k,
 \label{eq:app_laguerre}
 \end{equation}
-because $\e^{-kc}\e^{-2kcs/(1-s)} = \e^{-kz_*}$. Equating the coefficients of $s^n$ in \eqref{eq:app_genfun} and \eqref{eq:app_laguerre} gives \eqref{eq:laguerre} for $m = 0$; both sides are harmonic in $z < c$, so the identity holds wherever the integral converges. The identity for $m = 1$, with the factor $-2\sqrt{2}c^2$ and the polynomial $L_{n-1}^{(2)}(2kc)k$, was checked numerically at points with $z$ of both signs to a relative accuracy of $10^{-9}$ by Gauss--Legendre quadrature of the integral (the test is part of the reproducibility suite).
+because $\e^{-kc}\e^{-2kcs/(1-s)} = \e^{-kz_*}$. Equating the coefficients of $s^n$ in \cref{eq:app_genfun,eq:app_laguerre} gives \cref{eq:laguerre} for $m = 0$; both sides are harmonic in $z < c$, so the identity holds wherever the integral converges. The identity for $m = 1$, with the factor $-2\sqrt{2}c^2$ and the polynomial $L_{n-1}^{(2)}(2kc)k$, was checked numerically at points with $z$ of both signs to a relative accuracy of $10^{-9}$ by Gauss--Legendre quadrature of the integral (the test is part of the reproducibility suite).
 
 The independent check of \cref{sec:loads} solves the normal approach of a slip sphere to an impermeable rigid wall with the Stokes stream function $\psi$, defined by $u_\varrho = -\varrho^{-1}\partial_z\psi$ and $u_z = \varrho^{-1}\partial_\varrho\psi$. Following Stimson and Jeffery~\cite{stimson1926motion},
 \begin{equation}
@@ -121,4 +121,4 @@ where $\mathcal{C}_{n+1}$ is the Gegenbauer function of order $n+1$ and degree $
 \mathcal{U}_n(\xi) = A_n\left[\cosh\!\left(n - \tfrac{1}{2}\right)\!\xi - \cosh\!\left(n + \tfrac{3}{2}\right)\!\xi\right] + B_n\left[\left(n + \tfrac{3}{2}\right)\sinh\!\left(n - \tfrac{1}{2}\right)\!\xi - \left(n - \tfrac{1}{2}\right)\sinh\!\left(n + \tfrac{3}{2}\right)\!\xi\right],
 \label{eq:app_un}
 \end{equation}
-and the kinematic and slip conditions on $\xi = \xi_0$ are imposed at Gauss--Legendre points in $\eta_b$ in the least-squares sense, with the velocity gradients obtained by complex-step differentiation in $\xi$ and $\eta_b$ and the chain rule of the conformal map $z - \ii\varrho = c\coth[(\xi + \ii\eta_b)/2]$. The force follows from the Stimson--Jeffery formula $F_z = (2\sqrt{2}\pi/c)\sum_n(a_n + b_n + c_n + d_n)$ for the coefficients of $\cosh(n-\frac12)\xi$, $\sinh(n-\frac12)\xi$, $\cosh(n+\frac32)\xi$ and $\sinh(n+\frac32)\xi$, which for \eqref{eq:app_un} equals $(4\sqrt{2}\pi/c)\sum_n B_n$. In the no-slip limit this reproduces Brenner's series~\cite{brenner1961slow} to $10^{-10}$. The least-squares system becomes ill-conditioned beyond about fifty terms, so with slip this check is used for $\delta \le 0.9$, where it is accurate to four significant figures or better.
+and the kinematic and slip conditions on $\xi = \xi_0$ are imposed at Gauss--Legendre points in $\eta_b$ in the least-squares sense, with the velocity gradients obtained by complex-step differentiation in $\xi$ and $\eta_b$ and the chain rule of the conformal map $z - \ii\varrho = c\coth[(\xi + \ii\eta_b)/2]$. The force follows from the Stimson--Jeffery formula $F_z = (2\sqrt{2}\pi/c)\sum_n(a_n + b_n + c_n + d_n)$ for the coefficients of $\cosh(n-\frac12)\xi$, $\sinh(n-\frac12)\xi$, $\cosh(n+\frac32)\xi$ and $\sinh(n+\frac32)\xi$, which for \cref{eq:app_un} equals $(4\sqrt{2}\pi/c)\sum_n B_n$. In the no-slip limit this reproduces Brenner's series~\cite{brenner1961slow} to $10^{-10}$. The least-squares system becomes ill-conditioned beyond about fifty terms, so with slip this check is used for $\delta \le 0.9$, where it is accurate to four significant figures or better.

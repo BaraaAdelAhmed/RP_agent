@@ -28,8 +28,8 @@ def style(i):
     return dict(color=COLORS[i % len(COLORS)], ls=STYLES[i % len(STYLES)])
 
 
-def panel_label(ax, s):
-    ax.text(0.02, 0.97, f"({s})", transform=ax.transAxes, va="top", ha="left", fontsize=9)
+def panel_label(ax, s, x=-0.01, y=1.015):
+    ax.text(x, y, f"({s})", transform=ax.transAxes, va="bottom", ha="right", fontsize=9)
 
 
 def save_csv(stem, panel, x, curves, xscale="log", yscale="linear", xname="x"):
@@ -48,6 +48,16 @@ def savefig(fig, stem):
     FIG.mkdir(parents=True, exist_ok=True)
     fig.savefig(FIG / f"{stem}.pdf")
     plt.close(fig)
+
+
+def plain_log_ticks(ax, axis="y"):
+    """readable tick labels (0.8, 1, 2, ...) on a log axis that spans less than two decades"""
+    from matplotlib.ticker import FuncFormatter, LogLocator
+    a = ax.yaxis if axis == "y" else ax.xaxis
+    a.set_major_locator(LogLocator(subs=(1.0, 1.5, 2.0, 3.0, 5.0, 8.0)))
+    a.set_minor_locator(LogLocator(subs=np.arange(1, 10)))
+    a.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+    a.set_minor_formatter(FuncFormatter(lambda v, _: ""))
 
 
 def fmt_inf(v):
