@@ -1,10 +1,16 @@
 {
-  "stage": "novelty",
-  "novelty_approved": false,
+  "stage": "structure",
+  "novelty_approved": true,
   "structure_approved": false,
   "working_title": "",
-  "novelty_verdict": "",
-  "approvals": [],
+  "novelty_verdict": "Novel (moderate-high, ~80%): slip droplet near stress-jump Brinkman interface, normal+parallel modes, oblique descent",
+  "approvals": [
+    {
+      "gate": "novelty",
+      "quote": "lets go with the slip droplet",
+      "verified_by_hook": false
+    }
+  ],
   "draft1_status": "",
   "revision_round": 0,
   "revision_status": ""

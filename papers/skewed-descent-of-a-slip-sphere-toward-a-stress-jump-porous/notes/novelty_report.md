@@ -148,11 +148,8 @@ slip).
   oscillations of a porous sphere near a Brinkman half-space with a stress jump. According to the ScienceDirect listing
   the motions are **axisymmetric**, so this is not a parallel-mode solution. It does tighten the normal-mode
   literature, and it must be cited.
-- **The author's own project `papers/oscillatory-soft-particle-near-brinkman-interface/`** treats parallel oscillation of
-  a core–shell sphere near a stress-jump Brinkman layer, using a dipolar (far-field) closure. That limits it to
-  ε ≥ 1, with no rotation–translation coupling and no lubrication regime. Its steady, shell-free limit gives the
-  far-field parallel drag of a slip sphere. **Cite it and state the difference clearly** (exact, near contact, coupled,
-  torque-free) to avoid self-overlap objections.
+- (The author's on-hold project on oscillating soft particles is excluded from this paper at the author's request,
+  2026-12-07. If it is published first, revisit the overlap.)
 
 ### Droplet: what the search says
 No solution was found for a **viscous droplet** (or a bubble) near a fluid–porous (Brinkman, Darcy or stress-jump)
@@ -183,3 +180,35 @@ Extra risks:
    bipolar formulation for a drop (Lee & Leal type with an interior flow) is the heaviest piece.
 3. Validation adds Hadamard–Rybczynski (unbounded), Shapira & Haber (1990; drop near a rigid wall), and the
    κ → ∞ reduction to Faltas et al. (2021).
+
+---
+
+## Final decision (2026-12-07, approved by the author: "lets go with the slip droplet")
+
+**Idea (final).** The exact resistance of a spherical **slip droplet** (viscosity ratio κ = μ_i/μ, interfacial Navier
+slip β*) moving obliquely near a semi-infinite Brinkman medium with the Ochoa-Tapia–Whitaker stress jump, in both
+the normal (m = 0) and the parallel, translation–rotation-coupled (m = 1) modes. Applied to the torque-free oblique
+descent of a force-driven drop, bubble or particle onto a permeable bed. Solved by two independent methods over the
+**full** parameter range:
+(i) Lamb series inside and outside the drop, Hankel transforms and boundary collocation;
+(ii) a bipolar-coordinate solution, inside and outside the drop, for the clear-fluid region, coupled to a
+Hankel-transform Brinkman field across the plane interface.
+
+**Verdict: Novel** (moderate-to-high confidence, about 80 %). No solution for a droplet or bubble near any fluid–porous
+interface was found, in either mode. The slip-solid limit (κ → ∞) of the parallel mode is also new relative to
+Damiano et al. (2004).
+
+**Strong point.** The first exact resistance of a slip droplet near a stress-jump Brinkman interface, in both normal and
+parallel modes and by two independent methods. It shows how interface mobility and wall permeability compete in
+controlling the oblique deposition of drops, bubbles and particles onto porous beds.
+
+Contribution bullets:
+- Exact normal and coupled tangential resistance coefficients (f_n, f_tt, f_tr, g_rt, g_rr) of a slip droplet near a
+  stress-jump Brinkman half-space for all κ, β*, α, γ, σ. Computed by collocation and by a bipolar–Hankel method that
+  agree to four significant figures. Reduce to Faltas et al. (2021) as κ → ∞, to Goldman, Cox & Brenner (1967) for an
+  impermeable wall, and to Hadamard–Rybczynski far from the wall.
+- Near-contact asymptotics showing how drop mobility and layer permeability each weaken the lubrication singularities,
+  and the crossover gap at which each takes over.
+- The torque-free oblique descent: trajectories, final approach angle, effective sliding friction and contact time
+  across the particle types bubble, drop, slip solid and no-slip solid.
+- The rolling direction of the drop's internal rigid-rotation mode, mapped on the permeability–stress-jump plane.

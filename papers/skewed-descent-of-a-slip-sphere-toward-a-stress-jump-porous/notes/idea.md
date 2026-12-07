@@ -16,3 +16,9 @@ force-driven sphere: its trajectory, induced rolling, approach angle and contact
   transition or rolling reversal turns out clean).
 
 Groups: δ = h/a − 1, α = a/√k, γ = μ_e/μ, β (stress jump), λ = ℓ/a.
+
+## Update 2026-12-07 (after novelty search)
+- Particle → **slip droplet** (viscosity ratio κ = μ_i/μ, interfacial slip β*); slip solid sphere is the κ → ∞ limit.
+  Both modes (normal and parallel) are now computed; the 2021 paper is a validation limit, not a reused input.
+- The on-hold oscillatory soft-particle project is NOT cited or used in this paper.
+- Bipolar method: wanted over the whole parameter range, not only the solid limit (see the method note in the outline).
