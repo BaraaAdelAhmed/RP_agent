@@ -1,13 +1,18 @@
 {
-  "stage": "structure",
+  "stage": "drafting",
   "novelty_approved": true,
-  "structure_approved": false,
-  "working_title": "",
+  "structure_approved": true,
+  "working_title": "Resistance and trajectories of the skewed descent of a slip droplet near a stress-jump porous layer",
   "novelty_verdict": "Novel (moderate-high, ~80%): slip droplet near stress-jump Brinkman interface, normal+parallel modes, oblique descent",
   "approvals": [
     {
       "gate": "novelty",
       "quote": "lets go with the slip droplet",
+      "verified_by_hook": false
+    },
+    {
+      "gate": "structure",
+      "quote": "lets go with Resistance and trajectories of the skewed descent of a slip droplet near a stress-jump porous layer. the structure i good.",
       "verified_by_hook": false
     }
   ],

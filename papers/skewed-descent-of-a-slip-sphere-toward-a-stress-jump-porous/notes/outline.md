@@ -1,4 +1,6 @@
-# Outline: Oblique motion of a slip droplet in the presence of a Brinkman interface with stress jump
+# Outline: Resistance and trajectories of the skewed descent of a slip droplet near a stress-jump porous layer
+
+(Title chosen by the author on 2026-12-07; structure approved.)
 
 Target: Physics of Fluids (default `article` class, 2 cm margins; switch to REVTeX/AIP when submitting).
 
@@ -52,8 +54,13 @@ near any porous interface. What we do: an exact solution by two methods. Key res
 - Assumptions, each with its justification: small Reynolds number; small capillary number (spherical drop; a stated
   bound, Ca ≪ ε, near contact); continuum Brinkman description (clearance much larger than the pore scale, √K/a ≪ ε);
   rigid, homogeneous, isotropic porous matrix; no surfactant (the slip coefficient models interfacial slip).
-- Non-dimensionalisation and the groups ε, α, η, σ, κ, β*, θ, with physical ranges (table of typical values for an oil
-  drop on a membrane, an air bubble on a biofilm, a particle on a sediment bed).
+- Non-dimensionalisation and the groups ε, α, η, σ, κ, β*, θ, with their physical ranges.
+- **Table 1, application range:** rows are oil droplets on oil–water separation membranes; emulsion drops on filter
+  cakes; air bubbles on biofilms; drug-carrier droplets or liposomes near hydrogel or tissue (glycocalyx); silt or
+  colloids settling on sediment beds. Columns give a, K (and √K), μ_i/μ (κ), the expected range of α, the gap at which
+  the Brinkman continuum fails (ε_min ≈ √K/a), Ca, and the source of each value (references to be found with
+  `rp.py search` and added with `addref`; `\TODO{}` wherever no reference is found). The table sets the parameter
+  ranges used in Sec. 5 and shows which regime each application falls into.
 ### 2.2 Conditions on the drop surface and at the porous interface
 - Drop surface: normal velocity equals the rigid-body normal velocity (no deformation, no penetration); continuity of
   tangential stress; Navier slip between the inner and outer tangential velocities, scaled by β; regularity inside.
@@ -118,9 +125,18 @@ near any porous interface. What we do: an exact solution by two methods. Key res
 
 ## 5. Results and discussion
 ### 5.1 Validation and agreement of the two methods
-- Table 1: parameter values and ranges used (booktabs).
-- Table 2: f_n, f_tt, f_tr, g_rr from both methods at ε = 0.01, 0.1, 0.5, 1, 3 for three cases (bubble, drop, slip
-  solid), to four significant figures.
+Tables in Sec. 5.1 (all numbers produced by the pipeline, written as `\val…` macros):
+- **Table 2, validation I (rigid, impermeable limit):** f_tt, f_tr, g_rt, g_rr from both methods for κ → ∞, β* → ∞,
+  α → ∞, against Goldman, Cox & Brenner (1967) at h/a = 1.0453, 1.1276, 1.5431, 2.3524, 3.7622 (their tabulated
+  separations), with the relative error of each method.
+- **Table 3, validation II (normal mode, Brinkman with stress jump):** f_n for the slip solid (κ → ∞) from both
+  methods against Faltas et al. (2021, Table 2) at their (δ, α, σ, η, β*) values.
+- **Table 4, validation III (drops and bubbles):** f_n and f_tt far from the plane against Hadamard–Rybczynski with
+  slip (unbounded drop), and near an impermeable wall against Shapira & Haber (1990) for κ = 0, 1, 10, at
+  h/a = 1.5, 2, 3, 5.
+- **Table 5, method agreement and convergence:** f_n, f_t,eff and aΩ_y/U_x from methods I and II at ε = 10⁻³, 10⁻²,
+  10⁻¹, 1, 3 for the bubble, the drop (κ = 1) and the slip solid, with the truncation used (N, number of bipolar terms)
+  and the relative difference. Also the reciprocity residual |f_tr − (4/3)g_rt|/|f_tr|.
 - **Fig. 2 (validation):** f_tt, f_tr, g_rr against ε (log x) for α → ∞, κ → ∞, β* → ∞, with GCB 1967 markers; f_n
   for κ → ∞ against the 2021 tables (markers); Hadamard–Rybczynski asymptote at large ε. Claim: both methods reproduce
   every classical limit.
@@ -154,6 +170,11 @@ near any porous interface. What we do: an exact solution by two methods. Key res
 - **P8, Fig. 12: regime map (mobility versus permeability).** Contour of T_c(κ, α)/T_c(κ → ∞, α → ∞) on the (κ, α)
   plane, with the lines ε*(α) = ε**(κ) marking which mechanism controls the final approach. Claim: one map that
   classifies drops, bubbles and particles on porous beds.
+- **Table 6, most influential parameters (sensitivity):** for each output (f_n and f_t,eff at ε = 0.01 and 1,
+  aΩ_y/U_x near contact, φ_0, T_c), the normalised logarithmic sensitivity S_p = ∂ ln Q / ∂ ln p (finite differences
+  about the defaults) for p = α, κ, β*, η, and the absolute sensitivity ∂Q/∂σ (σ can be zero or negative). Parameters are
+  ranked per output and the dominant one is marked. One summary row per regime: near contact (ε = 10⁻²) and moderate
+  gap (ε = 1).
 - 5.3 ends with insights, limitations (spherical shape, continuum Brinkman, sensitivity to ε_c, semi-infinite layer)
   and sensitivity to the uncertain σ and η.
 
