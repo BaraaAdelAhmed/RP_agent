@@ -48,16 +48,7 @@ With the outer flow \cref{eq:singular_series} plus its reflection and the interi
 \caption{Resistance coefficients of the slip drop for one clearance $\varepsilon$ and one mode $m$.}
 \label{alg:solver}
 \begin{algorithmic}[1]
-\State choose the multipole point $z_s$ ($z_s = h$ for the first solution, $z_s = (h^2 - 1)^{1/2}$ for the second), the truncation $N$ and the collocation angles
-\State build the wavenumber nodes $\tau_q$ and weights $w_q$ on $[0, \tau_{\max}]$
-\For{each node $\tau_q$}
-\State solve the $4\times4$ poloidal system and evaluate $t_C(\tau_q)$ from \cref{eq:toroidal}
-\EndFor
-\For{each member of \cref{eq:families} and each member of \cref{eq:lamb_interior}}
-\State evaluate velocity, complex-step gradient and pressure at the collocation points, adding the reflected field by quadrature over $\tau_q$
-\EndFor
-\State assemble the rows of \cref{eq:bc_drop} for the prescribed $(\bm{U}, \bm{\Omega})$ and solve the column-scaled least-squares system
-\State read the force, torque and mean rotation from the coefficients with \cref{eq:loads}
+\State choose the multipole point $z_s$ ($z_s = h$ for the first solution, $z_s = (h^2 - 1)^{1/2}$ for the second), the truncation $N$ and the collocation angles \State build the wavenumber nodes $\tau_q$ and weights $w_q$ on $[0, \tau_{\max}]$ \For{each node $\tau_q$} \State solve the $4\times4$ poloidal system and evaluate $t_C(\tau_q)$ from \cref{eq:toroidal} \EndFor \For{each member of \cref{eq:families} and each member of \cref{eq:lamb_interior}} \State evaluate velocity, complex-step gradient and pressure at the collocation points, adding the reflected field by quadrature over $\tau_q$ \EndFor \State assemble the rows of \cref{eq:bc_drop} for the prescribed $(\bm{U}, \bm{\Omega})$ and solve the column-scaled least-squares system \State read the force, torque and mean rotation from the coefficients with \cref{eq:loads}
 \end{algorithmic}
 \end{algorithm}
 

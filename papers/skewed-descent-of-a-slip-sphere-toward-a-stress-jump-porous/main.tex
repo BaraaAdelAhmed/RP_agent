@@ -34,20 +34,12 @@
 \setlength{\emergencystretch}{2em}
 
 \newcommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}
-\newcommand{\figplaceholder}[1]{\fbox{\parbox[c][0.28\textwidth][c]{0.9\linewidth}{\centering\small #1}}}
 \newif\ifshowfindings \showfindingstrue
 \newcommand{\finding}[1]{\ifshowfindings\textcolor{blue}{#1}\else#1\fi}
 \newcommand{\dd}{\mathrm{d}}
 \newcommand{\e}{\mathrm{e}}
 \newcommand{\ii}{\mathrm{i}}
 
-% Candidate titles (notes/title_options.md); the author chose the active one on 2026-12-07.
-% 1. Oblique motion of a slip droplet in the presence of a Brinkman interface with stress jump
-% 2. Bipolar-coordinate and collocation solutions for a slip droplet moving obliquely near a stress-jump porous medium
-% 3. Interface mobility versus wall permeability: how drops, bubbles and particles settle obliquely onto porous beds
-% 4. How does a permeable bed steer a settling droplet? Resistance and oblique descent of a slip drop near a Brinkman interface
-% 5. Skewed descent: resistance and trajectories of a slip droplet near a stress-jump porous layer
-% Chosen: Resistance and trajectories of the skewed descent of a slip droplet near a stress-jump porous layer
 \title{Resistance and trajectories of the skewed descent of a slip droplet near a stress-jump porous layer}
 \author{\TODO{author list and affiliations}}
 \date{}
@@ -60,9 +52,7 @@
 \input{sections/analysis}
 \input{sections/results}
 \input{sections/conclusion}
-\appendix
-\crefalias{section}{appendix}
-\crefalias{subsection}{subappendix}
+\appendix \crefalias{section}{appendix} \crefalias{subsection}{subappendix}
 \input{sections/appendix}
 \bibliographystyle{unsrt}
 \bibliography{references}

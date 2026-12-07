@@ -110,3 +110,8 @@ first-order slip estimate error O(1/β*²) ~ 1 % at β* = 10. Shows: all positiv
 (tangential) for α = 10, 38 % and 18 % for α = 1, zero at the wall; outer-liquid share 44 % at ε_c vs 81 % at the wall;
 the budget's own f matches the sweep to 1e-6; slip estimate within 0.4–1.4 %, no breakdown at contact (my earlier
 expectation of a breakdown near contact was not borne out; the error grows smoothly). Verdict: valid.
+
+Remaining `rp.py curves` visibility warnings (accepted, 2026-12-07): Fig. 3 and Fig. 8(c–e) are discrete data (truncation
+ladders, heat-map rows), plotted with markers; overlaps of κ = 10 with κ = ∞ (Fig. 5), σ = 0.5 with σ = 0.9 (Figs. 6,
+8) and α = 30 with α = ∞ in f_t (Fig. 4b) are the physical saturations discussed in the text; in Fig. 9(a) wall
+paths at one angle cross bed paths at the next angle (different families on purpose).

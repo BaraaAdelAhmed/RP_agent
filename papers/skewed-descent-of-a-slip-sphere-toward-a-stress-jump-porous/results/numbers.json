@@ -6,7 +6,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.1821692
+  "recorded_at": 1796683736.3769746
  },
  "BedShareNHalf": {
   "value": 8.435346358796188,
@@ -15,7 +15,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.2012038
+  "recorded_at": 1796683736.3952813
  },
  "BedShareNOne": {
   "value": 38.45702487451066,
@@ -24,7 +24,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.1863394
+  "recorded_at": 1796683736.3811476
  },
  "BedShareT": {
   "value": 9.225255570034822,
@@ -33,7 +33,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.1841676
+  "recorded_at": 1796683736.3790526
  },
  "BedShareTOne": {
   "value": 17.654270117849066,
@@ -42,7 +42,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.1886413
+  "recorded_at": 1796683736.3831294
  },
  "BetaFtHigh": {
   "value": 1.497126503832102,
@@ -51,7 +51,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.0603528
+  "recorded_at": 1796683736.261278
  },
  "BetaFtLow": {
   "value": 1.0924599405477045,
@@ -60,7 +60,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.0580642
+  "recorded_at": 1796683736.2593172
  },
  "BrennerAgree": {
   "value": 1.6500808361907815e-06,
@@ -69,16 +69,16 @@
   "desc": "max |f_n(II)/Brenner - 1| over Table 2",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.5846112
+  "recorded_at": 1796683734.5299299
  },
  "BudgetConsistency": {
   "value": 1.3405600796101425e-06,
-  "fmt": "{:.0e}",
-  "text": "\\ensuremath{10^{-6}}",
+  "fmt": "{:.1e}",
+  "text": "\\ensuremath{1.3\\times10^{-6}}",
   "desc": "f from the budget solves vs the sweep",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.210016
+  "recorded_at": 1796683736.4031198
  },
  "CNormal": {
   "value": 1.7088365675899797,
@@ -87,7 +87,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.1694462
+  "recorded_at": 1796683736.3641512
  },
  "CNormalMax": {
   "value": 1.8409576619046533,
@@ -96,7 +96,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.1755965
+  "recorded_at": 1796683736.3700523
  },
  "CNormalMin": {
   "value": 1.3030628785440452,
@@ -105,7 +105,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.173524
+  "recorded_at": 1796683736.368194
  },
  "ChiBubble": {
   "value": -0.013967104805929066,
@@ -114,7 +114,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.0769825
+  "recorded_at": 1796683736.2769487
  },
  "ChiDropThree": {
   "value": 0.04015428597719917,
@@ -123,7 +123,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.0750864
+  "recorded_at": 1796683736.2749782
  },
  "ChiDropWall": {
   "value": -0.02793778720081383,
@@ -132,16 +132,16 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.0730805
+  "recorded_at": 1796683736.2730467
  },
  "ChiDropWallAgree": {
   "value": 1.4552665956291122e-05,
-  "fmt": "{:.0e}",
-  "text": "\\ensuremath{10^{-5}}",
+  "fmt": "{:.1e}",
+  "text": "\\ensuremath{1.5\\times10^{-5}}",
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.1009743
+  "recorded_at": 1796683736.2982485
  },
  "ChiDropWallCheck": {
   "value": -0.006575470559591253,
@@ -150,7 +150,7 @@
   "desc": "kappa=1, beta=10, rigid wall, eps=0.1, method II N=40",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.0988874
+  "recorded_at": 1796683736.296222
  },
  "ChiDropWallNoSlip": {
   "value": -0.0017866220367471683,
@@ -159,7 +159,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.1065016
+  "recorded_at": 1796683736.3039405
  },
  "ChiSigNeg": {
   "value": -0.05249148040465876,
@@ -168,7 +168,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.0791433
+  "recorded_at": 1796683736.2789066
  },
  "ChiSigPos": {
   "value": 0.05286340299234994,
@@ -177,7 +177,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.0810971
+  "recorded_at": 1796683736.2807324
  },
  "ChiSolidOne": {
   "value": 0.03649821421183842,
@@ -186,7 +186,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.0710824
+  "recorded_at": 1796683736.2710762
  },
  "ChiSolidTen": {
   "value": 0.06722253653371603,
@@ -195,7 +195,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.0667555
+  "recorded_at": 1796683736.267223
  },
  "ChiSolidWall": {
   "value": 0.027618237620119012,
@@ -204,7 +204,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.0689716
+  "recorded_at": 1796683736.2691755
  },
  "CollapseErr": {
   "value": 6.361832540215029,
@@ -213,7 +213,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.1715224
+  "recorded_at": 1796683736.3660944
  },
  "ConvFloor": {
   "value": 0.00014908026099480498,
@@ -222,7 +222,7 @@
   "desc": "max relative change N=32..56 at eps=0.03",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683183.9979887
+  "recorded_at": 1796683736.1930437
  },
  "ConvTenth": {
   "value": 6.377832417747697e-08,
@@ -231,25 +231,25 @@
   "desc": "max relative change N=32..56 at eps=0.1",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.0001547
+  "recorded_at": 1796683736.1954439
  },
  "CtRatioMax": {
   "value": 1.6228072816818484,
-  "fmt": "{:.1f}",
-  "text": "1.6",
+  "fmt": "{:.2f}",
+  "text": "1.62",
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.1799452
+  "recorded_at": 1796683736.3747773
  },
  "CtRatioMin": {
   "value": 1.0731823630275679,
-  "fmt": "{:.1f}",
-  "text": "1.1",
+  "fmt": "{:.2f}",
+  "text": "1.07",
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.1777468
+  "recorded_at": 1796683736.372695
  },
  "CutoffAdd": {
   "value": 3.7245382312760182,
@@ -258,7 +258,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.1672747
+  "recorded_at": 1796683736.3619995
  },
  "DelayAlphaOne": {
   "value": 1.7297561652772604,
@@ -267,7 +267,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.1141708
+  "recorded_at": 1796683736.3117702
  },
  "DelayDrop": {
   "value": 3.282624500191478,
@@ -276,7 +276,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.1296518
+  "recorded_at": 1796683736.3272576
  },
  "DelayWall": {
   "value": 4.140488181740244,
@@ -285,7 +285,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.1220703
+  "recorded_at": 1796683736.3194005
  },
  "DriftDiff": {
   "value": 3.5668037671947594,
@@ -294,7 +294,7 @@
   "desc": "wall vs default bed, total lateral drift (%)",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.134778
+  "recorded_at": 1796683736.3326297
  },
  "EtaFnHigh": {
   "value": 1.353427769643031,
@@ -303,7 +303,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.0645301
+  "recorded_at": 1796683736.2652547
  },
  "EtaFnLow": {
   "value": 8.251734602190238,
@@ -312,7 +312,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.0624294
+  "recorded_at": 1796683736.263261
  },
  "ExtShareFar": {
   "value": 87.93888915349153,
@@ -321,7 +321,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.1929877
+  "recorded_at": 1796683736.3870952
  },
  "ExtShareN": {
   "value": 43.847773365186725,
@@ -330,7 +330,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.1909282
+  "recorded_at": 1796683736.3850772
  },
  "ExtShareWall": {
   "value": 80.74896940998464,
@@ -339,7 +339,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.1949792
+  "recorded_at": 1796683736.3891213
  },
  "FaltasMaxDev": {
   "value": 6.36316738438103,
@@ -348,7 +348,7 @@
   "desc": "max deviation (%) of the 2021 Table 2 from method II",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.1193202
+  "recorded_at": 1796683735.036559
  },
  "FaltasMethodAgree": {
   "value": 5.175244138344581e-06,
@@ -357,7 +357,7 @@
   "desc": "max relative difference I vs II on Table 3 entries",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.1891384
+  "recorded_at": 1796683735.0864973
  },
  "FaltasTabOneMaxDev": {
   "value": 6.087260919716364,
@@ -366,7 +366,7 @@
   "desc": "max deviation (%) of the 2021 Table 1 (delta<=0.9)",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.2352405
+  "recorded_at": 1796683735.1253626
  },
  "FinfBubble": {
   "value": 0.6666666666666666,
@@ -375,7 +375,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.0342977
+  "recorded_at": 1796683736.2338383
  },
  "FinfDrop": {
   "value": 0.8115942028985508,
@@ -384,7 +384,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.0381386
+  "recorded_at": 1796683736.2382596
  },
  "FinfSolid": {
   "value": 0.9230769230769231,
@@ -393,7 +393,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.0362558
+  "recorded_at": 1796683736.2359097
  },
  "FloorColloc": {
   "value": 0.00013696368343008025,
@@ -402,16 +402,16 @@
   "desc": "M = 3N vs 2N, eps = 0.03",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.0049062
+  "recorded_at": 1796683736.201041
  },
  "FloorQuad": {
   "value": 1.1653745677353555e-06,
-  "fmt": "{:.0e}",
-  "text": "\\ensuremath{10^{-6}}",
+  "fmt": "{:.1e}",
+  "text": "\\ensuremath{1.2\\times10^{-6}}",
   "desc": "panel 0.25/24 nodes vs 0.5/16",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.0067894
+  "recorded_at": 1796683736.2032447
  },
  "FnCAlphaOne": {
   "value": 1.1879503751720153,
@@ -420,7 +420,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.013489
+  "recorded_at": 1796683736.2114453
  },
  "FnCBubble": {
   "value": 2.427077271392548,
@@ -429,7 +429,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.0270238
+  "recorded_at": 1796683736.2256613
  },
  "FnCDrop": {
   "value": 3.3075873680852346,
@@ -438,7 +438,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.0102768
+  "recorded_at": 1796683736.2074807
  },
  "FnCSolid": {
   "value": 4.301048183230793,
@@ -447,7 +447,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.0286534
+  "recorded_at": 1796683736.2278318
  },
  "FnCSolidWall": {
   "value": 16.1419564649441,
@@ -456,7 +456,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.0253007
+  "recorded_at": 1796683736.2235029
  },
  "FnCWall": {
   "value": 12.594116809769085,
@@ -465,7 +465,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.017454
+  "recorded_at": 1796683736.2154362
  },
  "FnRatioWall": {
   "value": 10.601551270982558,
@@ -474,7 +474,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.0215852
+  "recorded_at": 1796683736.2195067
  },
  "FreeTime": {
   "value": 9.97,
@@ -483,7 +483,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.136852
+  "recorded_at": 1796683736.334694
  },
  "FtCAlphaOne": {
   "value": 1.0627945248008523,
@@ -492,7 +492,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.0154252
+  "recorded_at": 1796683736.2135134
  },
  "FtCBubble": {
   "value": 1.0761365355394972,
@@ -501,7 +501,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.0302713
+  "recorded_at": 1796683736.2296708
  },
  "FtCDrop": {
   "value": 1.4284035288565908,
@@ -510,7 +510,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.011943
+  "recorded_at": 1796683736.209483
  },
  "FtCSolid": {
   "value": 1.7761643881079396,
@@ -519,7 +519,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.0323248
+  "recorded_at": 1796683736.2318447
  },
  "FtCWall": {
   "value": 1.7384137980485204,
@@ -528,7 +528,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.019499
+  "recorded_at": 1796683736.217399
  },
  "FtRatioWall": {
   "value": 1.6357007469287315,
@@ -537,7 +537,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.0235715
+  "recorded_at": 1796683736.2215102
  },
  "IntShareN": {
   "value": 14.102446471729996,
@@ -546,7 +546,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.1970007
+  "recorded_at": 1796683736.39117
  },
  "LinErr": {
   "value": 1.9755614654794362,
@@ -555,7 +555,7 @@
   "desc": "max departure (%) of the delay from linearity in kappa/(1+kappa)",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.1564944
+  "recorded_at": 1796683736.3533342
  },
  "MapBubbleHundred": {
   "value": 0.6455185822530621,
@@ -564,7 +564,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.147878
+  "recorded_at": 1796683736.34496
  },
  "MapBubbleTen": {
   "value": 0.524522471119365,
@@ -573,7 +573,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.1416125
+  "recorded_at": 1796683736.3388212
  },
  "MapChiBubbleMin": {
   "value": -0.056864238285588044,
@@ -582,7 +582,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.0876842
+  "recorded_at": 1796683736.287141
  },
  "MapChiSolidMax": {
   "value": 0.07787818635632765,
@@ -591,16 +591,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.0856555
- },
- "MapEps": {
-  "value": 0.05,
-  "fmt": "{:.2f}",
-  "text": "0.05",
-  "desc": "",
-  "unit": "",
-  "source": "code/record_results.py",
-  "recorded_at": 1796683184.0897877
+  "recorded_at": 1796683736.285104
  },
  "MapMin": {
   "value": 0.14930699395769606,
@@ -609,7 +600,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.1388118
+  "recorded_at": 1796683736.3367074
  },
  "MapSolidHundred": {
   "value": 0.9693123400627539,
@@ -618,7 +609,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.1458035
+  "recorded_at": 1796683736.342726
  },
  "MapSolidTen": {
   "value": 0.7859153276283815,
@@ -627,7 +618,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.1436508
+  "recorded_at": 1796683736.340771
  },
  "MethodAgreeMax": {
   "value": 5.252808350508786e-07,
@@ -636,7 +627,7 @@
   "desc": "max I-II relative difference, eps >= 0.1, Table 5",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.8475792
+  "recorded_at": 1796683735.5915024
  },
  "PchipLoo": {
   "value": 3.825850130638697,
@@ -645,7 +636,7 @@
   "desc": "leave-one-out error (%) of the PCHIP interpolant in ln alpha (delay)",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.1629682
+  "recorded_at": 1796683736.3599126
  },
  "PhiCAlphaOne": {
   "value": 48.182735060309625,
@@ -654,7 +645,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.1103065
+  "recorded_at": 1796683736.3077333
  },
  "PhiCDrop": {
   "value": 66.64257854034935,
@@ -663,7 +654,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.1258173
+  "recorded_at": 1796683736.323041
  },
  "PhiCWall": {
   "value": 82.14090868893176,
@@ -672,7 +663,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.1176014
+  "recorded_at": 1796683736.3154685
  },
  "ResidFloor": {
   "value": 0.004897385991893187,
@@ -681,7 +672,7 @@
   "desc": "boundary residual, eps = 0.03, N = 40",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.0085437
+  "recorded_at": 1796683736.2053716
  },
  "SepBubbleMax": {
   "value": 0.7071657491130817,
@@ -690,7 +681,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.1543698
+  "recorded_at": 1796683736.3512917
  },
  "SepBubbleMin": {
   "value": 0.6640814182638323,
@@ -699,7 +690,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.1522017
+  "recorded_at": 1796683736.3492746
  },
  "SepErr": {
   "value": 6.49911129154408,
@@ -708,7 +699,7 @@
   "desc": "max spread (%) over alpha of the kappa factor of the delay",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.1500978
+  "recorded_at": 1796683736.3471863
  },
  "SigFnChange": {
   "value": 25.073182408391006,
@@ -717,7 +708,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.0500784
+  "recorded_at": 1796683736.2510967
  },
  "SigFnNeg": {
   "value": 1.482371753264064,
@@ -726,7 +717,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.0443418
+  "recorded_at": 1796683736.2445233
  },
  "SigFnPos": {
   "value": 1.8540495269304265,
@@ -735,7 +726,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.0462596
+  "recorded_at": 1796683736.246524
  },
  "SigFtChange": {
   "value": 47.1407630331006,
@@ -744,7 +735,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.0481646
+  "recorded_at": 1796683736.248641
  },
  "SigFtNeg": {
   "value": 0.8678560081818346,
@@ -753,7 +744,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.040157
+  "recorded_at": 1796683736.2404687
  },
  "SigFtPos": {
   "value": 1.2769699524673594,
@@ -762,7 +753,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.04209
+  "recorded_at": 1796683736.2425044
  },
  "SigNegFtMax": {
   "value": 0.8842264423094601,
@@ -771,25 +762,25 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.0538964
+  "recorded_at": 1796683736.255169
  },
  "SigNegFtMaxEps": {
   "value": 0.7639548441604073,
-  "fmt": "{:.1f}",
-  "text": "0.8",
+  "fmt": "{:.2f}",
+  "text": "0.76",
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.0560648
+  "recorded_at": 1796683736.257233
  },
  "SlipIdErrFar": {
   "value": 0.44212927150241166,
-  "fmt": "{:.1f}",
-  "text": "0.4",
+  "fmt": "{:.2f}",
+  "text": "0.44",
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.2060537
+  "recorded_at": 1796683736.3992667
  },
  "SlipIdErrMax": {
   "value": 1.428659056386894,
@@ -798,7 +789,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.2037702
+  "recorded_at": 1796683736.3972754
  },
  "SlipShareMax": {
   "value": 7.045321735888862,
@@ -807,16 +798,16 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.199103
+  "recorded_at": 1796683736.3932986
  },
  "SplineHoldout": {
   "value": 0.2094598250617974,
-  "fmt": "{:.1f}",
-  "text": "0.2",
+  "fmt": "{:.2f}",
+  "text": "0.21",
   "desc": "max hold-out spline error (%), families",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683183.9088638
+  "recorded_at": 1796683736.0801225
  },
  "SweepNGaps": {
   "value": 22.0,
@@ -825,7 +816,7 @@
   "desc": "clearances per parametric family",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683183.9060564
+  "recorded_at": 1796683736.0776308
  },
  "TanRatioAlphaOne": {
   "value": 1.1177610981714596,
@@ -834,7 +825,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.1122718
+  "recorded_at": 1796683736.3096683
  },
  "TanRatioDrop": {
   "value": 2.3155833077035965,
@@ -843,7 +834,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.1278186
+  "recorded_at": 1796683736.325152
  },
  "TanRatioWall": {
   "value": 7.244602420842943,
@@ -852,7 +843,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683184.1197734
+  "recorded_at": 1796683736.3174016
  },
  "TbFivConvFnAA": {
   "value": 7.609015300791278e-05,
@@ -861,7 +852,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.4950607
+  "recorded_at": 1796683735.3721719
  },
  "TbFivConvFnAB": {
   "value": 1.2614204680794217e-08,
@@ -870,7 +861,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.5235875
+  "recorded_at": 1796683735.3869045
  },
  "TbFivConvFnAC": {
   "value": 2.3314683517128287e-15,
@@ -879,7 +870,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.559559
+  "recorded_at": 1796683735.4059284
  },
  "TbFivConvFnAD": {
   "value": 2.9976021664879227e-15,
@@ -888,7 +879,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.5955439
+  "recorded_at": 1796683735.4259686
  },
  "TbFivConvFnBA": {
   "value": 9.376230048374623e-05,
@@ -897,7 +888,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.6315663
+  "recorded_at": 1796683735.4458628
  },
  "TbFivConvFnBB": {
   "value": 3.547089293398642e-07,
@@ -906,7 +897,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.6527944
+  "recorded_at": 1796683735.4614348
  },
  "TbFivConvFnBC": {
   "value": 2.220446049250313e-15,
@@ -915,7 +906,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.6890228
+  "recorded_at": 1796683735.4806588
  },
  "TbFivConvFnBD": {
   "value": 2.220446049250313e-16,
@@ -924,7 +915,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.7083752
+  "recorded_at": 1796683735.5000064
  },
  "TbFivConvFnCA": {
   "value": 2.762364830277697e-05,
@@ -933,7 +924,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.7287357
+  "recorded_at": 1796683735.5197
  },
  "TbFivConvFnCB": {
   "value": 8.109621418839197e-08,
@@ -942,7 +933,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.7471294
+  "recorded_at": 1796683735.5371408
  },
  "TbFivConvFnCC": {
   "value": 1.1102230246251565e-15,
@@ -951,7 +942,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.7788126
+  "recorded_at": 1796683735.5592551
  },
  "TbFivConvFnCD": {
   "value": 6.661338147750939e-16,
@@ -960,7 +951,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.815575
+  "recorded_at": 1796683735.5796146
  },
  "TbFivConvFtAA": {
   "value": 8.347206393866102e-05,
@@ -969,7 +960,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.503572
+  "recorded_at": 1796683735.3760653
  },
  "TbFivConvFtAB": {
   "value": 2.6294117105862824e-08,
@@ -978,7 +969,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.5356133
+  "recorded_at": 1796683735.3929532
  },
  "TbFivConvFtAC": {
   "value": 1.3322676295501878e-15,
@@ -987,7 +978,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.5715253
+  "recorded_at": 1796683735.4126024
  },
  "TbFivConvFtAD": {
   "value": 4.440892098500626e-16,
@@ -996,7 +987,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.607533
+  "recorded_at": 1796683735.4324477
  },
  "TbFivConvFtBA": {
   "value": 2.48554340885887e-05,
@@ -1005,7 +996,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.6395226
+  "recorded_at": 1796683735.4501557
  },
  "TbFivConvFtBB": {
   "value": 3.9255011463623646e-08,
@@ -1014,7 +1005,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.6715753
+  "recorded_at": 1796683735.4676208
  },
  "TbFivConvFtBC": {
   "value": 2.886579864025407e-15,
@@ -1023,7 +1014,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.6950781
+  "recorded_at": 1796683735.4869485
  },
  "TbFivConvFtBD": {
   "value": 2.220446049250313e-16,
@@ -1032,7 +1023,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.7143857
+  "recorded_at": 1796683735.506387
  },
  "TbFivConvFtCA": {
   "value": 3.164920591114395e-05,
@@ -1041,7 +1032,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.733662
+  "recorded_at": 1796683735.523787
  },
  "TbFivConvFtCB": {
   "value": 6.540680219657702e-10,
@@ -1050,7 +1041,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.758027
+  "recorded_at": 1796683735.5437222
  },
  "TbFivConvFtCC": {
   "value": 8.881784197001252e-16,
@@ -1059,7 +1050,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.785566
+  "recorded_at": 1796683735.5656366
  },
  "TbFivConvFtCD": {
   "value": 1.6653345369377348e-15,
@@ -1068,7 +1059,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.8355732
+  "recorded_at": 1796683735.5853896
  },
  "TbFivDiffFnAB": {
   "value": 7.479699748458302e-09,
@@ -1077,7 +1068,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.5259695
+  "recorded_at": 1796683735.3889632
  },
  "TbFivDiffFnAC": {
   "value": 2.220446049250313e-16,
@@ -1086,7 +1077,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.5635448
+  "recorded_at": 1796683735.4083092
  },
  "TbFivDiffFnAD": {
   "value": 3.9968028886505635e-15,
@@ -1095,7 +1086,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.5995138
+  "recorded_at": 1796683735.428181
  },
  "TbFivDiffFnBB": {
   "value": 5.252808350508786e-07,
@@ -1104,7 +1095,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.6596372
+  "recorded_at": 1796683735.4635327
  },
  "TbFivDiffFnBC": {
   "value": 1.1102230246251565e-15,
@@ -1113,7 +1104,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.6909976
+  "recorded_at": 1796683735.4827414
  },
  "TbFivDiffFnBD": {
   "value": 4.440892098500626e-16,
@@ -1122,7 +1113,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.7104285
+  "recorded_at": 1796683735.5019832
  },
  "TbFivDiffFnCB": {
   "value": 1.0288639973321523e-07,
@@ -1131,7 +1122,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.749609
+  "recorded_at": 1796683735.539503
  },
  "TbFivDiffFnCC": {
   "value": 8.881784197001252e-16,
@@ -1140,7 +1131,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.7812765
+  "recorded_at": 1796683735.5614274
  },
  "TbFivDiffFnCD": {
   "value": 0.0,
@@ -1149,7 +1140,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.819864
+  "recorded_at": 1796683735.5815735
  },
  "TbFivDiffFtAB": {
   "value": 8.850369104251854e-09,
@@ -1158,7 +1149,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.539528
+  "recorded_at": 1796683735.395037
  },
  "TbFivDiffFtAC": {
   "value": 9.992007221626409e-16,
@@ -1167,7 +1158,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.575516
+  "recorded_at": 1796683735.414738
  },
  "TbFivDiffFtAD": {
   "value": 1.2212453270876722e-15,
@@ -1176,7 +1167,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.6115284
+  "recorded_at": 1796683735.434461
  },
  "TbFivDiffFtBB": {
   "value": 2.3354471212488903e-07,
@@ -1185,7 +1176,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.6755428
+  "recorded_at": 1796683735.469618
  },
  "TbFivDiffFtBC": {
   "value": 1.887379141862766e-15,
@@ -1194,7 +1185,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.69708
+  "recorded_at": 1796683735.4890745
  },
  "TbFivDiffFtBD": {
   "value": 6.661338147750939e-16,
@@ -1203,7 +1194,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.7164087
+  "recorded_at": 1796683735.5085883
  },
  "TbFivDiffFtCB": {
   "value": 7.096248466620381e-08,
@@ -1212,7 +1203,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.7609456
+  "recorded_at": 1796683735.5458722
  },
  "TbFivDiffFtCC": {
   "value": 0.0,
@@ -1221,7 +1212,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.7915957
+  "recorded_at": 1796683735.567594
  },
  "TbFivDiffFtCD": {
   "value": 2.220446049250313e-16,
@@ -1230,7 +1221,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.8395677
+  "recorded_at": 1796683735.587344
  },
  "TbFivRecA": {
   "value": 0.0002270343529013417,
@@ -1239,7 +1230,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.7356548
+  "recorded_at": 1796683735.525977
  },
  "TbFivRecB": {
   "value": 6.155847523277701e-07,
@@ -1248,7 +1239,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.7638912
+  "recorded_at": 1796683735.548044
  },
  "TbFivRecC": {
   "value": 1.674723356027359e-13,
@@ -1257,7 +1248,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.7955813
+  "recorded_at": 1796683735.5695677
  },
  "TbFivRecD": {
   "value": 1.7768944393465747e-13,
@@ -1266,7 +1257,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.8435907
+  "recorded_at": 1796683735.5894513
  },
  "TbFivValFnAA": {
   "value": 2.4270759721192485,
@@ -1275,7 +1266,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.4906266
+  "recorded_at": 1796683735.3700883
  },
  "TbFivValFnAB": {
   "value": 2.0621680966282723,
@@ -1284,7 +1275,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.5169754
+  "recorded_at": 1796683735.384737
  },
  "TbFivValFnAC": {
   "value": 1.0467260658961168,
@@ -1293,7 +1284,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.5505733
+  "recorded_at": 1796683735.4036937
  },
  "TbFivValFnAD": {
   "value": 0.816696266666636,
@@ -1302,7 +1293,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.5866096
+  "recorded_at": 1796683735.4237702
  },
  "TbFivValFnBA": {
   "value": 3.3075858864507843,
@@ -1311,7 +1302,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.626771
+  "recorded_at": 1796683735.443487
  },
  "TbFivValFnBB": {
   "value": 2.8664976907730466,
@@ -1320,7 +1311,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.6507502
+  "recorded_at": 1796683735.4593217
  },
  "TbFivValFnBC": {
   "value": 1.4055454191607253,
@@ -1329,7 +1320,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.686822
+  "recorded_at": 1796683735.4784539
  },
  "TbFivValFnBD": {
   "value": 1.0415900005685645,
@@ -1338,7 +1329,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.7061894
+  "recorded_at": 1796683735.4978898
  },
  "TbFivValFnCA": {
   "value": 4.3010194140698275,
@@ -1347,7 +1338,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.7263222
+  "recorded_at": 1796683735.5174923
  },
  "TbFivValFnCB": {
   "value": 3.75752421230702,
@@ -1356,7 +1347,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.7447035
+  "recorded_at": 1796683735.534933
  },
  "TbFivValFnCC": {
   "value": 1.7386639218536015,
@@ -1365,7 +1356,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.775665
+  "recorded_at": 1796683735.556957
  },
  "TbFivValFnCD": {
   "value": 1.2298087154435378,
@@ -1374,7 +1365,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.8108501
+  "recorded_at": 1796683735.5776324
  },
  "TbFivValFtAA": {
   "value": 1.076136491266543,
@@ -1383,7 +1374,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.4970317
+  "recorded_at": 1796683735.3740492
  },
  "TbFivValFtAB": {
   "value": 1.0228099541191604,
@@ -1392,7 +1383,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.5316129
+  "recorded_at": 1796683735.390953
  },
  "TbFivValFtAC": {
   "value": 0.8152187660877819,
@@ -1401,7 +1392,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.5675466
+  "recorded_at": 1796683735.4105077
  },
  "TbFivValFtAD": {
   "value": 0.7342190312048746,
@@ -1410,7 +1401,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.6035304
+  "recorded_at": 1796683735.4302623
  },
  "TbFivValFtBA": {
   "value": 1.4284034842501925,
@@ -1419,7 +1410,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.6355207
+  "recorded_at": 1796683735.4480758
  },
  "TbFivValFtBB": {
   "value": 1.351421132020677,
@@ -1428,7 +1419,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.66366
+  "recorded_at": 1796683735.4655466
  },
  "TbFivValFtBC": {
   "value": 1.0372848295344235,
@@ -1437,7 +1428,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.693018
+  "recorded_at": 1796683735.4847028
  },
  "TbFivValFtBD": {
   "value": 0.9132777518651076,
@@ -1446,7 +1437,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.7124386
+  "recorded_at": 1796683735.5042706
  },
  "TbFivValFtCA": {
   "value": 1.776165161958016,
@@ -1455,7 +1446,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.7315176
+  "recorded_at": 1796683735.521747
  },
  "TbFivValFtCB": {
   "value": 1.663210581991907,
@@ -1464,7 +1455,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.7551413
+  "recorded_at": 1796683735.5416522
  },
  "TbFivValFtCC": {
   "value": 1.2228889918892618,
@@ -1473,7 +1464,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.783443
+  "recorded_at": 1796683735.5636551
  },
  "TbFivValFtCD": {
   "value": 1.0564354972098866,
@@ -1482,7 +1473,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.8276289
+  "recorded_at": 1796683735.583495
  },
  "TbFouFnIAA": {
   "value": 1.421661891354372,
@@ -1491,7 +1482,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.2451384
+  "recorded_at": 1796683735.1342096
  },
  "TbFouFnIAB": {
   "value": 1.082546569649293,
@@ -1500,7 +1491,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.2653987
+  "recorded_at": 1796683735.1542234
  },
  "TbFouFnIAC": {
   "value": 0.8909733627480892,
@@ -1509,7 +1500,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.2848136
+  "recorded_at": 1796683735.1738656
  },
  "TbFouFnIAD": {
   "value": 0.7845217113272274,
@@ -1518,7 +1509,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.3084044
+  "recorded_at": 1796683735.1937566
  },
  "TbFouFnIBA": {
   "value": 2.1110005740105846,
@@ -1527,7 +1518,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.3279672
+  "recorded_at": 1796683735.213929
  },
  "TbFouFnIBB": {
   "value": 1.5300401901667222,
@@ -1536,7 +1527,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.3468592
+  "recorded_at": 1796683735.2336612
  },
  "TbFouFnIBC": {
   "value": 1.202360207406299,
@@ -1545,7 +1536,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.365482
+  "recorded_at": 1796683735.2545629
  },
  "TbFouFnIBD": {
   "value": 1.023737573168811,
@@ -1554,7 +1545,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.3846672
+  "recorded_at": 1796683735.2743373
  },
  "TbFouFnICA": {
   "value": 2.9599081938722467,
@@ -1563,7 +1554,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.4033957
+  "recorded_at": 1796683735.294473
  },
  "TbFouFnICB": {
   "value": 2.00285003560035,
@@ -1572,7 +1563,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.4221349
+  "recorded_at": 1796683735.314182
  },
  "TbFouFnICC": {
   "value": 1.4976977533363391,
@@ -1581,7 +1572,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.4427931
+  "recorded_at": 1796683735.3335671
  },
  "TbFouFnICD": {
   "value": 1.235782258738615,
@@ -1590,7 +1581,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.4624596
+  "recorded_at": 1796683735.352132
  },
  "TbFouFnIIAA": {
   "value": 1.4216618913543677,
@@ -1599,7 +1590,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.2475762
+  "recorded_at": 1796683735.1363277
  },
  "TbFouFnIIAB": {
   "value": 1.082546569649291,
@@ -1608,7 +1599,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.2675223
+  "recorded_at": 1796683735.156374
  },
  "TbFouFnIIAC": {
   "value": 0.8909733627480882,
@@ -1617,7 +1608,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.2870982
+  "recorded_at": 1796683735.1759317
  },
  "TbFouFnIIAD": {
   "value": 0.7845217113272299,
@@ -1626,7 +1617,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.3105721
+  "recorded_at": 1796683735.195999
  },
  "TbFouFnIIBA": {
   "value": 2.1110005740105535,
@@ -1635,7 +1626,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.33001
+  "recorded_at": 1796683735.216199
  },
  "TbFouFnIIBB": {
   "value": 1.5300401901667193,
@@ -1644,7 +1635,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.3488977
+  "recorded_at": 1796683735.2357678
  },
  "TbFouFnIIBC": {
   "value": 1.2023602074062996,
@@ -1653,7 +1644,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.3675177
+  "recorded_at": 1796683735.256945
  },
  "TbFouFnIIBD": {
   "value": 1.023737573168813,
@@ -1662,7 +1653,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.3868628
+  "recorded_at": 1796683735.2765825
  },
  "TbFouFnIICA": {
   "value": 2.9599081938722382,
@@ -1671,7 +1662,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.4054797
+  "recorded_at": 1796683735.2967677
  },
  "TbFouFnIICB": {
   "value": 2.0028500356003485,
@@ -1680,7 +1671,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.4243636
+  "recorded_at": 1796683735.3163986
  },
  "TbFouFnIICC": {
   "value": 1.4976977533363391,
@@ -1689,7 +1680,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.4449666
+  "recorded_at": 1796683735.3356216
  },
  "TbFouFnIICD": {
   "value": 1.2357822587386147,
@@ -1698,7 +1689,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.4646158
+  "recorded_at": 1796683735.3541372
  },
  "TbFouFtIAA": {
   "value": 0.9034467666240334,
@@ -1707,7 +1698,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.2497547
+  "recorded_at": 1796683735.1382706
  },
  "TbFouFtIAB": {
   "value": 0.8238649997458584,
@@ -1716,7 +1707,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.2696414
+  "recorded_at": 1796683735.1584306
  },
  "TbFouFtIAC": {
   "value": 0.7624319913775437,
@@ -1725,7 +1716,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.290108
+  "recorded_at": 1796683735.1782525
  },
  "TbFouFtIAD": {
   "value": 0.7207799812823354,
@@ -1734,7 +1725,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.312604
+  "recorded_at": 1796683735.198043
  },
  "TbFouFtIBA": {
   "value": 1.216942363953897,
@@ -1743,7 +1734,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.3319647
+  "recorded_at": 1796683735.2182333
  },
  "TbFouFtIBB": {
   "value": 1.0866370599069424,
@@ -1752,7 +1743,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.3508902
+  "recorded_at": 1796683735.239459
  },
  "TbFouFtIBC": {
   "value": 0.986455180376757,
@@ -1761,7 +1752,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.3693795
+  "recorded_at": 1796683735.2592037
  },
  "TbFouFtIBD": {
   "value": 0.9192024757395006,
@@ -1770,7 +1761,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.3887331
+  "recorded_at": 1796683735.2788706
  },
  "TbFouFtICA": {
   "value": 1.5206994245194063,
@@ -1779,7 +1770,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.4073913
+  "recorded_at": 1796683735.2989008
  },
  "TbFouFtICB": {
   "value": 1.3260944057289623,
@@ -1788,7 +1779,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.4264004
+  "recorded_at": 1796683735.3184714
  },
  "TbFouFtICC": {
   "value": 1.1820609370006303,
@@ -1797,7 +1788,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.4470415
+  "recorded_at": 1796683735.3375955
  },
  "TbFouFtICD": {
   "value": 1.0876504078783633,
@@ -1806,7 +1797,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.4667792
+  "recorded_at": 1796683735.3560934
  },
  "TbFouFtIIAA": {
   "value": 0.9034467666240423,
@@ -1815,7 +1806,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.2520738
+  "recorded_at": 1796683735.1401067
  },
  "TbFouFtIIAB": {
   "value": 0.8238649997458573,
@@ -1824,7 +1815,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.2717173
+  "recorded_at": 1796683735.1607304
  },
  "TbFouFtIIAC": {
   "value": 0.7624319913775429,
@@ -1833,7 +1824,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.2940588
+  "recorded_at": 1796683735.180556
  },
  "TbFouFtIIAD": {
   "value": 0.7207799812823339,
@@ -1842,7 +1833,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.3145232
+  "recorded_at": 1796683735.2002087
  },
  "TbFouFtIIBA": {
   "value": 1.2169423639539083,
@@ -1851,7 +1842,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.333857
+  "recorded_at": 1796683735.220374
  },
  "TbFouFtIIBB": {
   "value": 1.0866370599069393,
@@ -1860,7 +1851,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.3527575
+  "recorded_at": 1796683735.2415848
  },
  "TbFouFtIIBC": {
   "value": 0.9864551803767551,
@@ -1869,7 +1860,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.3713112
+  "recorded_at": 1796683735.2612476
  },
  "TbFouFtIIBD": {
   "value": 0.9192024757395,
@@ -1878,7 +1869,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.3905752
+  "recorded_at": 1796683735.2811716
  },
  "TbFouFtIICA": {
   "value": 1.5206994245194145,
@@ -1887,7 +1878,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.4093046
+  "recorded_at": 1796683735.301076
  },
  "TbFouFtIICB": {
   "value": 1.32609440572896,
@@ -1896,7 +1887,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.4296932
+  "recorded_at": 1796683735.320602
  },
  "TbFouFtIICC": {
   "value": 1.1820609370006272,
@@ -1905,7 +1896,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.4491546
+  "recorded_at": 1796683735.3395722
  },
  "TbFouFtIICD": {
   "value": 1.0876504078783658,
@@ -1914,7 +1905,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.4687574
+  "recorded_at": 1796683735.3580208
  },
  "TbFouRnAA": {
   "value": 1.3333333333333333,
@@ -1923,7 +1914,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.2542963
+  "recorded_at": 1796683735.141912
  },
  "TbFouRnAB": {
   "value": 1.0666666666666667,
@@ -1932,7 +1923,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.2736943
+  "recorded_at": 1796683735.1629508
  },
  "TbFouRnAC": {
   "value": 0.8888888888888888,
@@ -1941,7 +1932,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.2968342
+  "recorded_at": 1796683735.18274
  },
  "TbFouRnAD": {
   "value": 0.7843137254901961,
@@ -1950,7 +1941,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.3166988
+  "recorded_at": 1796683735.2023683
  },
  "TbFouRnBA": {
   "value": 2.2222222222222223,
@@ -1959,7 +1950,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.3357797
+  "recorded_at": 1796683735.2224348
  },
  "TbFouRnBB": {
   "value": 1.5686274509803921,
@@ -1968,7 +1959,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.354729
+  "recorded_at": 1796683735.2436113
  },
  "TbFouRnBC": {
   "value": 1.2121212121212122,
@@ -1977,7 +1968,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.3733442
+  "recorded_at": 1796683735.2633314
  },
  "TbFouRnBD": {
   "value": 1.0256410256410258,
@@ -1986,7 +1977,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.39244
+  "recorded_at": 1796683735.2834005
  },
  "TbFouRnCA": {
   "value": 3.5555555555555545,
@@ -1995,7 +1986,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.4113326
+  "recorded_at": 1796683735.3032458
  },
  "TbFouRnCB": {
   "value": 2.1333333333333333,
@@ -2004,7 +1995,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.4317884
+  "recorded_at": 1796683735.3227441
  },
  "TbFouRnCC": {
   "value": 1.5238095238095235,
@@ -2013,7 +2004,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.4514816
+  "recorded_at": 1796683735.3414538
  },
  "TbFouRnCD": {
   "value": 1.2403100775193798,
@@ -2022,7 +2013,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.4755626
+  "recorded_at": 1796683735.3599772
  },
  "TbFouRtAA": {
   "value": 0.8888888888888888,
@@ -2031,7 +2022,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.2564282
+  "recorded_at": 1796683735.1459439
  },
  "TbFouRtAB": {
   "value": 0.8205128205128205,
@@ -2040,7 +2031,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.2756593
+  "recorded_at": 1796683735.1650777
  },
  "TbFouRtAC": {
   "value": 0.7619047619047619,
@@ -2049,7 +2040,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.2991502
+  "recorded_at": 1796683735.1847558
  },
  "TbFouRtAD": {
   "value": 0.7207207207207207,
@@ -2058,7 +2049,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.3187835
+  "recorded_at": 1796683735.2046187
  },
  "TbFouRtBA": {
   "value": 1.2121212121212122,
@@ -2067,7 +2058,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.3377774
+  "recorded_at": 1796683735.224678
  },
  "TbFouRtBB": {
   "value": 1.08843537414966,
@@ -2076,7 +2067,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.3565888
+  "recorded_at": 1796683735.2457042
  },
  "TbFouRtBC": {
   "value": 0.9876543209876544,
@@ -2085,7 +2076,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.3754435
+  "recorded_at": 1796683735.2653534
  },
  "TbFouRtBD": {
   "value": 0.9195402298850575,
@@ -2094,7 +2085,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.3944194
+  "recorded_at": 1796683735.2855995
  },
  "TbFouRtCA": {
   "value": 1.5238095238095235,
@@ -2103,7 +2094,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.4132535
+  "recorded_at": 1796683735.3052788
  },
  "TbFouRtCB": {
   "value": 1.3333333333333333,
@@ -2112,7 +2103,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.4337325
+  "recorded_at": 1796683735.3250458
  },
  "TbFouRtCC": {
   "value": 1.1851851851851851,
@@ -2121,7 +2112,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.4535134
+  "recorded_at": 1796683735.3434505
  },
  "TbFouRtCD": {
   "value": 1.08843537414966,
@@ -2130,7 +2121,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.4775422
+  "recorded_at": 1796683735.3617795
  },
  "TbSixAA": {
   "value": 0.521207670698797,
@@ -2139,7 +2130,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.8742628
+  "recorded_at": 1796683735.6092618
  },
  "TbSixAB": {
   "value": 0.10125521355285932,
@@ -2148,7 +2139,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.8766792
+  "recorded_at": 1796683735.6114383
  },
  "TbSixAC": {
   "value": 0.07663685596932487,
@@ -2157,7 +2148,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.8787007
+  "recorded_at": 1796683735.613444
  },
  "TbSixAD": {
   "value": -0.6966437866492645,
@@ -2166,7 +2157,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.8809383
+  "recorded_at": 1796683735.6154387
  },
  "TbSixAS": {
   "value": 0.10467441404539235,
@@ -2175,7 +2166,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.883141
+  "recorded_at": 1796683735.6174948
  },
  "TbSixBA": {
   "value": 0.05704790787460735,
@@ -2184,7 +2175,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.8851438
+  "recorded_at": 1796683735.6194808
  },
  "TbSixBB": {
   "value": 0.08919235150493728,
@@ -2193,7 +2184,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.8871038
+  "recorded_at": 1796683735.62141
  },
  "TbSixBC": {
   "value": 0.06800026196597586,
@@ -2202,7 +2193,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.8892393
+  "recorded_at": 1796683735.6232414
  },
  "TbSixBD": {
   "value": -0.06854512438725481,
@@ -2211,7 +2202,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.8913193
+  "recorded_at": 1796683735.6251209
  },
  "TbSixBS": {
   "value": 0.05559990101715838,
@@ -2220,7 +2211,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.893247
+  "recorded_at": 1796683735.6272264
  },
  "TbSixCA": {
   "value": 0.10688642656461042,
@@ -2229,7 +2220,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.8952599
+  "recorded_at": 1796683735.6291618
  },
  "TbSixCB": {
   "value": 0.0882813279429596,
@@ -2238,7 +2229,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.8973556
+  "recorded_at": 1796683735.631122
  },
  "TbSixCC": {
   "value": 0.06761507258160498,
@@ -2247,7 +2238,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.8993907
+  "recorded_at": 1796683735.633115
  },
  "TbSixCD": {
   "value": -0.16969703718122192,
@@ -2256,7 +2247,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.9013255
+  "recorded_at": 1796683735.6351485
  },
  "TbSixCS": {
   "value": 0.129704920778292,
@@ -2265,7 +2256,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.9034142
+  "recorded_at": 1796683735.6371527
  },
  "TbSixDA": {
   "value": 0.015823357350977996,
@@ -2274,7 +2265,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.9056141
+  "recorded_at": 1796683735.6392343
  },
  "TbSixDB": {
   "value": 0.07109436322608219,
@@ -2283,7 +2274,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.91152
+  "recorded_at": 1796683735.6413653
  },
  "TbSixDC": {
   "value": 0.05465829585039909,
@@ -2292,7 +2283,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.919541
+  "recorded_at": 1796683735.6436474
  },
  "TbSixDD": {
   "value": -0.02346686156879671,
@@ -2301,7 +2292,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.9235086
+  "recorded_at": 1796683735.6456602
  },
  "TbSixDS": {
   "value": 0.036914696568670614,
@@ -2310,7 +2301,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.9275215
+  "recorded_at": 1796683735.6477227
  },
  "TbSixEA": {
   "value": 0.41432124413418664,
@@ -2319,7 +2310,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.9315019
+  "recorded_at": 1796683735.6497042
  },
  "TbSixEB": {
   "value": 0.01297388560989975,
@@ -2328,7 +2319,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.935495
+  "recorded_at": 1796683735.6518834
  },
  "TbSixEC": {
   "value": 0.009021783387719882,
@@ -2337,7 +2328,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.939508
+  "recorded_at": 1796683735.653887
  },
  "TbSixED": {
   "value": -0.5269467494680427,
@@ -2346,7 +2337,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.943494
+  "recorded_at": 1796683735.656002
  },
  "TbSixES": {
   "value": -0.025030506732899756,
@@ -2355,7 +2346,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.947529
+  "recorded_at": 1796683735.658123
  },
  "TbSixFA": {
   "value": 0.16898005546340616,
@@ -2364,7 +2355,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.9514954
+  "recorded_at": 1796683735.6602619
  },
  "TbSixFB": {
   "value": 0.07132612091887194,
@@ -2373,7 +2364,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.955501
+  "recorded_at": 1796683735.6622715
  },
  "TbSixFC": {
   "value": 0.05457523958191617,
@@ -2382,7 +2373,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.9595714
+  "recorded_at": 1796683735.6644428
  },
  "TbSixFD": {
   "value": -0.21713031782387457,
@@ -2391,7 +2382,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.9635801
+  "recorded_at": 1796683735.6665583
  },
  "TbSixFS": {
   "value": 0.12018269128247948,
@@ -2400,7 +2391,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.9656637
+  "recorded_at": 1796683735.669041
  },
  "TbThrBipolarD": {
   "value": 3.8782000519828346,
@@ -2409,7 +2400,7 @@
   "desc": "slip sphere at a rigid wall, bipolar stream function",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.1430683
+  "recorded_at": 1796683735.0579834
  },
  "TbThrBipolarE": {
   "value": 6.391935955762661,
@@ -2418,7 +2409,7 @@
   "desc": "slip sphere at a rigid wall, bipolar stream function",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.1864088
+  "recorded_at": 1796683735.0843775
  },
  "TbThrIAA": {
   "value": 1.1324651351381456,
@@ -2427,7 +2418,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.5936666
+  "recorded_at": 1796683734.540583
  },
  "TbThrIAB": {
   "value": 1.294219393687564,
@@ -2436,7 +2427,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.6080582
+  "recorded_at": 1796683734.5528305
  },
  "TbThrIAC": {
   "value": 1.4874197580108475,
@@ -2445,7 +2436,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.6240482
+  "recorded_at": 1796683734.5646293
  },
  "TbThrIAD": {
   "value": 1.7083475387256368,
@@ -2454,7 +2445,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.6355536
+  "recorded_at": 1796683734.5770962
  },
  "TbThrIAE": {
   "value": 1.8196035472224767,
@@ -2463,7 +2454,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.6456869
+  "recorded_at": 1796683734.5894122
  },
  "TbThrIBA": {
   "value": 1.2195298868341518,
@@ -2472,7 +2463,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.6567562
+  "recorded_at": 1796683734.602305
  },
  "TbThrIBB": {
   "value": 1.4902681316677817,
@@ -2481,7 +2472,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.6673024
+  "recorded_at": 1796683734.61519
  },
  "TbThrIBC": {
   "value": 1.8392272137110888,
@@ -2490,7 +2481,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.6783497
+  "recorded_at": 1796683734.6280305
  },
  "TbThrIBD": {
   "value": 2.2976640669119894,
@@ -2499,7 +2490,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.6887631
+  "recorded_at": 1796683734.6407585
  },
  "TbThrIBE": {
   "value": 2.564078651182758,
@@ -2508,7 +2499,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.6996362
+  "recorded_at": 1796683734.6535995
  },
  "TbThrICA": {
   "value": 1.2404111173873351,
@@ -2517,7 +2508,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.7101176
+  "recorded_at": 1796683734.6669965
  },
  "TbThrICB": {
   "value": 1.6051659204479733,
@@ -2526,7 +2517,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.720119
+  "recorded_at": 1796683734.6799822
  },
  "TbThrICC": {
   "value": 2.219071519773613,
@@ -2535,7 +2526,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.730754
+  "recorded_at": 1796683734.6925874
  },
  "TbThrICD": {
   "value": 3.520563784018999,
@@ -2544,7 +2535,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.741365
+  "recorded_at": 1796683734.7051558
  },
  "TbThrICE": {
   "value": 4.97601944578785,
@@ -2553,7 +2544,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.7519968
+  "recorded_at": 1796683734.7178555
  },
  "TbThrIDA": {
   "value": 1.2419256721832652,
@@ -2562,7 +2553,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.7623713
+  "recorded_at": 1796683734.7305129
  },
  "TbThrIDB": {
   "value": 1.616298529876051,
@@ -2571,7 +2562,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.7756257
+  "recorded_at": 1796683734.7434201
  },
  "TbThrIDC": {
   "value": 2.273317353084839,
@@ -2580,7 +2571,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.7892518
+  "recorded_at": 1796683734.7559857
  },
  "TbThrIDD": {
   "value": 3.853486934033902,
@@ -2589,7 +2580,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.8076096
+  "recorded_at": 1796683734.7686565
  },
  "TbThrIDE": {
   "value": 6.282757369665488,
@@ -2598,7 +2589,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.8246372
+  "recorded_at": 1796683734.7808828
  },
  "TbThrIEA": {
   "value": 1.0210952985708883,
@@ -2607,7 +2598,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.8433337
+  "recorded_at": 1796683734.7933414
  },
  "TbThrIEB": {
   "value": 1.0412562277038808,
@@ -2616,7 +2607,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.8566864
+  "recorded_at": 1796683734.8058696
  },
  "TbThrIEC": {
   "value": 1.0592407239178,
@@ -2625,7 +2616,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.8706827
+  "recorded_at": 1796683734.8183072
  },
  "TbThrIED": {
   "value": 1.0737697797646937,
@@ -2634,7 +2625,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.8840897
+  "recorded_at": 1796683734.8311543
  },
  "TbThrIEE": {
   "value": 1.0794569994763301,
@@ -2643,7 +2634,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.901808
+  "recorded_at": 1796683734.8434656
  },
  "TbThrIFA": {
   "value": 1.1839681159307747,
@@ -2652,7 +2643,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.9233975
+  "recorded_at": 1796683734.857099
  },
  "TbThrIFB": {
   "value": 1.3324883922183743,
@@ -2661,7 +2652,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.9369807
+  "recorded_at": 1796683734.8707426
  },
  "TbThrIFC": {
   "value": 1.4545882394618117,
@@ -2670,7 +2661,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.951091
+  "recorded_at": 1796683734.8839655
  },
  "TbThrIFD": {
   "value": 1.5540903867358065,
@@ -2679,7 +2670,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.964772
+  "recorded_at": 1796683734.8971791
  },
  "TbThrIFE": {
   "value": 1.5953307849826195,
@@ -2688,7 +2679,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.9792573
+  "recorded_at": 1796683734.9100173
  },
  "TbThrIGA": {
   "value": 1.2370724030360825,
@@ -2697,7 +2688,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.9953732
+  "recorded_at": 1796683734.923323
  },
  "TbThrIGB": {
   "value": 1.5822434939620034,
@@ -2706,7 +2697,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.008667
+  "recorded_at": 1796683734.93674
  },
  "TbThrIGC": {
   "value": 2.118827114520919,
@@ -2715,7 +2706,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.0219398
+  "recorded_at": 1796683734.947509
  },
  "TbThrIGD": {
   "value": 3.06008526066589,
@@ -2724,7 +2715,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.0354261
+  "recorded_at": 1796683734.9598398
  },
  "TbThrIGE": {
   "value": 3.831573150262938,
@@ -2733,7 +2724,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.0486658
+  "recorded_at": 1796683734.9704216
  },
  "TbThrIHA": {
   "value": 1.242069085160262,
@@ -2742,7 +2733,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.0617278
+  "recorded_at": 1796683734.9809504
  },
  "TbThrIHB": {
   "value": 1.6172438799580344,
@@ -2751,7 +2742,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.0750227
+  "recorded_at": 1796683734.993952
  },
  "TbThrIHC": {
   "value": 2.2775453287247305,
@@ -2760,7 +2751,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.0883124
+  "recorded_at": 1796683735.007183
  },
  "TbThrIHD": {
   "value": 3.878199981951762,
@@ -2769,7 +2760,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.1013699
+  "recorded_at": 1796683735.0199535
  },
  "TbThrIHE": {
   "value": 6.391852891427253,
@@ -2778,7 +2769,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.1150374
+  "recorded_at": 1796683735.032659
  },
  "TbThrIIAA": {
   "value": 1.132469035552893,
@@ -2787,7 +2778,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.5953174
+  "recorded_at": 1796683734.542364
  },
  "TbThrIIAB": {
   "value": 1.294218161428546,
@@ -2796,7 +2787,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.6113474
+  "recorded_at": 1796683734.5545468
  },
  "TbThrIIAC": {
   "value": 1.487418447445182,
@@ -2805,7 +2796,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.6260502
+  "recorded_at": 1796683734.5665634
  },
  "TbThrIIAD": {
   "value": 1.7083476542129625,
@@ -2814,7 +2805,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.6371896
+  "recorded_at": 1796683734.5791965
  },
  "TbThrIIAE": {
   "value": 1.8196028061914316,
@@ -2823,7 +2814,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.6476116
+  "recorded_at": 1796683734.591487
  },
  "TbThrIIBA": {
   "value": 1.2195298868341509,
@@ -2832,7 +2823,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.6583347
+  "recorded_at": 1796683734.6042302
  },
  "TbThrIIBB": {
   "value": 1.4902681316677833,
@@ -2841,7 +2832,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.6690755
+  "recorded_at": 1796683734.6171782
  },
  "TbThrIIBC": {
   "value": 1.8392272137110894,
@@ -2850,7 +2841,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.680069
+  "recorded_at": 1796683734.6300228
  },
  "TbThrIIBD": {
   "value": 2.2976640669201407,
@@ -2859,7 +2850,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.6902742
+  "recorded_at": 1796683734.6426256
  },
  "TbThrIIBE": {
   "value": 2.564078794666545,
@@ -2868,7 +2859,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.7011912
+  "recorded_at": 1796683734.6556673
  },
  "TbThrIICA": {
   "value": 1.2404111173873338,
@@ -2877,7 +2868,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.711654
+  "recorded_at": 1796683734.6690702
  },
  "TbThrIICB": {
   "value": 1.6051659204479738,
@@ -2886,7 +2877,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.7218418
+  "recorded_at": 1796683734.6819127
  },
  "TbThrIICC": {
   "value": 2.2190715197736117,
@@ -2895,7 +2886,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.7324896
+  "recorded_at": 1796683734.6944523
  },
  "TbThrIICD": {
   "value": 3.520563784028888,
@@ -2904,7 +2895,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.7431374
+  "recorded_at": 1796683734.7071593
  },
  "TbThrIICE": {
   "value": 4.976019613839221,
@@ -2913,7 +2904,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.7535405
+  "recorded_at": 1796683734.7199378
  },
  "TbThrIIDA": {
   "value": 1.2419256721832637,
@@ -2922,7 +2913,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.764498
+  "recorded_at": 1796683734.7324562
  },
  "TbThrIIDB": {
   "value": 1.6162985298760515,
@@ -2931,7 +2922,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.777945
+  "recorded_at": 1796683734.7454135
  },
  "TbThrIIDC": {
   "value": 2.2733173530848396,
@@ -2940,7 +2931,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.7914288
+  "recorded_at": 1796683734.7578964
  },
  "TbThrIIDD": {
   "value": 3.8534869340416735,
@@ -2949,7 +2940,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.8096275
+  "recorded_at": 1796683734.7705963
  },
  "TbThrIIDE": {
   "value": 6.282757464318423,
@@ -2958,7 +2949,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.831601
+  "recorded_at": 1796683734.7827494
  },
  "TbThrIIEA": {
   "value": 1.0211005830156952,
@@ -2967,7 +2958,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.8453522
+  "recorded_at": 1796683734.7953122
  },
  "TbThrIIEB": {
   "value": 1.0412549001723586,
@@ -2976,7 +2967,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.8590605
+  "recorded_at": 1796683734.8077734
  },
  "TbThrIIEC": {
   "value": 1.059239618428502,
@@ -2985,7 +2976,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.8729184
+  "recorded_at": 1796683734.8201988
  },
  "TbThrIIED": {
   "value": 1.07376985566357,
@@ -2994,7 +2985,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.886084
+  "recorded_at": 1796683734.8329797
  },
  "TbThrIIEE": {
   "value": 1.0794565985152509,
@@ -3003,7 +2994,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.90397
+  "recorded_at": 1796683734.8455343
  },
  "TbThrIIFA": {
   "value": 1.1839681159307744,
@@ -3012,7 +3003,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.9254944
+  "recorded_at": 1796683734.8591793
  },
  "TbThrIIFB": {
   "value": 1.3324883922183723,
@@ -3021,7 +3012,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.9393432
+  "recorded_at": 1796683734.8730178
  },
  "TbThrIIFC": {
   "value": 1.4545882394618121,
@@ -3030,7 +3021,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.9531047
+  "recorded_at": 1796683734.8861177
  },
  "TbThrIIFD": {
   "value": 1.5540903867430533,
@@ -3039,7 +3030,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.9669964
+  "recorded_at": 1796683734.8992019
  },
  "TbThrIIFE": {
   "value": 1.5953309131705287,
@@ -3048,7 +3039,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.9830644
+  "recorded_at": 1796683734.9120328
  },
  "TbThrIIGA": {
   "value": 1.2370724030360805,
@@ -3057,7 +3048,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.9974828
+  "recorded_at": 1796683734.9254885
  },
  "TbThrIIGB": {
   "value": 1.5822434939620074,
@@ -3066,7 +3057,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.0107133
+  "recorded_at": 1796683734.9387038
  },
  "TbThrIIGC": {
   "value": 2.1188271145209225,
@@ -3075,7 +3066,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.0241334
+  "recorded_at": 1796683734.949247
  },
  "TbThrIIGD": {
   "value": 3.0600852606749647,
@@ -3084,7 +3075,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.0373545
+  "recorded_at": 1796683734.9615579
  },
  "TbThrIIGE": {
   "value": 3.831573307661106,
@@ -3093,7 +3084,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.0507
+  "recorded_at": 1796683734.9722135
  },
  "TbThrIIHA": {
   "value": 1.242069085160263,
@@ -3102,7 +3093,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.0637672
+  "recorded_at": 1796683734.9829957
  },
  "TbThrIIHB": {
   "value": 1.617243879958032,
@@ -3111,7 +3102,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.0770245
+  "recorded_at": 1796683734.996076
  },
  "TbThrIIHC": {
   "value": 2.2775453287247283,
@@ -3120,7 +3111,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.090213
+  "recorded_at": 1796683735.0092647
  },
  "TbThrIIHD": {
   "value": 3.878199981957541,
@@ -3129,7 +3120,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.1036086
+  "recorded_at": 1796683735.021927
  },
  "TbThrIIHE": {
   "value": 6.391852938626018,
@@ -3138,7 +3129,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.1172147
+  "recorded_at": 1796683735.0345914
  },
  "TbThrPubAA": {
   "value": 1.131596,
@@ -3147,7 +3138,7 @@
   "desc": "Faltas et al. 2021, Table 2",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.5920105
+  "recorded_at": 1796683734.53858
  },
  "TbThrPubAB": {
   "value": 1.290499,
@@ -3156,7 +3147,7 @@
   "desc": "Faltas et al. 2021, Table 2",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.6022906
+  "recorded_at": 1796683734.550861
  },
  "TbThrPubAC": {
   "value": 1.473945,
@@ -3165,7 +3156,7 @@
   "desc": "Faltas et al. 2021, Table 2",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.618311
+  "recorded_at": 1796683734.5626247
  },
  "TbThrPubAD": {
   "value": 1.6781,
@@ -3174,7 +3165,7 @@
   "desc": "Faltas et al. 2021, Table 2",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.6337144
+  "recorded_at": 1796683734.5748746
  },
  "TbThrPubAE": {
   "value": 1.785507,
@@ -3183,7 +3174,7 @@
   "desc": "Faltas et al. 2021, Table 2",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.644031
+  "recorded_at": 1796683734.5874126
  },
  "TbThrPubBA": {
   "value": 1.218049,
@@ -3192,7 +3183,7 @@
   "desc": "Faltas et al. 2021, Table 2",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.655013
+  "recorded_at": 1796683734.6003242
  },
  "TbThrPubBB": {
   "value": 1.484103,
@@ -3201,7 +3192,7 @@
   "desc": "Faltas et al. 2021, Table 2",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.6654398
+  "recorded_at": 1796683734.6131365
  },
  "TbThrPubBC": {
   "value": 1.815332,
@@ -3210,7 +3201,7 @@
   "desc": "Faltas et al. 2021, Table 2",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.6765246
+  "recorded_at": 1796683734.6258626
  },
  "TbThrPubBD": {
   "value": 2.236976,
@@ -3219,7 +3210,7 @@
   "desc": "Faltas et al. 2021, Table 2",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.687156
+  "recorded_at": 1796683734.6387255
  },
  "TbThrPubBE": {
   "value": 2.492324,
@@ -3228,7 +3219,7 @@
   "desc": "Faltas et al. 2021, Table 2",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.698025
+  "recorded_at": 1796683734.6515243
  },
  "TbThrPubCA": {
   "value": 1.238774,
@@ -3237,7 +3228,7 @@
   "desc": "Faltas et al. 2021, Table 2",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.70854
+  "recorded_at": 1796683734.664347
  },
  "TbThrPubCB": {
   "value": 1.596395,
@@ -3246,7 +3237,7 @@
   "desc": "Faltas et al. 2021, Table 2",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.718481
+  "recorded_at": 1796683734.6779275
  },
  "TbThrPubCC": {
   "value": 2.173744,
@@ -3255,7 +3246,7 @@
   "desc": "Faltas et al. 2021, Table 2",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.7289662
+  "recorded_at": 1796683734.690578
  },
  "TbThrPubCD": {
   "value": 3.337909,
@@ -3264,7 +3255,7 @@
   "desc": "Faltas et al. 2021, Table 2",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.7396543
+  "recorded_at": 1796683734.7030234
  },
  "TbThrPubCE": {
   "value": 4.699487,
@@ -3273,7 +3264,7 @@
   "desc": "Faltas et al. 2021, Table 2",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.750006
+  "recorded_at": 1796683734.7158287
  },
  "TbThrPubDA": {
   "value": 1.240275,
@@ -3282,7 +3273,7 @@
   "desc": "Faltas et al. 2021, Table 2",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.7606857
+  "recorded_at": 1796683734.7284627
  },
  "TbThrPubDB": {
   "value": 1.607168,
@@ -3291,7 +3282,7 @@
   "desc": "Faltas et al. 2021, Table 2",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.7736
+  "recorded_at": 1796683734.741308
  },
  "TbThrPubDC": {
   "value": 2.223571,
@@ -3300,7 +3291,7 @@
   "desc": "Faltas et al. 2021, Table 2",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.7871718
+  "recorded_at": 1796683734.7539604
  },
  "TbThrPubDD": {
   "value": 3.625131,
@@ -3309,7 +3300,7 @@
   "desc": "Faltas et al. 2021, Table 2",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.8014011
+  "recorded_at": 1796683734.766566
  },
  "TbThrPubDE": {
   "value": 5.946882,
@@ -3318,7 +3309,7 @@
   "desc": "Faltas et al. 2021, Table 2",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.8185074
+  "recorded_at": 1796683734.7790132
  },
  "TbThrPubEA": {
   "value": 1.020934,
@@ -3327,7 +3318,7 @@
   "desc": "Faltas et al. 2021, Table 2",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.8412416
+  "recorded_at": 1796683734.791367
  },
  "TbThrPubEB": {
   "value": 1.040778,
@@ -3336,7 +3327,7 @@
   "desc": "Faltas et al. 2021, Table 2",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.8543615
+  "recorded_at": 1796683734.8038497
  },
  "TbThrPubEC": {
   "value": 1.057981,
@@ -3345,7 +3336,7 @@
   "desc": "Faltas et al. 2021, Table 2",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.8684518
+  "recorded_at": 1796683734.8163052
  },
  "TbThrPubED": {
   "value": 1.07167,
@@ -3354,7 +3345,7 @@
   "desc": "Faltas et al. 2021, Table 2",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.8818452
+  "recorded_at": 1796683734.8290794
  },
  "TbThrPubEE": {
   "value": 1.077317,
@@ -3363,7 +3354,7 @@
   "desc": "Faltas et al. 2021, Table 2",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.8977673
+  "recorded_at": 1796683734.841475
  },
  "TbThrPubFA": {
   "value": 1.182736,
@@ -3372,7 +3363,7 @@
   "desc": "Faltas et al. 2021, Table 2",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.921259
+  "recorded_at": 1796683734.8547504
  },
  "TbThrPubFB": {
   "value": 1.329485,
@@ -3381,7 +3372,7 @@
   "desc": "Faltas et al. 2021, Table 2",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.9347138
+  "recorded_at": 1796683734.868473
  },
  "TbThrPubFC": {
   "value": 1.447664,
@@ -3390,7 +3381,7 @@
   "desc": "Faltas et al. 2021, Table 2",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.9486215
+  "recorded_at": 1796683734.8817363
  },
  "TbThrPubFD": {
   "value": 1.543305,
@@ -3399,7 +3390,7 @@
   "desc": "Faltas et al. 2021, Table 2",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.9625962
+  "recorded_at": 1796683734.8951607
  },
  "TbThrPubFE": {
   "value": 1.585394,
@@ -3408,7 +3399,7 @@
   "desc": "Faltas et al. 2021, Table 2",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.976945
+  "recorded_at": 1796683734.9080014
  },
  "TbThrPubGA": {
   "value": 1.235465,
@@ -3417,7 +3408,7 @@
   "desc": "Faltas et al. 2021, Table 2",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.992931
+  "recorded_at": 1796683734.9209976
  },
  "TbThrPubGB": {
   "value": 1.574184,
@@ -3426,7 +3417,7 @@
   "desc": "Faltas et al. 2021, Table 2",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.0065222
+  "recorded_at": 1796683734.9345512
  },
  "TbThrPubGC": {
   "value": 2.081189,
@@ -3435,7 +3426,7 @@
   "desc": "Faltas et al. 2021, Table 2",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.0198243
+  "recorded_at": 1796683734.9457095
  },
  "TbThrPubGD": {
   "value": 2.936344,
@@ -3444,7 +3435,7 @@
   "desc": "Faltas et al. 2021, Table 2",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.0332575
+  "recorded_at": 1796683734.9580324
  },
  "TbThrPubGE": {
   "value": 3.6681,
@@ -3453,7 +3444,7 @@
   "desc": "Faltas et al. 2021, Table 2",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.0464437
+  "recorded_at": 1796683734.9685867
  },
  "TbThrPubHA": {
   "value": 1.240417,
@@ -3462,7 +3453,7 @@
   "desc": "Faltas et al. 2021, Table 2",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.059696
+  "recorded_at": 1796683734.9791582
  },
  "TbThrPubHB": {
   "value": 1.608083,
@@ -3471,7 +3462,7 @@
   "desc": "Faltas et al. 2021, Table 2",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.072909
+  "recorded_at": 1796683734.9917912
  },
  "TbThrPubHC": {
   "value": 2.227444,
@@ -3480,7 +3471,7 @@
   "desc": "Faltas et al. 2021, Table 2",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.0861983
+  "recorded_at": 1796683735.004839
  },
  "TbThrPubHD": {
   "value": 3.646187,
@@ -3489,7 +3480,7 @@
   "desc": "Faltas et al. 2021, Table 2",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.0991924
+  "recorded_at": 1796683735.0178685
  },
  "TbThrPubHE": {
   "value": 6.052888,
@@ -3498,7 +3489,7 @@
   "desc": "Faltas et al. 2021, Table 2",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682508.1128123
+  "recorded_at": 1796683735.0306065
  },
  "TbTwoBrA": {
   "value": 23.67939084710713,
@@ -3507,7 +3498,7 @@
   "desc": "Brenner f_n, h/a=1.0453",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.4849353
+  "recorded_at": 1796683734.4190202
  },
  "TbTwoBrB": {
   "value": 9.25339457411701,
@@ -3516,7 +3507,7 @@
   "desc": "Brenner f_n, h/a=1.1276",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.510541
+  "recorded_at": 1796683734.4412754
  },
  "TbTwoBrC": {
   "value": 3.0359941824631513,
@@ -3525,7 +3516,7 @@
   "desc": "Brenner f_n, h/a=1.5431",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.5303984
+  "recorded_at": 1796683734.466414
  },
  "TbTwoBrD": {
   "value": 1.8374806420589374,
@@ -3534,7 +3525,7 @@
   "desc": "Brenner f_n, h/a=2.3524",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.5491338
+  "recorded_at": 1796683734.4908278
  },
  "TbTwoBrE": {
   "value": 1.4128734361893966,
@@ -3543,7 +3534,7 @@
   "desc": "Brenner f_n, h/a=3.7622",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.5680497
+  "recorded_at": 1796683734.5150168
  },
  "TbTwoFnIIA": {
   "value": 23.67935177419808,
@@ -3552,7 +3543,7 @@
   "desc": "f_n method II, h/a=1.0453",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.487101
+  "recorded_at": 1796683734.422395
  },
  "TbTwoFnIIB": {
   "value": 9.253394619465318,
@@ -3561,7 +3552,7 @@
   "desc": "f_n method II, h/a=1.1276",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.5125117
+  "recorded_at": 1796683734.4435833
  },
  "TbTwoFnIIC": {
   "value": 3.0359941824631504,
@@ -3570,7 +3561,7 @@
   "desc": "f_n method II, h/a=1.5431",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.5321636
+  "recorded_at": 1796683734.4685936
  },
  "TbTwoFnIID": {
   "value": 1.8374806420589243,
@@ -3579,7 +3570,7 @@
   "desc": "f_n method II, h/a=2.3524",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.5511022
+  "recorded_at": 1796683734.4930272
  },
  "TbTwoFnIIE": {
   "value": 1.4128734361893978,
@@ -3588,7 +3579,7 @@
   "desc": "f_n method II, h/a=3.7622",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.57007
+  "recorded_at": 1796683734.5169044
  },
  "TbTwoFtrIIA": {
   "value": -0.19410732306894363,
@@ -3597,7 +3588,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.4993691
+  "recorded_at": 1796683734.4285212
  },
  "TbTwoFtrIIB": {
   "value": -0.09830667267162878,
@@ -3606,7 +3597,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.5210054
+  "recorded_at": 1796683734.4549851
  },
  "TbTwoFtrIIC": {
   "value": -0.019531420635065404,
@@ -3615,7 +3606,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.5399296
+  "recorded_at": 1796683734.4793723
  },
  "TbTwoFtrIID": {
   "value": -0.0035231540714232234,
@@ -3624,7 +3615,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.5590172
+  "recorded_at": 1796683734.504003
  },
  "TbTwoFtrIIE": {
   "value": -0.0005621325019404324,
@@ -3633,7 +3624,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.5815985
+  "recorded_at": 1796683734.526107
  },
  "TbTwoFttIB": {
   "value": 2.1515777244727032,
@@ -3642,7 +3633,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.514201
+  "recorded_at": 1796683734.4458709
  },
  "TbTwoFttIC": {
   "value": 1.5674473969146916,
@@ -3651,7 +3642,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.5337346
+  "recorded_at": 1796683734.4707131
  },
  "TbTwoFttID": {
   "value": 1.307855394323132,
@@ -3660,7 +3651,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.5527265
+  "recorded_at": 1796683734.49536
  },
  "TbTwoFttIE": {
   "value": 1.1738103375391267,
@@ -3669,7 +3660,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.5730562
+  "recorded_at": 1796683734.5189326
  },
  "TbTwoFttIIA": {
   "value": 2.647977645506531,
@@ -3678,7 +3669,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.4887161
+  "recorded_at": 1796683734.4245856
  },
  "TbTwoFttIIB": {
   "value": 2.1515777258777917,
@@ -3687,7 +3678,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.5159483
+  "recorded_at": 1796683734.4481096
  },
  "TbTwoFttIIC": {
   "value": 1.56744739691469,
@@ -3696,7 +3687,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.5352871
+  "recorded_at": 1796683734.4728727
  },
  "TbTwoFttIID": {
   "value": 1.307855394323131,
@@ -3705,7 +3696,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.5542808
+  "recorded_at": 1796683734.497625
  },
  "TbTwoFttIIE": {
   "value": 1.1738103375391273,
@@ -3714,7 +3705,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.5761647
+  "recorded_at": 1796683734.520764
  },
  "TbTwoGrrIB": {
   "value": 1.3877103403545052,
@@ -3723,7 +3714,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.5175362
+  "recorded_at": 1796683734.450551
  },
  "TbTwoGrrIC": {
   "value": 1.0997987552124222,
@@ -3732,7 +3723,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.53677
+  "recorded_at": 1796683734.4750652
  },
  "TbTwoGrrID": {
   "value": 1.0249921655785394,
@@ -3741,7 +3732,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.555806
+  "recorded_at": 1796683734.4996865
  },
  "TbTwoGrrIE": {
   "value": 1.0059245736303315,
@@ -3750,7 +3741,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.5784376
+  "recorded_at": 1796683734.522533
  },
  "TbTwoGrrIIA": {
   "value": 1.6999475910385393,
@@ -3759,7 +3750,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.4920354
+  "recorded_at": 1796683734.4265232
  },
  "TbTwoGrrIIB": {
   "value": 1.387710341597829,
@@ -3768,7 +3759,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.519251
+  "recorded_at": 1796683734.452787
  },
  "TbTwoGrrIIC": {
   "value": 1.0997987552124222,
@@ -3777,7 +3768,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.5382662
+  "recorded_at": 1796683734.47721
  },
  "TbTwoGrrIID": {
   "value": 1.0249921655785388,
@@ -3786,7 +3777,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.5573473
+  "recorded_at": 1796683734.5019546
  },
  "TbTwoGrrIIE": {
   "value": 1.0059245736303335,
@@ -3795,7 +3786,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.5800223
+  "recorded_at": 1796683734.5243208
  },
  "TbTwoGrtIIA": {
   "value": -0.14557935900002245,
@@ -3804,7 +3795,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.5015874
+  "recorded_at": 1796683734.4305296
  },
  "TbTwoGrtIIB": {
   "value": -0.07373000301114478,
@@ -3813,7 +3804,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.5225875
+  "recorded_at": 1796683734.4569595
  },
  "TbTwoGrtIIC": {
   "value": -0.014648565476299304,
@@ -3822,7 +3813,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.5414608
+  "recorded_at": 1796683734.481515
  },
  "TbTwoGrtIID": {
   "value": -0.0026423655535678554,
@@ -3831,7 +3822,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.5605683
+  "recorded_at": 1796683734.5059257
  },
  "TbTwoGrtIIE": {
   "value": -0.0004215993764554437,
@@ -3840,7 +3831,7 @@
   "desc": "",
   "unit": "",
   "source": "code/record_tables.py",
-  "recorded_at": 1796682507.5831478
+  "recorded_at": 1796683734.5280561
  },
  "TcHoldout": {
   "value": 0.0726638719294237,
@@ -3849,6 +3840,6 @@
   "desc": "max hold-out error (%) of the contact-time integral, map sets",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1796683183.9541903
+  "recorded_at": 1796683736.1375883
  }
 }

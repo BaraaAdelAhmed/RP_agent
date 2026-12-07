@@ -16,7 +16,7 @@ R = lambda name, v, fmt="{:.3g}", desc="": record(name, float(v), fmt=fmt, desc=
 def setup():
     R("SweepNGaps", 22, "{:.0f}", "clearances per parametric family")
     fam = [v["holdout"] for k, v in D.items() if not k.startswith("map")]
-    R("SplineHoldout", 100 * max(fam), "{:.1f}", "max hold-out spline error (%), families")
+    R("SplineHoldout", 100 * max(fam), "{:.2f}", "max hold-out spline error (%), families")
     # contact-time error of the 14-gap map sets, every other gap left out
     from scipy.interpolate import CubicSpline
     w = 0.0
@@ -47,7 +47,7 @@ def convergence():
     F = {(r['M'], r['panel']): r for r in V.results(table="floor")}
     base = F[(80, 0.5)]
     R("FloorColloc", abs(F[(120, 0.5)]['f_n'] / base['f_n'] - 1), "{:.0e}", "M = 3N vs 2N, eps = 0.03")
-    R("FloorQuad", abs(F[(80, 0.25)]['f_n'] / base['f_n'] - 1), "{:.0e}", "panel 0.25/24 nodes vs 0.5/16")
+    R("FloorQuad", abs(F[(80, 0.25)]['f_n'] / base['f_n'] - 1), "{:.1e}", "panel 0.25/24 nodes vs 0.5/16")
     R("ResidFloor", base['resid_n'], "{:.0e}", "boundary residual, eps = 0.03, N = 40")
 
 
@@ -71,7 +71,7 @@ def resistance():
     c = derived.Curves("alpha=3,sigma=-0.9")
     E = np.geomspace(derived.EPS_C, derived.EPS_0, 2000)
     i = np.argmax(c.ft(E))
-    R("SigNegFtMax", c.ft(E)[i], "{:.3f}"); R("SigNegFtMaxEps", E[i], "{:.1f}")
+    R("SigNegFtMax", c.ft(E)[i], "{:.3f}"); R("SigNegFtMaxEps", E[i], "{:.2f}")
     R("BetaFtLow", d["beta=0.1"]["ft_c"], "{:.2f}"); R("BetaFtHigh", d["beta=inf"]["ft_c"], "{:.2f}")
     R("EtaFnLow", d["eta=0.25"]["fn_c"], "{:.2f}"); R("EtaFnHigh", d["eta=4.0"]["fn_c"], "{:.2f}")
 
@@ -87,11 +87,10 @@ def rolling():
     X = {k: [sweep.load_one(sweep.pset(alpha=a, sigma=s, kappa=k), sweep.MAP_EPS)['rolling']
              for a in sweep.MAP_ALPHA for s in sweep.MAP_SIGMA] for k in sweep.MAP_KAPPA}
     R("MapChiSolidMax", max(X[float('inf')]), "{:.3f}"); R("MapChiBubbleMin", min(X[0.0]), "{:.3f}")
-    R("MapEps", sweep.MAP_EPS, "{:.2f}")
     # independent check of the reversal for the drop at a rigid wall (eps = 0.1, both solutions, N = 36/40)
     I = V.results(table="roll", method="I", beta=10.0)[0]; II = V.results(table="roll", method="II", beta=10.0)[0]
     R("ChiDropWallCheck", II['rolling'], "{:.4f}", "kappa=1, beta=10, rigid wall, eps=0.1, method II N=40")
-    R("ChiDropWallAgree", abs(I['rolling'] / II['rolling'] - 1), "{:.0e}")
+    R("ChiDropWallAgree", abs(I['rolling'] / II['rolling'] - 1), "{:.1e}")
     R("ChiDropWallNoSlip", V.results(table="roll", method="II", beta=float('inf'))[0]['rolling'], "{:.4f}")
 
 
@@ -150,7 +149,7 @@ def effective_gap():
     R("CNormalMin", min(a), "{:.2f}"); R("CNormalMax", max(a), "{:.2f}")
     t = [v["ft"]["mean"] / v["ls_alpha"] for k, v in EG["sigma"].items() if k != "-0.9"]
     t += [v["ft"]["mean"] / v["ls_alpha"] for v in EG["eta"].values()]
-    R("CtRatioMin", min(t), "{:.1f}"); R("CtRatioMax", max(t), "{:.1f}")
+    R("CtRatioMin", min(t), "{:.2f}"); R("CtRatioMax", max(t), "{:.2f}")
 
 
 def budget():
@@ -173,10 +172,10 @@ def budget():
             est = v[m]["f"] - v[m]["I_tt"] / (6 * np.pi * 10.0)
             err.append((abs(est / B["default"][e][m]["f"] - 1), float(e)))
     R("SlipIdErrMax", 100 * max(err)[0], "{:.1f}")
-    R("SlipIdErrFar", 100 * min(err)[0], "{:.1f}")
+    R("SlipIdErrFar", 100 * min(err)[0], "{:.2f}")
     fsw = derived.Curves("alpha=10.0")
     R("BudgetConsistency", max(abs(v["normal"]["f"] / fsw.fn(float(e)) - 1) for e, v in B["default"].items()),
-      "{:.0e}", "f from the budget solves vs the sweep")
+      "{:.1e}", "f from the budget solves vs the sweep")
 
 
 if __name__ == "__main__":
