@@ -13,8 +13,7 @@ computed without an empirical closure.
 \label{sec:config}
 
 We consider a rigid, impermeable sphere of radius $a$, density $\rho_p$, thermal conductivity $k_p$ and thermal
-diffusivity $\alpha_p$, embedded in a fluid-saturated porous medium (\cref{fig:schematic}). Spherical coordinates
-$(r,\theta,\phi)$ are attached to the centre of the particle, with the polar axis along the unit vector $\ez$ that
+diffusivity $\alpha_p$, embedded in a fluid-saturated porous medium (\cref{fig:schematic}). We use spherical coordinates $(r,\theta,\phi)$ centred on the particle, with the polar axis along the unit vector $\ez$ that
 points from the centre to the pole of a thin metallic cap covering the hemisphere $0\le\theta\le\pi/2$. A collimated
 beam propagating in the direction $-\ez$ illuminates the cap. The power absorbed per unit area of the cap is
 $q(t)f(\theta)$, where $t$ is time,
@@ -54,11 +53,7 @@ The thermal P\'eclet number $Ua/\alpha_e$ is of order $10^{-5}$, so heat is tran
 displacement of the particle during one period, $|U|/\omega$, is a few tens of picometres (\cref{sec:dither}),
 so the boundary conditions are applied on the mean position $r=a$. The rotational diffusion time of the particle,
 $8\pi\mu a^3/(k_BT)\approx6$~s with $k_B$ the Boltzmann constant, exceeds the modulation period by three to eight
-orders of magnitude over the frequencies considered, so the orientation of the cap is fixed and the problem is axisymmetric about $\ez$. The Brinkman
-description requires a pore size $\sqrt K$ small compared with $a$ and an unsteady penetration depth larger than the
-pore size, $\omega K/\nu\ll1$. This ratio is at most $0.1$ for $K\le10^{-14}$~m$^2$ up to
-$\omega=10^{7}$~s$^{-1}$ and becomes marginal only for the most permeable gels at the highest frequencies (the same
-condition was used by El Sayed et al.\cite{elsayed2026oscillatory}). Finally, the cap is a few tens of nanometres
+orders of magnitude over the frequencies considered, so the orientation of the cap is fixed and the problem is axisymmetric about $\ez$. The Brinkman description requires a pore size $\sqrt K$ small compared with $a$, that is $\lambda\gg1$, and a viscous penetration depth larger than the pore size, $\omega K/\nu\ll1$. Beyond this frequency the flow inside a pore is no longer of Darcy type and the drag of the matrix becomes frequency dependent, as the dynamic permeability of Johnson et al.\cite{johnson1987theory} describes. In the dimensionless groups introduced below the second condition reads $\omega K/\nu=\varepsilon M^2/(\eta\lambda^2)\ll1$, so in a gel the model holds for $M\lesssim\lambda$; the same condition was used by El Sayed et al.\cite{elsayed2026oscillatory}. A liquid, $\lambda=0$, carries no such restriction. Results for $\lambda>0$ and $M>\lambda$ are formal continuations of the model, and they are marked as such where they appear. Finally, the cap is a few tens of nanometres
 thick; it fixes where heat is released, but its heat capacity and thermal resistance are neglected, and optical
 forces on the particle are not included (their effect superposes linearly and is discussed in \cref{sec:discussion}).
 The temperature rise is small enough for $\mu$, $k_e$ and $\mu_T$ to be evaluated at the ambient temperature
@@ -82,7 +77,7 @@ thermal penetration depth $\delta_T=\sqrt{2\alpha_e/\omega}=\sqrt2\,a/\OmT$, and
   M=a\sqrt{\frac{\omega\rho}{\varepsilon\mut}}=\sqrt{\Pi}\,\OmT
   \label{eq:Mdef}
 \end{equation}
-compares it with the viscous penetration depth. Because $\mathrm{Pr}\approx7$ in water, $\Pi\approx1/7$ and the
+compares it with the viscous penetration depth. Because $\mathrm{Pr}\approx7$ in water, $\Pi\approx1/7$ for $\varepsilon\eta=1$ (with $\varepsilon=0.95$ it is $5\%$ larger, within the uncertainty of $\eta$) and the
 viscous depth is about $\sqrt7$ times the thermal one. The symbols are collected in \cref{tab:symbols}.
 
 \begin{figure}[t]
@@ -102,7 +97,7 @@ viscous depth is about $\sqrt7$ times the thermal one. The symbols are collected
   water-saturated gel.}
   \label{tab:symbols}
   \small
-  \begin{tabular}{@{}l p{0.42\textwidth} p{0.33\textwidth}@{}}
+  \begin{tabular}{@{}l p{0.43\textwidth} p{0.32\textwidth}@{}}
     \toprule
     Symbol & Meaning & Baseline value \\
     \midrule
@@ -110,7 +105,7 @@ viscous depth is about $\sqrt7$ times the thermal one. The symbols are collected
     $k_p$, $\alpha_p$, $\rho_p$ & particle conductivity, diffusivity, density & 1.38 W\,m$^{-1}$K$^{-1}$, $8.7\times10^{-7}$ m$^2$s$^{-1}$, 2200 kg\,m$^{-3}$ \\
     $k_e$, $\alpha_e$ & effective conductivity and diffusivity of the medium & 0.6 W\,m$^{-1}$K$^{-1}$, $1.43\times10^{-7}$ m$^2$s$^{-1}$ \\
     $\mu$, $\mut=\eta\mu$, $\rho$ & fluid viscosity, effective viscosity, fluid density & $10^{-3}$ Pa\,s, $\eta=1$, 1000 kg\,m$^{-3}$ \\
-    $K$, $\varepsilon$ & permeability and porosity of the matrix & $10^{-15}$--$10^{-12}$ m$^2$, 0.95 \\
+    $K$, $\varepsilon$ & permeability and porosity of the matrix & $10^{-15}$--$10^{-12}$ m$^2$, 0.95--1 \\
     $\bar q$, $\beta$, $\omega$ & mean absorbed flux, modulation depth, angular frequency & --, $0\le\beta\le1$, $10^{3}$--$10^{8}$ s$^{-1}$ \\
     $\mu_T$, $\Uref=\mu_T\bar q/k_e$ & slip coefficient, velocity scale & -- \\
     $\lambda$, $\OmT$, $M$ & Brinkman, thermal and fluid Womersley numbers & 1--30, 0.1--30, $\sqrt{\Pi}\OmT$ \\

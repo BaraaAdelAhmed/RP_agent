@@ -1,0 +1,131 @@
+\section{Mode coefficients, surface traction and convergence}
+\label{app:math}
+
+This appendix gives the coefficients of the thermal and flow modes with the forms in which they are evaluated, derives
+the force and the stresslet from the surface traction, and reports the convergence of the truncated series; the notation is that of the main text. The
+coefficients are written in forms that stay of order one for large $\OmT$, which is what allows the closed forms of
+\cref{sec:closedforms} to be evaluated over the whole frequency range.
+
+\subsection{Coefficients of the thermal and flow modes}
+\label{app:coeffs}
+
+The Legendre coefficients of the cap distribution follow from \cref{eq:qn} with the recurrence $(2n+1)xP_n=(n+1)
+P_{n+1}+nP_{n-1}$, which reduces $\int_0^1xP_n\,\dd x$ to integrals of single polynomials, and from
+$\int_0^1P_m\,\dd x=[P_{m-1}(0)-P_{m+1}(0)]/(2m+1)$ for $m\ge1$, which follows from $(2m+1)P_m=P_{m+1}'-P_{m-1}'$
+and $P_m(1)=1$. With $P_{2j}(0)=(-1)^j(2j-1)!!/(2j)!!$ and $P_{2j+1}(0)=0$ the result is $q_0=1/4$, $q_1=1/2$,
+$q_n=0$ for odd $n\ge3$ and \cref{eq:q2k} for even $n$; the solver checks it against direct quadrature for $n\le13$.
+
+The spherical Hankel function has the finite representation
+\begin{equation}
+  h_n^{(1)}(z)=(-\ii)^{n+1}\,\frac{\e^{\ii z}}{z}\,p_n(z),\qquad
+  p_n(z)=\sum_{k=0}^{n}\frac{\ii^k\,(n+k)!}{k!\,(n-k)!\,(2z)^k},
+  \label{eq:hpoly}
+\end{equation}
+which gives, with \cref{eq:hpoly}, the admittance of the medium and the radial ratio in \cref{eq:thetasol} are
+\begin{equation}
+  \Lambda_e=\ii\sigma_e-1+\frac{\sigma_ep_n'(\sigma_e)}{p_n(\sigma_e)},\qquad
+  \frac{h_n^{(1)}(\sigma_er)}{h_n^{(1)}(\sigma_e)}=\frac{\e^{\ii\sigma_e(r-1)}}{r}\,\frac{p_n(\sigma_er)}{p_n(\sigma_e)},
+  \label{eq:Lambdae}
+\end{equation}
+in which the exponential factors that overflow for large $\OmT$ have cancelled. The admittance of the particle is
+written as $\Lambda_p=\sigma_pj_{n-1}(\sigma_p)/j_n(\sigma_p)-(n+1)$, from the recurrence $zj_n'=zj_{n-1}-(n+1)
+j_n$, and the ratio $j_n/j_{n-1}$ is evaluated by the continued fraction
+\begin{equation}
+  \frac{j_n(z)}{j_{n-1}(z)}=\cfrac{z}{2n+1-\cfrac{z^2}{2n+3-\cfrac{z^2}{2n+5-\cdots}}},
+  \label{eq:cfrac}
+\end{equation}
+computed backwards from a depth of $60+2|z|$ levels, which converges for every complex $z$. For $\OmT\to0$ the
+term $k=n$ dominates $p_n$, so $\sigma_ep_n'/p_n\to-n$ and \cref{eq:Lambdae} gives $\Lambda_e\to-(n+1)$, while
+\cref{eq:cfrac} gives $j_n/j_{n-1}\to z/(2n+1)$ and $\Lambda_p\to n$, which recovers \cref{eq:cns}. The amplitudes
+obtained in this way agree with an evaluation of \cref{eq:cn} in sixty-digit arithmetic for every case tested, up to
+$\OmT=60$.
+
+The flow modes use the modified spherical Bessel functions of the second kind,
+\begin{equation*}
+  k_0(z)=\frac{\pi}{2}\frac{\e^{-z}}{z},\qquad
+  k_1(z)=\frac{\pi}{2}\frac{\e^{-z}(1+z)}{z^2},\qquad
+  k_2(z)=\frac{\pi}{2}\frac{\e^{-z}(z^2+3z+3)}{z^3},
+\end{equation*}
+so that $k_1(\Gamma)/[\Gamma k_0(\Gamma)]=(1+\Gamma)/\Gamma^2$ and $k_2(\Gamma)/[\Gamma k_1(\Gamma)]=(\Gamma^2+3
+\Gamma+3)/[\Gamma^2(1+\Gamma)]$. Inserted in \cref{eq:EnFn} these give the coefficients of the two modes that reach
+the observables,
+\begin{equation}
+  E_1=-\frac U2+\Bigl(c_1-\frac{3U}{2}\Bigr)\frac{1+\Gamma}{\Gamma^2},\qquad
+  G_1g_1(1)=-\Bigl(c_1-\frac{3U}{2}\Bigr)\frac{1+\Gamma}{\Gamma^2},\qquad
+  E_2=c_2\,\frac{\Gamma^2+3\Gamma+3}{\Gamma^2(1+\Gamma)}.
+  \label{eq:E1E2}
+\end{equation}
+In the Stokes limit $\Gamma\to0$ the function $g_n$ is replaced by the Stokes solution $r^{2-n}$, which is the
+limit of $\Gamma^{n+1}rk_n(\Gamma r)$ up to a constant factor; the solver switches to it for $|\Gamma|<10^{-6}$ and
+checks that the velocity field is continuous across the switch.
+
+\subsection{Traction, force, stresslet and convergence}
+\label{app:traction}
+
+In this part $f$, $f'$ and $f''$ denote the radial function of one mode and its derivatives at $r=1$, and
+$\xi=\cos\theta$. The rotational part of each mode carries no pressure. For an axisymmetric solenoidal field described by
+\cref{eq:psidef}, the velocity is $\vv=\nabla\times[-\psi\,\bm e_\phi/(r\sin\theta)]$, the vorticity is
+$\nabla\times\vv=(\mathcal{E}^2\psi)\,\bm e_\phi/(r\sin\theta)$ (direct differentiation of \cref{eq:psidef}), and
+$\nabla^2\vv=-\nabla\times\nabla\times\vv$. For $\psi=g_nQ_n$ with $\mathcal{D}_ng_n=\Gamma^2g_n$ one has
+$\mathcal{E}^2\psi=\Gamma^2\psi$, so $\nabla\times\vv=-\Gamma^2[-\psi\,\bm e_\phi/(r\sin\theta)]$ and
+$\nabla\times\nabla\times\vv=-\Gamma^2\vv$; hence $\nabla^2\vv=\Gamma^2\vv$ and \cref{eq:helmholtzflow} gives
+$\nabla p=\bm0$. For
+the potential part, $\vv=\nabla\Phi_n$ with $\nabla^2\Phi_n=0$, so $\nabla^2\vv=\bm0$ and $\nabla p=-\Gamma^2\nabla
+\Phi_n$, which yields \cref{eq:pressure}.
+
+For mode $n$, $v_r=-n(n+1)fP_n/r^2$ and $v_\theta=f'\sin\theta P_n'/r$ give at $r=1$ the normal and tangential stresses \cref{eq:srr,eq:srt},
+\begin{equation}
+  \tau_{rr}=a_rP_n,\qquad b_r=n\Gamma^2E_n-2n(n+1)(f'-2f),
+  \label{eq:srr}
+\end{equation}
+\begin{equation}
+  \tau_{r\theta}=b_t\sin\theta P_n',\qquad b_t=f''-2f'+n(n+1)f,
+  \label{eq:srt}
+\end{equation}
+where $\tau_{rr}=-p+2\partial v_r/\partial r$ uses \cref{eq:pressure} and $\tau_{r\theta}=r\,\partial(v_\theta/r)/
+\partial r+r^{-1}\partial v_r/\partial\theta$ uses $\partial P_n(\cos\theta)/\partial\theta=-\sin\theta P_n'$. The
+axial traction is $t_z=\tau_{rr}\xi-\tau_{r\theta}\sin\theta$, and the force is
+$F_z=2\pi\int_{-1}^{1}[a_rP_n\xi-b_t(1-\xi^2)P_n']\,\dd\xi$. Since $\int_{-1}^1\xi P_n\,\dd\xi$ and $\int_{-1}^1
+(1-\xi^2)P_n'\,\dd\xi=2\int_{-1}^1\xi P_n\,\dd\xi$ vanish unless $n=1$, only the first mode contributes, and with
+$\int_{-1}^1\xi^2\dd\xi=2/3$ and $\int_{-1}^1(1-\xi^2)\dd\xi=4/3$,
+\begin{equation}
+  F_z=\frac{4\pi}{3}\,(b_r-2a_t)=\frac{4\pi}{3}\bigl(\Gamma^2E_1+4f-2f''\bigr).
+  \label{eq:Fstep}
+\end{equation}
+With $f=E_1+G_1g_1$ and $f''=2E_1+G_1g_1''$, where $g_1''=(2+\Gamma^2)g_1$ at $r=1$ from $\mathcal{D}_1g_1=\Gamma^2
+g_1$, the combination $4f-2f''$ equals $-2\Gamma^2G_1g_1(1)$, so that $F_z=(4\pi/3)\Gamma^2[E_1-2G_1g_1(1)]$.
+Substituting \cref{eq:E1E2},
+\begin{equation}
+  F_z=\frac{4\pi}{3}\Bigl[-\frac{\Gamma^2U}{2}+3\Bigl(c_1-\frac{3U}{2}\Bigr)(1+\Gamma)\Bigr],
+  \nonumber
+\end{equation}
+which, like \cref{eq:Fstep}, rearranges to \cref{eq:force}. The solver checks \cref{eq:force} against a direct Gauss--Legendre quadrature of
+the traction for steady and oscillating cases with and without slip.
+
+The stresslet component $S=S_{zz}$ of \cref{eq:stressletdef} at $r=1$, where $\xv=\nv$, is
+$S=2\pi\int_{-1}^1[\xi t_z-\tfrac13\tau_{rr}-2\xi v_z]\,\dd\xi$ with $v_z=v_r\xi-v_\theta\sin\theta$. Its integrand
+contains $P_n$ multiplied by $P_2$, so only $n=2$ contributes, and the integration of the polynomials gives
+\begin{equation}
+  S=\frac{8\pi}{15}b_r-\frac{8\pi}{5}b_t+\frac{32\pi}{5}f+\frac{16\pi}{5}f'
+  =\frac{16\pi}{15}\Gamma^2E_2+\frac{48\pi}{5}f-\frac{8\pi}{5}f''.
+  \label{eq:Sstep}
+\end{equation}
+With $f=E_2+G_2g_2$ and $f''=6E_2+G_2(6+\Gamma^2)g_2$ the last two terms reduce to $-(8\pi/5)\Gamma^2G_2g_2(1)$,
+and the condition $f(1)=0$, that is $G_2g_2(1)=-E_2$, gives from \cref{eq:Sstep} $S=(8\pi/3)\Gamma^2E_2$, which with \cref{eq:E1E2} is
+\cref{eq:stresslet}. The solver checks the closed form against a quadrature of the full Batchelor integrand.
+
+The temperature and velocity fields are sums of the modes truncated at $n=N$. \Cref{tab:convergence} lists five
+field values for $N$ from 4 to 64: the steady and oscillating surface temperature at the cap pole, where the
+convergence is slowest, the oscillating temperature on the axis at $r=1.2$, and the steady and oscillating polar
+velocity at $r=1.5$, $\theta=\pi/4$ for $\lambda=1$. The surface values converge algebraically, with a relative
+change of \valConvPoleErr\ between $N=32$ and $N=64$, consistent with the error estimate $N^{-3/2}$; off the surface
+the values agree to four significant digits from $N=16$ and change by at most \valConvFieldErr\ between $N=32$ and
+$N=64$.
+
+\begin{table}[t]
+  \centering
+  \caption{Convergence of the truncated mode sums with the number of modes $N$ (silica, $\kappa=2.3$, $\gamma=6.1$).}
+  \label{tab:convergence}
+  \small
+  \tablebody{figures/table_convergence.tex}
+\end{table}

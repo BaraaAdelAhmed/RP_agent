@@ -121,3 +121,13 @@ dither_lambda a/b (lambda = 0 vs 2) and stresslet_lambda a (lambda = 6 vs 30): m
 the lambda dependence is weak for lambda <~ 2 (Darcy drag only starts to matter) and saturates for lambda >> M
 (stresslet follows the thermal factor alone). Both are physical results stated in the text; maximum separations are
 well above the tolerance and the curves are distinguishable in the rendered figures.
+
+## 2nd draft (2026-12-07): validity bound M ≲ λ
+Expected: the Brinkman drag holds while the viscous depth exceeds the pore size, ωK/ν = εM²/λ² ≪ 1. Observed in the
+1st-draft figures: λ = 1 curves to Ω_T = 30 (εM²/λ² up to 130); the amplification at λ = 1 (κ = 300) appears only
+beyond M = λ. Verdict: gel curves beyond M = λ are formal continuations. Action: Figs. 5, 6, 8 regenerated at λ = 0
+(liquid, valid at all Ω_T): same qualitative shape, corner of Fig. 5 ordered by m*ε, gold phase peaks at 96° at
+Ω_T = 10.2 and returns toward 90°; Fig. 8: κ = 300 rises to 4.1 at Ω_T = 30 with a 32° lead, κ = 20 peaks at 1.91,
+κ = 0.2, 2.3 attenuated with lag — valid. Figs. 4, 7: open circles at M = λ and dotted high-frequency limits (Uwhigh
+slope −2 matches λ = 0 tail; Sinf = 0.50 matches λ = 0 plateau) — valid. Fig. 9: replotted from stored data with the
+M = λ line and shading in panel (b); the amplified region lies entirely to its right — valid, interpreted accordingly.

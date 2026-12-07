@@ -21,8 +21,8 @@ shear that the slip produces.} The reason is
 in \cref{eq:Sratio}: the stresslet mode exerts no net force, so the inertia of the particle does not filter it, and
 the thinning viscous layer raises the force dipole in proportion to $|\Gamma|$ while the thermal wave lowers $c_2$
 in proportion to $\OmT^{-1}$. The two effects cancel at high frequency, and in a liquid $|S_\omega|/S_s$ tends to the
-constant \valSasymSilica\ of \cref{eq:Sinf} with a vanishing phase lag, as the curve for $\lambda=0$ shows. Screening
-removes this compensation: for $\lambda\gg M$ the hydrodynamic factor stays close to its steady value, the stresslet
+constant \valSasymSilica\ of \cref{eq:Sinf} with a vanishing phase lag, as the curve for $\lambda=0$ and the dotted
+line show. Screening removes this compensation: for $\lambda\gg M$ the hydrodynamic factor stays close to its steady value, the stresslet
 decays with the thermal factor alone (to \valSRatioOmThirtyLamThirty\ at $\OmT=30$ for $\lambda=30$) and lags by
 almost $45^\circ$. For silica the oscillating stresslet never exceeds the steady one by more than a fraction of a
 percent (maximum \valSmaxSilica), so the particle remains a puller throughout the cycle. The steady stresslet itself
@@ -33,33 +33,42 @@ grows with screening, by a factor \valSsteadyRatioLamTen\ at $\lambda=10$, becau
   \includegraphics[width=\textwidth]{figures/fig_stresslet_lambda.pdf}
   \caption{Oscillating stresslet of a silica particle ($\kappa=2.3$, $\gamma=6.1$, $\Pi=1/7$): (a) $|S_\omega|/S_s$ and (b) phase lag $\varphi_S=\arg
   S_\omega$ as functions of $\OmT$ for four Brinkman numbers. In a liquid the ratio tends to the constant of
-  \cref{eq:Sinf}; screening makes it decay with the thermal factor.}
+  \cref{eq:Sinf} (dotted line); screening makes it decay with the thermal factor. Open circles, $M=\lambda$, the end
+  of the validity of the Brinkman model.}
   \label{fig:stresslet_lambda}
 \end{figure}
 
 The material of the particle decides whether the stress dipole can reverse (\cref{fig:stresslet_kappa}). A
 conducting particle keeps $c_2$ quasi-steady up to higher frequency, while the viscous layer already thins, so the
-hydrodynamic factor of \cref{eq:Sratio} wins. At $\lambda=1$ the oscillating stresslet exceeds the steady one by ten
-percent from $\OmT=\valSonsetKapHigh$ and reaches \valSmaxKapHigh\ times the steady value for $\kappa=300$ within the
-plotted range (\valSmaxKapTwenty\ for $\kappa=20$), leading the heating instead of lagging it. With
+hydrodynamic factor of \cref{eq:Sratio} wins. In a liquid the oscillating stresslet of a particle with $\kappa=300$
+exceeds the steady one by ten percent from $\OmT=\valSonsetKapHigh$ and reaches \valSmaxKapHigh\ times the steady
+value at the end of the plotted range, on its way to the limit \valSasymKapHigh\ of \cref{eq:Sinf}. It then leads the
+heating by \valSphaseKapHigh$^\circ$ instead of lagging it; for $\kappa=20$ the onset is at $\OmT=\valSonsetKapTwenty$
+and the maximum \valSmaxKapTwenty. With
 $|S_\omega|/S_s=\valSmaxKapHigh$, any modulation depth above $\beta=\valMinDepthReversal$ makes the stresslet change
 sign during the cycle, and with $\beta=1$ the particle is a pusher for a fraction \valPusherFraction\ of each period
 although its average stress dipole is that of a puller. \Cref{fig:map} maps where this happens. The black contour
 encloses the region where $|S_\omega|$ exceeds $S_s$ by more than ten percent. In a liquid it starts at
-$\kappa=\valKapCritLamZero$, below the high-frequency criterion $\kappa>\valKapAsym$ of \cref{sec:closedforms}
-because at intermediate frequencies the thermal factor of a moderately conducting particle has not yet started to
-fall while the hydrodynamic factor already grows; for $\lambda=3$ the region starts at $\kappa=\valKapCritLamThree$
-and at higher frequency. The dashed contours show that the region lies mostly where the dither has fallen well
+$\kappa=\valKapCritLamZero$, below the high-frequency criterion $\kappa>\valKapAsym$ of \cref{sec:closedforms}.
+The threshold is lower because at intermediate frequencies the thermal factor of a moderately conducting particle has not yet started to
+fall while the hydrodynamic factor already grows; for $\lambda=3$ the region starts at $\kappa=\valKapCritLamThree$,
+but only beyond $\OmT=\valOmValidLamThree$, where $M>\lambda$ and the Brinkman model has ceased to hold. Within the
+validity of the model a gel with $\lambda=3$ shows no amplification above ten percent for any $\kappa$ up to $1000$
+(searched with $\gamma=2.6\kappa$), and at $\lambda=1$ the stresslet of a particle with $\kappa=300$ is only \valSvalidLamOne\ times
+its steady value where $M=\lambda$. The dashed contours show that the region lies mostly where the dither has fallen well
 below the drift. \finding{Modulation therefore gives a conducting particle a stirring pattern that alternates between puller and
-pusher at a fixed mean position, a regime that does not exist under steady heating. The network of a gel
-suppresses it.} Pullers and pushers stir a suspension in opposite ways, the former drawing fluid in along the axis
-and the latter expelling it, and their collective dynamics differ qualitatively\cite{lauga2009hydrodynamics,ishikawa2006hydrodynamic};
-a single particle that switches between the two at the modulation frequency has no steady counterpart.
+pusher at a fixed mean position in a liquid, a regime that does not exist under steady heating. In a gel, within the
+validity of the Brinkman model, the network removes it.} Pullers and pushers stir a suspension in opposite ways, the former drawing fluid in along the axis
+and the latter expelling it, and their collective dynamics differ qualitatively\cite{lauga2009hydrodynamics,ishikawa2006hydrodynamic}.
+A single particle that switches between the two at the modulation frequency has no steady counterpart. Rohde et
+al.\cite{rohde2026programmable} recently switched synthetic swimmers between pusher and puller by changing the
+pattern of laser heating. Here the switch is produced by the time dependence of a uniform beam alone, through the
+competition of the thermal wave and the oscillating viscous layer.
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_stresslet_kappa.pdf}
-  \caption{Effect of the particle material on the oscillating stresslet for $\lambda=1$ and $\Pi=1/7$: (a) $|S_\omega|/S_s$ and
+  \caption{Effect of the particle material on the oscillating stresslet in a liquid, $\lambda=0$, for $\Pi=1/7$: (a) $|S_\omega|/S_s$ and
   (b) phase lag for four conductivity ratios ($\gamma=1$, 6.1, 50, 850). Conducting particles have $|S_\omega|>S_s$
   at high frequency, with a phase lead.}
   \label{fig:stresslet_kappa}
@@ -71,7 +80,8 @@ a single particle that switches between the two at the modulation frequency has 
   \caption{Regime map in the plane of the thermal Womersley number $\OmT$ and the conductivity ratio $\kappa$, with
   $\gamma=2.6\kappa$, $m^*\varepsilon=2.1$ and $\Pi=1/7$: colour, $\log_{10}(|S_\omega|/S_s)$; solid line, $|S_\omega|/S_s=1.1$, inside which the stress
   dipole reverses during part of each cycle for modulation depths above $S_s/|S_\omega|$; dashed lines,
-  $|U_\omega|/U_s$. (a) Liquid, $\lambda=0$; (b) gel, $\lambda=3$.}
+  $|U_\omega|/U_s$. (a) Liquid, $\lambda=0$; (b) gel, $\lambda=3$, where
+  the dotted line marks $M=\lambda$ and the shaded part to its right lies beyond the validity of the Brinkman model.}
   \label{fig:map}
 \end{figure}
 
@@ -95,15 +105,16 @@ but not completely, because the flow lags the heating.
   \includegraphics[width=\textwidth]{figures/fig_flow_reach.pdf}
   \caption{Reach of the oscillating stirring: ratio of the oscillating to the steady radial velocity of the mode
   $n=2$ on the equator, $\theta=\pi/2$, as a function of the distance $r$ for four frequencies; silica ($\kappa=2.3$,
-  $\gamma=6.1$), (a) $\lambda=0$,
-  (b) $\lambda=3$.}
+  $\gamma=6.1$, $\Pi=1/7$), (a) $\lambda=0$,
+  (b) $\lambda=3$, where the curves for $\OmT=10$ and 30 lie beyond $M=\lambda$ ($\OmT=\valOmValidLamThree$) and
+  show the trend of the model only.}
   \label{fig:flow_reach}
 \end{figure}
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_streamlines.pdf}
-  \caption{Streamlines in the laboratory frame for a silica particle ($\kappa=2.3$, $\gamma=6.1$), $\lambda=1$, $\OmT=2$, $\beta=1$: (a) steady
+  \caption{Streamlines in the laboratory frame for a silica particle ($\kappa=2.3$, $\gamma=6.1$), $\lambda=1$, $\OmT=2$ ($M=2/\sqrt7<\lambda$), $\beta=1$: (a) steady
   (time-averaged) flow; (b)--(e) instantaneous flow at four phases of the heating. Solid and dashed lines are
   streamlines with $\psi>0$ and $\psi<0$, the Stokes stream function of \cref{eq:psidef}; the cap is shaded.}
   \label{fig:streamlines}

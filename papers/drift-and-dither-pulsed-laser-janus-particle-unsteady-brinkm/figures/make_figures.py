@@ -51,6 +51,20 @@ def S_ratio(lam, om, kap=KAP, gam=GAM):
     return S.stresslet_closed(lam, om, kap, gam, P) / S.stresslet_closed(lam, 0.0, kap, gam, P)
 
 
+def om_valid(lam):
+    """Om_T at which M = lambda, i.e. omega K/nu = eps M^2/lambda^2 = 1 (eps = eta = 1): the unsteady Brinkman model
+    needs the pore size below the viscous penetration depth, so it holds for Om_T well below this value."""
+    return lam / np.sqrt(P)
+
+
+def mark_valid(axs, lam, ys, i):
+    """Hollow circle on each panel where the curve for lam > 0 reaches M = lambda (end of the Brinkman validity)."""
+    o = om_valid(lam)
+    if lam > 0 and o < OM[-1]:
+        for a, y in zip(axs, ys):
+            a.plot([o], [np.interp(np.log(o), np.log(OM), y)], "o", mfc="white", mec=COL[i], ms=4, zorder=5)
+
+
 # ------------------------------------------------------------------------------------- Fig. 2 validation
 def fig_validation():
     fig, ax = plt.subplots(1, 3, figsize=(W2, 2.1))
@@ -149,6 +163,10 @@ def fig_dither():
         ax[0].semilogx(OM, np.abs(u), color=COL[i], ls=LS[i], label=fr"$\lambda={l:g}$")
         ax[1].semilogx(OM, np.degrees(np.angle(u)), color=COL[i], ls=LS[i])
         ca[f"lam={l:g}"], cb[f"lam={l:g}"] = np.abs(u), np.degrees(np.angle(u))
+        mark_valid(ax, l, (np.abs(u), np.degrees(np.angle(u))), i)
+    oh = OM[OM >= 5]
+    uh = 3 / (np.sqrt(P) * oh ** 2 * (1 + 2 * ME) * (1 + KAP / np.sqrt(GAM))) / S.drift(0.0, KAP)
+    ax[0].semilogx(oh, uh, color="0.5", ls=":", lw=0.9, label="high-frequency limit")
     ax[0].set_ylabel(r"$|U_\omega|/U_s$")
     ax[1].set_ylabel(r"phase lag $\varphi_U$ (deg)")
     for a, lab in zip(ax, "ab"):
@@ -162,26 +180,32 @@ def fig_dither():
     plt.close(fig)
     save_csv("fig_dither_lambda", "a", OM, "OmT", ca, "log", "log")
     save_csv("fig_dither_lambda", "b", OM, "OmT", cb)
-    u0 = np.abs([U_ratio(0.0, o) for o in OM])
-    record("DitherHalfOm", OM[np.argmin(np.abs(u0 - 0.5))], "{:.2f}", "Om_T at |U_w|/U_s = 0.5, lam = 0")
-    u30 = np.abs([U_ratio(30.0, o) for o in OM])
-    record("DitherHalfOmLamThirty", OM[np.argmin(np.abs(u30 - 0.5))], "{:.1f}", "Om_T at 0.5, lam = 30")
+    from scipy.optimize import brentq
+    record("DitherHalfOm", brentq(lambda o: abs(U_ratio(0.0, o)) - 0.5, 0.5, 30), "{:.2f}",
+           "Om_T at |U_w|/U_s = 0.5, lam = 0 (root finding)")
+    record("DitherHalfOmLamThirty", brentq(lambda o: abs(U_ratio(30.0, o)) - 0.5, 0.5, 30), "{:.1f}",
+           "Om_T at 0.5, lam = 30 (root finding)")
     allmax = max(np.abs(U_ratio(l, o)) for l in np.linspace(0, 30, 31) for o in np.logspace(-3, 2, 300))
     for k, g in [(0.2, 1.0), (20.0, 50.0), (300.0, 850.0)]:
         allmax = max(allmax, max(np.abs(U_ratio(l, o, kap=k, gam=g)) for l in (0, 1, 3, 10, 30)
                                  for o in np.logspace(-3, 2, 200)))
     record("DitherMax", allmax, "{:.4f}", "max |U_w|/U_s over lam in [0,30], Om in [1e-3,100], four materials")
-    ph1 = np.degrees(np.angle(U_ratio(1.0, 1.0)))
-    record("PhaseLamOneOmOne", ph1, "{:.0f}", "phase lag deg, lam=1, Om=1")
-    phl = np.degrees(np.angle([U_ratio(1.0, o) for o in OM]))
-    record("PhaseMaxLamOne", phl.max(), "{:.0f}", "max phase lag deg, lam=1")
-    record("PhaseMaxOmLamOne", OM[phl.argmax()], "{:.1f}", "Om at max phase lag, lam=1")
+    ph1 = np.degrees(np.angle(U_ratio(0.0, 1.0)))
+    record("PhaseLamZeroOmOne", ph1, "{:.0f}", "phase lag deg, silica, lam=0, Om=1")
+    record("PhaseLamZeroOmThirty", np.degrees(np.angle(U_ratio(0.0, 30.0))), "{:.0f}", "phase lag deg, silica, lam=0, Om=30")
+    from scipy.optimize import minimize_scalar
+    rg = minimize_scalar(lambda lo: -np.degrees(np.angle(U_ratio(0.0, 10 ** lo, me=18.0))), bounds=(0, np.log10(30)),
+                         method="bounded", options={"xatol": 1e-8})
+    record("PhaseMaxGold", -rg.fun, "{:.0f}", "max phase lag deg, gold (m eps = 18), lam=0")
+    record("PhaseMaxOmGold", 10 ** rg.x, "{:.1f}", "Om_T at the max phase lag, gold, lam=0")
+    record("PhaseNinetyGold", brentq(lambda o: np.degrees(np.angle(U_ratio(0.0, o, me=18.0))) - 90, 1.0, 10 ** rg.x),
+           "{:.1f}", "Om_T where the phase lag of gold first reaches 90 deg, lam=0")
 
     # Fig. 5: particle inertia
     fig, ax = plt.subplots(1, 2, figsize=(W2, 2.4))
     ca, cb = {}, {}
     for i, me in enumerate([1.0, 2.1, 5.0, 18.0]):
-        u = np.array([U_ratio(1.0, o, me=me) for o in OM])
+        u = np.array([U_ratio(0.0, o, me=me) for o in OM])
         ax[0].semilogx(OM, np.abs(u), color=COL[i], ls=LS[i], label=fr"$m^*\varepsilon={me:g}$")
         ax[1].semilogx(OM, np.degrees(np.angle(u)), color=COL[i], ls=LS[i])
         ca[f"me={me:g}"], cb[f"me={me:g}"] = np.abs(u), np.degrees(np.angle(u))
@@ -208,7 +232,7 @@ def fig_dither():
     ca, cb = {}, {}
     mats = [(0.2, 1.0, "0.2"), (2.3, 6.1, "2.3"), (20.0, 50.0, "20"), (300.0, 850.0, "300")]
     for i, (k, g, nm) in enumerate(mats):
-        u = np.array([U_ratio(1.0, o, kap=k, gam=g) for o in OM])
+        u = np.array([U_ratio(0.0, o, kap=k, gam=g) for o in OM])
         ax[0].semilogx(OM, np.abs(u), color=COL[i], ls=LS[i], label=fr"$\kappa={nm}$")
         ax[1].semilogx(OM, np.degrees(np.angle(u)), color=COL[i], ls=LS[i])
         ca[f"kappa={nm}"], cb[f"kappa={nm}"] = np.abs(u), np.degrees(np.angle(u))
@@ -237,6 +261,9 @@ def fig_stresslet():
         ax[0].loglog(OM, np.abs(s), color=COL[i], ls=LS[i], label=fr"$\lambda={l:g}$")
         ax[1].semilogx(OM, np.degrees(np.angle(s)), color=COL[i], ls=LS[i])
         ca[f"lam={l:g}"], cb[f"lam={l:g}"] = np.abs(s), np.degrees(np.angle(s))
+        mark_valid(ax, l, (np.abs(s), np.degrees(np.angle(s))), i)
+    sinf0 = np.sqrt(P) * (2 * KAP + 3) / (3 * (1 + KAP / np.sqrt(GAM)))
+    ax[0].axhline(sinf0, color="0.5", ls=":", lw=0.9, label="high-frequency limit")
     ax[0].axhline(1, color="0.6", lw=0.6)
     ax[0].set_ylabel(r"$|S_\omega|/S_s$")
     ax[1].set_ylabel(r"phase lag $\varphi_S$ (deg)")
@@ -263,7 +290,7 @@ def fig_stresslet():
     record("SasymSilica", sinf, "{:.2f}", "high-frequency limit of |S_w|/S_s, silica, lam=0 (closed form)")
     from scipy.optimize import brentq
     kas = brentq(lambda k: np.sqrt(P) * (2 * k + 3) - 3 * (1 + np.sqrt(k / 2.6)), 0.1, 1e3)
-    record("KapAsym", kas, "{:.0f}", "kappa above which the high-frequency limit of |S_w|/S_s exceeds 1, lam=0, gam=2.6 kap")
+    record("KapAsym", kas, "{:.1f}", "kappa above which the high-frequency limit of |S_w|/S_s exceeds 1, lam=0, gam=2.6 kap")
     record("SsteadyRatioLamTen", S.stresslet_closed(10, 0, KAP, GAM, P).real / S.stresslet_closed(0, 0, KAP, GAM, P).real,
            "{:.1f}", "S_s(lam=10)/S_s(0)")
 
@@ -272,7 +299,7 @@ def fig_stresslet():
     ca, cb = {}, {}
     mats = [(0.2, 1.0, "0.2"), (2.3, 6.1, "2.3"), (20.0, 50.0, "20"), (300.0, 850.0, "300")]
     for i, (k, g, nm) in enumerate(mats):
-        s = np.array([S_ratio(1.0, o, kap=k, gam=g) for o in OM])
+        s = np.array([S_ratio(0.0, o, kap=k, gam=g) for o in OM])
         ax[0].loglog(OM, np.abs(s), color=COL[i], ls=LS[i], label=fr"$\kappa={nm}$")
         ax[1].semilogx(OM, np.degrees(np.angle(s)), color=COL[i], ls=LS[i])
         ca[f"kappa={nm}"], cb[f"kappa={nm}"] = np.abs(s), np.degrees(np.angle(s))
@@ -289,15 +316,24 @@ def fig_stresslet():
     plt.close(fig)
     save_csv("fig_stresslet_kappa", "a", OM, "OmT", ca, "log", "log")
     save_csv("fig_stresslet_kappa", "b", OM, "OmT", cb)
-    sk = np.abs([S_ratio(1.0, o, kap=300.0, gam=850.0) for o in OM])
-    record("SmaxKapHigh", sk.max(), "{:.1f}", "max |S_w|/S_s, kap=300, lam=1, Om <= 30")
-    record("SonsetKapHigh", OM[np.argmax(sk > 1.1)], "{:.1f}", "first Om with |S_w| > 1.1 S_s, kap=300, lam=1")
-    sk20 = np.abs([S_ratio(1.0, o, kap=20.0, gam=50.0) for o in OM])
-    record("SmaxKapTwenty", sk20.max(), "{:.2f}", "max |S_w|/S_s, kap=20, lam=1")
+    sk = np.abs([S_ratio(0.0, o, kap=300.0, gam=850.0) for o in OM])
+    record("SmaxKapHigh", sk.max(), "{:.1f}", "max |S_w|/S_s, kap=300, lam=0, Om <= 30")
+    record("SonsetKapHigh", brentq(lambda o: abs(S_ratio(0.0, o, kap=300.0, gam=850.0)) - 1.1, 0.5, OM[np.argmax(sk > 1.1)]),
+           "{:.1f}", "Om with |S_w| = 1.1 S_s, kap=300, lam=0 (root finding)")
+    record("SphaseKapHigh", -np.degrees(np.angle(S_ratio(0.0, 30.0, kap=300.0, gam=850.0))), "{:.0f}",
+           "phase lead deg of S_w, kap=300, lam=0, Om=30")
+    record("SasymKapHigh", np.sqrt(P) * 603 / (3 * (1 + 300 / np.sqrt(850))), "{:.1f}",
+           "high-frequency limit of |S_w|/S_s, kap=300, gam=850, lam=0")
+    sk20 = np.abs([S_ratio(0.0, o, kap=20.0, gam=50.0) for o in OM])
+    record("SmaxKapTwenty", sk20.max(), "{:.2f}", "max |S_w|/S_s, kap=20, lam=0")
+    record("SonsetKapTwenty", brentq(lambda o: abs(S_ratio(0.0, o, kap=20.0, gam=50.0)) - 1.1, 0.5, OM[np.argmax(sk20 > 1.1)]),
+           "{:.1f}", "Om with |S_w| = 1.1 S_s, kap=20, lam=0 (root finding)")
+    record("SvalidLamOne", abs(S_ratio(1.0, om_valid(1.0), kap=300.0, gam=850.0)), "{:.2f}",
+           "|S_w|/S_s, kap=300, lam=1, at M = lambda")
     # with q = qbar(1 + m cos wt), S(t) changes sign iff m |S_w| > S_s
-    record("MinDepthReversal", 1 / sk.max(), "{:.2f}", "smallest modulation depth giving stresslet reversal, kap=300, lam=1")
+    record("MinDepthReversal", 1 / sk.max(), "{:.2f}", "smallest modulation depth giving stresslet reversal, kap=300, lam=0")
     record("PusherFraction", np.arccos(1 / sk.max()) / np.pi, "{:.2f}",
-           "fraction of a cycle with S(t) < 0, kap=300, lam=1, Om=30, m=1")
+           "fraction of a cycle with S(t) < 0, kap=300, lam=0, Om=30, beta=1")
 
 
 # ------------------------------------------------------------------------------------- Fig. 9 flow reach
@@ -366,8 +402,46 @@ def fig_heating():
 
 
 # ------------------------------------------------------------------------------------- Fig. 11 regime map
-def fig_map():
-    """Regime map in the (Omega_T, kappa) plane, gamma = 2.6 kappa (inorganic solids in a water gel)."""
+def kap_crit(lam, omax):
+    """Smallest kappa (gamma = 2.6 kappa) with |S_w|/S_s = 1.1 for some Om_T <= omax (root finding); nan if none."""
+    from scipy.optimize import brentq
+    grid = np.logspace(-1, np.log10(omax), 300)
+    smax = lambda k: max(abs(S_ratio(lam, o, kap=k, gam=2.6 * k)) for o in grid)
+    return brentq(lambda k: smax(k) - 1.1, 1.0, 1000.0, xtol=1e-3) if smax(1000.0) > 1.1 else np.nan
+
+
+def fig_map(recompute=False):
+    """Regime map in the (Omega_T, kappa) plane, gamma = 2.6 kappa (inorganic solids in water).
+    By default replots the stored map (figures/data/map.npz) and adds the Brinkman validity line M = lambda."""
+    if not recompute and (DATA / "map.npz").exists():
+        d = np.load(DATA / "map.npz")
+        om, kap = d["om"], d["kap"]
+        fig, ax = plt.subplots(1, 2, figsize=(W2, 2.6), sharey=True)
+        for j, l in enumerate((0.0, 3.0)):
+            Sm, Um = d[f"S{j}"], d[f"U{j}"]
+            cs = ax[j].contourf(om, kap, np.log10(Sm), levels=np.linspace(-0.8, 0.8, 33), cmap="RdBu_r", extend="both")
+            ax[j].contour(om, kap, Sm, levels=[1.1], colors="k", linewidths=1.4)
+            c2 = ax[j].contour(om, kap, Um, levels=[0.1, 0.5, 0.9], colors="k", linewidths=0.7, linestyles="--")
+            ax[j].clabel(c2, fmt="%.1f", fontsize=6)
+            if l > 0:
+                ax[j].axvline(om_valid(l), color="k", ls=":", lw=1.0)
+                ax[j].axvspan(om_valid(l), om[-1], color="white", alpha=0.45, lw=0)
+                ax[j].text(om_valid(l) * 1.05, 0.15, r"$M=\lambda$", fontsize=7)
+            ax[j].set_xscale("log")
+            ax[j].set_yscale("log")
+            ax[j].set_xlabel(r"$\Omega_T$")
+            ax[j].set_title(f"({'ab'[j]})  $\\lambda={l:g}$", fontsize=8, loc="left")
+        ax[0].set_ylabel(r"$\kappa$")
+        cb = fig.colorbar(cs, ax=ax, pad=0.02)
+        cb.set_label(r"$\log_{10}(|S_\omega|/S_s)$")
+        fig.savefig(HERE / "fig_map.pdf", bbox_inches="tight")
+        plt.close(fig)
+        record("KapCritLamZero", kap_crit(0.0, 30.0), "{:.1f}",
+               "smallest kappa with |S_w| = 1.1 S_s for some Om <= 30, lam=0, gam=2.6 kap (root finding)")
+        record("KapCritLamThree", kap_crit(3.0, 30.0), "{:.0f}", "same, lam=3, Om <= 30 (beyond M = lambda)")
+        record("OmValidLamThree", om_valid(3.0), "{:.1f}", "Om_T at M = lambda for lambda = 3")
+        record("OmValidLamOne", om_valid(1.0), "{:.1f}", "Om_T at M = lambda for lambda = 1")
+        return
     om = np.logspace(-1, np.log10(30), 90)
     kap = np.logspace(-1, 3, 81)
     fig, ax = plt.subplots(1, 2, figsize=(W2, 2.6), sharey=True)
@@ -465,6 +539,11 @@ def physical_numbers():
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 1:          # run selected figure functions only, e.g. fig_dither fig_map
+        for name in sys.argv[1:]:
+            globals()[name]()
+        print("done")
+        sys.exit(0)
     fig_validation()
     fig_drift()
     fig_dither()

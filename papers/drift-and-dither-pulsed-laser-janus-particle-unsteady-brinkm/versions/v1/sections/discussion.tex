@@ -1,0 +1,28 @@
+\section{Discussion: what modulation can and cannot do}
+\label{sec:discussion}
+
+\Cref{sec:particle,sec:medium} separate two consequences of modulating the laser at fixed mean power. Modulation
+cannot make the particle swim faster or reverse: the drift depends only on the mean flux, and the dither is filtered
+by the thermal wave and by the inertia of particle and fluid, both of which only attenuate and delay the response. In
+every case computed the dither stayed below the drift, and above $\OmT\approx\valDitherHalfOm$ it is a displacement of
+tens of picometres. Modulation can, however, change how the particle acts on its surroundings. The force-free
+stresslet mode escapes the inertial filter, so the stirring persists to frequencies at which the translation no longer
+responds, and for conducting particles fluid inertia raises the force dipole above its steady value and reverses it
+during part of each cycle. The excess heating, on the other hand, is confined to a thermal penetration depth. The
+frequency of modulation is therefore a control of how strongly and how locally a particle stirs and heats a gel, at
+a mean speed fixed by the mean power.
+
+These results rest on a linear theory, and its limits mark where they stop applying. The dither displacement of a few
+tens of picometres is far below the particle size, so the linearisation of the boundary conditions holds. The
+linearisation of the slip in the temperature requires temperature rises small enough for $\mu_T$ and $\mu$ to stay
+constant, which fails near the cap at high laser power. The model fixes the orientation of the cap and assumes that
+the illuminated hemisphere faces the beam; a particle that rotates out of the beam heats its cap less, and the drift
+then depends on orientation. Optical forces were left out. Radiation pressure on the cap is proportional to $q(t)$
+and directed along the beam, so it adds the response of a rigid sphere driven by a harmonic force, a dither without
+thermal lag that superposes on the present one \TODO{authors: estimate the radiation-pressure force for the
+experimental beam and compare with the thermophoretic thrust $4\pi(1+\Gamma)c_1$}. The Brinkman description assumes
+a rigid matrix and pores smaller than the particle; in soft gels the network deforms with the flow, and the value of
+$\mu_T$ inside a gel is not known. Finally, the cap is treated as a surface source; for nanosecond pulses, as in the
+experiments of Khoshzaban et al.\cite{khoshzaban2025dynamics}, the heat capacity of the cap and the nonlinear
+heating of the liquid next to it become important. Within these limits the stirring results are robust because they
+follow from the ratio \cref{eq:Sratio}, which does not depend on $\mu_T$ or on the mean power.

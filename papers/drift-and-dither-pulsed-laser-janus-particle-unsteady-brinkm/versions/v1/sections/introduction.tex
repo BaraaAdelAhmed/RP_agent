@@ -1,0 +1,56 @@
+\section{Introduction}
+\label{sec:intro}
+% Guide points only: the authors write this section.
+
+\subsection{Laser-driven Janus particles and modulated heating}
+\begin{itemize}
+  \item Self-thermophoresis: a Janus particle with a light-absorbing (gold) cap heats itself and moves in its own
+    temperature gradient; demonstrated by Jiang et al.\cite{jiang2010active}; flow field and slip-velocity picture by
+    Bickel et al.\cite{bickel2013flow}; theory of laser-heated spheres by Avital and Miloh\cite{avital2021self};
+    colloid transport by interfacial forces reviewed by Anderson\cite{anderson1989colloid}.
+  \item Light-activated nanopropellers (Truong et al.\cite{truong2026light}) and pulsed-laser interaction with Janus
+    particles (Khoshzaban et al.\cite{khoshzaban2025dynamics}): experiments already use pulsed or modulated
+    illumination, so the heating is time-dependent on the time scale of heat diffusion across the particle.
+  \item Applications: drug delivery and micro-surgery in gels, mucus, extracellular matrix and tissue; these media
+    behave as porous Brinkman media for particles larger than the pore size. \TODO{citation needed: Janus particles
+    in biological gels and tissue}
+  \item Question: what does modulated heating do to the motion of the particle and to the flow and heating it
+    produces in a gel?
+\end{itemize}
+
+\subsection{Swimming and transport in porous and unsteady environments}
+\begin{itemize}
+  \item Steady locomotion in Brinkman media: Leshansky\cite{leshansky2009enhanced} (enhanced propulsion of
+    swimmers that push on the network); Nganguia and Pak\cite{nganguia2018squirming} (squirmer: tangential slip
+    gives a speed that decreases with the screening); Guzm\'an-Lastra and Lushi\cite{guzmanlastra2025microswimmer}
+    (flows of swimmers in Brinkman media); Zhang et al.\cite{zhang2025numerical} (steady self-diffusiophoresis of a
+    Janus particle in a Brinkman medium).
+  \item Unsteady swimming in a viscous fluid: Wang and Ardekani\cite{wang2012unsteady}; Magar and
+    Pedley\cite{magar2005average}; Redaelli et al.\cite{redaelli2023hydrodynamic} (force on a squirmer with
+    time-dependent velocity); Maity and Burada\cite{maity2022unsteady}; Lamb-type solution of the unsteady Stokes
+    equations by Fouxon et al.\cite{fouxon2022lamb}; squirmer model by Blake\cite{blake1971spherical}.
+  \item Thermophoresis and oscillatory transport in Brinkman media: Faltas et al.\cite{faltas2023thermophoresis};
+    Ayman et al.\cite{ayman2024influence}; Brinkman's drag\cite{brinkman1949calculation}; oscillatory
+    thermocapillary migration of a porous particle (drift plus a zero-mean harmonic, confinement of the oscillating
+    temperature within the penetration depth) by El Sayed et al.\cite{elsayed2026oscillatory}; time-evolving
+    Brinkman flow and unsteady drag with inertia by El-Sapa et al.\cite{elsapa2026time}.
+  \item Gap: in all oscillatory studies the forcing is an imposed uniform gradient that excites only the first
+    (translational) mode. A self-heated cap excites every Legendre mode, including the stresslet mode that sets how
+    the particle stirs the medium; no study combines this self-generated multi-mode forcing with thermal waves, an
+    unsteady Brinkman medium and particle inertia.
+\end{itemize}
+
+\subsection{Contributions and organisation}
+\begin{itemize}
+  \item Exact solution of the linear problem: thermal waves in the particle and the medium for a cap flux of
+    arbitrary Legendre content; unsteady Brinkman modes; force from the full surface traction (pressure and viscous stress); stresslet from the Batchelor integral in closed form.
+  \item Closed forms for the drift $U_s(\lambda,\kappa)$, the dither $U_\omega$ and the oscillating stresslet
+    $S_\omega$, with their low- and high-frequency limits and the reversal criteria.
+  \item Results: the particle did not reverse in any case computed; inertia filters the dither while the stirring persists to higher
+    frequency; fluid inertia amplifies the stress dipole of conducting particles and makes it reverse within each
+    cycle, and Brinkman screening suppresses this; the excess heating stays within one thermal penetration depth.
+  \item Organisation: problem formulation (\cref{sec:formulation}); exact solution (\cref{sec:analysis}); motion of
+    the particle, drift and dither (\cref{sec:particle}); action on the medium, stirring and heating
+    (\cref{sec:medium}); what modulation can and cannot do and the limits of the model (\cref{sec:discussion});
+    conclusions (\cref{sec:conclusions}); mode coefficients, traction integrals and convergence in \cref{app:math}.
+\end{itemize}

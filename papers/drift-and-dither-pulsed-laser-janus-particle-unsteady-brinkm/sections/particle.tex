@@ -13,7 +13,8 @@ The baseline is a silica sphere of radius $1~\mu$m in a water-saturated gel (\cr
 $\OmT=1$ corresponds to $\omega=\valOmegaUnit$~s$^{-1}$, a modulation frequency of \valFreqUnitkHz~kHz; since the frequency scales as $\OmT^2$,
 the range $0.1\le\OmT\le30$ covers modulation from about 200~Hz to about 20~MHz, and larger particles shift it
 down as $a^{-2}$.
-Permeabilities of hydrogels and tissue between $10^{-15}$ and $10^{-12}$~m$^2$ give $1\le\lambda\le30$, and
+Permeabilities of hydrogels and tissue between $10^{-15}$ and $10^{-12}$~m$^2$ (hydraulic permeabilities of
+agarose gels were measured by Johnson and Deen\cite{johnson1996hydraulic}) give $1\le\lambda\le30$, and
 $\lambda=0$ is the liquid limit. Four materials span the conductivity ratio: polystyrene ($\kappa=0.2$,
 $\gamma=1$), silica ($\kappa=2.3$, $\gamma=6.1$), an oxide ceramic ($\kappa=20$, $\gamma=50$) and a highly conducting
 particle such as silicon ($\kappa=300$, $\gamma=850$); for solids in water $\gamma\approx2.6\kappa$, because their
@@ -94,7 +95,10 @@ $\OmT=\valDitherHalfOm$ in a liquid and at $\OmT=\valDitherHalfOmLamThirty$ for 
 $\OmT^{-2}$ with a lag approaching $90^\circ$, as \cref{eq:Uwhigh} predicts. Screening moves the corner to higher
 frequency because the Darcy drag $\lambda^2$ dominates the inertia $M^2$ up to $M\approx\lambda$, so the mechanical
 factor remains close to its steady value; for $\lambda=30$ the hydrodynamic part of the lag has not developed within
-the plotted range. Over all screening numbers, frequencies and the four materials computed, $|U_\omega|/U_s$ does not exceed
+the plotted range. The open circles mark $M=\lambda$, beyond which the Brinkman model no longer holds
+(\cref{sec:config}). Within its range of validity the inertia of fluid and particle are both of relative order
+$M^2/\lambda^2$, so in a gel the mechanical factor stays quasi-steady and the dither is filtered by the thermal wave
+alone. The inertial effects discussed next are therefore those of a particle in a liquid. Over all screening numbers, frequencies and the four materials computed, $|U_\omega|/U_s$ does not exceed
 \valDitherMax. The dither is at most equal to the drift, so even with full modulation, $\beta=1$, the particle did
 not move backward in any case computed. The thermal factor and the mechanical factor of \cref{eq:Uw} are both responses of dissipative
 systems without a restoring force, and each only attenuates and delays. In physical units the dither is small: for a
@@ -107,17 +111,20 @@ alone.
   \includegraphics[width=\textwidth]{figures/fig_dither_lambda.pdf}
   \caption{Dither of a silica particle ($\kappa=2.3$, $\gamma=6.1$, $m^*\varepsilon=2.1$, $\Pi=1/7$): (a) amplitude
   $|U_\omega|/U_s$ and (b) phase lag $\varphi_U=\arg U_\omega$ as functions of $\OmT$ for four Brinkman numbers. The
-  dither stays below the drift and decays as $\OmT^{-2}$ with a lag tending to $90^\circ$.}
+  dither stays below the drift and decays as $\OmT^{-2}$ with a lag tending to $90^\circ$; dotted line, the
+  high-frequency limit \cref{eq:Uwhigh} for $\lambda=0$; open circles, $M=\lambda$, the end of the validity of the
+  Brinkman model for each $\lambda>0$.}
   \label{fig:dither_lambda}
 \end{figure}
 
-The inertia of the particle sets the corner, as \cref{fig:dither_inertia} shows for $\lambda=1$ and density
+In a liquid the inertia of the particle sets the corner, as \cref{fig:dither_inertia} shows for $\lambda=0$ and density
 ratios from a neutrally buoyant polymer ($m^*\varepsilon=1$) through silica and magnetite to gold
 ($m^*\varepsilon=18$). The thermal lag of $c_1$ alone (grey line) saturates at $45^\circ$; the rest of the lag is
-mechanical. For silica at $\OmT=1$ the total lag is only \valPhaseLamOneOmOne$^\circ$, and it reaches
-\valPhaseMaxLamOne$^\circ$ at the end of the range. A heavier particle lowers the corner and increases the lag. For
+mechanical. For silica at $\OmT=1$ the total lag is only \valPhaseLamZeroOmOne$^\circ$, and it reaches
+\valPhaseLamZeroOmThirty$^\circ$ at the end of the range. A heavier particle lowers the corner and increases the lag. For
 gold, the inertia of the particle dominates the denominator of \cref{eq:Uw} before the history force has grown, so the
-mechanical lag first approaches $90^\circ$ and the total lag overshoots $90^\circ$ near $\OmT\approx8$. At
+mechanical lag first approaches $90^\circ$ and the total lag passes $90^\circ$ at $\OmT=\valPhaseNinetyGold$ and
+peaks at \valPhaseMaxGold$^\circ$ at $\OmT=\valPhaseMaxOmGold$. At
 higher frequency the term $\Gamma$ of the thrust brings the mechanical part back to $45^\circ$ and the total to the
 $90^\circ$ of \cref{eq:Uwhigh}. The conductivity of the particle
 acts through the thermal factor only (\cref{fig:dither_kappa}): a conducting particle exchanges heat with its
@@ -129,7 +136,7 @@ at the same mean power only adds a small, delayed oscillation to the drift.
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_dither_inertia.pdf}
-  \caption{Effect of particle inertia on the dither in a gel with $\lambda=1$ ($\kappa=2.3$, $\gamma=6.1$):
+  \caption{Effect of particle inertia on the dither in a liquid, $\lambda=0$ ($\kappa=2.3$, $\gamma=6.1$, $\Pi=1/7$):
   (a) amplitude and (b) phase lag for four values of $m^*\varepsilon$, from a neutrally buoyant particle to gold. The
   grey line in (b) is the thermal lag $\arg c_1$ alone.}
   \label{fig:dither_inertia}
@@ -138,7 +145,7 @@ at the same mean power only adds a small, delayed oscillation to the drift.
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_dither_kappa.pdf}
-  \caption{Effect of the particle material on the dither for $\lambda=1$, $m^*\varepsilon=2.1$ and $\Pi=1/7$: (a) amplitude and
+  \caption{Effect of the particle material on the dither in a liquid, $\lambda=0$, for $m^*\varepsilon=2.1$ and $\Pi=1/7$: (a) amplitude and
   (b) phase lag for four conductivity ratios, with $\gamma=1$, 6.1, 50 and 850 respectively.}
   \label{fig:dither_kappa}
 \end{figure}

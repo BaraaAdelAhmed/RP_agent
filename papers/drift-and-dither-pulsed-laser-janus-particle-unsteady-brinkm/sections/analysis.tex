@@ -53,7 +53,8 @@ The surface temperature then oscillates with an amplitude that falls as $\OmT^{-
 $45^\circ$ (with the factor $\e^{-\ii t}$ a positive argument is a lag), whatever the mode. \finding{The material enters only through $\kappa/\sqrt\gamma$, which is the ratio of the thermal effusivity
 $k_p/\sqrt{\alpha_p}$ of the particle to the effusivity $k_e/\sqrt{\alpha_e}$ of the medium. At high frequency the
 heat released at the cap is shared between the two sides in proportion to their effusivities, not to their
-conductivities.} \TODO{supporting reference needed: effusivity partition of a periodic surface heat source} The functions in \cref{eq:thetasol,eq:cn} overflow in floating point for
+conductivities.} The same partition governs every periodic diffusion-wave field at an interface, as described by
+Mandelis\cite{mandelis2001diffusion}. The functions in \cref{eq:thetasol,eq:cn} overflow in floating point for
 $\OmT\gtrsim25$; we evaluate $\Lambda_e$ from the finite polynomial form of $h_n^{(1)}$, $\Lambda_p$ from the
 continued fraction for $j_n/j_{n-1}$, and the radial ratios in \cref{eq:thetasol} in a form that factors out the
 exponentials, which keeps every quantity of order one (details in \cref{app:coeffs}). The slip that drives the flow follows from \cref{eq:flowbc,eq:thetasol}: because $\dd P_n(\cos\theta)/\dd\theta=
@@ -119,8 +120,7 @@ The first term is the force on a rigid sphere translating in the unsteady Brinkm
 Brinkman's drag $6\pi(1+\lambda+\lambda^2/9)$\cite{brinkman1949calculation}, and for $\lambda=0$, $\Gamma=
 \e^{-\ii\pi/4}M$, it contains the Stokes drag, the Basset history force (the term $\Gamma$) and the added mass of half
 the displaced fluid (the term $\Gamma^2/9=-\ii M^2/9$). The added mass is the inertia of the fluid that must be accelerated together with the sphere. The history force records the delay with which vorticity diffuses away from
-the accelerating surface \TODO{citation: Landau and Lifshitz, Fluid Mechanics, oscillating
-sphere}. For general $\lambda$ and $M$ it is the frequency-domain form of the rigid-sphere drag in the
+the accelerating surface; both appear in the equation of motion of a small sphere derived by Maxey and Riley\cite{maxey1983equation}. For general $\lambda$ and $M$ it is the frequency-domain form of the rigid-sphere drag in the
 time-evolving Brinkman flow studied by El-Sapa et al.\cite{elsapa2026time} \TODO{authors: confirm term by term
 against the rigid limit of their transform-domain result}. The
 second term is the thrust of the slip. The pressure alone, $(4\pi/3)\Gamma^2E_1$, would miss the viscous part of
@@ -195,7 +195,8 @@ can happen at high frequency. The numerator grows with the conductivity $2\kappa
 conducting particle reduces most, while the denominator grows only with the effusivity ratio; for $\lambda=0$ the
 limit exceeds one when $\sqrt\Pi(2\kappa+3)>3(1+\kappa/\sqrt\gamma)$, which for solids with $\gamma\approx2.6\kappa$
 in water means $\kappa>\valKapAsym$. The Brinkman factor $3(1+\lambda)/(\lambda^2+3\lambda+3)$ reduces the limit and
-delays it to $M\gg\lambda$, so screening suppresses the amplification.
+delays it to $M\gg\lambda$, beyond the validity of the Brinkman model ($M\lesssim\lambda$, \cref{sec:config}); in a
+gel the amplification is therefore suppressed, and \cref{eq:Sinf} applies to liquids.
 
 The last observable is the medium temperature. Relative to the steady part, its oscillating part on the axis decays as $\e^{-\OmT(d-1)/\sqrt2}$
 at a distance $d$ from the centre. Each $h_n^{(1)}(\sigma_er)$ carries the factor $\e^{\ii\sigma_er}$ with $\Im\sigma_e=\OmT/\sqrt2$, while $\Theta^s$ decays algebraically. The excess heating

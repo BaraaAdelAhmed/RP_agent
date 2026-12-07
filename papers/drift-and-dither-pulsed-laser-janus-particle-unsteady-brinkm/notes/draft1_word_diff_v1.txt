@@ -1,0 +1,451 @@
+=================== main.tex
+diff --git a/home/user/rp_agent/papers/drift-and-dither-pulsed-laser-janus-particle-unsteady-brinkm/versions/v1/main.tex b/home/user/rp_agent/papers/drift-and-dither-pulsed-laser-janus-particle-unsteady-brinkm/main.tex
+index efde2e3..2571a96 100644
+--- a/home/user/rp_agent/papers/drift-and-dither-pulsed-laser-janus-particle-unsteady-brinkm/versions/v1/main.tex
++++ b/home/user/rp_agent/papers/drift-and-dither-pulsed-laser-janus-particle-unsteady-brinkm/main.tex
+@@ -59,5 +59,7 @@
+% ---------------------------------------------------------------------------------------------
+% Candidate titles (notes/title_options.md):
+% {+0. Stirring without swimming: a Janus sphere under modulated laser heating in liquids and Brinkman gels+}
+{+%    [CHOSEN, 2nd draft: conveys strongest point 1 and the liquid/gel contrast of point 4]+}
+{+%+} 1. Self-thermophoresis of a Janus sphere under modulated heating in an unsteady Brinkman medium   [-[CHOSEN]-]{+[1st draft]+}
+% 2. Exact multipole solution for a modulated self-thermophoretic Janus particle in an unsteady
+%    Brinkman medium
+@@ -68,5 +70,5 @@
+% 5. Drift, dither and stir: a pulsed-laser Janus particle in an unsteady Brinkman medium
+% ---------------------------------------------------------------------------------------------
+[-\title{Self-thermophoresis of-]{+\title{Stirring without swimming:+} a Janus sphere under modulated {+laser+} heating in [-an unsteady-]{+liquids and+} Brinkman [-medium}-]{+gels}+}
+
+\author[1]{Samar A. Mahrous}
+
+=================== numbers.tex
+diff --git a/home/user/rp_agent/papers/drift-and-dither-pulsed-laser-janus-particle-unsteady-brinkm/versions/v1/numbers.tex b/home/user/rp_agent/papers/drift-and-dither-pulsed-laser-janus-particle-unsteady-brinkm/numbers.tex
+index 7006135..1bb5696 100644
+--- a/home/user/rp_agent/papers/drift-and-dither-pulsed-laser-janus-particle-unsteady-brinkm/versions/v1/numbers.tex
++++ b/home/user/rp_agent/papers/drift-and-dither-pulsed-laser-janus-particle-unsteady-brinkm/numbers.tex
+@@ -4,6 +4,6 @@
+\newcommand{\valConvPoleErr}{\ensuremath{4\times10^{-5}}}  % relative change of Theta_s at the cap pole from N=32 to 64 [figures/convergence.py]
+\newcommand{\valDitherAmpPm}{33}  % dither displacement amplitude (pm), U_s = 5 um/s, Om=1, lam=1 [figures/make_figures.py]
+[-\newcommand{\valDitherHalfOm}{3.46}-]{+\newcommand{\valDitherHalfOm}{3.45}+}  % Om_T at |U_w|/U_s = 0.5, lam = 0 {+(root finding)+} [figures/make_figures.py]
+\newcommand{\valDitherHalfOmLamThirty}{4.8}  % Om_T at 0.5, lam = 30 {+(root finding)+} [figures/make_figures.py]
+\newcommand{\valDitherMax}{1.0000}  % max |U_w|/U_s over lam in [0,30], Om in [1e-3,100], four materials [figures/make_figures.py]
+\newcommand{\valDitherOverDrift}{0.16}  % max ratio of dither amplitude to drift per cycle [figures/make_figures.py]
+@@ -17,21 +17,32 @@
+\newcommand{\valHeatSurfOmThree}{0.40}  % |Theta_w|/Theta_s at cap pole, Om=3 [figures/make_figures.py]
+\newcommand{\valHeatTwoOmThree}{0.055}  % same at d=2a [figures/make_figures.py]
+[-\newcommand{\valKapAsym}{10}-]{+\newcommand{\valKapAsym}{10.4}+}  % kappa above which the high-frequency limit of |S_w|/S_s exceeds 1, lam=0, gam=2.6 kap [figures/make_figures.py]
+[-\newcommand{\valKapCritLamThree}{20}-]{+\newcommand{\valKapCritLamThree}{19}+}  % same, [-lam=3-]{+lam=3, Om <= 30 (beyond M = lambda)+} [figures/make_figures.py]
+[-\newcommand{\valKapCritLamZero}{6}-]{+\newcommand{\valKapCritLamZero}{5.4}+}  % smallest kappa with |S_w| [->-]{+=+} 1.1 S_s for some Om <= 30, lam=0, gam=2.6 kap {+(root finding)+} [figures/make_figures.py]
+[-\newcommand{\valMinDepthReversal}{0.28}-]{+\newcommand{\valMinDepthReversal}{0.24}+}  % smallest modulation depth giving stresslet reversal, kap=300, [-lam=1-]{+lam=0 [figures/make_figures.py]+}
+{+\newcommand{\valOmValidLamOne}{2.6}  % Om_T at M = lambda for lambda = 1 [figures/make_figures.py]+}
+{+\newcommand{\valOmValidLamThree}{7.9}  % Om_T at M = lambda for lambda = 3+} [figures/make_figures.py]
+\newcommand{\valOmegaUnit}{\ensuremath{1.43\times10^{5}}}  % omega (rad/s) at Om_T = 1 for a = 1 micron in water [figures/make_figures.py]
+\newcommand{\valPeakRatioLowOm}{1.96}  % peak modulated/CW at the pole, Om=0.1 [figures/make_figures.py]
+\newcommand{\valPhaseLamOneOmOne}{9}  % phase lag deg, lam=1, Om=1 [figures/make_figures.py]
+{+\newcommand{\valPhaseLamZeroOmOne}{11}  % phase lag deg, silica, lam=0, Om=1 [figures/make_figures.py]+}
+{+\newcommand{\valPhaseLamZeroOmThirty}{88}  % phase lag deg, silica, lam=0, Om=30 [figures/make_figures.py]+}
+{+\newcommand{\valPhaseMaxGold}{96}  % max phase lag deg, gold (m eps = 18), lam=0 [figures/make_figures.py]+}
+\newcommand{\valPhaseMaxLamOne}{88}  % max phase lag deg, lam=1 [figures/make_figures.py]
+{+\newcommand{\valPhaseMaxOmGold}{10.2}  % Om_T at the max phase lag, gold, lam=0 [figures/make_figures.py]+}
+\newcommand{\valPhaseMaxOmLamOne}{30.0}  % Om at max phase lag, lam=1 [figures/make_figures.py]
+[-\newcommand{\valPusherFraction}{0.41}-]{+\newcommand{\valPhaseNinetyGold}{5.5}  % Om_T where the phase lag of gold first reaches 90 deg, lam=0 [figures/make_figures.py]+}
+{+\newcommand{\valPusherFraction}{0.42}+}  % fraction of a cycle with S(t) < 0, kap=300, [-lam=1,-]{+lam=0,+} Om=30, [-m=1-]{+beta=1+} [figures/make_figures.py]
+\newcommand{\valSRatioOmTenLamZero}{0.76}  % |S_w|/S_s, silica, lam=0, Om=10 [figures/make_figures.py]
+\newcommand{\valSRatioOmThirtyLamThirty}{0.13}  % |S_w|/S_s, silica, lam=30, Om=30 [figures/make_figures.py]
+{+\newcommand{\valSasymKapHigh}{6.7}  % high-frequency limit of |S_w|/S_s, kap=300, gam=850, lam=0 [figures/make_figures.py]+}
+\newcommand{\valSasymSilica}{0.50}  % high-frequency limit of |S_w|/S_s, silica, lam=0 (closed form) [figures/make_figures.py]
+[-\newcommand{\valSmaxKapHigh}{3.5}-]{+\newcommand{\valSmaxKapHigh}{4.1}+}  % max |S_w|/S_s, kap=300, [-lam=1,-]{+lam=0,+} Om <= 30 [figures/make_figures.py]
+[-\newcommand{\valSmaxKapTwenty}{1.64}-]{+\newcommand{\valSmaxKapTwenty}{1.91}+}  % max |S_w|/S_s, kap=20, [-lam=1-]{+lam=0+} [figures/make_figures.py]
+\newcommand{\valSmaxSilica}{1.001}  % max |S_w|/S_s for silica, lam in {0,1,3,10,30}, Om <= 30 [figures/make_figures.py]
+[-\newcommand{\valSonsetKapHigh}{4.5}-]{+\newcommand{\valSonsetKapHigh}{2.9}+}  %[-first-] Om with |S_w| [->-]{+=+} 1.1 S_s, kap=300, [-lam=1-]{+lam=0 (root finding) [figures/make_figures.py]+}
+{+\newcommand{\valSonsetKapTwenty}{3.3}  % Om with |S_w| = 1.1 S_s, kap=20, lam=0 (root finding) [figures/make_figures.py]+}
+{+\newcommand{\valSphaseKapHigh}{32}  % phase lead deg of S_w, kap=300, lam=0, Om=30+} [figures/make_figures.py]
+\newcommand{\valSsteadyRatioLamTen}{4.0}  % S_s(lam=10)/S_s(0) [figures/make_figures.py]
+{+\newcommand{\valSvalidLamOne}{1.02}  % |S_w|/S_s, kap=300, lam=1, at M = lambda [figures/make_figures.py]+}
+\newcommand{\valURatioOmTenLamZero}{0.09}  % |U_w|/U_s, silica, lam=0, Om=10 [figures/make_figures.py]
+
+=================== references.bib
+diff --git a/home/user/rp_agent/papers/drift-and-dither-pulsed-laser-janus-particle-unsteady-brinkm/versions/v1/references.bib b/home/user/rp_agent/papers/drift-and-dither-pulsed-laser-janus-particle-unsteady-brinkm/references.bib
+index 50d7942..63f3058 100644
+--- a/home/user/rp_agent/papers/drift-and-dither-pulsed-laser-janus-particle-unsteady-brinkm/versions/v1/references.bib
++++ b/home/user/rp_agent/papers/drift-and-dither-pulsed-laser-janus-particle-unsteady-brinkm/references.bib
+@@ -349,2 +349,70 @@
+  pages = {119--160}
+}
+
+{+@article{johnson1987theory,+}
+{+  title = {Theory of dynamic permeability and tortuosity in fluid-saturated porous media},+}
+{+  volume = {176},+}
+{+  ISSN = {1469-7645},+}
+{+  url = {http://dx.doi.org/10.1017/S0022112087000727},+}
+{+  DOI = {10.1017/s0022112087000727},+}
+{+  journal = {Journal of Fluid Mechanics},+}
+{+  publisher = {Cambridge University Press (CUP)},+}
+{+  author = {Johnson, David Linton and Koplik, Joel and Dashen, Roger},+}
+{+  year = {1987},+}
+{+  month = Mar,+}
+{+  pages = {379--402}+}
+{+}+}
+
+{+@article{maxey1983equation,+}
+{+  title = {Equation of motion for a small rigid sphere in a nonuniform flow},+}
+{+  volume = {26},+}
+{+  ISSN = {0031-9171},+}
+{+  url = {http://dx.doi.org/10.1063/1.864230},+}
+{+  DOI = {10.1063/1.864230},+}
+{+  number = {4},+}
+{+  journal = {The Physics of Fluids},+}
+{+  publisher = {AIP Publishing},+}
+{+  author = {Maxey, Martin R. and Riley, James J.},+}
+{+  year = {1983},+}
+{+  month = Apr,+}
+{+  pages = {883--889}+}
+{+}+}
+
+{+@book{mandelis2001diffusion,+}
+{+  title = {Diffusion-Wave Fields},+}
+{+  ISBN = {9781475735482},+}
+{+  url = {http://dx.doi.org/10.1007/978-1-4757-3548-2},+}
+{+  DOI = {10.1007/978-1-4757-3548-2},+}
+{+  publisher = {Springer New York},+}
+{+  author = {Mandelis, Andreas},+}
+{+  year = {2001}+}
+{+}+}
+
+{+@article{johnson1996hydraulic,+}
+{+  title = {Hydraulic permeability of agarose gels},+}
+{+  volume = {42},+}
+{+  ISSN = {1547-5905},+}
+{+  url = {http://dx.doi.org/10.1002/aic.690420504},+}
+{+  DOI = {10.1002/aic.690420504},+}
+{+  number = {5},+}
+{+  journal = {AIChE Journal},+}
+{+  publisher = {Wiley},+}
+{+  author = {Johnson, Erin M. and Deen, William M.},+}
+{+  year = {1996},+}
+{+  month = May,+}
+{+  pages = {1220--1224}+}
+{+}+}
+
+{+@article{rohde2026programmable,+}
+{+  title = {Programmable hydrodynamics of active particles},+}
+{+  volume = {17},+}
+{+  ISSN = {2041-1723},+}
+{+  url = {http://dx.doi.org/10.1038/s41467-026-77281-x},+}
+{+  DOI = {10.1038/s41467-026-77281-x},+}
+{+  number = {1},+}
+{+  journal = {Nature Communications},+}
+{+  publisher = {Springer Science and Business Media LLC},+}
+{+  author = {Rohde, Lisa and Anchutkin, Gordei and Holubec, Viktor and Cichos, Frank},+}
+{+  year = {2026},+}
+{+  month = Sept+}
+{+}+}
+
+=================== sections/abstract.tex
+diff --git a/home/user/rp_agent/papers/drift-and-dither-pulsed-laser-janus-particle-unsteady-brinkm/versions/v1/sections/abstract.tex b/home/user/rp_agent/papers/drift-and-dither-pulsed-laser-janus-particle-unsteady-brinkm/sections/abstract.tex
+index e728c92..2346eae 100644
+--- a/home/user/rp_agent/papers/drift-and-dither-pulsed-laser-janus-particle-unsteady-brinkm/versions/v1/sections/abstract.tex
++++ b/home/user/rp_agent/papers/drift-and-dither-pulsed-laser-janus-particle-unsteady-brinkm/sections/abstract.tex
+@@ -5,19 +5,27 @@
+  \item Gap: theory exists for steady self-thermophoresis in a liquid, for squirmers in steady Brinkman media and for
+    externally driven oscillatory transport of porous particles, but not for a self-heated particle under modulated
+    [-heating in an unsteady Brinkman medium,-]{+heating,+} where thermal waves,[-screened-] unsteady {+screened+} flow and particle inertia interact.
+  \item What we do: an exact multipole solution (thermal waves in particle and medium, unsteady Brinkman modes, force
+    and stresslet from the {+full+} surface traction) gives the drift, the oscillating velocity (dither) and the
+    oscillating stresslet in closed [-form.-]
+[-  \item Key results: the particle does not reverse (the dither stays below the drift,-]{+form+} for [-every material and-]{+any frequency,+} screening [-examined);-]{+and material; only the first two modes enter.+}
+{+  \item Stirring without swimming: in a liquid,+} inertia filters the dither above [-$\OmT\approx\valDitherHalfOm$-]{+$\OmT\approx\valDitherHalfOm$,+} while
+    the {+force-free+} stresslet [-of-]{+escapes this filter; at $\OmT=10$+} a silica particle keeps \valSRatioOmTenLamZero\ of its
+    steady [-value at $\OmT=10$,-]{+stresslet+} where the dither [-has fallen-]{+is \valURatioOmTenLamZero\ of the drift, and the ratio tends+} to [-\valURatioOmTenLamZero;-]{+a finite limit+}
+{+    set by the effusivity ratio.+}
+{+  \item Puller--pusher alternation:+} for conducting particles ($\kappa\gtrsim\valKapCritLamZero$ for solids with
+    $\gamma\approx2.6\kappa$) fluid inertia amplifies the stress [-dipole-]{+dipole,+} up to \valSmaxKapHigh\ times its steady [-value,-]{+value+}
+{+    for $\kappa=300$,+} so that [-it reverses during part of-]{+any modulation depth above \valMinDepthReversal\ makes the particle alternate between+}
+{+    puller and pusher within+} each [-cycle;-]{+cycle.+}
+{+  \item Gels: the unsteady+} Brinkman [-screening suppresses this amplification;-]{+model holds only for $M\lesssim\lambda$, where fluid and particle inertia are small+}
+{+    corrections; in a gel the drift falls monotonically with screening, dither and stirring are filtered by the+}
+{+    thermal wave alone and no amplification occurs.+}
+{+  \item In every case computed the particle does not reverse (the dither stays below the drift, tens of picometres in+}
+{+    amplitude), and+} the excess heating[-from modulation-] stays within one thermal penetration [-depth.-]
+[-  \item Implication:-]{+depth:+} modulation [-is a tool to set-]{+sets+} how[-strongly and how far-] a particle
+    stirs[-a gel-] and[-where it-] heats [-it,-]{+its surroundings,+} not [-to make-]{+how fast+} it [-swim faster.-]{+swims.+}
+\end{itemize}
+
+{+\par\noindent Keywords: active colloids; self-thermophoresis; Janus particles; unsteady Stokes flow; Brinkman+}
+{+medium; stresslet; modulated laser heating+}
+
+% Draft paragraph (to be rewritten by the authors):
+% Laser-heated Janus particles propel themselves by self-thermophoresis, and in biomedical applications they move
+
+=================== sections/analysis.tex
+diff --git a/home/user/rp_agent/papers/drift-and-dither-pulsed-laser-janus-particle-unsteady-brinkm/versions/v1/sections/analysis.tex b/home/user/rp_agent/papers/drift-and-dither-pulsed-laser-janus-particle-unsteady-brinkm/sections/analysis.tex
+index e573670..31b77ee 100644
+--- a/home/user/rp_agent/papers/drift-and-dither-pulsed-laser-janus-particle-unsteady-brinkm/versions/v1/sections/analysis.tex
++++ b/home/user/rp_agent/papers/drift-and-dither-pulsed-laser-janus-particle-unsteady-brinkm/sections/analysis.tex
+@@ -54,5 +54,6 @@ $45^\circ$ (with the factor $\e^{-\ii t}$ a positive argument is a lag), whateve
+$k_p/\sqrt{\alpha_p}$ of the particle to the effusivity $k_e/\sqrt{\alpha_e}$ of the medium. At high frequency the
+heat released at the cap is shared between the two sides in proportion to their effusivities, not to their
+conductivities.} [-\TODO{supporting reference needed: effusivity-]{+The same+} partition [-of a-]{+governs every+} periodic [-surface heat source}-]{+diffusion-wave field at an interface, as described by+}
+{+Mandelis\cite{mandelis2001diffusion}.+} The functions in \cref{eq:thetasol,eq:cn} overflow in floating point for
+$\OmT\gtrsim25$; we evaluate $\Lambda_e$ from the finite polynomial form of $h_n^{(1)}$, $\Lambda_p$ from the
+continued fraction for $j_n/j_{n-1}$, and the radial ratios in \cref{eq:thetasol} in a form that factors out the
+@@ -120,6 +121,5 @@ Brinkman's drag $6\pi(1+\lambda+\lambda^2/9)$\cite{brinkman1949calculation}, and
+\e^{-\ii\pi/4}M$, it contains the Stokes drag, the Basset history force (the term $\Gamma$) and the added mass of half
+the displaced fluid (the term $\Gamma^2/9=-\ii M^2/9$). The added mass is the inertia of the fluid that must be accelerated together with the sphere. The history force records the delay with which vorticity diffuses away from
+the accelerating [-surface \TODO{citation: Landau-]{+surface; both appear in the equation of motion of a small sphere derived by Maxey+} and [-Lifshitz, Fluid Mechanics, oscillating-]
+[-sphere}.-]{+Riley\cite{maxey1983equation}.+} For general $\lambda$ and $M$ it is the frequency-domain form of the rigid-sphere drag in the
+time-evolving Brinkman flow studied by El-Sapa et al.\cite{elsapa2026time} \TODO{authors: confirm term by term
+against the rigid limit of their transform-domain result}. The
+@@ -196,5 +196,6 @@ conducting particle reduces most, while the denominator grows only with the effu
+limit exceeds one when $\sqrt\Pi(2\kappa+3)>3(1+\kappa/\sqrt\gamma)$, which for solids with $\gamma\approx2.6\kappa$
+in water means $\kappa>\valKapAsym$. The Brinkman factor $3(1+\lambda)/(\lambda^2+3\lambda+3)$ reduces the limit and
+delays it to $M\gg\lambda$, [-so screening suppresses-]{+beyond+} the [-amplification.-]{+validity of the Brinkman model ($M\lesssim\lambda$, \cref{sec:config}); in a+}
+{+gel the amplification is therefore suppressed, and \cref{eq:Sinf} applies to liquids.+}
+
+The last observable is the medium temperature. Relative to the steady part, its oscillating part on the axis decays as $\e^{-\OmT(d-1)/\sqrt2}$
+
+=================== sections/conclusion.tex
+diff --git a/home/user/rp_agent/papers/drift-and-dither-pulsed-laser-janus-particle-unsteady-brinkm/versions/v1/sections/conclusion.tex b/home/user/rp_agent/papers/drift-and-dither-pulsed-laser-janus-particle-unsteady-brinkm/sections/conclusion.tex
+index 634b557..936c816 100644
+--- a/home/user/rp_agent/papers/drift-and-dither-pulsed-laser-janus-particle-unsteady-brinkm/versions/v1/sections/conclusion.tex
++++ b/home/user/rp_agent/papers/drift-and-dither-pulsed-laser-janus-particle-unsteady-brinkm/sections/conclusion.tex
+@@ -4,30 +4,29 @@
+
+\begin{itemize}
+  \item Contribution: exact linear solution for a Janus sphere whose cap absorbs a modulated [-flux-]{+flux,+} in {+a liquid or+} an
+    unsteady Brinkman medium, with thermal waves in both [-media,-]{+media and+} fluid and particle inertia; the problem is diagonal
+    in the Legendre index, and the drift, the dither and the stresslet are[-exact-] closed forms
+    (\cref{eq:Us,eq:Uw,eq:stresslet}) that involve only the first two modes.
+  \item [-The drift decreases monotonically with screening (\valDriftRatioLamTen\ of its liquid value at-]
+[-    $\lambda=10$) and scales with $1/(\kappa+2)$; a tangential slip gains nothing from-]{+Stirring without swimming (liquid):+} the[-network.-]
+[-  \item The particle did not reverse in any case computed: $|U_\omega|\le U_s$ for every material, screening and-]
+[-    frequency examined.-]
+[-    The-] dither falls to half the drift at $\OmT\approx\valDitherHalfOm$ and
+    then as $\OmT^{-2}$ with a $90^\circ$ [-lag; in physical units it is tens of picometres, invisible in tracking.-]
+[-  \item The stirring outlives-]{+lag, while+} the [-swimming: at $\OmT=10$-]{+stresslet of+} a silica particle keeps \valSRatioOmTenLamZero\
+    of its steady [-stresslet while the dither is \valURatioOmTenLamZero\ of-]{+value at $\OmT=10$ (dither \valURatioOmTenLamZero) and tends to+} the [-drift,-]{+finite limit+}
+{+    \cref{eq:Sinf},+} because particle inertia does not filter the force-free[-stresslet-] mode and the thinning viscous layer
+    compensates the thermal [-filter; the-]
+[-    high-frequency limit \cref{eq:Sinf} depends only on $\Pi$, $\kappa$, the effusivity ratio $\kappa/\sqrt\gamma$-]
+[-    and $\lambda$; at high frequency the cap heat is shared between particle and medium in proportion to their-]
+[-    effusivities.-]{+filter.+}
+  \item [-Conducting particles (for-]{+Puller--pusher alternation (liquid): for+} solids with [-$\gamma\approx2.6\kappa$, $\kappa\gtrsim\valKapCritLamZero$ in a liquid, $\kappa\gtrsim\valKapCritLamThree$-]
+[-    for $\lambda=3$) have a-]{+$\gamma\approx2.6\kappa$ and $\kappa\gtrsim+}
+{+    \valKapCritLamZero$ the oscillating+} stress dipole [-amplified by fluid inertia, up to \valSmaxKapHigh\ times-]{+exceeds+} the steady [-value;-]{+one;+} for $\kappa=300$ {+it reaches+}
+{+    \valSmaxKapHigh\ times the steady value,+} and {+any+} $\beta>\valMinDepthReversal$ {+makes+} the particle [-alternates between puller and-]{+a+} pusher [-within-]{+for part+}
+{+    of+} each [-cycle.-]{+cycle (\valPusherFraction\ of it for $\beta=1$). The high-frequency criterion is+}
+{+    $\sqrt\Pi(2\kappa+3)>3(1+\kappa/\sqrt\gamma)$, i.e. $\kappa>\valKapAsym$.+}
+{+  \item Gels: the unsteady+} Brinkman {+model requires $M\lesssim\lambda$, where inertia is of relative order $M^2/\lambda^2$;+}
+{+    within it the drift decreases monotonically with+} screening [-suppresses this regime.-]{+(\valDriftRatioLamTen\ of its liquid value at+}
+{+    $\lambda=10$), dither and stirring follow the thermal factor, and the amplification is absent.+}
+  \item The {+particle did not reverse in any case computed ($|U_\omega|\le U_s$); the dither is tens of picometres.+}
+{+    At high frequency the material enters only through the effusivity ratio $\kappa/\sqrt\gamma$, and the+} oscillating
+    flow and[-the-] excess heating are[-both-] confined near the particle [-(within the viscous layer-]
+[-    and within $\delta_T$): modulation localises stirring and heating rather than extending them.-]{+(viscous layer, $\delta_T$).+}
+  \item Limitations: linear theory (small temperature rise, constant $\mu_T$), fixed orientation, optical forces
+    omitted, rigid matrix with pores smaller than the [-particle,-]{+viscous depth,+} cap treated as a surface source.
+  \item Future work: rotation[-and orientation dynamics-] under modulated heating; radiation pressure; [-deformable-]
+[-    (poroelastic) gels; finite pulse trains-]{+poroelastic gels+} and {+the dynamic+}
+{+    permeability beyond $M\approx\lambda$;+} nanosecond pulses; [-measurement-]{+tracer velocimetry+} of the oscillating stresslet[-with-]
+[-    tracer velocimetry-] to
+    test the puller--pusher [-alternation-]{+alternation, for which time-resolved flow measurements such as those+} of [-conducting particles.-]{+Rohde et+}
+{+    al.\cite{rohde2026programmable} are suited.+}
+\end{itemize}
+
+=================== sections/discussion.tex
+diff --git a/home/user/rp_agent/papers/drift-and-dither-pulsed-laser-janus-particle-unsteady-brinkm/versions/v1/sections/discussion.tex b/home/user/rp_agent/papers/drift-and-dither-pulsed-laser-janus-particle-unsteady-brinkm/sections/discussion.tex
+index db51a17..94ef62c 100644
+--- a/home/user/rp_agent/papers/drift-and-dither-pulsed-laser-janus-particle-unsteady-brinkm/versions/v1/sections/discussion.tex
++++ b/home/user/rp_agent/papers/drift-and-dither-pulsed-laser-janus-particle-unsteady-brinkm/sections/discussion.tex
+@@ -8,6 +8,8 @@ every case computed the dither stayed below the drift, and above $\OmT\approx\va
+tens of picometres. Modulation can, however, change how the particle acts on its surroundings. The force-free
+stresslet mode escapes the inertial filter, so the stirring persists to frequencies at which the translation no longer
+responds, and [-for conducting particles-]{+in a liquid+} fluid inertia raises the force dipole {+of a conducting particle+} above its steady value and reverses
+it during part of each cycle. {+In a gel the Brinkman model holds only while $M\lesssim\lambda$, where the inertia of+}
+{+fluid and particle is a small correction; there both the dither and the stresslet are filtered by the thermal wave+}
+{+alone, and no amplification occurs.+} The excess heating, on the other hand, is confined to a thermal penetration depth. The
+frequency of modulation is therefore a control of how strongly and how locally a particle stirs and heats a gel, at
+a mean speed fixed by the mean power.
+
+=================== sections/introduction.tex
+diff --git a/home/user/rp_agent/papers/drift-and-dither-pulsed-laser-janus-particle-unsteady-brinkm/versions/v1/sections/introduction.tex b/home/user/rp_agent/papers/drift-and-dither-pulsed-laser-janus-particle-unsteady-brinkm/sections/introduction.tex
+index 7fa8f24..76fde56 100644
+--- a/home/user/rp_agent/papers/drift-and-dither-pulsed-laser-janus-particle-unsteady-brinkm/versions/v1/sections/introduction.tex
++++ b/home/user/rp_agent/papers/drift-and-dither-pulsed-laser-janus-particle-unsteady-brinkm/sections/introduction.tex
+@@ -47,7 +47,9 @@
+  \item Closed forms for the drift $U_s(\lambda,\kappa)$, the dither $U_\omega$ and the oscillating stresslet
+    $S_\omega$, with their low- and high-frequency limits and the reversal criteria.
+  \item [-Results: the particle did not reverse in any case computed; inertia filters the dither while the-]{+Results (the five strongest points):+} stirring [-persists to higher-]
+[-    frequency; fluid inertia amplifies the stress dipole-]{+without swimming in a liquid; puller--pusher alternation+} of
+    conducting particles [-and makes it reverse within each-]
+[-    cycle, and-]{+by temporal modulation alone (distinct from the patterned heating of Rohde et+}
+{+    al.\cite{rohde2026programmable}); the validity bound $M\lesssim\lambda$ of the unsteady+} Brinkman [-screening suppresses this;-]{+model, under+}
+{+    which a gel removes the inertial effects; no reversal of the particle; the effusivity ratio as+} the {+only material+}
+{+    parameter at high frequency, with+} excess heating [-stays-]{+confined+} within [-one thermal penetration depth.-]{+$\delta_T$.+}
+  \item Organisation: problem formulation (\cref{sec:formulation}); exact solution (\cref{sec:analysis}); motion of
+    the particle, drift and dither (\cref{sec:particle}); action on the medium, stirring and heating
+
+=================== sections/medium.tex
+diff --git a/home/user/rp_agent/papers/drift-and-dither-pulsed-laser-janus-particle-unsteady-brinkm/versions/v1/sections/medium.tex b/home/user/rp_agent/papers/drift-and-dither-pulsed-laser-janus-particle-unsteady-brinkm/sections/medium.tex
+index 57df338..2720af2 100644
+--- a/home/user/rp_agent/papers/drift-and-dither-pulsed-laser-janus-particle-unsteady-brinkm/versions/v1/sections/medium.tex
++++ b/home/user/rp_agent/papers/drift-and-dither-pulsed-laser-janus-particle-unsteady-brinkm/sections/medium.tex
+@@ -22,6 +22,6 @@ in \cref{eq:Sratio}: the stresslet mode exerts no net force, so the inertia of t
+the thinning viscous layer raises the force dipole in proportion to $|\Gamma|$ while the thermal wave lowers $c_2$
+in proportion to $\OmT^{-1}$. The two effects cancel at high frequency, and in a liquid $|S_\omega|/S_s$ tends to the
+constant \valSasymSilica\ of \cref{eq:Sinf} with a vanishing phase lag, as the curve for $\lambda=0$ [-shows.-]{+and the dotted+}
+{+line show.+} Screening removes this compensation: for $\lambda\gg M$ the hydrodynamic factor stays close to its steady value, the stresslet
+decays with the thermal factor alone (to \valSRatioOmThirtyLamThirty\ at $\OmT=30$ for $\lambda=30$) and lags by
+almost $45^\circ$. For silica the oscillating stresslet never exceeds the steady one by more than a fraction of a
+@@ -34,5 +34,6 @@ grows with screening, by a factor \valSsteadyRatioLamTen\ at $\lambda=10$, becau
+  \caption{Oscillating stresslet of a silica particle ($\kappa=2.3$, $\gamma=6.1$, $\Pi=1/7$): (a) $|S_\omega|/S_s$ and (b) phase lag $\varphi_S=\arg
+  S_\omega$ as functions of $\OmT$ for four Brinkman numbers. In a liquid the ratio tends to the constant of
+  [-\cref{eq:Sinf};-]{+\cref{eq:Sinf} (dotted line);+} screening makes it decay with the thermal [-factor.}-]{+factor. Open circles, $M=\lambda$, the end+}
+{+  of the validity of the Brinkman model.}+}
+  \label{fig:stresslet_lambda}
+\end{figure}
+@@ -40,7 +41,9 @@ grows with screening, by a factor \valSsteadyRatioLamTen\ at $\lambda=10$, becau
+The material of the particle decides whether the stress dipole can reverse (\cref{fig:stresslet_kappa}). A
+conducting particle keeps $c_2$ quasi-steady up to higher frequency, while the viscous layer already thins, so the
+hydrodynamic factor of \cref{eq:Sratio} wins. [-At $\lambda=1$-]{+In a liquid+} the oscillating stresslet {+of a particle with $\kappa=300$+}
+exceeds the steady one by ten percent from $\OmT=\valSonsetKapHigh$ and reaches \valSmaxKapHigh\ times the steady
+value [-for $\kappa=300$ within-]{+at the end of+} the plotted [-range (\valSmaxKapTwenty\ for $\kappa=20$),-]{+range, on its way to the limit \valSasymKapHigh\ of \cref{eq:Sinf},+} leading the
+heating {+by \valSphaseKapHigh$^\circ$+} instead of lagging [-it.-]{+it; for $\kappa=20$ the onset is at $\OmT=\valSonsetKapTwenty$+}
+{+and the maximum \valSmaxKapTwenty.+} With
+$|S_\omega|/S_s=\valSmaxKapHigh$, any modulation depth above $\beta=\valMinDepthReversal$ makes the stresslet change
+sign during the cycle, and with $\beta=1$ the particle is a pusher for a fraction \valPusherFraction\ of each period
+@@ -49,16 +52,22 @@ encloses the region where $|S_\omega|$ exceeds $S_s$ by more than ten percent. I
+$\kappa=\valKapCritLamZero$, below the high-frequency criterion $\kappa>\valKapAsym$ of \cref{sec:closedforms}
+because at intermediate frequencies the thermal factor of a moderately conducting particle has not yet started to
+fall while the hydrodynamic factor already grows; for $\lambda=3$ the region starts at [-$\kappa=\valKapCritLamThree$-]{+$\kappa=\valKapCritLamThree$,+}
+{+but only beyond $\OmT=\valOmValidLamThree$, where $M>\lambda$ and the Brinkman model has ceased to hold. Within the+}
+{+validity of the model a gel with $\lambda=3$ shows no amplification above ten percent for any $\kappa$ up to $1000$+}
+{+(searched with $\gamma=2.6\kappa$),+} and at [-higher frequency.-]{+$\lambda=1$ the stresslet of a particle with $\kappa=300$ is only \valSvalidLamOne\ times+}
+{+its steady value where $M=\lambda$.+} The dashed contours show that the region lies mostly where the dither has fallen well
+below the drift. \finding{Modulation therefore gives a conducting particle a stirring pattern that alternates between puller and
+pusher at a fixed mean [-position,-]{+position in a liquid,+} a regime that does not exist under steady heating. [-The network of-]{+In+} a [-gel-]
+[-suppresses-]{+gel, within the+}
+{+validity of the Brinkman model, the network removes+} it.} Pullers and pushers stir a suspension in opposite ways, the former drawing fluid in along the axis
+and the latter expelling it, and their collective dynamics differ qualitatively\cite{lauga2009hydrodynamics,ishikawa2006hydrodynamic};
+a single particle that switches between the two at the modulation frequency has no steady counterpart. {+Rohde et+}
+{+al.\cite{rohde2026programmable} recently switched synthetic swimmers between pusher and puller by changing the+}
+{+pattern of laser heating; here the switch is produced by the time dependence of a uniform beam alone, through the+}
+{+competition of the thermal wave and the oscillating viscous layer.+}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_stresslet_kappa.pdf}
+  \caption{Effect of the particle material on the oscillating stresslet {+in a liquid, $\lambda=0$,+} for[-$\lambda=1$ and-] $\Pi=1/7$: (a) $|S_\omega|/S_s$ and
+  (b) phase lag for four conductivity ratios ($\gamma=1$, 6.1, 50, 850). Conducting particles have $|S_\omega|>S_s$
+  at high frequency, with a phase lead.}
+@@ -72,5 +81,6 @@ a single particle that switches between the two at the modulation frequency has
+  $\gamma=2.6\kappa$, $m^*\varepsilon=2.1$ and $\Pi=1/7$: colour, $\log_{10}(|S_\omega|/S_s)$; solid line, $|S_\omega|/S_s=1.1$, inside which the stress
+  dipole reverses during part of each cycle for modulation depths above $S_s/|S_\omega|$; dashed lines,
+  $|U_\omega|/U_s$. (a) Liquid, $\lambda=0$; (b) gel, [-$\lambda=3$.}-]{+$\lambda=3$, where+}
+{+  the dotted line marks $M=\lambda$ and the shaded part to its right lies beyond the validity of the Brinkman model.}+}
+  \label{fig:map}
+\end{figure}
+@@ -96,6 +106,7 @@ but not completely, because the flow lags the heating.
+  \caption{Reach of the oscillating stirring: ratio of the oscillating to the steady radial velocity of the mode
+  $n=2$ on the equator, $\theta=\pi/2$, as a function of the distance $r$ for four frequencies; silica ($\kappa=2.3$,
+  [-$\gamma=6.1$),-]{+$\gamma=6.1$, $\Pi=1/7$),+} (a) $\lambda=0$,
+  (b) [-$\lambda=3$.}-]{+$\lambda=3$, where the curves for $\OmT=10$ and 30 lie beyond $M=\lambda$ ($\OmT=\valOmValidLamThree$) and+}
+{+  show the trend of the model only.}+}
+  \label{fig:flow_reach}
+\end{figure}
+@@ -104,5 +115,5 @@ but not completely, because the flow lags the heating.
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_streamlines.pdf}
+  \caption{Streamlines in the laboratory frame for a silica particle ($\kappa=2.3$, $\gamma=6.1$), $\lambda=1$, [-$\OmT=2$,-]{+$\OmT=2$ ($M=2/\sqrt7<\lambda$),+} $\beta=1$: (a) steady
+  (time-averaged) flow; (b)--(e) instantaneous flow at four phases of the heating. Solid and dashed lines are
+  streamlines with $\psi>0$ and $\psi<0$, the Stokes stream function of \cref{eq:psidef}; the cap is shaded.}
+
+=================== sections/particle.tex
+diff --git a/home/user/rp_agent/papers/drift-and-dither-pulsed-laser-janus-particle-unsteady-brinkm/versions/v1/sections/particle.tex b/home/user/rp_agent/papers/drift-and-dither-pulsed-laser-janus-particle-unsteady-brinkm/sections/particle.tex
+index 8cea3c5..b247480 100644
+--- a/home/user/rp_agent/papers/drift-and-dither-pulsed-laser-janus-particle-unsteady-brinkm/versions/v1/sections/particle.tex
++++ b/home/user/rp_agent/papers/drift-and-dither-pulsed-laser-janus-particle-unsteady-brinkm/sections/particle.tex
+@@ -14,5 +14,6 @@ $\OmT=1$ corresponds to $\omega=\valOmegaUnit$~s$^{-1}$, a modulation frequency
+the range $0.1\le\OmT\le30$ covers modulation from about 200~Hz to about 20~MHz, and larger particles shift it
+down as $a^{-2}$.
+Permeabilities of hydrogels and tissue between $10^{-15}$ and $10^{-12}$~m$^2$ {+(hydraulic permeabilities of+}
+{+agarose gels were measured by Johnson and Deen\cite{johnson1996hydraulic})+} give $1\le\lambda\le30$, and
+$\lambda=0$ is the liquid limit. Four materials span the conductivity ratio: polystyrene ($\kappa=0.2$,
+$\gamma=1$), silica ($\kappa=2.3$, $\gamma=6.1$), an oxide ceramic ($\kappa=20$, $\gamma=50$) and a highly conducting
+@@ -95,5 +96,8 @@ $\OmT^{-2}$ with a lag approaching $90^\circ$, as \cref{eq:Uwhigh} predicts. Scr
+frequency because the Darcy drag $\lambda^2$ dominates the inertia $M^2$ up to $M\approx\lambda$, so the mechanical
+factor remains close to its steady value; for $\lambda=30$ the hydrodynamic part of the lag has not developed within
+the plotted range. {+The open circles mark $M=\lambda$, beyond which the Brinkman model no longer holds+}
+{+(\cref{sec:config}). Within its range of validity the inertia of fluid and particle are both of relative order+}
+{+$M^2/\lambda^2$, so in a gel the mechanical factor stays quasi-steady and the dither is filtered by the thermal wave+}
+{+alone. The inertial effects discussed next are therefore those of a particle in a liquid.+} Over all screening numbers, frequencies and the four materials computed, $|U_\omega|/U_s$ does not exceed
+\valDitherMax. The dither is at most equal to the drift, so even with full modulation, $\beta=1$, the particle did
+not move backward in any case computed. The thermal factor and the mechanical factor of \cref{eq:Uw} are both responses of dissipative
+@@ -108,15 +112,18 @@ alone.
+  \caption{Dither of a silica particle ($\kappa=2.3$, $\gamma=6.1$, $m^*\varepsilon=2.1$, $\Pi=1/7$): (a) amplitude
+  $|U_\omega|/U_s$ and (b) phase lag $\varphi_U=\arg U_\omega$ as functions of $\OmT$ for four Brinkman numbers. The
+  dither stays below the drift and decays as $\OmT^{-2}$ with a lag tending to [-$90^\circ$.}-]{+$90^\circ$; dotted line, the+}
+{+  high-frequency limit \cref{eq:Uwhigh} for $\lambda=0$; open circles, $M=\lambda$, the end of the validity of the+}
+{+  Brinkman model for each $\lambda>0$.}+}
+  \label{fig:dither_lambda}
+\end{figure}
+
+[-The-]{+In a liquid the+} inertia of the particle sets the corner, as \cref{fig:dither_inertia} shows for [-$\lambda=1$-]{+$\lambda=0$+} and density
+ratios from a neutrally buoyant polymer ($m^*\varepsilon=1$) through silica and magnetite to gold
+($m^*\varepsilon=18$). The thermal lag of $c_1$ alone (grey line) saturates at $45^\circ$; the rest of the lag is
+mechanical. For silica at $\OmT=1$ the total lag is only [-\valPhaseLamOneOmOne$^\circ$,-]{+\valPhaseLamZeroOmOne$^\circ$,+} and it reaches
+[-\valPhaseMaxLamOne$^\circ$-]{+\valPhaseLamZeroOmThirty$^\circ$+} at the end of the range. A heavier particle lowers the corner and increases the lag. For
+gold, the inertia of the particle dominates the denominator of \cref{eq:Uw} before the history force has grown, so the
+mechanical lag first approaches $90^\circ$ and the total lag [-overshoots-]{+passes+} $90^\circ$ [-near $\OmT\approx8$.-]{+at $\OmT=\valPhaseNinetyGold$ and+}
+{+peaks at \valPhaseMaxGold$^\circ$ at $\OmT=\valPhaseMaxOmGold$.+} At
+higher frequency the term $\Gamma$ of the thrust brings the mechanical part back to $45^\circ$ and the total to the
+$90^\circ$ of \cref{eq:Uwhigh}. The conductivity of the particle
+@@ -130,5 +137,5 @@ at the same mean power only adds a small, delayed oscillation to the drift.
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_dither_inertia.pdf}
+  \caption{Effect of particle inertia on the dither in a [-gel with $\lambda=1$-]{+liquid, $\lambda=0$+} ($\kappa=2.3$, [-$\gamma=6.1$):-]{+$\gamma=6.1$, $\Pi=1/7$):+}
+  (a) amplitude and (b) phase lag for four values of $m^*\varepsilon$, from a neutrally buoyant particle to gold. The
+  grey line in (b) is the thermal lag $\arg c_1$ alone.}
+@@ -139,5 +146,5 @@ at the same mean power only adds a small, delayed oscillation to the drift.
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_dither_kappa.pdf}
+  \caption{Effect of the particle material on the dither {+in a liquid, $\lambda=0$,+} for[-$\lambda=1$,-] $m^*\varepsilon=2.1$ and $\Pi=1/7$: (a) amplitude and
+  (b) phase lag for four conductivity ratios, with $\gamma=1$, 6.1, 50 and 850 respectively.}
+  \label{fig:dither_kappa}
+
+=================== sections/problem_formulation.tex
+diff --git a/home/user/rp_agent/papers/drift-and-dither-pulsed-laser-janus-particle-unsteady-brinkm/versions/v1/sections/problem_formulation.tex b/home/user/rp_agent/papers/drift-and-dither-pulsed-laser-janus-particle-unsteady-brinkm/sections/problem_formulation.tex
+index 80b67fd..5747ac2 100644
+--- a/home/user/rp_agent/papers/drift-and-dither-pulsed-laser-janus-particle-unsteady-brinkm/versions/v1/sections/problem_formulation.tex
++++ b/home/user/rp_agent/papers/drift-and-dither-pulsed-laser-janus-particle-unsteady-brinkm/sections/problem_formulation.tex
+@@ -14,6 +14,5 @@ computed without an empirical closure.
+
+We consider a rigid, impermeable sphere of radius $a$, density $\rho_p$, thermal conductivity $k_p$ and thermal
+diffusivity $\alpha_p$, embedded in a fluid-saturated porous medium (\cref{fig:schematic}). [-Spherical-]{+We use spherical+} coordinates $(r,\theta,\phi)$ [-are attached to the centre of-]{+centred on+} the particle, with the polar axis along the unit vector $\ez$ that
+points from the centre to the pole of a thin metallic cap covering the hemisphere $0\le\theta\le\pi/2$. A collimated
+beam propagating in the direction $-\ez$ illuminates the cap. The power absorbed per unit area of the cap is
+@@ -55,9 +54,5 @@ displacement of the particle during one period, $|U|/\omega$, is a few tens of p
+so the boundary conditions are applied on the mean position $r=a$. The rotational diffusion time of the particle,
+$8\pi\mu a^3/(k_BT)\approx6$~s with $k_B$ the Boltzmann constant, exceeds the modulation period by three to eight
+orders of magnitude over the frequencies considered, so the orientation of the cap is fixed and the problem is axisymmetric about $\ez$. The Brinkman description requires a pore size $\sqrt K$ small compared with [-$a$-]{+$a$, that is $\lambda\gg1$,+} and [-an unsteady-]{+a viscous+} penetration depth larger than the pore size, $\omega K/\nu\ll1$. [-This ratio-]{+Beyond this frequency the flow inside a pore+} is [-at most $0.1$ for $K\le10^{-14}$~m$^2$ up to-]
+[-$\omega=10^{7}$~s$^{-1}$-]{+no longer of Darcy type+} and {+the drag of the matrix+} becomes [-marginal only for-]{+frequency dependent, as+} the [-most permeable gels at-]{+dynamic permeability of Johnson et al.\cite{johnson1987theory} describes. In the dimensionless groups introduced below the second condition reads $\omega K/\nu=\varepsilon M^2/(\eta\lambda^2)\ll1$, so in a gel the model holds for $M\lesssim\lambda$;+} the[-highest frequencies (the-] same condition was used by El Sayed et [-al.\cite{elsayed2026oscillatory}).-]{+al.\cite{elsayed2026oscillatory}. A liquid, $\lambda=0$, carries no such restriction. Results for $\lambda>0$ and $M>\lambda$ are formal continuations of the model, and they are marked as such where they appear.+} Finally, the cap is a few tens of nanometres
+thick; it fixes where heat is released, but its heat capacity and thermal resistance are neglected, and optical
+forces on the particle are not included (their effect superposes linearly and is discussed in \cref{sec:discussion}).
+@@ -83,5 +78,5 @@ thermal penetration depth $\delta_T=\sqrt{2\alpha_e/\omega}=\sqrt2\,a/\OmT$, and
+  \label{eq:Mdef}
+\end{equation}
+compares it with the viscous penetration depth. Because $\mathrm{Pr}\approx7$ in water, $\Pi\approx1/7$ {+for $\varepsilon\eta=1$ (with $\varepsilon=0.95$ it is $5\%$ larger, within the uncertainty of $\eta$)+} and the
+viscous depth is about $\sqrt7$ times the thermal one. The symbols are collected in \cref{tab:symbols}.
+
+@@ -103,5 +98,5 @@ viscous depth is about $\sqrt7$ times the thermal one. The symbols are collected
+  \label{tab:symbols}
+  \small
+  \begin{tabular}{@{}l [-p{0.42\textwidth} p{0.33\textwidth}@{}}-]{+p{0.43\textwidth} p{0.32\textwidth}@{}}+}
+    \toprule
+    Symbol & Meaning & Baseline value \\
+@@ -111,5 +106,5 @@ viscous depth is about $\sqrt7$ times the thermal one. The symbols are collected
+    $k_e$, $\alpha_e$ & effective conductivity and diffusivity of the medium & 0.6 W\,m$^{-1}$K$^{-1}$, $1.43\times10^{-7}$ m$^2$s$^{-1}$ \\
+    $\mu$, $\mut=\eta\mu$, $\rho$ & fluid viscosity, effective viscosity, fluid density & $10^{-3}$ Pa\,s, $\eta=1$, 1000 kg\,m$^{-3}$ \\
+    $K$, $\varepsilon$ & permeability and porosity of the matrix & $10^{-15}$--$10^{-12}$ m$^2$, [-0.95-]{+0.95--1+} \\
+    $\bar q$, $\beta$, $\omega$ & mean absorbed flux, modulation depth, angular frequency & --, $0\le\beta\le1$, $10^{3}$--$10^{8}$ s$^{-1}$ \\
+    $\mu_T$, $\Uref=\mu_T\bar q/k_e$ & slip coefficient, velocity scale & -- \\
