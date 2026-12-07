@@ -121,6 +121,41 @@ The schematic shows the physical configuration, not the mathematics:
   equations), governing equations, solution-method elements, or result values. Those belong in the text.
 - Symbols identical to those in the text; minimal words; same fonts and colours as the other figures; scaled so that
   labels are legible at column width.
+- **A distinguished design: fewer colours, more visual elements.** Make the schematic look designed, not merely
+  drawn, without adding any text:
+  - a restrained palette: one or two accent hues plus greys (an accent for the moving or active element, greys and
+    black for everything else); no rainbow of fills;
+  - depth and form instead of colour: a three-dimensional or perspective view, or a cut-away or cross-section that
+    shows the inside (for example a core–shell particle cut open); light shading or a soft gradient for curvature;
+    a subtle shadow or ground line;
+  - texture for materials: hatching or stippling for porous or solid media, fine dots for a permeable layer, a light
+    wave line for a free surface;
+  - a hierarchy of line weights: heavy outlines for bodies, medium for interfaces, thin for guides and dimension
+    lines;
+  - visual cues of the physics: arrows for the motion or forcing (a double-headed arrow for oscillation), dimension
+    arrows for the key lengths, a small coordinate triad at the origin, and a faint hint of the flow (a few thin
+    streamlines or a velocity profile) when it helps the reader picture the problem;
+  - an inset or magnified view of the region that matters most (for example the thin shell or the gap), when it adds
+    understanding.
+  Labels stay limited to the symbols the text defines. Draw it as vector graphics (matplotlib patches, TikZ or
+  similar), check it at print size, and keep it consistent with the house style of the other figures.
+
+## 5b. Creative analysis within rigour
+
+Conventional sweeps of the output against each parameter are necessary but are not what makes a paper memorable.
+Within the physics and mathematics the problem supports, look deliberately for less conventional angles that reveal
+something the standard treatment would miss, for example:
+- a scaling collapse or master curve that puts many parameter combinations on one curve, or a similarity variable;
+- an energy, dissipation or momentum budget that explains where the force comes from;
+- an exact identity, reciprocal-theorem or symmetry argument that gives a result without the full solution;
+- asymptotic regimes matched into a uniformly valid approximation, or a simple closed-form estimate checked against
+  the full solution;
+- an inverse or design question (which parameters give a maximum, a minimum, a zero or a sign change, and why);
+- the time domain reconstructed from frequency results (or the reverse), or the flow topology (stagnation points,
+  eddies, separation) and how it changes;
+- an analogy with another field or system that explains the mechanism.
+Every such step meets the same standards as the rest (§1, §3, §7): verified, reproducible and physically
+interpreted. Creativity never replaces rigour, and an unconventional result that cannot be verified is not reported.
 
 ## 6. House writing style (the author's rules — apply everywhere except the Introduction guide points)
 

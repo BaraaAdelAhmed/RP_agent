@@ -122,6 +122,11 @@ and why it matters physically or practically. Rank them. Points must survive the
      exists, where the layer is transparent).
    - **Asymptotic vs exact overlays** wherever the paper derives limits.
    - **Comparison with published data** (experiments or numerics from the literature, cited), where such data exist.
+   - **A creative angle** the paper does not yet have (`docs/paper-standards.md` §5b), when it would sharpen a
+     strongest point: a scaling collapse, an energy or dissipation budget, an exact identity, a design question, the
+     flow topology. Verified like any other result.
+   - **The schematic:** redesign it if it is plain or colourful (§5): few colours, a three-dimensional or cut-away
+     view, material textures, line-weight hierarchy, motion and dimension cues, an inset where useful; no extra text.
    - Any other figure that a referee would expect for the strongest points.
 3. **Budget:** merge or remove weak or redundant figures so the set stays focused; justify each change.
 4. **Make them:** write each figure's script under `code/` (or `figures/`), generate it to the quality rules of

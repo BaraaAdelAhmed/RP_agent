@@ -90,6 +90,11 @@ The author needs strong confidence that the idea is new and has a clear strong p
 - For every section, list the planned subsections and 2–5 bullets on what each will contain. Plan the figures and
   tables now: for each, give what is plotted (x-axis, y-axis, curves, baselines) or tabulated, and the claim it
   supports. Save all of this to `notes/outline.md`.
+- **Creative angles (2–3):** besides the conventional analysis, propose two or three less conventional analyses
+  that the problem's physics and mathematics allow and that could reveal something new (`docs/paper-standards.md`
+  §5b: scaling collapses, energy or dissipation budgets, exact identities, matched asymptotics, design or inverse
+  questions, flow topology, analogies). Put them in the outline with what each could show; the author approves them
+  with the structure.
 - **Parametric figures (at least 6):** identify the paper's main output quantities (for example the drag force and
   its in-phase and out-of-phase parts, the particle or flow velocity, or whatever the problem's key observable is)
   and the physical parameters they depend on most strongly. Plan at least 6 different figures that show how the main
@@ -143,7 +148,9 @@ How much to write in each section:
   figure to the quality rules of §4 (smooth curves with enough points, legends outside the data when crowded, print
   size, consistent styles, parameter values chosen so that every curve is distinguishable, plotted data saved to
   `figure_src/data/`), run `rp.py curves` and fix every VISIBILITY warning by choosing different parameter values, and
-  render the figure to look at it. Produce the at least 6 parametric figures of the outline. The main schematic (§5) shows the geometry, regions,
+  render the figure to look at it. Produce the at least 6 parametric figures of the outline and carry out the approved creative analyses (§5b),
+  verified like everything else. The main schematic (§5) has a distinguished design (few colours; depth, cut-away, texture, line-weight hierarchy and
+  motion cues instead of extra text) and shows the geometry, regions,
   parameters and forcing only: no boundary or interface conditions, no equations.
   REPRODUCIBILITY (`docs/paper-standards.md` §7): before computing results, write the solver tests
   (`tests/test_*.py`, one per classical limit and admissibility check) and make them pass; record every number the
