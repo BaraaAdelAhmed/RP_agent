@@ -1,13 +1,18 @@
 {
-  "stage": "structure",
+  "stage": "drafting",
   "novelty_approved": true,
-  "structure_approved": false,
-  "working_title": "",
+  "structure_approved": true,
+  "working_title": "Self-thermophoresis of a Janus sphere under modulated heating in an unsteady Brinkman medium",
   "novelty_verdict": "Partially novel, moderate confidence (revised after El Sayed 2026 and El-Sapa 2026)",
   "approvals": [
     {
       "gate": "novelty",
       "quote": "I approve the novelty with P1, keep inertia",
+      "verified_by_hook": false
+    },
+    {
+      "gate": "structure",
+      "quote": "I approve title 1 and the structure",
       "verified_by_hook": false
     }
   ],
