@@ -277,14 +277,20 @@ class Drop:
     """Resistance of a slip droplet near the plane. kappa = np.inf gives a slip solid sphere."""
 
     def __init__(self, h, kappa, beta, alpha=10.0, eta_t=1.0, sigma=0.0, wall=None, N=24, M=None,
-                 phi0=np.pi / 4, panel=0.5, nodes=16, cs=1e-30):
+                 phi0=np.pi / 4, panel=0.5, nodes=16, cs=1e-30, zs=None, pts='uniform'):
+        """zs: height of the exterior singularity axis point (default h, the centre: method I; the inner focus
+        sqrt(h^2 - 1) gives the bipolar-equivalent representation of method II). pts: 'uniform' in theta or
+        'bipolar' (uniform in the bipolar angle eta, clustered towards the gap); the latter also sets the
+        load quadrature."""
         self.h, self.kappa, self.beta, self.N = h, kappa, beta, N
+        self.zs = h if zs is None else zs
+        self.pts = pts
         self.M = M if M is not None else int(1.5 * N) + 4
         self.plane = Plane(alpha, eta_t, sigma, wall)
-        self.plane._h = h
+        self.plane._h = self.zs
         self.phi0, self.cs = phi0, cs
         zmin = h - 1.0
-        self.tq, self.wq = tau_nodes(N, h, zmin, panel=panel, nodes=nodes)
+        self.tq, self.wq = tau_nodes(N, self.zs, zmin, panel=panel, nodes=nodes)
         self.resp = self.plane.response(self.tq)
 
     # --- fields of all basis functions at points (centre-relative real coordinates Xc), with gradients
@@ -296,13 +302,14 @@ class Drop:
             Xz = Xc.astype(complex)
             Xz[j] = Xz[j] + 1j * self.cs
             if which == 'ext':
-                fl = exterior_basis(Xz, self.N, m)
+                Xs = (Xz[0], Xz[1], Xz[2] + (self.h - self.zs))
+                fl = exterior_basis(Xs, self.N, m)
                 vals = np.stack([np.stack(f[0]) for f in fl], -1)  # (3, npts, nb)
                 pres = np.stack([np.broadcast_to(f[1], (npts,)) for f in fl], -1)
                 if self.plane.wall != 'none':
                     Xl = (Xz[0], Xz[1], Xz[2] + self.h)
                     KP, KB, KC = reflected_kernels(Xl, self.tq, self.wq, m, self.resp)
-                    C = family_coefs(self.tq, self.h, self.N, m)
+                    C = family_coefs(self.tq, self.zs, self.N, m)
                     refl = KP @ C[0] + KB @ C[1]
                     if m == 1:
                         refl = refl + KC @ C[2]
@@ -319,8 +326,18 @@ class Drop:
             G[:, :, j, :] = (vals.imag / self.cs).transpose(1, 0, 2)
         return U, G, Pp
 
+    def _theta_map(self, e):
+        """polar angle on the unit sphere (from the centre, measured from +z) for bipolar angle e in (0, pi)"""
+        x0 = np.arccosh(self.h)
+        c = np.sinh(x0)
+        mu = c * np.sinh(x0) / (np.cosh(x0) - np.cos(e)) - self.h
+        dmu = c * np.sinh(x0) * np.sin(e) / (np.cosh(x0) - np.cos(e)) ** 2
+        return np.arccos(np.clip(mu, -1, 1)), dmu
+
     def _points(self):
         th = np.pi * (np.arange(self.M) + 0.5) / self.M
+        if self.pts == 'bipolar':
+            th, _ = self._theta_map(th)
         ph = np.full_like(th, self.phi0)
         n = np.stack([np.sin(th) * np.cos(ph), np.sin(th) * np.sin(ph), np.cos(th)])
         et = np.stack([np.cos(th) * np.cos(ph), np.cos(th) * np.sin(ph), -np.sin(th)])
@@ -377,8 +394,13 @@ class Drop:
     def loads(self, m, c, nth=40, nph=None):
         nph = nph or (4 if m == 0 else 8)
         mu_g, w_g = np.polynomial.legendre.leggauss(nth)
+        thg = np.arccos(mu_g)
+        if self.pts == 'bipolar':
+            e = 0.5 * np.pi * (mu_g + 1)
+            thg, dmu = self._theta_map(e)
+            w_g = w_g * 0.5 * np.pi * dmu
         ph = 2 * np.pi * np.arange(nph) / nph
-        TH, PH = np.meshgrid(np.arccos(mu_g), ph, indexing='ij')
+        TH, PH = np.meshgrid(thg, ph, indexing='ij')
         W = (w_g[:, None] * np.ones_like(PH) * (2 * np.pi / nph)).ravel()
         th, ph = TH.ravel(), PH.ravel()
         n = np.stack([np.sin(th) * np.cos(ph), np.sin(th) * np.sin(ph), np.cos(th)])

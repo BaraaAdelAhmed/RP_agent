@@ -2,7 +2,9 @@
 no-slip plane, Stimson-Jeffery stream function in bipolar coordinates.
 The basis satisfies Stokes' equations and the wall conditions exactly; the
 kinematic and Navier-slip conditions on the sphere are imposed by least squares.
-Drag ratio is returned relative to the unbounded slip-sphere (Basset) drag."""
+Drag ratio is returned relative to the unbounded slip-sphere (Basset) drag.
+The least-squares system becomes ill-conditioned for N > ~50, so with slip it is used only for delta <= 0.9
+(4 significant figures at delta = 0.9; 10+ digits for delta <= 0.6)."""
 import numpy as np
 from scipy.special import eval_legendre
 

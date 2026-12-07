@@ -30,3 +30,7 @@ worded neutrally, after the author has looked at it.
 - Parallel mode near contact: an independent check (method II bipolar m = 1; the GCB 1967 tables if the author
   has the paper). Method I gives f_tt = 1.5674, g_rr = 1.0998 at h/a = 1.5431 and f_tt = 2.1516, g_rr = 1.3877 at
   h/a = 1.1276; these are not yet checked against a source.
+
+## Author decisions (2026-12-07)
+- Approved the three creative angles in the outline.
+- Approved presenting Table 3 as corrected benchmarks for Faltas et al. (2021), worded neutrally.

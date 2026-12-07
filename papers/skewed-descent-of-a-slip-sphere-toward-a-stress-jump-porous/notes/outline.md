@@ -182,7 +182,7 @@ Figure count: schematic (Fig. 1), validation (Fig. 2), error analysis (Fig. 3), 
 eight figures, at least six required), trajectories (Fig. 9). Every result figure is produced by scripts in
 `figure_src/`, with data saved and `rp.py curves` run.
 
-## Creative angles (standards §5b) — proposed, awaiting author approval
+## Creative angles (standards §5b) — approved by the author (2026-12-07)
 1. **Exact reciprocal identity for slip.** Lorentz reciprocity gives the first-order slip correction from the
    no-slip solution alone: d f/d(1/β*) at β*→∞ equals −∫|t_t|² dS/(6π). Report it as a closed-form estimate,
    check it against the full solution (already verified to 0.1% at h/a = 5), and show where it fails as the gap closes.
