@@ -14,9 +14,14 @@
       "gate": "structure",
       "quote": "I approve title 1 and the structure",
       "verified_by_hook": false
+    },
+    {
+      "gate": "draftplan",
+      "quote": "I approve the plan, 7 sections, renames and blue findings",
+      "verified_by_hook": false
     }
   ],
-  "draft1_status": "audit",
+  "draft1_status": "done",
   "revision_round": 0,
   "revision_status": ""
 }

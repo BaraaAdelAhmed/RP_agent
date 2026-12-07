@@ -1,12 +1,13 @@
-\section{Analysis: thermal waves, screened modes and the response of the particle}
+\section{Exact solution: thermal waves and screened flow modes}
 \label{sec:analysis}
 
 The formulation couples a thermal problem in two media to an unsteady screened flow and to the motion of the
-particle. The analysis below shows that the coupling is triangular, temperature to slip to flow to force, and that the
-axisymmetry and the linearity of every equation make it diagonal in the Legendre index: each mode $n$ of the cap
+particle. The coupling is triangular, from temperature to slip to flow to force. The axisymmetry and the linearity of every equation make it diagonal in the Legendre index: each mode $n$ of the cap
 flux produces one surface temperature amplitude, one slip mode and one flow mode, and only the first two modes
 reach the observables. This is what allows the drift, the dither and the stresslet to be written in closed form for
-any frequency, screening and material.
+any frequency, screening and material. The solution constructed below is the only one. For the difference of two solutions the data vanish; multiplying \cref{eq:thermal} or \cref{eq:helmholtzflow} by the complex conjugate
+of the field and integrating over the domain gives an energy identity whose real part is a sum of non-negative
+integrals (conduction, or viscous dissipation plus Darcy drag). The particle inertia of \cref{eq:newton} enters only the imaginary part, so the difference vanishes.
 
 \subsection{Thermal solution}
 \label{sec:thermalsol}
@@ -15,7 +16,7 @@ In each region the amplitude $\Theta^\omega$ satisfies a Helmholtz equation that
 $\ez$, and the flux condition contains only the axisymmetric distribution $f(\theta)$, so the solution is
 independent of $\phi$ and separates in spherical coordinates into products of Legendre polynomials and spherical
 Bessel functions. The radial functions that decay at infinity are the spherical Hankel functions $h_n^{(1)}
-(\sigma_er)$, which behave as $\e^{\ii\sigma_er}/r$ and decay because $\Im\sigma_e>0$, and those regular at the centre
+(\sigma_er)$, which behave as $\e^{\ii\sigma_er}/r$ and decay because $\Im\sigma_e>0$, with $\Im$ the imaginary part, and those regular at the centre
 are the spherical Bessel functions $j_n(\sigma_pr)$. Normalising both by their values at $r=1$ builds in the
 continuity of temperature,
 \begin{equation}
@@ -33,7 +34,7 @@ $[-1,1]$ gives one equation per mode,
   \Lambda_e=\frac{\sigma_eh_n^{(1)\prime}(\sigma_e)}{h_n^{(1)}(\sigma_e)},
   \label{eq:cn}
 \end{equation}
-where the prime denotes the derivative with respect to the argument. The logarithmic derivatives $\Lambda_p$ and
+where the prime denotes the derivative with respect to the argument and $\sigma_e$, $\sigma_p$ are given by \cref{eq:sigma}. The logarithmic derivatives $\Lambda_p$ and
 $\Lambda_e$ are the thermal admittances of the particle and of the medium for mode $n$. As $\OmT\to0$ they tend to
 $n$ and $-(n+1)$, the values for $r^n$ and $r^{-(n+1)}$, and \cref{eq:cn} reduces to the steady amplitudes
 \begin{equation}
@@ -49,10 +50,10 @@ $\e^{-\ii\sigma_pr}$ and $h_n^{(1)}$ by $\e^{\ii\sigma_er}$, and
   \label{eq:cnhigh}
 \end{equation}
 The surface temperature then oscillates with an amplitude that falls as $\OmT^{-1}$ and lags the heating by
-$45^\circ$ (with the factor $\e^{-\ii t}$ a positive argument is a lag), whatever the mode. The material enters
-only through $\kappa/\sqrt\gamma$, which is the ratio of the thermal effusivities $k/\sqrt\alpha$ of particle and
-medium: at high frequency the heat released at the cap is shared between the two sides in proportion to their
-effusivities, not to their conductivities. The functions in \cref{eq:thetasol,eq:cn} overflow in floating point for
+$45^\circ$ (with the factor $\e^{-\ii t}$ a positive argument is a lag), whatever the mode. \finding{The material enters only through $\kappa/\sqrt\gamma$, which is the ratio of the thermal effusivity
+$k_p/\sqrt{\alpha_p}$ of the particle to the effusivity $k_e/\sqrt{\alpha_e}$ of the medium. At high frequency the
+heat released at the cap is shared between the two sides in proportion to their effusivities, not to their
+conductivities.} \TODO{supporting reference needed: effusivity partition of a periodic surface heat source} The functions in \cref{eq:thetasol,eq:cn} overflow in floating point for
 $\OmT\gtrsim25$; we evaluate $\Lambda_e$ from the finite polynomial form of $h_n^{(1)}$, $\Lambda_p$ from the
 continued fraction for $j_n/j_{n-1}$, and the radial ratios in \cref{eq:thetasol} in a form that factors out the
 exponentials, which keeps every quantity of order one (details in \cref{app:coeffs}). The slip that drives the flow follows from \cref{eq:flowbc,eq:thetasol}: because $\dd P_n(\cos\theta)/\dd\theta=
@@ -84,19 +85,19 @@ $\mathcal{D}_n(\mathcal{D}_n-\Gamma^2)f_n=0$. Of the four solutions $r^{-n}$, $r
 i_n(\Gamma r)$ of this equation, where $k_n$ and $i_n$ are the modified spherical Bessel functions, only the first
 and the third give a velocity that vanishes at infinity when $\Re\Gamma>0$, so
 \begin{equation}
-  f_n(r)=E_n\,r^{-n}+F_n\,g_n(r),\qquad g_n(r)=r\,k_n(\Gamma r),
+  f_n(r)=E_n\,r^{-n}+G_n\,g_n(r),\qquad g_n(r)=r\,k_n(\Gamma r),
   \label{eq:fn}
 \end{equation}
 and the velocity components are $v_r=-n(n+1)f_nP_n/r^2$ and $v_\theta=f_n'\sin\theta P_n'/r$, summed over $n$.
 The no-penetration and slip conditions at $r=1$ become $f_n(1)=-\tfrac12U\delta_{n1}$ and $f_n'(1)=c_n-U\delta_{n1}$.
 With the recurrence $k_n'(z)=-k_{n-1}(z)-(n+1)k_n(z)/z$ they give
 \begin{equation}
-  F_n=-\frac{c_n-\tfrac32U\delta_{n1}}{\Gamma\,k_{n-1}(\Gamma)},\qquad
+  G_n=-\frac{c_n-\tfrac32U\delta_{n1}}{\Gamma\,k_{n-1}(\Gamma)},\qquad
   E_n=-\tfrac12U\delta_{n1}+\Bigl(c_n-\tfrac32U\delta_{n1}\Bigr)\frac{k_n(\Gamma)}{\Gamma\,k_{n-1}(\Gamma)}.
   \label{eq:EnFn}
 \end{equation}
-The first part of each mode, $E_nr^{-n}Q_n$, is the potential flow $\nabla\phi_n$ with $\phi_n=nE_nr^{-n-1}P_n$;
-it is harmonic, so \cref{eq:helmholtzflow} gives $\nabla p=-\Gamma^2\nabla\phi_n$, while the second part satisfies
+The first part of each mode, $E_nr^{-n}Q_n$, is the potential flow $\nabla\Phi_n$ with $\Phi_n=nE_nr^{-n-1}P_n$;
+it is harmonic, so \cref{eq:helmholtzflow} gives $\nabla p=-\Gamma^2\nabla\Phi_n$, while the second part satisfies
 $\nabla^2\vv-\Gamma^2\vv=\bm0$ by construction (\cref{app:traction}) and carries no pressure. Hence
 \begin{equation}
   p=-\Gamma^2\sum_{n=1}^\infty nE_n\,r^{-n-1}P_n(\cos\theta).
@@ -109,7 +110,7 @@ medium\cite{nganguia2018squirming}.
 The hydrodynamic force is the integral of the traction over $r=1$. The traction of mode $n$ has a normal component
 proportional to $P_n$ and a tangential component proportional to $\sin\theta P_n'$, and $F_z$ projects them on
 $\cos\theta=P_1$ and on $\sin\theta$; Legendre orthogonality therefore leaves only $n=1$, and the integration
-(\cref{app:traction}) gives $F_z=(4\pi/3)\Gamma^2[E_1-2F_1g_1(1)]$, that is
+(\cref{app:traction}) gives $F_z=(4\pi/3)\Gamma^2[E_1-2G_1g_1(1)]$, that is
 \begin{equation}
   F_z=-6\pi U\Bigl(1+\Gamma+\frac{\Gamma^2}{9}\Bigr)+4\pi\,(1+\Gamma)\,c_1.
   \label{eq:force}
@@ -117,8 +118,9 @@ $\cos\theta=P_1$ and on $\sin\theta$; Legendre orthogonality therefore leaves on
 The first term is the force on a rigid sphere translating in the unsteady Brinkman medium: for $\Gamma=\lambda$ it is
 Brinkman's drag $6\pi(1+\lambda+\lambda^2/9)$\cite{brinkman1949calculation}, and for $\lambda=0$, $\Gamma=
 \e^{-\ii\pi/4}M$, it contains the Stokes drag, the Basset history force (the term $\Gamma$) and the added mass of half
-the displaced fluid (the term $\Gamma^2/9=-\ii M^2/9$) \TODO{citation: Landau and Lifshitz, Fluid Mechanics, oscillating
-sphere}; for general $\lambda$ and $M$ it is the frequency-domain form of the rigid-sphere drag in the
+the displaced fluid (the term $\Gamma^2/9=-\ii M^2/9$). The added mass is the inertia of the fluid that must be accelerated together with the sphere. The history force records the delay with which vorticity diffuses away from
+the accelerating surface \TODO{citation: Landau and Lifshitz, Fluid Mechanics, oscillating
+sphere}. For general $\lambda$ and $M$ it is the frequency-domain form of the rigid-sphere drag in the
 time-evolving Brinkman flow studied by El-Sapa et al.\cite{elsapa2026time} \TODO{authors: confirm term by term
 against the rigid limit of their transform-domain result}. The
 second term is the thrust of the slip. The pressure alone, $(4\pi/3)\Gamma^2E_1$, would miss the viscous part of
@@ -131,7 +133,7 @@ velocity on $P_2$, so only $n=2$ contributes, and the integration (\cref{app:tra
 As $\Gamma\to0$ this tends to $8\pi c_2=(8\pi/3)B_2$, the stresslet of a Stokes squirmer, which is also the
 coefficient of its $r^{-2}$ far field. In a Brinkman medium the surface stresslet is no longer the coefficient of a
 far field, since the $r^{-2}$ Stokeslet-dipole flow is screened; it remains the strength of the force dipole that the
-particle applies to the fluid next to it, and \cref{sec:results} measures separately how far the corresponding flow
+particle applies to the fluid next to it, and \cref{sec:reach} measures separately how far the corresponding flow
 reaches. Because the steady amplitudes $c_1^s$ and $c_2^s$ are positive, the steady particle is a puller.
 
 \subsection{Drift, dither and stirring: closed forms and limits}
@@ -159,15 +161,15 @@ The harmonic force balance $F_z=-\ii(4\pi/3)m^*\varepsilon M^2U_\omega$ with \cr
 \end{equation}
 with $c_1$ from \cref{eq:cn}. The ratio $U_\omega/U_s$ is the product of a thermal factor $c_1/c_1^s$ and a
 mechanical factor that compares the unsteady thrust-to-resistance ratio with its steady value. For
-$\OmT\to0$ both factors tend to one and the particle follows the heating quasi-steadily. For $M\gg\lambda$,
-$\Gamma\simeq\e^{-\ii\pi/4}M$, the denominator is dominated by the inertia of the particle and of the added fluid,
-$-\tfrac{\ii}{3}(1+2m^*\varepsilon)M^2$, and with \cref{eq:cnhigh},
+$\OmT\to0$ both factors tend to one and the particle follows the heating quasi-steadily. For $M\gg\lambda$ one has
+$\Gamma\simeq\e^{-\ii\pi/4}M$, and the denominator is dominated by the inertia of the particle and of the added fluid,
+$-\tfrac{\ii}{3}(1+2m^*\varepsilon)M^2$. With \cref{eq:cnhigh} the dither becomes
 \begin{equation}
-  U_\omega\simeq\frac{3\,\ii}{\sqrt P\,\OmT^2\,(1+2m^*\varepsilon)\,(1+\kappa/\sqrt\gamma)}.
+  U_\omega\simeq\frac{3\,\ii}{\sqrt\Pi\,\OmT^2\,(1+2m^*\varepsilon)\,(1+\kappa/\sqrt\gamma)}.
   \label{eq:Uwhigh}
 \end{equation}
 The dither then falls as $\OmT^{-2}$, one power from the thermal filter and one from the inertia, and lags the
-heating by $90^\circ$, $45^\circ$ from the thermal wave and $45^\circ$ from the ratio of thrust ($\propto\Gamma$) to
+heating by $90^\circ$, with relative corrections of order $M^{-1}$, $\lambda^2/M^2$ and $\OmT^{-1}$; the lag is $45^\circ$ from the thermal wave and $45^\circ$ from the ratio of thrust ($\propto\Gamma$) to
 inertia ($\propto M^2$); it no longer depends on $\lambda$, because the fluid inertia dominates the network once
 $M\gg\lambda$. With the modulation depth $\beta$, the velocity $U(t)=U_s+\beta|U_\omega|\cos(t-\varphi_U)$, where
 $\varphi_U=\arg U_\omega$ is the phase lag, changes sign during part of a cycle if and only if $\beta|U_\omega|>U_s$.
@@ -183,25 +185,24 @@ viscous layer is thinner than the particle, so the same slip produces a steeper 
 contrast with the dither, no inertia of the particle enters, because the stresslet mode exerts no net force and does
 not move the particle. For $M\gg\lambda$ the two factors combine with \cref{eq:cnhigh} into a finite limit,
 \begin{equation}
-  \frac{S_\omega}{S_s}\to\frac{\sqrt P\,(2\kappa+3)\,(1+\lambda)}{(\lambda^2+3\lambda+3)\,(1+\kappa/\sqrt\gamma)},
+  \frac{S_\omega}{S_s}\to\frac{\sqrt\Pi\,(2\kappa+3)\,(1+\lambda)}{(\lambda^2+3\lambda+3)\,(1+\kappa/\sqrt\gamma)},
   \label{eq:Sinf}
 \end{equation}
-which is real: the $45^\circ$ thermal lag and the $45^\circ$ lead of the viscous layer cancel. The stresslet changes
+with relative corrections of order $M^{-1}$, $\lambda^2/M^2$ and $\OmT^{-1}$. The limit is real: the $45^\circ$ thermal lag and the $45^\circ$ lead of the viscous layer cancel. The stresslet changes
 sign, so that the particle alternates between puller and pusher, if and only if $\beta|S_\omega|>S_s$, and then
 spends a fraction $\pi^{-1}\arccos[S_s/(\beta|S_\omega|)]$ of each cycle as a pusher. \Cref{eq:Sinf} shows when this
 can happen at high frequency. The numerator grows with the conductivity $2\kappa+3$ of the steady response, which a
 conducting particle reduces most, while the denominator grows only with the effusivity ratio; for $\lambda=0$ the
-limit exceeds one when $\sqrt P(2\kappa+3)>3(1+\kappa/\sqrt\gamma)$, which for solids with $\gamma\approx2.6\kappa$
+limit exceeds one when $\sqrt\Pi(2\kappa+3)>3(1+\kappa/\sqrt\gamma)$, which for solids with $\gamma\approx2.6\kappa$
 in water means $\kappa>\valKapAsym$. The Brinkman factor $3(1+\lambda)/(\lambda^2+3\lambda+3)$ reduces the limit and
 delays it to $M\gg\lambda$, so screening suppresses the amplification.
 
-The last observable is the medium temperature. Its oscillating part on the axis decays as $\e^{-\OmT(d-1)/\sqrt2}$
-relative to the steady part at a distance $d$ from the centre, because each $h_n^{(1)}(\sigma_er)$ carries the
-factor $\e^{\ii\sigma_er}$ and $\Im\sigma_e=\OmT/\sqrt2$, while $\Theta^s$ decays algebraically; the excess heating
+The last observable is the medium temperature. Relative to the steady part, its oscillating part on the axis decays as $\e^{-\OmT(d-1)/\sqrt2}$
+at a distance $d$ from the centre. Each $h_n^{(1)}(\sigma_er)$ carries the factor $\e^{\ii\sigma_er}$ with $\Im\sigma_e=\OmT/\sqrt2$, while $\Theta^s$ decays algebraically. The excess heating
 caused by modulation is confined to a shell of thickness $\delta_T$ around the particle; the same confinement was
 obtained by El Sayed et al.\cite{elsayed2026oscillatory} for an externally imposed gradient. The peak temperature during a cycle,
 $\Theta^s+\beta|\Theta^\omega|$, exceeds the temperature under continuous heating at the same mean power by the
-factor $1+\beta$ as $\OmT\to0$, and by less at higher frequency in every case computed (\cref{sec:results}).
+factor $1+\beta$ as $\OmT\to0$, and by less at higher frequency in every case computed (\cref{sec:heating}).
 
 The drift, the dither and the stresslet are exact: they involve only the modes $n=1$ and $n=2$, and no truncation
 enters them. The temperature and velocity fields require the series \cref{eq:thetasol,eq:fn}, truncated at $N$ terms.

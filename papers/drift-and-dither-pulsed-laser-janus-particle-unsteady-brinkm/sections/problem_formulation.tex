@@ -18,10 +18,9 @@ $(r,\theta,\phi)$ are attached to the centre of the particle, with the polar axi
 points from the centre to the pole of a thin metallic cap covering the hemisphere $0\le\theta\le\pi/2$. A collimated
 beam propagating in the direction $-\ez$ illuminates the cap. The power absorbed per unit area of the cap is
 $q(t)f(\theta)$, where $t$ is time,
-\begin{equation}
+\begin{equation*}
   f(\theta)=\cos\theta\,H(\cos\theta)
-  \label{eq:fdef}
-\end{equation}
+\end{equation*}
 is the cosine of the angle of incidence on the illuminated hemisphere, $H$ is the Heaviside function, and the absorbed
 flux is modulated harmonically,
 \begin{equation}
@@ -29,22 +28,21 @@ flux is modulated harmonically,
   \label{eq:qdef}
 \end{equation}
 with mean flux $\bar q$, modulation depth $\beta$ and angular frequency $\omega$. The choice $\beta=1$ is the deepest
-modulation that keeps $q\ge0$; a train of pulses is a sum of such harmonics, and the linearity established below
-makes the response to it the corresponding sum.
+modulation that keeps $q\ge0$. A periodic train of pulses is a sum of such harmonics, and the linearity established
+below makes the response to it the corresponding sum.
 
 The medium is a rigid, isotropic matrix of permeability $K$ and porosity $\varepsilon$, saturated by a Newtonian fluid
-of density $\rho$ and dynamic viscosity $\mu$. Following Brinkman\cite{brinkman1949calculation}, the momentum
-balance of the fluid is written for the superficial velocity $\vv$ with an effective viscosity $\mut=\eta\mu$ in the
-viscous term, where $\eta$ is the viscosity ratio; heat is carried by the matrix and the fluid together, in local
+of density $\rho$ and dynamic viscosity $\mu$. Following Brinkman\cite{brinkman1949calculation}, the momentum balance of the fluid is written for the superficial velocity $\vv$ with an effective viscosity $\mut=\eta\mu$ in the viscous term, where $\eta$ is the viscosity ratio. Heat is carried by the matrix and the fluid together, in local
 thermal equilibrium, with effective conductivity $k_e$ and diffusivity $\alpha_e$. The temperature $T$ of the
-medium drives a slip of the fluid along the particle surface; we write this thermo-osmotic slip in the form used by
+medium drives a slip of the fluid along the particle surface. We write this thermo-osmotic slip in the form used by
 Anderson\cite{anderson1989colloid} and by Bickel et al.\cite{bickel2013flow},
 \begin{equation}
   \vv_s=-\mu_T\,\nabla_sT,\qquad \nabla_s=(\bm{I}-\nv\nv)\cdot\nabla,
   \label{eq:slipdim}
 \end{equation}
 where $\mu_T$ is the slip (thermo-osmotic) coefficient, $\nv=\er$ is the outward unit normal and $\bm I$ is the
-identity tensor. For $\mu_T>0$ the fluid slips from the hot cap toward the cold side and the particle moves toward
+identity tensor. The slip is imposed on the superficial velocity, which next to the surface differs from the velocity of the pore fluid by the factor $\varepsilon$. For the porosities of hydrogels, $1-\varepsilon\approx0.05$, this choice changes the slip coefficient by a relative amount of order $1-\varepsilon$, which is absorbed in the
+unknown value of $\mu_T$ inside a gel. For $\mu_T>0$ the fluid slips from the hot cap toward the cold side and the particle moves toward
 its cap; the sign of $\mu_T$ depends on the particle--solvent pair and reverses every velocity and stress below
 without changing any ratio between them.
 
@@ -53,28 +51,27 @@ Reynolds number $Ua/\nu$, with $U$ the particle speed and $\nu=\mu/\rho$ the kin
 $10^{-5}$ for $U=5~\mu$m\,s$^{-1}$ and $a=1~\mu$m, so the convective acceleration is dropped; the unsteady
 acceleration is kept, because the Womersley number $a\sqrt{\omega/\nu}$ is of order one at the frequencies of interest.
 The thermal P\'eclet number $Ua/\alpha_e$ is of order $10^{-5}$, so heat is transported by conduction alone. The
-displacement of the particle during one period, $|U|/\omega$, is a few tens of picometres (\cref{sec:results}),
+displacement of the particle during one period, $|U|/\omega$, is a few tens of picometres (\cref{sec:dither}),
 so the boundary conditions are applied on the mean position $r=a$. The rotational diffusion time of the particle,
-$8\pi\mu a^3/(k_BT)\approx6$~s with $k_B$ the Boltzmann constant, exceeds the modulation period by five orders of
-magnitude, so the orientation of the cap is fixed and the problem is axisymmetric about $\ez$. The Brinkman
+$8\pi\mu a^3/(k_BT)\approx6$~s with $k_B$ the Boltzmann constant, exceeds the modulation period by three to eight
+orders of magnitude over the frequencies considered, so the orientation of the cap is fixed and the problem is axisymmetric about $\ez$. The Brinkman
 description requires a pore size $\sqrt K$ small compared with $a$ and an unsteady penetration depth larger than the
 pore size, $\omega K/\nu\ll1$. This ratio is at most $0.1$ for $K\le10^{-14}$~m$^2$ up to
 $\omega=10^{7}$~s$^{-1}$ and becomes marginal only for the most permeable gels at the highest frequencies (the same
 condition was used by El Sayed et al.\cite{elsayed2026oscillatory}). Finally, the cap is a few tens of nanometres
 thick; it fixes where heat is released, but its heat capacity and thermal resistance are neglected, and optical
-forces on the particle are not included (their effect superposes linearly and is discussed in \cref{sec:results}).
+forces on the particle are not included (their effect superposes linearly and is discussed in \cref{sec:discussion}).
 The temperature rise is small enough for $\mu$, $k_e$ and $\mu_T$ to be evaluated at the ambient temperature
 $T_\infty$.
 
 We scale lengths with $a$, time with $1/\omega$, the temperature rise $T-T_\infty$ with $\bar qa/k_e$, velocities with
-the slip scale $\Uref=\mu_T\bar q/k_e$, pressure and stresses with $\mut\Uref/a$ and forces with $\mut a\Uref$. The
-dimensionless problem then contains six groups,
+the slip scale $\Uref=\mu_T\bar q/k_e$, pressure and stresses with $\mut\Uref/a$ and forces with $\mut a\Uref$. The dimensionless problem, \cref{eq:thermal,eq:brinkman,eq:flowbc,eq:newton} below, then contains the six groups \cref{eq:groups},
 \begin{equation}
   \lambda=\frac{a}{\sqrt{\eta K}},\quad
   \OmT=a\sqrt{\frac{\omega}{\alpha_e}},\quad
   \kappa=\frac{k_p}{k_e},\quad
   \gamma=\frac{\alpha_p}{\alpha_e},\quad
-  P=\frac{1}{\varepsilon\eta\,\mathrm{Pr}},\quad
+  \Pi=\frac{1}{\varepsilon\eta\,\mathrm{Pr}},\quad
   m^*=\frac{\rho_p}{\rho},
   \label{eq:groups}
 \end{equation}
@@ -82,10 +79,10 @@ where $\mathrm{Pr}=\nu/\alpha_e$ is the Prandtl number. The Brinkman screening n
 particle radius with the screening length of the medium, the thermal Womersley number $\OmT$ compares it with the
 thermal penetration depth $\delta_T=\sqrt{2\alpha_e/\omega}=\sqrt2\,a/\OmT$, and the fluid Womersley number
 \begin{equation}
-  M=a\sqrt{\frac{\omega\rho}{\varepsilon\mut}}=\sqrt{P}\,\OmT
+  M=a\sqrt{\frac{\omega\rho}{\varepsilon\mut}}=\sqrt{\Pi}\,\OmT
   \label{eq:Mdef}
 \end{equation}
-compares it with the viscous penetration depth. Because $\mathrm{Pr}\approx7$ in water, $P\approx1/7$ and the
+compares it with the viscous penetration depth. Because $\mathrm{Pr}\approx7$ in water, $\Pi\approx1/7$ and the
 viscous depth is about $\sqrt7$ times the thermal one. The symbols are collected in \cref{tab:symbols}.
 
 \begin{figure}[t]
@@ -116,8 +113,8 @@ viscous depth is about $\sqrt7$ times the thermal one. The symbols are collected
     $K$, $\varepsilon$ & permeability and porosity of the matrix & $10^{-15}$--$10^{-12}$ m$^2$, 0.95 \\
     $\bar q$, $\beta$, $\omega$ & mean absorbed flux, modulation depth, angular frequency & --, $0\le\beta\le1$, $10^{3}$--$10^{8}$ s$^{-1}$ \\
     $\mu_T$, $\Uref=\mu_T\bar q/k_e$ & slip coefficient, velocity scale & -- \\
-    $\lambda$, $\OmT$, $M$ & Brinkman, thermal and fluid Womersley numbers & 1--30, 0.1--30, $\sqrt{P}\OmT$ \\
-    $\kappa$, $\gamma$, $P$, $m^*$ & ratios of conductivity, diffusivity; $1/(\varepsilon\eta\mathrm{Pr})$; density ratio & 2.3, 6.1, 1/7, 2.2 \\
+    $\lambda$, $\OmT$, $M$ & Brinkman, thermal and fluid Womersley numbers & 1--30, 0.1--30, $\sqrt{\Pi}\OmT$ \\
+    $\kappa$, $\gamma$, $\Pi$, $m^*$ & ratios of conductivity, diffusivity; $1/(\varepsilon\eta\mathrm{Pr})$; density ratio & 2.3, 6.1, 1/7, 2.2 \\
     $\Gamma$ & unsteady screening, $\Gamma^2=\lambda^2-\ii M^2$ & -- \\
     $\Theta$, $c_n$ & dimensionless temperature rise, its surface Legendre amplitudes & -- \\
     $U_s$, $U_\omega$ & drift and complex dither velocity & -- \\
@@ -146,7 +143,7 @@ The flux condition states that the heat absorbed by the cap leaves the surface p
 \Theta_e/\partial r$, and partly into the particle, $\kappa\,\partial\Theta_p/\partial r$. The heat equations, the
 interface conditions and the conditions at infinity and at the centre are linear in $(\Theta_p,\Theta_e)$ and the only
 inhomogeneous term is the flux, which by \cref{eq:qdef} equals $f(\theta)\{1+\beta\Re[\e^{-\ii t}]\}$, with $\Re$
-the real part and $\ii$ the imaginary unit. The solution is therefore the sum of a steady response to $f$ and $\beta$
+the real part, $\ii$ the imaginary unit and $\e$ the base of the natural logarithm. The solution is therefore the sum of a steady response to $f$ and $\beta$
 times the real part of the response to $f\e^{-\ii t}$,
 \begin{equation}
   \Theta=\Theta^s(\xv)+\beta\,\Re\bigl[\Theta^\omega(\xv)\,\e^{-\ii t}\bigr],
@@ -159,7 +156,7 @@ with the complex wavenumbers
   \sigma_e=\e^{\ii\pi/4}\,\OmT,\qquad \sigma_p=\sigma_e/\sqrt\gamma,
   \label{eq:sigma}
 \end{equation}
-obtained by replacing $\partial/\partial t$ with $-\ii$; the root with positive imaginary part is chosen so that the
+obtained by replacing $\partial/\partial t$ with $-\ii$ in \cref{eq:thermal}; the root with positive imaginary part is chosen so that the
 thermal wave decays away from the particle. The steady amplitude $\Theta^s$ satisfies Laplace's equation in both
 regions and is the limit $\OmT\to0$ of $\Theta^\omega$. The cap distribution is expanded in Legendre polynomials
 $P_n(\cos\theta)$,
@@ -183,7 +180,7 @@ In the dimensionless variables the momentum and mass balances of the fluid are
   M^2\,\frac{\partial\vv}{\partial t}=-\nabla p+\nabla^2\vv-\lambda^2\vv,\qquad \nabla\cdot\vv=0,\qquad r>1,
   \label{eq:brinkman}
 \end{equation}
-where $p$ is the pressure; the left-hand side is the fluid inertia, $\nabla^2\vv$ the viscous force and
+where $p$ is the pressure and $M$ is given by \cref{eq:Mdef}; the left-hand side is the fluid inertia, $\nabla^2\vv$ the viscous force and
 $-\lambda^2\vv$ the Darcy drag exerted by the matrix. The fluid is at rest far from the particle, and on the surface
 it moves with the particle except for the tangential slip \cref{eq:slipdim},
 \begin{equation}
@@ -196,13 +193,12 @@ The velocity is measured in the frame of the matrix (laboratory frame). The part
 force alone,
 \begin{equation}
   \frac{4\pi}{3}\,m^*\varepsilon M^2\,\frac{\dd U}{\dd t}=F_z(t),\qquad
-  F_z=\ez\cdot\oint_{r=1}\bm\sigma\cdot\nv\,\dd A,
+  F_z=\ez\cdot\oint_{r=1}\bm\tau\cdot\nv\,\dd A,
   \label{eq:newton}
 \end{equation}
-where $\bm\sigma=-p\bm I+\nabla\vv+(\nabla\vv)^{\mathsf T}$ is the stress tensor of the fluid and $\dd A$ the surface
+where $\bm\tau=-p\bm I+\nabla\vv+(\nabla\vv)^{\mathsf T}$ is the stress tensor of the fluid and $\dd A$ the surface
 element; the coefficient on the left is the particle mass $4\pi a^3\rho_p/3$ in units of $\mut a/\omega$, since
-$\omega a^2\rho_p/\mut=m^*\varepsilon M^2$. The force contains the drag of the medium, the added mass and history
-force of the fluid and the propulsive contribution of the slip together, because the slip and the motion of the
+$\omega a^2\rho_p/\mut=m^*\varepsilon M^2$. The force contains the drag of the medium, the added mass and history force of the fluid and the propulsive contribution of the slip. They appear together because the slip and the motion of the
 particle drive the same disturbance flow.
 
 \Cref{eq:brinkman,eq:flowbc,eq:newton} are linear in $(\vv,p,U)$ and are forced by $\Theta_e$, which by
@@ -222,8 +218,10 @@ of the surface traction corrected for the surface velocity,
   S_{ij}=\oint_{r=1}\Bigl[\tfrac12(x_it_j+x_jt_i)-\tfrac13\delta_{ij}\,\xv\cdot\bm t-(v_in_j+v_jn_i)\Bigr]\dd A,
   \label{eq:stressletdef}
 \end{equation}
-with $\bm t=\bm\sigma\cdot\nv$ the traction and $\delta_{ij}$ the Kronecker delta. It measures the strength of the force
-dipole that the particle exerts on the fluid. For the axisymmetric problem $S_{ij}=S\,(3e_ie_j-\delta_{ij})/2$ with
+with $\bm t=\bm\tau\cdot\nv$ the traction and $\delta_{ij}$ the Kronecker delta. It measures the strength of the force
+dipole that the particle exerts on the fluid. A puller, such as a swimmer propelled from its front, draws fluid in along
+its axis of motion and expels it at the sides; a pusher, propelled from its rear, expels fluid along its axis and
+draws it in at the sides. For the axisymmetric problem $S_{ij}=S\,(3e_ie_j-\delta_{ij})/2$ with
 $e_i$ the components of $\ez$, and $S\,U>0$ marks a puller, $S\,U<0$ a pusher. Its steady and oscillating parts $S_s$
 and $S_\omega$ follow from the same splitting. The second observable is the temperature rise of the medium itself,
 \cref{eq:split}, whose oscillating part sets the peak temperature reached during a cycle.
