@@ -83,3 +83,11 @@ def test_small_slip_reciprocal_theorem():
     d2 = Drop(h, np.inf, 1 / lam, wall='noslip', N=24)
     f = -d2.loads(0, d2.solve(0, U=(0, 0, 1)))[0][2] / (6 * np.pi)
     close((f - f0) / lam, pred, rtol=2e-3, what="small-slip derivative")
+
+
+def test_loads_from_coefficients_equal_quadrature():
+    for kap in (1.0, np.inf):
+        a = coefficients(1.4, kap, 10.0, alpha=10.0, eta_t=1.0, sigma=0.3, N=16)
+        b = coefficients(1.4, kap, 10.0, alpha=10.0, eta_t=1.0, sigma=0.3, N=16, quadrature=True, nth=60)
+        for k in ('f_n', 'f_t', 'rolling'):
+            close(a[k], b[k], rtol=1e-8, what=f"{k} coefficient identity vs quadrature, kappa={kap}")

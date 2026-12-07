@@ -294,8 +294,12 @@ class Drop:
         self.resp = self.plane.response(self.tq)
 
     # --- fields of all basis functions at points (centre-relative real coordinates Xc), with gradients
-    def _fields(self, Xc, m, which):
-        """Return u (npts, 3, nb), grad u (npts, 3, 3, nb) [d_j u_i at [:, i, j]], p (npts, nb)."""
+    def _fields(self, Xc, m, which, chunk=48):
+        """Return u (npts, 3, nb), grad u (npts, 3, 3, nb) [d_j u_i at [:, i, j]], p (npts, nb).
+        Points are processed in chunks to bound the memory of the Fourier kernels."""
+        if Xc.shape[1] > chunk:
+            parts = [self._fields(Xc[:, i:i + chunk], m, which, chunk) for i in range(0, Xc.shape[1], chunk)]
+            return tuple(np.concatenate([q[k] for q in parts], 0) for k in range(3))
         npts = Xc.shape[1]
         U = G = Pp = None
         for j in range(3):
@@ -421,26 +425,44 @@ class Drop:
 
 
 # ----------------------------------------------------------------------------------------------- coefficients
-def coefficients(h, kappa, beta, alpha=10.0, eta_t=1.0, sigma=0.0, wall=None, N=24, nth=40, **kw):
+def coefficients(h, kappa, beta, alpha=10.0, eta_t=1.0, sigma=0.0, wall=None, N=24, nth=40, quadrature=False,
+                 **kw):
     """Normalised resistance of the drop (6 pi mu a U units).
     Returns dict with f_n, f_t (torque-free tangential for a drop / or f_tt for solid), rolling ratio Om_y/U_x, and,
     for the solid (kappa = inf), the full tangential block f_tt, f_tr, g_rt, g_rr (Goldman-Cox-Brenner normalisation:
-    F_x = -6pi(f_tt U_x + f_tr Om_y), T_y = -8pi(g_rt U_x + g_rr Om_y))."""
+    F_x = -6pi(f_tt U_x + f_tr Om_y), T_y = -8pi(g_rt U_x + g_rr Om_y)).
+    Loads are read from the coefficients (quadrature=False): the reflected field is regular inside the sphere, so
+    only the Stokeslet (force), the rotlet and the antisymmetric part of the Stokeslet doublet (torque about the
+    singular point) of the free field contribute; the mean drop rotation is the coefficient of Lamb's degree-1
+    rotational term. quadrature=True integrates the surface traction instead (used in the tests)."""
     d = Drop(h, kappa, beta, alpha, eta_t, sigma, wall, N=N, **kw)
+    dz = d.zs - d.h
+
+    def ld(m, c):
+        if quadrature:
+            return d.loads(m, c, nth=nth)
+        ne = d._last['ne']
+        if m == 0:
+            return np.array([0, 0, -8 * np.pi * c[0]]), np.zeros(3), None
+        Fx = -8 * np.pi * c[0]
+        Ty = -8 * np.pi * c[2] + 8 * np.pi * c[3] + dz * Fx
+        Om = None if np.isinf(kappa) else np.array([0, c[ne + 2], 0])
+        return np.array([Fx, 0, 0]), np.array([0, Ty, 0]), Om
+
     out = {}
     c = d.solve(0, U=(0, 0, 1))
-    F, T, Om = d.loads(0, c, nth=nth)
+    F, T, Om = ld(0, c)
     out['f_n'] = -F[2] / (6 * np.pi)
     out['resid_n'] = d._last['resid']
     if np.isinf(kappa):
-        c = d.solve(1, U=(1, 0, 0)); F1, T1, _ = d.loads(1, c, nth=nth); r1 = d._last['resid']
-        c = d.solve(1, Omega=(0, 1, 0)); F2, T2, _ = d.loads(1, c, nth=nth); r2 = d._last['resid']
+        c = d.solve(1, U=(1, 0, 0)); F1, T1, _ = ld(1, c); r1 = d._last['resid']
+        c = d.solve(1, Omega=(0, 1, 0)); F2, T2, _ = ld(1, c); r2 = d._last['resid']
         f_tt, f_tr = -F1[0] / (6 * np.pi), -F2[0] / (6 * np.pi)
         g_rt, g_rr = -T1[1] / (8 * np.pi), -T2[1] / (8 * np.pi)
         out.update(f_tt=f_tt, f_tr=f_tr, g_rt=g_rt, g_rr=g_rr, resid_t=max(r1, r2))
         out['rolling'] = -g_rt / g_rr
         out['f_t'] = f_tt + f_tr * out['rolling']
     else:
-        c = d.solve(1, U=(1, 0, 0)); F1, T1, Om1 = d.loads(1, c, nth=nth)
+        c = d.solve(1, U=(1, 0, 0)); F1, T1, Om1 = ld(1, c)
         out.update(f_t=-F1[0] / (6 * np.pi), rolling=Om1[1], torque=T1[1], resid_t=d._last['resid'])
     return out

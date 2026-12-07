@@ -46,3 +46,12 @@ worded neutrally, after the author has looked at it.
 - Reliable range of the full solution for the drop above the bed: ε = h/a − 1 ≳ 0.05. At ε = 0.01 the residual is
   3e-2 and memory is the limit (Fourier nodes ∝ N/√ε). Below that, use lubrication theory matched to the full
   solution (outline §4.3). f_n grows only weakly as ε → 0 (≈2.87 at ε = 0.1, ≈3.5 at ε = 0.01, not converged).
+
+## Loads from coefficients; production settings (sweep.py)
+- Force = −8π × Stokeslet coefficient; torque about the singular point = −8π (rotlet) + 8π (antisymmetric doublet),
+  shifted to the centre; drop rotation = coefficient of Lamb's degree-1 rotational term. They agree with surface
+  quadrature to 1e-13 (test_loads_from_coefficients_equal_quadrature) and make each solve 4–6× faster.
+- Truncation: N = 24 (ε ≥ 0.5), 32 (≥ 0.1), 40 (≥ 0.05), 48 (≥ 0.03). Convergence for the default drop:
+  ε = 0.05: f_n = 3.16648/3.16649/3.16653 (N = 32/40/48); ε = 0.03: 3.3073/3.3076/3.3074 (N = 40/48/56), so
+  four significant figures down to ε_min = 0.03.
+- Sweep started 2026-12-07 with 4 workers: 1032 solves (outline P1–P8, maps), cached in data/coeffs.
