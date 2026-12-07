@@ -46,6 +46,10 @@ Fig. 12 (map): T_c(κ, α)/T_c(reference) between 0 and 1, increasing towards la
 
 ## Per-figure review (2026-12-07, after the full sweep)
 
+Fig. 1 (schematic, option C panel (a)). Shows the drop of radius a and viscosity μ_i at height h above the
+Brinkman bed (K, μ̄), the velocities U_x, U_z and the rotation Ω_y, with the axes at the interface. Every symbol
+matches problem_formulation.tex; no data plotted. Verdict: valid.
+
 Fig. 2 (validation). Shows: methods I and II on top of each other (≤ 5e-6), the 2021 values below them, the
 excess growing with δ to 6.4 % (least permeable beds, δ = 0.8–0.9). Matches the expectation. The rigid-wall row is
 confirmed by the independent bipolar stream function (6.3919 at δ = 0.9). First draft of panel (b) plotted the
