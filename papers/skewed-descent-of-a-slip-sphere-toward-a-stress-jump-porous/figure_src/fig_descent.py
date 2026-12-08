@@ -28,7 +28,7 @@ def fig9():
         cur[f"theta={th}"] = x
         cur[f"theta={th} wall"] = np.interp(e, e2, x2)
     ax.set_yscale("log"); ax.set_xscale("log")
-    ax.set_xlabel(r"$x_c - x$"); ax.set_ylabel(r"$\varepsilon$")
+    ax.set_xlabel(r"$x_L - x$"); ax.set_ylabel(r"$\varepsilon$")
     ax.set_ylim(derived.EPS_C, derived.EPS_0); ax.set_xlim(1e-2, 60)
     ax.legend(loc="upper left", ncol=1, title=r"$\alpha=10$ (lines), wall (dotted)", fontsize=7)
     panel_label(axs[0], "a")

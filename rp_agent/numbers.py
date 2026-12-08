@@ -44,7 +44,9 @@ def format_value(value: float, fmt: str) -> str:
     """Format for LaTeX: scientific notation becomes m\\times10^{e} inside \\ensuremath."""
     text = fmt.format(value)
     m = re.fullmatch(r"(-?[0-9.]+)[eE]([+-]?)0*([0-9]+)", text)
-    if m:
+    if m and float(m.group(1)) == 0.0:
+        text = "0"   # an exact zero in scientific format prints as 0, not 0x10^0
+    elif m:
         mant, sign, exp = m.groups()
         exp = ("-" if sign == "-" else "") + exp
         text = (r"\ensuremath{10^{%s}}" % exp) if mant in ("1", "1.0") else (r"\ensuremath{%s\times10^{%s}}" % (mant, exp))

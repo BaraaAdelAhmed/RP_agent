@@ -47,7 +47,7 @@ def main():
     #    K: permeance 1468 L/(m2 h bar), top-layer thickness ~12 um (Qin et al. 2020) -> a lower bound for the layer.
     a = (0.5 * um, 47.5 * um)
     K = MU * 1468 * LMH_BAR * 12 * um
-    R("AppMemK", K, "{:.0e}")
+    R("AppMemK", K, "{:.1e}")
     groups("AppMem", *a, K, K)
     rng("AppMemCa", 3.3e-8, 2.9e-6, "{:.0e}")   # quoted from Tummons et al. (2016)
     # viscosity ratio of the hexadecane drops of Tummons et al.: n-hexadecane 2952.3 uPa s at 300 K, 0.1 MPa
@@ -58,14 +58,14 @@ def main():
     #    mu/R with R = 1e8 dyn s cm^-4 = 1e11 N s m^-4 (Secomb et al. 1998).
     a = (0.05 * um, 5 * um)
     K = (0.5e-18, MU_PL / 1e11)
-    rng("AppGlyK", *K, "{:.0e}")
+    rng("AppGlyK", *K, "{:.1e}")
     groups("AppGly", *a, *K)
     # 3. bubbles near bacterial biofilms
     #    a: microbubbles of 1-10 um diameter (Batchelor et al. 2025); K: biofilm permeance 50-150 L/(m2 h bar) and
     #    thickness 50-150 um (Derlon et al. 2016).
     a = (0.5 * um, 5 * um)
     K = (MU * 50 * LMH_BAR * 50 * um, MU * 150 * LMH_BAR * 150 * um)
-    rng("AppBioK", *K, "{:.0e}")
+    rng("AppBioK", *K, "{:.1e}")
     groups("AppBio", *a, *K)
     #    Ca of a bubble rising by buoyancy (Hadamard-Rybczynski, U = rho g a^2 / (3 mu)) with the air-water
     #    surface tension 72.8 mN/m (as tabulated by Tummons et al. 2016)

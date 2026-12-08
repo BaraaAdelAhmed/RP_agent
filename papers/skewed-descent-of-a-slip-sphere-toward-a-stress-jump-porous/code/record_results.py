@@ -119,7 +119,7 @@ def descent():
         if k == 0.0:
             rb = r
     R("SepErr", 100 * sep, "{:.0f}", "max spread (%) over alpha of the kappa factor of the delay")
-    R("SepBubbleMin", rb.min(), "{:.2f}"); R("SepBubbleMax", rb.max(), "{:.2f}")
+    R("SepBubbleMin", rb.min(), "{:.3f}"); R("SepBubbleMax", rb.max(), "{:.3f}")
     # linearity of the delay in kappa/(1+kappa) between the bubble and the slip solid
     K = (0.0, 0.1, 1.0, 10.0, 100.0, float('inf'))
     lin = 0.0
