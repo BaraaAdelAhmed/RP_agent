@@ -1,0 +1,140 @@
+\section{Validation and accuracy}
+\label{sec:validation}
+
+Every later conclusion about trajectories and contact times rests on resistance coefficients computed near contact, where an error of a few per cent can change the sign of small effects such as the rotation of a drop. Before the bed and the drop are varied, the two solutions of \cref{sec:analysis} must therefore be shown to reproduce every exact result available, and their accuracy must be measured where no exact result exists. The calculations use the reference state of \cref{tab:parameters} unless stated otherwise: a drop of equal viscosity ($\kappa = 1$) with moderate slip ($\beta^* = 10$) above a bed with $\alpha = 10$, $\eta = 1$ and $\sigma = 0.3$. Each parametric family of \cref{sec:resistance,sec:descent} varies one quantity about this state. Every coefficient is computed at \valSweepNGaps{} clearances spaced geometrically from $\varepsilon = 0.03$ to $\varepsilon = 10$, with the truncation increased as the gap closes ($N = 24$ for $\varepsilon \geq 0.5$, $32$ for $\varepsilon \geq 0.1$, $40$ for $\varepsilon \geq 0.05$ and $48$ below). The curves in the figures are cubic splines in $\ln\varepsilon$ through these values. Leaving out every second clearance and interpolating from the others changes the coefficients by less than \valSplineHoldout{}, so the interpolation adds nothing to the error budget.
+
+\begin{table}[!htbp]
+\centering
+\caption{Reference values of the dimensionless parameters and the ranges covered by the parametric families. The ranges of $\alpha$, $\sigma$ and $\eta$ follow the estimates for the applications in \cref{tab:applications}.}
+\label{tab:parameters} \small
+\begin{tabular}{llll}
+\toprule Parameter & Meaning & Reference & Range \\
+\midrule $\kappa$ & viscosity ratio, drop to liquid & $1$ & $0$ (bubble) to $\infty$ (slip solid) \\
+$\beta^*$ & interfacial slip coefficient & $10$ & $0.1$ to $\infty$ (no slip) \\
+$\alpha$ & bed radius over Brinkman screening length & $10$ & $0.3$ to $\infty$ (impermeable wall) \\
+$\eta$ & $(\mu/\tilde{\mu})^{1/2}$, liquid to effective bed viscosity & $1$ & $0.25$ to $4$ \\
+$\sigma$ & stress-jump coefficient & $0.3$ & $-0.9$ to $0.9$ \\
+$\varepsilon$ & clearance $(h - a)/a$ & -- & $0.03$ to $10$ \\
+$\theta$ & angle of the driving force to the normal & $45^\circ$ & $15^\circ$ to $75^\circ$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Limiting cases with exact solutions}
+\label{sec:val_exact}
+
+The first test is the limit in which every exact result for a sphere near a plane is known: a rigid sphere ($\kappa \to \infty$, $\beta^* \to \infty$) moving near an impermeable no-slip wall, which the Fourier reflection reaches through $t_C = -1$ and the corresponding poloidal factor. \Cref{tab:rigid} lists the coefficients at the five separations tabulated by Goldman, Cox and Brenner~\cite{goldman1967slow}. The normal coefficient of the second solution reproduces the exact bipolar series of Brenner~\cite{brenner1961slow} to every printed digit, including $h/a = 1.0453$, where the gap is less than one twentieth of the radius and $f_n = \valTbTwoBrA{}$. The tangential block from the two solutions agrees to every printed digit wherever both apply (the first solution is not used below $h/a = 1.1$). The coupling coefficients satisfy the reciprocal relation $f_{tr} = \tfrac{4}{3}g_{rt}$ of \cref{app:reciprocity}, which neither solution imposes. A stream-function solution in bipolar coordinates in the manner of Stimson and Jeffery~\cite{stimson1926motion}, coded independently for the slip sphere at a rigid wall, gives the same normal coefficients to round-off and serves as a third check in \cref{sec:val_faltas}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Rigid sphere near an impermeable no-slip wall: normal and tangential resistance coefficients from the first (I) and second (II) solutions, against the exact normal coefficient of Brenner~\cite{brenner1961slow}, at the separations of Goldman, Cox and Brenner~\cite{goldman1967slow}. The first solution is not used below $h/a = 1.1$.}
+\label{tab:rigid} \small
+\begin{tabular}{ccccccccc}
+\toprule $h/a$ & $f_n$ (Brenner) & $f_n$ (II) & $f_{tt}$ (I) & $f_{tt}$ (II) & $g_{rr}$ (I) & $g_{rr}$ (II) & $f_{tr}$ (II) & $g_{rt}$ (II) \\
+\midrule 1.0453 & \valTbTwoBrA & \valTbTwoFnIIA & -- & \valTbTwoFttIIA & -- & \valTbTwoGrrIIA & \valTbTwoFtrIIA & \valTbTwoGrtIIA \\
+1.1276 & \valTbTwoBrB & \valTbTwoFnIIB & \valTbTwoFttIB & \valTbTwoFttIIB & \valTbTwoGrrIB & \valTbTwoGrrIIB & \valTbTwoFtrIIB & \valTbTwoGrtIIB \\
+1.5431 & \valTbTwoBrC & \valTbTwoFnIIC & \valTbTwoFttIC & \valTbTwoFttIIC & \valTbTwoGrrIC & \valTbTwoGrrIIC & \valTbTwoFtrIIC & \valTbTwoGrtIIC \\
+2.3524 & \valTbTwoBrD & \valTbTwoFnIID & \valTbTwoFttID & \valTbTwoFttIID & \valTbTwoGrrID & \valTbTwoGrrIID & \valTbTwoFtrIID & \valTbTwoGrtIID \\
+3.7622 & \valTbTwoBrE & \valTbTwoFnIIE & \valTbTwoFttIE & \valTbTwoFttIIE & \valTbTwoGrrIE & \valTbTwoGrrIIE & \valTbTwoFtrIIE & \valTbTwoGrtIIE \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Drops and bubbles add the interior flow and the Navier slip at a mobile interface, which the rigid limit does not exercise. Far from any boundary, the computed drag equals the closed form \cref{eq:finf} to round-off for every $\kappa$ and $\beta^*$ tested, and the loads read from the coefficients with \cref{eq:loads} agree with direct quadrature of the traction to $10^{-13}$. Near a rigid wall, \cref{tab:drops} gives the normal and tangential coefficients of a bubble and of drops with $\kappa = 1$ and $10$ at four separations. Beside them are the first-reflection estimates $f_\infty/(1 - \tfrac{9}{8} f_\infty a/h)$ for the normal and $f_\infty/(1 - \tfrac{9}{16} f_\infty a/h)$ for the tangential motion, in which the drop is replaced by the Stokeslet of its unbounded drag and the wall by its first image. The two solutions agree to every printed digit. The relative error of the first-reflection estimates falls by more than an order of magnitude between $h/a = 1.5$ and $h/a = 5$, as expected of an expansion in powers of $a/h$.
+
+\begin{table}[!htbp]
+\centering
+\caption{Bubble ($\kappa = 0$) and drops ($\kappa = 1$, $10$) without interfacial slip near an impermeable no-slip wall: normal and tangential coefficients from the first (I) and second (II) solutions and the first-reflection estimates $f_n^{(1)} = f_\infty/(1 - \tfrac{9}{8} f_\infty a/h)$ and $f_t^{(1)} = f_\infty/(1 - \tfrac{9}{16} f_\infty a/h)$.}
+\label{tab:drops} \small
+\begin{tabular}{cccccccc}
+\toprule $\kappa$ & $h/a$ & $f_n$ (I) & $f_n$ (II) & $f_t$ (I) & $f_t$ (II) & $f_n^{(1)}$ & $f_t^{(1)}$ \\
+\midrule 0 & 1.5 & \valTbFouFnIAA & \valTbFouFnIIAA & \valTbFouFtIAA & \valTbFouFtIIAA & \valTbFouRnAA & \valTbFouRtAA \\
+0 & 2 & \valTbFouFnIAB & \valTbFouFnIIAB & \valTbFouFtIAB & \valTbFouFtIIAB & \valTbFouRnAB & \valTbFouRtAB \\
+0 & 3 & \valTbFouFnIAC & \valTbFouFnIIAC & \valTbFouFtIAC & \valTbFouFtIIAC & \valTbFouRnAC & \valTbFouRtAC \\
+0 & 5 & \valTbFouFnIAD & \valTbFouFnIIAD & \valTbFouFtIAD & \valTbFouFtIIAD & \valTbFouRnAD & \valTbFouRtAD \\ \midrule 1 & 1.5 & \valTbFouFnIBA & \valTbFouFnIIBA & \valTbFouFtIBA & \valTbFouFtIIBA & \valTbFouRnBA & \valTbFouRtBA \\
+1 & 2 & \valTbFouFnIBB & \valTbFouFnIIBB & \valTbFouFtIBB & \valTbFouFtIIBB & \valTbFouRnBB & \valTbFouRtBB \\
+1 & 3 & \valTbFouFnIBC & \valTbFouFnIIBC & \valTbFouFtIBC & \valTbFouFtIIBC & \valTbFouRnBC & \valTbFouRtBC \\
+1 & 5 & \valTbFouFnIBD & \valTbFouFnIIBD & \valTbFouFtIBD & \valTbFouFtIIBD & \valTbFouRnBD & \valTbFouRtBD \\ \midrule 10 & 1.5 & \valTbFouFnICA & \valTbFouFnIICA & \valTbFouFtICA & \valTbFouFtIICA & \valTbFouRnCA & \valTbFouRtCA \\
+10 & 2 & \valTbFouFnICB & \valTbFouFnIICB & \valTbFouFtICB & \valTbFouFtIICB & \valTbFouRnCB & \valTbFouRtCB \\
+10 & 3 & \valTbFouFnICC & \valTbFouFnIICC & \valTbFouFtICC & \valTbFouFtIICC & \valTbFouRnCC & \valTbFouRtCC \\
+10 & 5 & \valTbFouFnICD & \valTbFouFnIICD & \valTbFouFtICD & \valTbFouFtIICD & \valTbFouRnCD & \valTbFouRtCD \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Comparison with the earlier stress-jump results}
+\label{sec:val_faltas}
+
+The second test brings in the bed. Faltas et al.~\cite{faltas2021axisymmetric} computed the normal resistance of a slip solid sphere ($\beta^* = 5$) approaching the same Brinkman half-space with the stress jump, and they tabulated the wall-correction factor $W_t = f_n/f_\infty$ for $\sigma = 0.1$ and several pairs $(\eta, \alpha)$. \Cref{tab:faltas} sets their values beside those of the two present solutions, and \cref{fig:validation} shows the same comparison against $\delta = a/h$. The two present solutions agree with each other to \valFaltasMethodAgree{} or better over the whole table, and with the earlier values at $\delta = 0.2$. Closer to the bed, however, they exceed the earlier values by an amount that grows with $\delta$, up to \valFaltasMaxDev{}\% for the least permeable beds at $\delta = 0.8$ and $0.9$ (\cref{fig:validation}(b)); for the second table of Faltas et al.\ ($\sigma = 0.3$, $\eta = 0.4$) the largest difference is \valFaltasTabOneMaxDev{}\%.
+
+\begin{table}[!htbp]
+\centering
+\caption{Normal wall-correction factor $W_t = f_n/f_\infty$ of a slip solid sphere ($\beta^* = 5$) approaching a Brinkman half-space with $\sigma = 0.1$, from Faltas et al.~\cite{faltas2021axisymmetric} (their Table 2) and from the first (I) and second (II) present solutions, against $\delta = a/h$. The row $\alpha = \infty$ is the impermeable no-slip wall.}
+\label{tab:faltas} \small
+\begin{tabular}{llccccc}
+\toprule
+ & & $\delta = 0.2$ & $0.4$ & $0.6$ & $0.8$ & $0.9$ \\
+\midrule \multirow{3}{*}{$\eta=0.5$, $\alpha=0.001$} & Faltas et al. & \valTbThrPubAA & \valTbThrPubAB & \valTbThrPubAC & \valTbThrPubAD & \valTbThrPubAE \\
+ & I & \valTbThrIAA & \valTbThrIAB & \valTbThrIAC & \valTbThrIAD & \valTbThrIAE \\
+ & II & \valTbThrIIAA & \valTbThrIIAB & \valTbThrIIAC & \valTbThrIIAD & \valTbThrIIAE \\ \midrule \multirow{3}{*}{$\eta=0.5$, $\alpha=1$} & Faltas et al. & \valTbThrPubBA & \valTbThrPubBB & \valTbThrPubBC & \valTbThrPubBD & \valTbThrPubBE \\
+ & I & \valTbThrIBA & \valTbThrIBB & \valTbThrIBC & \valTbThrIBD & \valTbThrIBE \\
+ & II & \valTbThrIIBA & \valTbThrIIBB & \valTbThrIIBC & \valTbThrIIBD & \valTbThrIIBE \\ \midrule \multirow{3}{*}{$\eta=0.5$, $\alpha=10$} & Faltas et al. & \valTbThrPubCA & \valTbThrPubCB & \valTbThrPubCC & \valTbThrPubCD & \valTbThrPubCE \\
+ & I & \valTbThrICA & \valTbThrICB & \valTbThrICC & \valTbThrICD & \valTbThrICE \\
+ & II & \valTbThrIICA & \valTbThrIICB & \valTbThrIICC & \valTbThrIICD & \valTbThrIICE \\ \midrule \multirow{3}{*}{$\eta=0.5$, $\alpha=100$} & Faltas et al. & \valTbThrPubDA & \valTbThrPubDB & \valTbThrPubDC & \valTbThrPubDD & \valTbThrPubDE \\
+ & I & \valTbThrIDA & \valTbThrIDB & \valTbThrIDC & \valTbThrIDD & \valTbThrIDE \\
+ & II & \valTbThrIIDA & \valTbThrIIDB & \valTbThrIIDC & \valTbThrIIDD & \valTbThrIIDE \\ \midrule \multirow{3}{*}{$\eta=0.9$, $\alpha=0.001$} & Faltas et al. & \valTbThrPubEA & \valTbThrPubEB & \valTbThrPubEC & \valTbThrPubED & \valTbThrPubEE \\
+ & I & \valTbThrIEA & \valTbThrIEB & \valTbThrIEC & \valTbThrIED & \valTbThrIEE \\
+ & II & \valTbThrIIEA & \valTbThrIIEB & \valTbThrIIEC & \valTbThrIIED & \valTbThrIIEE \\ \midrule \multirow{3}{*}{$\eta=0.9$, $\alpha=1$} & Faltas et al. & \valTbThrPubFA & \valTbThrPubFB & \valTbThrPubFC & \valTbThrPubFD & \valTbThrPubFE \\
+ & I & \valTbThrIFA & \valTbThrIFB & \valTbThrIFC & \valTbThrIFD & \valTbThrIFE \\
+ & II & \valTbThrIIFA & \valTbThrIIFB & \valTbThrIIFC & \valTbThrIIFD & \valTbThrIIFE \\ \midrule \multirow{3}{*}{$\eta=0.9$, $\alpha=10$} & Faltas et al. & \valTbThrPubGA & \valTbThrPubGB & \valTbThrPubGC & \valTbThrPubGD & \valTbThrPubGE \\
+ & I & \valTbThrIGA & \valTbThrIGB & \valTbThrIGC & \valTbThrIGD & \valTbThrIGE \\
+ & II & \valTbThrIIGA & \valTbThrIIGB & \valTbThrIIGC & \valTbThrIIGD & \valTbThrIIGE \\ \midrule \multirow{3}{*}{$\eta=0.5$, $\alpha=\infty$} & Faltas et al. & \valTbThrPubHA & \valTbThrPubHB & \valTbThrPubHC & \valTbThrPubHD & \valTbThrPubHE \\
+ & I & \valTbThrIHA & \valTbThrIHB & \valTbThrIHC & \valTbThrIHD & \valTbThrIHE \\
+ & II & \valTbThrIIHA & \valTbThrIIHB & \valTbThrIIHC & \valTbThrIIHD & \valTbThrIIHE \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=1\linewidth]{figures/fig2_validation.pdf}
+\caption{Normal resistance of a slip solid sphere ($\beta^* = 5$, $\sigma = 0.1$) approaching a Brinkman half-space. (a) Wall-correction factor $W_t = f_n/f_\infty$ against $\delta = a/h$: second solution (lines), first solution (small filled markers) and the values of Faltas et al.~\cite{faltas2021axisymmetric} (large open markers). (b) Excess of the second solution over the earlier values, in per cent.}
+\label{fig:validation}
+\end{figure}
+
+A third, independent calculation settles the difference in the impermeable limit. The bipolar stream-function solution for the slip sphere at a rigid wall (\cref{app:streamfunction}) gives $W_t = \valTbThrBipolarD{}$ at $\delta = 0.8$ and $\valTbThrBipolarE{}$ at $\delta = 0.9$, which are the values of the present solutions in the last row of \cref{tab:faltas} and not the earlier ones. The difference grows with the closeness of approach in the way that the error of a truncated expansion does. This suggests that the earlier values were limited by the number of terms retained, and the present values are proposed as corrected benchmarks for this problem.
+
+\subsection{Convergence and agreement of the two solutions}
+\label{sec:val_convergence}
+
+In the configuration of interest no independent result exists, so the two solutions can only be checked against each other and against their own convergence. \Cref{tab:agreement} lists both coefficients for the bubble, the drop and the slip solid above the reference bed, together with the change from $N = 40$ to $N = 48$ in the second solution and the relative difference between the solutions, and \cref{fig:convergence} shows the convergence over a wider range of truncations. For $\varepsilon \geq 0.1$ the two solutions, which place their singularities at different points ($z_s = h$ and $z_s = (h^2 - 1)^{1/2}$) and use different collocation sets, agree to \valMethodAgreeMax{} or better. Over the same range the change with $N$ falls exponentially, to \valConvTenth{} at $\varepsilon = 0.1$ between $N = 32$ and $N = 56$.
+
+\begin{table}[!htbp]
+\centering
+\caption{Normal and tangential coefficients of a bubble, a drop ($\kappa = 1$) and a slip solid, all with $\beta^* = 10$, above the reference bed ($\alpha = 10$, $\eta = 1$, $\sigma = 0.3$), from the second solution with $N = 48$; $\Delta_N$ is the relative change from $N = 40$, $\Delta_{\mathrm{I}}$ the relative difference from the first solution ($N = 32$; not converged at $\varepsilon = 0.03$), and the last column the reciprocity residual $|f_{tr} - \tfrac{4}{3}g_{rt}|/|f_{tr}|$ of the slip solid.}
+\label{tab:agreement} \small
+\begin{tabular}{lcccccccc}
+\toprule
+ & $\varepsilon$ & $f_n$ & $\Delta_N$ & $\Delta_{\mathrm{I}}$ & $f_t$ & $\Delta_N$ & $\Delta_{\mathrm{I}}$ & reciprocity \\
+\midrule bubble & 0.03 & \valTbFivValFnAA & \valTbFivConvFnAA & -- & \valTbFivValFtAA & \valTbFivConvFtAA & -- & -- \\
+bubble & 0.1 & \valTbFivValFnAB & \valTbFivConvFnAB & \valTbFivDiffFnAB & \valTbFivValFtAB & \valTbFivConvFtAB & \valTbFivDiffFtAB & -- \\
+bubble & 1 & \valTbFivValFnAC & \valTbFivConvFnAC & \valTbFivDiffFnAC & \valTbFivValFtAC & \valTbFivConvFtAC & \valTbFivDiffFtAC & -- \\
+bubble & 3 & \valTbFivValFnAD & \valTbFivConvFnAD & \valTbFivDiffFnAD & \valTbFivValFtAD & \valTbFivConvFtAD & \valTbFivDiffFtAD & -- \\ \midrule drop & 0.03 & \valTbFivValFnBA & \valTbFivConvFnBA & -- & \valTbFivValFtBA & \valTbFivConvFtBA & -- & -- \\
+drop & 0.1 & \valTbFivValFnBB & \valTbFivConvFnBB & \valTbFivDiffFnBB & \valTbFivValFtBB & \valTbFivConvFtBB & \valTbFivDiffFtBB & -- \\
+drop & 1 & \valTbFivValFnBC & \valTbFivConvFnBC & \valTbFivDiffFnBC & \valTbFivValFtBC & \valTbFivConvFtBC & \valTbFivDiffFtBC & -- \\
+drop & 3 & \valTbFivValFnBD & \valTbFivConvFnBD & \valTbFivDiffFnBD & \valTbFivValFtBD & \valTbFivConvFtBD & \valTbFivDiffFtBD & -- \\ \midrule slip solid & 0.03 & \valTbFivValFnCA & \valTbFivConvFnCA & -- & \valTbFivValFtCA & \valTbFivConvFtCA & -- & \valTbFivRecA \\
+slip solid & 0.1 & \valTbFivValFnCB & \valTbFivConvFnCB & \valTbFivDiffFnCB & \valTbFivValFtCB & \valTbFivConvFtCB & \valTbFivDiffFtCB & \valTbFivRecB \\
+slip solid & 1 & \valTbFivValFnCC & \valTbFivConvFnCC & \valTbFivDiffFnCC & \valTbFivValFtCC & \valTbFivConvFtCC & \valTbFivDiffFtCC & \valTbFivRecC \\
+slip solid & 3 & \valTbFivValFnCD & \valTbFivConvFnCD & \valTbFivDiffFnCD & \valTbFivValFtCD & \valTbFivConvFtCD & \valTbFivDiffFtCD & \valTbFivRecD \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=1\linewidth]{figures/fig3_convergence.pdf}
+\caption{Error analysis for the reference bed ($\alpha = 10$, $\eta = 1$, $\sigma = 0.3$, $\beta^* = 10$). (a) Relative change of $f_n$ of the second solution with the truncation $N$, measured from $N = 56$, for the slip solid (filled markers, solid lines) and the bubble (open markers, dashed lines) at three clearances. (b) Relative difference between the two solutions for $f_n$ (solid lines) and $f_t$ (dashed lines) against $\varepsilon$.}
+\label{fig:convergence}
+\end{figure}
+
+At $\varepsilon = 0.03$ the first solution no longer converges, and the second reaches a floor: from $N = 32$ to $N = 56$ its coefficients change by at most \valConvFloor{}, while the residual of the boundary conditions stays near $\valResidFloor{}$. Refining the wavenumber quadrature changes $f_n$ by only $\valFloorQuad{}$ there, whereas enlarging the collocation set from $2N$ to $3N$ points changes it by $\valFloorColloc{}$. The floor therefore comes from the least-squares fit of the drop conditions with a series whose terms decay slowly when the gap is this narrow, and not from the reflection. The accuracy of every coefficient used below is about $\valConvFloor{}$ at the smallest clearance and better than $10^{-6}$ for $\varepsilon \geq 0.1$. The reciprocal relation $f_{tr} = \tfrac{4}{3}g_{rt}$ for the slip solid, which neither solution imposes, holds to the same accuracy (last column of \cref{tab:agreement}).
