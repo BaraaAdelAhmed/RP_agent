@@ -166,6 +166,14 @@ def budget():
     R("IntShareN", sh("default", "0.03", "normal", "D_int"), "{:.0f}")
     R("SlipShareMax", max(sh(c, e, m, "D_slip") for c in B for e in B[c] for m in ("normal", "tangential")), "{:.0f}")
     R("BedShareNHalf", sh("default", "0.5", "normal", "D_bed"), "{:.0f}")
+    # maximum of the interior share of the normal power (spline in ln eps, maximised numerically)
+    from scipy.interpolate import CubicSpline
+    from scipy.optimize import minimize_scalar
+    es = sorted(B["default"], key=float); le = np.log([float(e) for e in es])
+    sp = CubicSpline(le, [sh("default", e, "normal", "D_int") for e in es])
+    m = minimize_scalar(lambda x: -sp(x), bounds=(np.log(0.05), np.log(1.0)), method="bounded")
+    R("IntShareMax", float(sp(m.x)), "{:.0f}", "largest interior share of the normal power (%)")
+    R("IntShareMaxEps", float(np.exp(m.x)), "{:.2f}", "clearance of that maximum")
     err = []
     for e, v in C["slip"].items():
         for m in ("normal", "tangential"):
@@ -178,5 +186,59 @@ def budget():
       "{:.1e}", "f from the budget solves vs the sweep")
 
 
+
+def robustness():
+    """effect of raising the cut-off to eps_c = 0.1 (the continuum bound eta/alpha of the reference bed)"""
+    th = np.radians(45)
+    for nm, k in (("AlphaOne", "alpha=1.0"), ("Wall", "alpha=inf"), ("Drop", "alpha=10.0")):
+        c = derived.Curves(k)
+        R(f"PhiCTenth{nm}", np.degrees(c.approach_angle(th, 0.1)), "{:.0f}")
+        d03 = c.contact_time(0, derived.EPS_C) - (derived.EPS_0 - derived.EPS_C)
+        d10 = c.contact_time(0, 0.1) - (derived.EPS_0 - 0.1)
+        R(f"DelayShift{nm}", 100 * (1 - d10 / d03), "{:.0f}", "reduction (%) of the delay when eps_c = 0.1")
+    # separability of the delay with eps_c = 0.1
+    A = (0.3, 1.0, 3.0, 10.0, 30.0, 100.0)
+    Dl = lambda a, k: (derived.Curves(f"map,alpha={a},kappa={k}").contact_time(0, 0.1) - (derived.EPS_0 - 0.1))
+    sep = 0.0
+    for k in (0.0, 0.1, 1.0, 10.0, 100.0):
+        r = np.array([Dl(a, k) / Dl(a, float('inf')) for a in A])
+        sep = max(sep, r.max() / r.min() - 1)
+    R("SepErrTenth", 100 * sep, "{:.0f}", "separability spread (%) with eps_c = 0.1")
+
+
+def first_reflection():
+    FR = json.loads((HERE.parent / "data" / "first_reflection.json").read_text())
+    worst = 0.0
+    for k, v in FR.items():
+        e = np.array(v["eps"]); j = int(np.argmax(e))
+        for q in ("fn", "ft"):
+            worst = max(worst, abs(v[q + "_fr"][j] / v[q][j] - 1))
+    R("FirstReflTen", worst, "{:.0e}", "largest relative difference, first reflection vs full solution at eps = 10")
+
+
+def behaviour():
+    """exact positions (root finding on the sweep splines) of the sign change of the rolling ratio"""
+    from scipy.optimize import brentq
+    for nm, k in (("DropWall", "alpha=inf"), ("Bubble", "kappa=0.0"), ("KappaTenth", "kappa=0.1"),
+                  ("EtaQuarter", "eta=0.25"), ("BetaTenth", "beta=0.1")):
+        c = derived.Curves(k)
+        e = np.geomspace(derived.EPS_C, 5.0, 2000); v = c.chi(e)
+        i = int(np.nonzero(np.sign(v[:-1]) != np.sign(v[1:]))[0][0])
+        R(f"ChiZero{nm}", brentq(c.chi, e[i], e[i + 1]), "{:.2f}", f"clearance where chi changes sign ({k})")
+
+
+
+def streamlines():
+    """velocities on the plane z = 0 from the flow fields of fig:streamlines (eps = 0.1, reference drop)"""
+    D = HERE.parent / "data" / "streamlines"
+    L = {c: np.load(D / f"{c}.npz") for c in ("normal_wall", "normal_bed", "tangential_wall", "tangential_bed")}
+    R("SlPermN", 100 * np.nanmax(abs(L["normal_bed"]["uz"][0])), "{:.0f}", "largest inflow into the bed (alpha=1), % of U")
+    R("SlSlipN", 100 * np.nanmax(abs(L["normal_bed"]["ux"][0])), "{:.0f}", "largest slip of the bed surface, normal motion, % of U")
+    R("SlPermT", 100 * np.nanmax(abs(L["tangential_bed"]["uz"][0])), "{:.0f}", "largest normal velocity at the bed (alpha=3), tangential, % of U")
+    R("SlSlipT", 100 * np.nanmax(abs(L["tangential_bed"]["ux"][0])), "{:.0f}", "largest slip of the bed surface (alpha=3), tangential, % of U")
+    R("SlWallRes", max(np.nanmax(np.hypot(L[c]["ux"][0], L[c]["uz"][0])) for c in ("normal_wall", "tangential_wall")),
+      "{:.0e}", "largest velocity on the impermeable wall (check of the no-slip condition)")
+
+
 if __name__ == "__main__":
-    setup(); convergence(); resistance(); rolling(); descent(); effective_gap(); budget()
+    setup(); convergence(); resistance(); rolling(); descent(); effective_gap(); budget(); robustness(); first_reflection(); behaviour(); streamlines()

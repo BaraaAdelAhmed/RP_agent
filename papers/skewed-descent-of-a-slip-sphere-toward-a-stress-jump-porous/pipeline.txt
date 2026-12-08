@@ -1,12 +1,16 @@
 code/sweep.py
 code/validation.py
 code/derived.py
+code/first_reflection.py
 code/effective_gap.py
 code/creative.py
+code/streamlines.py
 code/record_tables.py
+code/applications.py
 code/record_results.py
 figure_src/fig1_schematic.py
 figure_src/fig_validation.py
 figure_src/fig_resistance.py
 figure_src/fig_descent.py
 figure_src/fig_creative.py
+figure_src/fig_streamlines.py

@@ -38,15 +38,15 @@ The problem then depends on seven dimensionless groups: the clearance $\varepsil
 
 \begin{table}[!htbp]
 \centering
-\caption{Applications and the dimensionless groups they imply: drop or particle radius $a$, permeability $K$ of the bed, viscosity ratio $\kappa$, permeability parameter $\alpha$ (with $\eta = 1$), the smallest clearance $\varepsilon_{\min} \approx \eta/\alpha$ at which the Brinkman continuum holds, and the capillary number $Ca$.}
-\label{tab:applications} \small
-\begin{tabular}{p{5.6cm}llllll}
-\toprule Application & $a$ & $K$ & $\kappa$ & $\alpha$ & $\varepsilon_{\min}$ & $Ca$ \\
-\midrule Oil drops on ceramic microfiltration membranes~\cite{nagasawa2020filtration} & \TODO{} & \TODO{} & \TODO{} & \TODO{} & \TODO{} & \TODO{} \\
-Carrier droplets near the endothelial glycocalyx~\cite{damiano2004motion} & \TODO{} & \TODO{} & \TODO{} & \TODO{} & \TODO{} & \TODO{} \\
-Bubbles and drops near bacterial biofilms~\cite{cogan2010multiphase} & \TODO{} & \TODO{} & \TODO{} & \TODO{} & \TODO{} & \TODO{} \\
-Emulsion drops on filter cakes & \TODO{} & \TODO{} & \TODO{} & \TODO{} & \TODO{} & \TODO{} \\
-Colloids settling on sediment beds & \TODO{} & \TODO{} & $\infty$ & \TODO{} & \TODO{} & -- \\
+\caption{Applications and the dimensionless groups they imply: drop or particle radius $a$, permeability $K$ of the bed, viscosity ratio $\kappa$, permeability parameter $\alpha = a/\sqrt{K}$ (with $\eta = 1$), the smallest clearance $\varepsilon_{\min} \approx \eta/\alpha$ at which the Brinkman continuum holds, and the capillary number $Ca$. Permeabilities marked $^{\dagger}$ are computed from measured hydraulic data of the cited work ($K = \mu L_p \delta$ from the permeance $L_p$ and thickness $\delta$, $K = \mu/R$ from the resistivity $R$, or $K = 1/(\alpha_c C \rho_s)$ from the specific cake resistance $\alpha_c$); for the membrane it is a lower bound, since $L_p$ refers to the whole membrane. The filter-cake permeability is that of solid-particle cakes; values for emulsion cakes were not found.}
+\label{tab:applications} \footnotesize \setlength{\tabcolsep}{2pt}
+\begin{tabular}{p{2.6cm}llllll}
+\toprule Application & $a$ ($\mu$m) & $K$ (m$^2$) & $\kappa$ & $\alpha$ & $\varepsilon_{\min}$ & $Ca$ \\
+\midrule Oil drops on ceramic microfiltration membranes~\cite{tummons2016behavior,qin2020preparation} & $0.5$--$48$ & $\gtrsim \valAppMemK{}^{\,\dagger}$ & $1$--$20$\,\cite{darvishzadeh2013oil} & $\lesssim \valAppMemAlphaLo{}$--$\valAppMemAlphaHi{}$ & $\gtrsim \valAppMemEpsLo{}$--$\valAppMemEpsHi{}$ & $\valAppMemCaLo{}$--$\valAppMemCaHi{}$ \\
+Polymer carriers near the endothelial glycocalyx~\cite{muro2008control,dalwadi2020mathematical,secomb1998model} & $0.05$--$5$ & $\valAppGlyKLo{}$--$\valAppGlyKHi{}^{\,\dagger}$ & $\infty$ & \valAppGlyAlphaLo{}--$\valAppGlyAlphaHi{}$ & $\valAppGlyEpsLo{}$--\valAppGlyEpsHi{} & -- \\
+Bubbles near bacterial biofilms~\cite{batchelor2025biofilm,derlon2016permeability} & $0.5$--$5$ & $\valAppBioKLo{}$--$\valAppBioKHi{}^{\,\dagger}$ & $0$ & \valAppBioAlphaLo{}--$\valAppBioAlphaHi{}$ & $\valAppBioEpsLo{}$--\valAppBioEpsHi{} & \TODO{$U$} \\
+Emulsion drops on filter cakes~\cite{mahdi2019cake} & \TODO{} & $\valAppCakeKLo{}$--$\valAppCakeKHi{}^{\,\dagger}$ & \TODO{} & \TODO{} & \TODO{} & \TODO{} \\
+Colloids settling on sand streambeds~\cite{fox2018streambed} & $< 5$ & $\valAppSandK{}^{\,\dagger}$ & $\infty$ & $<$ \valAppSandAlpha{} & $>$ \valAppSandEps{} & -- \\
 \bottomrule
 \end{tabular}
 \end{table}

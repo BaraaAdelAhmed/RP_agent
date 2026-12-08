@@ -30,6 +30,12 @@ def jobs():
                 J.append(dict(table=3, src="T2", method=meth, h=1 / d, kappa=INF, beta=5.0, N=N, mode=0,
                               wall=('noslip' if a is None else None), alpha=(10.0 if a is None else a), eta=eta,
                               sigma=0.1))
+    # dense delta sweep (method II) for the lines of Fig. 2, families drawn there
+    for eta, a in ((0.5, 1.0), (0.5, 10.0), (0.5, 100.0), (0.5, None), (0.9, 10.0)):
+        for d in np.round(np.linspace(0.1, 0.9, 33), 4):
+            J.append(dict(table="fig2", method="II", h=float(1 / d), kappa=INF, beta=5.0, N=40, mode=0,
+                          wall=('noslip' if a is None else None), alpha=(10.0 if a is None else a), eta=eta,
+                          sigma=0.1, delta=float(d)))
     for a, row in b.FALTAS2021_TABLE1.items():
         for d in row:
             if d > 0.9:

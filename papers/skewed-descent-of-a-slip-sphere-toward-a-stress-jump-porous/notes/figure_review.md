@@ -125,3 +125,17 @@ No figure was regenerated (author's instruction: no re-runs). Verdicts above sta
 floats automatically: old Figs. 13–14 (effective depth, dissipation) now follow Fig. 7 as Figs. 8–9, and the descent
 figures are Figs. 10–14. Only caption text changed: Fig. 1 (θ removed; it is not drawn) and the dissipation caption
 (I → I_s).
+
+## 2nd draft — new and changed figures
+
+**Fig. 2 (validation), redrawn.** The lines now come from 33 method-II solves per bed (δ = 0.1–0.9). They pass through the method-I markers. The excess over the 2021 values grows smoothly with δ. W_t → 1 as δ → 0 (physics: the far field recovers the unbounded drag). The rigid-wall and α = 100 curves coincide, which is expected since the screening length a/α = 0.01 is far below the gap. Pass.
+
+**Fig. 3(c), new.** |f⁽¹⁾/f − 1| against h/a on log axes. All six curves approach slope −3 (the first neglected reflection is O(h⁻³) relative). The f_t curve for α = 10 has a dip near h ≈ 1.6, where the estimate crosses the exact value (a sign change of the difference, not an artefact). The ordering is physical: the wall is furthest from its first reflection near contact. Pass.
+
+**Fig. 10 (streamlines, fig15_streamlines.pdf), new.**
+- (a) The wall: zero velocity on the wall (below 2e-11), and a recirculating pair beside the drop, which is the classical pattern for a sphere approaching a wall.
+- (b) α = 1: streamlines cross the bed surface, with inflow up to 0.91U and surface slip up to 0.23U. There are no gap eddies. This is consistent with the bed share of the dissipation (Fig. 14).
+- (c, d) Drop frame: Hill-vortex-like interior cells, and the outer flow going around the drop. The wall and the bed look alike, consistent with the weak dependence of f_t on α.
+- The colour scale is shared and logarithmic, and the aspect ratio is equal. Pass.
+
+**rp.py curves after the 2nd draft:** the remaining VISIBILITY notes are accepted. 'Only N points' refers to discrete computed solves (Fig. 2 has 33 per bed, Fig. 13(b) 5 parameter values, Fig. 15 CSVs 80 grid rows). The overlaps in Figs. 2 and 11(b) are the claims (agreement; coincidence over κ).
