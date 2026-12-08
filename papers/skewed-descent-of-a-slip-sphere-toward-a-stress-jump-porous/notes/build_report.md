@@ -1,22 +1,22 @@
 # Build report — skewed-descent-of-a-slip-sphere-toward-a-stress-jump-porous
 
-Run at 2026-12-08 09:37
+Run at 2026-12-08 09:44
 
 ## 1. Solver tests
 
 12 passed, 0 failed
 
 ```
-PASS  test_method2.py::test_laguerre_identity  (22.6s)
+PASS  test_method2.py::test_laguerre_identity  (24.2s)
 PASS  test_method2.py::test_method2_slip_sphere_wall  (5.8s)
 PASS  test_solver.py::test_bipolar_reproduces_brenner  (0.1s)
-PASS  test_solver.py::test_brenner_normal_rigid_wall  (5.0s)
-PASS  test_solver.py::test_drop_is_torque_free  (0.6s)
+PASS  test_solver.py::test_brenner_normal_rigid_wall  (5.7s)
+PASS  test_solver.py::test_drop_is_torque_free  (0.8s)
 PASS  test_solver.py::test_faxen_parallel_far_field_and_reciprocity  (0.2s)
-PASS  test_solver.py::test_loads_from_coefficients_equal_quadrature  (43.9s)
-PASS  test_solver.py::test_reciprocity_brinkman_slip  (0.8s)
-PASS  test_solver.py::test_slip_sphere_normal_wall_two_methods  (5.4s)
-PASS  test_solver.py::test_small_slip_reciprocal_theorem  (1.5s)
+PASS  test_solver.py::test_loads_from_coefficients_equal_quadrature  (47.0s)
+PASS  test_solver.py::test_reciprocity_brinkman_slip  (0.9s)
+PASS  test_solver.py::test_slip_sphere_normal_wall_two_methods  (5.3s)
+PASS  test_solver.py::test_small_slip_reciprocal_theorem  (1.4s)
 PASS  test_solver.py::test_unbounded_limits  (0.0s)
 PASS  test_solver.py::test_unbounded_slip_drop_closed_form  (0.0s)
 ```
@@ -27,20 +27,20 @@ PASS  test_solver.py::test_unbounded_slip_drop_closed_form  (0.0s)
 |---|---|---|
 | code/sweep.py | 0 | 0.2 |
 | code/validation.py | 0 | 0.2 |
-| code/derived.py | 0 | 0.8 |
-| code/first_reflection.py | 0 | 23.7 |
+| code/derived.py | 0 | 1.0 |
+| code/first_reflection.py | 0 | 23.8 |
 | code/effective_gap.py | 0 | 0.6 |
-| code/creative.py | 0 | 0.3 |
+| code/creative.py | 0 | 0.4 |
 | code/streamlines.py | 0 | 0.4 |
-| code/record_tables.py | 0 | 2.7 |
+| code/record_tables.py | 0 | 2.8 |
 | code/applications.py | 0 | 0.2 |
-| code/record_results.py | 0 | 1.2 |
-| figure_src/fig1_schematic.py | 0 | 1.4 |
-| figure_src/fig_validation.py | 0 | 3.2 |
-| figure_src/fig_resistance.py | 0 | 3.1 |
-| figure_src/fig_descent.py | 0 | 2.4 |
-| figure_src/fig_creative.py | 0 | 2.2 |
-| figure_src/fig_streamlines.py | 0 | 2.4 |
+| code/record_results.py | 0 | 1.1 |
+| figure_src/fig1_schematic.py | 0 | 1.3 |
+| figure_src/fig_validation.py | 0 | 3.1 |
+| figure_src/fig_resistance.py | 0 | 3.2 |
+| figure_src/fig_descent.py | 0 | 2.6 |
+| figure_src/fig_creative.py | 0 | 2.4 |
+| figure_src/fig_streamlines.py | 0 | 2.7 |
 
 ## 3. Figures
 
@@ -57,7 +57,7 @@ clean
 ## 6. LaTeX checks
 
 ```
-Checked 11 .tex files, 47 cited keys, 47 .bib entries, 88 labels, 0 \TODO items.
+Checked 12 .tex files, 47 cited keys, 47 .bib entries, 88 labels, 0 \TODO items.
 No problems found.
 ```
 
