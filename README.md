@@ -79,8 +79,9 @@ turns pages and figures into images so Claude can look at them.
 Every paper can be rebuilt from scratch with one command, and every quoted number comes from the computation
 (`docs/paper-standards.md` §7):
 - **Solver tests:** `tests/test_*.py` check the classical limits. Run them with `rp.py test <project>`.
-- **Recorded numbers:** scripts call `record("WocLow", value)`; the text uses `\valWocLow` from the generated
-  `numbers.tex`; `rp.py numbers <project>` catches typed or stale numbers.
+- **Recorded numbers:** scripts call `record("WocLow", value)`; the text uses `\valWocLow`, defined in a generated
+  block in `main.tex` (no separate file); `rp.py numbers <project>` catches typed or stale numbers.
+  `rp.py tidy <project> --final` types the values into the text for the version you submit.
 - **Pipeline:** `pipeline.txt` lists the scripts in run order.
 - **Rebuild:** `rp.py build <project>` runs tests → pipeline → figure check → numbers → LaTeX checks, and writes
   `notes/build_report.md` ending in REPRODUCED or NOT CLEAN.

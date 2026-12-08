@@ -212,7 +212,9 @@ text recycling.
    line per paragraph, tables inside their section files, only used figure files in `figures/` (everything else in
    `figure_src/`), floats `[!htbp]`, margins and figure widths, equations aligned at the relation sign, numbered
    appendix equations. Act on its notes, then compile and look at every page; pin with `[H]` any float that lands
-   more than a page from its first citation (one-column layouts only).
+   more than a page from its first citation (one-column layouts only). If this is the version to submit, run
+   `rp.py tidy <slug> --final` instead: it also types the recorded numbers into the text and removes the number
+   block (standards §8).
 1. `rp.py compile` (or `check`), `rp.py layout`, `rp.py lint` (all "House style" lists empty or justified),
    `rp.py symbols` (every symbol defined at first appearance), `rp.py overlap` (no unaccepted verbatim runs),
    `rp.py diff`.

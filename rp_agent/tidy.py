@@ -210,7 +210,14 @@ def remove_dead_code(root: Path, write: bool) -> list[str]:
     for f, t in texts.items():
         out, n = [], 0
         in_verb = False
+        in_numbers = False
         for line in t.splitlines():
+            if "rp-numbers:start" in line:
+                in_numbers = True
+            if in_numbers:  # the generated number block is kept as it is
+                out.append(line)
+                in_numbers = "rp-numbers:end" not in line
+                continue
             if re.search(r"\\begin\{(" + "|".join(VERBATIM_ENVS) + r")\}", line):
                 in_verb = True
             if in_verb:
@@ -616,6 +623,46 @@ def appendix_names(root: Path, write: bool) -> list[str]:
             log.append(f"{f.relative_to(root)}: appendices now referenced as \"Appendix A\" (not \"Sec. A\")")
             if write:
                 f.write_text(s)
+    return log
+
+
+def inline_numbers(root: Path, write: bool) -> list[str]:
+    """Submission version: replace every \\val macro by its value in the text and remove the number definitions
+    (the block in main.tex, or an older numbers.tex). The values are remembered in results/numbers_inlined.json so
+    that `rp.py numbers` can still report a value that changes later."""
+    import json
+    nf = root / "results" / "numbers.json"
+    data = json.loads(nf.read_text()) if nf.exists() else {}
+    log, used = [], {}
+    for f in tex_files(root):
+        if not f.exists():
+            continue
+        t = f.read_text(errors="replace")
+        def sub(m):
+            k = m.group(1)
+            if k not in data:
+                return m.group(0)
+            used[k] = data[k]["text"]
+            return data[k]["text"]
+        new = re.sub(r"\\val([A-Za-z]+)(?![A-Za-z])(?:\{\})?", sub, t)
+        new = re.sub(r"(?s)% rp-numbers:start.*?% rp-numbers:end\n?", "", new)
+        new = re.sub(r"(?m)^[ \t]*\\input\{[./]*numbers(\.tex)?\}[ \t]*\n?", "", new)
+        if new != t:
+            n = len(re.findall(r"\\val[A-Za-z]+", t)) - len(re.findall(r"\\val[A-Za-z]+", new))
+            log.append(f"{f.relative_to(root)}: {n} number macro(s) replaced by their values")
+            if write:
+                f.write_text(new)
+    missing = sorted({m for f in tex_files(root) if f.exists()
+                      for m in re.findall(r"\\val([A-Za-z]+)", f.read_text(errors="replace"))} - set(data)) if write else []
+    if missing:
+        log.append("NOT RECORDED (left as macros): " + ", ".join(missing))
+    if (root / "numbers.tex").exists():
+        log.append("numbers.tex removed")
+        if write:
+            (root / "numbers.tex").unlink()
+    if write and used:
+        (root / "results").mkdir(exist_ok=True)
+        (root / "results" / "numbers_inlined.json").write_text(json.dumps(used, indent=1, sort_keys=True))
     return log
 
 

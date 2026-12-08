@@ -235,8 +235,9 @@ the computation, not from typing.
 - **Recorded numbers:** every number the text quotes from a computation (crossover frequencies, peak values, ratios,
   scaling exponents, errors, percentages) is recorded by the script that computes it,
   `record("WocLow", value, fmt="{:.3f}", desc="...")` from `rp_agent.numbers` (names: letters only), and appears in
-  the LaTeX only as its macro `\valWocLow`. `python3 scripts/rp.py numbers <slug>` writes `numbers.tex` (which
-  `main.tex` must `\input` in its preamble) and reports macros used but never recorded, typed copies of recorded
+  the LaTeX only as its macro `\valWocLow`. `python3 scripts/rp.py numbers <slug>` writes the macro definitions into a
+  marked block in the preamble of `main.tex` (between `% rp-numbers:start` and `% rp-numbers:end`; there is no
+  separate `numbers.tex` file, and the block is never edited by hand) and reports macros used but never recorded, typed copies of recorded
   numbers, other typed decimals in the abstract, results, conclusion and captions, and numbers older than the code
   that produced them. Parameter values chosen by the authors (for example α_p = 10) may stay typed.
 - **Pipeline** (`papers/<slug>/pipeline.txt`): every script that produces results, numbers, tables or figures, one
@@ -250,8 +251,8 @@ the computation, not from typing.
 
 ## 8. Submission-ready source
 
-What is submitted is `main.tex`, `sections/`, `references.bib` (and `numbers.tex`) and the `figures/` folder, so
-the source must be clean. Write it this way from the start, and run `python3 scripts/rp.py tidy <slug>` as the last
+What is submitted is `main.tex`, `sections/`, `references.bib` and the `figures/` folder, so the source must be
+clean. Write it this way from the start, and run `python3 scripts/rp.py tidy <slug>` as the last
 step of every draft (it takes a snapshot first and writes `notes/tidy_report.md`):
 - **No dead code:** no commented-out text or code, no unused macros, theorem environments, counters or packages.
   The blue-note switch (`\finding`, `\ifshowfindings`) and the `\val…` number macros stay.
@@ -273,6 +274,10 @@ step of every draft (it takes a snapshot first and writes `notes/tidy_report.md`
   regenerated at the right width (or made full width), not shrunk.
 - **Aligned equations:** multi-line displays use `align`/`aligned` with every row aligned at its relation sign
   (`&=`, `&\le`, …); `gather` is not used.
+- **Numbers in the submitted version are typed in the text:** for the version that goes to the journal, run
+  `rp.py tidy <slug> --final`. It replaces every `\val…` macro by its value where it is used and removes the number
+  block, so the submitted source has plain numbers and no extra file. The values are remembered, so a later
+  `rp.py numbers` reports any value that has changed since, with the line to update.
 - **Appendix equations are all numbered** (no starred environments, `\nonumber` or `\[ \]` after `\appendix`).
 - **Appendices are called "Appendix A", "Appendix B", …** in every reference, never "Sec. A": refer to them with
   `\cref{app:...}` and set the names once in the preamble (`\crefname{appendix}{Appendix}{Appendices}` and the same for

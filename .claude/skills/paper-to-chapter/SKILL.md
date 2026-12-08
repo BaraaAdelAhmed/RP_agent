@@ -154,8 +154,8 @@ and numerical details. **References** at the end (the wrapper prints them).
    remain; everything else empty or justified), `symbols`, `figures`, `cites`.
 2. Every symbol in `symbols` appears in the nomenclature with its units and defining equation; every acronym is in
    the abbreviations list.
-3. Every computed number in Results, Applications and the summary is the paper's `\val...` macro (the wrapper
-   loads `../numbers.tex`), never retyped; run `rp.py numbers <slug> --main chapter/main_chapter.tex`.
+3. Every computed number in Results, Applications and the summary is the paper's `\val...` macro (copied into `chapter/macros.tex`
+   and kept current by `rp.py numbers`), never retyped; run `rp.py numbers <slug> --main chapter/main_chapter.tex`.
 4. Write `notes/chapter_report.md`: the outline with page counts, the new literature added, the warm-up problem, new
    figures, what was moved where from the paper, and what the author should check (in particular the declaration
    and any thesis-level notation conflicts). Commit and push, and tell the author how to compile the chapter on its

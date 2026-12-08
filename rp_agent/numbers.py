@@ -5,7 +5,7 @@ In a project script (run it with `python3 scripts/rp.py run <slug> <script>` so 
     from rp_agent.numbers import record
     record("WocLow", w_low, fmt="{:.3f}", desc="lower added-mass crossover, alpha_p=10, eps=1")
 
-`rp.py numbers <slug>` then writes papers/<slug>/numbers.tex with \\newcommand{\\valWocLow}{0.116}; the text writes
+`rp.py numbers <slug>` then writes \\newcommand{\\valWocLow}{0.116} into a marked block in main.tex; the text writes
 $\\Wo_c=\\valWocLow$ instead of typing 0.116, so the abstract, results, tables and conclusion can never disagree
 with the computation. Names: letters only (LaTeX macro names cannot contain digits), e.g. "DragRatioRigidTen".
 """
