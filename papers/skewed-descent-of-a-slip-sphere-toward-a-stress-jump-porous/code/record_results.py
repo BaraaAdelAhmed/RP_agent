@@ -240,5 +240,15 @@ def streamlines():
       "{:.0e}", "largest velocity on the impermeable wall (check of the no-slip condition)")
 
 
+def membrane():
+    """oil drops on ceramic membranes: the least permeable end of the map (alpha = 100) against the wall"""
+    EG = json.loads((HERE.parent / "data" / "effective_gap.json").read_text())
+    th, E = np.radians(45), derived.EPS_0 - derived.EPS_C
+    R("MemDepth", EG["c_n"] / 100.0, "{:.3f}", "equivalent-wall depth c_n/alpha at alpha = 100 (radii)")
+    c, w = derived.Curves("map,alpha=100.0,kappa=1.0"), derived.Curves("alpha=inf")
+    R("MemPhi", np.degrees(c.approach_angle(th, derived.EPS_C)), "{:.0f}", "landing angle, drop kappa=1, alpha=100, theta=45")
+    R("MemDelay", 100 * (c.contact_time(0) - E) / (w.contact_time(0) - E), "{:.0f}", "delay at alpha=100 as % of the wall delay (kappa=1)")
+
+
 if __name__ == "__main__":
-    setup(); convergence(); resistance(); rolling(); descent(); effective_gap(); budget(); robustness(); first_reflection(); behaviour(); streamlines()
+    setup(); convergence(); resistance(); rolling(); descent(); effective_gap(); budget(); robustness(); first_reflection(); behaviour(); streamlines(); membrane()
