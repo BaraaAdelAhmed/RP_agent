@@ -52,11 +52,17 @@ The time to land is the integral \cref{eq:contact_time}. In units of $a/U_0$, a 
 
 \Cref{fig:map} combines the two controls in one map of the delay, scaled by the delay $\Delta T_{\mathrm{wall}}$ of the slip solid at an impermeable wall. The delay grows along every row and every column, from \valMapMin{} for a bubble above the most permeable bed ($\alpha = 0.3$) to \valMapSolidHundred{} for the slip solid above the least permeable one ($\alpha = 100$). The map nevertheless has a simpler structure than its range suggests. Dividing each row by the top row (the slip solid) gives a factor that hardly depends on $\alpha$: for the bubble it lies between \valSepBubbleMin{} and \valSepBubbleMax{} over the whole range of $\alpha$, and for every $\kappa$ it varies by at most \valSepErr{}\%. The delay therefore separates, to within a few per cent, into a factor set by the drop and a factor set by the bed, $\Delta T(\kappa, \alpha) \approx \Delta T_{\mathrm{wall}}\,\Lambda_d(\kappa)\,\Lambda_b(\alpha)$, where $\Lambda_d$ is the delay of the drop relative to that of the slip solid over the same bed and $\Lambda_b$ the delay of the slip solid relative to its value at the wall. Interface mobility thus shortens the delay by the same proportion over any bed. The drop factor has a simple form as well: \cref{fig:contact_time}(b) shows that the delay is a linear function of $\kappa/(1 + \kappa)$ between the bubble and the slip solid, to within \valLinErr{}\% over the whole map, consistent with the internal circulation of a drop being proportional to $1/(1 + \kappa)$, as in the Hadamard--Rybczynski solution~\cite{happel1983low}. In practice, the delay of any drop over any bed follows from the delays of a bubble and of a slip solid over that bed.
 
+
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.45\linewidth]{figures/fig12_map.pdf}
+\begin{minipage}[c]{0.44\linewidth}
+\centering
+\includegraphics[width=\linewidth]{figures/fig12_map.pdf}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.52\linewidth}
 \caption{Delay caused by the bed on the $(\alpha, \kappa)$ plane, scaled by the delay of the slip solid at an impermeable wall ($\beta^* = 10$, $\eta = 1$, $\sigma = 0.3$, $\varepsilon_0 = 10$, $\varepsilon_c = 0.03$).}
 \label{fig:map}
+\end{minipage}
 \end{figure}
 
 \Cref{tab:sensitivity} ranks the parameters by their influence on each output $Y$. The entries are the logarithmic sensitivities $\mathcal{S}_p = \partial\ln Y/\partial\ln p$, estimated from the parametric families over a decade about the reference state (two decades for $\kappa$ and a factor of four for $\eta$), and, for $\sigma$, which can be zero or negative, $\partial\ln Y/\partial\sigma$ between $\sigma = -0.5$ and $0.5$ at $\alpha = 3$. Near contact the normal coefficient is controlled by the bed, through $\eta$ ($\mathcal{S}_\eta = \valTbSixAD{}$) and $\alpha$ ($\mathcal{S}_\alpha = \valTbSixAA{}$), much more than by the drop ($\mathcal{S}_\kappa = \valTbSixAB{}$, $\mathcal{S}_{\beta^*} = \valTbSixAC{}$), and the same holds for the landing-angle ratio $f_n/f_t$ and for the delay. At $\varepsilon = 1$ every sensitivity is small and the drop parameters matter as much as those of the bed, consistent with the bed being felt mainly in the last unit of clearance. For the landing ratio the largest entries are those of $\alpha$ and $\eta$, the parameters of the effective depths of \cref{sec:creative}, while $\kappa$ and $\beta^*$ enter at the level of one per cent. The table thus summarises the picture of the preceding sections: the landing angle is set mainly by the bed, and the delay by both the bed and the drop.
