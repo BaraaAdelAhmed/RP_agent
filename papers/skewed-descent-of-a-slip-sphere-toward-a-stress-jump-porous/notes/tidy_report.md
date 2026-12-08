@@ -10,11 +10,12 @@
 
 ## Dead code
 
-- main.tex: 6 comment line(s) removed
+- nothing to do
 
 ## Line breaks
 
-- nothing to do
+- sections/problem_formulation.tex: 3 line break(s) inside paragraphs/rows removed
+- sections/appendix.tex: 5 line break(s) inside paragraphs/rows removed
 
 ## Float placement
 
@@ -23,7 +24,7 @@
 ## Margins and figure widths
 
 - main.tex: page margins set to 2cm (letterpaper)
-- sections/resistance.tex: 1 figure width(s) set from the figure's natural size
+- sections/problem_formulation.tex: 1 figure width(s) set from the figure's natural size
 
 ## Equation alignment
 

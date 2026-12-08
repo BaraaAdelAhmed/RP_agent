@@ -168,3 +168,11 @@ exist. The inventory is in `notes/figure_plan.md`, the physics review in `notes/
   - **Biofilm Ca:** 1.1×10⁻⁸–1.1×10⁻⁶, for bubbles rising by buoyancy (Hadamard–Rybczynski speed) with γ = 72.8 mN/m.
     Faster, radiation-driven bubbles would give larger Ca.
 - The build reports REPRODUCED.
+
+### Author revisions (round 3)
+- Nomenclature added as Appendix C (two tables: Latin; Greek with subscripts and superscripts), each symbol with the section or equation that defines it; §2.1 points to it.
+- Fig. 3 caption reduced to the panel contents and the line key. Its detail went into the §4.3 text: N = 56 as the reference, the three clearances, the slope −3 line, the meaning of the dip near h/a = 1.6, and the ordering of the first-reflection error by permeability (checked against data/first_reflection.json).
+- Every figure and table discussion now ends with a measured physical reading tied to the main picture: displaced wall, landing angle set by the bed, delay set by bed and drop, rotation as a secondary response. Values come from existing `\val` macros or are read directly from the tabulated values (Tables 3, 4, 5, 6). Two absolute phrasings were softened ("a property of the bed alone" → "set mainly by the bed"; "confirms" → "consistent with").
+- Source cleanup: removed `\TODO`, the `\finding` / `\ifshowfindings` machinery (the findings are now plain text) and the `xcolor` package. `algorithm` / `algpseudocode` (Algorithm 1), `multirow`, `float` and `array` are still used.
+- References damiano2004motion and feng1998motion re-added so their author names are no longer in capitals.
+- Build: REPRODUCED; compile, lint and layout clean.

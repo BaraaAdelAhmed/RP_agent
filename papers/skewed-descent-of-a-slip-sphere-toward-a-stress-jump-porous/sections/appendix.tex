@@ -142,3 +142,79 @@ Taking the two flows equal turns the same steps into a power balance. In the out
 where $\bm{\Omega}\cdot\bm{L}$ vanishes for a torque-free particle and $D_{\mathrm{bed}}$, the power transmitted into the bed, is the Brinkman dissipation plus the stress-jump work $\Gamma\int_{z=0}|\bm{u}_t|^2\,\dd A$. For unit velocity the left side is the drag power $6\pi f$ of \cref{sec:creative}. Every term on the right is non-negative for $\sigma \ge 0$, so the resistance matrix is then positive definite; for $\sigma < 0$ the stress-jump work is negative, and positivity of $D_{\mathrm{bed}}$ is checked in the computations.
 
 The same identity with two different slip coefficients gives the slip estimate. Let flow (1) have slip $\beta^*$ and flow (2) no slip ($\beta^* \to \infty$), both translating with the same unit velocity $\bm{e}$ and no rotation. In \cref{eq:app_surface} the slip term of each flow carries its own coefficient, and the exchange of the two flows gives $\bm{e}\cdot\bm{F}^{(2)} + J/\beta^* = \bm{e}\cdot\bm{F}^{(1)}$, with $J = \int_S(\mathsf{P}\cdot\mathsf{T}^{(1)}\cdot\bm{n})\cdot(\mathsf{P}\cdot\mathsf{T}^{(2)}\cdot\bm{n})\,\dd S$. With $\bm{e}\cdot\bm{F} = -6\pi f$ this is the exact relation $f(\beta^*) = f(\infty) - J/(6\pi\beta^*)$. Since $\mathsf{T}^{(1)} = \mathsf{T}^{(2)} + O(\beta^{*-1})$, replacing $J$ by $I_s = \int_S|\mathsf{P}\cdot\mathsf{T}^{(2)}\cdot\bm{n}|^2\,\dd S$ gives the estimate $f(\beta^*) = f(\infty) - I_s/(6\pi\beta^*) + O(\beta^{*-2})$ used in \cref{sec:creative}.
+
+\section{Nomenclature}
+\label{app:nomenclature}
+
+This appendix lists the main symbols of the paper with their meaning and the place where each is defined. After \cref{sec:configuration} lengths are scaled with $a$, velocities with $U$ (with $U_0$ in the descent) and stresses with $\mu U/a$, and the same symbols denote the dimensionless quantities. Symbols used only within one derivation of \cref{app:fourier,app:reciprocity} are defined there.
+
+\begin{table}[H]
+\centering \small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}>{$}l<{$}p{10.1cm}l@{}}
+\toprule \multicolumn{1}{@{}l}{Symbol} & Meaning & Defined in \\
+\midrule \multicolumn{3}{@{}l}{Latin symbols} \\
+a & radius of the drop & \cref{sec:configuration} \\
+c_n,\ c_t & depth of the equivalent impermeable wall in screening lengths, normal and tangential motion & \cref{sec:creative} \\
+Ca & capillary number $\mu U/\gamma$ & \cref{sec:configuration} \\
+D_{\mathrm{ext}},\ D_{\mathrm{int}},\ D_{\mathrm{slip}},\ D_{\mathrm{bed}} & power dissipated in the outer liquid, inside the drop, by interfacial slip and in the bed & \cref{sec:creative} \\
+f_n,\ f_t & normal and tangential resistance coefficients of the free drop & \cref{eq:resistance}, \cref{sec:modes} \\
+f_{tt},\ f_{tr},\ g_{rt},\ g_{rr} & translational, coupling and rotational resistance coefficients & \cref{eq:resistance} \\
+f_\infty & drag coefficient of the unbounded slip drop & \cref{eq:finf} \\
+f^{(1)} & first-reflection estimate of a resistance coefficient & \cref{sec:val_convergence} \\
+\bm{F},\ \bm{L} & hydrodynamic force and torque on the drop & \cref{eq:resistance} \\
+\bm{F}_e,\ F_e & external driving force and its magnitude & \cref{sec:modes} \\
+h & height of the centre of the drop above the bed surface & \cref{sec:configuration} \\
+K & permeability of the bed & \cref{sec:configuration} \\
+\ell_s & slip length of a shear flow over the bed & \cref{eq:slip_length} \\
+m & azimuthal mode number & \cref{sec:modes} \\
+N & truncation of the singularity series & \cref{sec:representation} \\
+\bm{n} & unit normal to the drop surface, into the outer liquid & \cref{sec:conditions} \\
+p,\ p_i,\ q & pressure outside the drop, inside it and in the bed & \crefrange{eq:stokes_out}{eq:brinkman} \\
+S & drop surface & \cref{sec:conditions} \\
+t,\ T_c & time and contact time & \cref{eq:trajectory,eq:contact_time} \\
+t_C & toroidal reflection factor of the bed & \cref{eq:toroidal} \\
+\mathsf{T},\ \mathsf{T}_i & stress tensors of the outer and inner liquids & \cref{sec:conditions} \\
+\bm{u},\ \bm{u}_i,\ \bm{v} & velocity outside the drop, inside it and seepage velocity in the bed & \crefrange{eq:stokes_out}{eq:brinkman} \\
+\bm{U},\ U_x,\ U_z & translational velocity of the drop and its components & \cref{sec:configuration} \\
+U,\ U_0 & velocity scale and speed of the drop far from the bed & \cref{sec:configuration,sec:modes} \\
+W_t & wall-correction factor $f_n/f_\infty$ & \cref{sec:val_faltas} \\
+x,\ y,\ z & Cartesian coordinates, $z = 0$ on the bed surface & \cref{sec:configuration} \\
+z_s & height of the singularities of the two solutions & \cref{sec:representation} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering \small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}>{$}l<{$}p{10.1cm}l@{}}
+\toprule \multicolumn{1}{@{}l}{Symbol} & Meaning & Defined in \\
+\midrule
+\multicolumn{3}{@{}l}{Greek symbols} \\
+\alpha & permeability parameter $a(\mu/(\tilde{\mu}K))^{1/2}$; $1/\alpha$ is the screening length & \cref{eq:brinkman} \\
+\beta,\ \beta^* & Navier slip coefficient and its dimensionless form $\beta a/\mu$ & \cref{sec:configuration}, \cref{eq:bc_slip} \\
+\gamma & interfacial tension & \cref{sec:configuration} \\
+\delta & separation parameter $a/h$ & \cref{sec:configuration} \\
+\Delta T & delay caused by the bed, $T_c\cos\theta - (\varepsilon_0 - \varepsilon_c)$ & \cref{sec:descent_delay} \\
+\Delta x & lateral drift during the descent & \cref{eq:contact_time} \\
+\varepsilon,\ \varepsilon_0,\ \varepsilon_c & clearance $h/a - 1$, starting clearance and cut-off clearance & \cref{sec:configuration,sec:modes} \\
+\varepsilon_{\mathrm{eff}} & clearance at which a wall gives the same resistance as the bed & \cref{sec:creative} \\
+\eta & viscosity-ratio parameter $(\mu/\tilde{\mu})^{1/2}$ & \cref{eq:brinkman} \\
+\theta & angle of the driving force to the normal of the bed & \cref{sec:modes} \\
+\kappa & viscosity ratio $\mu_i/\mu$ & \cref{eq:stokes_in} \\
+\Lambda_d,\ \Lambda_b & drop and bed factors of the delay & \cref{sec:descent_delay} \\
+\mu,\ \mu_i,\ \tilde{\mu} & viscosity of the outer liquid, of the drop and effective viscosity of the bed & \cref{sec:configuration} \\
+\sigma & stress-jump coefficient & \cref{eq:bc_plane_jump} \\
+\tau,\ \lambda & horizontal wavenumber and screened wavenumber $(\tau^2 + \alpha^2)^{1/2}$ & \cref{sec:collocation} \\
+\varphi,\ \varphi_0 & local approach angle and landing angle & \cref{eq:approach_angle}, \cref{sec:descent_paths} \\
+\chi & rolling ratio $\Omega_y/U_x$ & \cref{sec:modes} \\
+\bm{\Omega},\ \Omega_y & angular velocity of the drop and its $y$ component & \cref{sec:configuration}, \cref{eq:mean_rotation} \\
+\midrule \multicolumn{3}{@{}l}{Subscripts and superscripts} \\
+n,\ t & normal and tangential to the bed & \cref{sec:modes} \\
+\mathrm{I},\ \mathrm{II} & first and second solutions & \cref{sec:analysis} \\
+\mathrm{wall} & impermeable no-slip wall ($\alpha \to \infty$) & \cref{sec:creative} \\
+\top & transpose & \cref{sec:conditions} \\
+\bottomrule
+\end{tabular}
+\end{table}
