@@ -147,3 +147,24 @@ exist. The inventory is in `notes/figure_plan.md`, the physics review in `notes/
 4. Whether to shorten the title to 15 words, for example "Oblique descent of a slip droplet onto a stress-jump porous
    bed: wall depth, rolling, landing".
 5. New dependency: `sympy` (used by `code/first_reflection.py`).
+
+## Author revisions after the 2nd draft
+
+- **Author:** Baraa A. Ahmed, sole author, with the affiliation of the 2021 paper (Institute of Basic and Applied
+  Science, College of Engineering and Technology, Arab Academy for Science, Technology and Maritime Transport,
+  Alexandria, Egypt). No e-mail was added.
+- **Title:** now "Skewed descent of a slip droplet onto a stress-jump porous bed". The subtitle was removed and
+  "descending obliquely" became "skewed descent"; the noun form is used so the title reads grammatically.
+- **Fig. 1:** the caption now sits to the right of the schematic (two minipages).
+- **Transpose:** the stress definitions in §2.2 and the Brinkman stress in Appendix B use the superscript ⊤, so it no
+  longer clashes with the stress tensor T.
+- **Table 1: every cell is now filled, with no TODO left.**
+  - κ = 3.5 for the hexadecane drops. It comes from μ_i = 2.95 mPa s for n-hexadecane at 300 K (Meng et al. 2018,
+    Table 4) and μ = 0.854 mPa s for water (IAPWS, Huber et al. 2009). This replaces the simulation range 1–20, and
+    Darvishzadeh 2013 was removed.
+  - **Filter-cake row:** the emulsion drops and capillary numbers of the membrane row, combined with the
+    permeabilities of solid-particle cakes. α = 4.1–1.1×10³ and ε_min = 8.8×10⁻⁴–0.24. A sentence on this row was
+    added in §6.3.
+  - **Biofilm Ca:** 1.1×10⁻⁸–1.1×10⁻⁶, for bubbles rising by buoyancy (Hadamard–Rybczynski speed) with γ = 72.8 mN/m.
+    Faster, radiation-driven bubbles would give larger Ca.
+- The build reports REPRODUCED.

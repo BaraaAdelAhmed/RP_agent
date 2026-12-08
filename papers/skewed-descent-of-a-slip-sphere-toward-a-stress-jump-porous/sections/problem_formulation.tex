@@ -10,9 +10,14 @@ A spherical droplet of radius $a$ and viscosity $\mu_i$ is immersed in an incomp
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.4\linewidth]{figures/fig1_schematic.pdf}
+\begin{minipage}[c]{0.42\linewidth}
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_schematic.pdf}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.54\linewidth}
 \caption{A slip droplet of radius $a$ and viscosity $\mu_i$, translating with velocity components $U_x$ and $U_z$ and rotating with $\Omega_y$, at height $h$ above a Brinkman porous half-space of permeability $K$ and effective viscosity $\tilde{\mu}$ filled with a liquid of viscosity $\mu$.}
 \label{fig:schematic}
+\end{minipage}
 \end{figure}
 
 Lengths are scaled with $a$, velocities with a characteristic speed $U$ of the drop, and pressures and stresses with $\mu U/a$, and the same symbols denote the dimensionless quantities from here on. The Reynolds number $Re = \rho U a/\mu$, where $\rho$ is the density of the liquid, is assumed small, so that inertia is negligible in all three regions; for drops of a few micrometres settling at micrometres per second it is of order $10^{-5}$. The velocity $\bm{u}$ and pressure $p$ of the outer liquid then satisfy the Stokes equations
@@ -38,14 +43,14 @@ The problem then depends on seven dimensionless groups: the clearance $\varepsil
 
 \begin{table}[!htbp]
 \centering
-\caption{Applications and the dimensionless groups they imply: drop or particle radius $a$, permeability $K$ of the bed, viscosity ratio $\kappa$, permeability parameter $\alpha = a/\sqrt{K}$ (with $\eta = 1$), the smallest clearance $\varepsilon_{\min} \approx \eta/\alpha$ at which the Brinkman continuum holds, and the capillary number $Ca$. Permeabilities marked $^{\dagger}$ are computed from measured hydraulic data of the cited work ($K = \mu L_p \delta$ from the permeance $L_p$ and thickness $\delta$, $K = \mu/R$ from the resistivity $R$, or $K = 1/(\alpha_c C \rho_s)$ from the specific cake resistance $\alpha_c$); for the membrane it is a lower bound, since $L_p$ refers to the whole membrane. The filter-cake permeability is that of solid-particle cakes; values for emulsion cakes were not found.}
+\caption{Applications and the dimensionless groups they imply: drop or particle radius $a$, permeability $K$ of the bed, viscosity ratio $\kappa$, permeability parameter $\alpha = a/\sqrt{K}$ (with $\eta = 1$), the smallest clearance $\varepsilon_{\min} \approx \eta/\alpha$ at which the Brinkman continuum holds, and the capillary number $Ca$. Permeabilities marked $^{\dagger}$ are computed from measured hydraulic data of the cited work ($K = \mu L_p \delta$ from the permeance $L_p$ and thickness $\delta$, $K = \mu/R$ from the resistivity $R$, or $K = 1/(\alpha_c C \rho_s)$ from the specific cake resistance $\alpha_c$); for the membrane it is a lower bound, since $L_p$ refers to the whole membrane. The viscosity ratio of the hexadecane drops uses $\mu_i = 2.95$\,mPa\,s~\cite{meng2018reference} and $\mu = 0.854$\,mPa\,s~\cite{huber2009new} at $300$\,K. The filter-cake row combines the emulsion drops and capillary numbers of the membrane row with the permeability of solid-particle cakes. $^{\ddagger}$Bubbles rising by buoyancy, $U = \rho g a^2/(3\mu)$, with the air--water surface tension $72.8$\,mN/m.}
 \label{tab:applications} \footnotesize \setlength{\tabcolsep}{2pt}
 \begin{tabular}{p{2.6cm}llllll}
 \toprule Application & $a$ ($\mu$m) & $K$ (m$^2$) & $\kappa$ & $\alpha$ & $\varepsilon_{\min}$ & $Ca$ \\
-\midrule Oil drops on ceramic microfiltration membranes~\cite{tummons2016behavior,qin2020preparation} & $0.5$--$48$ & $\gtrsim \valAppMemK{}^{\,\dagger}$ & $1$--$20$\,\cite{darvishzadeh2013oil} & $\lesssim \valAppMemAlphaLo{}$--$\valAppMemAlphaHi{}$ & $\gtrsim \valAppMemEpsLo{}$--$\valAppMemEpsHi{}$ & $\valAppMemCaLo{}$--$\valAppMemCaHi{}$ \\
+\midrule Oil drops on ceramic microfiltration membranes~\cite{tummons2016behavior,qin2020preparation} & $0.5$--$48$ & $\gtrsim \valAppMemK{}^{\,\dagger}$ & \valAppKappaHex{} & $\lesssim \valAppMemAlphaLo{}$--$\valAppMemAlphaHi{}$ & $\gtrsim \valAppMemEpsLo{}$--$\valAppMemEpsHi{}$ & $\valAppMemCaLo{}$--$\valAppMemCaHi{}$ \\
 Polymer carriers near the endothelial glycocalyx~\cite{muro2008control,dalwadi2020mathematical,secomb1998model} & $0.05$--$5$ & $\valAppGlyKLo{}$--$\valAppGlyKHi{}^{\,\dagger}$ & $\infty$ & \valAppGlyAlphaLo{}--$\valAppGlyAlphaHi{}$ & $\valAppGlyEpsLo{}$--\valAppGlyEpsHi{} & -- \\
-Bubbles near bacterial biofilms~\cite{batchelor2025biofilm,derlon2016permeability} & $0.5$--$5$ & $\valAppBioKLo{}$--$\valAppBioKHi{}^{\,\dagger}$ & $0$ & \valAppBioAlphaLo{}--$\valAppBioAlphaHi{}$ & $\valAppBioEpsLo{}$--\valAppBioEpsHi{} & \TODO{$U$} \\
-Emulsion drops on filter cakes~\cite{mahdi2019cake} & \TODO{} & $\valAppCakeKLo{}$--$\valAppCakeKHi{}^{\,\dagger}$ & \TODO{} & \TODO{} & \TODO{} & \TODO{} \\
+Bubbles near bacterial biofilms~\cite{batchelor2025biofilm,derlon2016permeability} & $0.5$--$5$ & $\valAppBioKLo{}$--$\valAppBioKHi{}^{\,\dagger}$ & $0$ & \valAppBioAlphaLo{}--$\valAppBioAlphaHi{}$ & $\valAppBioEpsLo{}$--\valAppBioEpsHi{} & $\valAppBioCaLo{}$--$\valAppBioCaHi{}^{\,\ddagger}$ \\
+Emulsion drops on filter cakes~\cite{tummons2016behavior,mahdi2019cake} & $0.5$--$48$ & $\valAppCakeKLo{}$--$\valAppCakeKHi{}^{\,\dagger}$ & \valAppKappaHex{} & $\valAppCakeAlphaLo{}$--$\valAppCakeAlphaHi{}$ & $\valAppCakeEpsLo{}$--\valAppCakeEpsHi{} & $\valAppMemCaLo{}$--$\valAppMemCaHi{}$ \\
 Colloids settling on sand streambeds~\cite{fox2018streambed} & $< 5$ & $\valAppSandK{}^{\,\dagger}$ & $\infty$ & $<$ \valAppSandAlpha{} & $>$ \valAppSandEps{} & -- \\
 \bottomrule
 \end{tabular}
@@ -54,7 +59,7 @@ Colloids settling on sand streambeds~\cite{fox2018streambed} & $< 5$ & $\valAppS
 \subsection{Conditions on the drop surface and at the porous interface}
 \label{sec:conditions}
 
-On the drop surface $S$, $|\bm{x} - \bm{x}_c| = 1$, let $\bm{n}$ be the unit normal pointing into the outer liquid and $\mathsf{P} = \mathsf{I} - \bm{n}\bm{n}$ the projection onto the tangent plane, where $\mathsf{I}$ is the identity tensor. The stress tensors of the outer and inner liquids are $\mathsf{T} = -p\mathsf{I} + \nabla\bm{u} + (\nabla\bm{u})^{\mathsf{T}}$ and $\mathsf{T}_i = -p_i\mathsf{I} + \kappa[\nabla\bm{u}_i + (\nabla\bm{u}_i)^{\mathsf{T}}]$, with the superscript $\mathsf{T}$ denoting the transpose. In a frame attached to the bed, the drop surface moves with the drop without deforming and is impermeable to both liquids. The tangential traction is continuous across it, and the two liquids slip past each other in proportion to that traction:
+On the drop surface $S$, $|\bm{x} - \bm{x}_c| = 1$, let $\bm{n}$ be the unit normal pointing into the outer liquid and $\mathsf{P} = \mathsf{I} - \bm{n}\bm{n}$ the projection onto the tangent plane, where $\mathsf{I}$ is the identity tensor. The stress tensors of the outer and inner liquids are $\mathsf{T} = -p\mathsf{I} + \nabla\bm{u} + (\nabla\bm{u})^{\top}$ and $\mathsf{T}_i = -p_i\mathsf{I} + \kappa[\nabla\bm{u}_i + (\nabla\bm{u}_i)^{\top}]$, with the superscript $\top$ denoting the transpose. In a frame attached to the bed, the drop surface moves with the drop without deforming and is impermeable to both liquids. The tangential traction is continuous across it, and the two liquids slip past each other in proportion to that traction:
 \begin{subequations}
 \label{eq:bc_drop}
 \begin{align}

@@ -50,6 +50,9 @@ def main():
     R("AppMemK", K, "{:.0e}")
     groups("AppMem", *a, K, K)
     rng("AppMemCa", 3.3e-8, 2.9e-6, "{:.0e}")   # quoted from Tummons et al. (2016)
+    # viscosity ratio of the hexadecane drops of Tummons et al.: n-hexadecane 2952.3 uPa s at 300 K, 0.1 MPa
+    # (Meng et al. 2018, Table 4); water 853.7 uPa s at 300 K, 0.1 MPa (IAPWS 2008, Huber et al. 2009)
+    R("AppKappaHex", 2952.3 / 853.7, "{:.2g}")
     # 2. polymer carriers near the endothelial glycocalyx
     #    a: carriers of 0.1-10 um diameter (Muro et al. 2008); K: 0.5 nm^2 (Dalwadi et al. 2020, Table I) and
     #    mu/R with R = 1e8 dyn s cm^-4 = 1e11 N s m^-4 (Secomb et al. 1998).
@@ -64,12 +67,18 @@ def main():
     K = (MU * 50 * LMH_BAR * 50 * um, MU * 150 * LMH_BAR * 150 * um)
     rng("AppBioK", *K, "{:.0e}")
     groups("AppBio", *a, *K)
+    #    Ca of a bubble rising by buoyancy (Hadamard-Rybczynski, U = rho g a^2 / (3 mu)) with the air-water
+    #    surface tension 72.8 mN/m (as tabulated by Tummons et al. 2016)
+    U = [RHO * G * r ** 2 / (3 * MU) for r in a]
+    rng("AppBioCa", MU * U[0] / 0.0728, MU * U[1] / 0.0728, "{:.1e}")
     # 4. filter cakes (solid-particle cakes of calcium carbonate and talc; Mahdi et al. 2019): specific resistances
     #    5.9e10 and 7.4e11 m/kg, concentrations 0.41-0.53 and 0.19-0.26 v/v, densities 2.978 and 2.790 g/cm3 (the
     #    assignment of the two densities is taken both ways; the envelope is reported).
     Ks = [1 / (ac * C * rho) for ac, Cs in ((5.9e10, (0.41, 0.53)), (7.4e11, (0.19, 0.26)))
           for C in Cs for rho in (2790.0, 2978.0)]
     rng("AppCakeK", min(Ks), max(Ks), "{:.1e}")
+    #    drops: the hexadecane emulsions of row 1 (a = 0.5-47.5 um) depositing on such a cake
+    groups("AppCake", 0.5 * um, 47.5 * um, min(Ks), max(Ks))
     # 5. fine particles over a sand streambed (Fox et al. 2018): particles < 10 um, K_s = 0.12 cm/s.
     a = 5 * um
     K = 0.12e-2 * MU / (RHO * G)
