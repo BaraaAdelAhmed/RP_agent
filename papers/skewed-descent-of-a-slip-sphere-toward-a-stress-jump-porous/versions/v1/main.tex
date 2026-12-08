@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,bm,mathtools}
+\usepackage{cite}
+\usepackage{booktabs,multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[labelsep=period]{caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink]{cleveref}
+\crefname{equation}{Eq.}{Eqs.}
+\Crefname{equation}{Eq.}{Eqs.}
+\creflabelformat{equation}{(#2#1#3)}
+\crefrangelabelformat{equation}{(#3#1#4)--(#5#2#6)}
+\crefname{figure}{Fig.}{Figs.}
+\Crefname{figure}{Fig.}{Figs.}
+\crefname{table}{Table}{Tables}
+\Crefname{table}{Table}{Tables}
+\crefname{section}{Sec.}{Secs.}
+\Crefname{section}{Sec.}{Secs.}
+\crefname{subsection}{Sec.}{Secs.}
+\Crefname{subsection}{Sec.}{Secs.}
+\crefname{appendix}{Appendix}{Appendices}
+\Crefname{appendix}{Appendix}{Appendices}
+\crefname{subappendix}{Appendix}{Appendices}
+\Crefname{subappendix}{Appendix}{Appendices}
+\crefname{algorithm}{Algorithm}{Algorithms}
+\graphicspath{{figures/}}
+\input{numbers}
+\setlength{\emergencystretch}{2em}
+
+\newcommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}
+\newif\ifshowfindings \showfindingstrue
+\newcommand{\finding}[1]{\ifshowfindings\textcolor{blue}{#1}\else#1\fi}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+
+\title{Resistance and trajectories of the skewed descent of a slip droplet near a stress-jump porous layer}
+\author{\TODO{author list and affiliations}}
+\date{}
+
+\begin{document}
+\maketitle
+\input{sections/abstract}
+\input{sections/introduction}
+\input{sections/problem_formulation}
+\input{sections/analysis}
+\input{sections/results}
+\input{sections/conclusion}
+\appendix \crefalias{section}{appendix} \crefalias{subsection}{subappendix}
+\input{sections/appendix}
+\bibliographystyle{unsrt}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,14 @@
+\section{Conclusion}
+\label{sec:conclusion}
+\begin{itemize}
+\item Summary of the model and of the two solutions, and their agreement.
+\item The two solutions agree to \valMethodAgreeMax{} for $\varepsilon \geq 0.1$ and are accurate to about \valConvFloor{} at $\varepsilon_c = 0.03$; the earlier normal-resistance values for the slip sphere near a stress-jump bed are low by up to \valFaltasMaxDev{}\% at small gaps, and corrected benchmarks are given.
+\item Permeability removes the normal lubrication singularity: at $\varepsilon_c$ an impermeable wall resists normal motion \valFnRatioWall{} times more than a bed with $\alpha = 1$, but tangential motion only \valFtRatioWall{} times more.
+\item Effective depth: near contact the bed acts as an impermeable wall $\valCNormal{}/\alpha$ below its surface for the normal motion (collapse within \valCollapseErr{}\%) and about one shear slip length $\eta^2/[\alpha(1 + \sigma\eta)]$ below it for the tangential motion.
+\item The stress-jump problem is well posed only for $\sigma > -1/\eta$; near this bound the bed surface drives the gap flow, $f_t$ becomes non-monotonic and the rotation reverses.
+\item Rotation: a moderately permeable bed makes a slip solid roll faster than a wall ($\chi = \valChiSolidTen{}$ against \valChiSolidWall{} at $\varepsilon_c$); a drop reverses its rotation near an impermeable wall ($\chi = \valChiDropWall{}$), and the bubble anti-rolls over every bed with $\alpha \geq 10$.
+\item Descent: for $\theta = 45^\circ$ the landing angle is $\valPhiCAlphaOne{}^\circ$ over a bed with $\alpha = 1$ and $\valPhiCWall{}^\circ$ at a wall, nearly independent of $\kappa$; the total drift changes by only \valDriftDiff{}\%; the delay caused by the bed separates into a drop factor and a bed factor (within \valSepErr{}\%) and is linear in $\kappa/(1 + \kappa)$ (within \valLinErr{}\%).
+\item Dissipation: at $\varepsilon_c$ the bed absorbs \valBedShareN{}\% of the normal drag power (none at a wall) but only \valBedShareT{}\% of the tangential power; the first-order reciprocal slip estimate stays within \valSlipIdErrMax{}\% of the full solution at $\beta^* = 10$ down to contact.
+\item Limitations: spherical drop ($Ca \ll \varepsilon^3$), continuum Brinkman bed ($\varepsilon \gg \eta/\alpha$), semi-infinite bed, cut-off clearance $\varepsilon_c$, uncertainty of $\sigma$ and $\eta$.
+\item Future work: finite porous layer, deformable drops, surfactant, Brownian motion near the bed.
+\end{itemize}
