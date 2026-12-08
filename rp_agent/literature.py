@@ -171,6 +171,27 @@ def _clean_bibtex(raw: str, key: str) -> str:
     raw = raw.strip().replace("–", "--").replace("—", "---")
     # Some publishers return HTML entities (e.g. "&amp;"); decode them and escape bare "&" for LaTeX.
     raw = re.sub(r"(?<!\\)&", r"\\&", html.unescape(raw))
+    # Publishers sometimes put HTML markup in titles (e.g. "<i>n</i>-Hexadecane"): convert it to LaTeX.
+    for tag, cmd in (("i", "textit"), ("em", "emph"), ("b", "textbf"), ("sub", "textsubscript"),
+                     ("sup", "textsuperscript"), ("scp", "textsc")):
+        raw = re.sub(rf"<{tag}>(.*?)</{tag}>", rf"\\{cmd}{{\1}}", raw, flags=re.I | re.S)
+    raw = re.sub(r"</?(?:mml:[a-z]+|span|a|p|div|br)\b[^>]*>", "", raw, flags=re.I)
+    # Some publishers return titles and author names in capitals: write them in title case.
+    def _decap(m):
+        field, val = m.group(1), m.group(2)
+        letters = [c for c in re.sub(r"\s+and\s+", " ", val) if c.isalpha()]
+        if len(letters) < 4 or sum(c.isupper() for c in letters) < 0.9 * len(letters):
+            return m.group(0)
+        small = {"a", "an", "and", "as", "at", "by", "for", "in", "of", "on", "or", "the", "to", "with"}
+        words = re.split(r"(\s+)", val.lower())
+        out = []
+        for i, w in enumerate(words):
+            keep = w == "and" if field.lower() == "author" else (i > 0 and w in small)
+            if w.strip() and not keep:
+                w = re.sub(r"(^|[-'’(])([a-z])", lambda k: k.group(1) + k.group(2).upper(), w)
+            out.append(w)
+        return f"{field} = {{{''.join(out)}}}".replace("=  {", "= {")
+    raw = re.sub(r"\b(title|author)\s*=\s*\{([^{}]*)\}", _decap, raw, flags=re.I)
     raw = re.sub(r"^@(\w+)\s*\{\s*[^,]*,", lambda m: f"@{m.group(1)}{{{key},", raw, count=1)
     # One field per line for readability.
     raw = re.sub(r",\s*(\w+)\s*=", r",\n  \1 = ", raw)
