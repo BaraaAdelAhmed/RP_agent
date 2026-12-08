@@ -5,7 +5,7 @@
 \begin{itemize}
 \item Applications: oil--water separation by ceramic membranes~\cite{nagasawa2020filtration,tummons2016behavior} and filter cakes~\cite{mahdi2019cake}, bubbles near biofilms~\cite{cogan2010multiphase,batchelor2025biofilm}, carriers near the endothelial glycocalyx~\cite{damiano2004motion,muro2008control}, and fine particles settling on streambeds~\cite{fox2018streambed}.
 \item Settling onto a bed is oblique whenever gravity is not normal to the bed (inclined beds, cross-flow): the approach angle, sliding and contact time then depend on the normal resistance and on the coupled translation--rotation resistance parallel to the bed.
-\item Interface mobility (drop viscosity, interfacial slip~\cite{das2018influence,rahnamafalavarjani2023modeling}) and bed permeability both weaken the lubrication resistance; which one controls the final approach is the question the paper answers.
+\item Interface mobility (drop viscosity, interfacial slip~\cite{das2018influence,rahnamafalavarjani2023modeling}) and bed permeability both weaken the lubrication resistance; how the two combine in the final approach is the question examined here.
 \end{itemize}
 
 \subsection{Hydrodynamic resistance near rigid, fluid and porous boundaries}
@@ -17,15 +17,15 @@
 \item Stress-jump condition: Ochoa-Tapia and Whitaker~\cite{ochoatapia1995momentum}; jump coefficients from the microstructure, Valdés-Parada et al.~\cite{valdesparada2009computation}; Brinkman's model~\cite{brinkman1949calculation}.
 \item Contact with permeable walls: Goren~\cite{goren1979hydrodynamic}; Nir~\cite{nir1981departure}; Ramon et al.~\cite{ramon2013hydrodynamic}; Rebouças and Loewenberg~\cite{reboucas2021near} (normal approach only).
 \item Methods: boundary collocation of Gluckman et al.~\cite{gluckman1971new}; Lamb's general solution and the reciprocal theorem~\cite{happel1983low}.
-\item Gap, to our knowledge: no resistance of a droplet or bubble near any fluid--porous interface; no steady parallel (translation--rotation) mode of a slip particle with the stress jump; no oblique trajectory or contact time on a permeable bed.
+\item Gap: we are not aware of a computed resistance of a droplet or bubble near a fluid--porous interface, of the steady parallel (translation--rotation) mode of a slip particle with the stress jump, or of oblique trajectories and contact times on a permeable bed.
 \end{itemize}
 
 \subsection{Contributions}
 \begin{itemize}
-\item Exact normal and coupled tangential resistance of a slip droplet near a stress-jump Brinkman half-space, for all $\kappa$, $\beta^*$, $\alpha$, $\eta$ and $\sigma$, by two solutions that agree to \valMethodAgreeMax{} for $\varepsilon \geq 0.1$; the focus-centred solution rests on a Laguerre--Hankel identity for bipolar harmonics (\cref{eq:laguerre}). The reflection by the bed is confirmed independently by a symbolic first-reflection derivation (\cref{sec:val_convergence}).
-\item Corrected benchmark values for the slip sphere of Faltas et al.~\cite{faltas2021axisymmetric} at small gaps.
-\item The torque-free oblique descent: trajectories, approach angle, drift and the delay caused by the bed for bubbles, drops and slip solids; the landing angle is set by the bed, and the delay separates into a drop factor (linear in $\kappa/(1+\kappa)$) and a bed factor.
-\item An effective-depth reading of the near-contact resistance (an equivalent impermeable wall about $\valCNormal{}/\alpha$ below the bed surface for normal motion, about one shear slip length for tangential motion), the well-posedness bound $\sigma > -1/\eta$ of the stress-jump condition, the flow fields that show the squeeze flow entering the bed (\cref{fig:streamlines}), and the dissipation budget of the descent.
-\item The induced rotation: its enhancement by a moderately permeable bed, its reversal for drops near an impermeable wall and for bubbles over weakly permeable beds, mapped on the permeability--stress-jump plane.
+\item Normal and coupled tangential resistance of a slip droplet near a stress-jump Brinkman half-space, over wide ranges of $\kappa$, $\beta^*$, $\alpha$, $\eta$ and $\sigma$, from two series solutions that agree to \valMethodAgreeMax{} for $\varepsilon \geq 0.1$; the focus-centred solution rests on a Laguerre--Hankel identity for bipolar harmonics (\cref{eq:laguerre}). The reflection by the bed is checked against a separate symbolic first-reflection derivation (\cref{sec:val_convergence}).
+\item Revised values at small gaps for the slip-sphere problem of Faltas et al.~\cite{faltas2021axisymmetric}, supported in the impermeable limit by an independent bipolar stream-function solution.
+\item The torque-free oblique descent: trajectories, approach angle, drift and the delay caused by the bed for bubbles, drops and slip solids; the landing angle is set mainly by the bed, and the delay separates, to within a few per cent, into a drop factor (nearly linear in $\kappa/(1+\kappa)$) and a bed factor.
+\item An effective-depth reading of the near-contact resistance (an equivalent impermeable wall about $\valCNormal{}/\alpha$ below the bed surface for normal motion, about one shear slip length for tangential motion), the bound $\sigma > -1/\eta$ below which the reflected shear flow of the stress-jump condition is unbounded, the flow fields that show the squeeze flow entering the bed (\cref{fig:streamlines}), and the dissipation budget of the descent.
+\item The induced rotation: its enhancement for the slip solid over a moderately permeable bed, its reversal for drops near an impermeable wall and for bubbles over weakly permeable beds, mapped on the permeability--stress-jump plane.
 \item Organisation: problem formulation (\cref{sec:formulation}), method (\cref{sec:analysis}), validation and accuracy (\cref{sec:validation}), resistance near the bed with its effective depth and dissipation budget (\cref{sec:resistance}), oblique descent (\cref{sec:descent}), conclusions (\cref{sec:conclusion}).
 \end{itemize}
