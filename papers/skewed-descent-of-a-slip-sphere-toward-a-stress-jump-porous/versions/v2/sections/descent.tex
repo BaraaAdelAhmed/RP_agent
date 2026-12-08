@@ -1,0 +1,80 @@
+\section{Oblique descent}
+\label{sec:descent}
+
+The resistance coefficients decide where, when and how an obliquely driven drop lands. A drop that approaches a wall along the normal only slows down, but one driven at an angle also bends its path, drifts sideways and rotates, and each of these responses depends on how unequally the bed resists the normal and the tangential motion (\cref{sec:resistance}). The descent therefore tests whether the differences found in the resistance survive integration along the path, and which of them a measurement of the landing could reveal.
+
+\subsection{Induced rotation}
+\label{sec:descent_rotation}
+
+For a solid sphere near an impermeable wall, translation parallel to the wall makes the free sphere rotate in the rolling sense~\cite{goldman1967slow}, and one might expect a drop to do the same, more weakly. \Cref{fig:rolling} shows that the bed and the mobility of the interface change this expectation in sign as well as in size. For the slip solid (\cref{fig:rolling}(b)), $\chi$ is positive everywhere and vanishes far from the bed, but near contact it is not largest at the impermeable wall: at $\varepsilon_c$ it is \valChiSolidTen{} for $\alpha = 10$, against \valChiSolidWall{} at the wall and \valChiSolidOne{} for $\alpha = 1$. The rotation is $\chi = -g_{rt}/g_{rr}$, and the computed coefficients show where the maximum comes from: the rotational resistance $g_{rr}$ rises monotonically with $\alpha$, while the coupling $g_{rt}$ between translation and torque is larger for $\alpha = 10$ than for either $\alpha = 1$ or the wall. Because $\chi$ must vanish when the bed disappears ($\alpha \to 0$ with $\eta = 1$) and stays finite at the wall, an interior maximum is possible, and \finding{a moderately permeable bed makes a slip particle roll faster than an impermeable wall does}.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/fig8_rolling.pdf}
+\caption{Rotation of the descending particle. Rolling ratio $\chi = \Omega_y/U_x$ against $\varepsilon$ for (a) the drop with $\kappa = 1$ and (b) the slip solid, both with $\beta^* = 10$, over beds with $\alpha = 1$, $3$, $10$, $30$ and an impermeable wall ($\eta = 1$, $\sigma = 0.3$); $\chi > 0$ is the rolling sense. (c--e) $100\chi$ at $\varepsilon = 0.05$ on the $(\alpha, \sigma)$ plane for (c) the bubble, (d) the drop and (e) the slip solid.}
+\label{fig:rolling}
+\end{figure}
+
+For the drop with $\kappa = 1$, the rotation is in the rolling sense above permeable beds ($\chi = \valChiDropThree{}$ at $\varepsilon_c$ for $\alpha = 3$), but it reverses near an impermeable wall, reaching $\chi = \valChiDropWall{}$ at $\varepsilon_c$ (\cref{fig:rolling}(a)). The reversal is not a numerical artefact. At $\varepsilon = 0.1$ the two solutions give $\chi = \valChiDropWallCheck{}$ and agree to \valChiDropWallAgree{}, and the reversal is also present without interfacial slip ($\chi = \valChiDropWallNoSlip{}$ for $\beta^* \to \infty$). A drop is torque-free for any interior motion (\cref{sec:modes}), so no torque balance fixes the sign of its mean rotation, which is instead set by the distribution of tangential traction over the interface. \finding{The reversal needs both a mobile interface and an arresting plane: it disappears as soon as the bed surface can slip ($\alpha \leq 10$ at $\sigma = 0.3$), and it never occurs for the solid}. In the same way, the rotation reversal that Lee and Leal~\cite{lee1980motion} found for a sphere near a fluid--fluid interface depends on the mobility of the boundary. The maps in \cref{fig:rolling}(c--e) show the same competition at $\varepsilon = 0.05$ over the $(\alpha, \sigma)$ plane. The bubble rotates against the rolling sense at every $\sigma$ for $\alpha \geq 10$, down to $\chi = \valMapChiBubbleMin{}$. The slip solid rolls everywhere except at negative $\sigma$ over permeable beds ($\sigma = -0.9$ with $\alpha \leq 30$, and $\sigma = -0.5$ with $\alpha = 1$), where the bed surface reinforces the gap flow (\cref{sec:res_sigma}), and it reaches $\chi = \valMapChiSolidMax{}$ for $\alpha = 3$ and $\sigma = 0.9$. Because the sign of the rotation changes within the admissible range of $\sigma$, the rotation of a drop near a porous bed could serve as an indicator of the stress-jump coefficient, which is otherwise difficult to measure~\cite{ochoatapia1995momentum,valdesparada2009computation}.
+
+\subsection{Paths and landing angle}
+\label{sec:descent_paths}
+
+The path of the drop follows from \cref{eq:trajectory}. Because $f_n > f_t$ near the bed, the approach angle \cref{eq:approach_angle} exceeds the angle $\theta$ of the driving force, and the path turns towards the direction parallel to the bed as the gap closes. \Cref{fig:trajectories}(a) plots the paths against the lateral distance $x_c - x$ that remains before the drop reaches the cut-off clearance at the landing point $x_c$. In this form a path along the force would be a straight line of unit slope, and the bending appears as a flattening at small $\varepsilon$. Over the reference bed the bending is weaker than over the impermeable wall (dotted), because the bed lowers $f_n$ much more than $f_t$. \Cref{fig:trajectories}(b) gives the local approach angle for $\theta = 45^\circ$: it stays close to $\theta$ above the most permeable bed but reaches $\valPhiCWall{}^\circ$ at the wall, against $\valPhiCDrop{}^\circ$ for the reference bed and $\valPhiCAlphaOne{}^\circ$ for $\alpha = 1$ at $\varepsilon_c$. The total lateral drift \cref{eq:contact_time}, in contrast, differs by only \valDriftDiff{}\% between the reference bed and the wall, because most of it accumulates far from the bed, where $f_n/f_t$ is close to one. The bed therefore changes the direction in which the drop arrives far more than the place where it lands.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=1\linewidth]{figures/fig9_trajectories.pdf}
+\caption{Paths of the reference drop ($\kappa = 1$, $\beta^* = 10$). (a) Clearance $\varepsilon$ against the remaining lateral travel $x_c - x$ to the landing point, for force angles $\theta = 15^\circ$ to $75^\circ$ above the reference bed ($\alpha = 10$, lines) and an impermeable wall (dotted). (b) Local approach angle $\varphi$ against $\varepsilon$ for $\theta = 45^\circ$ and beds with $\alpha = 1$, $3$, $10$, $30$ and $\infty$.}
+\label{fig:trajectories}
+\end{figure}
+
+The angle at which the drop finally arrives, $\varphi_0 = \varphi(\varepsilon_c)$, follows from $\tan\varphi_0 = (f_n/f_t)\tan\theta$ evaluated at $\varepsilon_c$ (\cref{fig:final_angle}). The ratio $f_n/f_t$ at $\varepsilon_c$ is \valTanRatioAlphaOne{} for $\alpha = 1$, \valTanRatioDrop{} for the reference bed and \valTanRatioWall{} at the wall, so a drop driven at $45^\circ$ lands almost along the force above a highly permeable bed but nearly parallel to an impermeable one. \Cref{fig:final_angle}(b) shows that this ratio hardly depends on $\kappa$. The bubble, the drop and the slip solid land at almost the same angle over the same bed, because interface mobility lowers $f_n$ and $f_t$ in nearly the same proportion, whereas permeability acts mainly on $f_n$. The landing angle is thus a property of the bed alone.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=1\linewidth]{figures/fig11_final_angle.pdf}
+\caption{Landing angle. (a) Approach angle $\varphi_0$ at $\varepsilon_c$ against the force angle $\theta$ for the reference drop over beds with $\alpha = 1$, $3$, $10$ and $\infty$ (grey: $\varphi_0 = \theta$). (b) $\tan\varphi_0/\tan\theta = f_n/f_t$ at $\varepsilon_c$ against $\alpha$ for the bubble, the drop with $\kappa = 1$ and the slip solid (markers: computed values; lines: interpolation in $\ln\alpha$); the three curves nearly coincide.}
+\label{fig:final_angle}
+\end{figure}
+
+\subsection{Delay before contact and its separable structure}
+\label{sec:descent_delay}
+
+The time to land is the integral \cref{eq:contact_time}. In units of $a/U_0$, a drop that felt no bed would take $\varepsilon_0 - \varepsilon_c = \valFreeTime{}$ to fall from $\varepsilon_0$ to $\varepsilon_c$ along the normal, and this free fall makes up most of $T_c\cos\theta$. The effect of the bed is the delay $\Delta T = T_c\cos\theta - (\varepsilon_0 - \varepsilon_c)$, which \cref{fig:contact_time} shows over a grid of $\kappa$ and $\alpha$. The delay is positive and grows with both $\alpha$ and $\kappa$, from \valDelayAlphaOne{} for the reference drop above a bed with $\alpha = 1$ to \valDelayWall{} at the impermeable wall, and it levels off for $\kappa \gtrsim 10$, where the interior of the drop hardly moves. Because $f_n$ levels off as the gap closes over a permeable bed, the delay hardly depends on the cut-off. With $f_n$ held at its value at $\varepsilon_c$, moving the cut-off from $\varepsilon_c$ to zero adds only about \valCutoffAdd{}\% to the delay over the reference bed. The drop therefore lands in a finite time that is insensitive to whatever happens below $\varepsilon_c$.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/fig10_contact_time.pdf}
+\caption{Delay $\Delta T = T_c\cos\theta - (\varepsilon_0 - \varepsilon_c)$ caused by the bed, in units of $a/U_0$ ($\varepsilon_0 = 10$, $\varepsilon_c = 0.03$, $\beta^* = 10$, $\eta = 1$, $\sigma = 0.3$): (a) against $\alpha$ for the bubble ($\kappa = 0$), the drop with $\kappa = 1$ and the slip solid ($\kappa = \infty$); (b) against $\kappa/(1 + \kappa)$ for $\alpha = 1$, $3$, $10$ and $30$. Markers: computed values; lines: shape-preserving cubic interpolation, whose leave-one-out error is below \valPchipLoo{}\%.}
+\label{fig:contact_time}
+\end{figure}
+
+\Cref{fig:map} combines the two controls in one map of the delay, scaled by the delay $\Delta T_{\mathrm{wall}}$ of the slip solid at an impermeable wall. The delay grows along every row and every column, from \valMapMin{} for a bubble above the most permeable bed ($\alpha = 0.3$) to \valMapSolidHundred{} for the slip solid above the least permeable one ($\alpha = 100$). The map nevertheless has a simpler structure than its range suggests. Dividing each row by the top row (the slip solid) gives a factor that hardly depends on $\alpha$: for the bubble it lies between \valSepBubbleMin{} and \valSepBubbleMax{} over the whole range of $\alpha$, and for every $\kappa$ it varies by at most \valSepErr{}\%. \finding{The delay therefore separates, to within a few per cent, into a factor set by the drop and a factor set by the bed, $\Delta T(\kappa, \alpha) \approx \Delta T_{\mathrm{wall}}\,\Lambda_d(\kappa)\,\Lambda_b(\alpha)$}, where $\Lambda_d$ is the delay of the drop relative to that of the slip solid over the same bed and $\Lambda_b$ the delay of the slip solid relative to its value at the wall. Interface mobility thus shortens the delay by the same proportion over any bed. The drop factor has a simple form as well: \cref{fig:contact_time}(b) shows that the delay is a linear function of $\kappa/(1 + \kappa)$ between the bubble and the slip solid, to within \valLinErr{}\% over the whole map, consistent with the internal circulation of a drop being proportional to $1/(1 + \kappa)$, as in the Hadamard--Rybczynski solution~\cite{happel1983low}. In practice, the delay of any drop over any bed follows from the delays of a bubble and of a slip solid over that bed.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.45\linewidth]{figures/fig12_map.pdf}
+\caption{Delay caused by the bed on the $(\alpha, \kappa)$ plane, scaled by the delay of the slip solid at an impermeable wall ($\beta^* = 10$, $\eta = 1$, $\sigma = 0.3$, $\varepsilon_0 = 10$, $\varepsilon_c = 0.03$).}
+\label{fig:map}
+\end{figure}
+
+\Cref{tab:sensitivity} ranks the parameters by their influence on each output $Y$. The entries are the logarithmic sensitivities $\mathcal{S}_p = \partial\ln Y/\partial\ln p$, estimated from the parametric families over a decade about the reference state (two decades for $\kappa$ and a factor of four for $\eta$), and, for $\sigma$, which can be zero or negative, $\partial\ln Y/\partial\sigma$ between $\sigma = -0.5$ and $0.5$ at $\alpha = 3$. Near contact the normal coefficient is controlled by the bed, through $\eta$ ($\mathcal{S}_\eta = \valTbSixAD{}$) and $\alpha$ ($\mathcal{S}_\alpha = \valTbSixAA{}$), much more than by the drop ($\mathcal{S}_\kappa = \valTbSixAB{}$, $\mathcal{S}_{\beta^*} = \valTbSixAC{}$), and the same holds for the landing-angle ratio $f_n/f_t$ and for the delay. At $\varepsilon = 1$ every sensitivity is small and the drop parameters matter as much as those of the bed, which confirms that the bed is felt only in the last unit of clearance. The landing angle is therefore a property of the bed, and the delay a property of both the bed and the drop.
+
+\begin{table}[!htbp]
+\centering
+\caption{Sensitivity of the outputs to the parameters about the reference state: $\mathcal{S}_p = \partial\ln Y/\partial\ln p$ for $p = \alpha$, $\kappa$, $\beta^*$ and $\eta$, and $\partial\ln Y/\partial\sigma$ (at $\alpha = 3$). Outputs: $f_n$ and $f_t$ at $\varepsilon_c = 0.03$ and at $\varepsilon = 1$, the landing ratio $f_n/f_t$ at $\varepsilon_c$, and the delay $\Delta T$.}
+\label{tab:sensitivity} \small
+\begin{tabular}{lccccc}
+\toprule Output $Y$ & $\mathcal{S}_\alpha$ & $\mathcal{S}_\kappa$ & $\mathcal{S}_{\beta^*}$ & $\mathcal{S}_\eta$ & $\partial\ln Y/\partial\sigma$ \\
+\midrule $f_n(\varepsilon_c)$ & \valTbSixAA & \valTbSixAB & \valTbSixAC & \valTbSixAD & \valTbSixAS \\
+$f_n(1)$ & \valTbSixBA & \valTbSixBB & \valTbSixBC & \valTbSixBD & \valTbSixBS \\
+$f_t(\varepsilon_c)$ & \valTbSixCA & \valTbSixCB & \valTbSixCC & \valTbSixCD & \valTbSixCS \\
+$f_t(1)$ & \valTbSixDA & \valTbSixDB & \valTbSixDC & \valTbSixDD & \valTbSixDS \\
+$f_n/f_t$ at $\varepsilon_c$ & \valTbSixEA & \valTbSixEB & \valTbSixEC & \valTbSixED & \valTbSixES \\
+$\Delta T$ & \valTbSixFA & \valTbSixFB & \valTbSixFC & \valTbSixFD & \valTbSixFS \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+These results are exact solutions of a model, and the model itself limits how far they can be carried towards contact. The Brinkman description of the bed holds only on scales larger than the pores, $\varepsilon \gg \eta/\alpha$ (\cref{sec:configuration}), which is $0.1$ for the reference bed and $1$ for the bed with $\alpha = 1$. The effective-depth analysis of \cref{sec:creative} places the equivalent wall at a depth of about $\valCNormal{}/\alpha$, of the same order as the pore size $\eta/\alpha$, so the near-contact values for strongly permeable beds should be read as predictions of the continuum model, which a pore-resolved description may modify. The landing angle depends on the cut-off through $f_n/f_t$ at $\varepsilon_c$, while the delay hardly does. The stress-jump coefficient is the least certain input, and the bound $\sigma > -1/\eta$ limits the values that may be used; over the admissible range, $\sigma$ changes the tangential resistance and the sign of the rotation much more than the normal resistance and the delay (\cref{tab:sensitivity}). The bed is treated as semi-infinite, which requires a layer much thicker than the screening length $a/\alpha$, and the drop as spherical, which requires $Ca \ll \varepsilon^2$ (conservatively $\varepsilon^3$). Both conditions hold for micrometre drops of ordinary interfacial tension over beds thicker than a few screening lengths, but not for thin membranes or for drops of low interfacial tension at the smallest clearances; \cref{tab:applications} \TODO{(once its values are filled)} places each application against these bounds. Within these limits the coefficients are accurate to about $\valConvFloor{}$ at $\varepsilon_c$ and to better than $10^{-6}$ for $\varepsilon \geq 0.1$.

@@ -241,3 +241,10 @@ eight figures, at least six required), trajectories (Fig. 9). Every result figur
     reflection factor); near the bound f_t is non-monotonic and the rotation reverses.
   - The planned "permeability-controlled vs mobility-controlled" regimes of the map were not borne out; instead the
     delay separates into a drop factor and a bed factor (within 6 %) and is linear in κ/(1+κ) (within 2 %).
+
+## 1st-draft structure (2026-12-08)
+1 Introduction (guide points) · 2 Problem formulation · 3 Method of solution · 4 Validation and accuracy (4.1 exact
+limits, 4.2 comparison with Faltas et al., 4.3 convergence) · 5 Resistance near the porous bed (5.1 permeability,
+viscosity, slip; 5.2 stress jump and its bound; 5.3 effective depth and dissipation) · 6 Oblique descent (6.1 rotation,
+6.2 paths and landing angle, 6.3 delay and separability + range of validity) · 7 Conclusion · App. A Fourier
+reflection and bipolar harmonics · App. B Reciprocity, power balance, slip estimate.

@@ -119,3 +119,9 @@ Remaining `rp.py curves` visibility warnings (accepted, 2026-12-07): Fig. 3 and 
 ladders, heat-map rows), plotted with markers; overlaps of κ = 10 with κ = ∞ (Fig. 5), σ = 0.5 with σ = 0.9 (Figs. 6,
 8) and α = 30 with α = ∞ in f_t (Fig. 4b) are the physical saturations discussed in the text; in Fig. 9(a) wall
 paths at one angle cross bed paths at the next angle (different families on purpose).
+
+## 1st draft (2026-12-08)
+No figure was regenerated (author's instruction: no re-runs). Verdicts above stand. Restructuring renumbered the
+floats automatically: old Figs. 13–14 (effective depth, dissipation) now follow Fig. 7 as Figs. 8–9, and the descent
+figures are Figs. 10–14. Only caption text changed: Fig. 1 (θ removed; it is not drawn) and the dissipation caption
+(I → I_s).

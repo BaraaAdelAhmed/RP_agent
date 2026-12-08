@@ -1,5 +1,5 @@
 """Record the numbers of Tables 2-6 and the quoted results as \\val macros, and write the LaTeX bodies of the
-tables to notes/tables_generated.tex (copied into sections/results.tex; numbers appear only as macros)."""
+tables to notes/tables_generated.tex (copied into sections/validation.tex and sections/descent.tex; numbers appear only as macros)."""
 import json, pathlib, sys
 import numpy as np
 

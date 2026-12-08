@@ -1,0 +1,993 @@
+=================== main.tex
+diff --git a/home/user/rp_agent/papers/skewed-descent-of-a-slip-sphere-toward-a-stress-jump-porous/versions/v1/main.tex b/home/user/rp_agent/papers/skewed-descent-of-a-slip-sphere-toward-a-stress-jump-porous/main.tex
+index f012538..c4fc74f 100644
+--- a/home/user/rp_agent/papers/skewed-descent-of-a-slip-sphere-toward-a-stress-jump-porous/versions/v1/main.tex
++++ b/home/user/rp_agent/papers/skewed-descent-of-a-slip-sphere-toward-a-stress-jump-porous/main.tex
+@@ -51,5 +51,7 @@
+\input{sections/problem_formulation}
+\input{sections/analysis}
+[-\input{sections/results}-]{+\input{sections/validation}+}
+{+\input{sections/resistance}+}
+{+\input{sections/descent}+}
+\input{sections/conclusion}
+\appendix \crefalias{section}{appendix} \crefalias{subsection}{subappendix}
+
+=================== sections/abstract.tex
+diff --git a/home/user/rp_agent/papers/skewed-descent-of-a-slip-sphere-toward-a-stress-jump-porous/versions/v1/sections/abstract.tex b/home/user/rp_agent/papers/skewed-descent-of-a-slip-sphere-toward-a-stress-jump-porous/sections/abstract.tex
+index b0a2911..1db21cc 100644
+--- a/home/user/rp_agent/papers/skewed-descent-of-a-slip-sphere-toward-a-stress-jump-porous/versions/v1/sections/abstract.tex
++++ b/home/user/rp_agent/papers/skewed-descent-of-a-slip-sphere-toward-a-stress-jump-porous/sections/abstract.tex
+@@ -4,5 +4,5 @@
+\item Gap: the tangential resistance near a porous bed has been computed only for rigid particles and without the stress jump at the bed surface, and no resistance of a droplet or bubble near any fluid--porous interface is available.
+\item What we do: exact normal and tangential resistance of a spherical droplet with interfacial slip near a Brinkman half-space with the Ochoa-Tapia--Whitaker stress jump, computed by two solutions that share only the exact Fourier-space treatment of the bed, one centred on the drop and one on the bipolar focus.
+\item Validation: Brenner's normal resistance, [-Faxén's far-field law,-]{+first-reflection estimates,+} the unbounded slip-drop drag, reciprocity and an independent bipolar stream-function solution; corrected benchmark values for the slip sphere of Faltas et al.~(2021) at small gaps.
+\item Key results: near contact the bed acts as an impermeable wall about $\valCNormal{}$ screening lengths below its surface for the normal motion (collapse within \valCollapseErr{}\%) and about one shear slip length $\eta^2/[\alpha(1+\sigma\eta)]$ below it for the tangential motion; the stress-jump problem is well posed only for $\sigma > -1/\eta$; a moderately permeable bed makes a slip particle roll faster than a wall ($\chi = \valChiSolidTen{}$ against \valChiSolidWall{}), while drops reverse their rotation near an impermeable wall; a drop driven at $45^\circ$ lands at $\valPhiCAlphaOne{}^\circ$ above a bed with $\alpha = 1$ but at $\valPhiCWall{}^\circ$ at a wall, and the landing delay separates into a drop factor and a bed factor to within \valSepErr{}\%.
+\item Implication: the landing angle of drops on membranes and filter beds is set by the bed and is nearly the same for bubbles, drops and particles, whereas the delay before contact can be tuned by the interface mobility by the same factor over any bed; the sign of the rotation of a drop near a porous surface is a sensitive indicator of the stress-jump coefficient.
+
+=================== sections/analysis.tex
+diff --git a/home/user/rp_agent/papers/skewed-descent-of-a-slip-sphere-toward-a-stress-jump-porous/versions/v1/sections/analysis.tex b/home/user/rp_agent/papers/skewed-descent-of-a-slip-sphere-toward-a-stress-jump-porous/sections/analysis.tex
+index d764a90..14c9902 100644
+--- a/home/user/rp_agent/papers/skewed-descent-of-a-slip-sphere-toward-a-stress-jump-porous/versions/v1/sections/analysis.tex
++++ b/home/user/rp_agent/papers/skewed-descent-of-a-slip-sphere-toward-a-stress-jump-porous/sections/analysis.tex
+@@ -1,6 +1,6 @@
+[-\section{Solution by singularity series, Fourier-space reflection and collocation}-]{+\section{Method of solution}+}
+\label{sec:analysis}
+
+The [-difficulty identified at-]{+descent depends on resistance coefficients near contact, where a small relative error can change+} the [-end-]{+sign+} of [-\cref{sec:formulation}-]{+weak effects such as the rotation of a drop, so the method must stay accurate as the gap closes. The obstacle identified in \cref{sec:modes}+} is that no coordinate system separates the drop, the clear liquid and the Brinkman bed at once. [-The way through it is to-]{+We therefore+} give up a single coordinate system and[-instead-] write the flow in each region in the representation that region admits exactly, [-then to-]{+and we+} make each representation satisfy its own boundary[-exactly where this is possible-] in closed [-form,-]{+form wherever possible,+} so that[-the-] only {+the+} conditions[-left to impose numerically are those-] on the drop [-surface.-]{+surface are imposed numerically.+} The bed conditions \cref{eq:bc_plane} are linear relations between functions of the horizontal coordinates, and {+after a two-dimensional Fourier transform+} they become algebraic, one horizontal wavenumber at a [-time, after a two-dimensional Fourier transform;-]{+time;+} this is what makes an exact treatment of the stress-jump Brinkman interface possible for a three-dimensional flow. Two such solutions are [-constructed:-]{+constructed,+} the first [-expands-]{+expanding+} the flow about the centre of the [-drop,-]{+drop+} and the second about the focus of the bipolar coordinates of the drop and the plane. They share the treatment of the bed but differ in every other respect, so their agreement measures the accuracy of both.
+
+\subsection{Representation of the flow in the three regions}
+@@ -11,37 +11,37 @@ The outer flow is split as $\bm{u} = \bm{u}_s + \bm{u}_r$ into a singular part $
+\label{eq:families}
+\begin{align}
+m = 0:&\quad \bm{S}^{(0)}_k = \frac{1}{k!}\,\partial_z^k\!\left(\mathsf{G}\cdot\bm{e}_z\right), \quad \bm{D}^{(0)}_k = \frac{1}{k!}\,\nabla H_{k+1}, [-\label{eq:families0}\\-]{+\\+}
+m = 1:&\quad \bm{S}^{(1)}_k = \frac{1}{k!}\,\partial_z^k\!\left(\mathsf{G}\cdot\bm{e}_x\right), \quad \bm{D}^{(1)}_k = \frac{1}{k!}\,\nabla\partial_x H_k, \quad \bm{R}_k = \frac{1}{k!}\,\partial_z^k\!\left(\frac{\bm{e}_y\times\bm{r}}{r^3}\right),[-\label{eq:families1}-]
+\end{align}
+\end{subequations}
+for $k = 0, 1, 2, \dots$, with pressures $2\partial_z^k[(z - z_s)r^{-3}]/k!$ for $\bm{S}^{(0)}_k$, $2\partial_z^k(x r^{-3})/k!$ for [-$\bm{S}^{(1)}_k$-]{+$\bm{S}^{(1)}_k$,+} and zero for the potential dipoles $\bm{D}_k$ and the rotlets $\bm{R}_k$. Each member is a Stokes flow that is regular outside $\bm{x}_s$ and decays at infinity. The families are complete for the outer flow of order [-$m$: the-]{+$m$. The+} decaying solid harmonics of Lamb's general solution~\cite{happel1983low} about $\bm{x}_s$ are $r^{-n-1}P_n^m(\cos\vartheta)\e^{\ii m\phi}$, with $\vartheta$ the polar angle about $\bm{x}_s$, $P_n^m$ the associated Legendre function and $\ii$ the imaginary unit, and each is a constant multiple of $\partial_z^{n-m}\partial_x^m(1/r)$ (for $m = 0$, $r^{-n-1}P_n = (-1)^n [-H_n/n!$), so the-]{+H_n/n!$). The+} three Lamb families of degree $n$ are {+therefore+} finite combinations of the members of \cref{eq:families} with $k \le n$, and conversely. The singular part of mode $m$ is[-therefore-]
+\begin{equation}
+\bm{u}_s = [-\sum_{k=0}^{N-1}\left(a_k\bm{S}^{(m)}_k-]{+\sum_{k=0}^{N-1}\left(s_k\bm{S}^{(m)}_k+} + [-b_k\bm{D}^{(m)}_k-]{+d_k\bm{D}^{(m)}_k+} + [-c_k\bm{R}_k\right),-]{+r_k\bm{R}_k\right),+}
+\label{eq:singular_series}
+\end{equation}
+truncated at $N$ terms per family, with [-$c_k-]{+$r_k+} = 0$ for $m = [-0$; the-]{+0$. The+} unknown real coefficients [-$a_k$, $b_k$-]{+$s_k$, $d_k$+} and [-$c_k$-]{+$r_k$+} multiply flows with the angular dependence of the prescribed motion, $U_z$ for $m = 0$ and $U_x$ or $\Omega_y$ for $m = 1$.
+
+Inside the drop the flow is regular, and Lamb's general solution with growing harmonics~\cite{happel1983low} represents every Stokes flow regular in a ball. [-Centred on $\bm{x}_c$, with $\bm{\rho}-]{+With the position $\bm{r}_c+} = \bm{x} - \bm{x}_c$ {+relative to the centre+} and [-$\rho-]{+$r_c+} = [-|\bm{\rho}|$,-]{+|\bm{r}_c|$, the solution of \cref{eq:stokes_in} is+}
+\begin{equation}
+\bm{u}_i = [-\sum_{n=1}^{N}\left[\frac{(n+3)\rho^2\nabla\Pi_n}{2(n+1)(2n+3)}-]{+\sum_{n=1}^{N}\left[\frac{(n+3)r_c^2\nabla\Pi_n}{2(n+1)(2n+3)}+} - [-\frac{n\,\bm{\rho}\,\Pi_n}{(n+1)(2n+3)}-]{+\frac{n\,\bm{r}_c\,\Pi_n}{(n+1)(2n+3)}+} + \nabla\Phi_n + [-\nabla\chi_n\times\bm{\rho}\right],-]{+\nabla X_n\times\bm{r}_c\right],+} \qquad p_i = \kappa\sum_{n=1}^{N}\Pi_n,
+\label{eq:lamb_interior}
+\end{equation}
+where $\Pi_n$, $\Phi_n$ and [-$\chi_n$-]{+$X_n$+} are growing solid harmonics of degree $n$ and order $m$ with unknown coefficients: [-$\rho^n-]{+$r_c^n+} P_n(\cos\vartheta_c)$ for $m = 0$, [-and $x\rho^{n-1}P_n'(\cos\vartheta_c)$-]{+and, for $m = 1$, $x r_c^{n-1}P_n'(\cos\vartheta_c)$+} for $\Pi_n$ and $\Phi_n$ and [-$y\rho^{n-1}P_n'(\cos\vartheta_c)$-]{+$y r_c^{n-1}P_n'(\cos\vartheta_c)$+} for [-$\chi_n$ when $m = 1$, with-]{+$X_n$. Here+} $\vartheta_c$ {+is+} the polar angle about the centre and $P_n'$ the derivative of the Legendre polynomial $P_n$. The coefficient of [-$\chi_1$-]{+$X_1$+} is the rigid rotation of the [-interior: $\nabla\chi_1\times\bm{\rho}-]{+interior, since $\nabla X_1\times\bm{r}_c+} = [-\bm{e}_y\times\bm{\rho}$, and every-]{+\bm{e}_y\times\bm{r}_c$. Every+} other term of \cref{eq:lamb_interior} has a vorticity that is a homogeneous polynomial of positive degree in [-$\bm{\rho}$-]{+$\bm{r}_c$+} and integrates to zero over the ball, so the mean rotation \cref{eq:mean_rotation} of the drop equals the coefficient of [-$\chi_1$.-]{+$X_1$.+}
+
+The unbounded slip drop shows how the representations [-combine-]{+combine,+} and {+it+} gives \cref{eq:finf}. Without the bed, translation with $U_z$ excites only $\bm{S}^{(0)}_0$ and $\bm{D}^{(0)}_0$ outside and $\Pi_1$ and $\Phi_1$ inside, and the four conditions [-\cref{eq:bc_drop}-]{+\cref{eq:bc_drop}, taken+} at $\vartheta_c = 0$ and in the $\vartheta_c$ [-direction-]{+direction,+} give four linear equations for the four coefficients. [-Solving them gives-]{+Their solution is+} the Stokeslet coefficient [-$a_0-]{+$s_0+} = \tfrac{3}{4} f_\infty U_z$ with $f_\infty$ in \cref{eq:finf}, and the {+force rule \cref{eq:loads} of \cref{sec:loads} turns it into the+} drag $-8\pi [-a_0-]{+s_0+} = -6\pi f_\infty [-U_z$ follows from the force rule \cref{eq:loads} below; the-]{+U_z$. The+} solver reproduces \cref{eq:finf} to round-off for every $\kappa$ and $\beta^*$ tested [-(\cref{sec:validation}).-]{+(\cref{sec:val_exact}).+}
+
+In the bed, the Brinkman \cref{eq:brinkman} is solved by a two-dimensional Fourier transform in $(x, y)$. [-With-]{+Let $\tau$ be+} the horizontal wavenumber[-$\tau$-] and [-$\xi-]{+$\lambda+} = (\tau^2 + [-\alpha^2)^{1/2}$, every-]{+\alpha^2)^{1/2}$ the corresponding screened wavenumber. Every+} Fourier component that decays as $z \to -\infty$ is {+then+} a combination of {+three modes. The first is+} a harmonic pressure mode, whose velocity is proportional to $\e^{\tau z}$ and pressure to $\eta^{-2}\alpha^2\e^{\tau [-z}$,-]{+z}$; the others are+} a screened poloidal mode proportional to [-$\e^{\xi-]{+$\e^{\lambda+} z}$, {+which carries vertical velocity;+} and, for $m = 1$, a screened toroidal mode proportional to [-$\e^{\xi z}$-]{+$\e^{\lambda z}$, a horizontal shearing flow+} with no vertical velocity. The reflected outer flow is written in the same way with the decaying Stokes modes $\e^{-\tau z}$ and $z\,\e^{-\tau z}$ and, for $m = 1$, a toroidal mode $\e^{-\tau z}$. For the azimuthal order [-$m$,-]{+$m$+} the inverse transforms are Hankel integrals with kernels $J_m(\tau\varrho)$ and $J_{m\pm1}(\tau\varrho)$, where $J_\nu$ is the Bessel function of the first kind {+of order $\nu$+} and $\varrho$ the distance from the $z$ axis; the explicit forms are given in \cref{app:fourier}.
+
+\subsection{Plane conditions in Fourier space and the collocation system}
+\label{sec:collocation}
+
+[-Each member of \cref{eq:families} has, in-]{+In+} the half-space $z < z_s$, {+each member of \cref{eq:families} has+} a Fourier representation of the same form as the reflected field but growing towards the multipole, with amplitudes proportional to $\tau^{j}\e^{-\tau z_s}$ for small integers $j$ (\cref{app:fourier}). [-The-]{+Because the+} plane conditions \cref{eq:bc_plane} are linear and act on each wavenumber separately,[-so-] for each $\tau$ and each member of \cref{eq:families} they reduce to a $4\times4$ linear system for the two reflected and the two Brinkman poloidal amplitudes, and to one equation for the toroidal amplitudes. The toroidal reflection coefficient is
+\begin{equation}
+t_C(\tau) = \frac{\tau - [-\eta^{-2}\xi-]{+\eta^{-2}\lambda+} - \sigma\alpha/\eta}{\tau + [-\eta^{-2}\xi-]{+\eta^{-2}\lambda+} + \sigma\alpha/\eta},
+\label{eq:toroidal}
+\end{equation}
+which shows directly how the bed acts on the shearing part of the [-flow: a-]{+flow. A+} rigid wall ($\alpha \to \infty$) gives $t_C = [--1$ and makes-]{+-1$, so that+} the reflected tangential velocity [-cancel-]{+cancels+} the incident one on the [-plane,-]{+plane;+} a clear liquid of equal viscosity ($\alpha = 0$, $\eta = 1$) gives $t_C = [-0$,-]{+0$;+} and the stress jump with $\sigma > 0$ pushes the bed towards the rigid limit. The poloidal system and its solution are given in \cref{app:fourier}. The reflected field of each member is then an exact Hankel integral, which converges absolutely because of the factor $\e^{-\tau(z + [-z_s)}$, and it-]{+z_s)}$. It+} is evaluated by composite Gauss--Legendre quadrature on panels of width $0.5$ up to $\tau_{\max} = (N + 42 + 8\sqrt{N+2})/(z_s + \varepsilon)$, [-where-]{+beyond which+} the integrand has decayed below the round-off level at every point of the drop.
+
+With the outer flow \cref{eq:singular_series} plus its reflection and the interior flow \cref{eq:lamb_interior}, the bed conditions, the Stokes {+and Brinkman+} equations[-in all three regions-] and the conditions at infinity hold [-exactly, and only-]{+exactly. Only+} the four drop conditions \cref{eq:bc_drop} remain, with three unknowns per degree outside and three inside for $m = 1$ (two and two for $m = 0$). They are imposed at points of one meridian, as in the boundary collocation of Gluckman et [-al.~\cite{gluckman1971new}: the-]{+al.~\cite{gluckman1971new}. The+} polar angles are $M$ equally spaced angles in $(0, \pi)$, and for $m = 1$ the meridian is $\phi = [-\pi/4$-]{+\pi/4$,+} so that the $\cos\phi$ and $\sin\phi$ components are both sampled. The resulting overdetermined linear system, with rows from \crefrange{eq:bc_kin_out}{eq:bc_slip} and [-the two-]{+from both+} tangential directions when $m = 1$, is solved in the least-squares sense after[-scaling-] each column {+is scaled+} to unit norm. [-Velocity-]{+The velocity+} gradients {+needed+} for the tractions are computed by complex-step differentiation, $\partial f/\partial x \approx \operatorname{Im} f(x + [-\ii h_s)/h_s$-]{+\ii\Delta_{\mathrm{cs}})/\Delta_{\mathrm{cs}}$+} with [-$h_s-]{+the step $\Delta_{\mathrm{cs}}+} = 10^{-30}$, which is exact to round-off because the step introduces no [-cancellation; it-]{+cancellation. This+} requires every special function to be evaluated for complex arguments, [-for which-]{+and+} the Bessel functions are continued as [-$J_\nu(\tau(a-]{+$J_\nu(\tau(\varrho+} + [-\ii b)) \approx J_\nu(\tau a)-]{+\ii\Delta_{\mathrm{cs}})) = J_\nu(\tau\varrho)+} + [-\ii b\tau J_\nu'(\tau a)$ with $b \le 10^{-30}$.-]{+\ii\Delta_{\mathrm{cs}}\tau J_\nu'(\tau\varrho)$, whose neglected term is of order $\Delta_{\mathrm{cs}}^2$.+} The steps are collected in [-\cref{alg:solver}.-]{+\cref{alg:solver}, where $\tau_l$ and $w_l$ denote the quadrature nodes and weights.+}
+
+\begin{algorithm}[!htbp]
+@@ -49,5 +49,5 @@ With the outer flow \cref{eq:singular_series} plus its reflection and the interi
+\label{alg:solver}
+\begin{algorithmic}[1]
+\State choose the multipole point $z_s$ ($z_s = h$ for the first solution, $z_s = (h^2 - 1)^{1/2}$ for the second), the truncation $N$ and the collocation angles \State build the wavenumber nodes [-$\tau_q$-]{+$\tau_l$+} and weights [-$w_q$-]{+$w_l$+} on $[0, \tau_{\max}]$ \For{each node [-$\tau_q$}-]{+$\tau_l$}+} \State solve the $4\times4$ poloidal system and evaluate [-$t_C(\tau_q)$-]{+$t_C(\tau_l)$+} from \cref{eq:toroidal} \EndFor \For{each member of \cref{eq:families} and each member of \cref{eq:lamb_interior}} \State evaluate velocity, complex-step gradient and pressure at the collocation points, adding the reflected field by quadrature over [-$\tau_q$-]{+$\tau_l$+} \EndFor \State assemble the rows of \cref{eq:bc_drop} for the prescribed $(\bm{U}, \bm{\Omega})$ and solve the column-scaled least-squares system \State read the force, torque and mean rotation from the coefficients with \cref{eq:loads}
+\end{algorithmic}
+\end{algorithm}
+@@ -56,17 +56,17 @@ With the outer flow \cref{eq:singular_series} plus its reflection and the interi
+\label{sec:loads}
+
+The force and torque need no surface integration. The reflected field is a regular Stokes flow in a region that contains the drop, so {+by the divergence theorem, applied to the divergence-free stress tensor and to its moment,+} the integral of its traction over the closed surface $S$ and the integral of the moment of that traction both [-vanish, by the divergence theorem applied to the divergence-free stress tensor and its moment; among-]{+vanish. Among+} the singular [-members-]{+members,+} only the Stokeslets carry [-force-]{+force,+} and only the rotlet and the antisymmetric part of the Stokeslet doublet carry torque about $\bm{x}_s$. [-For a-]{+A+} Stokeslet of strength [-$a_0$-]{+$s_0$ exerts+} the force {+$8\pi s_0$+} on the liquid[-is $8\pi a_0$-] in [-the direction of the Stokeslet,-]{+its own direction,+} and the [-torque-]{+torques+} of $\bm{R}_0$ and of the doublet $\bm{S}^{(1)}_1$ on the liquid [-follows-]{+follow+} from [-the-]{+their+} far-field [-form of each.-]{+forms.+} Moving the moment from $\bm{x}_s$ to the centre $\bm{x}_c$ gives
+\begin{equation}
+F_z = -8\pi [-a_0-]{+s_0+} \ (m = 0), \qquad F_x = -8\pi [-a_0,-]{+s_0,+} \qquad L_y = -8\pi [-c_0-]{+r_0+} + 8\pi [-a_1-]{+s_1+} + (z_s - h)F_x \ (m = 1),
+\label{eq:loads}
+\end{equation}
+and the drop rotation is the coefficient of [-$\chi_1$.-]{+$X_1$.+} These rules agree with direct quadrature of the traction to $10^{-13}$ [-(\cref{sec:validation}).-]{+(\cref{sec:val_exact}).+} They make every solve several times faster, and they remove the slowest-converging step of the method, because the traction near the gap is sharply peaked while the coefficients converge uniformly.
+
+The first solution places the multipoles at the centre, $z_s = h$. As the gap closes, the outer flow continued into the drop becomes singular at points that approach the gap, {+so+} the coefficients of \cref{eq:singular_series} decay ever more [-slowly,-]{+slowly+} and the number of terms needed for a fixed accuracy grows rapidly. The second solution removes this difficulty by moving the multipoles to the [-point where-]{+focus of+} the bipolar coordinates of the drop and the [-plane place it.-]{+plane.+} Bipolar coordinates $(\xi, \eta_b, \phi)$, with $\eta_b$ the bipolar angle, are defined by $z = c\sinh\xi/(\cosh\xi - \cos\eta_b)$ and $\varrho = c\sin\eta_b/(\cosh\xi - \cos\eta_b)$, with foci at $z = \pm [-c$; the-]{+c$. The+} plane is $\xi = [-0$,-]{+0$+} and the drop surface is $\xi = [-\xi_0$-]{+\xi_0$,+} with $\cosh\xi_0 = h$ and $c = \sinh\xi_0 = (h^2 - 1)^{1/2}$. The exact solutions of Stimson and Jeffery~\cite{stimson1926motion}, Brenner~\cite{brenner1961slow} and Goldman et al.~\cite{goldman1967slow} for a rigid sphere near a rigid wall are series in the separable harmonics $(\cosh\xi - \cos\eta_b)^{1/2}\e^{\pm(n+1/2)\xi}P_n^m(\cos\eta_b)\e^{\ii m\phi}$, which converge rapidly as the gap closes. The harmonics with the upper sign are singular only at the upper focus $(0, 0, c)$, and {+with $\varpi = \cos\eta_b$+} they satisfy
+\begin{equation}
+(\cosh\xi - [-\mu_b)^{1/2}\e^{(n+1/2)\xi}P_n^m(\mu_b)-]{+\varpi)^{1/2}\e^{(n+1/2)\xi}P_n^m(\varpi)+} = \sqrt{2}\,(-2)^m c^{m+1}\int_0^\infty [-\e^{-kc}L_{n-m}^{(2m)}(2kc)\,k^m J_m(k\varrho)\,\e^{kz}\,\dd k,-]{+\e^{-\tau c}L_{n-m}^{(2m)}(2\tau c)\,\tau^m J_m(\tau\varrho)\,\e^{\tau z}\,\dd \tau,+} \qquad z < c,
+\label{eq:laguerre}
+\end{equation}
+where[-$\mu_b = \cos\eta_b$, $k$ is the Hankel variable and-] $L_j^{(\nu)}$ is the generalised Laguerre polynomial. For $m = 0$, \cref{eq:laguerre} follows from {+the+} generating [-functions: summing-]{+functions of+} the [-right side with weights $s^n$-]{+Laguerre+} and [-using $\sum_n L_n(x)s^n = \e^{-xs/(1-s)}/(1-s)$ turns it-]{+Legendre polynomials, which turn both sides+} into[-$\sqrt{2}c/((1-s)|\bm{x} - z_*(s)\bm{e}_z|)$, a point source at $z_*(s) = c(1+s)/(1-s)$, and summing the left side with the generating function of $P_n$ gives-] the same [-function, because $\varrho^2 + (z - z_*)^2 = 2c^2\e^{-\xi}(1 - 2s\e^{\xi}\mu_b + s^2\e^{2\xi})/((1-s)^2(\cosh\xi - \mu_b))$, as direct substitution of-]{+point source on+} the [-bipolar coordinates shows-]{+axis+} (\cref{app:bipolar}). For $m = [-1$, \cref{eq:laguerre}-]{+1$ it+} has been verified numerically to $10^{-9}$ at points on both sides of the plane. Since [-$\e^{-kc}L_{n-m}^{(2m)}(2kc)k^m$-]{+$\e^{-\tau c}L_{n-m}^{(2m)}(2\tau c)\tau^m$+} is [-$\e^{-kc}$-]{+$\e^{-\tau c}$+} times a polynomial of degree $n$ in [-$k$,-]{+$\tau$,+} and $\int_0^\infty [-k^{j}J_m(k\varrho)\e^{k(z-c)}\dd k$-]{+\tau^{j}J_m(\tau\varrho)\e^{\tau(z-c)}\dd\tau$+} is an axial multipole of order $j$ at the focus, the bipolar harmonics of degree at most $N$ {+that are+} singular at the upper focus span exactly the axial multipoles of order at most $N$ at the focus. The bipolar series of the outer flow is therefore the series \cref{eq:singular_series} with $z_s = c$, [-with-]{+and+} the multipoles [-of-]{+at+} the lower focus {+are+} produced by the reflection.
+
+The second solution thus takes $z_s = (h^2 - 1)^{1/2}$, which tends to the contact point as $\varepsilon \to 0$ while staying inside the drop, and it keeps the exact Fourier-space reflection of \cref{sec:collocation}, so that it is valid for every $\alpha$, $\eta$, $\sigma$, $\kappa$ and $\beta^*$, not only for a rigid wall. Its collocation points are the union of $M$ angles equally spaced in the polar angle about the centre and $M$ angles equally spaced in the bipolar angle $\eta_b$, which cluster towards the [-gap; the-]{+gap. The+} first set is needed because the interior harmonics of high degree must also be resolved on the far side of the [-drop, and-]{+drop;+} without [-it the solution aliases at clearances-]{+it,+} below {+a clearance of+} about $0.1$ {+the coefficients become oscillatory and inaccurate away from the points+} even though the residual at the points stays small. For a rigid wall the second solution spans the same space as the bipolar solutions of Brenner~\cite{brenner1961slow} and Goldman et [-al.~\cite{goldman1967slow}, and-]{+al.~\cite{goldman1967slow}. A further check is+} an independent stream-function solution in bipolar coordinates for the normal approach of a slip sphere to a rigid wall, built on the Stimson--Jeffery stream function with the wall conditions satisfied term by [-term, is used as a further check (\cref{app:bipolar}).-]{+term (\cref{app:streamfunction}).+} The truncation is $N = 24$ for $\varepsilon \ge 0.5$, $32$ for $0.1 \le \varepsilon < 0.5$, $40$ for $0.05 \le \varepsilon < 0.1$ and $48$ below, with $M = 2N$; the convergence study that fixes these values and the agreement of the two solutions are reported in [-\cref{sec:validation}.-]{+\cref{sec:val_convergence}.+}
+
+=================== sections/appendix.tex
+diff --git a/home/user/rp_agent/papers/skewed-descent-of-a-slip-sphere-toward-a-stress-jump-porous/versions/v1/sections/appendix.tex b/home/user/rp_agent/papers/skewed-descent-of-a-slip-sphere-toward-a-stress-jump-porous/sections/appendix.tex
+index df30080..f85e974 100644
+--- a/home/user/rp_agent/papers/skewed-descent-of-a-slip-sphere-toward-a-stress-jump-porous/versions/v1/sections/appendix.tex
++++ b/home/user/rp_agent/papers/skewed-descent-of-a-slip-sphere-toward-a-stress-jump-porous/sections/appendix.tex
+@@ -1,6 +1,11 @@
+\section{Fourier-space[-representation and the-] reflection [-by the stress-jump bed}-]{+and bipolar harmonics}+}
+\label{app:fourier}
+
+This appendix gives the [-representation-]{+mathematics+} of the [-reflected, incident and Brinkman fields used in \cref{sec:representation,sec:collocation},-]{+two representations of \cref{sec:analysis}. It contains+} the [-amplitudes-]{+Fourier-space form+} of the [-multipole families \cref{eq:families},-]{+reflected, singular+} and {+Brinkman fields with+} the linear system that the bed conditions \cref{eq:bc_plane} impose at each [-wavenumber.-]{+wavenumber, the Laguerre--Hankel identity \cref{eq:laguerre} that links the bipolar harmonics to the multipoles at the focus, and the stream-function solution used as an independent check. The notation is that of the main text.+}
+
+{+\subsection{Transforms, decaying modes and the reflection system}+}
+{+\label{app:transforms}+}
+
+Every field of azimuthal order $m$ that is a Stokes or Brinkman flow in a half-space is written through a vertical-velocity amplitude $W(z;\tau)$, a pressure amplitude $\hat{p}(z;\tau)$ and, for $m = 1$, a toroidal amplitude $C(z;\tau)$, all functions of the wavenumber $\tau$. For $m = 0$,
+\begin{equation}
+u_\varrho = -\frac{1}{2\pi}\int_0^\infty \tau A J_1(\tau\varrho)\,\dd\tau, \qquad u_z = \frac{1}{2\pi}\int_0^\infty \tau W J_0(\tau\varrho)\,\dd\tau, \qquad p = \frac{1}{2\pi}\int_0^\infty \tau\hat{p}\, J_0(\tau\varrho)\,\dd\tau,
+@@ -15,5 +20,5 @@ u_z &= -\frac{1}{2\pi}\int_0^\infty \tau W J_1(\tau\varrho)\cos\phi\,\dd\tau, \q
+\label{eq:app_m1}
+\end{equation}
+In both modes the choice $A = W'/\tau$ makes the velocity divergence-free, because $\varrho^{-1}\partial_\varrho(\varrho J_1(\tau\varrho)) = \tau J_0(\tau\varrho)$ and the corresponding identities for $J_0$ and $J_2$ reduce the divergence to $\tau(W' - \tau A)$ times a Bessel function. Substituting \cref{eq:app_m0,eq:app_m1} into the Stokes equations gives $W'' - \tau^2 W = \hat{p}'$ and $\hat{p}'' - \tau^2\hat{p} = 0$ for the poloidal part and $C'' - \tau^2 C = 0$ for the toroidal [-part, and-]{+part. Substituting them+} into the Brinkman \cref{eq:brinkman} gives $W'' - [-\xi^2-]{+\lambda^2+} W = \eta^2\hat{q}'$ with $\hat{q}'' - \tau^2\hat{q} = 0$ and $C'' - [-\xi^2-]{+\lambda^2+} C = 0$, where $\hat{q}$ is the amplitude of the pore pressure and [-$\xi-]{+$\lambda+} = (\tau^2 + \alpha^2)^{1/2}$.
+
+The solutions that decay away from the plane are, in the clear liquid,
+@@ -24,101 +29,116 @@ W_r = \left(\tfrac{1}{2}P_r z + B_r\right)\e^{-\tau z}, \qquad \hat{p}_r = P_r\e
+for the reflected field, and, in the bed,
+\begin{equation}
+W_v = -\tau Q\,\e^{\tau z} + [-E\,\e^{\xi-]{+E\,\e^{\lambda+} z}, \qquad \hat{q} = \eta^{-2}\alpha^2 Q\,\e^{\tau z}, \qquad C_v = [-D\,\e^{\xi-]{+C_b\,\e^{\lambda+} z},[-\label{eq:app_brinkman}-]
+\end{equation}
+with the amplitudes $P_r$, $B_r$, $C_r$, $Q$, $E$ and [-$D$.-]{+$C_b$.+} A member of \cref{eq:families} placed at $z_s$ has, for $z < z_s$, the [-incident-]{+singular+} form
+\begin{equation}
+[-W_i-]{+W_s+} = [-\left[\tfrac{1}{2}P_i(z-]{+\left[\tfrac{1}{2}P_s(z+} - z_s) + [-B_i\right]\e^{\tau(z-]{+B_s\right]\e^{\tau(z+} - z_s)}, \qquad [-\hat{p}_i-]{+\hat{p}_s+} = [-P_i\,\e^{\tau(z-]{+P_s\,\e^{\tau(z+} - z_s)}, \qquad [-C_i\,\e^{\tau(z-]{+C_s\,\e^{\tau(z+} - z_s)},
+\label{eq:app_incident}
+\end{equation}
+whose amplitudes follow from the Hankel representation of the [-Stokeslet,-]{+point source,+} $\int_0^\infty J_0(\tau\varrho)\e^{-\tau|z - z_s|}\dd\tau = 1/r$, and its derivatives:
+\begin{equation}
+\begin{aligned}
+\bm{S}^{(0)}_k&:\ [-P_i-]{+P_s+} = -\frac{4\pi\tau^k}{k!},\ [-B_i-]{+B_s+} = \frac{2\pi(1-k)\tau^{k-1}}{k!}, & \bm{D}^{(0)}_k&:\ [-B_i-]{+B_s+} = \frac{2\pi\tau^{k+1}}{k!},\\
+\bm{S}^{(1)}_k&:\ [-P_i-]{+P_s+} = -\frac{4\pi\tau^k}{k!},\ [-B_i-]{+B_s+} = -\frac{2\pi k\tau^{k-1}}{k!},\ [-C_i-]{+C_s+} = -\frac{4\pi\tau^{k-1}}{k!}, & \bm{D}^{(1)}_k&:\ [-B_i-]{+B_s+} = \frac{2\pi\tau^{k+1}}{k!},\\
+\bm{R}_k&:\ [-B_i-]{+B_s+} = \frac{2\pi\tau^{k}}{k!},\ [-C_i-]{+C_s+} = \frac{2\pi\tau^{k}}{k!},
+\end{aligned}
+[-\label{eq:app_amplitudes}-]
+\end{equation}
+with all amplitudes not listed equal to zero. The term $-k\nabla H_{k-1}/k!$ that the identity $\partial_z^k(z f) = z\partial_z^k f + k\partial_z^{k-1}f$ adds to $\bm{S}^{(0)}_k$ is responsible for the factor $1 - k$ in its [-$B_i$.-]{+$B_s$.+}
+
+[-The-]{+After the transform, the+} conditions \cref{eq:bc_plane} at $z = 0$ [-become, after the transform,-]{+become+} continuity of $W'$ (tangential velocity) and of $W$ (normal velocity), continuity of the normal [-stress-]{+stress,+} and the stress jump. With $W = [-W_i-]{+W_s+} + W_r$ and $\hat{p} = [-\hat{p}_i-]{+\hat{p}_s+} + \hat{p}_r$ in the liquid, and [-$S_j-]{+the dimensionless stress-jump friction $\Gamma+} = \sigma\alpha/\eta$,
+\begin{subequations}
+\label{eq:app_system}
+\begin{align}
+W' - W_v' &= 0, [-\label{eq:app_s1}\\-]{+\\+}
+W - W_v &= 0, [-\label{eq:app_s2}\\-]{+\\+}
+-\hat{p} + 2W' + \hat{q} - 2\eta^{-2}W_v' &= 0, [-\label{eq:app_s3}\\-]{+\\+}
+W'' + \tau^2 W - \eta^{-2}\left(W_v'' + \tau^2 W_v\right) - [-S_j-]{+\Gamma+} W' &= 0,[-\label{eq:app_s4}-]
+\end{align}
+\end{subequations}
+all evaluated at $z = 0$. Inserting \crefrange{eq:app_reflected}{eq:app_incident} {+into \cref{eq:app_system}+} gives a $4\times4$ linear system for $(P_r, B_r, Q, E)$ whose right-hand side is linear in [-$(P_i, B_i)$,-]{+$(P_s, B_s)$,+} so that $P_r = [-r_{PP}P_i-]{+r_{PP}P_s+} + [-r_{PB}B_i$-]{+r_{PB}B_s$+} and $B_r = [-r_{BP}P_i-]{+r_{BP}P_s+} + [-r_{BB}B_i$-]{+r_{BB}B_s$+} with four reflection coefficients [-depending-]{+that depend+} on $\tau$, $\alpha$, $\eta$ and $\sigma$ only. In matrix form,
+\begin{equation}
+\begin{pmatrix}
+\tfrac{1}{2} & -\tau & \tau^2 & [--\xi\\-]{+-\lambda\\+}
+0 & 1 & \tau & -1\\
+0 & -2\tau & \eta^{-2}(\alpha^2 + 2\tau^2) & [--2\eta^{-2}\xi\\-]{+-2\eta^{-2}\lambda\\+}
+-\tau - [-\tfrac{1}{2}S_j-]{+\tfrac{1}{2}\Gamma+} & 2\tau^2 + [-S_j\tau-]{+\Gamma\tau+} & 2\eta^{-2}\tau^3 & [--\eta^{-2}(\xi^2-]{+-\eta^{-2}(\lambda^2+} + \tau^2)
+\end{pmatrix}
+\begin{pmatrix} P_r\\ B_r\\ Q\\ E\end{pmatrix}
+= -\begin{pmatrix} [-W_i'\\ W_i\\ -\hat{p}_i-]{+W_s'\\ W_s\\ -\hat{p}_s+} + [-2W_i'\\ W_i''-]{+2W_s'\\ W_s''+} + \tau^2 [-W_i-]{+W_s+} - [-S_j W_i'\end{pmatrix}_{z=0},-]
+[-\label{eq:app_matrix}-]{+\Gamma W_s'\end{pmatrix}_{z=0},+}
+\end{equation}
+where the [-incident-]{+singular+} values at $z = 0$ are, from \cref{eq:app_incident}, [-$W_i-]{+$W_s+} = [-(B_i-]{+(B_s+} - [-\tfrac{1}{2}P_i-]{+\tfrac{1}{2}P_s+} z_s)\e^{-\tau z_s}$, [-$W_i'-]{+$W_s'+} = [-[\tfrac{1}{2}P_i-]{+[\tfrac{1}{2}P_s+} + [-\tau(B_i-]{+\tau(B_s+} - [-\tfrac{1}{2}P_i-]{+\tfrac{1}{2}P_s+} z_s)]\e^{-\tau z_s}$, [-$W_i''-]{+$W_s''+} = [\tau [-P_i-]{+P_s+} + [-\tau^2(B_i-]{+\tau^2(B_s+} - [-\tfrac{1}{2}P_i-]{+\tfrac{1}{2}P_s+} z_s)]\e^{-\tau z_s}$ and [-$\hat{p}_i-]{+$\hat{p}_s+} = [-P_i\e^{-\tau-]{+P_s\e^{-\tau+} z_s}$. The toroidal amplitudes satisfy continuity of $C$ and the transformed stress jump $C' - \eta^{-2}C_v' = [-S_j-]{+\Gamma+} C$, which give $C_r = t_C [-C_i\e^{-\tau-]{+C_s\e^{-\tau+} z_s}$ with $t_C$ in \cref{eq:toroidal}. For an impermeable rigid wall the system is replaced by $W = W' = 0$ and $C = 0$ at $z = 0$, which gives $B_r = [--W_i(0)$,-]{+-W_s(0)$,+} $P_r = 2(\tau B_r - [-W_i'(0))$-]{+W_s'(0))$+} and $t_C = [--1$,-]{+-1$+} and reproduces the image system of a Stokeslet near a wall found by [-Blake~\cite{blake1971note}; with-]{+Blake~\cite{blake1971note}. With+} these coefficients the solver reproduces the exact normal resistance of Brenner~\cite{brenner1961slow} to $\valBrennerAgree{}$ at the separations of \cref{tab:rigid}.[-\section{Symmetry of the resistance matrix}-]
+[-\label{app:reciprocity}-]
+
+[-The relation $f_{tr} = \tfrac{4}{3}g_{rt}$ used in \cref{sec:modes,sec:validation} is the Lorentz reciprocal theorem~\cite{happel1983low} for the three-region problem. Let $(\bm{u}^{(1)}, \bm{u}_i^{(1)}, \bm{v}^{(1)})$ and $(\bm{u}^{(2)}, \bm{u}_i^{(2)}, \bm{v}^{(2)})$ be the solutions for two prescribed motions $(\bm{U}^{(1)}, \bm{\Omega}^{(1)})$ and $(\bm{U}^{(2)}, \bm{\Omega}^{(2)})$ with the same parameters, and $\mathsf{T}^{(j)}$, $\mathsf{T}_i^{(j)}$ and $\tilde{\mathsf{T}}^{(j)} = -q^{(j)}\mathsf{I} + \eta^{-2}[\nabla\bm{v}^{(j)} + (\nabla\bm{v}^{(j)})^{\mathsf{T}}]$ their stresses, for $j = 1, 2$. In the liquid and in the drop the stress is divergence-free, so-]
+[-\begin{equation}-]
+[-\nabla\cdot\left(\bm{u}^{(1)}\cdot\mathsf{T}^{(2)} - \bm{u}^{(2)}\cdot\mathsf{T}^{(1)}\right) = 0,-]
+[-\label{eq:app_lorentz}-]
+[-\end{equation}-]
+[-because the terms $\nabla\bm{u}^{(1)}:\mathsf{T}^{(2)}$ and $\nabla\bm{u}^{(2)}:\mathsf{T}^{(1)}$ are equal for incompressible Newtonian fluids of the same viscosity, and the same identity holds in the drop. In the bed $\nabla\cdot\tilde{\mathsf{T}}^{(j)} = \eta^{-2}\alpha^2\bm{v}^{(j)}$, so $\nabla\cdot(\bm{v}^{(1)}\cdot\tilde{\mathsf{T}}^{(2)} - \bm{v}^{(2)}\cdot\tilde{\mathsf{T}}^{(1)}) = \eta^{-2}\alpha^2(\bm{v}^{(1)}\cdot\bm{v}^{(2)} - \bm{v}^{(2)}\cdot\bm{v}^{(1)}) = 0$: the Darcy drag is a symmetric bilinear form and does not break the identity. Integrating \cref{eq:app_lorentz} over the liquid, the drop and the bed, and using the decay of all fields at infinity, leaves the integrals over the plane and over $S$.-]
+
+[-On the plane, velocity and normal traction are continuous, and the tangential tractions differ by $S_j\bm{u}_t$, so the plane contributes $\int_{z=0} S_j(\bm{u}_t^{(1)}\cdot\bm{u}_t^{(2)} - \bm{u}_t^{(2)}\cdot\bm{u}_t^{(1)})\,\dd A = 0$, where $\dd A$ is the area element. On $S$, the slip condition \cref{eq:bc_slip} gives $\bm{u}^{(j)} = \bm{u}_i^{(j)} + \beta^{*-1}\mathsf{P}\cdot\mathsf{T}^{(j)}\cdot\bm{n}$, and \cref{eq:bc_stress} makes $(\mathsf{T}^{(j)} - \mathsf{T}_i^{(j)})\cdot\bm{n}$ normal to $S$. Since $\bm{u}_i^{(j)}\cdot\bm{n} = \bm{U}^{(j)}\cdot\bm{n}$,-]
+[-\begin{equation}-]
+[-\int_S\left(\bm{u}^{(1)}\cdot\mathsf{T}^{(2)} - \bm{u}_i^{(1)}\cdot\mathsf{T}_i^{(2)}\right)\cdot\bm{n}\,\dd S = \bm{U}^{(1)}\cdot\int_S\left(\mathsf{T}^{(2)} - \mathsf{T}_i^{(2)}\right)\cdot\bm{n}\,\dd S + \frac{1}{\beta^*}\int_S\left(\mathsf{P}\cdot\mathsf{T}^{(1)}\cdot\bm{n}\right)\cdot\left(\mathsf{P}\cdot\mathsf{T}^{(2)}\cdot\bm{n}\right)\dd S.-]
+[-\label{eq:app_surface}-]
+[-\end{equation}-]
+[-The interior traction has zero resultant, because the interior liquid is free of body forces, so the first integral on the right is the force $\bm{F}^{(2)}$ on the drop; the last term is symmetric in the two flows. For a solid sphere the interior velocity is $\bm{U}^{(j)} + \bm{\Omega}^{(j)}\times(\bm{x} - \bm{x}_c)$ and the same steps give $\bm{U}^{(1)}\cdot\bm{F}^{(2)} + \bm{\Omega}^{(1)}\cdot\bm{L}^{(2)}$. Subtracting the expression with the indices exchanged and using the vanishing volume integral gives-]
+[-\begin{equation}-]
+[-\bm{U}^{(1)}\cdot\bm{F}^{(2)} + \bm{\Omega}^{(1)}\cdot\bm{L}^{(2)} = \bm{U}^{(2)}\cdot\bm{F}^{(1)} + \bm{\Omega}^{(2)}\cdot\bm{L}^{(1)}.-]
+[-\label{eq:app_reciprocal}-]
+[-\end{equation}-]
+[-With $\bm{U}^{(1)} = \bm{e}_x$, $\bm{\Omega}^{(1)} = \bm{0}$ and $\bm{U}^{(2)} = \bm{0}$, $\bm{\Omega}^{(2)} = \bm{e}_y$, \cref{eq:app_reciprocal,eq:resistance} give $-6\pi f_{tr} = -8\pi g_{rt}$, that is $f_{tr} = \tfrac{4}{3}g_{rt}$. Choosing the two flows equal in the same steps gives the dissipation identity $\bm{U}\cdot\bm{F} + \bm{\Omega}\cdot\bm{L} = -(\text{viscous, Darcy, slip and stress-jump dissipation})$, which is negative for $\sigma \ge 0$, so the resistance matrix is then positive definite.-]
+
+[-\section{Bipolar harmonics, the-]{+\subsection{The+} Laguerre--Hankel [-identity and the stream-function check}-]{+identity}+}
+\label{app:bipolar}
+
+In the bipolar coordinates of \cref{sec:loads}, the distances $R_\pm$ of a point from the foci $(0, 0, \pm c)$ satisfy $R_-/R_+ = \e^{\xi}$, and $\varrho^2 + z^2 = c^2(\cosh\xi + [-\mu_b)/(\cosh\xi-]{+\varpi)/(\cosh\xi+} - [-\mu_b)$,-]{+\varpi)$,+} with [-$\mu_b-]{+$\varpi+} = \cos\eta_b$. For a point $z_* = [-c(1+s)/(1-s)$-]{+c(1+\zeta)/(1-\zeta)$+} on the axis, with $0 \le [-s-]{+\zeta+} < 1$,
+\begin{equation}
+\begin{aligned}
+\varrho^2 + (z - z_*)^2 &= \varrho^2 + z^2 - 2z z_* + z_*^2\\
+&= [-\frac{c^2\left[(1-s)^2(\cosh\xi-]{+\frac{c^2\left[(1-\zeta)^2(\cosh\xi+} + [-\mu_b)-]{+\varpi)+} - [-2(1-s^2)\sinh\xi-]{+2(1-\zeta^2)\sinh\xi+} + [-(1+s)^2(\cosh\xi-]{+(1+\zeta)^2(\cosh\xi+} - [-\mu_b)\right]}{(1-s)^2(\cosh\xi-]{+\varpi)\right]}{(1-\zeta)^2(\cosh\xi+} - [-\mu_b)},-]{+\varpi)},+}
+\end{aligned}
+[-\label{eq:app_dist1}-]
+\end{equation}
+and the bracket equals [-$2(1+s^2)\cosh\xi-]{+$2(1+\zeta^2)\cosh\xi+} - [-4s\mu_b-]{+4\zeta\varpi+} - [-2(1-s^2)\sinh\xi-]{+2(1-\zeta^2)\sinh\xi+} = 2\e^{-\xi}(1 - [-2s\e^{\xi}\mu_b-]{+2\zeta\e^{\xi}\varpi+} + [-s^2\e^{2\xi})$, after writing-]{+\zeta^2\e^{2\xi})$ once+} $\cosh\xi$ and $\sinh\xi$ {+are written+} in exponentials. Hence
+\begin{equation}
+[-\frac{\sqrt{2}\,c}{(1-s)\left[\varrho^2-]{+\frac{\sqrt{2}\,c}{(1-\zeta)\left[\varrho^2+} + (z - z_*)^2\right]^{1/2}} = \frac{(\cosh\xi - [-\mu_b)^{1/2}\e^{\xi/2}}{\left(1-]{+\varpi)^{1/2}\e^{\xi/2}}{\left(1+} - [-2s\e^{\xi}\mu_b-]{+2\zeta\e^{\xi}\varpi+} + [-s^2\e^{2\xi}\right)^{1/2}}-]{+\zeta^2\e^{2\xi}\right)^{1/2}}+} = \sum_{n=0}^\infty [-s^n(\cosh\xi-]{+\zeta^n(\cosh\xi+} - [-\mu_b)^{1/2}\e^{(n+1/2)\xi}P_n(\mu_b),-]{+\varpi)^{1/2}\e^{(n+1/2)\xi}P_n(\varpi),+}
+\label{eq:app_genfun}
+\end{equation}
+where the last step is the generating function of the Legendre polynomials, valid for [-$s\e^{\xi}-]{+$\zeta\e^{\xi}+} < 1$. On the other hand, for $z < z_*$ the Hankel representation of the point source and the generating function of the Laguerre polynomials, $\sum_{n=0}^\infty [-L_n(x)s^n-]{+L_n(x)\zeta^n+} = [-\e^{-xs/(1-s)}/(1-s)$,-]{+\e^{-x\zeta/(1-\zeta)}/(1-\zeta)$,+} give
+\begin{equation}
+[-\frac{\sqrt{2}\,c}{(1-s)\left[\varrho^2-]{+\frac{\sqrt{2}\,c}{(1-\zeta)\left[\varrho^2+} + (z - z_*)^2\right]^{1/2}} = [-\frac{\sqrt{2}\,c}{1-s}\int_0^\infty \e^{-k z_*}J_0(k\varrho)\e^{kz}\,\dd k-]{+\frac{\sqrt{2}\,c}{1-\zeta}\int_0^\infty \e^{-\tau z_*}J_0(\tau\varrho)\e^{\tau z}\,\dd \tau+} = \sum_{n=0}^\infty [-s^n\,\sqrt{2}\,c\int_0^\infty \e^{-kc}L_n(2kc)J_0(k\varrho)\e^{kz}\,\dd k,-]{+\zeta^n\,\sqrt{2}\,c\int_0^\infty \e^{-\tau c}L_n(2\tau c)J_0(\tau\varrho)\e^{\tau z}\,\dd \tau,+}
+\label{eq:app_laguerre}
+\end{equation}
+because [-$\e^{-kc}\e^{-2kcs/(1-s)}-]{+$\e^{-\tau c}\e^{-2\tau c\zeta/(1-\zeta)}+} = [-\e^{-kz_*}$.-]{+\e^{-\tau z_*}$.+} Equating the coefficients of [-$s^n$-]{+$\zeta^n$+} in \cref{eq:app_genfun,eq:app_laguerre} gives \cref{eq:laguerre} for $m = 0$; both sides are harmonic in $z < c$, so the identity holds wherever the integral converges. The identity for $m = 1$, with the factor $-2\sqrt{2}c^2$ and the polynomial [-$L_{n-1}^{(2)}(2kc)k$,-]{+$L_{n-1}^{(2)}(2\tau c)\tau$,+} was checked numerically at points with $z$ of both signs to a relative accuracy of $10^{-9}$ by Gauss--Legendre quadrature of the integral (the test is part of the reproducibility suite).
+
+{+\subsection{Stream-function solution for a slip sphere at a rigid wall}+}
+{+\label{app:streamfunction}+}
+
+The independent check of [-\cref{sec:loads}-]{+\cref{sec:val_exact,sec:val_faltas}+} solves the normal approach of a slip sphere to an impermeable rigid wall with the Stokes stream function $\psi$, defined by $u_\varrho = -\varrho^{-1}\partial_z\psi$ and $u_z = \varrho^{-1}\partial_\varrho\psi$. Following Stimson and Jeffery~\cite{stimson1926motion},
+\begin{equation}
+\psi = (\cosh\xi - [-\mu_b)^{-3/2}\sum_{n=1}^{N} \mathcal{U}_n(\xi)\,\mathcal{C}_{n+1}(\mu_b),-]{+\varpi)^{-3/2}\sum_{n=1}^{N} \mathcal{U}_n(\xi)\,\mathcal{C}_{n+1}(\varpi),+} \qquad [-\mathcal{C}_{n+1}(\mu_b)-]{+\mathcal{C}_{n+1}(\varpi)+} = [-\frac{P_{n-1}(\mu_b)-]{+\frac{P_{n-1}(\varpi)+} - [-P_{n+1}(\mu_b)}{2n+1},-]
+[-\label{eq:app_sj}-]{+P_{n+1}(\varpi)}{2n+1},+}
+\end{equation}
+where $\mathcal{C}_{n+1}$ is the Gegenbauer function of order $n+1$ and degree $-1/2$. The conditions $\psi = \partial_\xi\psi = 0$ on the wall $\xi = 0$ are satisfied term by term by
+\begin{equation}
+\mathcal{U}_n(\xi) = [-A_n\left[\cosh\!\left(n-]{+\mathcal{A}_n\left[\cosh\!\left(n+} - \tfrac{1}{2}\right)\!\xi - \cosh\!\left(n + \tfrac{3}{2}\right)\!\xi\right] + [-B_n\left[\left(n-]{+\mathcal{B}_n\left[\left(n+} + \tfrac{3}{2}\right)\sinh\!\left(n - \tfrac{1}{2}\right)\!\xi - \left(n - \tfrac{1}{2}\right)\sinh\!\left(n + \tfrac{3}{2}\right)\!\xi\right],
+\label{eq:app_un}
+\end{equation}
+and the kinematic and slip conditions on $\xi = \xi_0$ are imposed at Gauss--Legendre points in $\eta_b$ in the least-squares [-sense, with the-]{+sense. The+} velocity gradients {+are+} obtained by complex-step differentiation in $\xi$ and $\eta_b$ and the chain rule of the conformal map $z - \ii\varrho = c\coth[(\xi + \ii\eta_b)/2]$. The[-force follows from the-] Stimson--Jeffery {+force+} formula [-$F_z = (2\sqrt{2}\pi/c)\sum_n(a_n + b_n + c_n + d_n)$ for-]{+gives $F_z$ as $2\sqrt{2}\pi/c$ times the sum over $n$ of+} the coefficients of [-$\cosh(n-\frac12)\xi$, $\sinh(n-\frac12)\xi$, $\cosh(n+\frac32)\xi$ and $\sinh(n+\frac32)\xi$, which-]{+the four hyperbolic functions in $\mathcal{U}_n$;+} for \cref{eq:app_un} [-equals $(4\sqrt{2}\pi/c)\sum_n B_n$.-]{+the $\mathcal{A}_n$ terms cancel and the sum is $(4\sqrt{2}\pi/c)\sum_n\mathcal{B}_n$.+} In the no-slip limit this reproduces Brenner's series~\cite{brenner1961slow} to $10^{-10}$. The least-squares system becomes ill-conditioned beyond about fifty terms, so with slip this check is used for $\delta \le 0.9$, where it is accurate to four significant figures or better.
+
+{+\section{Reciprocity, the power balance and the slip estimate}+}
+{+\label{app:reciprocity}+}
+
+{+This appendix proves the three integral relations used in the main text: the symmetry $f_{tr} = \tfrac{4}{3}g_{rt}$ of the resistance matrix (\cref{sec:modes,sec:val_exact}), the power balance behind the dissipation budget, and the first-order slip estimate (\cref{sec:creative}). All three follow from the Lorentz reciprocal theorem~\cite{happel1983low} extended to the three-region problem.+}
+
+{+\subsection{The reciprocal identity}+}
+{+\label{app:lorentz}+}
+
+{+Let $(\bm{u}^{(1)}, \bm{u}_i^{(1)}, \bm{v}^{(1)})$ and $(\bm{u}^{(2)}, \bm{u}_i^{(2)}, \bm{v}^{(2)})$ be the solutions for two prescribed motions $(\bm{U}^{(1)}, \bm{\Omega}^{(1)})$ and $(\bm{U}^{(2)}, \bm{\Omega}^{(2)})$ with the same parameters, and $\mathsf{T}^{(j)}$, $\mathsf{T}_i^{(j)}$ and $\tilde{\mathsf{T}}^{(j)} = -q^{(j)}\mathsf{I} + \eta^{-2}[\nabla\bm{v}^{(j)} + (\nabla\bm{v}^{(j)})^{\mathsf{T}}]$ their stresses, for $j = 1, 2$. In the liquid and in the drop the stress is divergence-free, so+}
+{+\begin{equation}+}
+{+\nabla\cdot\left(\bm{u}^{(1)}\cdot\mathsf{T}^{(2)} - \bm{u}^{(2)}\cdot\mathsf{T}^{(1)}\right) = 0,+}
+{+\label{eq:app_lorentz}+}
+{+\end{equation}+}
+{+because the terms $\nabla\bm{u}^{(1)}:\mathsf{T}^{(2)}$ and $\nabla\bm{u}^{(2)}:\mathsf{T}^{(1)}$ are equal for incompressible Newtonian fluids of the same viscosity; the same identity holds in the drop. In the bed $\nabla\cdot\tilde{\mathsf{T}}^{(j)} = \eta^{-2}\alpha^2\bm{v}^{(j)}$, so $\nabla\cdot(\bm{v}^{(1)}\cdot\tilde{\mathsf{T}}^{(2)} - \bm{v}^{(2)}\cdot\tilde{\mathsf{T}}^{(1)}) = \eta^{-2}\alpha^2(\bm{v}^{(1)}\cdot\bm{v}^{(2)} - \bm{v}^{(2)}\cdot\bm{v}^{(1)}) = 0$: the Darcy drag is a symmetric bilinear form and does not break the identity. Integrating \cref{eq:app_lorentz} over the liquid, the drop and the bed, and using the decay of all fields at infinity, leaves only the integrals over the plane and over $S$.+}
+
+{+On the plane, velocity and normal traction are continuous and the tangential tractions differ by $\Gamma\bm{u}_t$, with $\Gamma = \sigma\alpha/\eta$, so the plane contributes $\int_{z=0} \Gamma(\bm{u}_t^{(1)}\cdot\bm{u}_t^{(2)} - \bm{u}_t^{(2)}\cdot\bm{u}_t^{(1)})\,\dd A = 0$, where $\dd A$ is the area element. On $S$, the slip condition \cref{eq:bc_slip} gives $\bm{u}^{(j)} = \bm{u}_i^{(j)} + \beta^{*-1}\mathsf{P}\cdot\mathsf{T}^{(j)}\cdot\bm{n}$ in the tangent plane, and \cref{eq:bc_stress} makes $(\mathsf{T}^{(j)} - \mathsf{T}_i^{(j)})\cdot\bm{n}$ normal to $S$. Since $\bm{u}_i^{(j)}\cdot\bm{n} = \bm{U}^{(j)}\cdot\bm{n}$,+}
+{+\begin{equation}+}
+{+\int_S\left(\bm{u}^{(1)}\cdot\mathsf{T}^{(2)} - \bm{u}_i^{(1)}\cdot\mathsf{T}_i^{(2)}\right)\cdot\bm{n}\,\dd S = \bm{U}^{(1)}\cdot\int_S\left(\mathsf{T}^{(2)} - \mathsf{T}_i^{(2)}\right)\cdot\bm{n}\,\dd S + \frac{1}{\beta^*}\int_S\left(\mathsf{P}\cdot\mathsf{T}^{(1)}\cdot\bm{n}\right)\cdot\left(\mathsf{P}\cdot\mathsf{T}^{(2)}\cdot\bm{n}\right)\dd S.+}
+{+\label{eq:app_surface}+}
+{+\end{equation}+}
+{+The interior traction has zero resultant, because the interior liquid is free of body forces, so the first integral on the right is the force $\bm{F}^{(2)}$ on the drop, and the last term is symmetric in the two flows. For a solid sphere the interior velocity is $\bm{U}^{(j)} + \bm{\Omega}^{(j)}\times(\bm{x} - \bm{x}_c)$ and the same steps give $\bm{U}^{(1)}\cdot\bm{F}^{(2)} + \bm{\Omega}^{(1)}\cdot\bm{L}^{(2)}$. Subtracting the expression with the indices exchanged and using the vanishing volume integral gives+}
+{+\begin{equation}+}
+{+\bm{U}^{(1)}\cdot\bm{F}^{(2)} + \bm{\Omega}^{(1)}\cdot\bm{L}^{(2)} = \bm{U}^{(2)}\cdot\bm{F}^{(1)} + \bm{\Omega}^{(2)}\cdot\bm{L}^{(1)}.+}
+{+\label{eq:app_reciprocal}+}
+{+\end{equation}+}
+{+With $\bm{U}^{(1)} = \bm{e}_x$, $\bm{\Omega}^{(1)} = \bm{0}$ and $\bm{U}^{(2)} = \bm{0}$, $\bm{\Omega}^{(2)} = \bm{e}_y$, \cref{eq:app_reciprocal,eq:resistance} give $-6\pi f_{tr} = -8\pi g_{rt}$, that is $f_{tr} = \tfrac{4}{3}g_{rt}$.+}
+
+{+\subsection{Power balance and the first-order slip estimate}+}
+{+\label{app:power}+}
+
+{+Taking the two flows equal turns the same steps into a power balance. In the outer liquid $\nabla\cdot(\bm{u}\cdot\mathsf{T}) = \nabla\bm{u}:\mathsf{T}$, whose volume integral is the viscous dissipation $D_{\mathrm{ext}} = 2\int \mathsf{E}:\mathsf{E}\,\dd V$, with $\mathsf{E}$ the rate-of-strain tensor and $\dd V$ the volume element; the outward normal of the liquid is $-\bm{n}$ on $S$ and $-\bm{e}_z$ on the plane, so $-\int_S\bm{u}\cdot\mathsf{T}\cdot\bm{n}\,\dd S = D_{\mathrm{ext}} + \int_{z=0}\bm{u}\cdot\mathsf{T}\cdot\bm{e}_z\,\dd A$. In the drop, $\int_S \bm{u}_i\cdot\mathsf{T}_i\cdot\bm{n}\,\dd S = D_{\mathrm{int}} = 2\kappa\int\mathsf{E}_i:\mathsf{E}_i\,\dd V$. With the two flows equal, \cref{eq:app_surface} gives $\int_S\bm{u}\cdot\mathsf{T}\cdot\bm{n}\,\dd S = D_{\mathrm{int}} + \bm{U}\cdot\bm{F} + D_{\mathrm{slip}}$, with $D_{\mathrm{slip}} = \beta^{*-1}\int_S|\mathsf{P}\cdot\mathsf{T}\cdot\bm{n}|^2\,\dd S$. On the plane, the bed conditions give $\bm{u}\cdot\mathsf{T}\cdot\bm{e}_z = \bm{v}\cdot\tilde{\mathsf{T}}\cdot\bm{e}_z + \Gamma|\bm{u}_t|^2$, and the divergence theorem in the bed, with $\nabla\cdot\tilde{\mathsf{T}} = \eta^{-2}\alpha^2\bm{v}$, turns the plane integral of $\bm{v}\cdot\tilde{\mathsf{T}}\cdot\bm{e}_z$ into the Brinkman dissipation $2\eta^{-2}\int\tilde{\mathsf{E}}:\tilde{\mathsf{E}}\,\dd V + \eta^{-2}\alpha^2\int|\bm{v}|^2\,\dd V$, with $\tilde{\mathsf{E}}$ the rate of strain of the seepage flow. Combining the three regions gives+}
+{+\begin{equation}+}
+{+-\left(\bm{U}\cdot\bm{F} + \bm{\Omega}\cdot\bm{L}\right) = D_{\mathrm{ext}} + D_{\mathrm{int}} + D_{\mathrm{slip}} + D_{\mathrm{bed}}, \qquad D_{\mathrm{bed}} = \int_{z=0}\bm{u}\cdot\mathsf{T}\cdot\bm{e}_z\,\dd A,+}
+{+\label{eq:app_power}+}
+{+\end{equation}+}
+{+where $\bm{\Omega}\cdot\bm{L}$ vanishes for a torque-free particle and $D_{\mathrm{bed}}$, the power transmitted into the bed, is the Brinkman dissipation plus the stress-jump work $\Gamma\int_{z=0}|\bm{u}_t|^2\,\dd A$. For unit velocity the left side is the drag power $6\pi f$ of \cref{sec:creative}. Every term on the right is non-negative for $\sigma \ge 0$, so the resistance matrix is then positive definite; for $\sigma < 0$ the stress-jump work is negative, and positivity of $D_{\mathrm{bed}}$ is checked in the computations.+}
+
+{+The same identity with two different slip coefficients gives the slip estimate. Let flow (1) have slip $\beta^*$ and flow (2) no slip ($\beta^* \to \infty$), both translating with the same unit velocity $\bm{e}$ and no rotation. In \cref{eq:app_surface} the slip term of each flow carries its own coefficient, and the exchange of the two flows gives $\bm{e}\cdot\bm{F}^{(2)} + J/\beta^* = \bm{e}\cdot\bm{F}^{(1)}$, with $J = \int_S(\mathsf{P}\cdot\mathsf{T}^{(1)}\cdot\bm{n})\cdot(\mathsf{P}\cdot\mathsf{T}^{(2)}\cdot\bm{n})\,\dd S$. With $\bm{e}\cdot\bm{F} = -6\pi f$ this is the exact relation $f(\beta^*) = f(\infty) - J/(6\pi\beta^*)$. Since $\mathsf{T}^{(1)} = \mathsf{T}^{(2)} + O(\beta^{*-1})$, replacing $J$ by $I_s = \int_S|\mathsf{P}\cdot\mathsf{T}^{(2)}\cdot\bm{n}|^2\,\dd S$ gives the estimate $f(\beta^*) = f(\infty) - I_s/(6\pi\beta^*) + O(\beta^{*-2})$ used in \cref{sec:creative}.+}
+
+=================== sections/conclusion.tex
+diff --git a/home/user/rp_agent/papers/skewed-descent-of-a-slip-sphere-toward-a-stress-jump-porous/versions/v1/sections/conclusion.tex b/home/user/rp_agent/papers/skewed-descent-of-a-slip-sphere-toward-a-stress-jump-porous/sections/conclusion.tex
+index a3914d1..1bf7727 100644
+--- a/home/user/rp_agent/papers/skewed-descent-of-a-slip-sphere-toward-a-stress-jump-porous/versions/v1/sections/conclusion.tex
++++ b/home/user/rp_agent/papers/skewed-descent-of-a-slip-sphere-toward-a-stress-jump-porous/sections/conclusion.tex
+@@ -5,10 +5,10 @@
+\item The two solutions agree to \valMethodAgreeMax{} for $\varepsilon \geq 0.1$ and are accurate to about \valConvFloor{} at $\varepsilon_c = 0.03$; the earlier normal-resistance values for the slip sphere near a stress-jump bed are low by up to \valFaltasMaxDev{}\% at small gaps, and corrected benchmarks are given.
+\item Permeability removes the normal lubrication singularity: at $\varepsilon_c$ an impermeable wall resists normal motion \valFnRatioWall{} times more than a bed with $\alpha = 1$, but tangential motion only \valFtRatioWall{} times more.
+[-\item Effective depth: near contact the bed acts as an impermeable wall $\valCNormal{}/\alpha$ below its surface for the normal motion (collapse within \valCollapseErr{}\%) and about one shear slip length $\eta^2/[\alpha(1 + \sigma\eta)]$ below it for the tangential motion.-]
+\item The stress-jump problem is well posed only for $\sigma > -1/\eta$; near this bound the bed surface drives the gap flow, $f_t$ becomes non-monotonic and the rotation reverses.
+\item [-Rotation: a moderately permeable bed makes a slip solid roll faster than a wall ($\chi = \valChiSolidTen{}$ against \valChiSolidWall{} at $\varepsilon_c$); a drop reverses its rotation-]{+Effective depth:+} near {+contact the bed acts as+} an impermeable wall [-($\chi = \valChiDropWall{}$), and the bubble anti-rolls over every bed with $\alpha \geq 10$.-]
+[-\item Descent:-]{+$\valCNormal{}/\alpha$ below its surface+} for[-$\theta = 45^\circ$-] the [-landing angle is $\valPhiCAlphaOne{}^\circ$ over a bed with $\alpha = 1$ and $\valPhiCWall{}^\circ$ at a wall, nearly independent of $\kappa$; the total drift changes by only \valDriftDiff{}\%; the delay caused by the bed separates into a drop factor-]{+normal motion (collapse within \valCollapseErr{}\%)+} and [-a bed factor (within \valSepErr{}\%) and is linear in $\kappa/(1-]{+about one shear slip length $\eta^2/[\alpha(1+} + [-\kappa)$ (within \valLinErr{}\%).-]{+\sigma\eta)]$ below it for the tangential motion.+}
+\item Dissipation: at $\varepsilon_c$ the bed absorbs \valBedShareN{}\% of the normal drag power (none at a wall) but only \valBedShareT{}\% of the tangential power; the first-order reciprocal slip estimate stays within \valSlipIdErrMax{}\% of the full solution at $\beta^* = 10$ down to contact.
+\item {+Rotation: a moderately permeable bed makes a slip solid roll faster than a wall ($\chi = \valChiSolidTen{}$ against \valChiSolidWall{} at $\varepsilon_c$); a drop reverses its rotation near an impermeable wall ($\chi = \valChiDropWall{}$), and at $\varepsilon = 0.05$ the bubble anti-rolls over every bed with $\alpha \geq 10$.+}
+{+\item Descent: for $\theta = 45^\circ$ the landing angle is $\valPhiCAlphaOne{}^\circ$ over a bed with $\alpha = 1$ and $\valPhiCWall{}^\circ$ at a wall, nearly independent of $\kappa$; the total drift changes by only \valDriftDiff{}\%; the delay caused by the bed separates into a drop factor and a bed factor (within \valSepErr{}\%) and is linear in $\kappa/(1 + \kappa)$ (within \valLinErr{}\%).+}
+{+\item+} Limitations: spherical drop ($Ca \ll [-\varepsilon^3$),-]{+\varepsilon^2$),+} continuum Brinkman bed ($\varepsilon \gg \eta/\alpha$), semi-infinite bed, cut-off clearance $\varepsilon_c$, uncertainty of $\sigma$ and $\eta$.
+\item Future work: finite porous layer, deformable drops, surfactant, Brownian motion near the bed.
+\end{itemize}
+
+=================== sections/descent.tex
+diff --git a/home/user/rp_agent/papers/skewed-descent-of-a-slip-sphere-toward-a-stress-jump-porous/sections/descent.tex b/home/user/rp_agent/papers/skewed-descent-of-a-slip-sphere-toward-a-stress-jump-porous/sections/descent.tex
+new file mode 100644
+index 0000000..f879824
+--- /dev/null
++++ b/home/user/rp_agent/papers/skewed-descent-of-a-slip-sphere-toward-a-stress-jump-porous/sections/descent.tex
+@@ -0,0 +1,80 @@
+{+\section{Oblique descent}+}
+{+\label{sec:descent}+}
+
+{+The resistance coefficients decide where, when and how an obliquely driven drop lands. A drop that approaches a wall along the normal only slows down, but one driven at an angle also bends its path, drifts sideways and rotates, and each of these responses depends on how unequally the bed resists the normal and the tangential motion (\cref{sec:resistance}). The descent therefore tests whether the differences found in the resistance survive integration along the path, and which of them a measurement of the landing could reveal.+}
+
+{+\subsection{Induced rotation}+}
+{+\label{sec:descent_rotation}+}
+
+{+For a solid sphere near an impermeable wall, translation parallel to the wall makes the free sphere rotate in the rolling sense~\cite{goldman1967slow}, and one might expect a drop to do the same, more weakly. \Cref{fig:rolling} shows that the bed and the mobility of the interface change this expectation in sign as well as in size. For the slip solid (\cref{fig:rolling}(b)), $\chi$ is positive everywhere and vanishes far from the bed, but near contact it is not largest at the impermeable wall: at $\varepsilon_c$ it is \valChiSolidTen{} for $\alpha = 10$, against \valChiSolidWall{} at the wall and \valChiSolidOne{} for $\alpha = 1$. The rotation is $\chi = -g_{rt}/g_{rr}$, and the computed coefficients show where the maximum comes from: the rotational resistance $g_{rr}$ rises monotonically with $\alpha$, while the coupling $g_{rt}$ between translation and torque is larger for $\alpha = 10$ than for either $\alpha = 1$ or the wall. Because $\chi$ must vanish when the bed disappears ($\alpha \to 0$ with $\eta = 1$) and stays finite at the wall, an interior maximum is possible, and \finding{a moderately permeable bed makes a slip particle roll faster than an impermeable wall does}.+}
+
+{+\begin{figure}[!htbp]+}
+{+\centering+}
+{+\includegraphics[width=0.95\linewidth]{figures/fig8_rolling.pdf}+}
+{+\caption{Rotation of the descending particle. Rolling ratio $\chi = \Omega_y/U_x$ against $\varepsilon$ for (a) the drop with $\kappa = 1$ and (b) the slip solid, both with $\beta^* = 10$, over beds with $\alpha = 1$, $3$, $10$, $30$ and an impermeable wall ($\eta = 1$, $\sigma = 0.3$); $\chi > 0$ is the rolling sense. (c--e) $100\chi$ at $\varepsilon = 0.05$ on the $(\alpha, \sigma)$ plane for (c) the bubble, (d) the drop and (e) the slip solid.}+}
+{+\label{fig:rolling}+}
+{+\end{figure}+}
+
+{+For the drop with $\kappa = 1$, the rotation is in the rolling sense above permeable beds ($\chi = \valChiDropThree{}$ at $\varepsilon_c$ for $\alpha = 3$), but it reverses near an impermeable wall, reaching $\chi = \valChiDropWall{}$ at $\varepsilon_c$ (\cref{fig:rolling}(a)). The reversal is not a numerical artefact. At $\varepsilon = 0.1$ the two solutions give $\chi = \valChiDropWallCheck{}$ and agree to \valChiDropWallAgree{}, and the reversal is also present without interfacial slip ($\chi = \valChiDropWallNoSlip{}$ for $\beta^* \to \infty$). A drop is torque-free for any interior motion (\cref{sec:modes}), so no torque balance fixes the sign of its mean rotation, which is instead set by the distribution of tangential traction over the interface. \finding{The reversal needs both a mobile interface and an arresting plane: it disappears as soon as the bed surface can slip ($\alpha \leq 10$ at $\sigma = 0.3$), and it never occurs for the solid}. In the same way, the rotation reversal that Lee and Leal~\cite{lee1980motion} found for a sphere near a fluid--fluid interface depends on the mobility of the boundary. The maps in \cref{fig:rolling}(c--e) show the same competition at $\varepsilon = 0.05$ over the $(\alpha, \sigma)$ plane. The bubble rotates against the rolling sense at every $\sigma$ for $\alpha \geq 10$, down to $\chi = \valMapChiBubbleMin{}$. The slip solid rolls everywhere except at negative $\sigma$ over permeable beds ($\sigma = -0.9$ with $\alpha \leq 30$, and $\sigma = -0.5$ with $\alpha = 1$), where the bed surface reinforces the gap flow (\cref{sec:res_sigma}), and it reaches $\chi = \valMapChiSolidMax{}$ for $\alpha = 3$ and $\sigma = 0.9$. Because the sign of the rotation changes within the admissible range of $\sigma$, the rotation of a drop near a porous bed could serve as an indicator of the stress-jump coefficient, which is otherwise difficult to measure~\cite{ochoatapia1995momentum,valdesparada2009computation}.+}
+
+{+\subsection{Paths and landing angle}+}
+{+\label{sec:descent_paths}+}
+
+{+The path of the drop follows from \cref{eq:trajectory}. Because $f_n > f_t$ near the bed, the approach angle \cref{eq:approach_angle} exceeds the angle $\theta$ of the driving force, and the path turns towards the direction parallel to the bed as the gap closes. \Cref{fig:trajectories}(a) plots the paths against the lateral distance $x_c - x$ that remains before the drop reaches the cut-off clearance at the landing point $x_c$. In this form a path along the force would be a straight line of unit slope, and the bending appears as a flattening at small $\varepsilon$. Over the reference bed the bending is weaker than over the impermeable wall (dotted), because the bed lowers $f_n$ much more than $f_t$. \Cref{fig:trajectories}(b) gives the local approach angle for $\theta = 45^\circ$: it stays close to $\theta$ above the most permeable bed but reaches $\valPhiCWall{}^\circ$ at the wall, against $\valPhiCDrop{}^\circ$ for the reference bed and $\valPhiCAlphaOne{}^\circ$ for $\alpha = 1$ at $\varepsilon_c$. The total lateral drift \cref{eq:contact_time}, in contrast, differs by only \valDriftDiff{}\% between the reference bed and the wall, because most of it accumulates far from the bed, where $f_n/f_t$ is close to one. The bed therefore changes the direction in which the drop arrives far more than the place where it lands.+}
+
+{+\begin{figure}[!htbp]+}
+{+\centering+}
+{+\includegraphics[width=1\linewidth]{figures/fig9_trajectories.pdf}+}
+{+\caption{Paths of the reference drop ($\kappa = 1$, $\beta^* = 10$). (a) Clearance $\varepsilon$ against the remaining lateral travel $x_c - x$ to the landing point, for force angles $\theta = 15^\circ$ to $75^\circ$ above the reference bed ($\alpha = 10$, lines) and an impermeable wall (dotted). (b) Local approach angle $\varphi$ against $\varepsilon$ for $\theta = 45^\circ$ and beds with $\alpha = 1$, $3$, $10$, $30$ and $\infty$.}+}
+{+\label{fig:trajectories}+}
+{+\end{figure}+}
+
+{+The angle at which the drop finally arrives, $\varphi_0 = \varphi(\varepsilon_c)$, follows from $\tan\varphi_0 = (f_n/f_t)\tan\theta$ evaluated at $\varepsilon_c$ (\cref{fig:final_angle}). The ratio $f_n/f_t$ at $\varepsilon_c$ is \valTanRatioAlphaOne{} for $\alpha = 1$, \valTanRatioDrop{} for the reference bed and \valTanRatioWall{} at the wall, so a drop driven at $45^\circ$ lands almost along the force above a highly permeable bed but nearly parallel to an impermeable one. \Cref{fig:final_angle}(b) shows that this ratio hardly depends on $\kappa$. The bubble, the drop and the slip solid land at almost the same angle over the same bed, because interface mobility lowers $f_n$ and $f_t$ in nearly the same proportion, whereas permeability acts mainly on $f_n$. The landing angle is thus a property of the bed alone.+}
+
+{+\begin{figure}[!htbp]+}
+{+\centering+}
+{+\includegraphics[width=1\linewidth]{figures/fig11_final_angle.pdf}+}
+{+\caption{Landing angle. (a) Approach angle $\varphi_0$ at $\varepsilon_c$ against the force angle $\theta$ for the reference drop over beds with $\alpha = 1$, $3$, $10$ and $\infty$ (grey: $\varphi_0 = \theta$). (b) $\tan\varphi_0/\tan\theta = f_n/f_t$ at $\varepsilon_c$ against $\alpha$ for the bubble, the drop with $\kappa = 1$ and the slip solid (markers: computed values; lines: interpolation in $\ln\alpha$); the three curves nearly coincide.}+}
+{+\label{fig:final_angle}+}
+{+\end{figure}+}
+
+{+\subsection{Delay before contact and its separable structure}+}
+{+\label{sec:descent_delay}+}
+
+{+The time to land is the integral \cref{eq:contact_time}. In units of $a/U_0$, a drop that felt no bed would take $\varepsilon_0 - \varepsilon_c = \valFreeTime{}$ to fall from $\varepsilon_0$ to $\varepsilon_c$ along the normal, and this free fall makes up most of $T_c\cos\theta$. The effect of the bed is the delay $\Delta T = T_c\cos\theta - (\varepsilon_0 - \varepsilon_c)$, which \cref{fig:contact_time} shows over a grid of $\kappa$ and $\alpha$. The delay is positive and grows with both $\alpha$ and $\kappa$, from \valDelayAlphaOne{} for the reference drop above a bed with $\alpha = 1$ to \valDelayWall{} at the impermeable wall, and it levels off for $\kappa \gtrsim 10$, where the interior of the drop hardly moves. Because $f_n$ levels off as the gap closes over a permeable bed, the delay hardly depends on the cut-off. With $f_n$ held at its value at $\varepsilon_c$, moving the cut-off from $\varepsilon_c$ to zero adds only about \valCutoffAdd{}\% to the delay over the reference bed. The drop therefore lands in a finite time that is insensitive to whatever happens below $\varepsilon_c$.+}
+
+{+\begin{figure}[!htbp]+}
+{+\centering+}
+{+\includegraphics[width=0.95\linewidth]{figures/fig10_contact_time.pdf}+}
+{+\caption{Delay $\Delta T = T_c\cos\theta - (\varepsilon_0 - \varepsilon_c)$ caused by the bed, in units of $a/U_0$ ($\varepsilon_0 = 10$, $\varepsilon_c = 0.03$, $\beta^* = 10$, $\eta = 1$, $\sigma = 0.3$): (a) against $\alpha$ for the bubble ($\kappa = 0$), the drop with $\kappa = 1$ and the slip solid ($\kappa = \infty$); (b) against $\kappa/(1 + \kappa)$ for $\alpha = 1$, $3$, $10$ and $30$. Markers: computed values; lines: shape-preserving cubic interpolation, whose leave-one-out error is below \valPchipLoo{}\%.}+}
+{+\label{fig:contact_time}+}
+{+\end{figure}+}
+
+{+\Cref{fig:map} combines the two controls in one map of the delay, scaled by the delay $\Delta T_{\mathrm{wall}}$ of the slip solid at an impermeable wall. The delay grows along every row and every column, from \valMapMin{} for a bubble above the most permeable bed ($\alpha = 0.3$) to \valMapSolidHundred{} for the slip solid above the least permeable one ($\alpha = 100$). The map nevertheless has a simpler structure than its range suggests. Dividing each row by the top row (the slip solid) gives a factor that hardly depends on $\alpha$: for the bubble it lies between \valSepBubbleMin{} and \valSepBubbleMax{} over the whole range of $\alpha$, and for every $\kappa$ it varies by at most \valSepErr{}\%. \finding{The delay therefore separates, to within a few per cent, into a factor set by the drop and a factor set by the bed, $\Delta T(\kappa, \alpha) \approx \Delta T_{\mathrm{wall}}\,\Lambda_d(\kappa)\,\Lambda_b(\alpha)$}, where $\Lambda_d$ is the delay of the drop relative to that of the slip solid over the same bed and $\Lambda_b$ the delay of the slip solid relative to its value at the wall. Interface mobility thus shortens the delay by the same proportion over any bed. The drop factor has a simple form as well: \cref{fig:contact_time}(b) shows that the delay is a linear function of $\kappa/(1 + \kappa)$ between the bubble and the slip solid, to within \valLinErr{}\% over the whole map, consistent with the internal circulation of a drop being proportional to $1/(1 + \kappa)$, as in the Hadamard--Rybczynski solution~\cite{happel1983low}. In practice, the delay of any drop over any bed follows from the delays of a bubble and of a slip solid over that bed.+}
+
+{+\begin{figure}[!htbp]+}
+{+\centering+}
+{+\includegraphics[width=0.45\linewidth]{figures/fig12_map.pdf}+}
+{+\caption{Delay caused by the bed on the $(\alpha, \kappa)$ plane, scaled by the delay of the slip solid at an impermeable wall ($\beta^* = 10$, $\eta = 1$, $\sigma = 0.3$, $\varepsilon_0 = 10$, $\varepsilon_c = 0.03$).}+}
+{+\label{fig:map}+}
+{+\end{figure}+}
+
+{+\Cref{tab:sensitivity} ranks the parameters by their influence on each output $Y$. The entries are the logarithmic sensitivities $\mathcal{S}_p = \partial\ln Y/\partial\ln p$, estimated from the parametric families over a decade about the reference state (two decades for $\kappa$ and a factor of four for $\eta$), and, for $\sigma$, which can be zero or negative, $\partial\ln Y/\partial\sigma$ between $\sigma = -0.5$ and $0.5$ at $\alpha = 3$. Near contact the normal coefficient is controlled by the bed, through $\eta$ ($\mathcal{S}_\eta = \valTbSixAD{}$) and $\alpha$ ($\mathcal{S}_\alpha = \valTbSixAA{}$), much more than by the drop ($\mathcal{S}_\kappa = \valTbSixAB{}$, $\mathcal{S}_{\beta^*} = \valTbSixAC{}$), and the same holds for the landing-angle ratio $f_n/f_t$ and for the delay. At $\varepsilon = 1$ every sensitivity is small and the drop parameters matter as much as those of the bed, which confirms that the bed is felt only in the last unit of clearance. The landing angle is therefore a property of the bed, and the delay a property of both the bed and the drop.+}
+
+{+\begin{table}[!htbp]+}
+{+\centering+}
+{+\caption{Sensitivity of the outputs to the parameters about the reference state: $\mathcal{S}_p = \partial\ln Y/\partial\ln p$ for $p = \alpha$, $\kappa$, $\beta^*$ and $\eta$, and $\partial\ln Y/\partial\sigma$ (at $\alpha = 3$). Outputs: $f_n$ and $f_t$ at $\varepsilon_c = 0.03$ and at $\varepsilon = 1$, the landing ratio $f_n/f_t$ at $\varepsilon_c$, and the delay $\Delta T$.}+}
+{+\label{tab:sensitivity} \small+}
+{+\begin{tabular}{lccccc}+}
+{+\toprule Output $Y$ & $\mathcal{S}_\alpha$ & $\mathcal{S}_\kappa$ & $\mathcal{S}_{\beta^*}$ & $\mathcal{S}_\eta$ & $\partial\ln Y/\partial\sigma$ \\+}
+{+\midrule $f_n(\varepsilon_c)$ & \valTbSixAA & \valTbSixAB & \valTbSixAC & \valTbSixAD & \valTbSixAS \\+}
+{+$f_n(1)$ & \valTbSixBA & \valTbSixBB & \valTbSixBC & \valTbSixBD & \valTbSixBS \\+}
+{+$f_t(\varepsilon_c)$ & \valTbSixCA & \valTbSixCB & \valTbSixCC & \valTbSixCD & \valTbSixCS \\+}
+{+$f_t(1)$ & \valTbSixDA & \valTbSixDB & \valTbSixDC & \valTbSixDD & \valTbSixDS \\+}
+{+$f_n/f_t$ at $\varepsilon_c$ & \valTbSixEA & \valTbSixEB & \valTbSixEC & \valTbSixED & \valTbSixES \\+}
+{+$\Delta T$ & \valTbSixFA & \valTbSixFB & \valTbSixFC & \valTbSixFD & \valTbSixFS \\+}
+{+\bottomrule+}
+{+\end{tabular}+}
+{+\end{table}+}
+
+{+These results are exact solutions of a model, and the model itself limits how far they can be carried towards contact. The Brinkman description of the bed holds only on scales larger than the pores, $\varepsilon \gg \eta/\alpha$ (\cref{sec:configuration}), which is $0.1$ for the reference bed and $1$ for the bed with $\alpha = 1$. The effective-depth analysis of \cref{sec:creative} places the equivalent wall at a depth of about $\valCNormal{}/\alpha$, of the same order as the pore size $\eta/\alpha$, so the near-contact values for strongly permeable beds should be read as predictions of the continuum model, which a pore-resolved description may modify. The landing angle depends on the cut-off through $f_n/f_t$ at $\varepsilon_c$, while the delay hardly does. The stress-jump coefficient is the least certain input, and the bound $\sigma > -1/\eta$ limits the values that may be used; over the admissible range, $\sigma$ changes the tangential resistance and the sign of the rotation much more than the normal resistance and the delay (\cref{tab:sensitivity}). The bed is treated as semi-infinite, which requires a layer much thicker than the screening length $a/\alpha$, and the drop as spherical, which requires $Ca \ll \varepsilon^2$ (conservatively $\varepsilon^3$). Both conditions hold for micrometre drops of ordinary interfacial tension over beds thicker than a few screening lengths, but not for thin membranes or for drops of low interfacial tension at the smallest clearances; \cref{tab:applications} \TODO{(once its values are filled)} places each application against these bounds. Within these limits the coefficients are accurate to about $\valConvFloor{}$ at $\varepsilon_c$ and to better than $10^{-6}$ for $\varepsilon \geq 0.1$.+}
+
+=================== sections/introduction.tex
+diff --git a/home/user/rp_agent/papers/skewed-descent-of-a-slip-sphere-toward-a-stress-jump-porous/versions/v1/sections/introduction.tex b/home/user/rp_agent/papers/skewed-descent-of-a-slip-sphere-toward-a-stress-jump-porous/sections/introduction.tex
+index db20c2b..a629d99 100644
+--- a/home/user/rp_agent/papers/skewed-descent-of-a-slip-sphere-toward-a-stress-jump-porous/versions/v1/sections/introduction.tex
++++ b/home/user/rp_agent/papers/skewed-descent-of-a-slip-sphere-toward-a-stress-jump-porous/sections/introduction.tex
+@@ -27,4 +27,4 @@
+\item An effective-depth reading of the near-contact resistance (an equivalent impermeable wall about $\valCNormal{}/\alpha$ below the bed surface for normal motion, about one shear slip length for tangential motion), the well-posedness bound $\sigma > -1/\eta$ of the stress-jump condition, and the dissipation budget of the descent.
+\item The induced rotation: its enhancement by a moderately permeable bed, its reversal for drops near an impermeable wall and for bubbles over weakly permeable beds, mapped on the permeability--stress-jump plane.
+\item [-Organisation of-]{+Organisation: problem formulation (\cref{sec:formulation}), method (\cref{sec:analysis}), validation and accuracy (\cref{sec:validation}), resistance near+} the [-paper (one sentence).-]{+bed with its effective depth and dissipation budget (\cref{sec:resistance}), oblique descent (\cref{sec:descent}), conclusions (\cref{sec:conclusion}).+}
+\end{itemize}
+
+=================== sections/problem_formulation.tex
+diff --git a/home/user/rp_agent/papers/skewed-descent-of-a-slip-sphere-toward-a-stress-jump-porous/versions/v1/sections/problem_formulation.tex b/home/user/rp_agent/papers/skewed-descent-of-a-slip-sphere-toward-a-stress-jump-porous/sections/problem_formulation.tex
+index 7c49154..5adc979 100644
+--- a/home/user/rp_agent/papers/skewed-descent-of-a-slip-sphere-toward-a-stress-jump-porous/versions/v1/sections/problem_formulation.tex
++++ b/home/user/rp_agent/papers/skewed-descent-of-a-slip-sphere-toward-a-stress-jump-porous/sections/problem_formulation.tex
+@@ -1,20 +1,20 @@
+[-\section{Slip droplet near a stress-jump Brinkman half-space}-]{+\section{Problem formulation}+}
+\label{sec:formulation}
+
+A droplet that settles towards a porous bed under a force inclined to the bed does not simply slow [-down: the-]{+down. The+} bed resists the normal and the tangential components of its motion to different degrees, couples the tangential translation to a rotation of the drop, and lets part of the squeezed [-fluid-]{+liquid+} escape into its pores. The direction in which the drop finally reaches the bed, and the time it takes,[-are-] therefore [-set by the competition between-]{+depend on+} three mechanisms [-that-]{+absent from+} the classical rigid-wall [-theory does not contain:-]{+theory. They are+} the mobility of the drop interface, the slip between the drop and the surrounding liquid, and the permeability of the bed together with the stress jump at its surface. The formulation below [-is built so that-]{+lets+} each [-of these mechanisms appears-]{+mechanism enter+} through one dimensionless group, and [-so that-]{+it contains as special cases+} the rigid sphere near a rigid wall, the slip sphere near the Brinkman interface studied by Faltas et al.~\cite{faltas2021axisymmetric}, and the clean drop near a wall studied by Shapira and [-Haber~\cite{shapira1990low} are all special cases.-]{+Haber~\cite{shapira1990low}.+}
+
+\subsection{Configuration, governing equations and dimensionless groups}
+\label{sec:configuration}
+
+A spherical droplet of radius $a$ and viscosity $\mu_i$ is immersed in an incompressible Newtonian liquid of viscosity $\mu$ that fills the half-space above a plane porous bed, as sketched in \cref{fig:schematic}. Cartesian coordinates $\bm{x} = (x, y, z)$ are attached to the bed, whose surface is the plane $z = [-0$;-]{+0$, so that+} the liquid occupies $z > 0$ outside the drop and the porous medium occupies $z < 0$. The centre of the drop is at $\bm{x}_c = (0, 0, h)$,[-so that-] the gap between the drop and the bed is $h - [-a$-]{+a$,+} and the dimensionless clearance is $\varepsilon = h/a - 1$; the separation parameter $\delta = a/h = 1/(1+\varepsilon)$ of Faltas et al.~\cite{faltas2021axisymmetric} is used only when comparing with their tables. The drop translates with velocity $\bm{U} = (U_x, 0, [-U_z)$,-]{+U_z)$+} and, when it is solid, rotates with angular velocity $\bm{\Omega} = (0, \Omega_y, [-0)$; the choice of axes puts-]{+0)$. Placing+} the tangential motion in the $x$ direction [-without restricting generality,-]{+restricts nothing,+} because the plane bed and the sphere are unchanged by rotations about the $z$ axis.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.4\linewidth]{figures/fig1_schematic.pdf}
+\caption{A slip droplet of radius $a$ and viscosity [-$\mu_i$-]{+$\mu_i$, translating with velocity components $U_x$ and $U_z$ and rotating with $\Omega_y$,+} at [-distance-]{+height+} $h$ above a Brinkman porous half-space of permeability $K$ and effective viscosity [-$\tilde{\mu}$, descending under-]{+$\tilde{\mu}$ filled with+} a [-force inclined at the angle $\theta$ to the normal-]{+liquid+} of [-the bed.}-]{+viscosity $\mu$.}+}
+\label{fig:schematic}
+\end{figure}
+
+Lengths are scaled with $a$, velocities with a characteristic speed $U$ of the drop, and pressures and stresses with $\mu [-U/a$;-]{+U/a$, and+} the same symbols denote the dimensionless quantities from here on. The Reynolds number [-$\rho-]{+$Re = \rho+} U a/\mu$, where $\rho$ is the density of the liquid, is assumed small, so that inertia is negligible in all three regions; for drops of a few micrometres settling at micrometres per second it is of order $10^{-5}$. The velocity $\bm{u}$ and pressure $p$ of the outer liquid then satisfy the Stokes equations
+\begin{equation}
+\nabla\cdot\bm{u} = 0, \qquad -\nabla p + \nabla^2 \bm{u} = \bm{0}, \qquad z > 0,\ |\bm{x} - \bm{x}_c| > 1,
+@@ -31,9 +31,9 @@ with the viscosity ratio $\kappa = \mu_i/\mu$. The flow in the bed is described
+\label{eq:brinkman}
+\end{equation}
+where, following Faltas et al.~\cite{faltas2021axisymmetric}, $\eta = (\mu/\tilde{\mu})^{1/2}$ is the viscosity-ratio parameter and $\alpha = a\,(\mu/(\tilde{\mu}K))^{1/2}$ the permeability parameter. The length $1/\alpha$ is the Brinkman screening length of the bed in units of [-$a$:-]{+$a$, over which+} velocity disturbances decay[-over this distance-] inside the [-bed,-]{+bed. The limit+} $\alpha \to 0$ leaves a clear liquid of viscosity $\tilde{\mu}$ in $z<0$, [-and-]{+whereas+} $\alpha \to \infty$ makes the bed an impermeable rigid wall.
+
+Three further assumptions complete the model. First, the drop remains spherical. The capillary number $Ca = \mu U/\gamma$, where $\gamma$ is the interfacial tension, [-measures-]{+compares+} the viscous stresses [-against-]{+with+} the Laplace [-pressure; the-]{+pressure. The+} largest gap pressure, reached for a rigid sphere near a rigid wall, is of order $\mu [-U/(a\varepsilon^2)$, so-]{+U/(a\varepsilon^2)$; if it acts over+} the [-deflection of-]{+whole drop, it deflects+} the interface [-is small compared with-]{+by much less than+} the gap when $Ca \ll [-\varepsilon^3$,-]{+\varepsilon^3$. This estimate is conservative, since the pressure is confined to a region of radius $a(2\varepsilon)^{1/2}$,+} which [-holds down-]{+relaxes the condition+} to {+$Ca \ll \varepsilon^2$; even the conservative form holds at+} the smallest clearance used here ($\varepsilon = 0.03$) for $Ca \lesssim 10^{-6}$, typical of micrometre emulsion drops. Second, the bed is rigid, homogeneous and [-isotropic, and the-]{+isotropic. Its+} continuum Brinkman description is meaningful only on scales larger than the pore size, which is of order [-$\sqrt{K}$;-]{+$\sqrt{K}$, and+} since $\sqrt{K}/a = [-\eta/\alpha$, the description-]{+\eta/\alpha$ it+} holds for clearances $\varepsilon \gg [-\eta/\alpha$, and-]{+\eta/\alpha$;+} the near-contact results are interpreted with this bound in mind [-(\cref{tab:applications}).-]{+(\cref{sec:descent_delay}).+} Third, the drop interface carries no surfactant, so that the [-interfacial-]{+tangential+} stresses are continuous [-in the tangential direction and any-]{+across it. Any+} departure from the no-slip condition between the two liquids is represented by a Navier slip coefficient $\beta$, {+with units of viscosity per length,+} as in the slip-drop models of Das et al.~\cite{das2018influence} and Rahnama Falavarjani and Sala\v{c}~\cite{rahnamafalavarjani2023modeling}.
+
+The problem then depends on seven dimensionless groups: the clearance [-$\varepsilon$,-]{+$\varepsilon$;+} the permeability parameter $\alpha$, the viscosity-ratio parameter $\eta$ and the stress-jump coefficient $\sigma$ {+(defined in \cref{sec:conditions})+} of the [-bed,-]{+bed;+} the viscosity ratio $\kappa$ and the slip parameter $\beta^* = \beta a/\mu$ of the [-drop,-]{+drop;+} and the inclination $\theta$ of the driving [-force.-]{+force (\cref{sec:modes}).+} \Cref{tab:applications} lists the applications that motivate the study and the quantities that fix these groups in each of [-them;-]{+them, and+} the parameter ranges of [-\cref{sec:results}-]{+\cref{sec:validation}+} are chosen to cover them.
+
+\begin{table}[!htbp]
+@@ -55,15 +55,15 @@ Colloids settling on sediment beds & \TODO{} & \TODO{} & $\infty$ & \TODO{} & \T
+\label{sec:conditions}
+
+On the drop surface $S$, $|\bm{x} - \bm{x}_c| = 1$, let $\bm{n}$ be the unit normal pointing into the outer liquid and $\mathsf{P} = \mathsf{I} - \bm{n}\bm{n}$ the projection onto the tangent plane, where $\mathsf{I}$ is the identity tensor. The stress tensors of the outer and inner liquids are $\mathsf{T} = -p\mathsf{I} + \nabla\bm{u} + (\nabla\bm{u})^{\mathsf{T}}$ and $\mathsf{T}_i = -p_i\mathsf{I} + \kappa[\nabla\bm{u}_i + (\nabla\bm{u}_i)^{\mathsf{T}}]$, with the superscript $\mathsf{T}$ denoting the transpose. In a frame attached to the bed, the drop surface moves with the drop {+without deforming+} and [-does not deform, both liquids are-]{+is+} impermeable to [-it, the-]{+both liquids. The+} tangential traction is continuous across it, and the two liquids slip past each other in proportion to that traction:
+\begin{subequations}
+\label{eq:bc_drop}
+\begin{align}
+\bm{u}\cdot\bm{n} &= \bm{U}\cdot\bm{n}, \label{eq:bc_kin_out}\\
+\bm{u}_i\cdot\bm{n} &= \bm{U}\cdot\bm{n}, [-\label{eq:bc_kin_in}\\-]{+\\+}
+\mathsf{P}\cdot\mathsf{T}\cdot\bm{n} &= \mathsf{P}\cdot\mathsf{T}_i\cdot\bm{n}, \label{eq:bc_stress}\\
+\mathsf{P}\cdot(\bm{u} - \bm{u}_i) &= \frac{1}{\beta^*}\,\mathsf{P}\cdot\mathsf{T}\cdot\bm{n}. \label{eq:bc_slip}
+\end{align}
+\end{subequations}
+The normal stress jumps across $S$ by the Laplace pressure, which is uniform on a sphere and is balanced by the jump of the isotropic part of the pressure; [-that-]{+at vanishing capillary number this+} condition determines no flow quantity[-at vanishing capillary number-] and is not needed. In the limit $\beta^* \to \infty$, condition \cref{eq:bc_slip} becomes continuity of velocity and the drop is the clean drop of Hadamard and [-Rybczynski~\cite{happel1983low}; as-]{+Rybczynski~\cite{happel1983low}. As+} $\kappa \to \infty$ the interior moves rigidly, $\bm{u}_i = \bm{U} + \bm{\Omega}\times(\bm{x} - \bm{x}_c)$, condition \cref{eq:bc_stress} drops out, and \cref{eq:bc_slip} becomes the Navier slip condition of [-a-]{+the+} solid slip sphere used by Faltas et al.~\cite{faltas2021axisymmetric}; [-and-]{+the limit+} $\kappa \to 0$ gives a bubble.
+
+On the bed surface $z = 0$, velocity and normal stress are continuous, and the tangential stress jumps in proportion to the tangential velocity, as proposed by Ochoa-Tapia and Whitaker~\cite{ochoatapia1995momentum}. With the subscript $t \in \{x, y\}$ for the tangential components,
+@@ -71,38 +71,38 @@ On the bed surface $z = 0$, velocity and normal stress are continuous, and the t
+\label{eq:bc_plane}
+\begin{align}
+\bm{u} &= \bm{v}, [-\label{eq:bc_plane_u}\\-]{+\\+}
+-p + 2\frac{\partial u_z}{\partial z} &= -q + 2\eta^{-2}\frac{\partial v_z}{\partial z}, [-\label{eq:bc_plane_n}\\-]{+\\+}
+\left(\frac{\partial u_t}{\partial z} + \frac{\partial u_z}{\partial t}\right) - \eta^{-2}\left(\frac{\partial v_t}{\partial z} + \frac{\partial v_z}{\partial t}\right) &= \frac{\sigma\alpha}{\eta}\, u_t. \label{eq:bc_plane_jump}
+\end{align}
+\end{subequations}
+The coefficient on the right of \cref{eq:bc_plane_jump} is the dimensional coefficient $\mu\sigma/\sqrt{K}$ of Ochoa-Tapia and Whitaker made dimensionless with $\mu/a$, using $a/\sqrt{K} = \alpha/\eta$. The stress-jump coefficient $\sigma$ is of order one and may be positive or [-negative;-]{+negative, and+} it depends on the microstructure of the bed, as computed by Valdés-Parada et al.~\cite{valdesparada2009computation}. Finally, the disturbance vanishes far from the drop, $\bm{u} \to \bm{0}$ and $\bm{v} \to \bm{0}$ as $|\bm{x}| \to \infty$, and $\bm{u}_i$ and $p_i$ are bounded inside the drop.
+
+\subsection{Mode decomposition, resistance matrix and the oblique descent}
+\label{sec:modes}
+
+\Crefrange{eq:stokes_out}{eq:brinkman} and every condition in \cref{eq:bc_drop,eq:bc_plane} are linear in the unknown fields and in the prescribed motion $(\bm{U}, \bm{\Omega})$, and they are invariant under rotations about the $z$ axis, which [-maps-]{+map+} the bed and the drop onto themselves. A motion with $U_z$ alone therefore produces an axisymmetric flow, the azimuthal mode $m = 0$, [-and-]{+while+} a motion with $U_x$ or $\Omega_y$ produces a flow whose components vary with the azimuthal angle $\phi$ as $\cos\phi$ or $\sin\phi$, the mode $m = [-1$; the-]{+1$. The+} two modes do not exchange momentum, because the conditions couple only Fourier components in $\phi$ of the same order. [-The-]{+Since the+} reflection $y \mapsto -y$ maps both modes onto themselves,[-so-] the force on the drop has no $y$ component and the torque has only a $y$ component. The force $\bm{F} = \int_S \mathsf{T}\cdot\bm{n}\,\dd S$ and the torque $\bm{L} = \int_S (\bm{x} - \bm{x}_c)\times(\mathsf{T}\cdot\bm{n})\,\dd S$ exerted by the liquid on the drop, in units of $\mu U a$ and $\mu U a^2$, are written in the normalisation of Goldman, Cox and Brenner~\cite{goldman1967slow} as
+\begin{subequations}
+\label{eq:resistance}
+\begin{align}
+F_z &= -6\pi f_n U_z, [-\label{eq:res_n}\\-]{+\\+}
+F_x &= -6\pi\left(f_{tt} U_x + f_{tr}\Omega_y\right), [-\label{eq:res_fx}\\-]{+\\+}
+L_y &= -8\pi\left(g_{rt} U_x + g_{rr}\Omega_y\right), \label{eq:res_ly}
+\end{align}
+\end{subequations}
+where {+the coefficients+} $f_n$, $f_{tt}$, $f_{tr}$, $g_{rt}$ and $g_{rr}$ depend on $\varepsilon$ and on the parameters of the drop and the bed. Far from the bed, $f_{tr}$ and $g_{rt}$ [-vanish and-]{+vanish, while+} $f_n$ and $f_{tt}$ tend to the drag coefficient of the unbounded slip drop,
+\begin{equation}
+f_\infty = \frac{2\beta^* + 3\kappa\beta^* + 6\kappa}{3\left(\beta^* + \kappa\beta^* + 3\kappa\right)},
+\label{eq:finf}
+\end{equation}
+derived in [-\cref{sec:representation}, which-]{+\cref{sec:representation}. It+} reduces to the Hadamard--Rybczynski value $(2 + 3\kappa)/(3 + 3\kappa)$ for $\beta^* \to \infty$ and to the slip-sphere value $(\beta^* + 2)/(\beta^* + 3)$ for $\kappa \to \infty$~\cite{happel1983low}. The Lorentz reciprocal theorem~\cite{happel1983low}, applied to the three-region system, gives $f_{tr} = \tfrac{4}{3} g_{rt}$ provided every interface condition is symmetric in the two flows being [-compared; \cref{app:reciprocity}-]{+compared. \Cref{app:reciprocity}+} shows that the Navier slip \cref{eq:bc_slip}, the tangential-stress continuity \cref{eq:bc_stress} and the stress jump \cref{eq:bc_plane_jump} meet this condition, because each of them makes the interfacial work of one flow on the other a symmetric bilinear form of the two velocity fields.
+
+For a drop of finite [-viscosity,-]{+viscosity+} the torque[-on the drop-] vanishes for every [-motion, because the-]{+motion. The+} interior liquid is free of body [-couples-]{+couples,+} and the only traction on it that is not tangential is the normal Laplace-pressure jump, which has no moment about the centre of a sphere. The tangential translation of a drop therefore induces a rotation of its interior, which is measured by the mean angular velocity
+\begin{equation}
+\Omega_y = \frac{3}{8\pi}\,\bm{e}_y\cdot\int_S \bm{n}\times\bm{u}_i\,\dd S,
+\label{eq:mean_rotation}
+\end{equation}
+where $\bm{e}_y$ is the unit vector in the $y$ [-direction; this-]{+direction. This+} is half the mean vorticity of the interior, and it equals $\Omega_y$ for a rigid interior. For a drop, $F_x = -6\pi f_t U_x$ defines the tangential coefficient $f_t$ directly. For a torque-free solid sphere, \cref{eq:res_ly} with $L_y = 0$ gives $\Omega_y = -(g_{rt}/g_{rr})\,U_x$, and the same definition gives $f_t = f_{tt} - f_{tr} g_{rt}/g_{rr}$. In both cases $\chi = \Omega_y/U_x$ is the rolling ratio of the [-descent.-]{+descent, positive when the particle rotates as if rolling on the bed.+}
+
+The drop descends under a constant external force $\bm{F}_e = F_e(\sin\theta\,\bm{e}_x - \cos\theta\,\bm{e}_z)$ inclined at the angle $\theta$ to the normal of the bed, with no external torque, where $\bm{e}_x$ and $\bm{e}_z$ are the unit vectors along the axes; gravity acting on a drop above an inclined bed is the main example. Because inertia is negligible, the hydrodynamic force balances $\bm{F}_e$ at every instant. [-Taking as the velocity scale-]{+With+} the speed $U_0 = F_e/(6\pi\mu a f_\infty)$ of the drop far from the [-bed,-]{+bed as velocity scale+} and {+$a/U_0$+} as time [-scale $a/U_0$,-]{+scale,+} \cref{eq:resistance} gives the trajectory equations
+\begin{equation}
+\frac{\dd\varepsilon}{\dd t} = -\frac{f_\infty\cos\theta}{f_n(\varepsilon)}, \qquad \frac{\dd x}{\dd t} = \frac{f_\infty\sin\theta}{f_t(\varepsilon)},
+@@ -119,5 +119,5 @@ T_c = \frac{1}{f_\infty\cos\theta}\int_{\varepsilon_c}^{\varepsilon_0} f_n(\vare
+\label{eq:contact_time}
+\end{equation}
+The cut-off $\varepsilon_c$ represents the clearance at which surface roughness, the pore structure of the bed or non-hydrodynamic forces take [-over; it-]{+over. It+} is set to $\varepsilon_c = 0.03$, the smallest clearance at which the solutions below are converged to four significant figures, and the starting clearance to $\varepsilon_0 = 10$.
+
+Three features make the problem difficult. [-The-]{+First, the+} tangential mode is fully three-dimensional and couples three regions, two[-of them-] bounded by a sphere and one by a plane, so no single coordinate system separates all the [-equations: spherical-]{+equations. Spherical+} coordinates fit the drop, Cartesian or cylindrical coordinates fit the bed, and the Brinkman equation is not separable in the bipolar coordinates that fit both boundaries. [-The plane conditions involve-]{+Second,+} the Brinkman [-screening, which-]{+screening+} brings a [-second length scale,-]{+third length,+} $1/\alpha$, into a[-problem whose-] geometry {+that+} already has two, $a$ and $h - a$. [-And-]{+Third,+} as the gap closes the flow concentrates in a region of radius $(2\varepsilon)^{1/2}$ around the point of closest approach, where any expansion centred on the drop converges slowly. The [-analysis that follows-]{+method of \cref{sec:analysis}+} meets these difficulties with two representations that are exact in each region and are coupled through the plane conditions in Fourier [-space,-]{+space:+} one {+is+} centred on the [-drop-]{+drop,+} and [-one centred-]{+the other+} on the focus of the bipolar [-coordinate system,-]{+coordinates,+} which moves towards the gap as $\varepsilon \to 0$.
+
+=================== sections/resistance.tex
+diff --git a/home/user/rp_agent/papers/skewed-descent-of-a-slip-sphere-toward-a-stress-jump-porous/sections/resistance.tex b/home/user/rp_agent/papers/skewed-descent-of-a-slip-sphere-toward-a-stress-jump-porous/sections/resistance.tex
+new file mode 100644
+index 0000000..7849da0
+--- /dev/null
++++ b/home/user/rp_agent/papers/skewed-descent-of-a-slip-sphere-toward-a-stress-jump-porous/sections/resistance.tex
+@@ -0,0 +1,80 @@
+{+\section{Resistance near the porous bed}+}
+{+\label{sec:resistance}+}
+
+{+An impermeable wall resists the approach of a rigid sphere without bound, because the liquid squeezed out of the gap must pass through a channel of width $\varepsilon$, and $f_n$ grows as $1/\varepsilon$~\cite{cox1967slow}. A permeable bed offers the squeezed liquid a second way out, into the bed, and a mobile interface lets the drop surface move with the gap flow instead of shearing it. How much resistance survives these two reliefs, and whether it acts on the normal and the tangential motion alike, decides the path of the descending drop in \cref{sec:descent}. This section answers the question for each parameter of the bed and the drop, and then explains the results through an effective depth of the bed and the dissipation budget of the three regions.+}
+
+{+\subsection{Permeability, drop viscosity and interfacial slip}+}
+{+\label{sec:res_bed}+}
+
+{+For the reference drop, the effect of permeability is shown in \cref{fig:permeability}. Far from the bed every curve tends to $f_\infty = \valFinfDrop{}$, and the bed is felt only when $\varepsilon$ is of order one. Closer in the curves separate, always in the same order, with the resistance growing with $\alpha$ towards the impermeable limit. The normal coefficient is affected far more than the tangential one: at $\varepsilon_c$ the impermeable wall resists the normal motion \valFnRatioWall{} times more than the bed with $\alpha = 1$ ($f_n = \valFnCWall{}$ against \valFnCAlphaOne{}), but the tangential motion only \valFtRatioWall{} times more ($f_t = \valFtCWall{}$ against \valFtCAlphaOne{}). Above a permeable bed $f_n$ no longer grows as the gap closes but levels off at a value set by $\alpha$, in line with the finite contact force that Goren~\cite{goren1979hydrodynamic} and Ramon et al.~\cite{ramon2013hydrodynamic} found for a solid sphere approaching a thin permeable wall. \finding{The levelling off has a simple quantitative form: near contact the bed acts as an impermeable wall placed a distance of about $\valCNormal{}/\alpha$ below its surface, that is, about $\valCNormal{}$ Brinkman screening lengths deep} (\cref{sec:creative}). The tangential motion is less affected because, near an impermeable wall, its resistance grows only logarithmically~\cite{goldman1967slow,oneill1967slow}. It comes from the shear of the liquid across the whole near-contact region rather than from the squeeze in the narrowest part of the gap, and the dissipation budget of \cref{sec:creative} confirms that the bed absorbs a much smaller share of the shearing than of the squeezing motion.+}
+
+{+\begin{figure}[!htbp]+}
+{+\centering+}
+{+\includegraphics[width=1\linewidth]{figures/fig4_permeability.pdf}+}
+{+\caption{Effect of the permeability of the bed on a drop with $\kappa = 1$, $\beta^* = 10$ ($\eta = 1$, $\sigma = 0.3$): (a) normal coefficient $f_n$ and (b) tangential coefficient $f_t$ against the clearance $\varepsilon$, for $\alpha = 1$, $3$, $10$, $30$ and the impermeable wall ($\alpha = \infty$). Lines: interpolation in $\ln\varepsilon$; markers: computed values (every second clearance).}+}
+{+\label{fig:permeability}+}
+{+\end{figure}+}
+
+{+The viscosity of the drop moves all the curves together (\cref{fig:viscosity}). A bubble ($\kappa = 0$) has the lowest resistance at every clearance and a slip solid ($\kappa \to \infty$) the highest, in the order of their unbounded values $f_\infty = \valFinfBubble{}$ and \valFinfSolid{}. Near the bed the spread grows, and at $\varepsilon_c$ the normal coefficient is \valFnCBubble{} for the bubble and \valFnCSolid{} for the slip solid. A mobile interface lets the liquid in the gap be swept along the drop surface instead of being sheared against it, which lowers the gap pressure and the gap shear together. Drops with $\kappa = 10$ are already close to the slip solid, because the internal circulation of a drop is proportional to $1/(1 + \kappa)$ and is small for viscous drops. Interface mobility and bed permeability therefore act in the same direction, and \cref{sec:descent_delay} shows how they combine in the time to land.+}
+
+{+\begin{figure}[!htbp]+}
+{+\centering+}
+{+\includegraphics[width=1\linewidth]{figures/fig5_viscosity.pdf}+}
+{+\caption{Effect of the viscosity ratio over the reference bed ($\alpha = 10$, $\eta = 1$, $\sigma = 0.3$, $\beta^* = 10$): (a) $f_n$ and (b) $f_t$ against $\varepsilon$ for a bubble ($\kappa = 0$), drops with $\kappa = 0.1$, $1$, $10$ and the slip solid ($\kappa = \infty$).}+}
+{+\label{fig:viscosity}+}
+{+\end{figure}+}
+
+{+Interfacial slip and the viscosity of the liquid in the bed complete the picture (\cref{fig:slip_eta}). Slip lowers the tangential coefficient at every clearance, from \valBetaFtHigh{} for a drop without slip to \valBetaFtLow{} for $\beta^* = 0.1$ at $\varepsilon_c$. It lets the drop surface move relative to the adjacent liquid and so moves the drop towards the behaviour of a bubble, as \cref{eq:finf} shows for the unbounded drop. The parameter $\eta$ sets the effective viscosity $\tilde{\mu} = \mu/\eta^2$ of the liquid in the bed. A small $\eta$ makes the bed viscous and stiff, so that it resists like a wall over a wider range of clearances, and $f_n$ at $\varepsilon_c$ falls from \valEtaFnLow{} at $\eta = 0.25$ to \valEtaFnHigh{} at $\eta = 4$. Since the screening length is $1/\alpha$ for every $\eta$ in the scaling of \cref{eq:brinkman}, $\eta$ acts through the ratio of the bed and liquid viscosities and not through the depth of penetration. \Cref{sec:creative} shows that it changes the effective depth of the bed roughly as it changes the slip length of a shear flow over the bed.+}
+
+{+\begin{figure}[!htbp]+}
+{+\centering+}
+{+\includegraphics[width=1\linewidth]{figures/fig7_slip_eta.pdf}+}
+{+\caption{(a) Tangential coefficient $f_t$ for interfacial slip coefficients $\beta^* = 0.1$, $1$, $10$ and $\infty$ (no slip), and (b) normal coefficient $f_n$ for viscosity parameters $\eta = 0.25$, $0.5$, $1$, $2$ and $4$, against $\varepsilon$; reference drop ($\kappa = 1$) and bed ($\alpha = 10$, $\sigma = 0.3$) otherwise.}+}
+{+\label{fig:slip_eta}+}
+{+\end{figure}+}
+
+{+\subsection{The stress jump and its admissible range}+}
+{+\label{sec:res_sigma}+}
+
+{+The stress jump enters only the tangential-stress condition on the plane, \cref{eq:bc_plane_jump}, and \cref{fig:stressjump} shows that it acts mostly on the tangential motion and on the rotation. For $\alpha = 3$, where the term $\sigma\alpha/\eta$ is comparable with the viscous terms, raising $\sigma$ from $-0.9$ to $0.9$ increases $f_t$ at $\varepsilon_c$ by \valSigFtChange{}\% but $f_n$ by only \valSigFnChange{}\%; the normal coefficient changes at all only because the squeeze flow has a radial velocity along the plane. A positive $\sigma$ adds friction to the slip of the bed surface and so makes the bed more like a wall, whereas a negative $\sigma$ does the opposite. The toroidal reflection factor \cref{eq:toroidal} shows how far a negative $\sigma$ can go. Its denominator $\tau + \eta^{-2}\lambda + \sigma\alpha/\eta$ is smallest at $\tau = 0$, where it equals $\alpha(\eta^{-2} + \sigma/\eta)$, so \finding{the reflected shear flow stays bounded for every wavenumber only if $\sigma > -1/\eta$; below this bound the plane problem has no bounded solution}. This is a condition on the coefficient of the stress-jump model of Ochoa-Tapia and Whitaker~\cite{ochoatapia1995momentum} that any use of the model near a moving particle must respect.+}
+
+{+\begin{figure}[!htbp]+}
+{+\centering+}
+{+\includegraphics[width=1\linewidth]{figures/fig6_stressjump.pdf}+}
+{+\caption{Effect of the stress-jump coefficient for a bed with $\alpha = 3$ ($\eta = 1$) and the reference drop ($\kappa = 1$, $\beta^* = 10$): (a) tangential coefficient $f_t$ and (b) rolling ratio $\chi = \Omega_y/U_x$ against $\varepsilon$, for $\sigma$ from $-0.9$ to $0.9$.}+}
+{+\label{fig:stressjump}+}
+{+\end{figure}+}
+
+{+For $-1/\eta < \sigma < 0$, $t_C$ becomes positive at moderate $\tau$, so that the bed surface reinforces the shear flow of the drop instead of opposing it. Close to the bound, at $\sigma = -0.9$, the tangential coefficient is therefore no longer monotonic: it rises to \valSigNegFtMax{} at $\varepsilon \approx \valSigNegFtMaxEps{}$ and then falls to \valSigFtNeg{} at $\varepsilon_c$, because the bed carries the liquid in the gap along with the drop, and the drop rotates against the rolling sense (\cref{fig:stressjump}(b)). This behaviour persists when the wavenumber quadrature is refined. It marks the edge of the range of $\sigma$ in which the stress-jump model gives a resistance that behaves like that of a wall.+}
+
+{+\subsection{Effective depth of the bed and the dissipation budget}+}
+{+\label{sec:creative}+}
+
+{+The parametric results raise two questions that a designer would ask first: can the resistance above a porous bed be predicted from the much better known resistance near an impermeable wall, and which part of the system absorbs the work of the driving force? The levelling off of $f_n$ in \cref{fig:permeability} suggests that, near contact, the bed acts like an impermeable wall placed at some depth below its surface. To test this idea we define, for each clearance $\varepsilon$, the effective clearance $\varepsilon_{\mathrm{eff}}$ at which the same particle near an impermeable no-slip wall has the same coefficient, $f^{\mathrm{wall}}(\varepsilon_{\mathrm{eff}}) = f^{\mathrm{bed}}(\varepsilon)$. We then write the depth of the equivalent wall as $\varepsilon_{\mathrm{eff}} - \varepsilon = c_n/\alpha$ for the normal and $c_t/\alpha$ for the tangential motion, in units of the Brinkman screening length $a/\alpha$. Over $0.03 \leq \varepsilon \leq 0.3$ the normal depth $c_n$ is nearly independent of $\varepsilon$ and of $\alpha$, lying between \valCNormalMin{} and \valCNormalMax{} for drops and slip solids over beds with $\alpha = 1$ to $30$. \finding{With the single value $c_n = \valCNormal{}$, the normal coefficients of drops and slip solids over all these beds collapse onto the impermeable-wall curves to within \valCollapseErr{}\% for $\varepsilon \leq 1$} (\cref{fig:effective_gap}(a)). The rule $f_n^{\mathrm{bed}}(\varepsilon) \approx f_n^{\mathrm{wall}}(\varepsilon + c_n/\alpha)$ thus gives the normal resistance over a porous bed from the wall result alone, for which accurate solutions and lubrication forms exist~\cite{brenner1961slow,cox1967slow}.+}
+
+{+For the tangential motion, the length to compare with is the slip length $\ell_s$ of a uniform shear flow over the bed. A shear flow $u_x = \dot\gamma(z + \ell_s)$ with shear rate $\dot\gamma$ above the plane, matched to a bed flow $v_x = \dot\gamma\ell_s\e^{\alpha z}$ that solves \cref{eq:brinkman} with uniform pressure, is continuous at $z = 0$ and satisfies the stress jump \cref{eq:bc_plane_jump} only if $\dot\gamma - \eta^{-2}\alpha\dot\gamma\ell_s = (\sigma\alpha/\eta)\dot\gamma\ell_s$, which gives+}
+{+\begin{equation}+}
+{+\ell_s = \frac{\eta^2}{\alpha\left(1 + \sigma\eta\right)}.+}
+{+\label{eq:slip_length}+}
+{+\end{equation}+}
+{+This length is positive precisely when $\sigma > -1/\eta$, the bound of \cref{sec:res_sigma}. \Cref{fig:effective_gap}(b) shows that the tangential depth $c_t$ follows $\alpha\ell_s$ over more than two decades of $\alpha\ell_s$, set by $\eta$ and $\sigma$, with $c_t/(\alpha\ell_s)$ between \valCtRatioMin{} and \valCtRatioMax{}. The exception is $\sigma = -0.9$, close to the bound, where the shear response of the bed is no longer that of a slipping plane. The normal depth also grows with $\eta$, but more slowly than $\alpha\ell_s$. For the tangential motion the bed thus behaves like an impermeable wall located a little more than one slip length below its surface, in the spirit of the slip condition that Beavers and Joseph~\cite{beavers1967boundary} introduced for a liquid flowing over a naturally permeable wall. For the normal motion it behaves like a wall about $\valCNormal{}$ screening lengths below its surface.+}
+
+{+\begin{figure}[!htbp]+}
+{+\centering+}
+{+\includegraphics[width=1\linewidth]{figures/fig13_effective_gap.pdf}+}
+{+\caption{Effective depth of the bed. (a) Normal coefficient of the drop ($\kappa = 1$, filled markers) and of the slip solid (open markers), both with $\beta^* = 10$, over beds with $\alpha = 1$ to $30$ ($\eta = 1$, $\sigma = 0.3$), plotted against $\varepsilon + c_n/\alpha$ with $c_n = \valCNormal{}$, and the impermeable-wall curves (solid line: drop; dashed: slip solid). (b) Normal and tangential depths $c_n$ and $c_t$ (mean over $0.03 \leq \varepsilon \leq 0.3$; bars: range) against $\alpha\ell_s$ from \cref{eq:slip_length}, for the $\sigma$ family at $\alpha = 3$ and the $\eta$ family at $\alpha = 10$.}+}
+{+\label{fig:effective_gap}+}
+{+\end{figure}+}
+
+{+Where the work of the driving force goes follows from the power balance \cref{eq:app_power} of the three regions, derived in \cref{app:power}. For unit velocity the drag power is $6\pi f$, with $f$ the coefficient of the motion considered. It equals the sum of four terms: the viscous dissipation $D_{\mathrm{ext}}$ in the outer liquid, the dissipation $D_{\mathrm{int}}$ inside the drop, the work $D_{\mathrm{slip}} = (1/\beta^*)\int_S |\mathsf{P}\cdot\mathsf{T}\cdot\bm{n}|^2\,\dd S$ done against interfacial slip, and the power $D_{\mathrm{bed}}$ transmitted through the plane into the bed, where the Brinkman flow and the stress jump dissipate it. The drop is torque-free, so no power goes into its rotation. Each term was evaluated from the second solution by quadrature over the drop surface and over the plane, with $D_{\mathrm{ext}}$ obtained from its boundary integrals, so that the balance closes by construction. The checks are that every term is positive, that $D_{\mathrm{bed}}$ converges as the plane integral is extended, and that the drag recomputed in these runs agrees with the parametric data to \valBudgetConsistency{}.+}
+
+{+\Cref{fig:dissipation}(a,b) shows the shares for the reference drop. Far from the bed the outer liquid takes \valExtShareFar{}\% of the normal power, but at $\varepsilon_c$ only \valExtShareN{}\%, because the bed then absorbs \valBedShareN{}\%; at an impermeable wall the outer liquid takes \valExtShareWall{}\% at the same clearance. \finding{The squeeze flow that an impermeable wall must dissipate inside the gap is largely diverted into the bed, which is why the normal resistance levels off instead of diverging}, in line with the relief of the lubrication pressure by permeation found by Goren~\cite{goren1979hydrodynamic}. For the tangential motion the bed takes only \valBedShareT{}\% at $\varepsilon_c$ over the reference bed and \valBedShareTOne{}\% over the bed with $\alpha = 1$ (\cref{fig:dissipation}(c)), consistent with the weak effect of permeability on $f_t$. The interior of the drop takes \valIntShareN{}\% of the normal power at $\varepsilon_c$, and interfacial slip never more than \valSlipShareMax{}\%. The bed share also shows how far the bed reaches: it is \valBedShareNHalf{}\% at $\varepsilon = 0.5$ over the reference bed but several times larger over the bed with $\alpha = 1$, whose screening length is ten times longer.+}
+
+{+\begin{figure}[!htbp]+}
+{+\centering+}
+{+\includegraphics[width=1\linewidth]{figures/fig14_dissipation.pdf}+}
+{+\caption{Dissipation budget of the reference drop ($\kappa = 1$, $\beta^* = 10$). Shares of the drag power absorbed by the outer liquid, the drop interior, interfacial slip and the bed for (a) the normal and (b) the tangential motion over the reference bed ($\alpha = 10$, $\eta = 1$, $\sigma = 0.3$). (c) Share absorbed by the bed for $\alpha = 1$ and $10$, normal (solid) and tangential (dashed) motion. (d) Relative error of the first-order slip estimate $f(\infty) - I_s/(6\pi\beta^*)$ against the full solution at $\beta^* = 10$. Markers: computed clearances; lines and areas: interpolation in $\ln\varepsilon$.}+}
+{+\label{fig:dissipation}+}
+{+\end{figure}+}
+
+{+The slip term gives a second use of the budget, exact to first order in $1/\beta^*$. The Lorentz reciprocal theorem (\cref{app:reciprocity}) gives the first-order effect of slip from the solution without slip alone, $f(\beta^*) \approx f(\infty) - I_s/(6\pi\beta^*)$, where $I_s = \int_S |\mathsf{P}\cdot\mathsf{T}\cdot\bm{n}|^2\,\dd S$ is evaluated for $\beta^* \to \infty$. \Cref{fig:dissipation}(d) compares this estimate with the full solution at $\beta^* = 10$. The error is \valSlipIdErrFar{}\% far from the bed and grows only to \valSlipIdErrMax{}\% at $\varepsilon_c$, which is the size of the neglected term of order $\beta^{*-2}$. The slip correction therefore does not become singular as the gap closes, consistent with the bounded tangential traction on a drop over a permeable bed, and for moderate slip the resistance of a slip drop follows from the no-slip solution and one surface integral.+}
+
+=================== sections/results.tex
+diff --git a/home/user/rp_agent/papers/skewed-descent-of-a-slip-sphere-toward-a-stress-jump-porous/versions/v1/sections/results.tex b/home/user/rp_agent/papers/skewed-descent-of-a-slip-sphere-toward-a-stress-jump-porous/versions/v1/sections/results.tex
+deleted file mode 100644
+index 4064a39..0000000
+--- a/home/user/rp_agent/papers/skewed-descent-of-a-slip-sphere-toward-a-stress-jump-porous/versions/v1/sections/results.tex
++++ /dev/null
+@@ -1,268 +0,0 @@
+[-\section{Results and discussion}-]
+[-\label{sec:results}-]
+
+[-Two questions decide whether a slip drop that falls obliquely onto a porous bed lands where, when and how it is aimed: how strongly the bed resists the normal and the tangential motion of the drop as the gap closes, and how this resistance depends on the permeability, the stress jump, the drop viscosity and the interfacial slip. Before these questions can be answered, the two solutions of \cref{sec:analysis} have to be shown to be correct and converged, because every later conclusion about trajectories and contact times rests on resistance coefficients computed near contact, where a few per cent of error changes the sign of small effects such as the rotation of the drop. The calculations use the reference state of \cref{tab:parameters} unless stated otherwise: a drop of equal viscosity ($\kappa = 1$) with moderate slip ($\beta^* = 10$) above a bed with $\alpha = 10$, $\eta = 1$ and $\sigma = 0.3$. Each parametric family varies one quantity about this state, and every coefficient is computed at \valSweepNGaps{} clearances spaced geometrically from $\varepsilon = 0.03$ to $\varepsilon = 10$, with the truncation increased as the gap closes ($N = 24$ for $\varepsilon \geq 0.5$, $N = 32$ for $\varepsilon \geq 0.1$, $N = 40$ for $\varepsilon \geq 0.05$ and $N = 48$ below). The curves in the figures are cubic splines in $\ln\varepsilon$ through these values; leaving out every second clearance and interpolating from the others changes the coefficients by less than \valSplineHoldout{}, so the interpolation adds nothing to the error budget.-]
+
+[-\begin{table}[!htbp]-]
+[-\centering-]
+[-\caption{Reference values of the dimensionless parameters and the ranges covered by the parametric families. The ranges of $\alpha$, $\sigma$ and $\eta$ follow the estimates for the applications in \cref{tab:applications}.}-]
+[-\label{tab:parameters} \small-]
+[-\begin{tabular}{llll}-]
+[-\toprule Parameter & Meaning & Reference & Range \\-]
+[-\midrule $\kappa$ & viscosity ratio, drop to liquid & $1$ & $0$ (bubble) to $\infty$ (slip solid) \\-]
+[-$\beta^*$ & interfacial slip coefficient & $10$ & $0.1$ to $\infty$ (no slip) \\-]
+[-$\alpha$ & bed radius over Brinkman screening length & $10$ & $0.3$ to $\infty$ (impermeable wall) \\-]
+[-$\eta$ & $(\mu/\tilde{\mu})^{1/2}$, liquid to effective bed viscosity & $1$ & $0.25$ to $4$ \\-]
+[-$\sigma$ & stress-jump coefficient & $0.3$ & $-0.9$ to $0.9$ \\-]
+[-$\varepsilon$ & clearance $(h - a)/a$ & -- & $0.03$ to $10$ \\-]
+[-$\theta$ & angle of the driving force to the normal & $45^\circ$ & $15^\circ$ to $75^\circ$ \\-]
+[-\bottomrule-]
+[-\end{tabular}-]
+[-\end{table}-]
+
+[-\subsection{Validation and agreement of the two solutions}-]
+[-\label{sec:validation}-]
+
+[-The first test is the limit in which every exact result for a sphere near a plane is known: a rigid sphere ($\kappa \to \infty$, $\beta^* \to \infty$) moving near an impermeable no-slip wall. The bed with $\alpha = 10$ is replaced here by the rigid wall, which the Fourier reflection reaches through $t_C = -1$ and the corresponding poloidal factor. \cref{tab:rigid} lists the coefficients at the five separations tabulated by Goldman, Cox and Brenner~\cite{goldman1967slow}. The normal coefficient of the second solution reproduces the exact bipolar series of Brenner~\cite{brenner1961slow} to every printed digit, including $h/a = 1.0453$, where the gap is less than one twentieth of the radius and $f_n = \valTbTwoBrA{}$. The tangential block from the two solutions agrees to every printed digit wherever both apply (the first solution is not used below $h/a = 1.1$), and the coupling coefficients satisfy the reciprocal relation $f_{tr} = \tfrac{4}{3}g_{rt}$ of \cref{app:reciprocity}, which neither solution imposes. A stream-function solution in bipolar coordinates in the manner of Stimson and Jeffery~\cite{stimson1926motion}, coded independently for the slip sphere at a rigid wall, gives the same normal coefficients to round-off and serves as a third check below.-]
+
+[-\begin{table}[!htbp]-]
+[-\centering-]
+[-\caption{Rigid sphere near an impermeable no-slip wall: normal and tangential resistance coefficients from the first (I) and second (II) solutions, against the exact normal coefficient of Brenner~\cite{brenner1961slow}, at the separations of Goldman, Cox and Brenner~\cite{goldman1967slow}. The first solution is not used below $h/a = 1.1$.}-]
+[-\label{tab:rigid} \small-]
+[-\begin{tabular}{ccccccccc}-]
+[-\toprule $h/a$ & $f_n$ (Brenner) & $f_n$ (II) & $f_{tt}$ (I) & $f_{tt}$ (II) & $g_{rr}$ (I) & $g_{rr}$ (II) & $f_{tr}$ (II) & $g_{rt}$ (II) \\-]
+[-\midrule 1.0453 & \valTbTwoBrA & \valTbTwoFnIIA & -- & \valTbTwoFttIIA & -- & \valTbTwoGrrIIA & \valTbTwoFtrIIA & \valTbTwoGrtIIA \\-]
+[-1.1276 & \valTbTwoBrB & \valTbTwoFnIIB & \valTbTwoFttIB & \valTbTwoFttIIB & \valTbTwoGrrIB & \valTbTwoGrrIIB & \valTbTwoFtrIIB & \valTbTwoGrtIIB \\-]
+[-1.5431 & \valTbTwoBrC & \valTbTwoFnIIC & \valTbTwoFttIC & \valTbTwoFttIIC & \valTbTwoGrrIC & \valTbTwoGrrIIC & \valTbTwoFtrIIC & \valTbTwoGrtIIC \\-]
+[-2.3524 & \valTbTwoBrD & \valTbTwoFnIID & \valTbTwoFttID & \valTbTwoFttIID & \valTbTwoGrrID & \valTbTwoGrrIID & \valTbTwoFtrIID & \valTbTwoGrtIID \\-]
+[-3.7622 & \valTbTwoBrE & \valTbTwoFnIIE & \valTbTwoFttIE & \valTbTwoFttIIE & \valTbTwoGrrIE & \valTbTwoGrrIIE & \valTbTwoFtrIIE & \valTbTwoGrtIIE \\-]
+[-\bottomrule-]
+[-\end{tabular}-]
+[-\end{table}-]
+
+[-The second test brings in the bed. Faltas et al.~\cite{faltas2021axisymmetric} computed the normal resistance of a slip solid sphere ($\beta^* = 5$) approaching the same Brinkman half-space with the stress jump, and tabulated the wall-correction factor $W_t = f_n/f_\infty$ for $\sigma = 0.1$ and several $(\eta, \alpha)$. \cref{tab:faltas} sets their values beside those of the two present solutions, and \cref{fig:validation} shows the same comparison against $\delta = a/h$. The two present solutions agree with each other to \valFaltasMethodAgree{} or better over the whole table. They also agree with the earlier values at $\delta = 0.2$, but they exceed the earlier values more and more as the sphere approaches the bed, by up to \valFaltasMaxDev{}\% for the least permeable beds at $\delta = 0.8$ and $0.9$ (\cref{fig:validation}(b)); for the second table of Faltas et al.\ ($\sigma = 0.3$, $\eta = 0.4$) the largest difference is \valFaltasTabOneMaxDev{}\%. The present values are confirmed by a third, independent calculation in the impermeable limit: the bipolar stream-function solution for the slip sphere at a rigid wall gives $W_t = \valTbThrBipolarD{}$ at $\delta = 0.8$ and $\valTbThrBipolarE{}$ at $\delta = 0.9$, the values of the present solutions in the last row of \cref{tab:faltas} and not the earlier ones. The difference grows with the closeness of approach in the way that a truncated expansion converges, which suggests that the earlier values were limited by the number of terms retained; the present values are proposed as corrected benchmarks for this problem.-]
+
+[-\begin{table}[!htbp]-]
+[-\centering-]
+[-\caption{Normal wall-correction factor $W_t = f_n/f_\infty$ of a slip solid sphere ($\beta^* = 5$) approaching a Brinkman half-space with $\sigma = 0.1$, from Faltas et al.~\cite{faltas2021axisymmetric} (their Table 2) and from the first (I) and second (II) present solutions, against $\delta = a/h$. The row $\alpha = \infty$ is the impermeable no-slip wall.}-]
+[-\label{tab:faltas} \small-]
+[-\begin{tabular}{llccccc}-]
+[-\toprule-]
+[- & & $\delta = 0.2$ & $0.4$ & $0.6$ & $0.8$ & $0.9$ \\-]
+[-\midrule \multirow{3}{*}{$\eta=0.5$, $\alpha=0.001$} & Faltas et al. & \valTbThrPubAA & \valTbThrPubAB & \valTbThrPubAC & \valTbThrPubAD & \valTbThrPubAE \\-]
+[- & I & \valTbThrIAA & \valTbThrIAB & \valTbThrIAC & \valTbThrIAD & \valTbThrIAE \\-]
+[- & II & \valTbThrIIAA & \valTbThrIIAB & \valTbThrIIAC & \valTbThrIIAD & \valTbThrIIAE \\ \midrule \multirow{3}{*}{$\eta=0.5$, $\alpha=1$} & Faltas et al. & \valTbThrPubBA & \valTbThrPubBB & \valTbThrPubBC & \valTbThrPubBD & \valTbThrPubBE \\-]
+[- & I & \valTbThrIBA & \valTbThrIBB & \valTbThrIBC & \valTbThrIBD & \valTbThrIBE \\-]
+[- & II & \valTbThrIIBA & \valTbThrIIBB & \valTbThrIIBC & \valTbThrIIBD & \valTbThrIIBE \\ \midrule \multirow{3}{*}{$\eta=0.5$, $\alpha=10$} & Faltas et al. & \valTbThrPubCA & \valTbThrPubCB & \valTbThrPubCC & \valTbThrPubCD & \valTbThrPubCE \\-]
+[- & I & \valTbThrICA & \valTbThrICB & \valTbThrICC & \valTbThrICD & \valTbThrICE \\-]
+[- & II & \valTbThrIICA & \valTbThrIICB & \valTbThrIICC & \valTbThrIICD & \valTbThrIICE \\ \midrule \multirow{3}{*}{$\eta=0.5$, $\alpha=100$} & Faltas et al. & \valTbThrPubDA & \valTbThrPubDB & \valTbThrPubDC & \valTbThrPubDD & \valTbThrPubDE \\-]
+[- & I & \valTbThrIDA & \valTbThrIDB & \valTbThrIDC & \valTbThrIDD & \valTbThrIDE \\-]
+[- & II & \valTbThrIIDA & \valTbThrIIDB & \valTbThrIIDC & \valTbThrIIDD & \valTbThrIIDE \\ \midrule \multirow{3}{*}{$\eta=0.9$, $\alpha=0.001$} & Faltas et al. & \valTbThrPubEA & \valTbThrPubEB & \valTbThrPubEC & \valTbThrPubED & \valTbThrPubEE \\-]
+[- & I & \valTbThrIEA & \valTbThrIEB & \valTbThrIEC & \valTbThrIED & \valTbThrIEE \\-]
+[- & II & \valTbThrIIEA & \valTbThrIIEB & \valTbThrIIEC & \valTbThrIIED & \valTbThrIIEE \\ \midrule \multirow{3}{*}{$\eta=0.9$, $\alpha=1$} & Faltas et al. & \valTbThrPubFA & \valTbThrPubFB & \valTbThrPubFC & \valTbThrPubFD & \valTbThrPubFE \\-]
+[- & I & \valTbThrIFA & \valTbThrIFB & \valTbThrIFC & \valTbThrIFD & \valTbThrIFE \\-]
+[- & II & \valTbThrIIFA & \valTbThrIIFB & \valTbThrIIFC & \valTbThrIIFD & \valTbThrIIFE \\ \midrule \multirow{3}{*}{$\eta=0.9$, $\alpha=10$} & Faltas et al. & \valTbThrPubGA & \valTbThrPubGB & \valTbThrPubGC & \valTbThrPubGD & \valTbThrPubGE \\-]
+[- & I & \valTbThrIGA & \valTbThrIGB & \valTbThrIGC & \valTbThrIGD & \valTbThrIGE \\-]
+[- & II & \valTbThrIIGA & \valTbThrIIGB & \valTbThrIIGC & \valTbThrIIGD & \valTbThrIIGE \\ \midrule \multirow{3}{*}{$\eta=0.5$, $\alpha=\infty$} & Faltas et al. & \valTbThrPubHA & \valTbThrPubHB & \valTbThrPubHC & \valTbThrPubHD & \valTbThrPubHE \\-]
+[- & I & \valTbThrIHA & \valTbThrIHB & \valTbThrIHC & \valTbThrIHD & \valTbThrIHE \\-]
+[- & II & \valTbThrIIHA & \valTbThrIIHB & \valTbThrIIHC & \valTbThrIIHD & \valTbThrIIHE \\-]
+[-\bottomrule-]
+[-\end{tabular}-]
+[-\end{table}-]
+
+[-\begin{figure}[!htbp]-]
+[-\centering-]
+[-\includegraphics[width=1\linewidth]{figures/fig2_validation.pdf}-]
+[-\caption{Normal resistance of a slip solid sphere ($\beta^* = 5$, $\sigma = 0.1$) approaching a Brinkman half-space. (a) Wall-correction factor $W_t = f_n/f_\infty$ against $\delta = a/h$: second solution (lines), first solution (small filled markers) and the values of Faltas et al.~\cite{faltas2021axisymmetric} (large open markers). (b) Excess of the second solution over the earlier values, in per cent.}-]
+[-\label{fig:validation}-]
+[-\end{figure}-]
+
+[-Drops and bubbles add the interior flow and the Navier slip at a mobile interface, which neither test above exercises. Far from any boundary, the computed drag equals the closed form \cref{eq:finf} to round-off for every $\kappa$ and $\beta^*$ tested. Near a rigid wall, \cref{tab:drops} gives the normal and tangential coefficients of a bubble and of drops with $\kappa = 1$ and $10$ at four separations, together with the estimate $f_\infty/(1 - c f_\infty/h)$ from the first reflection, with $c = 9/8$ for the normal and $c = 9/16$ for the tangential motion. The two solutions agree to every printed digit, and the first-reflection estimates approach them as $h$ grows: their relative error falls by more than an order of magnitude between $h/a = 1.5$ and $h/a = 5$, as expected of an expansion in powers of $a/h$.-]
+
+[-\begin{table}[!htbp]-]
+[-\centering-]
+[-\caption{Bubble ($\kappa = 0$) and drops ($\kappa = 1$, $10$) without interfacial slip near an impermeable no-slip wall: normal and tangential coefficients from the first (I) and second (II) solutions and the first-reflection estimates $f_\infty/(1 - c f_\infty a/h)$ with $c = 9/8$ (normal, $R_n$) and $c = 9/16$ (tangential, $R_t$).}-]
+[-\label{tab:drops} \small-]
+[-\begin{tabular}{cccccccc}-]
+[-\toprule $\kappa$ & $h/a$ & $f_n$ (I) & $f_n$ (II) & $f_t$ (I) & $f_t$ (II) & $R_n$ & $R_t$ \\-]
+[-\midrule 0 & 1.5 & \valTbFouFnIAA & \valTbFouFnIIAA & \valTbFouFtIAA & \valTbFouFtIIAA & \valTbFouRnAA & \valTbFouRtAA \\-]
+[-0 & 2 & \valTbFouFnIAB & \valTbFouFnIIAB & \valTbFouFtIAB & \valTbFouFtIIAB & \valTbFouRnAB & \valTbFouRtAB \\-]
+[-0 & 3 & \valTbFouFnIAC & \valTbFouFnIIAC & \valTbFouFtIAC & \valTbFouFtIIAC & \valTbFouRnAC & \valTbFouRtAC \\-]
+[-0 & 5 & \valTbFouFnIAD & \valTbFouFnIIAD & \valTbFouFtIAD & \valTbFouFtIIAD & \valTbFouRnAD & \valTbFouRtAD \\ \midrule 1 & 1.5 & \valTbFouFnIBA & \valTbFouFnIIBA & \valTbFouFtIBA & \valTbFouFtIIBA & \valTbFouRnBA & \valTbFouRtBA \\-]
+[-1 & 2 & \valTbFouFnIBB & \valTbFouFnIIBB & \valTbFouFtIBB & \valTbFouFtIIBB & \valTbFouRnBB & \valTbFouRtBB \\-]
+[-1 & 3 & \valTbFouFnIBC & \valTbFouFnIIBC & \valTbFouFtIBC & \valTbFouFtIIBC & \valTbFouRnBC & \valTbFouRtBC \\-]
+[-1 & 5 & \valTbFouFnIBD & \valTbFouFnIIBD & \valTbFouFtIBD & \valTbFouFtIIBD & \valTbFouRnBD & \valTbFouRtBD \\ \midrule 10 & 1.5 & \valTbFouFnICA & \valTbFouFnIICA & \valTbFouFtICA & \valTbFouFtIICA & \valTbFouRnCA & \valTbFouRtCA \\-]
+[-10 & 2 & \valTbFouFnICB & \valTbFouFnIICB & \valTbFouFtICB & \valTbFouFtIICB & \valTbFouRnCB & \valTbFouRtCB \\-]
+[-10 & 3 & \valTbFouFnICC & \valTbFouFnIICC & \valTbFouFtICC & \valTbFouFtIICC & \valTbFouRnCC & \valTbFouRtCC \\-]
+[-10 & 5 & \valTbFouFnICD & \valTbFouFnIICD & \valTbFouFtICD & \valTbFouFtIICD & \valTbFouRnCD & \valTbFouRtCD \\-]
+[-\bottomrule-]
+[-\end{tabular}-]
+[-\end{table}-]
+
+[-The last test concerns the configuration of interest, where no independent result exists, so that the two solutions can only be checked against each other and against their own convergence. \cref{tab:agreement} lists both coefficients for the bubble, the drop and the slip solid above the reference bed, with the change from $N = 40$ to $N = 48$ in the second solution and the relative difference between the solutions, and \cref{fig:convergence} shows the convergence with $N$ over a wider range of truncations. For $\varepsilon \geq 0.1$ the two solutions, which place their singularities at different points ($z_s = h$ and $z_s = (h^2 - 1)^{1/2}$) and use different collocation sets, agree to \valMethodAgreeMax{} or better, and the change with $N$ falls exponentially, to \valConvTenth{} at $\varepsilon = 0.1$ between $N = 32$ and $N = 56$. At $\varepsilon = 0.03$ the first solution no longer converges and the second reaches a floor: from $N = 32$ to $N = 56$ the coefficients change by at most \valConvFloor{}, and the residual of the boundary conditions stays near $\valResidFloor{}$. Refining the wavenumber quadrature changes $f_n$ by $\valFloorQuad{}$ there, while enlarging the collocation set from $2N$ to $3N$ points changes it by $\valFloorColloc{}$, so the floor comes from the least-squares fit of the drop conditions with a series whose terms decay slowly when the gap is this narrow, and not from the reflection. The accuracy of every coefficient used below is therefore about $\valConvFloor{}$ at the smallest clearance and better than $10^{-6}$ for $\varepsilon \geq 0.1$; the reciprocal relation $f_{tr} = \tfrac{4}{3}g_{rt}$ for the slip solid, which neither solution imposes, holds to the same accuracy (last column of \cref{tab:agreement}).-]
+
+[-\begin{table}[!htbp]-]
+[-\centering-]
+[-\caption{Normal and tangential coefficients of a bubble, a drop ($\kappa = 1$) and a slip solid, all with $\beta^* = 10$, above the reference bed ($\alpha = 10$, $\eta = 1$, $\sigma = 0.3$), from the second solution with $N = 48$; $\Delta_N$ is the relative change from $N = 40$, $\Delta_{\mathrm{I}}$ the relative difference from the first solution ($N = 32$; not converged at $\varepsilon = 0.03$), and the last column the reciprocity residual $|f_{tr} - \tfrac{4}{3}g_{rt}|/|f_{tr}|$ of the slip solid.}-]
+[-\label{tab:agreement} \small-]
+[-\begin{tabular}{lcccccccc}-]
+[-\toprule-]
+[- & $\varepsilon$ & $f_n$ & $\Delta_N$ & $\Delta_{\mathrm{I}}$ & $f_t$ & $\Delta_N$ & $\Delta_{\mathrm{I}}$ & reciprocity \\-]
+[-\midrule bubble & 0.03 & \valTbFivValFnAA & \valTbFivConvFnAA & -- & \valTbFivValFtAA & \valTbFivConvFtAA & -- & -- \\-]
+[-bubble & 0.1 & \valTbFivValFnAB & \valTbFivConvFnAB & \valTbFivDiffFnAB & \valTbFivValFtAB & \valTbFivConvFtAB & \valTbFivDiffFtAB & -- \\-]
+[-bubble & 1 & \valTbFivValFnAC & \valTbFivConvFnAC & \valTbFivDiffFnAC & \valTbFivValFtAC & \valTbFivConvFtAC & \valTbFivDiffFtAC & -- \\-]
+[-bubble & 3 & \valTbFivValFnAD & \valTbFivConvFnAD & \valTbFivDiffFnAD & \valTbFivValFtAD & \valTbFivConvFtAD & \valTbFivDiffFtAD & -- \\ \midrule drop & 0.03 & \valTbFivValFnBA & \valTbFivConvFnBA & -- & \valTbFivValFtBA & \valTbFivConvFtBA & -- & -- \\-]
+[-drop & 0.1 & \valTbFivValFnBB & \valTbFivConvFnBB & \valTbFivDiffFnBB & \valTbFivValFtBB & \valTbFivConvFtBB & \valTbFivDiffFtBB & -- \\-]
+[-drop & 1 & \valTbFivValFnBC & \valTbFivConvFnBC & \valTbFivDiffFnBC & \valTbFivValFtBC & \valTbFivConvFtBC & \valTbFivDiffFtBC & -- \\-]
+[-drop & 3 & \valTbFivValFnBD & \valTbFivConvFnBD & \valTbFivDiffFnBD & \valTbFivValFtBD & \valTbFivConvFtBD & \valTbFivDiffFtBD & -- \\ \midrule slip solid & 0.03 & \valTbFivValFnCA & \valTbFivConvFnCA & -- & \valTbFivValFtCA & \valTbFivConvFtCA & -- & \valTbFivRecA \\-]
+[-slip solid & 0.1 & \valTbFivValFnCB & \valTbFivConvFnCB & \valTbFivDiffFnCB & \valTbFivValFtCB & \valTbFivConvFtCB & \valTbFivDiffFtCB & \valTbFivRecB \\-]
+[-slip solid & 1 & \valTbFivValFnCC & \valTbFivConvFnCC & \valTbFivDiffFnCC & \valTbFivValFtCC & \valTbFivConvFtCC & \valTbFivDiffFtCC & \valTbFivRecC \\-]
+[-slip solid & 3 & \valTbFivValFnCD & \valTbFivConvFnCD & \valTbFivDiffFnCD & \valTbFivValFtCD & \valTbFivConvFtCD & \valTbFivDiffFtCD & \valTbFivRecD \\-]
+[-\bottomrule-]
+[-\end{tabular}-]
+[-\end{table}-]
+
+[-\begin{figure}[!htbp]-]
+[-\centering-]
+[-\includegraphics[width=1\linewidth]{figures/fig3_convergence.pdf}-]
+[-\caption{Error analysis for the reference bed ($\alpha = 10$, $\eta = 1$, $\sigma = 0.3$, $\beta^* = 10$). (a) Relative change of $f_n$ of the second solution with the truncation $N$, measured from $N = 56$, for the slip solid (filled markers, solid lines) and the bubble (open markers, dashed lines) at three clearances. (b) Relative difference between the two solutions for $f_n$ (solid lines) and $f_t$ (dashed lines) against $\varepsilon$.}-]
+[-\label{fig:convergence}-]
+[-\end{figure}-]
+
+[-\subsection{How the bed, the drop and its interface set the resistance}-]
+[-\label{sec:resistance}-]
+
+[-An impermeable wall resists the approach of a sphere without bound: the liquid squeezed out of the gap must pass through a channel of width $\varepsilon$, and $f_n$ grows as $1/\varepsilon$~\cite{cox1967slow}. A permeable bed offers the squeezed liquid a second way out, into the bed, and the question for the descent is how much of the resistance survives. \cref{fig:permeability} answers it for the reference drop. Far from the bed every curve tends to $f_\infty = \valFinfDrop{}$, and the bed is felt only when $\varepsilon$ is of order one. Closer in, the curves separate, and the order is the same at every clearance, with the resistance growing with $\alpha$ towards the impermeable limit. The normal coefficient is affected far more than the tangential one: at $\varepsilon_c$ the impermeable wall resists the normal motion \valFnRatioWall{} times more than the bed with $\alpha = 1$ ($f_n = \valFnCWall{}$ against \valFnCAlphaOne{}), but the tangential motion only \valFtRatioWall{} times more ($f_t = \valFtCWall{}$ against \valFtCAlphaOne{}). Above a permeable bed, $f_n$ no longer grows as the gap closes but levels off at a value set by $\alpha$, in line with the finite contact force found by Goren~\cite{goren1979hydrodynamic} and by Ramon et al.~\cite{ramon2013hydrodynamic} for a solid sphere and a thin permeable wall. \finding{The levelling off has a simple quantitative form: near contact the bed acts as an impermeable wall placed a distance of about $\valCNormal{}/\alpha$ below its surface, that is, about $\valCNormal{}$ Brinkman screening lengths deep} (\cref{sec:creative}). The tangential motion is less affected because its resistance near an impermeable wall grows only logarithmically~\cite{goldman1967slow,oneill1967slow}: it comes from the shear of the liquid across the whole near-contact region rather than from the squeeze in the narrowest part of the gap, and the bed relieves a shear much less than a pressure.-]
+
+[-\begin{figure}[!htbp]-]
+[-\centering-]
+[-\includegraphics[width=1\linewidth]{figures/fig4_permeability.pdf}-]
+[-\caption{Effect of the permeability of the bed on a drop with $\kappa = 1$, $\beta^* = 10$ ($\eta = 1$, $\sigma = 0.3$): (a) normal coefficient $f_n$ and (b) tangential coefficient $f_t$ against the clearance $\varepsilon$, for $\alpha = 1$, $3$, $10$, $30$ and the impermeable wall ($\alpha = \infty$). Lines: interpolation in $\ln\varepsilon$; markers: computed values (every second clearance).}-]
+[-\label{fig:permeability}-]
+[-\end{figure}-]
+
+[-The viscosity of the drop moves all the curves together (\cref{fig:viscosity}). A bubble ($\kappa = 0$) has the lowest resistance at every clearance and a slip solid ($\kappa \to \infty$) the highest, in the order of their unbounded values, $f_\infty = \valFinfBubble{}$ and \valFinfSolid{}. Near the bed the spread grows: at $\varepsilon_c$, $f_n$ is \valFnCBubble{} for the bubble and \valFnCSolid{} for the slip solid. The mobile interface lets the liquid in the gap be swept along the drop surface instead of being sheared against it, which lowers the gap pressure and the gap shear together. Drops with $\kappa = 10$ are already close to the slip solid, because the internal circulation of a drop is proportional to $1/(1 + \kappa)$ and is small for viscous drops. Interface mobility and bed permeability therefore act in the same direction, and the map of \cref{sec:descent} shows how they combine in the contact time.-]
+
+[-\begin{figure}[!htbp]-]
+[-\centering-]
+[-\includegraphics[width=1\linewidth]{figures/fig5_viscosity.pdf}-]
+[-\caption{Effect of the viscosity ratio over the reference bed ($\alpha = 10$, $\eta = 1$, $\sigma = 0.3$, $\beta^* = 10$): (a) $f_n$ and (b) $f_t$ against $\varepsilon$ for a bubble ($\kappa = 0$), drops with $\kappa = 0.1$, $1$, $10$ and the slip solid ($\kappa = \infty$).}-]
+[-\label{fig:viscosity}-]
+[-\end{figure}-]
+
+[-The stress jump enters only the tangential-stress condition on the plane, \cref{eq:bc_plane_jump}, and \cref{fig:stressjump} shows that it acts mostly on the tangential motion and on the rotation. For $\alpha = 3$, where the term $\sigma\alpha/\eta$ is comparable with the viscous terms, raising $\sigma$ from $-0.9$ to $0.9$ increases $f_t$ at $\varepsilon_c$ by \valSigFtChange{}\% but $f_n$ by only \valSigFnChange{}\%; the normal coefficient changes at all only because the squeeze flow has a radial velocity along the plane. A positive $\sigma$ is an extra friction on the slip of the bed surface, so the bed becomes more like a wall. A negative $\sigma$ does the opposite, and the toroidal reflection factor \cref{eq:toroidal} shows how far this can go. Its denominator $\tau + \eta^{-2}\xi + \sigma\alpha/\eta$ is smallest at $\tau = 0$, where it equals $\alpha(\eta^{-2} + \sigma/\eta)$, so \finding{the reflected shear flow stays bounded for every wavenumber only if $\sigma > -1/\eta$; below this bound the plane problem has no bounded solution}, which is a condition on the coefficient of the stress-jump model of Ochoa-Tapia and Whitaker~\cite{ochoatapia1995momentum} that any use of it near a moving particle must respect. For $-1/\eta < \sigma < 0$, $t_C$ becomes positive at moderate $\tau$: the bed surface reinforces the shear flow of the drop instead of opposing it. Close to the bound, at $\sigma = -0.9$, the tangential coefficient is therefore no longer monotonic. It rises to \valSigNegFtMax{} at $\varepsilon \approx \valSigNegFtMaxEps{}$ and then falls to \valSigFtNeg{} at $\varepsilon_c$, because the bed carries the liquid in the gap along with the drop, and the drop rotates against the rolling sense (\cref{fig:stressjump}(b)). This behaviour persists when the wavenumber quadrature is refined, and it bounds the range of $\sigma$ in which the stress-jump model can be used near a moving particle.-]
+
+[-\begin{figure}[!htbp]-]
+[-\centering-]
+[-\includegraphics[width=1\linewidth]{figures/fig6_stressjump.pdf}-]
+[-\caption{Effect of the stress-jump coefficient for a bed with $\alpha = 3$ ($\eta = 1$) and the reference drop ($\kappa = 1$, $\beta^* = 10$): (a) tangential coefficient $f_t$ and (b) rolling ratio $\chi = \Omega_y/U_x$ against $\varepsilon$, for $\sigma$ from $-0.9$ to $0.9$.}-]
+[-\label{fig:stressjump}-]
+[-\end{figure}-]
+
+[-Interfacial slip and the viscosity of the liquid in the bed complete the picture (\cref{fig:slip_eta}). Slip lowers the tangential coefficient at every clearance, from \valBetaFtHigh{} for a drop without slip to \valBetaFtLow{} for $\beta^* = 0.1$ at $\varepsilon_c$, because it lets the drop surface move relative to the adjacent liquid and so moves the drop towards bubble behaviour, as \cref{eq:finf} shows for the unbounded drop. The parameter $\eta$ sets the effective viscosity $\tilde{\mu} = \mu/\eta^2$ of the liquid in the bed. A small $\eta$ makes the bed viscous and stiff, so that it resists like a wall over a wider range of clearances, and $f_n$ at $\varepsilon_c$ falls from \valEtaFnLow{} at $\eta = 0.25$ to \valEtaFnHigh{} at $\eta = 4$. Since the screening length is $1/\alpha$ for every $\eta$ in the scaling of \cref{eq:brinkman}, $\eta$ acts through the ratio of the bed and liquid viscosities and not through the depth of penetration, and the effective-gap analysis of \cref{sec:creative} shows that it changes the effective depth of the bed roughly as it changes the slip length of a shear flow over the bed.-]
+
+[-\begin{figure}[!htbp]-]
+[-\centering-]
+[-\includegraphics[width=1\linewidth]{figures/fig7_slip_eta.pdf}-]
+[-\caption{(a) Tangential coefficient $f_t$ for interfacial slip coefficients $\beta^* = 0.1$, $1$, $10$ and $\infty$ (no slip), and (b) normal coefficient $f_n$ for viscosity parameters $\eta = 0.25$, $0.5$, $1$, $2$ and $4$, against $\varepsilon$; reference drop ($\kappa = 1$) and bed ($\alpha = 10$, $\sigma = 0.3$) otherwise.}-]
+[-\label{fig:slip_eta}-]
+[-\end{figure}-]
+
+[-\subsection{Oblique descent: rotation, paths, landing angle and delay}-]
+[-\label{sec:descent}-]
+
+[-The resistance coefficients decide where and when an obliquely driven drop lands, and the descent adds a quantity that the normal approach does not have: the rotation of the drop. For a solid sphere near an impermeable wall, translation parallel to the wall makes the free sphere rotate in the rolling sense~\cite{goldman1967slow}, and one might expect a drop to do the same, more weakly. \cref{fig:rolling} shows that the bed and the mobility of the interface change this expectation in sign as well as in size. For the slip solid (\cref{fig:rolling}(b)), $\chi$ is positive everywhere and vanishes far from the bed, but its value near contact is not largest at the impermeable wall: at $\varepsilon_c$ it is \valChiSolidTen{} for $\alpha = 10$, against \valChiSolidWall{} at the wall and \valChiSolidOne{} for $\alpha = 1$. The rotation is $\chi = -g_{rt}/g_{rr}$, and the computed coefficients show where the maximum comes from: the rotational resistance $g_{rr}$ rises monotonically with $\alpha$, while the coupling $g_{rt}$ between translation and torque is about twice as large for $\alpha = 10$ as for either $\alpha = 1$ or the wall. Since $\chi$ must vanish when the bed disappears ($\alpha \to 0$ with $\eta = 1$) and stays finite at the wall, an interior maximum is possible, and \finding{a moderately permeable bed makes a slip particle roll faster than an impermeable wall does}. For the drop with $\kappa = 1$ (\cref{fig:rolling}(a)), the rotation is in the rolling sense above permeable beds ($\chi = \valChiDropThree{}$ at $\varepsilon_c$ for $\alpha = 3$), but it reverses near an impermeable wall, reaching $\chi = \valChiDropWall{}$ at $\varepsilon_c$. The reversal is not a numerical artefact: at $\varepsilon = 0.1$ the two solutions give $\chi = \valChiDropWallCheck{}$ and agree to \valChiDropWallAgree{}, and it is also present without interfacial slip ($\chi = \valChiDropWallNoSlip{}$ for $\beta^* \to \infty$). A drop is torque-free for any interior motion (\cref{sec:modes}), so no torque balance fixes the sign of its mean rotation, which is instead set by the distribution of tangential traction over the interface. \finding{The reversal needs both a mobile interface and an arresting plane: it disappears as soon as the bed surface can slip ($\alpha \leq 10$ at $\sigma = 0.3$), and it never occurs for the solid}. The maps in \cref{fig:rolling}(c--e) show the same competition at $\varepsilon = 0.05$ over the $(\alpha, \sigma)$ plane. The bubble rotates against the rolling sense at every $\sigma$ for $\alpha \geq 10$, down to $\chi = \valMapChiBubbleMin{}$; the slip solid rolls everywhere except at negative $\sigma$ over permeable beds ($\sigma = -0.9$ with $\alpha \leq 30$, and $\sigma = -0.5$ with $\alpha = 1$), where the bed surface reinforces the gap flow (\cref{sec:resistance}), and it reaches $\chi = \valMapChiSolidMax{}$ for $\alpha = 3$ and $\sigma = 0.9$. The sign of the rotation of a drop near a porous bed is therefore a sensitive indicator of the stress-jump coefficient, which is otherwise difficult to measure~\cite{ochoatapia1995momentum,valdesparada2009computation}.-]
+
+[-\begin{figure}[!htbp]-]
+[-\centering-]
+[-\includegraphics[width=0.95\linewidth]{figures/fig8_rolling.pdf}-]
+[-\caption{Rotation of the descending particle. Rolling ratio $\chi = \Omega_y/U_x$ against $\varepsilon$ for (a) the drop with $\kappa = 1$ and (b) the slip solid, both with $\beta^* = 10$, over beds with $\alpha = 1$, $3$, $10$, $30$ and an impermeable wall ($\eta = 1$, $\sigma = 0.3$); $\chi > 0$ is the rolling sense. (c--e) $100\chi$ at $\varepsilon = 0.05$ on the $(\alpha, \sigma)$ plane for (c) the bubble, (d) the drop and (e) the slip solid.}-]
+[-\label{fig:rolling}-]
+[-\end{figure}-]
+
+[-The path of the drop follows from \cref{eq:trajectory}. Because $f_n > f_t$ near the bed, the approach angle \cref{eq:approach_angle} exceeds the angle $\theta$ of the driving force, and the path turns towards the direction parallel to the bed as the gap closes. \cref{fig:trajectories}(a) shows the paths through the lateral distance $x_c - x$ that remains before the drop reaches the cut-off clearance at the landing point $x_c$; plotted this way, a path along the force would be a straight line of unit slope, and the bending appears as a flattening at small $\varepsilon$. Over the reference bed the bending is weaker than over the impermeable wall (dotted), because the bed lowers $f_n$ much more than $f_t$. \cref{fig:trajectories}(b) gives the local approach angle for $\theta = 45^\circ$: it stays close to $\theta$ above the most permeable bed but reaches $\valPhiCWall{}^\circ$ at the wall, with $\valPhiCDrop{}^\circ$ for the reference bed and $\valPhiCAlphaOne{}^\circ$ for $\alpha = 1$ at $\varepsilon_c$. The total lateral drift \cref{eq:contact_time}, on the other hand, differs by only \valDriftDiff{}\% between the reference bed and the wall, because most of it accumulates far from the bed, where $f_n/f_t$ is close to one. The bed therefore changes the direction in which the drop arrives far more than the place where it lands.-]
+
+[-\begin{figure}[!htbp]-]
+[-\centering-]
+[-\includegraphics[width=1\linewidth]{figures/fig9_trajectories.pdf}-]
+[-\caption{Paths of the reference drop ($\kappa = 1$, $\beta^* = 10$). (a) Clearance $\varepsilon$ against the remaining lateral travel $x_c - x$ to the landing point, for force angles $\theta = 15^\circ$ to $75^\circ$ above the reference bed ($\alpha = 10$, lines) and an impermeable wall (dotted). (b) Local approach angle $\varphi$ against $\varepsilon$ for $\theta = 45^\circ$ and beds with $\alpha = 1$, $3$, $10$, $30$ and $\infty$.}-]
+[-\label{fig:trajectories}-]
+[-\end{figure}-]
+
+[-The time to land is the integral \cref{eq:contact_time}. In units of $a/U_0$, a drop that felt no bed would take $\varepsilon_0 - \varepsilon_c = \valFreeTime{}$ to fall from $\varepsilon_0$ to $\varepsilon_c$ along the normal, and most of $T_c\cos\theta$ is this free fall. The effect of the bed is the delay $\Delta T = T_c\cos\theta - (\varepsilon_0 - \varepsilon_c)$, which \cref{fig:contact_time} shows for the grid of $\kappa$ and $\alpha$ used for the map. The delay is positive and grows with both $\alpha$ and $\kappa$, from \valDelayAlphaOne{} for the reference drop above a bed with $\alpha = 1$ to \valDelayWall{} at the impermeable wall, and it levels off for $\kappa \gtrsim 10$, where the interior of the drop hardly moves. Because $f_n$ levels off as the gap closes over a permeable bed, the delay hardly depends on the cut-off: with $f_n$ held at its value at $\varepsilon_c$, moving the cut-off from $\varepsilon_c$ to zero adds only about \valCutoffAdd{}\% to the delay over the reference bed, so the drop lands in a finite time that is insensitive to whatever happens below $\varepsilon_c$.-]
+
+[-\begin{figure}[!htbp]-]
+[-\centering-]
+[-\includegraphics[width=0.95\linewidth]{figures/fig10_contact_time.pdf}-]
+[-\caption{Delay $\Delta T = T_c\cos\theta - (\varepsilon_0 - \varepsilon_c)$ caused by the bed, in units of $a/U_0$ ($\varepsilon_0 = 10$, $\varepsilon_c = 0.03$, $\beta^* = 10$, $\eta = 1$, $\sigma = 0.3$): (a) against $\alpha$ for the bubble ($\kappa = 0$), the drop with $\kappa = 1$ and the slip solid ($\kappa = \infty$); (b) against $\kappa/(1 + \kappa)$ for $\alpha = 1$, $3$, $10$ and $30$. Markers: computed values; lines: shape-preserving cubic interpolation, whose leave-one-out error is below \valPchipLoo{}\%.}-]
+[-\label{fig:contact_time}-]
+[-\end{figure}-]
+
+[-The angle at which the drop finally arrives, $\varphi_0 = \varphi(\varepsilon_c)$, follows from $\tan\varphi_0 = (f_n/f_t)\tan\theta$ evaluated at $\varepsilon_c$ (\cref{fig:final_angle}). The ratio $f_n/f_t$ at $\varepsilon_c$ is \valTanRatioAlphaOne{} for $\alpha = 1$, \valTanRatioDrop{} for the reference bed and \valTanRatioWall{} at the wall, so a drop driven at $45^\circ$ lands almost along the force above a very permeable bed but nearly parallel to an impermeable one. \cref{fig:final_angle}(b) shows that this ratio hardly depends on $\kappa$: the bubble, the drop and the slip solid land at almost the same angle over the same bed, because interface mobility lowers $f_n$ and $f_t$ in nearly the same proportion, whereas permeability acts mainly on $f_n$. The landing angle is thus a property of the bed, and the delay a property of both the bed and the drop.-]
+
+[-\begin{figure}[!htbp]-]
+[-\centering-]
+[-\includegraphics[width=1\linewidth]{figures/fig11_final_angle.pdf}-]
+[-\caption{Landing angle. (a) Approach angle $\varphi_0$ at $\varepsilon_c$ against the force angle $\theta$ for the reference drop over beds with $\alpha = 1$, $3$, $10$ and $\infty$ (grey: $\varphi_0 = \theta$). (b) $\tan\varphi_0/\tan\theta = f_n/f_t$ at $\varepsilon_c$ against $\alpha$ for the bubble, the drop with $\kappa = 1$ and the slip solid (markers: computed values; lines: interpolation in $\ln\alpha$); the three curves nearly coincide.}-]
+[-\label{fig:final_angle}-]
+[-\end{figure}-]
+
+[-\cref{fig:map} combines the two controls in one map of the delay, scaled by the delay $\Delta T_{\mathrm{wall}}$ of the slip solid at an impermeable wall. The delay grows along every row and every column, from \valMapMin{} for a bubble above the most permeable bed ($\alpha = 0.3$) to \valMapSolidHundred{} for the slip solid above the least permeable one ($\alpha = 100$). The map has a simpler structure than its range suggests. Dividing each row by the top row (the slip solid) gives a factor that hardly depends on $\alpha$: for the bubble it lies between \valSepBubbleMin{} and \valSepBubbleMax{} over the whole range of $\alpha$, and for every $\kappa$ it varies by at most \valSepErr{}\%. \finding{The delay therefore separates, to within a few per cent, into a factor set by the drop and a factor set by the bed, $\Delta T(\kappa, \alpha) \approx \Delta T_{\mathrm{wall}}\,g(\kappa)\,h(\alpha)$}, so that interface mobility shortens the delay by the same proportion over any bed. The drop factor has a simple form as well: \cref{fig:contact_time}(b) shows that the delay is a linear function of $\kappa/(1 + \kappa)$ between the bubble and the slip solid, to within \valLinErr{}\% over the whole map, consistent with the internal circulation of a drop being proportional to $1/(1 + \kappa)$, as in the Hadamard--Rybczynski solution~\cite{happel1983low}. In practice, the delay of any drop over any bed follows from the delays of a bubble and of a slip solid over that bed.-]
+
+[-\begin{figure}[!htbp]-]
+[-\centering-]
+[-\includegraphics[width=0.45\linewidth]{figures/fig12_map.pdf}-]
+[-\caption{Delay caused by the bed on the $(\alpha, \kappa)$ plane, scaled by the delay of the slip solid at an impermeable wall ($\beta^* = 10$, $\eta = 1$, $\sigma = 0.3$, $\varepsilon_0 = 10$, $\varepsilon_c = 0.03$).}-]
+[-\label{fig:map}-]
+[-\end{figure}-]
+
+[-\cref{tab:sensitivity} ranks the parameters by their influence on each output. The entries are the logarithmic sensitivities $S_p = \partial\ln Q/\partial\ln p$ estimated from the parametric families over a decade about the reference state (over two decades for $\kappa$ and a factor of four for $\eta$), and, for $\sigma$, which can be zero or negative, $\partial\ln Q/\partial\sigma$ between $\sigma = -0.5$ and $0.5$ at $\alpha = 3$. Near contact the normal coefficient is controlled by the bed, through $\eta$ ($S_\eta = \valTbSixAD{}$) and $\alpha$ ($S_\alpha = \valTbSixAA{}$), much more than by the drop ($S_\kappa = \valTbSixAB{}$, $S_{\beta^*} = \valTbSixAC{}$), and the same holds for the landing-angle ratio $f_n/f_t$ and for the delay. At $\varepsilon = 1$ every sensitivity is small and the drop parameters matter as much as those of the bed, which confirms that the bed is felt only in the last unit of clearance.-]
+
+[-\begin{table}[!htbp]-]
+[-\centering-]
+[-\caption{Sensitivity of the outputs to the parameters about the reference state: $S_p = \partial\ln Q/\partial\ln p$ for $p = \alpha$, $\kappa$, $\beta^*$ and $\eta$, and $\partial\ln Q/\partial\sigma$ (at $\alpha = 3$). Outputs: $f_n$ and $f_t$ at $\varepsilon_c = 0.03$ and at $\varepsilon = 1$, the landing ratio $f_n/f_t$ at $\varepsilon_c$, and the delay $\Delta T$.}-]
+[-\label{tab:sensitivity} \small-]
+[-\begin{tabular}{lccccc}-]
+[-\toprule Output $Q$ & $S_\alpha$ & $S_\kappa$ & $S_{\beta^*}$ & $S_\eta$ & $\partial\ln Q/\partial\sigma$ \\-]
+[-\midrule $f_n(\varepsilon_c)$ & \valTbSixAA & \valTbSixAB & \valTbSixAC & \valTbSixAD & \valTbSixAS \\-]
+[-$f_n(1)$ & \valTbSixBA & \valTbSixBB & \valTbSixBC & \valTbSixBD & \valTbSixBS \\-]
+[-$f_t(\varepsilon_c)$ & \valTbSixCA & \valTbSixCB & \valTbSixCC & \valTbSixCD & \valTbSixCS \\-]
+[-$f_t(1)$ & \valTbSixDA & \valTbSixDB & \valTbSixDC & \valTbSixDD & \valTbSixDS \\-]
+[-$f_n/f_t$ at $\varepsilon_c$ & \valTbSixEA & \valTbSixEB & \valTbSixEC & \valTbSixED & \valTbSixES \\-]
+[-$\Delta T$ & \valTbSixFA & \valTbSixFB & \valTbSixFC & \valTbSixFD & \valTbSixFS \\-]
+[-\bottomrule-]
+[-\end{tabular}-]
+[-\end{table}-]
+
+[-\subsection{Where the resistance comes from: effective depth of the bed and dissipation}-]
+[-\label{sec:creative}-]
+
+[-The parametric results leave two questions that a designer would ask first: can the resistance above a porous bed be predicted from the much better known resistance near an impermeable wall, and which part of the system absorbs the work done by the driving force? Both have compact answers. The levelling off of $f_n$ in \cref{fig:permeability} suggests that, near contact, the bed acts like an impermeable wall placed at some depth below its surface. To test this, the effective clearance $\varepsilon_{\mathrm{eff}}$ is defined, for each clearance $\varepsilon$, as the clearance at which the same particle near an impermeable no-slip wall has the same coefficient, $f^{\mathrm{wall}}(\varepsilon_{\mathrm{eff}}) = f^{\mathrm{bed}}(\varepsilon)$, and the depth of the equivalent wall is written as $\varepsilon_{\mathrm{eff}} - \varepsilon = c/\alpha$, in units of the Brinkman screening length $a/\alpha$. Over $0.03 \leq \varepsilon \leq 0.3$ the normal depth $c_n$ is nearly independent of $\varepsilon$ and of $\alpha$, between \valCNormalMin{} and \valCNormalMax{} for drops and slip solids over beds with $\alpha = 1$ to $30$. \finding{With the single value $c_n = \valCNormal{}$, the normal coefficients of drops and slip solids over all these beds collapse onto the impermeable-wall curves to within \valCollapseErr{}\% for $\varepsilon \leq 1$} (\cref{fig:effective_gap}(a)), so that $f_n^{\mathrm{bed}}(\varepsilon) \approx f_n^{\mathrm{wall}}(\varepsilon + c_n/\alpha)$ gives the normal resistance over a porous bed from the wall result alone, for which accurate solutions and lubrication forms exist~\cite{brenner1961slow,cox1967slow}. For the tangential motion, a natural length to compare with is the slip length of a uniform shear flow over the bed. A shear flow $u = \dot\gamma(z + \ell_s)$ above the plane, matched to a bed flow that decays as $\e^{\alpha z}$, satisfies the continuity of velocity and the stress jump \cref{eq:bc_plane_jump} only if $\dot\gamma - \eta^{-2}\alpha\dot\gamma\ell_s = (\sigma\alpha/\eta)\dot\gamma\ell_s$, which gives-]
+[-\begin{equation}-]
+[-\ell_s = \frac{\eta^2}{\alpha\left(1 + \sigma\eta\right)},-]
+[-\label{eq:slip_length}-]
+[-\end{equation}-]
+[-a positive length precisely when $\sigma > -1/\eta$, the bound found in \cref{sec:resistance}. \cref{fig:effective_gap}(b) shows that the tangential depth $c_t$ follows $\alpha\ell_s$ over more than two decades of $\alpha\ell_s$, set by $\eta$ and $\sigma$, with $c_t/(\alpha\ell_s)$ between \valCtRatioMin{} and \valCtRatioMax{}, except at $\sigma = -0.9$, close to the bound, where the shear response of the bed is no longer that of a slipping plane. The normal depth also grows with $\eta$, but more slowly than $\alpha\ell_s$. The bed thus behaves, for the tangential motion, like an impermeable wall located a little more than one slip length below its surface, in the spirit of the slip condition that Beavers and Joseph~\cite{beavers1967boundary} introduced for a liquid flowing over a naturally permeable wall, and for the normal motion like one located about $\valCNormal{}$ screening lengths below it.-]
+
+[-\begin{figure}[!htbp]-]
+[-\centering-]
+[-\includegraphics[width=1\linewidth]{figures/fig13_effective_gap.pdf}-]
+[-\caption{Effective depth of the bed. (a) Normal coefficient of the drop ($\kappa = 1$, filled markers) and of the slip solid (open markers), both with $\beta^* = 10$, over beds with $\alpha = 1$ to $30$ ($\eta = 1$, $\sigma = 0.3$), plotted against $\varepsilon + c_n/\alpha$ with $c_n = \valCNormal{}$, and the impermeable-wall curves (solid line: drop; dashed: slip solid). (b) Normal and tangential depths $c_n$ and $c_t$ (mean over $0.03 \leq \varepsilon \leq 0.3$; bars: range) against $\alpha\ell_s$ from \cref{eq:slip_length}, for the $\sigma$ family at $\alpha = 3$ and the $\eta$ family at $\alpha = 10$.}-]
+[-\label{fig:effective_gap}-]
+[-\end{figure}-]
+
+[-Where the work of the driving force goes follows from the power balance of the three regions. For unit velocity, the drag power $6\pi f$ equals the sum of the viscous dissipation $D_{\mathrm{ext}}$ in the outer liquid, the dissipation $D_{\mathrm{int}}$ inside the drop, the work $D_{\mathrm{slip}} = (1/\beta^*)\int_S |\mathsf{P}\cdot\mathsf{T}\cdot\bm{n}|^2\,\dd S$ done against interfacial slip, and the power $D_{\mathrm{bed}}$ transmitted through the plane into the bed, where it is dissipated by the Brinkman flow and by the stress jump; the drop is torque-free, so no power goes into rotation. Each term is evaluated by quadrature over the drop surface and over the plane from the second solution, with $D_{\mathrm{ext}}$ obtained from its boundary integrals, so that the balance closes by construction; the checks are that every term is positive, that $D_{\mathrm{bed}}$ converges as the plane integral is extended, and that the drag recomputed in these runs agrees with the parametric data to \valBudgetConsistency{}. \cref{fig:dissipation}(a,b) shows the shares for the reference drop. Far from the bed the outer liquid takes \valExtShareFar{}\% of the normal power, but at $\varepsilon_c$ only \valExtShareN{}\%, because the bed then absorbs \valBedShareN{}\%; at an impermeable wall the outer liquid takes \valExtShareWall{}\% at the same clearance. \finding{The squeeze flow that an impermeable wall must dissipate inside the gap is largely diverted into the bed, which is why the normal resistance levels off instead of diverging}, in line with the relief of the lubrication pressure by permeation found by Goren~\cite{goren1979hydrodynamic}. For the tangential motion the bed takes only \valBedShareT{}\% at $\varepsilon_c$ over the reference bed and \valBedShareTOne{}\% over the bed with $\alpha = 1$ (\cref{fig:dissipation}(c)), consistent with the weak effect of permeability on $f_t$. The interior of the drop takes \valIntShareN{}\% of the normal power at $\varepsilon_c$, and interfacial slip never more than \valSlipShareMax{}\%. The bed share also shows how far the bed reaches: it is \valBedShareNHalf{}\% at $\varepsilon = 0.5$ over the reference bed but still several times larger over the bed with $\alpha = 1$, whose screening length is ten times longer.-]
+
+[-The slip term gives a second, exact use of the budget. The Lorentz reciprocal theorem (\cref{app:reciprocity}) gives the first-order effect of slip from the solution without slip alone, $f(\beta^*) \approx f(\infty) - I/(6\pi\beta^*)$, where $I = \int_S |\mathsf{P}\cdot\mathsf{T}\cdot\bm{n}|^2\,\dd S$ is evaluated for $\beta^* \to \infty$. \cref{fig:dissipation}(d) compares this estimate with the full solution at $\beta^* = 10$. The error is \valSlipIdErrFar{}\% far from the bed and grows only to \valSlipIdErrMax{}\% at $\varepsilon_c$, which is the size of the neglected second-order term $O(\beta^{*-2})$: the slip correction does not become singular as the gap closes, consistent with the bounded tangential traction on a drop over a permeable bed. For moderate slip the resistance of a slip drop can therefore be obtained from the no-slip solution and one surface integral.-]
+
+[-\begin{figure}[!htbp]-]
+[-\centering-]
+[-\includegraphics[width=1\linewidth]{figures/fig14_dissipation.pdf}-]
+[-\caption{Dissipation budget of the reference drop ($\kappa = 1$, $\beta^* = 10$). Shares of the drag power absorbed by the outer liquid, the drop interior, interfacial slip and the bed for (a) the normal and (b) the tangential motion over the reference bed ($\alpha = 10$, $\eta = 1$, $\sigma = 0.3$). (c) Share absorbed by the bed for $\alpha = 1$ and $10$, normal (solid) and tangential (dashed) motion. (d) Relative error of the first-order slip estimate $f(\infty) - I/(6\pi\beta^*)$ against the full solution at $\beta^* = 10$. Markers: computed clearances; lines and areas: interpolation in $\ln\varepsilon$.}-]
+[-\label{fig:dissipation}-]
+[-\end{figure}-]
+
+[-\subsection{Range of validity}-]
+[-\label{sec:validity}-]
+
+[-The results are exact solutions of a model, and the model itself limits how far they can be carried towards contact. The Brinkman description of the bed holds only on scales larger than the pores, $\varepsilon \gg \eta/\alpha$ (\cref{sec:configuration}), which is $0.1$ for the reference bed and $1$ for the bed with $\alpha = 1$; the effective-gap analysis shows that the bed acts at a depth of about $\valCNormal{}/\alpha$, which is of the same order as the pore size $\eta/\alpha$. The near-contact values for strongly permeable beds should therefore be read as the predictions of the continuum model, which a pore-resolved description may modify. The landing angle depends on the cut-off through $f_n/f_t$ at $\varepsilon_c$, while the delay hardly does (\cref{sec:descent}). The stress-jump coefficient is the least certain input, and the bound $\sigma > -1/\eta$ limits the values that may be used; over the admissible range, $\sigma$ changes the tangential resistance and the sign of the rotation much more than the normal resistance and the delay (\cref{tab:sensitivity}). The bed is treated as semi-infinite, which requires a layer much thicker than the screening length $a/\alpha$, and the drop as spherical, which requires $Ca \ll \varepsilon^3$; both conditions are met in the applications of \cref{tab:applications} except for very thin membranes and for drops of low interfacial tension at the smallest clearances. Within these limits the coefficients are accurate to about $\valConvFloor{}$ at $\varepsilon_c$ and to better than $10^{-6}$ for $\varepsilon \geq 0.1$.-]
+
+=================== sections/validation.tex
+diff --git a/home/user/rp_agent/papers/skewed-descent-of-a-slip-sphere-toward-a-stress-jump-porous/sections/validation.tex b/home/user/rp_agent/papers/skewed-descent-of-a-slip-sphere-toward-a-stress-jump-porous/sections/validation.tex
+new file mode 100644
+index 0000000..0ece8a4
+--- /dev/null
++++ b/home/user/rp_agent/papers/skewed-descent-of-a-slip-sphere-toward-a-stress-jump-porous/sections/validation.tex
+@@ -0,0 +1,140 @@
+{+\section{Validation and accuracy}+}
+{+\label{sec:validation}+}
+
+{+Every later conclusion about trajectories and contact times rests on resistance coefficients computed near contact, where an error of a few per cent can change the sign of small effects such as the rotation of a drop. Before the bed and the drop are varied, the two solutions of \cref{sec:analysis} must therefore be shown to reproduce every exact result available, and their accuracy must be measured where no exact result exists. The calculations use the reference state of \cref{tab:parameters} unless stated otherwise: a drop of equal viscosity ($\kappa = 1$) with moderate slip ($\beta^* = 10$) above a bed with $\alpha = 10$, $\eta = 1$ and $\sigma = 0.3$. Each parametric family of \cref{sec:resistance,sec:descent} varies one quantity about this state. Every coefficient is computed at \valSweepNGaps{} clearances spaced geometrically from $\varepsilon = 0.03$ to $\varepsilon = 10$, with the truncation increased as the gap closes ($N = 24$ for $\varepsilon \geq 0.5$, $32$ for $\varepsilon \geq 0.1$, $40$ for $\varepsilon \geq 0.05$ and $48$ below). The curves in the figures are cubic splines in $\ln\varepsilon$ through these values. Leaving out every second clearance and interpolating from the others changes the coefficients by less than \valSplineHoldout{}, so the interpolation adds nothing to the error budget.+}
+
+{+\begin{table}[!htbp]+}
+{+\centering+}
+{+\caption{Reference values of the dimensionless parameters and the ranges covered by the parametric families. The ranges of $\alpha$, $\sigma$ and $\eta$ follow the estimates for the applications in \cref{tab:applications}.}+}
+{+\label{tab:parameters} \small+}
+{+\begin{tabular}{llll}+}
+{+\toprule Parameter & Meaning & Reference & Range \\+}
+{+\midrule $\kappa$ & viscosity ratio, drop to liquid & $1$ & $0$ (bubble) to $\infty$ (slip solid) \\+}
+{+$\beta^*$ & interfacial slip coefficient & $10$ & $0.1$ to $\infty$ (no slip) \\+}
+{+$\alpha$ & bed radius over Brinkman screening length & $10$ & $0.3$ to $\infty$ (impermeable wall) \\+}
+{+$\eta$ & $(\mu/\tilde{\mu})^{1/2}$, liquid to effective bed viscosity & $1$ & $0.25$ to $4$ \\+}
+{+$\sigma$ & stress-jump coefficient & $0.3$ & $-0.9$ to $0.9$ \\+}
+{+$\varepsilon$ & clearance $(h - a)/a$ & -- & $0.03$ to $10$ \\+}
+{+$\theta$ & angle of the driving force to the normal & $45^\circ$ & $15^\circ$ to $75^\circ$ \\+}
+{+\bottomrule+}
+{+\end{tabular}+}
+{+\end{table}+}
+
+{+\subsection{Limiting cases with exact solutions}+}
+{+\label{sec:val_exact}+}
+
+{+The first test is the limit in which every exact result for a sphere near a plane is known: a rigid sphere ($\kappa \to \infty$, $\beta^* \to \infty$) moving near an impermeable no-slip wall, which the Fourier reflection reaches through $t_C = -1$ and the corresponding poloidal factor. \Cref{tab:rigid} lists the coefficients at the five separations tabulated by Goldman, Cox and Brenner~\cite{goldman1967slow}. The normal coefficient of the second solution reproduces the exact bipolar series of Brenner~\cite{brenner1961slow} to every printed digit, including $h/a = 1.0453$, where the gap is less than one twentieth of the radius and $f_n = \valTbTwoBrA{}$. The tangential block from the two solutions agrees to every printed digit wherever both apply (the first solution is not used below $h/a = 1.1$). The coupling coefficients satisfy the reciprocal relation $f_{tr} = \tfrac{4}{3}g_{rt}$ of \cref{app:reciprocity}, which neither solution imposes. A stream-function solution in bipolar coordinates in the manner of Stimson and Jeffery~\cite{stimson1926motion}, coded independently for the slip sphere at a rigid wall, gives the same normal coefficients to round-off and serves as a third check in \cref{sec:val_faltas}.+}
+
+{+\begin{table}[!htbp]+}
+{+\centering+}
+{+\caption{Rigid sphere near an impermeable no-slip wall: normal and tangential resistance coefficients from the first (I) and second (II) solutions, against the exact normal coefficient of Brenner~\cite{brenner1961slow}, at the separations of Goldman, Cox and Brenner~\cite{goldman1967slow}. The first solution is not used below $h/a = 1.1$.}+}
+{+\label{tab:rigid} \small+}
+{+\begin{tabular}{ccccccccc}+}
+{+\toprule $h/a$ & $f_n$ (Brenner) & $f_n$ (II) & $f_{tt}$ (I) & $f_{tt}$ (II) & $g_{rr}$ (I) & $g_{rr}$ (II) & $f_{tr}$ (II) & $g_{rt}$ (II) \\+}
+{+\midrule 1.0453 & \valTbTwoBrA & \valTbTwoFnIIA & -- & \valTbTwoFttIIA & -- & \valTbTwoGrrIIA & \valTbTwoFtrIIA & \valTbTwoGrtIIA \\+}
+{+1.1276 & \valTbTwoBrB & \valTbTwoFnIIB & \valTbTwoFttIB & \valTbTwoFttIIB & \valTbTwoGrrIB & \valTbTwoGrrIIB & \valTbTwoFtrIIB & \valTbTwoGrtIIB \\+}
+{+1.5431 & \valTbTwoBrC & \valTbTwoFnIIC & \valTbTwoFttIC & \valTbTwoFttIIC & \valTbTwoGrrIC & \valTbTwoGrrIIC & \valTbTwoFtrIIC & \valTbTwoGrtIIC \\+}
+{+2.3524 & \valTbTwoBrD & \valTbTwoFnIID & \valTbTwoFttID & \valTbTwoFttIID & \valTbTwoGrrID & \valTbTwoGrrIID & \valTbTwoFtrIID & \valTbTwoGrtIID \\+}
+{+3.7622 & \valTbTwoBrE & \valTbTwoFnIIE & \valTbTwoFttIE & \valTbTwoFttIIE & \valTbTwoGrrIE & \valTbTwoGrrIIE & \valTbTwoFtrIIE & \valTbTwoGrtIIE \\+}
+{+\bottomrule+}
+{+\end{tabular}+}
+{+\end{table}+}
+
+{+Drops and bubbles add the interior flow and the Navier slip at a mobile interface, which the rigid limit does not exercise. Far from any boundary, the computed drag equals the closed form \cref{eq:finf} to round-off for every $\kappa$ and $\beta^*$ tested, and the loads read from the coefficients with \cref{eq:loads} agree with direct quadrature of the traction to $10^{-13}$. Near a rigid wall, \cref{tab:drops} gives the normal and tangential coefficients of a bubble and of drops with $\kappa = 1$ and $10$ at four separations. Beside them are the first-reflection estimates $f_\infty/(1 - \tfrac{9}{8} f_\infty a/h)$ for the normal and $f_\infty/(1 - \tfrac{9}{16} f_\infty a/h)$ for the tangential motion, in which the drop is replaced by the Stokeslet of its unbounded drag and the wall by its first image. The two solutions agree to every printed digit. The relative error of the first-reflection estimates falls by more than an order of magnitude between $h/a = 1.5$ and $h/a = 5$, as expected of an expansion in powers of $a/h$.+}
+
+{+\begin{table}[!htbp]+}
+{+\centering+}
+{+\caption{Bubble ($\kappa = 0$) and drops ($\kappa = 1$, $10$) without interfacial slip near an impermeable no-slip wall: normal and tangential coefficients from the first (I) and second (II) solutions and the first-reflection estimates $f_n^{(1)} = f_\infty/(1 - \tfrac{9}{8} f_\infty a/h)$ and $f_t^{(1)} = f_\infty/(1 - \tfrac{9}{16} f_\infty a/h)$.}+}
+{+\label{tab:drops} \small+}
+{+\begin{tabular}{cccccccc}+}
+{+\toprule $\kappa$ & $h/a$ & $f_n$ (I) & $f_n$ (II) & $f_t$ (I) & $f_t$ (II) & $f_n^{(1)}$ & $f_t^{(1)}$ \\+}
+{+\midrule 0 & 1.5 & \valTbFouFnIAA & \valTbFouFnIIAA & \valTbFouFtIAA & \valTbFouFtIIAA & \valTbFouRnAA & \valTbFouRtAA \\+}
+{+0 & 2 & \valTbFouFnIAB & \valTbFouFnIIAB & \valTbFouFtIAB & \valTbFouFtIIAB & \valTbFouRnAB & \valTbFouRtAB \\+}
+{+0 & 3 & \valTbFouFnIAC & \valTbFouFnIIAC & \valTbFouFtIAC & \valTbFouFtIIAC & \valTbFouRnAC & \valTbFouRtAC \\+}
+{+0 & 5 & \valTbFouFnIAD & \valTbFouFnIIAD & \valTbFouFtIAD & \valTbFouFtIIAD & \valTbFouRnAD & \valTbFouRtAD \\ \midrule 1 & 1.5 & \valTbFouFnIBA & \valTbFouFnIIBA & \valTbFouFtIBA & \valTbFouFtIIBA & \valTbFouRnBA & \valTbFouRtBA \\+}
+{+1 & 2 & \valTbFouFnIBB & \valTbFouFnIIBB & \valTbFouFtIBB & \valTbFouFtIIBB & \valTbFouRnBB & \valTbFouRtBB \\+}
+{+1 & 3 & \valTbFouFnIBC & \valTbFouFnIIBC & \valTbFouFtIBC & \valTbFouFtIIBC & \valTbFouRnBC & \valTbFouRtBC \\+}
+{+1 & 5 & \valTbFouFnIBD & \valTbFouFnIIBD & \valTbFouFtIBD & \valTbFouFtIIBD & \valTbFouRnBD & \valTbFouRtBD \\ \midrule 10 & 1.5 & \valTbFouFnICA & \valTbFouFnIICA & \valTbFouFtICA & \valTbFouFtIICA & \valTbFouRnCA & \valTbFouRtCA \\+}
+{+10 & 2 & \valTbFouFnICB & \valTbFouFnIICB & \valTbFouFtICB & \valTbFouFtIICB & \valTbFouRnCB & \valTbFouRtCB \\+}
+{+10 & 3 & \valTbFouFnICC & \valTbFouFnIICC & \valTbFouFtICC & \valTbFouFtIICC & \valTbFouRnCC & \valTbFouRtCC \\+}
+{+10 & 5 & \valTbFouFnICD & \valTbFouFnIICD & \valTbFouFtICD & \valTbFouFtIICD & \valTbFouRnCD & \valTbFouRtCD \\+}
+{+\bottomrule+}
+{+\end{tabular}+}
+{+\end{table}+}
+
+{+\subsection{Comparison with the earlier stress-jump results}+}
+{+\label{sec:val_faltas}+}
+
+{+The second test brings in the bed. Faltas et al.~\cite{faltas2021axisymmetric} computed the normal resistance of a slip solid sphere ($\beta^* = 5$) approaching the same Brinkman half-space with the stress jump, and they tabulated the wall-correction factor $W_t = f_n/f_\infty$ for $\sigma = 0.1$ and several pairs $(\eta, \alpha)$. \Cref{tab:faltas} sets their values beside those of the two present solutions, and \cref{fig:validation} shows the same comparison against $\delta = a/h$. The two present solutions agree with each other to \valFaltasMethodAgree{} or better over the whole table, and with the earlier values at $\delta = 0.2$. Closer to the bed, however, they exceed the earlier values by an amount that grows with $\delta$, up to \valFaltasMaxDev{}\% for the least permeable beds at $\delta = 0.8$ and $0.9$ (\cref{fig:validation}(b)); for the second table of Faltas et al.\ ($\sigma = 0.3$, $\eta = 0.4$) the largest difference is \valFaltasTabOneMaxDev{}\%.+}
+
+{+\begin{table}[!htbp]+}
+{+\centering+}
+{+\caption{Normal wall-correction factor $W_t = f_n/f_\infty$ of a slip solid sphere ($\beta^* = 5$) approaching a Brinkman half-space with $\sigma = 0.1$, from Faltas et al.~\cite{faltas2021axisymmetric} (their Table 2) and from the first (I) and second (II) present solutions, against $\delta = a/h$. The row $\alpha = \infty$ is the impermeable no-slip wall.}+}
+{+\label{tab:faltas} \small+}
+{+\begin{tabular}{llccccc}+}
+{+\toprule+}
+{+ & & $\delta = 0.2$ & $0.4$ & $0.6$ & $0.8$ & $0.9$ \\+}
+{+\midrule \multirow{3}{*}{$\eta=0.5$, $\alpha=0.001$} & Faltas et al. & \valTbThrPubAA & \valTbThrPubAB & \valTbThrPubAC & \valTbThrPubAD & \valTbThrPubAE \\+}
+{+ & I & \valTbThrIAA & \valTbThrIAB & \valTbThrIAC & \valTbThrIAD & \valTbThrIAE \\+}
+{+ & II & \valTbThrIIAA & \valTbThrIIAB & \valTbThrIIAC & \valTbThrIIAD & \valTbThrIIAE \\ \midrule \multirow{3}{*}{$\eta=0.5$, $\alpha=1$} & Faltas et al. & \valTbThrPubBA & \valTbThrPubBB & \valTbThrPubBC & \valTbThrPubBD & \valTbThrPubBE \\+}
+{+ & I & \valTbThrIBA & \valTbThrIBB & \valTbThrIBC & \valTbThrIBD & \valTbThrIBE \\+}
+{+ & II & \valTbThrIIBA & \valTbThrIIBB & \valTbThrIIBC & \valTbThrIIBD & \valTbThrIIBE \\ \midrule \multirow{3}{*}{$\eta=0.5$, $\alpha=10$} & Faltas et al. & \valTbThrPubCA & \valTbThrPubCB & \valTbThrPubCC & \valTbThrPubCD & \valTbThrPubCE \\+}
+{+ & I & \valTbThrICA & \valTbThrICB & \valTbThrICC & \valTbThrICD & \valTbThrICE \\+}
+{+ & II & \valTbThrIICA & \valTbThrIICB & \valTbThrIICC & \valTbThrIICD & \valTbThrIICE \\ \midrule \multirow{3}{*}{$\eta=0.5$, $\alpha=100$} & Faltas et al. & \valTbThrPubDA & \valTbThrPubDB & \valTbThrPubDC & \valTbThrPubDD & \valTbThrPubDE \\+}
+{+ & I & \valTbThrIDA & \valTbThrIDB & \valTbThrIDC & \valTbThrIDD & \valTbThrIDE \\+}
+{+ & II & \valTbThrIIDA & \valTbThrIIDB & \valTbThrIIDC & \valTbThrIIDD & \valTbThrIIDE \\ \midrule \multirow{3}{*}{$\eta=0.9$, $\alpha=0.001$} & Faltas et al. & \valTbThrPubEA & \valTbThrPubEB & \valTbThrPubEC & \valTbThrPubED & \valTbThrPubEE \\+}
+{+ & I & \valTbThrIEA & \valTbThrIEB & \valTbThrIEC & \valTbThrIED & \valTbThrIEE \\+}
+{+ & II & \valTbThrIIEA & \valTbThrIIEB & \valTbThrIIEC & \valTbThrIIED & \valTbThrIIEE \\ \midrule \multirow{3}{*}{$\eta=0.9$, $\alpha=1$} & Faltas et al. & \valTbThrPubFA & \valTbThrPubFB & \valTbThrPubFC & \valTbThrPubFD & \valTbThrPubFE \\+}
+{+ & I & \valTbThrIFA & \valTbThrIFB & \valTbThrIFC & \valTbThrIFD & \valTbThrIFE \\+}
+{+ & II & \valTbThrIIFA & \valTbThrIIFB & \valTbThrIIFC & \valTbThrIIFD & \valTbThrIIFE \\ \midrule \multirow{3}{*}{$\eta=0.9$, $\alpha=10$} & Faltas et al. & \valTbThrPubGA & \valTbThrPubGB & \valTbThrPubGC & \valTbThrPubGD & \valTbThrPubGE \\+}
+{+ & I & \valTbThrIGA & \valTbThrIGB & \valTbThrIGC & \valTbThrIGD & \valTbThrIGE \\+}
+{+ & II & \valTbThrIIGA & \valTbThrIIGB & \valTbThrIIGC & \valTbThrIIGD & \valTbThrIIGE \\ \midrule \multirow{3}{*}{$\eta=0.5$, $\alpha=\infty$} & Faltas et al. & \valTbThrPubHA & \valTbThrPubHB & \valTbThrPubHC & \valTbThrPubHD & \valTbThrPubHE \\+}
+{+ & I & \valTbThrIHA & \valTbThrIHB & \valTbThrIHC & \valTbThrIHD & \valTbThrIHE \\+}
+{+ & II & \valTbThrIIHA & \valTbThrIIHB & \valTbThrIIHC & \valTbThrIIHD & \valTbThrIIHE \\+}
+{+\bottomrule+}
+{+\end{tabular}+}
+{+\end{table}+}
+
+{+\begin{figure}[!htbp]+}
+{+\centering+}
+{+\includegraphics[width=1\linewidth]{figures/fig2_validation.pdf}+}
+{+\caption{Normal resistance of a slip solid sphere ($\beta^* = 5$, $\sigma = 0.1$) approaching a Brinkman half-space. (a) Wall-correction factor $W_t = f_n/f_\infty$ against $\delta = a/h$: second solution (lines), first solution (small filled markers) and the values of Faltas et al.~\cite{faltas2021axisymmetric} (large open markers). (b) Excess of the second solution over the earlier values, in per cent.}+}
+{+\label{fig:validation}+}
+{+\end{figure}+}
+
+{+A third, independent calculation settles the difference in the impermeable limit. The bipolar stream-function solution for the slip sphere at a rigid wall (\cref{app:streamfunction}) gives $W_t = \valTbThrBipolarD{}$ at $\delta = 0.8$ and $\valTbThrBipolarE{}$ at $\delta = 0.9$, which are the values of the present solutions in the last row of \cref{tab:faltas} and not the earlier ones. The difference grows with the closeness of approach in the way that the error of a truncated expansion does. This suggests that the earlier values were limited by the number of terms retained, and the present values are proposed as corrected benchmarks for this problem.+}
+
+{+\subsection{Convergence and agreement of the two solutions}+}
+{+\label{sec:val_convergence}+}
+
+{+In the configuration of interest no independent result exists, so the two solutions can only be checked against each other and against their own convergence. \Cref{tab:agreement} lists both coefficients for the bubble, the drop and the slip solid above the reference bed, together with the change from $N = 40$ to $N = 48$ in the second solution and the relative difference between the solutions, and \cref{fig:convergence} shows the convergence over a wider range of truncations. For $\varepsilon \geq 0.1$ the two solutions, which place their singularities at different points ($z_s = h$ and $z_s = (h^2 - 1)^{1/2}$) and use different collocation sets, agree to \valMethodAgreeMax{} or better. Over the same range the change with $N$ falls exponentially, to \valConvTenth{} at $\varepsilon = 0.1$ between $N = 32$ and $N = 56$.+}
+
+{+\begin{table}[!htbp]+}
+{+\centering+}
+{+\caption{Normal and tangential coefficients of a bubble, a drop ($\kappa = 1$) and a slip solid, all with $\beta^* = 10$, above the reference bed ($\alpha = 10$, $\eta = 1$, $\sigma = 0.3$), from the second solution with $N = 48$; $\Delta_N$ is the relative change from $N = 40$, $\Delta_{\mathrm{I}}$ the relative difference from the first solution ($N = 32$; not converged at $\varepsilon = 0.03$), and the last column the reciprocity residual $|f_{tr} - \tfrac{4}{3}g_{rt}|/|f_{tr}|$ of the slip solid.}+}
+{+\label{tab:agreement} \small+}
+{+\begin{tabular}{lcccccccc}+}
+{+\toprule+}
+{+ & $\varepsilon$ & $f_n$ & $\Delta_N$ & $\Delta_{\mathrm{I}}$ & $f_t$ & $\Delta_N$ & $\Delta_{\mathrm{I}}$ & reciprocity \\+}
+{+\midrule bubble & 0.03 & \valTbFivValFnAA & \valTbFivConvFnAA & -- & \valTbFivValFtAA & \valTbFivConvFtAA & -- & -- \\+}
+{+bubble & 0.1 & \valTbFivValFnAB & \valTbFivConvFnAB & \valTbFivDiffFnAB & \valTbFivValFtAB & \valTbFivConvFtAB & \valTbFivDiffFtAB & -- \\+}
+{+bubble & 1 & \valTbFivValFnAC & \valTbFivConvFnAC & \valTbFivDiffFnAC & \valTbFivValFtAC & \valTbFivConvFtAC & \valTbFivDiffFtAC & -- \\+}
+{+bubble & 3 & \valTbFivValFnAD & \valTbFivConvFnAD & \valTbFivDiffFnAD & \valTbFivValFtAD & \valTbFivConvFtAD & \valTbFivDiffFtAD & -- \\ \midrule drop & 0.03 & \valTbFivValFnBA & \valTbFivConvFnBA & -- & \valTbFivValFtBA & \valTbFivConvFtBA & -- & -- \\+}
+{+drop & 0.1 & \valTbFivValFnBB & \valTbFivConvFnBB & \valTbFivDiffFnBB & \valTbFivValFtBB & \valTbFivConvFtBB & \valTbFivDiffFtBB & -- \\+}
+{+drop & 1 & \valTbFivValFnBC & \valTbFivConvFnBC & \valTbFivDiffFnBC & \valTbFivValFtBC & \valTbFivConvFtBC & \valTbFivDiffFtBC & -- \\+}
+{+drop & 3 & \valTbFivValFnBD & \valTbFivConvFnBD & \valTbFivDiffFnBD & \valTbFivValFtBD & \valTbFivConvFtBD & \valTbFivDiffFtBD & -- \\ \midrule slip solid & 0.03 & \valTbFivValFnCA & \valTbFivConvFnCA & -- & \valTbFivValFtCA & \valTbFivConvFtCA & -- & \valTbFivRecA \\+}
+{+slip solid & 0.1 & \valTbFivValFnCB & \valTbFivConvFnCB & \valTbFivDiffFnCB & \valTbFivValFtCB & \valTbFivConvFtCB & \valTbFivDiffFtCB & \valTbFivRecB \\+}
+{+slip solid & 1 & \valTbFivValFnCC & \valTbFivConvFnCC & \valTbFivDiffFnCC & \valTbFivValFtCC & \valTbFivConvFtCC & \valTbFivDiffFtCC & \valTbFivRecC \\+}
+{+slip solid & 3 & \valTbFivValFnCD & \valTbFivConvFnCD & \valTbFivDiffFnCD & \valTbFivValFtCD & \valTbFivConvFtCD & \valTbFivDiffFtCD & \valTbFivRecD \\+}
+{+\bottomrule+}
+{+\end{tabular}+}
+{+\end{table}+}
+
+{+\begin{figure}[!htbp]+}
+{+\centering+}
+{+\includegraphics[width=1\linewidth]{figures/fig3_convergence.pdf}+}
+{+\caption{Error analysis for the reference bed ($\alpha = 10$, $\eta = 1$, $\sigma = 0.3$, $\beta^* = 10$). (a) Relative change of $f_n$ of the second solution with the truncation $N$, measured from $N = 56$, for the slip solid (filled markers, solid lines) and the bubble (open markers, dashed lines) at three clearances. (b) Relative difference between the two solutions for $f_n$ (solid lines) and $f_t$ (dashed lines) against $\varepsilon$.}+}
+{+\label{fig:convergence}+}
+{+\end{figure}+}
+
+{+At $\varepsilon = 0.03$ the first solution no longer converges, and the second reaches a floor: from $N = 32$ to $N = 56$ its coefficients change by at most \valConvFloor{}, while the residual of the boundary conditions stays near $\valResidFloor{}$. Refining the wavenumber quadrature changes $f_n$ by only $\valFloorQuad{}$ there, whereas enlarging the collocation set from $2N$ to $3N$ points changes it by $\valFloorColloc{}$. The floor therefore comes from the least-squares fit of the drop conditions with a series whose terms decay slowly when the gap is this narrow, and not from the reflection. The accuracy of every coefficient used below is about $\valConvFloor{}$ at the smallest clearance and better than $10^{-6}$ for $\varepsilon \geq 0.1$. The reciprocal relation $f_{tr} = \tfrac{4}{3}g_{rt}$ for the slip solid, which neither solution imposes, holds to the same accuracy (last column of \cref{tab:agreement}).+}
