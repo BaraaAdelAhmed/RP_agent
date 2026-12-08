@@ -1,21 +1,21 @@
 # Build report — skewed-descent-of-a-slip-sphere-toward-a-stress-jump-porous
 
-Run at 2026-12-08 09:44
+Run at 2026-12-08 09:49
 
 ## 1. Solver tests
 
 12 passed, 0 failed
 
 ```
-PASS  test_method2.py::test_laguerre_identity  (24.2s)
-PASS  test_method2.py::test_method2_slip_sphere_wall  (5.8s)
+PASS  test_method2.py::test_laguerre_identity  (21.5s)
+PASS  test_method2.py::test_method2_slip_sphere_wall  (5.7s)
 PASS  test_solver.py::test_bipolar_reproduces_brenner  (0.1s)
-PASS  test_solver.py::test_brenner_normal_rigid_wall  (5.7s)
-PASS  test_solver.py::test_drop_is_torque_free  (0.8s)
-PASS  test_solver.py::test_faxen_parallel_far_field_and_reciprocity  (0.2s)
-PASS  test_solver.py::test_loads_from_coefficients_equal_quadrature  (47.0s)
+PASS  test_solver.py::test_brenner_normal_rigid_wall  (4.5s)
+PASS  test_solver.py::test_drop_is_torque_free  (0.6s)
+PASS  test_solver.py::test_faxen_parallel_far_field_and_reciprocity  (0.1s)
+PASS  test_solver.py::test_loads_from_coefficients_equal_quadrature  (44.0s)
 PASS  test_solver.py::test_reciprocity_brinkman_slip  (0.9s)
-PASS  test_solver.py::test_slip_sphere_normal_wall_two_methods  (5.3s)
+PASS  test_solver.py::test_slip_sphere_normal_wall_two_methods  (5.2s)
 PASS  test_solver.py::test_small_slip_reciprocal_theorem  (1.4s)
 PASS  test_solver.py::test_unbounded_limits  (0.0s)
 PASS  test_solver.py::test_unbounded_slip_drop_closed_form  (0.0s)
@@ -26,21 +26,21 @@ PASS  test_solver.py::test_unbounded_slip_drop_closed_form  (0.0s)
 | Script | Exit | Time (s) |
 |---|---|---|
 | code/sweep.py | 0 | 0.2 |
-| code/validation.py | 0 | 0.2 |
-| code/derived.py | 0 | 1.0 |
-| code/first_reflection.py | 0 | 23.8 |
+| code/validation.py | 0 | 0.1 |
+| code/derived.py | 0 | 0.6 |
+| code/first_reflection.py | 0 | 24.1 |
 | code/effective_gap.py | 0 | 0.6 |
 | code/creative.py | 0 | 0.4 |
 | code/streamlines.py | 0 | 0.4 |
-| code/record_tables.py | 0 | 2.8 |
+| code/record_tables.py | 0 | 2.5 |
 | code/applications.py | 0 | 0.2 |
-| code/record_results.py | 0 | 1.1 |
+| code/record_results.py | 0 | 1.2 |
 | figure_src/fig1_schematic.py | 0 | 1.3 |
-| figure_src/fig_validation.py | 0 | 3.1 |
-| figure_src/fig_resistance.py | 0 | 3.2 |
-| figure_src/fig_descent.py | 0 | 2.6 |
-| figure_src/fig_creative.py | 0 | 2.4 |
-| figure_src/fig_streamlines.py | 0 | 2.7 |
+| figure_src/fig_validation.py | 0 | 2.7 |
+| figure_src/fig_resistance.py | 0 | 3.4 |
+| figure_src/fig_descent.py | 0 | 2.5 |
+| figure_src/fig_creative.py | 0 | 2.1 |
+| figure_src/fig_streamlines.py | 0 | 2.1 |
 
 ## 3. Figures
 

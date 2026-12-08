@@ -10,7 +10,7 @@ from matplotlib.colors import LinearSegmentedColormap, to_rgb
 
 plt.rcParams.update({"font.size": 9, "mathtext.fontset": "cm", "font.family": "serif"})
 INK = "#111111"
-BLUE = np.array(to_rgb("#2b6cb0"))          # colour 1: the drop
+DROPC = np.array(to_rgb("#e6e6e6"))         # the drop: neutral grey shading (no colour)
 SAND = np.array(to_rgb("#c8a96a"))          # colour 2: the bed
 tone = lambda c, f: tuple(np.clip(c * f + (1 - f) * (f > 1) * 0, 0, 1)) if f <= 1 else tuple(c + (1 - c) * (f - 1))
 rng = np.random.default_rng(7)
@@ -18,7 +18,8 @@ k, m = 0.55, 0.32                           # oblique projection of the y axis
 P = lambda x, y, z: (x + k * y, z + m * y)
 
 def arrow(ax, p, q, lw=1.1, ms=9, z=10):
-    ax.add_patch(FancyArrowPatch(p, q, arrowstyle="-|>", mutation_scale=ms, color=INK, lw=lw, zorder=z))
+    ax.add_patch(FancyArrowPatch(p, q, arrowstyle="-|>", mutation_scale=ms, color=INK, lw=lw, zorder=z,
+                                 shrinkA=0, shrinkB=0, joinstyle="miter", capstyle="butt"))
 
 fig, ax = plt.subplots(figsize=(3.5, 3.4))
 X, Y, D = 1.9, 1.1, 0.75                    # half-width, half-depth and thickness of the slab
@@ -57,7 +58,7 @@ lam = np.clip(u * L[0] + v * L[1] + w * L[2], 0, 1)
 spec = np.clip(u * L[0] + v * L[1] + w * L[2], 0, 1) ** 40
 img = np.zeros((n, n, 4))
 for i in range(3):
-    img[..., i] = np.clip(BLUE[i] * (0.35 + 0.75 * lam) + 0.55 * spec, 0, 1)
+    img[..., i] = np.clip(DROPC[i] * (0.45 + 0.6 * lam) + 0.35 * spec, 0, 1)
 img[..., 3] = (r2 <= 1).astype(float)
 ax.imshow(img, extent=(c[0] - a, c[0] + a, c[1] - a, c[1] + a), origin="lower", zorder=5, interpolation="bilinear")
 ax.add_patch(Circle(c, a, fc="none", ec=INK, lw=0.9, zorder=6))
@@ -66,17 +67,18 @@ ax.add_patch(Ellipse(c, 2 * a, 2 * a * 0.28, fc="none", ec=INK, lw=0.5, ls=(0, (
 # height and radius
 base = P(0, 0, 0)
 ax.plot([c[0], base[0]], [c[1], base[1]], color=INK, lw=0.5, ls=":", zorder=4)
-xh = c[0] + a + 0.62
+ax.plot(*c, "o", ms=2.2, color=INK, zorder=10)   # centre, where the radius and the velocity arrows meet
+xh = c[0] + a + 1.05
 ax.annotate("", xy=(xh, base[1]), xytext=(xh, c[1]), arrowprops=dict(arrowstyle="<->", lw=0.8), zorder=7)
 ax.plot([c[0], xh + 0.05], [c[1], c[1]], color=INK, lw=0.4, ls=":", zorder=7)
 ax.plot([base[0], xh + 0.05], [base[1], base[1]], color=INK, lw=0.4, ls=":", zorder=3)
 ax.text(xh + 0.06, 0.5 * (c[1] + base[1]), "$h$", va="center")
 ang = np.deg2rad(140)
 ax.plot([c[0], c[0] + a * np.cos(ang)], [c[1], c[1] + a * np.sin(ang)], color=INK, lw=0.8, zorder=7)
-ax.text(c[0] - 0.36, c[1] + 0.07, "$a$", color="white", fontsize=10, zorder=8)
+ax.text(c[0] - 0.66, c[1] + 0.16, "$a$", fontsize=10, zorder=8)
 
 # motion of the drop
-arrow(ax, c, (c[0] + a + 0.45, c[1]), z=9); ax.text(c[0] + a + 0.12, c[1] + 0.07, "$U_x$", zorder=9)
+arrow(ax, c, (c[0] + a + 0.45, c[1]), z=9); ax.text(c[0] + a + 0.47, c[1], "$U_x$", va="center", zorder=9)
 arrow(ax, c, (c[0], c[1] - a - 0.4), z=9); ax.text(c[0] + 0.07, c[1] - a - 0.12, "$U_z$", va="top", zorder=9)
 R = a + 0.17
 ax.add_patch(Arc(c, 2 * R, 2 * R, theta1=62, theta2=122, color=INK, lw=1.0, zorder=7))
@@ -85,15 +87,14 @@ arrow(ax, (R * np.cos(np.deg2rad(70)), c[1] + R * np.sin(np.deg2rad(70))),
 ax.text(-0.12, c[1] + R + 0.07, r"$\Omega_y$")
 
 # axes triad
-o = P(-X + 0.25, -Y + 0.2, 0)
-o = (o[0], o[1] + 0.0)
-arrow(ax, o, (o[0] + 0.5, o[1]), lw=0.8, ms=7); ax.text(o[0] + 0.52, o[1] - 0.02, "$x$", va="top")
-arrow(ax, o, (o[0], o[1] + 0.5), lw=0.8, ms=7); ax.text(o[0] + 0.03, o[1] + 0.52, "$z$", va="bottom")
-arrow(ax, o, (o[0] + 0.5 * k, o[1] + 0.5 * m), lw=0.8, ms=7); ax.text(o[0] + 0.5 * k + 0.02, o[1] + 0.5 * m + 0.02, "$y$")
+o = (-2.3, 0.55)
+arrow(ax, o, (o[0] + 0.5, o[1]), lw=0.9, ms=7); ax.text(o[0] + 0.55, o[1], "$x$", va="center")
+arrow(ax, o, (o[0], o[1] + 0.5), lw=0.9, ms=7); ax.text(o[0] + 0.03, o[1] + 0.52, "$z$", va="bottom")
+arrow(ax, o, (o[0] + 0.5 * k, o[1] + 0.5 * m), lw=0.9, ms=7); ax.text(o[0] + 0.5 * k + 0.02, o[1] + 0.5 * m + 0.02, "$y$")
 
 # regions
 ax.text(-2.3, 2.45, r"liquid, $\mu$")
-ax.text(c[0] - 0.42, c[1] - 0.42, r"$\mu_i$", color="white", fontsize=10, zorder=9)
+ax.text(c[0] - 0.42, c[1] - 0.42, r"$\mu_i$", fontsize=10, zorder=9)
 fr = P(0.9, -Y, -0.42)
 ax.text(fr[0], fr[1], r"$K,\ \tilde\mu$", ha="center", va="center", zorder=4,
         bbox=dict(fc=tone(SAND, 1.6), ec="none", pad=1.2))
