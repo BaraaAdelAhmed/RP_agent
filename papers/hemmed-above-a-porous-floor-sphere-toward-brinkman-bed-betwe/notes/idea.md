@@ -142,3 +142,19 @@ The thermophoretic velocity of an aerosol sphere moving normal to a permeable, h
 (stress-jump interface) while confined off-centre between two rigid side walls resting on the bed — a fully
 three-dimensional, three-boundary problem solved semi-analytically with exact Fourier images of the floor and
 collocation on the sphere and walls.
+
+## Author question (2026-12-09): replace the Brinkman bed by a flat interface between two immiscible fluids?
+Assessment (flat, non-deformable, clean interface; viscosity ratio λ = μ2/μ1; side walls through both fluids):
+- λ → 0 (free surface): the interface is a mirror-symmetry plane (u_z odd, u_t even). Reflecting the domain gives the
+  sphere plus its mirror sphere between two infinite parallel walls. The walls are exact by the Ganatos / Keh–Chen
+  double Fourier transform and the mirror sphere is exact by reflecting the Lamb coefficients, so collocation is
+  needed on the sphere only. Fully semi-analytical.
+- General λ: in free space the interface Green function is the weighted mix (free surface + λ·rigid wall)/(1 + λ)
+  (Lee, Chadwick & Leal 1979), but the rigid-wall part is not a reflection symmetry, so with side walls the
+  three-plane obstruction returns. Options: alternate the exact channel operator with the exact interface operator
+  until converged (collocation still only on the sphere; exact in one step at λ = 0, slower as λ grows; convergence
+  unproven), or collocate on the interface.
+- Thermophoresis caveats: aerosol over a liquid has λ ≈ 50 (water/air), so the interface is almost a rigid wall.
+  A colloid in a liquid under a free surface has an almost insulating interface, so a temperature gradient normal to
+  it cannot be imposed, and Marangoni stresses appear if the interface temperature varies. Force-free motion normal to
+  a free surface fits a self-propelled particle (squirmer) better than thermophoresis.
