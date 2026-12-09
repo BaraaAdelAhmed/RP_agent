@@ -183,13 +183,7 @@ class Channel:
         n, Xl, P = self.n, self.Xl, self.n.shape[1]
         Xw = np.hstack([self.L.col['X'], self.L.lid['X']])
         Pw = Xw.shape[1]
-        u, g, _ = self.fl.fields(self.X)
-        us, gs_ = self.flow_sources(self.X)
-        As = np.hstack([slip_rows(u, g, n, self.Cm), slip_rows(us, gs_, n, self.Cm)])
-        uw, _, _ = self.fl.fields(Xw, grad=False)
-        uws, _ = self.flow_sources(Xw, grad=False)
-        Aw = np.vstack([np.hstack([uw[i], uws[i]]) for i in range(3)])
-        A = np.vstack([As, Aw])
+        A = self.flow_matrix()
         et, ep = frames(n)
 
         def rhs_vec(V):
@@ -223,16 +217,24 @@ class Channel:
         self.wall_res = np.max(np.abs((A @ self.C - B[:, 0] - B[:, 1:] @ x)[3 * P:]))
         return dict(zip(modes, x))
 
+    def flow_matrix(self):
+        """Collocation matrix of the flow problem (sphere slip rows, then wall/strip/lid velocity rows); cached."""
+        if getattr(self, '_A', None) is None:
+            n = self.n
+            Xw = np.hstack([self.L.col['X'], self.L.lid['X']])
+            u, g, _ = self.fl.fields(self.X)
+            us, gs_ = self.flow_sources(self.X)
+            uw, _, _ = self.fl.fields(Xw, grad=False)
+            uws, _ = self.flow_sources(Xw, grad=False)
+            self._A = np.vstack([np.hstack([slip_rows(u, g, n, self.Cm), slip_rows(us, gs_, n, self.Cm)])] +
+                                [np.hstack([uw[i], uws[i]]) for i in range(3)])
+        return self._A
+
     def resistance(self, U=(0, 0, 0), Om=(0, 0, 0)):
         """Isothermal resistance: sphere (frictional slip Cm) moving with U, Om; returns Fx, Fz, Ty (mu a U)."""
         n, Xl, P = self.n, self.Xl, self.n.shape[1]
         Xw = np.hstack([self.L.col['X'], self.L.lid['X']])
-        u, g, _ = self.fl.fields(self.X)
-        us, gs_ = self.flow_sources(self.X)
-        uw, _, _ = self.fl.fields(Xw, grad=False)
-        uws, _ = self.flow_sources(Xw, grad=False)
-        A = np.vstack([np.hstack([slip_rows(u, g, n, self.Cm), slip_rows(us, gs_, n, self.Cm)])] +
-                      [np.hstack([uw[i], uws[i]]) for i in range(3)])
+        A = self.flow_matrix()
         V = np.array(U, float)[:, None] + np.cross(np.array(Om, float), Xl.T).T
         et, ep = frames(n)
         b = np.concatenate([np.einsum('ip,ip->p', V, n), np.einsum('ip,ip->p', V, et),

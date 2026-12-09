@@ -33,8 +33,8 @@ class WallLayout:
     off: source offset in units of the local spacing. Xs: strip length (floor only)."""
 
     def __init__(self, h, h1, h2, floor=True, Y=None, Z=None, Xs=None, d0=0.3, grow=0.25, dmax=3.0, ratio=1.5,
-                 off=1.0):
-        self.h, self.h1, self.h2, self.floor = h, h1, h2, floor
+                 off=1.0, cg=0.4):
+        self.h, self.h1, self.h2, self.floor, self.cg = h, h1, h2, floor, cg
         W = h1 + h2
         Y = Y if Y is not None else 6 * W
         Z = Z if Z is not None else (h + 6 * W if floor else 6 * W)
@@ -67,19 +67,27 @@ class WallLayout:
 
     def _surface(self, d0, grow, dmax, off):
         """Returns dict with 'X' (3, P), 'kind' (P,) in {0: left wall, 1: right wall, 2: left strip, 3: right
-        strip}, and 'sp' (P,) local spacing."""
+        strip}, and 'sp' (P,) local spacing. On each wall the finest spacing is min(d0, cg * gap), gap being the
+        sphere-wall clearance, so that the lubrication region between sphere and wall is resolved."""
         h, h1, h2 = self.h, self.h1, self.h2
-        ys = graded(0.0, self.Y, [0.0], d0, grow, dmax)
-        if self.floor:
-            zs = graded(0.0, self.Z, [0.0, h], d0, grow, dmax)
-        else:
-            zs = np.concatenate([h - graded(0.0, self.Z, [0.0], d0, grow, dmax)[:0:-1],
-                                 h + graded(0.0, self.Z, [0.0], d0, grow, dmax)])
         Xs, Ks, Ss = [], [], []
         for k, (xw, sgn) in enumerate(((-h1, -1.0), (h2, 1.0))):
+            gap = abs(xw) - 1.0
+            dw = min(d0, self.cg * gap)
+            ys = graded(0.0, self.Y, [0.0], dw, grow, dmax)
+            if self.floor:
+                zs = np.unique(np.concatenate([graded(0.0, self.Z, [h], dw, grow, dmax),
+                                               graded(0.0, self.Z, [0.0], d0, grow, dmax)]))
+                zs = _thin(zs, dw, grow, h, d0)
+            else:
+                zs = np.concatenate([h - graded(0.0, self.Z, [0.0], dw, grow, dmax)[:0:-1],
+                                     h + graded(0.0, self.Z, [0.0], dw, grow, dmax)])
             for z in zs:
                 for y in ys:
-                    sp = min(dmax, d0 + grow * min(abs(y) + abs(z - h), abs(y) + abs(z) if self.floor else 1e9))
+                    r = np.hypot(y, z - h)
+                    sp = min(dmax, dw + grow * r)
+                    if self.floor:
+                        sp = min(sp, d0 + grow * np.hypot(y, z))
                     if self.floor and off > 0 and z < off * sp:
                         continue                       # this region is covered by the strip sources
                     Xs.append((xw + sgn * off * sp, y, z))
@@ -91,15 +99,23 @@ class WallLayout:
                     xs = xs[1:]                        # x = 0 is the wall-face point at z = 0
                 for x in xs:
                     for y in ys:
-                        sp = min(dmax, d0 + grow * (x + abs(y)))
+                        sp = min(dmax, d0 + grow * (x + abs(y)), dw + grow * np.hypot(x + gap + 1, np.hypot(y, h)))
                         Xs.append((xw + sgn * (x + off * sp), y, off * sp))
                         Ks.append(2 + k)
                         Ss.append(sp)
-        X = np.array(Xs).T
-        if off == 0 and self.floor:
-            # strip collocation points lie on z = 0 under the wall
-            pass
-        return dict(X=X, kind=np.array(Ks), sp=np.array(Ss))
+        return dict(X=np.array(Xs).T, kind=np.array(Ks), sp=np.array(Ss))
+
+
+def _thin(zs, dw, grow, h, d0):
+    """Merge two graded sets, dropping points closer than half the local target spacing."""
+    out = [zs[0]]
+    for z in zs[1:]:
+        tgt = min(dw + grow * abs(z - h), d0 + grow * z)
+        if z - out[-1] >= 0.5 * tgt:
+            out.append(z)
+    if out[-1] != zs[-1]:
+        out[-1] = zs[-1]
+    return np.array(out)
 
 
 # ------------------------------------------------------------------------------------------- free-space kernels
