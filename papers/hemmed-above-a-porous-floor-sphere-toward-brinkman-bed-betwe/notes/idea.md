@@ -126,3 +126,19 @@ sphere only (temperature series follows Keh & Chang 2006).
    Faltas et al. 2021 (isothermal drag), unbounded (Brock / Keh).
 Honest preliminary verdict: partially novel (incremental relative to the group's own 2021 and 2023 papers); the
 strong point must be the penetrable, heat-conducting bed and its effect on deposition.
+
+## Final Stage-1 decisions (author, 2026-12-09)
+- Geometry: guide configuration C. Walls RESTING on the bed (model W-a): solid wall blocks x < −h1, x > h2 above the
+  floor, bed continues beneath and is sealed under them (v = 0 on wall faces and on the floor strips under the walls).
+- Driving: THERMOPHORESIS (force-free): uniform far-field temperature gradient normal to the floor (parallel to the
+  walls); aerosol sphere in the slip-flow regime. Velocity U from F_z = 0 (thermal force + hydrodynamic drag).
+- Output: F_z only (sphere's thermophoretic velocity normal to the floor); off-centre d1 ≠ d2.
+- Thermal problem needs the same machinery: Laplace in the gas, in the particle and in the bed (bed conductivity k_b),
+  continuity of T and flux at the floor, walls and sealed strips at prescribed (far-field) temperature or insulated
+  (to choose in Stage 3).
+
+## Idea in one sentence (for novelty search)
+The thermophoretic velocity of an aerosol sphere moving normal to a permeable, heat-conducting Brinkman bed
+(stress-jump interface) while confined off-centre between two rigid side walls resting on the bed — a fully
+three-dimensional, three-boundary problem solved semi-analytically with exact Fourier images of the floor and
+collocation on the sphere and walls.
