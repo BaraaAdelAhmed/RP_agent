@@ -1,0 +1,284 @@
+Research Note: 3D Bounded Creeping Flow Formulations                    Hybrid Image–Collocation Framework
+
+
+
+                           Research Formulation Note
+ Semi-Analytical 3D Lamb’s General Solution & Hybrid Collocation for Spherical Particles
+           Near Perpendicular Walls and Three-Interface Brinkman Domains
+                   Prepared for: Dr. Baraa A. Ahmed                |   December 7, 2026
+
+
+
+
+                                                  Abstract
+     This technical note summarizes our findings on the hydrodynamic resistance of a finite-size spher-
+     ical particle in non-axisymmetric, multi-boundary creeping flow. We review the literature novelty,
+     establish the regularity of the 90◦ wall junction (absence of velocity/stress singularities), present
+     the complete 3D Lamb’s general solution with a Hybrid Exact Single-Wall Image + Col-
+     location formulation for two perpendicular walls, and conclude with an architectural roadmap
+     for a three-interface configuration: a sphere translating upward along the z-axis between two
+     vertical rigid walls (x = −d1 , x = d2 ) above a semi-infinite Brinkman porous layer (z = −z0 ).
+
+
+1. Summary of Findings & Literature Novelty
+
+1.1 Key Physical & Mathematical Conclusions
+• Loss of Axisymmetry: Unlike a single flat interface or two parallel plates, two perpendicular
+  walls break axisymmetry. The problem cannot be reduced to a 2D Stokes stream function ψ(r, θ);
+  it must be formulated as a 3D non-axisymmetric boundary-value problem.
+
+• Coupled Resistance Tensor: A sphere translating normal to a vertical wall (x = 0) and
+  parallel to a horizontal wall (y = 0) experiences not only an enhanced drag force Fx , but also a
+  nonzero transverse cross-force Fy and a hydrodynamic torque Tz due to broken y-symmetry.
+
+• No Corner Singularity at 90◦ : By Moffatt’s (1964) local asymptotic analysis (ψ ∼ rλ f (θ) as
+  r → 0), an interior 90◦ corner formed by two stationary no-slip walls has Re(λ) > 2. Consequently,
+  both velocity (O(rλ−1 )) and viscous stress (O(rλ−2 )) vanish smoothly at the junction. Because
+  90◦ < 146.3◦ , λ is complex, producing an infinite sequence of exponentially decaying, regular
+  Moffatt eddies that do not impair drag or torque convergence. Singularities only arise for
+  re-entrant corners (> 180◦ ) or relative wall motion.
+
+• Effect of Slip or Brinkman Media: Stationary 90◦ junctions remain non-singular under Navier
+  slip or in a Brinkman√porous medium, where Darcy damping suppresses Moffatt eddies beyond
+  the screening length k.
+
+1.2 Extensive Novelty Assessment
+
+Recommended Publication Strategy
+Use the steady Newtonian rigid-sphere case as the benchmark validation against Sano & Hasi-
+moto’s asymptotic formulas in the far-field limit (a/d1 , a/d2 ≪ 1). Then build the core novelty
+around finite-size effects combined with Navier slip (hydrophobic) particles, soft core–shell
+particles, or a Brinkman porous medium / bottom Brinkman layer.
+
+
+
+
+                                                      1
+Research Note: 3D Bounded Creeping Flow Formulations                         Hybrid Image–Collocation Framework
+
+
+
+   Existing Literature              Scope & Limitation                      Publishable Research Gap
+
+   Sano & Hasimoto (1976–           Method of Reflections /                 Finite-size effects (a/d ≳ 0.4)
+   1980)                            Green’s functions for a rigid           where reflections diverge; non-
+                                    no-slip sphere near two per-            rigid / slip / porous particles.
+                                    pendicular walls (far-field,
+                                    a/d ≪ 1).
+   Recent Wedge Green’s             Exact Stokeslet/Rotlet Green’s          Point-singularity (far-field) New-
+   Functions (2025–2026)            functions in wedges via                 tonian Stokes flow only; no
+                                    Fourier–Kontorovich–Lebedev             finite-size particle multipoles or
+                                    (FKL) transforms.                       Brinkman layers.
+
+
+2. Two Perpendicular Walls: Hybrid Image–Collocation
+
+2.1 Geometry and Coordinate System
+Consider a sphere of radius a centered at r0 = (d1 , d2 , 0) translating outward with velocity U = U êx
+normal to a vertical no-slip wall at x = 0 and parallel to a horizontal no-slip wall at y = 0. Define
+local spherical coordinates (r, θ, ϕ) centered at r0 with the polar axis (θ = 0) aligned along the z-axis:
+
+                       x − d1 = r sin θ cos ϕ,       y − d2 = r sin θ sin ϕ,       z = r cos θ.                  (1)
+
+
+                         x = 0 (Exact Image)
+
+
+
+                                        d1
+                                                                U = U êx
+
+                                                     d2
+                                                                        y = 0 (Collocation)
+                                       ×     ×   ×    ×     ×
+                                 Blake image singularities GBlake
+                                                            x=0 at yk = −δ
+
+
+
+Figure 1: Schematic of the 90◦ corner geometry in the z = 0 symmetry plane using the Hybrid Exact
+Single-Wall Image (x = 0) + Collocation (y = 0) method.
+
+
+2.2 Velocity Field Decomposition
+Assuming the creeping flow (Stokes) equations µ∇2 v = ∇p and ∇ · v = 0, we decompose the total
+velocity field into three linear superposed parts:
+
+                                     v(r) = v (s) (r) + v (w1) (r) + v (w2) (r).                                 (2)
+
+1. Sphere Disturbance v (s) (3D Lamb’s General Solution): Truncated at harmonic degree
+   N , the decaying exterior Stokes solution centered at r0 is:
+                 N 
+                                                             n−2                    n+1
+                                                                                                        
+       v (s) =         ∇ × (rχ−n−1 ) + ∇Φ−n−1 −                       r2 ∇p−n−1 +                                (3)
+                 X
+                                                                                             rp−n−1 ,
+                 n=1
+                                                          2µn(2n − 1)             µn(2n − 1)
+
+   where p−n−1 , Φ−n−1 , χ−n−1 are decaying solid spherical harmonics of order −n − 1.
+
+
+                                                            2
+Research Note: 3D Bounded Creeping Flow Formulations                         Hybrid Image–Collocation Framework
+
+
+2. Exact Image System v (w1) for the Vertical Wall (x = 0): Each spherical harmonic mode
+   (n, m) in v (s) is paired with its exact analytical image centered at (−d1 , d2 , 0) (constructed via
+   explicit higher-order derivatives of Blake’s image tensor or a 2D Fourier integral in y, z), guaran-
+   teeing identically:                                    
+                                            v (s) + v (w1)   = 0.                                    (4)
+                                                                  x=0
+
+3. Second-Wall Representation v (w2) for the Horizontal Wall (y = 0): Place M unknown
+   point-force singularities fk behind the horizontal wall at (xk > 0, yk = −δ, zk ), each represented
+   by the single-wall Blake Green’s tensor GBlake x=0 for the plane x = 0:
+
+                                                       M
+                                        v (w2) (r) =          x=0 (r, rk ) · fk .                           (5)
+                                                       X
+                                                             GBlake
+                                                       k=1
+
+   Because GBlake
+              x=0 vanishes identically on x = 0, adding v
+                                                          (w2) never violates the no-slip condition
+
+   on the vertical wall.
+
+2.3 Symmetry Reduction (z = 0 Plane)
+The flow is strictly symmetric across z = 0: vx , vy are even in z and vz is odd in z. With θ measured
+from the z-axis:
+
+• p−n−1 and Φ−n−1 are even in z =⇒ retain only modes with n + m even.
+
+• χ−n−1 is odd in z =⇒ retain only modes with n + m odd.
+
+• Pair each wall singularity at (xk , yk , zk ) with (xk , yk , −zk ) carrying (fx , fy , −fz ).
+
+This reduces the unknown vector size by 50% without approximation.
+
+2.4 Collocation & Hydrodynamic Force/Torque Extraction
+Enforce boundary conditions in the upper half-space (z ≥ 0) on:
+
+• Sphere surface (r = a): v = U êx (or Navier slip: vr = Ur , v∥ − U∥ = λt∥ /µ).
+
+• Horizontal wall patch (y = 0, 0 < x ≤ Lx , 0 ≤ z ≤ Lz ): v = 0, with Lx , Lz ≈ 8–12 max(d1 , d2 )
+  and clustered nodes near (d1 , 0, 0) and (0, 0, 0).
+
+Solve the overdetermined system Ac = b via SVD / Least Squares. Once the Lamb coefficients
+are obtained, the hydrodynamic forces and torque depend solely on the n = 1 harmonics of v (s) :
+
+                               F = −4π∇(r3 p−2 ),             T = −8πµ∇(r3 χ−2 ),                           (6)
+
+yielding Fx from (n = 1, m = 1, cos ϕ) of p−2 , Fy from (n = 1, m = 1, sin ϕ) of p−2 , and Tz from
+(n = 1, m = 0) of χ−2 .
+
+
+3. Extension Note: Three-Interface Brinkman Configuration
+
+3.1 Problem Geometry
+We now extend the framework to a three-interface bounded channel with a porous bottom:
+
+• Clear Fluid Region (Ω1 , z > −z0 , −d1 < x < d2 ): Governed by Stokes equations (µ∇2 v (1) =
+  ∇p(1) , ∇ · v (1) = 0).
+
+
+
+
+                                                         3
+Research Note: 3D Bounded Creeping Flow Formulations                    Hybrid Image–Collocation Framework
+
+
+• Brinkman Porous Layer (Ω2 , z < −z0 , −d1 < x < d2 ): Governed by the Brinkman equation:
+                                                  µ (2)
+                                  µe ∇2 v (2) −     v = ∇p(2) ,     ∇ · v (2) = 0,                       (7)
+                                                  k
+   where k is the permeability and µe is the effective viscosity.
+• Sphere: Radius a centered at (0, 0, 0), translating upward along the z-axis with U = U êz .
+• Three Interfaces:
+     1. Bottom Brinkman Interface (z = −z0 ): Continuity of velocity and normal stress, plus
+        the Ochoa-Tapia & Whitaker tangential stress-jump condition:
+                                                                     βµ                        βµ
+                v (1) = v (2) ,      (1)
+                                    σzz  = σzz
+                                            (2)
+                                                ,       (2)
+                                                       σzx     (1)
+                                                            − σzx  = √ vx ,       (2)
+                                                                                 σzy     (1)
+                                                                                      − σzy  = √ vy .    (8)
+                                                                      k                         k
+
+     2. Left Vertical Rigid Wall (x = −d1 ): No-slip condition v (1) = 0 (and v (2) = 0 if the wall
+        extends into the porous bed).
+     3. Right Vertical Rigid Wall (x = d2 ): No-slip condition v (1) = 0.
+
+
+              x = −d1 (Collocation)                      x = d2 (Collocation)
+                                         U = U êz
+
+                                  d1                        d2
+
+
+                                                  z0
+                                                                    z = −z0 (Brinkman Interface)
+
+
+                                   Brinkman Layer (Ω2 , k, β)
+
+
+
+Figure 2: Three-interface configuration: sphere translating upward (U = U êz ) between two vertical
+collocation walls (x = −d1 , d2 ) above a bottom Brinkman porous layer (z = −z0 ).
+
+
+3.2 Recommended Hybrid Strategy for the Three-Interface Problem
+This configuration is exceptionally well-suited to the Hybrid Exact Image + Collocation archi-
+tecture:
+1. Treat the Bottom Brinkman Interface (z = −z0 ) Analytically: Use the 2D Fourier integral
+   transform in (x, y) (the exact planar Brinkman-interface Green’s function GBrink
+                                                                                  z=−z0 , which directly
+   generalizes your 2021 Eur. J. Mech. B/Fluids axisymmetric formulation to 3D). This satisfies
+   velocity continuity, normal stress continuity, and the stress-jump condition at z = −z0 identically
+   everywhere on the plane.
+2. Treat Both Vertical Walls (x = −d1 and x = d2 ) via Collocation: Place two sheets of
+   auxiliary singularities behind the left wall (xk = −d1 − δ) and right wall (xk = d2 + δ), each
+   evaluated using GBrink
+                        z=−z0 . Because every wall singularity carries its own exact Brinkman image
+   across z = −z0 , the bottom porous interface remains 100% exact while collocation enforces
+   v (1) = 0 on finite patches of x = −d1 and x = d2 (and on the sphere r = a).
+3. Exploit y = 0 Symmetry (and x = 0 if d1 = d2 ): Motion along êz between walls at x = −d1 , d2
+   is strictly symmetric across y = 0 (vx , vz even in y; vy odd in y). If the sphere is centered (d1 = d2 ),
+   it is also symmetric across x = 0, eliminating Fx and Ty and cutting the linear system size by
+   75%.
+
+                                                        4
+Research Note: 3D Bounded Creeping Flow Formulations              Hybrid Image–Collocation Framework
+
+
+4. Corner Regularity at (x = −d1 , z = −z0 ) and (x = d2 , z = −z0 ): As in the rigid 90◦ corner,
+   the stationary junction between a rigid vertical wall and a stationary Brinkman interface has no
+   velocity or stress singularity; the Darcy resistance further damps corner recirculations.
+
+3.3 Limiting Benchmarks for Validation
+A major strength of this three-interface model is that it collapses smoothly to four known benchmarks:
+
+• k → 0 (impermeable bottom): Reduces to a sphere in a rectangular/U-shaped rigid channel (two
+  parallel walls + perpendicular floor).
+
+• k → ∞ (pure fluid bottom): Reduces to Ganatos, Pfeffer & Weinbaum’s (1980) classic sphere
+  translating parallel to two parallel rigid plates (x = −d1 , d2 ).
+
+• d1 , d2 → ∞: Reduces to your published axisymmetric solution for a sphere moving normal to a
+  single planar Brinkman interface with stress jump.
+
+• z0 → ∞ and d2 → ∞: Reduces to a sphere translating parallel to a single vertical rigid wall
+  (x = −d1 ).
+
+
+
+
+                                                  5
+
