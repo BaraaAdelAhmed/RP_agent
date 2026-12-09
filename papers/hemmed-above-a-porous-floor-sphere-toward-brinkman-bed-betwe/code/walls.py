@@ -31,13 +31,15 @@ class WallLayout:
     Y, Z: patch half-length along y and height (no floor: |z - h| <= Z). d0: finest spacing (at the sphere's
     footprint and at the wall-floor junction), grow: spacing growth rate, ratio: collocation/source density ratio,
     off: source offset in units of the local spacing. Xs: strip length (floor only). cg: finest wall spacing as a
-    fraction of the sphere-wall clearance. dc: finest spacing at the wall foot (wall-bed junction), default d0."""
+    fraction of the sphere-wall clearance. dc: finest spacing at the wall foot (wall-bed junction), default d0. gy: growth
+    rate along the foot line (default grow), used for rows within zb of the foot."""
 
     def __init__(self, h, h1, h2, floor=True, Y=None, Z=None, Xs=None, d0=0.3, grow=0.25, dmax=3.0, ratio=1.5,
-                 off=1.0, cg=0.4, dc=None, gy=None):
+                 off=1.0, cg=0.4, dc=None, gy=None, zb=1.0):
         self.h, self.h1, self.h2, self.floor, self.cg = h, h1, h2, floor, cg
         self.fc = 1.0 if dc is None else dc / d0           # wall-foot spacing dc relative to d0
-        self.gy = gy                                        # growth along the foot line (default: grow)
+        self.gy, self.zb = gy, zb
+        
         W = h1 + h2
         Y = Y if Y is not None else 6 * W
         Z = Z if Z is not None else (h + 6 * W if floor else 6 * W)
@@ -80,7 +82,14 @@ class WallLayout:
         for k, (xw, sgn) in enumerate(((-h1, -1.0), (h2, 1.0))):
             gap = abs(xw) - 1.0
             dw = min(d0, self.cg * gap)
-            ys = graded(0.0, self.Y, [0.0], dw, grow if self.gy is None or not self.floor else min(grow, gy), dmax)
+            ys0 = graded(0.0, self.Y, [0.0], dw, grow, dmax)
+
+            def yrow(d):
+                """y grid of a row at distance d from the wall foot: growth gy at the foot, grow beyond zb."""
+                if self.gy is None or not self.floor or d >= self.zb:
+                    return ys0
+                return graded(0.0, self.Y, [0.0], dw, min(grow, gy + (grow - gy) * d / self.zb), dmax)
+
             if self.floor:
                 zs = np.unique(np.concatenate([graded(0.0, self.Z, [h], dw, grow, dmax),
                                                graded(0.0, self.Z, [0.0], dc, grow, dmax)]))
@@ -89,7 +98,7 @@ class WallLayout:
                 zs = np.concatenate([h - graded(0.0, self.Z, [0.0], dw, grow, dmax)[:0:-1],
                                      h + graded(0.0, self.Z, [0.0], dw, grow, dmax)])
             for z in zs:
-                for y in ys:
+                for y in yrow(z):
                     r = np.hypot(y, z - h)
                     sp = min(dmax, dw + grow * r)
                     if self.floor:
@@ -104,7 +113,7 @@ class WallLayout:
                 if off == 0:
                     xs = xs[1:]                        # x = 0 is the wall-face point at z = 0
                 for x in xs:
-                    for y in ys:
+                    for y in yrow(x):
                         sp = min(dmax, dc + grow * x + gy * abs(y), dw + grow * np.hypot(x + gap + 1, np.hypot(y, h)))
                         Xs.append((xw + sgn * (x + off * sp), y, off * sp))
                         Ks.append(2 + k)
