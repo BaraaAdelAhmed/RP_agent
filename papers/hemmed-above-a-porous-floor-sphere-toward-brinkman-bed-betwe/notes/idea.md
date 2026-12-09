@@ -56,6 +56,10 @@ h = z0/a (gap to floor), d1/a, d2/a (wall distances), α = a/√k, γ = μe/μ, 
 - Scope: configuration C (two walls + floor) is the main problem; A (floor only, 2021 EJMB/F) and B (one wall + floor,
   d2 → ∞) appear as validation limits.
 
+- Research guide doc read (condensed in `inputs/research_guide_summary.md`): single author; stress jump written with the
+  porosity factor μe/ε; validation table and convergence checklist adopted. The guide's optional L-corner settling
+  trajectories are out of scope per the author's motion choice (kept as a possible remark/future work).
+
 ## Idea in one sentence (draft)
 We give the first finite-size solution for a rigid sphere translating normal to a stress-jump Brinkman bed while
 confined off-centre between two rigid side walls standing on the bed, and quantify how the walls and the bed
