@@ -45,5 +45,19 @@ research note `inputs/three_interfaces_proposal.pdf` (5 pages, 7 Dec 2026; text 
 ## Dimensionless groups (draft)
 h = z0/a (gap to floor), d1/a, d2/a (wall distances), α = a/√k, γ = μe/μ, β (stress jump).
 
-## Decisions from the author
-(to be filled in)
+## Decisions from the author (2026-12-09)
+- Side walls STOP at the floor (author's choice over the recommendation). Consequence: the bed is continuous under the
+  walls. Physically consistent reading = two thin rigid plates (fences/fins) standing on the bed with fluid on both
+  sides; then the wall singularities must lie ON the wall planes (single-layer force densities built from the floor
+  Green's function), not behind them, because the region behind a thin wall is real fluid. To confirm with the author.
+- Motion: translation normal to the porous floor (i.e. parallel to the walls) with the sphere off-centre, d1 ≠ d2.
+  Outputs: drag Fz, induced lateral force Fx and torque Ty (the centred case d1 = d2 as a special case).
+- Particle: rigid no-slip sphere.
+- Scope: configuration C (two walls + floor) is the main problem; A (floor only, 2021 EJMB/F) and B (one wall + floor,
+  d2 → ∞) appear as validation limits.
+
+## Idea in one sentence (draft)
+We give the first finite-size solution for a rigid sphere translating normal to a stress-jump Brinkman bed while
+confined off-centre between two rigid side walls standing on the bed, and quantify how the walls and the bed
+permeability together set the drag, the wall-induced lateral force and the torque, from the open-floor limit to the
+corner limit.
