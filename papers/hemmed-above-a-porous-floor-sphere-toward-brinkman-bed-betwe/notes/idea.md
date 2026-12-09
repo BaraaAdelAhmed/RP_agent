@@ -65,3 +65,22 @@ We give the first finite-size solution for a rigid sphere translating normal to 
 confined off-centre between two rigid side walls standing on the bed, and quantify how the walls and the bed
 permeability together set the drag, the wall-induced lateral force and the torque, from the open-floor limit to the
 corner limit.
+
+## Can configuration C be solved analytically? (author's question, 2026-12-09)
+- Exact closed form: no. Even a sphere between two parallel walls without a floor (Ganatos–Pfeffer–Weinbaum 1980) has no
+  closed form; with a floor the domain is not separable (Stokes no-slip on two parallel walls does not separate in x
+  together with a horizontal interface, and walls that END at the floor create edges where wall meets bed: a mixed,
+  Wiener–Hopf-type problem). A semi-analytical solution (exact images + collocation) is the best "exact" route.
+- Analytical asymptotic theories that are feasible and would strengthen the paper:
+  1. Far field (a ≪ d1, d2, z0), method of reflections: Fz/(6πμaU) = 1 + a[c_f(α, β, γ, ε)/z0 + c_w/d1 + c_w/d2] + O(a²),
+     with c_w = 9/16-type single-wall parallel coefficients (Faxén), the two-wall sum from parallel-plate images, and
+     c_f from the point-force image of the stress-jump Brinkman interface (closed form in the k → 0 and k → ∞ limits,
+     a one-dimensional Fourier/Hankel integral in general). Leading coupling (Fx, Ty) for d1 ≠ d2 from the first
+     wall–floor cross reflection: scaling and coefficient obtainable analytically.
+  2. Near contact with the floor (δ → 0): lubrication theory for a sphere approaching a Brinkman stress-jump bed; walls
+     enter only at higher order. Gives the leading singular (or saturating) drag analytically.
+  3. Caveat: with walls that end at the floor (author's option), the wall is a half-plane, so the single-wall image
+     (Blake) is exact only when the sphere is far from the wall's bottom edge; the edge correction is higher order in
+     the far field but must be stated.
+- Proposed role: these asymptotics bracket the collocation results (asymptotic-vs-exact overlays) and give closed-form
+  design formulas; the full-range answer stays semi-analytical.
