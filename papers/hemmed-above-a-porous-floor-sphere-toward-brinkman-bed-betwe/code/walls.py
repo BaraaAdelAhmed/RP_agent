@@ -30,16 +30,20 @@ class WallLayout:
     h: sphere-centre height (floor coordinates); h1, h2: distances from the sphere axis to the left/right walls.
     Y, Z: patch half-length along y and height (no floor: |z - h| <= Z). d0: finest spacing (at the sphere's
     footprint and at the wall-floor junction), grow: spacing growth rate, ratio: collocation/source density ratio,
-    off: source offset in units of the local spacing. Xs: strip length (floor only)."""
+    off: source offset in units of the local spacing. Xs: strip length (floor only). cg: finest wall spacing as a
+    fraction of the sphere-wall clearance. dc: finest spacing at the wall foot (wall-bed junction), default d0."""
 
     def __init__(self, h, h1, h2, floor=True, Y=None, Z=None, Xs=None, d0=0.3, grow=0.25, dmax=3.0, ratio=1.5,
-                 off=1.0, cg=0.4):
+                 off=1.0, cg=0.4, dc=None, gy=None):
         self.h, self.h1, self.h2, self.floor, self.cg = h, h1, h2, floor, cg
+        self.fc = 1.0 if dc is None else dc / d0           # wall-foot spacing dc relative to d0
+        self.gy = gy                                        # growth along the foot line (default: grow)
         W = h1 + h2
         Y = Y if Y is not None else 6 * W
         Z = Z if Z is not None else (h + 6 * W if floor else 6 * W)
         Xs = Xs if Xs is not None else 2 * W
         self.Y, self.Z, self.Xs = Y, Z, Xs
+        self.grow0 = grow
         col = self._surface(d0 / ratio, grow / ratio, dmax / ratio, 0.0)
         src = self._surface(d0, grow, dmax, off)
         lid = self._lids(d0 / ratio, grow / ratio, dmax / ratio)
@@ -70,15 +74,17 @@ class WallLayout:
         strip}, and 'sp' (P,) local spacing. On each wall the finest spacing is min(d0, cg * gap), gap being the
         sphere-wall clearance, so that the lubrication region between sphere and wall is resolved."""
         h, h1, h2 = self.h, self.h1, self.h2
+        dc = d0 * self.fc
+        gy = grow if self.gy is None else self.gy * grow / self.grow0
         Xs, Ks, Ss = [], [], []
         for k, (xw, sgn) in enumerate(((-h1, -1.0), (h2, 1.0))):
             gap = abs(xw) - 1.0
             dw = min(d0, self.cg * gap)
-            ys = graded(0.0, self.Y, [0.0], dw, grow, dmax)
+            ys = graded(0.0, self.Y, [0.0], dw, grow if self.gy is None or not self.floor else min(grow, gy), dmax)
             if self.floor:
                 zs = np.unique(np.concatenate([graded(0.0, self.Z, [h], dw, grow, dmax),
-                                               graded(0.0, self.Z, [0.0], d0, grow, dmax)]))
-                zs = _thin(zs, dw, grow, h, d0)
+                                               graded(0.0, self.Z, [0.0], dc, grow, dmax)]))
+                zs = _thin(zs, dw, grow, h, dc)
             else:
                 zs = np.concatenate([h - graded(0.0, self.Z, [0.0], dw, grow, dmax)[:0:-1],
                                      h + graded(0.0, self.Z, [0.0], dw, grow, dmax)])
@@ -87,19 +93,19 @@ class WallLayout:
                     r = np.hypot(y, z - h)
                     sp = min(dmax, dw + grow * r)
                     if self.floor:
-                        sp = min(sp, d0 + grow * np.hypot(y, z))
+                        sp = min(sp, dc + grow * z + gy * y if self.gy is not None else dc + grow * np.hypot(y, z))
                     if self.floor and off > 0 and z < off * sp:
                         continue                       # this region is covered by the strip sources
                     Xs.append((xw + sgn * off * sp, y, z))
                     Ks.append(k)
                     Ss.append(sp)
             if self.floor:
-                xs = graded(0.0, self.Xs, [0.0], d0, grow, dmax)
+                xs = graded(0.0, self.Xs, [0.0], dc, grow, dmax)
                 if off == 0:
                     xs = xs[1:]                        # x = 0 is the wall-face point at z = 0
                 for x in xs:
                     for y in ys:
-                        sp = min(dmax, d0 + grow * (x + abs(y)), dw + grow * np.hypot(x + gap + 1, np.hypot(y, h)))
+                        sp = min(dmax, dc + grow * x + gy * abs(y), dw + grow * np.hypot(x + gap + 1, np.hypot(y, h)))
                         Xs.append((xw + sgn * (x + off * sp), y, off * sp))
                         Ks.append(2 + k)
                         Ss.append(sp)
