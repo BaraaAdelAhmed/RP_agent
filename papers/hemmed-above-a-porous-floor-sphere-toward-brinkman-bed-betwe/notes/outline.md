@@ -155,3 +155,10 @@ background-flow contribution → U_total.
 3. Closure of the background creep flow far above the bed: zero net volume flux (closed or long channel; recommended)
    or zero pressure gradient (channel open to a reservoir).
 4. Structure, figure plan and the three creative angles.
+
+## Author decisions at the Stage 3 gate (2026-12-09)
+1. Title 5: "Hemmed above a porous floor: thermophoresis of an aerosol sphere toward a Brinkman bed between rigid side
+   walls".
+2. No thermal-stress slip (C_h = 0).
+3. Background creep flow closed by zero net volume flux far above the bed.
+4. Structure, figure plan and creative angles approved.
