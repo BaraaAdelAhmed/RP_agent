@@ -41,7 +41,33 @@ class SphereImages:
         kq, wq = nodes(self.h + zmin, self.N + 2, rho_max=rho_max)
         return self.floor.kern(kq, wq)
 
-    def fields(self, X, grad=True, image=True, direct_part=True):
+    def _image_part(self, X, grad):
+        from images import Cache
+        G = len(self.gens)
+        P = X.shape[1]
+        u = np.zeros((3, P, G))
+        g = np.zeros((3, 3, P, G))
+        p = np.zeros((P, G))
+        rho = np.hypot(X[0], X[1])
+        phi = np.arctan2(X[1], X[0])
+        K = self.kern(max(X[2].min(), 0.0), rho.max())
+        cache = Cache(K, rho, phi, X[2])
+        for m in sorted({m for (_, m, _) in self.gens}):
+            idx = [c for c, gg in enumerate(self.gens) if gg[1] == m]
+            R = None
+            for c in idx:
+                kind, _, j = self.gens[c]
+                Rc, _ = self.floor.respond(incident(kind, m, j, K, self.h), K)
+                R = Rc if R is None else _hcat(R, Rc)
+            ur, gr, pr = field_values(R, K, rho, phi, X[2], grad=grad, cache=cache)
+            s = self.sc[idx]
+            u[..., idx] = ur.real * s
+            if grad:
+                g[..., idx] = gr.real * s
+            p[:, idx] = pr.real * s
+        return u, g, p
+
+    def fields(self, X, grad=True, image=True, direct_part=True, chunk=160):
         """X: (3, P) floor coordinates (z > 0). Returns real u (3, P, G), g (3, 3, P, G), p (P, G)."""
         P, G = X.shape[1], len(self.gens)
         Xl = X - np.array([0, 0, self.h])[:, None]
@@ -56,25 +82,15 @@ class SphereImages:
                 g[..., c] = gd.real * self.sc[c]
                 p[:, c] = pd.real * self.sc[c]
         if image and self.floor.kind != 'none':
-            rho = np.hypot(X[0], X[1])
-            phi = np.arctan2(X[1], X[0])
-            K = self.kern(max(X[2].min(), 0.0), rho.max())
-            from images import Cache
-            cache = Cache(K, rho, phi, X[2])
-            ms = sorted({m for (_, m, _) in self.gens})
-            for m in ms:
-                idx = [c for c, gg in enumerate(self.gens) if gg[1] == m]
-                R = None
-                for c in idx:
-                    kind, _, j = self.gens[c]
-                    Rc, _ = self.floor.respond(incident(kind, m, j, K, self.h), K)
-                    R = Rc if R is None else _hcat(R, Rc)
-                ur, gr, pr = field_values(R, K, rho, phi, X[2], grad=grad, cache=cache)
-                s = self.sc[idx]
-                u[..., idx] += ur.real * s
+            rho_all = np.hypot(X[0], X[1])
+            order = np.argsort(rho_all)
+            for c0 in range(0, P, chunk):
+                idp = order[c0:c0 + chunk]
+                ur, gr, pr = self._image_part(X[:, idp], grad)
+                u[:, idp] += ur
                 if grad:
-                    g[..., idx] += gr.real * s
-                p[:, idx] += pr.real * s
+                    g[:, :, idp] += gr
+                p[idp] += pr
         return u, g, p
 
 
