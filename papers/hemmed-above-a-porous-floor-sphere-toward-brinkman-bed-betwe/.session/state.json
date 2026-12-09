@@ -1,10 +1,16 @@
 {
-  "stage": "novelty",
-  "novelty_approved": false,
+  "stage": "structure",
+  "novelty_approved": true,
   "structure_approved": false,
   "working_title": "Hemmed above a porous floor: creeping motion of a sphere toward a Brinkman bed between rigid side walls",
   "novelty_verdict": "Novel (moderate-high, ~75%): thermophoresis normal to a stress-jump Brinkman bed between side walls resting on it; exact 3D floor images",
-  "approvals": [],
+  "approvals": [
+    {
+      "gate": "novelty",
+      "quote": "keep the brinkman bed thermophoresis, approve novelty",
+      "verified_by_hook": false
+    }
+  ],
   "draft1_status": "",
   "revision_round": 0,
   "revision_status": ""
