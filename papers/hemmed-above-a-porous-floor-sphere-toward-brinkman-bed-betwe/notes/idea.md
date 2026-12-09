@@ -104,3 +104,25 @@ corner limit.
   temperature gradient normal to both, force-free thermophoresis toward the floor; both planes exact by Hankel
   transforms (thermal and flow problems), collocation on the sphere only; F_x ≡ 0 by axisymmetry.
   Application: thermophoretic precipitator / sampler with a porous (filter, fibrous mat, membrane) collection plate.
+
+## M. El-Sayed paper read (author upload, 2026-12-09): `inputs/ElSayed2023_PRFluids.pdf`
+Faltas, Sherief, Allam, Nashwan, El-Sayed, Phys. Rev. Fluids 8 (2023) 054102. Thermophoresis of an aerosol sphere at an
+arbitrary position (z1 ≠ z2) between two plane walls, gradient perpendicular to the walls, axisymmetric. Walls:
+"naturally permeable" = Beavers–Joseph–Saffman slip u_ρ = (√K/β) ∂u_ρ/∂n with NO penetration (u_z = 0), Darcy outside,
+valid for small K, same slip parameter λ on both walls. Thermal: walls held at the far-field linear temperature
+(Dirichlet, T = T∞ on both walls); temperature jump C_t, conductivity ratio k*. Particle slip: frictional C_m, thermal
+creep C_s, thermal-stress slip C_h. Method: Ganatos et al. Fourier–Bessel ψ_w + Gegenbauer ψ_s, collocation on the
+sphere only (temperature series follows Keh & Chang 2006).
+
+## What the reconfigured problem adds beyond El-Sayed 2023 (to test in Stage 2)
+1. A real Brinkman bed (any permeability, high-porosity filters/fibrous mats) with Ochoa-Tapia–Whitaker stress jump:
+   gas PENETRATES the bed (normal velocity continuous, transmitted Brinkman flow) — El-Sayed has u_z = 0 and small K.
+2. Heat conducts into the bed: temperature and flux continuous at the floor with bed conductivity k_b (new parameter
+   k_b/k) instead of a wall held at T∞ — the bed reshapes the local gradient that drives the particle.
+3. Asymmetric channel: porous floor + rigid (impermeable, conducting) ceiling, z1 ≠ z2.
+4. Isothermal limit links to the authors' 2021 EJMB/F stress-jump paper; k → 0 recovers Keh & Chang (2006) for one
+   rigid + one rigid wall only if the floor becomes impermeable and isothermal → validation ladder:
+   Keh & Chang 2006 (two rigid walls), Chen 1999 (one wall), El-Sayed 2023 (BJS walls, small K, as a comparison),
+   Faltas et al. 2021 (isothermal drag), unbounded (Brock / Keh).
+Honest preliminary verdict: partially novel (incremental relative to the group's own 2021 and 2023 papers); the
+strong point must be the penetrable, heat-conducting bed and its effect on deposition.
