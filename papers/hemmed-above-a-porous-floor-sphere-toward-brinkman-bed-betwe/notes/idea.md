@@ -84,3 +84,23 @@ corner limit.
      the far field but must be stated.
 - Proposed role: these asymptotics bracket the collocation results (asymptotic-vs-exact overlays) and give closed-form
   design formulas; the full-range answer stays semi-analytical.
+
+## Update 2026-12-09 (author): "no external forces", only F_z, d1 ≠ d2, semi-analytical, Keh-type thermophoresis
+- New input: `inputs/Baraa_2-2025.pdf` (Ahmed, Zaky, Abbas, Mahrous, Chin. J. Phys. 94 (2025) 690–704,
+  doi:10.1016/j.cjph.2025.02.003): sphere oscillating NORMAL to two parallel rigid plates in a Brinkman medium;
+  axisymmetric; ψ = sphere part (Gegenbauer/Bessel) + Hankel-integral wall part; both plates satisfied exactly by
+  Hankel transforms; collocation ONLY on the sphere; F from A_2. This is the author's "semi-analytical" style.
+- "No external forces" read as force-free (phoretic) motion: thermophoresis of an aerosol sphere (slip-flow regime:
+  temperature jump, thermal creep, frictional slip, possibly thermal-stress slip), velocity U from F_z = 0.
+- Keh references found: Keh & Chen, AIChE J. 49 (2003) doi:10.1002/aic.690490906 (sphere at arbitrary position
+  between two parallel walls, gradient PARALLEL to the walls); Keh & Chang, AIChE J. (2006) doi:10.1002/aic.10788
+  (sphere PERPENDICULAR to two plane walls); Chen, Aerosol Sci. Technol. (1999) doi:10.1080/027868299304561 (normal to
+  one plane). Close prior work in the authors' group: Faltas, Sherief, Allam, Nashwan, El-Sayed, Phys. Rev. Fluids 8
+  (2023) 054102 doi:10.1103/physrevfluids.8.054102 (thermophoresis of a sphere in a microchannel with permeable walls
+  bounding a porous medium, semi-analytical + collocation) — main novelty risk, to check in Stage 2.
+- Consequence for the geometry: the side-wall + floor geometry (three planes) cannot be done in the author's style
+  (exact planes + collocation only on the sphere): there is no common transform. The axisymmetric reconfiguration
+  can: sphere between a Brinkman stress-jump floor (distance d1) and a rigid parallel ceiling (distance d2 ≠ d1),
+  temperature gradient normal to both, force-free thermophoresis toward the floor; both planes exact by Hankel
+  transforms (thermal and flow problems), collocation on the sphere only; F_x ≡ 0 by axisymmetry.
+  Application: thermophoretic precipitator / sampler with a porous (filter, fibrous mat, membrane) collection plate.
