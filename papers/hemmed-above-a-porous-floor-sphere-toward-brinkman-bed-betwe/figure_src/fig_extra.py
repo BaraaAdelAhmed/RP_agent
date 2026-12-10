@@ -105,6 +105,7 @@ def fig_convergence():
     ax[1].axhline(0, color='0.7', lw=0.5)
     ax[1].set_xlabel(r'truncation order $N$')
     ax[1].set_ylabel(r'$U^*(N)/U^*(N_{\max})-1$')
+    ax[1].ticklabel_format(axis='y', style='sci', scilimits=(0, 0), useMathText=True)
     ax[1].ticklabel_format(axis='y', style='sci', scilimits=(-2, 2))
     ax[1].legend(frameon=False, loc='lower right')
     label(ax[1], 'b')

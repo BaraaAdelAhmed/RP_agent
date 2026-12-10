@@ -10,7 +10,7 @@
 
 ## Dead code
 
-- nothing to do
+- main.tex: 4 comment line(s) removed
 
 ## Line breaks
 
@@ -23,7 +23,7 @@
 ## Margins and figure widths
 
 - main.tex: page margins set to 2cm (letterpaper)
-- sections/results.tex: 2 figure width(s) set from the figure's natural size
+- sections/results.tex: 5 figure width(s) set from the figure's natural size
 
 ## Equation alignment
 
