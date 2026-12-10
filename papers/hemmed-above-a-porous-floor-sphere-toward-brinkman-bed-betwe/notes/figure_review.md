@@ -56,3 +56,13 @@ C_s^b = 1.17, h1 = h2 = 2 (W = 4). U* = U / U0 > 0 means motion toward the bed (
   on the bed surface, apart from slip and seepage).
 - Magnitude: U0 = 0.30 for k* = 10, while the core background flow is O(0.5 C_s^w) = 0.6: wall creep can dominate
   the particle's own thermophoresis for conducting particles.
+
+## Interim check of the production data (100/329 cases, 2026-12-10)
+
+- Narrow channel h1 = h2 = 2, delta = 10: U* = 0.9670-0.9692 across alpha = 1-1000, while the bed alone changes U*
+  by 1e-4 there. The spread (about 2e-3) is numerical: the error of the wall collocation far from the bed. It is
+  also slightly non-monotone between delta = 7 and 10. To quantify against the SLIT and CONV cases and quote as the
+  accuracy of U* in the narrow channel; do not interpret differences below it.
+- Wall creep: on the channel axis -U_w/U_0 = 1.26 (toward the bed, the core counterflow); near a wall it reverses
+  (W = 6, delta = 1: +1.05 at the centre, -0.29 at x_c = 1.8 from the centre). Arrest is therefore possible near
+  the walls.
