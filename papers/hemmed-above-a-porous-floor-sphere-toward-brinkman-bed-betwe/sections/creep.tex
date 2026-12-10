@@ -1,0 +1,51 @@
+\section{Thermal Creep and the Arrest of Deposition}
+\label{sec:creep}
+
+Thermal creep along the bed and along the walls moves the gas without any help from the particle, and the question is whether these flows only correct the thermophoretic velocity or can overturn it. The two creeps differ in kind: the bed creep is driven by the temperature disturbance of the particle itself and acts only near the bed, whereas the wall creep is driven by the undisturbed gradient and moves the gas of the whole channel. Because $U^*$ is affine in both creep coefficients \cref{eq:budget}, each effect is fully described by its share per unit coefficient, and the coefficient at which deposition would stop follows exactly.
+
+\subsection{Bed creep}
+\label{sec:bedcreep}
+
+Bed creep opposes deposition (\cref{fig:p7}). The default particle, more conducting than the gas, draws the isotherms toward itself, so that the bed surface beneath it is warmer than its surroundings, and the creep along the bed fibres, from cold to hot, converges under the particle and pushes gas up against it. The effect is confined to gaps of the order of the radius and grows as the gap closes: at $\delta=0.05$ the creep-free value $\valPsevenUa$ falls to $\valPsevenU$ for $C_s^b=1.17$ and to $\valPsevenUtwo$ for $C_s^b=2$. Since $U^*$ is affine in $C_s^b$, these values extrapolate exactly, and \finding{the bed creep would stop the particle at $\delta=0.05$ only for $C_s^b=\valPsevenArrest$, several times the coefficients that kinetic theory gives for accommodation near unity \citep{talbot1980thermophoresis}, so that bed creep slows deposition but cannot arrest it}.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.6\linewidth]{figures/p7_bed_creep.pdf}
+\caption{Effect of the bed creep coefficient $C_s^b$ on $U^*$ on the axis of the channel $h_1=h_2=2$; other parameters as in \cref{tab:params}, without wall creep.}
+\label{fig:p7}
+\end{figure}
+
+\subsection{The wall-creep flow and the transport it causes}
+\label{sec:wallcreep}
+
+Wall creep acts differently, because it moves the gas of the whole channel (\cref{fig:background}). The gas rises along both walls, from the cold bed toward the hot gas above, and, since the channel carries no net flux, it descends in the core, where from about one channel width above the bed it follows the fully developed profile $v^w_z=C_s^w[1-6\xi(1-\xi)]$, which is $-0.5\,C_s^w$ on the axis. This is the thermal-creep circulation of a closed channel with a temperature gradient along its walls \citep{sharipov1999nonisothermal,sone2007molecular}, here driven by walls held at the undisturbed temperature of the gas. Near the bed the core stream does not turn sideways as it would above an impermeable floor: it enters the bed over most of the channel width and returns through the bed to rise along the wall feet, which is why the downflow at $z=0.25$ is a nearly uniform $\valBgCore\,C_s^w$ across the core.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/background_flow.pdf}
+\caption{Flow driven by wall creep in the channel $W=4$ above the default bed, per unit $C_s^w$: (a) streamlines and speed; (b) vertical velocity across the channel at several heights, with the fully developed profile of zero net flux.}
+\label{fig:background}
+\end{figure}
+
+The particle is carried by this flow (\cref{fig:p8}), and its velocity is measured against Brock's velocity $U_0$, which is only $\valValBrockPresent$ in the units $\nu E/T_0$ of the creep velocities for the default particle. On the axis of the channel $W=4$ far from the bed the wall-creep share is $U_w^*=\valPeightUw$ per unit $C_s^w$, somewhat less than the ratio of the axial downflow to $U_0$ because the sphere averages the flow over its surface, so that \finding{wall creep with $C_s^w=1.17$ raises the deposition velocity $U^*_{\mathrm{tot}}=U^*+C_s^wU^*_w$ to $\valPeightTot$ times the unbounded thermophoretic velocity and dominates the transport wherever the particle is more than about one radius from the bed}. Close to the bed the share falls ($\valPeightUwClose$ per unit $C_s^w$ at $\delta=0.05$), because the downflow decays toward the surface. Across the channel (\cref{fig:p8}b) the share follows the downflow profile, largest on the axis and still positive at the smallest wall gap, and it is smaller at $\delta=0.2$ than at $\delta=1$ and $3$.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/p8_wall_creep.pdf}
+\caption{Total deposition velocity $U^*_{\mathrm{tot}}=U^*+C_s^wU_w^*$ with wall creep: (a) on the axis of the channel $W=4$ as a function of the gap for three wall-creep coefficients; (b) across the channel $W=4$ at three gaps with $C_s^w=1.17$, and without wall creep at $\delta=1$ for reference. Other parameters as in \cref{tab:params}.}
+\label{fig:p8}
+\end{figure}
+
+\subsection{Arrest of deposition and the limits of the model}
+\label{sec:arrest}
+
+Where the wall-creep share changes sign, deposition can be arrested (\cref{fig:arrest}). In the channel $W=4$ the whole accessible range of $x_c$ lies in the descending core, and the share is positive everywhere (\cref{fig:arrest}a). In the wider channel $W=6$ the share changes sign for $\delta\geq1$: a sphere whose centre is closer to a wall than $\valReverseWallOne a$ at $\delta=1$, or $\valReverseWallThree a$ at $\delta=3$, sits in the rising wall layer and is carried away from the bed. The particle then stops when the wall-creep coefficient reaches $C_s^{w*}=U^*/(-U_w^*)$, \finding{whose smallest value over the computed positions is $\valArrestThree$ at $\delta=3$ and $\valArrestOne$ at $\delta=1$}, and \cref{fig:arrest}(b) shows the reversal near the walls for $C_s^w$ above these values. Near the bed, at $\delta=0.2$, the share stays positive across the whole channel, so that a particle that has come that close always deposits. Since kinetic theory gives creep coefficients near $1.17$ \citep{talbot1980thermophoresis}, arrest requires either strongly creeping walls or particles close to them, while particles in the core of a wide channel always deposit, and deposit faster than without wall creep.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/arrest_map.pdf}
+\caption{(a) Wall-creep share $U_w^*$ per unit $C_s^w$ across channels of width $W=4$ and $6$ at several gaps. (b) Total deposition velocity $U^*_{\mathrm{tot}}=U^*+C_s^wU_w^*$ across the channel $W=6$ for increasing wall creep; where it is negative, the particle is carried away from the bed. Other parameters as in \cref{tab:params}.}
+\label{fig:arrest}
+\end{figure}
+
+These results rest on assumptions that limit them. The sphere is held on its vertical path, whereas a free particle off the axis would also drift sideways, since the force-free condition is imposed on $F_z$ only; near the walls of a wide channel such a drift would move the particle between the rising and descending streams and change the arrest condition. The bed is flat, homogeneous and semi-infinite, so that fibre-scale roughness and the finite thickness of a filter mat are not represented. The walls are held at the far-field temperature, and their own thermal disturbance, which would arise for walls of finite conductivity, is neglected. The continuum slip and creep laws are used down to gaps of $0.05a$, comparable to the mean free path for the smallest particles of \cref{tab:params}, and the wall creep is smoothed over $\ell=0.1$ at the wall feet. Within these assumptions the main conclusions, namely the strong effect of permeability and conductivity near contact, the screening of bed creep by the walls and the dominance of wall creep away from the bed, are insensitive to the numerical parameters, as \cref{tab:validation} and the convergence checks of \cref{sec:validation} show.

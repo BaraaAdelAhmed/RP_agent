@@ -142,11 +142,11 @@ def fig_p1(R):
             s = slit_value(R, 2.0)
             if s is not None:
                 ax.axhline(s, color='0.5', lw=0.6, ls=':')
-                ax.text(9.5, s + 0.005, 'walls only', ha='right', va='bottom', fontsize=7, color='0.4')
+                ax.text(9.5, s - 0.008, 'walls only', ha='right', va='top', fontsize=7, color='0.4')
         else:
             ax.axhline(1.0, color='0.5', lw=0.6, ls=':')
         ax.text(0.03, 0.95, f"({panel})", transform=ax.transAxes, va='top')
-    axs[0].set_ylabel(r'$U^* = U/U_0$')
+    axs[0].set_ylabel(r'$U^*$')
     lo, hi = axs[0].get_ylim()
     axs[0].set_ylim(lo, hi + 0.12 * (hi - lo))  # headroom for the panel labels
     axs[1].legend(loc='center left', bbox_to_anchor=(1.02, 0.5), frameon=False)
@@ -248,6 +248,9 @@ def fig_p5(R):
     base = (0.5, pick(R, 'P1', alpha=10.0, h1=2.0))
     fig, ax = simple_delta_fig(R, 'p5_stress_jump', 'P5', 'beta', (-1.0, -0.5, 0.0, 1.0),
                                lambda v: rf"$\beta={v:g}$", base=base)
+    lo, hi = ax.get_ylim()
+    ax.set_ylim(lo, hi + 0.12 * (hi - lo))  # headroom for the panel label
+    ax.text(0.03, 0.95, '(a)', transform=ax.transAxes, va='top')
     finish(fig, 'p5_stress_jump')
 
 
@@ -263,9 +266,12 @@ def fig_p6(R):
             fam.append((rf"$\delta={d:g}$", k, y))
     plot_family(ax, fam, stem='p6_particle_conductivity', panel='a', xname='kstar')
     ax.set_xscale('log')
-    ax.set_xlabel(r'$k^* = k_p/k$')
+    ax.set_xlabel(r'$k^* = k_p/k_g$')
     ax.set_xlim(0.1, 100)
     ax.set_ylabel(r'$U^*$')
+    lo, hi = ax.get_ylim()
+    ax.set_ylim(lo, hi + 0.12 * (hi - lo))  # headroom for the panel label
+    ax.text(0.03, 0.95, '(b)', transform=ax.transAxes, va='top')
     ax.legend(loc='center left', bbox_to_anchor=(1.02, 0.5), frameon=False)
     finish(fig, 'p6_particle_conductivity')
 

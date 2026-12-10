@@ -14,9 +14,14 @@
       "gate": "structure",
       "quote": "title 5, no thermal stress slip, zero net flux, approve structure",
       "verified_by_hook": false
+    },
+    {
+      "gate": "draftplan",
+      "quote": "I approve",
+      "verified_by_hook": false
     }
   ],
-  "draft1_status": "audit",
+  "draft1_status": "editing",
   "revision_round": 0,
   "revision_status": ""
 }

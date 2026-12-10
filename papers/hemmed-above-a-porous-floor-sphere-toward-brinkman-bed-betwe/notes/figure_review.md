@@ -121,3 +121,13 @@ walls. Extra x_c = 1.5, 1.6, 1.7 computed to resolve the arresting coefficient.
 ### Background flow: as predicted, plus seepage
 Fully developed zero-flux profile from about one width above the bed; near the bed the core stream enters the bed
 and returns near the wall feet (v_z = -0.08 C_s^w across the core at z = 0.25a).
+
+### C3 (1st-draft audit): beta = -1, the marginal value beta = -sqrt(gamma) — VALID
+Concern: at beta = -sqrt(gamma) the long-wave interfacial friction alpha(sqrt(gamma)+beta) vanishes, the toroidal
+reflection grows like kappa^-2 as kappa -> 0 and the reflected field decays only like 1/rho, so U* could depend on
+the small-kappa quadrature. Check (`notes/checks/check_beta_marginal.py`, bed alone, defaults):
+(i) quadrature refined (32 Gauss nodes per panel instead of 16, panels three times narrower, longer tail; 3648
+nodes instead of 1344): U* unchanged to all printed digits at delta = 0.05, 0.2, 1 (2.030344, 1.942535, 1.409837);
+(ii) continuity: at delta = 0.05, U* = 1.607, 1.968, 2.024, 2.030 for beta = -0.9, -0.99, -0.999, -1; at delta = 0.2,
+1.535, 1.879, 1.936, 1.943. The marginal value is the continuous limit of the admissible range, so beta = -1 stays in
+Fig. 6 and is described as that limit.
