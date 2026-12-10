@@ -28,3 +28,40 @@ Expected behaviour written BEFORE looking at the plots (Stage 4), then compared.
 
 ## Figures
 (Filled in below after the computations, one entry per figure.)
+
+### fig_p1_normal_translation (f_n vs alpha, lambda family; a: no slip, b: beta = 1)
+- Expected: plateau at small alpha between 1 and lambda; growth ~ lambda alpha^2 at large alpha; ordered in lambda;
+  slip lowers every curve.
+- Seen: as expected. Plateaus ordered in lambda, transition at alpha ~ 1, steep rise to alpha = 10. Panel (b) lower
+  than (a) at every point. Verdict: physically consistent.
+
+### fig_p2_slip (f_n, f_p vs beta, alpha family, lambda = 1)
+- Expected: monotonic rise with beta between a finite perfect-slip value and the no-slip value; change concentrated
+  in 0.1 < beta < 100; relative effect of slip smaller at large alpha (Darcy pressure drag unaffected by slip).
+- Seen: as expected; sigmoid in log beta; alpha = 10 curve has the smallest relative rise. Verdict: consistent.
+
+### fig_p4_inplane_rotation (g_p vs alpha, lambda family; a: no slip, b: beta = 1)
+- Expected: like f but linear growth in alpha at large alpha; with slip much weaker dependence (torque slip-limited).
+- Seen: as expected; panel (b) values 0.23-0.30 around the unbounded slip value 1/4. Axis (b) changed to linear
+  because the log labels were unreadable. Verdict: consistent.
+
+### fig_p5_normal_rotation (g_n, g_p vs beta, alpha family, lambda = 1)
+- Expected: g -> beta/3 as beta -> 0 for every alpha (torque set by the slip friction alone); separation for beta > 1.
+- Seen: all curves collapse on beta/3 at small beta and separate above beta ~ 1. The overlap at small beta is the
+  physics (stated in the caption), not a plotting defect. Verdict: consistent.
+
+### fig_p8_porous_share (porous share of K_n^t, K_p^t vs alpha, lambda family, no slip)
+- Expected: 1/2 at alpha -> 0 for lambda = 1, about lambda/(1+lambda) otherwise; -> 1 as alpha grows.
+- Seen: as expected (0.36, 0.5, 0.64, 0.80 at small alpha; 0.8-0.96 at alpha = 10). Verdict: consistent.
+
+### fig_streamlines (normal translation, lambda = 1, beta = 10, alpha = 0.1, 1, 3, 10)
+- Expected: near-unbounded pattern at alpha = 0.1; flow diverted into the clear liquid as alpha grows; return flow.
+- Seen: as expected; closed eddy in the clear liquid next to the interface for alpha = 3 and 10; porous flow confined
+  near the sphere. Verdict: consistent.
+
+### fig_creative (dissipation shares; collar flux and reversal radius)
+- Expected: equal viscous shares at small alpha; Darcy share -> dominant at large alpha; slip share ~ constant at
+  moderate alpha; budget closure good when the flow is screened, poorer at small alpha (Stokes tail beyond r = 8).
+- Seen: as expected; the unresolved share beyond r = 8 is shown explicitly (13% at alpha = 0.1, < 1% for alpha >= 1).
+  Reversal radius moves in from > 8 to ~1.2 as alpha grows; slip moves it closer. Discrete markers (9 alpha values)
+  because each point needs a volume integration. Verdict: consistent.

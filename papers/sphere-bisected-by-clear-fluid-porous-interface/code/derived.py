@@ -112,6 +112,27 @@ def main():
         record(f"Jump{t}Max", 100 * rel[k], fmt="{:+.1f}", desc=f"largest change (%) of {n} with beta_s in [-1,1], lam=1, no slip")
         record(f"Jump{t}Bs", bss[k[0]], fmt="{:g}", desc=f"beta_s of that change ({n})")
         record(f"Jump{t}Alpha", al[k[1]], fmt="{:.2g}", desc=f"alpha of that change ({n})")
+    i0 = bss.index(0.0)
+    relp = B['Kpt'][:, :, ia] / B['Kpt'][i0, :, ia][None, :] - 1
+    record("JumpPtPlus", 100 * np.max(relp[bss.index(1.0)]), fmt="{:+.1f}", desc="largest change (%) of Kpt at beta_s=+1, lam=1, no slip")
+    record("JumpPtPlusAlpha", al[np.argmax(relp[bss.index(1.0)])], fmt="{:.2g}", desc="alpha of that change")
+    reln = B['Knt'][:, :, ia] / B['Knt'][i0, :, ia][None, :] - 1
+    record("JumpNtMinusTen", 100 * reln[bss.index(-1.0), -1], fmt="{:+.1f}", desc="change (%) of Knt at beta_s=-1, alpha=10")
+    # positive definiteness of the parallel block over every computed case (all beta_s, beta)
+    det = (B['Kpt'] * B['Kpr'] - B['Kc'] ** 2) / (B['Kpt'] * B['Kpr'])
+    record("PosDefMin", np.min(det), fmt="{:.3f}", desc="min of (Kpt Kpr - Kc^2)/(Kpt Kpr) over the beta_s sweep, all beta")
+    record("DiagMin", min(np.min(B[n]) for n in ('Knt', 'Kpt', 'Knr', 'Kpr')) / SIX, fmt="{:.3f}",
+           desc="smallest diagonal coefficient (/6pi) over the beta_s sweep")
+    anB = (1 / B['Knt'][:, :, ia]) / (B['Kpr'][:, :, ia] / (B['Kpt'][:, :, ia] * B['Kpr'][:, :, ia] - B['Kc'][:, :, ia] ** 2))
+    out["anis_bs"] = anB
+    record("AnisBsMinusTen", anB[bss.index(-1.0), -1], fmt="{:.3f}", desc="D_n/D_p at alpha=10, beta_s=-1, lam=1, no slip")
+    record("AnisBsPlusTen", anB[bss.index(1.0), -1], fmt="{:.3f}", desc="D_n/D_p at alpha=10, beta_s=+1, lam=1, no slip")
+    record("AnisZeroFive", anis[LAMS.index(5.0), 0, ia], fmt="{:.3f}", desc="D_n/D_p at alpha=0.01, lam=5, no slip")
+    record("AnisZeroHalf", anis[LAMS.index(0.5), 0, ia], fmt="{:.3f}", desc="D_n/D_p at alpha=0.01, lam=0.5, no slip")
+    for j, lam in enumerate(LAMS):
+        record(f"FnTen{tag[lam]}", A['Knt'][j, -1, ia] / SIX, fmt="{:.2f}", desc=f"f_n at alpha=10, lam={lam}, no slip")
+        record(f"FpTen{tag[lam]}", A['Kpt'][j, -1, ia] / SIX, fmt="{:.2f}", desc=f"f_p at alpha=10, lam={lam}, no slip")
+        record(f"FnZero{tag[lam]}", A['Knt'][j, 0, ia] / SIX, fmt="{:.3f}", desc=f"f_n at alpha=0.01, lam={lam}, no slip")
     # slip: ratio of drag at beta = 0.01 to no slip, and rotation at small beta
     bet = C["beta"]
     for j, a in enumerate(C["alpha"]):
@@ -128,8 +149,12 @@ def main():
         # res[alpha, beta, case, 0 = work, 1.. = terms, -2 = rho0, -1 = collar flux]
         work = res[..., 0]
         tot = res[..., 1 + terms.index('total')]
-        record("BudgetClose", 100 * np.max(np.abs(tot / work - 1)), fmt="{:.1f}",
-               desc="largest relative gap (%) between the dissipation budget (r<8) and the work")
+        gap = 1 - tot / work                     # dissipation outside r < 8 (far field) plus quadrature error
+        big = alc >= 1.0
+        record("BudgetClose", 100 * np.max(np.abs(gap[big])), fmt="{:.1f}",
+               desc="largest relative gap (%) between the dissipation in r<8 and the work, alpha>=1")
+        record("BudgetFarTenth", 100 * np.max(gap[0]), fmt="{:.0f}",
+               desc="share (%) of the work dissipated beyond r=8 at alpha=0.1 (largest over cases)")
         darcy = res[..., 1 + terms.index('darcy')] / work
         record("DarcyShareTenN", darcy[-1, 0, 0], fmt="{:.2f}", desc="Darcy share of the work, normal translation, alpha=10, no slip")
         record("DarcyShareTenP", darcy[-1, 0, 1], fmt="{:.2f}", desc="Darcy share, parallel translation, alpha=10, no slip")
@@ -142,10 +167,14 @@ def main():
         record("SlipShareTenthN", slip[0, 1, 0], fmt="{:.2f}", desc="slip share, normal translation, alpha=0.1, beta=1")
         rho0 = res[..., -2]
         Q = res[..., -1]
-        record("CollarQZero", Q[0, 0, 0] / np.pi, fmt="{:.2f}", desc="collar flux / pi, normal translation, alpha=0.1, no slip")
+        ok = np.where(np.isfinite(Q[:, 0, 0]))[0]
+        i0 = ok[0]
+        record("CollarAlphaMin", alc[i0], fmt="{:.2f}", desc="smallest alpha with the reversal radius inside rho<8 (no slip)")
+        record("CollarQMin", Q[i0, 0, 0] / np.pi, fmt="{:.2f}", desc="collar flux / pi at that alpha, normal translation, no slip")
+        record("CollarRMin", rho0[i0, 0, 0], fmt="{:.2f}", desc="reversal radius at that alpha, normal translation, no slip")
         record("CollarQTen", Q[-1, 0, 0] / np.pi, fmt="{:.2f}", desc="collar flux / pi, normal translation, alpha=10, no slip")
-        record("CollarRZero", rho0[0, 0, 0], fmt="{:.2f}", desc="reversal radius, normal translation, alpha=0.1, no slip")
         record("CollarRTen", rho0[-1, 0, 0], fmt="{:.2f}", desc="reversal radius, normal translation, alpha=10, no slip")
+        record("CollarRSlipFive", rho0[-2, 1, 0], fmt="{:.2f}", desc="reversal radius, normal translation, alpha=5.62, beta=1")
     print("derived: done")
 
 

@@ -63,8 +63,8 @@ def main():
     a, b = res['dual_a'], res['dual_b']
     dual = max(abs(a[k] / (2.0 * b[k]) - 1) for k in ('Knt', 'Knr', 'Kpt', 'Kpr'))
     dualc = abs(a['Kc'] / (-2.0 * b['Kc']) - 1)
-    record("ValDual", 100 * dual, fmt="{:.2f}", desc="duality defect (%) of the four diagonal coefficients, lam=2 vs 1/2")
-    record("ValDualC", 100 * dualc, fmt="{:.2f}", desc="duality defect (%) of the coupling, lam=2 vs 1/2")
+    record("ValDual", dual, fmt="{:.0e}", desc="relative duality defect of the four diagonal coefficients, lam=2 vs 1/2")
+    record("ValDualC", dualc, fmt="{:.0e}", desc="relative duality defect of the coupling, lam=2 vs 1/2")
     for k in ('Knt', 'Knr', 'Kpt', 'Kpr', 'Kc'):
         record(f"ValDuA{k}", a[k], fmt="{:.4f}", desc=f"lam=2, alpha=0: {k}")
         record(f"ValDuB{k}", b[k], fmt="{:.4f}", desc=f"lam=1/2, alpha=0: {k}")

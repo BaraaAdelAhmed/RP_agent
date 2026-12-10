@@ -81,7 +81,7 @@ The surface conditions \cref{eq:bc_sphere} are imposed at $M$ points on each hem
 \end{algorithmic}
 \end{algorithm}
 
-The cost is dominated by the inverse Hankel transforms. With $N$ rings, $M_t$ evaluation points (collocation and quadrature) and $N_k$ wavenumber nodes, evaluating all ring fields costs $O(N M_t N_k)$ operations for each of the three complex-step evaluations, while the least-squares solve costs $O(M N^2)$ and is negligible. With the values of \cref{tab:parameters}, a full set of five coefficients for one $(\alpha, \lambda, \beta_s)$ takes about one minute on one processor core.
+The cost is dominated by the inverse Hankel transforms. With $N$ rings, $M_t$ evaluation points (collocation and quadrature) and $N_k$ wavenumber nodes, evaluating all ring fields costs $O(N M_t N_k)$ operations for each of the three complex-step evaluations, while the least-squares solve costs $O(M N^2)$ and is negligible. With the values of \cref{tab:parameters}, a full set of five coefficients for one $(\alpha, \lambda, \beta_s)$ takes about \valTimeTwelve~s on one processor core with $N_r = 12$ and about \valTimeSixteen~s with $N_r = 16$, and further values of $\beta$ add only a least-squares solve.
 
 \subsection{Accuracy, limits and checks}
 \label{sec:limits}

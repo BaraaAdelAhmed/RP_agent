@@ -78,9 +78,9 @@ two_panel("fig_p3_stress_jump", al, [rel_a, rel_b], xa,
 
 # P4: in-plane rotation vs alpha, lambda family
 two_panel("fig_p4_inplane_rotation", al, [lam_curves("Kpr", ia, EIGHT), lam_curves("Kpr", i1, EIGHT)], xa,
-          [r"$g_p$  ($\beta=\infty$)", r"$g_p$  ($\beta=1$)"])
+          [r"$g_p$  ($\beta=\infty$)", r"$g_p$  ($\beta=1$)"], yscale=("log", "linear"))
 
-# P5: rotation about the normal vs beta, alpha family (lam = 1); (b) relative to the half-sum estimate
+# P5: rotation coefficients vs beta, alpha family (lam = 1); (a) about the normal, (b) in-plane
 cur_gn = {fr"$\alpha={a:g}$": C["Knr"][j, :-1] / EIGHT for j, a in enumerate(C["alpha"])}
 cur_gp = {fr"$\alpha={a:g}$": C["Kpr"][j, :-1] / EIGHT for j, a in enumerate(C["alpha"])}
 two_panel("fig_p5_normal_rotation", bet, [cur_gn, cur_gp], r"$\beta$", [r"$g_n$", r"$g_p$"], xname="beta")
@@ -92,14 +92,14 @@ roll_b = {fr"$\beta_s={v:g}$": -B["Kc"][i, :, ia] / B["Kpr"][i, :, ia] for i, v 
 two_panel("fig_p6_coupling", al, [roll_a, roll_b], xa,
           [r"$\Omega_y/U_x$  ($\beta_s=0$)", r"$\Omega_y/U_x$  ($\lambda=1$)"], yscale=("linear", "linear"), hline=0.0)
 
-# P7: diffusivity anisotropy D_n/D_p vs alpha, beta family (lam = 1)
+# P7: diffusivity anisotropy D_n/D_p vs alpha; (a) beta_s family (lam = 1, no slip), (b) lambda family
 def anis(j, ib, src=A):
     Kt, Kr, Kc, Kn = src["Kpt"][j, :, ib], src["Kpr"][j, :, ib], src["Kc"][j, :, ib], src["Knt"][j, :, ib]
     Mp = Kr / (Kt * Kr - Kc ** 2)
     return (1 / Kn) / Mp
-cur7a = {fr"$\beta={fb(b)}$": anis(j0, iB[b]) for b in BET}
+cur7a = {fr"$\beta_s={v:g}$": anis(i, ia, src=B) for i, v in enumerate(BSS)}
 cur7b = {fr"$\lambda={l:g}$": anis(j, ia) for j, l in enumerate(LAMS)}
-two_panel("fig_p7_anisotropy", al, [cur7a, cur7b], xa, [r"$D_n/D_p$  ($\lambda=1$)", r"$D_n/D_p$  ($\beta=\infty$)"],
+two_panel("fig_p7_anisotropy", al, [cur7a, cur7b], xa, [r"$D_n/D_p$  ($\lambda=1$, $\beta=\infty$)", r"$D_n/D_p$  ($\beta_s=0$, $\beta=\infty$)"],
           yscale=("linear", "linear"), hline=1.0)
 
 # P8: share of the force carried by the porous hemisphere, lambda family (no slip)

@@ -2,7 +2,7 @@
 figures quoted in the text. Writes results/convergence.npz and records numbers."""
 import os
 os.environ.setdefault("OMP_NUM_THREADS", "1")
-import pathlib, sys
+import pathlib, sys, time
 import numpy as np
 from multiprocessing import Pool
 
@@ -27,14 +27,16 @@ NAMES = ['Knt', 'Knr', 'Kpt', 'Kpr', 'Kc', 'Kc2']
 def job(arg):
     (al, lam, bs, b), Nr = arg
     kw = prod_kw(al, Nr=Nr)
+    t0 = time.perf_counter()
     o = resistance(beta=b, lamP=lam, alphaP=al, beta_s=bs, **kw)
-    return [o[n] for n in NAMES]
+    return [o[n] for n in NAMES] + [time.perf_counter() - t0]
 
 
 def main():
     args = [(c, Nr) for c in CASES for Nr in NRS]
     with Pool(os.cpu_count()) as P:
-        vals = np.array(P.map(job, args, chunksize=1)).reshape(len(CASES), len(NRS), len(NAMES))
+        allv = np.array(P.map(job, args, chunksize=1)).reshape(len(CASES), len(NRS), len(NAMES) + 1)
+    vals, secs = allv[..., :-1], allv[..., -1]
     out = HERE.parent / "results"
     out.mkdir(exist_ok=True)
     np.savez(out / "convergence.npz", cases=np.array(CASES), nrs=NRS, names=NAMES, vals=vals)
@@ -57,7 +59,14 @@ def main():
     record("ConvMaxErr", 100 * max(errs), fmt="{:.2f}", desc="max relative difference (%) production vs Nr=24")
     # Reciprocity defect at Nr = 24, relative to the parallel translation coefficient
     rec = [abs(vals[i, -1, 4] - vals[i, -1, 5]) / vals[i, -1, 2] for i in range(len(CASES))]
-    record("ConvRecip", 100 * max(rec), fmt="{:.2f}", desc="max |Kc - Kc2| / Kpt (%) at Nr=24")
+    cerr = [abs(vals[i, NRS.index(12 if c[0] <= 3 else 16), 4] - vals[i, -1, 4]) / vals[i, -1, 2] for i, c in enumerate(CASES)]
+    record("ConvCoupErr", 100 * max(cerr), fmt="{:.2f}", desc="max |Kc(production) - Kc(Nr=24)| / Kpt (%)")
+    small = [i for i, c in enumerate(CASES) if c[0] <= 3]
+    record("TimeTwelve", float(np.median(secs[small, 0])), fmt="{:.0f}",
+           desc="median wall time (s, one core) of one solve with Nr=12, all five coefficients")
+    record("TimeSixteen", float(np.median(secs[:, 1])), fmt="{:.0f}",
+           desc="median wall time (s, one core) of one solve with Nr=16")
+    record("ConvRecip", 100 * max(rec), fmt="{:.1g}", desc="max |Kc - Kc2| / Kpt (%) at Nr=24")
     print(vals)
 
 
