@@ -40,7 +40,7 @@ def main():
     a.set_ylabel(r'$z/a$')
     cb = fig.colorbar(cf, ax=a, shrink=0.85)
     cb.set_label(r'$|\mathbf{v}^w|/C_s^w$')
-    a.text(0.02, 0.98, '(a)', transform=a.transAxes, va='top', fontweight='bold')
+    a.text(0.06, 0.98, '(a)', transform=a.transAxes, va='top', fontweight='bold', bbox=dict(fc='white', ec='none', pad=1))
     # ---- panel b: v_z across the channel at several heights
     b = ax[1]
     curves = []
@@ -57,7 +57,7 @@ def main():
     b.set_xlabel(r'$x/a$ (from the channel centre)')
     b.set_ylabel(r'$v^w_z/C_s^w$')
     b.set_xlim(-W / 2, W / 2)
-    b.legend(frameon=False, loc='upper center', ncol=2)
+    b.legend(frameon=False, loc='upper center', bbox_to_anchor=(0.56, 1.0), ncol=2)
     b.text(0.02, 0.98, '(b)', transform=b.transAxes, va='top', fontweight='bold')
     save_csv('background_flow', 'b', 'x', curves, xscale='linear')
     finish(fig, 'background_flow')
