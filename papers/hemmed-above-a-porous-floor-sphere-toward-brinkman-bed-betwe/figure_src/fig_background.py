@@ -28,7 +28,7 @@ def main():
     u, _ = B.velocity(np.array([Xg.ravel(), Zg.ravel()]), grad=False)
     ux, uz = u[0].reshape(Xg.shape), u[1].reshape(Xg.shape)
     sp = np.hypot(ux, uz)
-    fig, ax = plt.subplots(1, 2, figsize=(TWO, 3.3), gridspec_kw=dict(width_ratios=[1, 1.35]))
+    fig, ax = plt.subplots(1, 2, figsize=(TWO, 3.3), gridspec_kw=dict(width_ratios=[1, 1.35], wspace=0.5))
     a = ax[0]
     cf = a.contourf(Xg, Zg, sp, levels=20, cmap='Blues')
     a.streamplot(xs, zs, ux, uz, color='k', density=1.1, linewidth=0.6, arrowsize=0.7)
