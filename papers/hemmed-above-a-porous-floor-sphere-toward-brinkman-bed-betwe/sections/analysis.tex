@@ -73,14 +73,7 @@ The resulting linear system $\mathsf{A}\bm{c}=\bm{b}$ is overdetermined. Its col
 \caption{Thermophoretic velocity of the confined sphere.}
 \label{alg:solver}
 \begin{algorithmic}[1]
-\Require geometry $(\delta,h_1,h_2)$, bed $(\alpha,\gamma,\beta,k_b^*)$, particle $(k^*,C_t\Kn,C_m\Kn,C_s)$, creep $(C_s^b,C_s^w)$
-\State Tabulate the Brinkman-minus-rigid reflection kernels $K_{ab}$ of point forces and of bed heat sources (once per bed).
-\State Place force and heat-source points inside the wall solids and collocation points on the sphere, the wall faces, the sealed strips and the patch boundary.
-\State Solve the thermal least-squares problem for $A_{mj}$, the interior coefficients and $q_k$; form $\nabla_sT$ on the sphere and the bed-creep flow $\bm{v}^c$.
-\State Assemble the flow matrix $\mathsf{A}$ from the generators \cref{eq:generators}, the wall forces and their exact bed reflections; factorize it once.
-\State Solve for the right-hand sides of the thermal-slip problem (with and without bed creep), of the background flow and of unit translation and rotation.
-\State Form $F_z$ and $T_y$ of each solution and solve \cref{eq:forcefree} for $(U,\Omega_y)$.
-\State \Return $U^*=-U/U_0$ and its parts $U_a^*$, $U_b^*$ and $U_w^*$ of \cref{eq:budget}.
+\Require geometry $(\delta,h_1,h_2)$, bed $(\alpha,\gamma,\beta,k_b^*)$, particle $(k^*,C_t\Kn,C_m\Kn,C_s)$, creep $(C_s^b,C_s^w)$ \State Tabulate the Brinkman-minus-rigid reflection kernels $K_{ab}$ of point forces and of bed heat sources (once per bed). \State Place force and heat-source points inside the wall solids and collocation points on the sphere, the wall faces, the sealed strips and the patch boundary. \State Solve the thermal least-squares problem for $A_{mj}$, the interior coefficients and $q_k$; form $\nabla_sT$ on the sphere and the bed-creep flow $\bm{v}^c$. \State Assemble the flow matrix $\mathsf{A}$ from the generators \cref{eq:generators}, the wall forces and their exact bed reflections; factorize it once. \State Solve for the right-hand sides of the thermal-slip problem (with and without bed creep), of the background flow and of unit translation and rotation. \State Form $F_z$ and $T_y$ of each solution and solve \cref{eq:forcefree} for $(U,\Omega_y)$. \State \Return $U^*=-U/U_0$ and its parts $U_a^*$, $U_b^*$ and $U_w^*$ of \cref{eq:budget}.
 \end{algorithmic}
 \end{algorithm}
 

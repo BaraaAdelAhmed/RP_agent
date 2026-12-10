@@ -148,6 +148,8 @@ def fig_p1(R):
             ax.axhline(1.0, color='0.5', lw=0.6, ls=':')
         ax.text(0.03, 0.95, f"({panel})", transform=ax.transAxes, va='top')
     axs[0].set_ylabel(r'$U^* = U/U_0$')
+    lo, hi = axs[0].get_ylim()
+    axs[0].set_ylim(lo, hi + 0.12 * (hi - lo))  # headroom for the panel labels
     axs[1].legend(loc='center left', bbox_to_anchor=(1.02, 0.5), frameon=False)
     fig.subplots_adjust(wspace=0.08)
     finish(fig, 'p1_permeability')
@@ -236,6 +238,8 @@ def fig_p4(R):
         ax.set_xlabel(r'$x_c/(W/2)$')
         ax.text(0.03, 0.95, f"({panel}) $W={W:g}$", transform=ax.transAxes, va='top')
     axs[0].set_ylabel(r'$U^*$')
+    lo, hi = axs[0].get_ylim()
+    axs[0].set_ylim(lo, hi + 0.12 * (hi - lo))  # headroom for the panel labels
     axs[1].legend(loc='center left', bbox_to_anchor=(1.02, 0.5), frameon=False)
     fig.subplots_adjust(wspace=0.08)
     finish(fig, 'p4_offcentre')

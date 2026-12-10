@@ -11,8 +11,7 @@ with $\hat{\bm{k}}=\bm{k}/\kappa$. Below the source, $z<h$, the generators \cref
 \begin{tabular}{lcccc}
 \toprule
  & $\hat l$ & $\hat t$ & $\hat w$ & $\hat p$\\
-\midrule
-$\bm{G}^\phi_{mj}$ & $\ii\kappa$ & $0$ & $\kappa$ & $0$\\
+\midrule $\bm{G}^\phi_{mj}$ & $\ii\kappa$ & $0$ & $\kappa$ & $0$\\
 $\bm{G}^z_{mj}$ & $-\ii j-\ii\kappa(z-h)$ & $0$ & $1-j-\kappa(z-h)$ & $-2\kappa$\\
 $\bm{G}^d_{mj}$ & $-\ii(j+1)/\kappa-\ii(z-h)$ & $2/\kappa$ & $-j/\kappa-(z-h)$ & $-2$\\
 \bottomrule
@@ -44,25 +43,22 @@ Q=-\frac{\kappa\hat t_0+\hat t_0'}{\ii\kappa(\kappa+\gamma\lambda+S)},\qquad W=Q
 \end{equation}
 The $4\times4$ system is solved numerically at each quadrature node; it is regular for every $\kappa>0$. As $\alpha\to\infty$ the bed amplitudes vanish and the reflection tends to that of a rigid no-slip plane, $F=-\hat l_0/(\ii\kappa)$, $\Psi=\hat w_0-\kappa F$, $W=\hat t_0/(\ii\kappa)$, which is the check used in \cref{sec:validation}.
 
-\paragraph{Two-dimensional reflection.} The background flow uses the same poloidal system with the one-dimensional transform in $x$, $\kappa\in\mathbb{R}$ and $\hat t\equiv0$. A two-dimensional Stokeslet at height $s$ has a spectrum that behaves like $|\kappa|^{-1}$ as $\kappa\to0$, and so has its reflection; the reflection integral therefore diverges at $\kappa=0$. Since the difference between the bed reflection and the mirror Stokeslet at $z=-s$ is regular at $\kappa=0$ (both carry the same total force and the bed conditions involve only derivatives of the velocity and the velocity itself), the reflected field is written as the mirror Stokeslet in closed form plus the transform of the difference, which converges absolutely. The difference integrals are evaluated on two Gauss--Legendre grids, a fine one resolving $\kappa\lesssim1/s$ and a coarse one for the exponentially decaying tail.
+\paragraph{Two-dimensional reflection.} For the background flow the same poloidal system is used, now with a one-dimensional transform in $x$, real $\kappa$ and $\hat t\equiv0$. A two-dimensional Stokeslet at height $s$ has a spectrum that behaves like $|\kappa|^{-1}$ as $\kappa\to0$, and so has its reflection; the reflection integral therefore diverges at $\kappa=0$. Since the difference between the bed reflection and the mirror Stokeslet at $z=-s$ is regular at $\kappa=0$ (both carry the same total force and the bed conditions involve only derivatives of the velocity and the velocity itself), the reflected field is written as the mirror Stokeslet in closed form plus the transform of the difference, which converges absolutely. The difference integrals are evaluated on two Gauss--Legendre grids, a fine one resolving $\kappa\lesssim1/s$ and a coarse one for the exponentially decaying tail.
 
 \section{Derivation of the reciprocal identity}
 \label{app:reciprocal}
 
 Let $(\bm{v},p)$ be the force-free thermophoretic solution of the bed-only problem and $(\hat{\bm{v}},\hat p)$ the flow of the same sphere translating with velocity $\bm{e}_z$ in the absence of every creep, with the same frictional slip $C_m$ and the same bed. Both satisfy the Stokes equations in the gas $V_g$ and the Brinkman equations in the bed $V_b$, where the stress is $\bm{\sigma}_b=-p_b\bm{I}+\gamma\bm{\tau}_b$ and $\nabla\cdot\bm{\sigma}_b=\alpha^2\bm{v}_b$. Hence
 \begin{equation}
-\nabla\cdot(\bm{v}\cdot\hat{\bm{\sigma}}-\hat{\bm{v}}\cdot\bm{\sigma})=0\quad\text{in}\ V_g,\qquad
-\nabla\cdot(\bm{v}_b\cdot\hat{\bm{\sigma}}_b-\hat{\bm{v}}_b\cdot\bm{\sigma}_b)=\alpha^2(\bm{v}_b\cdot\hat{\bm{v}}_b-\hat{\bm{v}}_b\cdot\bm{v}_b)=0\quad\text{in}\ V_b,
+\nabla\cdot(\bm{v}\cdot\hat{\bm{\sigma}}-\hat{\bm{v}}\cdot\bm{\sigma})=0\quad\text{in}\ V_g,\qquad \nabla\cdot(\bm{v}_b\cdot\hat{\bm{\sigma}}_b-\hat{\bm{v}}_b\cdot\bm{\sigma}_b)=\alpha^2(\bm{v}_b\cdot\hat{\bm{v}}_b-\hat{\bm{v}}_b\cdot\bm{v}_b)=0\quad\text{in}\ V_b,
 \end{equation}
 since $\nabla\bm{v}:\hat{\bm{\sigma}}=\nabla\hat{\bm{v}}:\bm{\sigma}$ for incompressible flows with the same viscosity. Integrating both identities and adding them, the contributions at infinity vanish, and on the bed surface the velocity is continuous and so is the normal stress; only the tangential stresses remain, and by \cref{eq:bed3}
 \begin{equation}
-\int_{z=0}\Big[\bm{v}_h\cdot(\hat{\bm{\sigma}}_b-\hat{\bm{\sigma}})\cdot\bm{e}_z-\hat{\bm{v}}_h\cdot(\bm{\sigma}_b-\bm{\sigma})\cdot\bm{e}_z\Big]\dd A
-=\int_{z=0}\Big[-\beta\alpha\,\bm{v}_h\cdot\hat{\bm{v}}_h+\beta\alpha\,\hat{\bm{v}}_h\cdot(\bm{v}_h-C_s^b\nabla_hT')\Big]\dd A
-=-\beta\alpha\,C_s^b\int_{z=0}\hat{\bm{v}}_h\cdot\nabla_hT'\,\dd A,
+\begin{split}&\int_{z=0}\Big[\bm{v}_h\cdot(\hat{\bm{\sigma}}_b-\hat{\bm{\sigma}})\cdot\bm{e}_z-\hat{\bm{v}}_h\cdot(\bm{\sigma}_b-\bm{\sigma})\cdot\bm{e}_z\Big]\dd A\\ &=\int_{z=0}\Big[-\beta\alpha\,\bm{v}_h\cdot\hat{\bm{v}}_h+\beta\alpha\,\hat{\bm{v}}_h\cdot(\bm{v}_h-C_s^b\nabla_hT')\Big]\dd A\\ &=-\beta\alpha\,C_s^b\int_{z=0}\hat{\bm{v}}_h\cdot\nabla_hT'\,\dd A,
+\end{split}
 \end{equation}
 where $\nabla_hT=\nabla_hT'$ because $T_\infty=z$. On the sphere, with $\bm{n}$ pointing into the gas, write $\bm{t}=(\bm{I}-\bm{n}\bm{n})\cdot\bm{\tau}\cdot\bm{n}$ for the tangential traction. By \cref{eq:vsphere} with $\bm{\Omega}=\bm{0}$ (the bed-only problem is axisymmetric), $\bm{v}=U\bm{e}_z+C_m\Kn\,\bm{t}+C_s\nabla_sT$ and $\hat{\bm{v}}=\bm{e}_z+C_m\Kn\,\hat{\bm{t}}$, so that
 \begin{equation}
-\int_{S_p}(\bm{v}\cdot\hat{\bm{\sigma}}-\hat{\bm{v}}\cdot\bm{\sigma})\cdot\bm{n}\,\dd S
-=U\hat F_z-F_z+C_m\Kn\int_{S_p}(\bm{t}\cdot\hat{\bm{t}}-\hat{\bm{t}}\cdot\bm{t})\,\dd S+C_s\int_{S_p}\nabla_sT\cdot\hat{\bm{\sigma}}\cdot\bm{n}\,\dd S,
+\int_{S_p}(\bm{v}\cdot\hat{\bm{\sigma}}-\hat{\bm{v}}\cdot\bm{\sigma})\cdot\bm{n}\,\dd S =U\hat F_z-F_z+C_m\Kn\int_{S_p}(\bm{t}\cdot\hat{\bm{t}}-\hat{\bm{t}}\cdot\bm{t})\,\dd S+C_s\int_{S_p}\nabla_sT\cdot\hat{\bm{\sigma}}\cdot\bm{n}\,\dd S,
 \end{equation}
 in which the slip terms cancel. The outward normal of $V_g$ on $S_p$ is $-\bm{n}$; equating the sum of the boundary integrals to zero and setting $F_z=0$ gives \cref{eq:reciprocal}.
