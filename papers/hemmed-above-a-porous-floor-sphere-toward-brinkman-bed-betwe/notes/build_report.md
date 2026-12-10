@@ -1,6 +1,6 @@
 # Build report — hemmed-above-a-porous-floor-sphere-toward-brinkman-bed-betwe
 
-Run at 2026-12-10 13:10
+Run at 2026-12-10 13:42
 
 ## 1. Solver tests
 
@@ -8,33 +8,34 @@ Run at 2026-12-10 13:10
 
 ```
 PASS  test_background.py::test_brinkman_tends_to_rigid  (0.4s)
-PASS  test_background.py::test_rigid_background_flow  (18.0s)
-PASS  test_background.py::test_rigid_reflection_and_gradient  (0.1s)
-PASS  test_images.py::test_brenner_rigid_plane  (4.3s)
+PASS  test_background.py::test_rigid_background_flow  (14.0s)
+PASS  test_background.py::test_rigid_reflection_and_gradient  (0.0s)
+PASS  test_images.py::test_brenner_rigid_plane  (3.2s)
 PASS  test_images.py::test_brock_unbounded  (0.0s)
-PASS  test_images.py::test_faltas2021_far_field  (0.3s)
-PASS  test_images.py::test_floor_conditions_with_creep  (0.3s)
+PASS  test_images.py::test_faltas2021_far_field  (0.2s)
+PASS  test_images.py::test_floor_conditions_with_creep  (0.2s)
 PASS  test_images.py::test_harmonic_ladder  (0.0s)
-PASS  test_images.py::test_independent_solver_m0_m1  (3.0s)
-PASS  test_images.py::test_keh_chen_2003_single_wall  (46.9s)
-PASS  test_images.py::test_spectrum_equals_physical_field  (0.1s)
+PASS  test_images.py::test_independent_solver_m0_m1  (1.9s)
+PASS  test_images.py::test_keh_chen_2003_single_wall  (33.4s)
+PASS  test_images.py::test_spectrum_equals_physical_field  (0.0s)
 PASS  test_images.py::test_unbounded_slip_sphere  (0.0s)
-PASS  test_walls.py::test_blake_equals_fourier_rigid_reflection  (0.2s)
-PASS  test_walls.py::test_green_table_brinkman  (16.0s)
-PASS  test_walls.py::test_keh_chen_2003_slit  (17.6s)
+PASS  test_walls.py::test_blake_equals_fourier_rigid_reflection  (0.1s)
+PASS  test_walls.py::test_green_table_brinkman  (10.7s)
+PASS  test_walls.py::test_keh_chen_2003_slit  (15.2s)
 ```
 
 ## 2. Pipeline
 
 | Script | Exit | Time (s) |
 |---|---|---|
-| code/production.py | 0 | 0.4 |
-| code/validation.py | 0 | 0.5 |
-| code/accuracy.py | 0 | 0.4 |
-| code/record_results.py | 0 | 3.4 |
-| figure_src/fig_schematic.py | 0 | 1.3 |
-| figure_src/figures.py | 0 | 4.2 |
-| figure_src/fig_background.py | 0 | 128.3 |
+| code/production.py | 0 | 0.3 |
+| code/validation.py | 0 | 0.3 |
+| code/accuracy.py | 0 | 0.3 |
+| code/ell_sensitivity.py | 0 | 0.3 |
+| code/record_results.py | 0 | 2.2 |
+| figure_src/fig_schematic.py | 0 | 0.8 |
+| figure_src/figures.py | 0 | 2.3 |
+| figure_src/fig_background.py | 0 | 94.8 |
 
 ## 3. Figures
 
@@ -51,7 +52,7 @@ clean
 ## 6. LaTeX checks
 
 ```
-Checked 8 .tex files, 20 cited keys, 20 .bib entries, 61 labels, 1 \TODO items.
+Checked 9 .tex files, 25 cited keys, 25 .bib entries, 67 labels, 1 \TODO items.
 No problems found.
 ```
 
