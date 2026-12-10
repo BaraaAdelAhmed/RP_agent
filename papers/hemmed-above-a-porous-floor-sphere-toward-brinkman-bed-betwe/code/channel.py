@@ -26,6 +26,26 @@ def lsq(A, B, rcond=1e-8):
     return C
 
 
+
+class LSQ:
+    """lsq() with the SVD factorization kept, for many right-hand sides with one matrix (same cutoff rule)."""
+
+    def __init__(self, A, rcond=1e-8):
+        nrm = np.linalg.norm(A, axis=0)
+        self.keep = nrm > 1e-13 * nrm.max()
+        self.sc = 1 / nrm[self.keep]
+        U, s, Vt = np.linalg.svd(A[:, self.keep] * self.sc, full_matrices=False)
+        r = s > rcond * s[0]
+        self.U, self.s, self.Vt = U[:, r], s[r], Vt[r]
+        self.n = A.shape[1]
+
+    def __call__(self, B):
+        Ck = self.Vt.T @ ((self.U.T @ B) / (self.s[:, None] if B.ndim == 2 else self.s))
+        C = np.zeros((self.n,) + B.shape[1:])
+        C[self.keep] = Ck * (self.sc[:, None] if B.ndim == 2 else self.sc)
+        return C
+
+
 class Channel:
     def __init__(self, floor, h, h1, h2, kb, kp, Ct=0.0, Cm=0.0, Cs=1.17, Cb=0.0, N=10, mmax=None, d=(0, 0, 1),
                  wall_thermal='T0', layout=None, nth=None, nph=None, green=None):
@@ -144,6 +164,10 @@ class Channel:
 
     # ---------------------------------------------------------------- thermal
     def solve_thermal(self):
+        key = (self.kp, self.Ct)
+        if getattr(self, '_tkey', None) == key:
+            return None                                     # already solved for these thermal parameters
+        self._tkey = key
         n, X = self.n, self.X
         Xw = self.L.col['X']
         Xd = self.L.lid['X']
@@ -203,7 +227,7 @@ class Channel:
         rb = {'Ux': np.array([1, 0, 0.])[:, None] + 0 * Xl, 'Uz': np.array([0, 0, 1.])[:, None] + 0 * Xl,
               'Oy': np.cross(np.array([0, 1, 0.]), Xl.T).T}
         B = np.column_stack([b0] + [rhs_vec(rb[k]) for k in modes])
-        C = lsq(A, B)
+        C = self.flow_lsq()(B)
         R = A @ C - B
         self.f_res = np.linalg.norm(R, axis=0) / np.maximum(np.linalg.norm(B, axis=0), 1e-300)
         G = len(self.fl.gens)
@@ -231,6 +255,12 @@ class Channel:
         return -np.concatenate([np.einsum('ip,ip->p', ub, n), np.einsum('ip,ip->p', wb, et),
                                 np.einsum('ip,ip->p', wb, ep), np.zeros(3 * Pw)])
 
+    def flow_lsq(self):
+        """Cached SVD solver of the flow matrix."""
+        if getattr(self, '_lsq', None) is None:
+            self._lsq = LSQ(self.flow_matrix())
+        return self._lsq
+
     def flow_matrix(self):
         """Collocation matrix of the flow problem (sphere slip rows, then wall/strip/lid velocity rows); cached."""
         if getattr(self, '_A', None) is None:
@@ -253,7 +283,7 @@ class Channel:
         et, ep = frames(n)
         b = np.concatenate([np.einsum('ip,ip->p', V, n), np.einsum('ip,ip->p', V, et),
                             np.einsum('ip,ip->p', V, ep), np.zeros(3 * Xw.shape[1])])
-        c = lsq(A, b)
+        c = self.flow_lsq()(b)
         self.f_res = np.linalg.norm(A @ c - b) / np.linalg.norm(b)
         self.wall_res = np.max(np.abs((A @ c - b)[3 * P:]))
         self.c_res = c

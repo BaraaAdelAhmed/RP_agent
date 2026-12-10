@@ -1,0 +1,248 @@
+"""Production runs for the parametric figures P1-P8 (milestone M5).
+
+Every case is a parameter set; its result is stored as JSON in figure_src/data/cache/<key>.json and reused when the
+script runs again (delete the file, or pass --fresh, to recompute). Green-function tables are stored in
+figure_src/data/tables/ (not committed; they are rebuilt on demand, about 8 minutes each).
+
+The velocity is linear in the bed-creep coefficient C_s^b and in the wall-creep coefficient C_s^w, so each case is
+solved with C_s^b = 0 and C_s^b = CB_REF (same flow matrix, two right-hand sides), and, where requested, for the
+wall-creep background flow per unit C_s^w:
+    U(C_s^b, C_s^w) = U_a + C_s^b U_b + C_s^w U_w.
+Reported: U* = -U_z / U0 (positive toward the bed), with U0 the unbounded (Brock) velocity.
+
+Usage: python3 production.py [--workers 3] [--only P1,P4] [--fresh]
+"""
+import argparse
+import hashlib
+import json
+import os
+import pickle
+import sys
+import time
+from multiprocessing import get_context
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from images import Floor                    # noqa: E402
+from solver import Thermophoresis, brock    # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / 'figure_src' / 'data'
+CACHE = DATA / 'cache'
+TABLES = DATA / 'tables'
+
+BASE = dict(alpha=10.0, gam=1.0, beta=0.5, kb=2.0, kp=10.0, Ct=0.1, Cm=0.05, Cs=1.17)
+CB_REF = 1.17
+DELTAS = [0.05, 0.1, 0.2, 0.35, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0, 5.0, 7.0, 10.0]
+LAYOUT = dict(d0=0.3, grow=0.35, dc=0.05, gy=0.1, zb=1.0)
+T_MIN, R_MAX = 0.03, 260.0
+
+
+def floor_of(p):
+    a, g, b = p['alpha'], p['gam'], p['beta']
+    return Floor('brinkman', gam=g, ad=a * a, S=b * a / np.sqrt(g))
+
+
+def key_of(d):
+    return hashlib.sha1(json.dumps(d, sort_keys=True).encode()).hexdigest()[:16]
+
+
+def table_key(p):
+    return key_of({k: p[k] for k in ('alpha', 'gam', 'beta', 'kb')} | dict(t_min=T_MIN, R_max=R_MAX, v=1))
+
+
+def get_table(p):
+    from greens import GreenTable
+    TABLES.mkdir(parents=True, exist_ok=True)
+    f = TABLES / f"T_{table_key(p)}.pkl"
+    if f.exists():
+        with open(f, 'rb') as fh:
+            return pickle.load(fh)
+    kb = p['kb']
+    G = GreenTable(floor_of(p), t_min=T_MIN, R_max=R_MAX, Cb=1.0, RT=(1 - kb) / (1 + kb))
+    tmp = f.with_suffix('.tmp')
+    with open(tmp, 'wb') as fh:
+        pickle.dump(G, fh)
+    os.replace(tmp, f)
+    return G
+
+
+# ------------------------------------------------------------------------------------------------ the cases
+def case(fig, **kw):
+    p = dict(BASE)
+    p.update(kw)
+    p['fig'] = fig
+    return p
+
+
+def all_cases():
+    C = []
+    for a in (1.0, 3.0, 10.0, 30.0, 1000.0):                          # P1 permeability (and P7 from alpha = 10)
+        C += [case('P1', alpha=a, delta=d, h1=2.0, h2=2.0) for d in DELTAS]
+        C += [case('P1', alpha=a, delta=d, h1=None, h2=None) for d in DELTAS]          # bed only (no walls)
+    for kb in (0.1, 0.5, 1.0, 10.0):                                  # P2 bed conductivity
+        C += [case('P2', kb=kb, delta=d, h1=2.0, h2=2.0) for d in DELTAS]
+    for w in (1.5, 3.0, 5.0):                                         # P3 channel half-width (2 is in P1)
+        C += [case('P3', delta=d, h1=w, h2=w) for d in DELTAS]
+    for W in (4.0, 6.0):                                              # P4 / P8 off-centre position
+        xmax = W / 2 - 1.2                                            # smallest sphere-wall gap 0.2 a
+        for d in (0.2, 0.5, 1.0, 3.0):
+            for xc in np.linspace(0.0, xmax, 5):
+                C.append(case('P4', delta=d, h1=round(W / 2 + xc, 6), h2=round(W / 2 - xc, 6), bg=True))
+    for b in (-1.0, 0.0, 1.0):                                        # P5 stress-jump coefficient
+        C += [case('P5', beta=b, delta=d, h1=2.0, h2=2.0) for d in DELTAS]
+    for d in (0.2, 1.0, 5.0):                                         # P6 particle conductivity
+        C.append(case('P6', delta=d, h1=2.0, h2=2.0, kps=list(np.round(np.logspace(-1, 2, 13), 6))))
+    for d in DELTAS:                                                  # P8 background flow on the centre line
+        C.append(case('P8', delta=d, h1=2.0, h2=2.0, bg=True))
+    return C
+
+
+def ckey(p):
+    q = {k: v for k, v in p.items() if k != 'fig'}
+    return key_of(q | dict(layout=LAYOUT, v=1))
+
+
+# ------------------------------------------------------------------------------------------------ one case
+_BG = {}
+
+
+def background(p):
+    """Wall-creep background flow (unit C_s^w) of the centred channel of width W, shifted to the case."""
+    from background import Background
+    W = p['h1'] + p['h2']
+    k = (p['alpha'], p['gam'], p['beta'], W)
+    if k not in _BG:
+        f = TABLES / f"BG_{key_of(dict(k=list(k), v=1))}.pkl"
+        if f.exists():
+            with open(f, 'rb') as fh:
+                _BG[k] = pickle.load(fh)
+        else:
+            B = Background(floor_of(p), W / 2, W / 2)
+            B.bed._amp = {}
+            with open(f, 'wb') as fh:
+                pickle.dump(B, fh)
+            _BG[k] = B
+    return _BG[k], p['h1'] - W / 2                    # sphere axis sits at x = shift in centred coordinates
+
+
+class Shifted:
+    def __init__(self, B, s):
+        self.B, self.s = B, s
+
+    def velocity3d(self, X, grad=True):
+        Y = X.copy()
+        Y[0] = Y[0] + self.s
+        return self.B.velocity3d(Y, grad)
+
+
+def run_case(p):
+    from channel import Channel
+    from walls import WallLayout
+    t0 = time.time()
+    h = 1.0 + p['delta']
+    N = 12 if p['delta'] < 0.15 else 10
+    U0 = brock(p['kp'], p['Cs'], p['Ct'], p['Cm'])
+    fl = floor_of(p)
+    out = dict(U0=U0, N=N)
+    if p['h1'] is None:
+        res = {}
+        for name, cb in (('a', 0.0), ('ref', CB_REF)):
+            s = Thermophoresis(fl, h, p['kb'], p['kp'], Ct=p['Ct'], Cm=p['Cm'], Cs=p['Cs'], Cb=cb, N=N, mmax=1)
+            res[name] = s.solve(('Uz',))['Uz']
+        out.update(Ua=res['a'], Ub=(res['ref'] - res['a']) / CB_REF)
+    else:
+        G = get_table(p)
+        h1, h2 = p['h1'], p['h2']
+        W = h1 + h2
+        L = WallLayout(h, h1, h2, floor=True, Y=5 * W, Z=h + 5 * W, dmax=np.inf, **LAYOUT)
+        kps = p.get('kps') or [p['kp']]
+        rows = []
+        for kp in kps:
+            ch = Channel(fl, h, h1, h2, p['kb'], kp, Ct=p['Ct'], Cm=p['Cm'], Cs=p['Cs'], Cb=0.0, N=N, mmax=4,
+                         layout=L, green=G) if not rows else ch
+            ch.kp = kp
+            ch.Cb = 0.0
+            ra = ch.solve(('Uz', 'Oy'))
+            fa = float(np.max(ch.f_res))
+            ch.Cb = CB_REF
+            rb = ch.solve(('Uz', 'Oy'))
+            r = dict(kp=kp, U0=brock(kp, p['Cs'], p['Ct'], p['Cm']), Ua=ra['Uz'], Ub=(rb['Uz'] - ra['Uz']) / CB_REF,
+                     Oa=ra['Oy'], Ob=(rb['Oy'] - ra['Oy']) / CB_REF, t_res=float(ch.t_res), f_res=max(fa, float(
+                         np.max(ch.f_res))), wall_res=float(ch.wall_res))
+            if p.get('bg'):
+                B, s = background(p)
+                ch.Cb = 0.0
+                rw = ch.solve(('Uz', 'Oy'), rhs_extra=ch.background_rhs(Shifted(B, s), 1.0))
+                r.update(Uw=rw['Uz'] - ra['Uz'], Ow=rw['Oy'] - ra['Oy'], bg_res=float(B.res))
+            rows.append(r)
+        out.update(rows[0] if len(rows) == 1 else dict(rows=rows))
+        out['nsrc'] = int(L.src['X'].shape[1])
+    out['time'] = round(time.time() - t0, 1)
+    return out
+
+
+def worker(p):
+    f = CACHE / f"{ckey(p)}.json"
+    if f.exists():
+        return p['fig'], 'cached', 0.0
+    try:
+        r = run_case(p)
+    except Exception as e:                  # keep the other cases going; the error is reported
+        return p['fig'], f'FAILED {type(e).__name__}: {e}', 0.0
+    tmp = f.with_suffix('.tmp')
+    tmp.write_text(json.dumps(dict(params=p, result=r), default=float, indent=1))
+    os.replace(tmp, f)
+    return p['fig'], 'ok', r['time']
+
+
+def table_worker(p):
+    t = time.time()
+    get_table(p)
+    return round(time.time() - t, 1)
+
+
+def load_results():
+    out = []
+    for f in sorted(CACHE.glob('*.json')):
+        out.append(json.loads(f.read_text()))
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--workers', type=int, default=3)
+    ap.add_argument('--only', default='')
+    ap.add_argument('--fresh', action='store_true')
+    a = ap.parse_args()
+    CACHE.mkdir(parents=True, exist_ok=True)
+    cases = all_cases()
+    if a.only:
+        cases = [c for c in cases if c['fig'] in a.only.split(',')]
+    if a.fresh:
+        for c in cases:
+            (CACHE / f"{ckey(c)}.json").unlink(missing_ok=True)
+    todo = [c for c in cases if not (CACHE / f"{ckey(c)}.json").exists()]
+    print(f"{len(cases)} cases, {len(todo)} to compute", flush=True)
+    if not todo:
+        return
+    ctx = get_context('fork')
+    tabs = {table_key(c): c for c in todo if c['h1'] is not None}
+    need = [c for k, c in tabs.items() if not (TABLES / f"T_{k}.pkl").exists()]
+    if need:
+        print(f"building {len(need)} Green tables", flush=True)
+        with ctx.Pool(a.workers) as pool:
+            for t in pool.imap_unordered(table_worker, need):
+                print(f"  table done ({t} s)", flush=True)
+    # expensive cases first (large delta and wide channels have more sources)
+    todo.sort(key=lambda c: -((c['h1'] or 0) + (c['h2'] or 0) + c['delta']))
+    t0 = time.time()
+    with ctx.Pool(a.workers, maxtasksperchild=4) as pool:
+        for i, (fig, st, dt) in enumerate(pool.imap_unordered(worker, todo)):
+            print(f"[{i + 1}/{len(todo)}] {fig} {st} {dt} s (elapsed {round(time.time() - t0)} s)", flush=True)
+
+
+if __name__ == '__main__':
+    main()
