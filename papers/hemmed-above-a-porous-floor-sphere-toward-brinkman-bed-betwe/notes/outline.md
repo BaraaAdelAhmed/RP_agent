@@ -115,8 +115,9 @@ Default geometry: h1 = h2 = 2 (centred) unless varied. Curve values below are pr
   conducting bed speeds up deposition, a highly conducting one slows it.
 - P3: U* vs δ, curves channel half-width h1 = h2 = 1.5, 2, 3, 5, ∞. Claim: lateral confinement versus bed
   proximity; which one dominates.
-- P4: U* vs off-centre position x_c/W (W = h1 + h2 = 4 fixed, x_c from −0.6 to 0.6 of the half-width), curves
-  δ = 0.2, 0.5, 1, 3. Claim: asymmetry effect, symmetric about the centre only when the creep cell is symmetric.
+- P4: U* vs off-centre position of the sphere axis, swept until the smallest sphere–wall gap is 0.2a
+  (|x_c| ≤ W/2 − 1.2 about the channel centre), for W = h1 + h2 = 4 and 6, curves δ = 0.2, 0.5, 1, 3
+  (author's decision, 2026-12-10, replacing the original x_c range, which would have put the sphere into a wall). Claim: asymmetry effect, symmetric about the centre only when the creep cell is symmetric.
 - P5: U* vs δ, curves β = −1, 0, 0.5, 1. Claim: the stress-jump coefficient's effect is limited to small gaps.
 - P6: U* vs k* (k_p/k from 0.1 to 100, log), curves δ = 0.2, 1, 5 plus unbounded. Claim: the particle conductivity
   dependence is inherited from Brock's factor, modified by confinement.

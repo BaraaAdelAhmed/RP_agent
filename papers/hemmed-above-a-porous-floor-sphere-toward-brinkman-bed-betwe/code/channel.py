@@ -125,7 +125,7 @@ class Channel:
                 if grad:
                     g[:, :, idp] += gr[..., 0].real
         Sp, Sm = self._pairs()
-        w = self.q * self.L.src['sp']
+        w = self.q * self.L.src['sp'] * (self.Cb / self.green.Cb)     # the table holds creep coefficient green.Cb
         for Sx in (Sp, Sm):
             uu, gg = self.green.heat_creep(X, Sx, grad=grad)
             u += uu @ w
@@ -216,6 +216,20 @@ class Channel:
         self.C = C[:, 0] + C[:, 1:] @ x
         self.wall_res = np.max(np.abs((A @ self.C - B[:, 0] - B[:, 1:] @ x)[3 * P:]))
         return dict(zip(modes, x))
+
+    def background_rhs(self, bg, Cw):
+        """rhs_extra for solve(): the sphere sits in the wall-creep background flow Cw * bg (background.Background,
+        which already satisfies the wall, strip, bed and far-field conditions), so the disturbance must cancel it
+        on the sphere surface (with frictional slip). Wall and lid rows get zero."""
+        n = self.n
+        ub, gb = bg.velocity3d(self.X)
+        ub, gb = Cw * ub, Cw * gb
+        et, ep = frames(n)
+        tn = np.einsum('ijp,jp->ip', gb, n) + np.einsum('jip,jp->ip', gb, n)
+        wb = ub - self.Cm * tn
+        Pw = self.L.col['X'].shape[1] + self.L.lid['X'].shape[1]
+        return -np.concatenate([np.einsum('ip,ip->p', ub, n), np.einsum('ip,ip->p', wb, et),
+                                np.einsum('ip,ip->p', wb, ep), np.zeros(3 * Pw)])
 
     def flow_matrix(self):
         """Collocation matrix of the flow problem (sphere slip rows, then wall/strip/lid velocity rows); cached."""
