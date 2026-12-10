@@ -65,3 +65,29 @@ Expected behaviour written BEFORE looking at the plots (Stage 4), then compared.
 - Seen: as expected; the unresolved share beyond r = 8 is shown explicitly (13% at alpha = 0.1, < 1% for alpha >= 1).
   Reversal radius moves in from > 8 to ~1.2 as alpha grows; slip moves it closer. Discrete markers (9 alpha values)
   because each point needs a volume integration. Verdict: consistent.
+
+### fig_p3_stress_jump (f_p relative to beta_s = 0, beta_s family, lambda = 1; a: no slip, b: beta = 1)
+- Expected: effect -> 0 as alpha -> 0 (Sj ~ alpha), peak at moderate alpha, small at large alpha; beta_s > 0 raises f_p.
+- Seen: beta_s = +1 raises f_p up to +15% (alpha ~ 1), beta_s = -1 lowers it by 36% (alpha ~ 1.5); asymmetric.
+  Surprise: the effect decays only slowly as alpha -> 0 (-2.7% still at alpha = 0.01), explained by the large area
+  of slowly decaying parallel flow on which the jump acts; and the effect is not small at alpha = 10 (~ -20% for
+  beta_s = -1). No kink at alpha = 3 now (uniform Nr = 16). Verdict: consistent, expectations refined.
+
+### fig_p6_coupling (rolling ratio; a: lambda family, b: beta_s family)
+- Expected: K^c > 0 (rolling along the porous side) when the porous side resists more, sign change for lambda < 1.
+- Seen: as expected; lambda = 0.5 changes sign at alpha = 3.3. Surprise: beta_s < 0 increases the rolling
+  (-0.44 vs -0.33 at alpha = 10), beta_s > 0 reduces it slightly. Text corrected (draft said the opposite).
+
+### fig_p7_anisotropy (D_n/D_p; a: beta_s family lambda = 1, b: lambda family)
+- Expected: D_n/D_p < 1 for alpha > 0.
+- Seen: true for beta_s <= 0 and for all lambda at beta_s = 0 (down to 0.65). Surprise: for beta_s = +1 the ratio
+  exceeds one (1.11 at alpha ~ 0.5): interfacial friction makes parallel motion harder than normal motion.
+  Panel (a) was changed from a beta family (curves nearly coincident) to the beta_s family. Verdict: consistent.
+
+### fig_p4 update: panel (b) on a linear axis.
+
+### fig_halfsum (ratio to the half-sum estimate)
+- Expected: 1 at alpha -> 0 for lambda = 1; deviation = interface interaction.
+- Seen: K_n^t up to +15% (lambda = 1, alpha ~ 2.9), +23% for lambda = 0.5; K_p^t first above (+6% near alpha ~ 1)
+  then far below (-17% at alpha = 10, still growing); rotations +6-8%. Verdict: consistent; the large-alpha trend
+  of K_p^t is outside the computed range and is flagged in the text.

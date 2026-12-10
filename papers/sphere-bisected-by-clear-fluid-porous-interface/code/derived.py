@@ -64,7 +64,7 @@ def main():
     for j, lam in enumerate(LAMS):
         out[f"gn0_{lam}"] = A['Knr'][j, 0, ia] / EIGHT
     errg = max(abs(A['Knr'][j, 0, ia] / EIGHT / ((1 + lam) / 2) - 1) for j, lam in enumerate(LAMS))
-    record("GnZeroErr", 100 * errg, fmt="{:.2f}", desc="max deviation (%) of g_n at alpha=0.01 from (1+lam)/2, no slip")
+    record("GnZeroErr", errg, fmt="{:.0e}", desc="max relative deviation of g_n at alpha=0.01 from (1+lam)/2, no slip")
 
     # ---------------------------------------------------------------- coupling: extremes and sign change
     for j, lam in enumerate(LAMS):
@@ -125,8 +125,16 @@ def main():
            desc="smallest diagonal coefficient (/6pi) over the beta_s sweep")
     anB = (1 / B['Knt'][:, :, ia]) / (B['Kpr'][:, :, ia] / (B['Kpt'][:, :, ia] * B['Kpr'][:, :, ia] - B['Kc'][:, :, ia] ** 2))
     out["anis_bs"] = anB
+    rollB = -B['Kc'][:, -1, ia] / B['Kpr'][:, -1, ia]
+    record("RollBsMinusTen", rollB[bss.index(-1.0)], fmt="{:.3f}", desc="rolling ratio at alpha=10, beta_s=-1, lam=1, no slip")
+    record("RollBsPlusTen", rollB[bss.index(1.0)], fmt="{:.3f}", desc="rolling ratio at alpha=10, beta_s=+1, lam=1, no slip")
     record("AnisBsMinusTen", anB[bss.index(-1.0), -1], fmt="{:.3f}", desc="D_n/D_p at alpha=10, beta_s=-1, lam=1, no slip")
     record("AnisBsPlusTen", anB[bss.index(1.0), -1], fmt="{:.3f}", desc="D_n/D_p at alpha=10, beta_s=+1, lam=1, no slip")
+    kmax = int(np.argmax(anB[bss.index(1.0)]))
+    record("AnisBsPlusMax", anB[bss.index(1.0), kmax], fmt="{:.3f}", desc="largest D_n/D_p for beta_s=+1, lam=1, no slip")
+    record("AnisBsPlusMaxAlpha", al[kmax], fmt="{:.2g}", desc="alpha of that maximum")
+    record("JumpPtMinusTenth", 100 * relp[bss.index(-1.0), np.argmin(abs(al - 0.01))], fmt="{:+.1f}",
+           desc="change (%) of Kpt at beta_s=-1, alpha=0.01")
     record("AnisZeroFive", anis[LAMS.index(5.0), 0, ia], fmt="{:.3f}", desc="D_n/D_p at alpha=0.01, lam=5, no slip")
     record("AnisZeroHalf", anis[LAMS.index(0.5), 0, ia], fmt="{:.3f}", desc="D_n/D_p at alpha=0.01, lam=0.5, no slip")
     for j, lam in enumerate(LAMS):

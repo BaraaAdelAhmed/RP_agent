@@ -8,7 +8,10 @@ The difficulty identified in \cref{sec:resistance} lies entirely in the plane $z
 
 A point force $\bm{F}$ applied at $\bm{x}_0$ to an unbounded medium of viscosity ratio $\lambda_j$ and permeability parameter $\alpha_j$ produces the velocity $\bm{u} = \mathsf{G}_j(\bm{x} - \bm{x}_0)\cdot\bm{F}$ and the pressure $p = \bm{F}\cdot(\bm{x} - \bm{x}_0)/(4\pi R^3)$, where $R = |\bm{x} - \bm{x}_0|$. For the clear liquid $\mathsf{G}_C$ is the Stokeslet, $\mathsf{G}_C(\bm{X}) = (\mathsf{I}/R + \bm{X}\bm{X}/R^3)/(8\pi)$, and for the porous medium it is the Brinkmanlet~\cite{happel1983low,faltas2021mobilities}
 \begin{equation}
-\mathsf{G}_P(\bm{X}) = \frac{\alpha}{4\pi\lambda}\left[\left(\varphi''(\varsigma) - \frac{\varphi'(\varsigma)}{\varsigma}\right)\frac{\bm{X}\bm{X}}{R^2} - \left(\varphi''(\varsigma) + \frac{\varphi'(\varsigma)}{\varsigma}\right)\mathsf{I}\right], \qquad \varphi(\varsigma) = \frac{1 - \e^{-\varsigma}}{\varsigma}, \qquad \varsigma = \alpha R,
+\begin{aligned}
+\mathsf{G}_P(\bm{X}) &= \frac{\alpha}{4\pi\lambda}\left[\left(\varphi''(\varsigma) - \frac{\varphi'(\varsigma)}{\varsigma}\right)\frac{\bm{X}\bm{X}}{R^2} - \left(\varphi''(\varsigma) + \frac{\varphi'(\varsigma)}{\varsigma}\right)\mathsf{I}\right],\\
+\varphi(\varsigma) &= \frac{1 - \e^{-\varsigma}}{\varsigma}, \qquad \varsigma = \alpha R,
+\end{aligned}
 \label{eq:brinkmanlet}
 \end{equation}
 with primes denoting derivatives with respect to $\varsigma$. It tends to the Stokeslet divided by $\lambda$ as $\alpha \to 0$ and decays as $R^{-3}$ far from the force, which is the dipolar far field of a Brinkman medium. The basis functions are built from rings of such forces, which reduce the three-dimensional problem to one azimuthal Fourier mode at a time. A ring of radius $\rho_0$ in the plane $z = z_0$ carries the force density $\bm{f} = \delta(\rho - \rho_0)\delta(z - z_0)\bm{F}(\phi)/(2\pi\rho_0)$, where $\delta$ is the Dirac delta, with one of the patterns

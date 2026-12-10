@@ -1,4 +1,4 @@
-# xscale=log yscale=log
+# xscale=log yscale=linear
 alpha,$\lambda=0.5$,$\lambda=1$,$\lambda=2$,$\lambda=5$
 0.01,0.22661779,0.25000103,0.26940746,0.28715741
 0.010351422,0.22661786,0.25000111,0.26940754,0.28715748
