@@ -1,0 +1,60 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,bm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs,multirow}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\crefname{equation}{Eq.}{Eqs.}
+\crefname{figure}{Fig.}{Figs.}
+\crefname{section}{Sec.}{Secs.}
+\crefname{table}{Table}{Tables}
+\crefname{appendix}{Appendix}{Appendices}
+\crefname{subappendix}{Appendix}{Appendices}
+\crefname{algorithm}{Algorithm}{Algorithms}
+
+\newcommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\figplaceholder}[1]{\fbox{\parbox[c][0.28\textwidth][c]{0.9\linewidth}{\centering\small #1}}}
+\newif\ifshowfindings
+\showfindingstrue
+\newcommand{\finding}[1]{\ifshowfindings\textcolor{blue}{#1}\else#1\fi}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\Kn}{\mathrm{Kn}}
+
+% rp-numbers:start
+% rp-numbers:end
+
+% Candidate titles (Stage 3); the author chose option 5.
+% 1. Thermophoresis of an aerosol sphere toward a stress-jump Brinkman bed between two side walls with thermal creep
+% 2. Exact three-dimensional Brinkman-interface images for the confined thermophoresis of an aerosol sphere toward a porous bed
+% 3. Thermal creep on a porous collector can arrest thermophoretic deposition in a narrow channel
+% 4. How do side walls and a permeable, conducting bed set the thermophoretic deposition of an aerosol particle?
+% 5. Hemmed above a porous floor: thermophoresis of an aerosol sphere toward a Brinkman bed between rigid side walls
+\title{Hemmed above a porous floor: thermophoresis of an aerosol sphere toward a Brinkman bed between rigid side walls}
+\author{Baraa A. Ahmed\\ \small\TODO{affiliation and e-mail}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\input{sections/abstract}
+\input{sections/introduction}
+\input{sections/problem_formulation}
+\input{sections/analysis}
+\input{sections/results}
+\input{sections/conclusion}
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\appendix
+\crefalias{section}{appendix}
+\input{sections/appendix}
+
+\end{document}

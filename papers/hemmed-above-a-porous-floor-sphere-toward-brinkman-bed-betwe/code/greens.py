@@ -118,17 +118,24 @@ class GreenTable:
             width = min(1.0 / self.t_min, np.pi / max(R, 1e-9))
             npan = int(np.ceil(kmax / width))
             e = np.linspace(0, kmax, npan + 1)
-            a, b = e[:-1, None], e[1:, None]
-            kq = (0.5 * (b - a) * xg + 0.5 * (a + b)).ravel()
-            wq = (0.5 * (b - a) * wg).ravel()
-            items = self._spectra(src, kq)
-            F = np.array([it[4] for it in items]).T                       # (Q, nk)
-            E = np.exp(-np.outer(t, kq)) * (kq * wq)
-            J = bessel_table(max(orders), np.outer(rho, kq))
+            Vs = {nn: 0.0 for nn in orders}
+            step = max(1, 20000 // self.per_panel)                         # panels per chunk (bounded memory)
+            for c0 in range(0, npan, step):
+                c1 = min(c0 + step, npan)
+                a, b = e[c0:c1][:, None], e[c0 + 1:c1 + 1][:, None]
+                kq = (0.5 * (b - a) * xg + 0.5 * (a + b)).ravel()
+                wq = (0.5 * (b - a) * wg).ravel()
+                items = self._spectra(src, kq)
+                F = np.array([it[4] for it in items]).T                   # (Q, nk)
+                E = np.exp(-np.outer(t, kq)) * (kq * wq)
+                J = bessel_table(max(orders), np.outer(rho, kq))
+                for nn in orders:
+                    sel = [j for j, (q, n, p, pw) in enumerate(meta) if abs(n) == nn]
+                    M = J[nn] * E
+                    Vs[nn] = Vs[nn] + M @ F[:, sel].real + 1j * (M @ F[:, sel].imag)    # (nu, nsel)
             for nn in orders:
                 sel = [j for j, (q, n, p, pw) in enumerate(meta) if abs(n) == nn]
-                M = J[nn] * E
-                V = M @ F[:, sel].real + 1j * (M @ F[:, sel].imag)          # (nu, nsel)
+                V = Vs[nn]
                 for jj, j in enumerate(sel):
                     n = meta[j][1]
                     sgn = (-1.0) ** n if n < 0 else 1.0

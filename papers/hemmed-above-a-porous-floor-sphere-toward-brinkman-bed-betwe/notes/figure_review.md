@@ -1,0 +1,58 @@
+# Figure review: what physics predicts, before looking at the results
+
+Written 2026-12-10, before the production results were plotted. Each figure is checked against these expectations
+afterwards; every disagreement is investigated in the computation, not explained away.
+
+Defaults: alpha = 10, gamma = 1, beta = 0.5, k* = 10, k_b* = 2, C_t Kn = 0.1, C_m Kn = 0.05, C_s = 1.17,
+C_s^b = 1.17, h1 = h2 = 2 (W = 4). U* = U / U0 > 0 means motion toward the bed (down the gradient, toward cold).
+
+## Limits that every curve must respect
+- delta -> infinity with walls: U* tends to the value for the slit alone (two conducting walls, no floor), which is
+  below 1 (Keh & Chen 2003 report U* < 1 for conducting walls); without walls U* -> 1.
+- Bed only, far field: U* - 1 = O(delta^-3) for the thermal part plus O(delta^-1) for the hydrodynamic part (the
+  normal-motion Stokeslet reflection), so the approach to 1 is slow (1/delta).
+- U* is linear in C_s^b and in C_s^w (superposition), exactly.
+- Mirror symmetry x -> -x of the whole problem: U*(x_c) = U*(-x_c) in P4/P8.
+- alpha -> infinity: the bed becomes impermeable (rigid floor with bed creep); alpha = 1000 must be close to it.
+
+## P1 (permeability)
+- Near contact, a more permeable bed (small alpha) lets the squeezed gas escape into the bed, reducing the
+  lubrication resistance: U* should increase as alpha decreases at small delta. Far away, alpha matters little.
+- U* decreases monotonically as delta decreases (bed proximity slows the particle), for every alpha.
+
+## P2 (bed conductivity)
+- The image temperature coefficient R_T = (1 - k_b*)/(1 + k_b*). A highly conducting bed (k_b* >> 1) flattens the
+  temperature near its surface and draws heat flux, reducing the tangential gradient on the lower part of the sphere:
+  U* lower. A poorly conducting bed (k_b* << 1) does the opposite: U* higher. Expect monotonic decrease of U* with
+  k_b* at fixed small delta, curves merging at large delta.
+
+## P3 (channel width)
+- Narrower channels (smaller h) give lower U* at all delta (extra wall drag; walls at the far-field temperature
+  also constrain the disturbance). As h -> infinity the curve tends to the bed-only curve.
+- At large delta the walls dominate; near the bed the bed dominates.
+
+## P4 (off-centre position)
+- Symmetric in x_c. Moving toward a wall (gap -> 0.2) reduces U* (wall drag for motion parallel to the wall), more
+  strongly for the narrower channel (W = 4).
+
+## P5 (stress-jump coefficient beta)
+- beta enters the tangential stress balance at the bed surface only; effect confined to small delta. Larger beta
+  means more tangential resistance at the bed surface: lower U* at small delta (weak effect).
+
+## P6 (particle conductivity)
+- U0 decreases with k* (Brock factor); U* = U/U0 depends on k* through the near-field thermal interaction only. At
+  large delta U* is nearly independent of k*.
+
+## P7 (bed creep)
+- Creep along the bed surface is driven by the tangential gradient of the particle's temperature disturbance. A
+  conducting particle (k* = 10 > 1) pulls isotherms toward it, so creep along the bed surface toward the hot region,
+  under the particle, pushes gas up under it: expect bed creep to oppose deposition (U_b > 0 in the sign convention
+  of the code, U* decreasing with C_s^b), growing as delta -> 0.
+
+## P8 (wall creep)
+- Uniform creep up the walls (toward hot) with zero net flux gives a downward core flow: w = C_s^w (1 - 6 xi(1 - xi)),
+  -0.5 C_s^w on the centre line far above the bed, turning near the bed. Expect wall creep to speed up deposition in
+  the core and slow it (or reverse it) near the walls; the effect decays as delta -> 0 (the background flow vanishes
+  on the bed surface, apart from slip and seepage).
+- Magnitude: U0 = 0.30 for k* = 10, while the core background flow is O(0.5 C_s^w) = 0.6: wall creep can dominate
+  the particle's own thermophoresis for conducting particles.

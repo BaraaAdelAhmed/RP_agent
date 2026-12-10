@@ -37,12 +37,22 @@ BASE = dict(alpha=10.0, gam=1.0, beta=0.5, kb=2.0, kp=10.0, Ct=0.1, Cm=0.05, Cs=
 CB_REF = 1.17
 DELTAS = [0.05, 0.1, 0.2, 0.35, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0, 5.0, 7.0, 10.0]
 LAYOUT = dict(d0=0.3, grow=0.35, dc=0.05, gy=0.1, zb=1.0)
-T_MIN, R_MAX = 0.03, 260.0
+LAYOUT_FINE = dict(d0=0.22, grow=0.3, dc=0.04, gy=0.08, zb=1.0)
+T_MIN = 0.03
+
+
+def r_max(p):
+    """Table range: the largest source-point distance of the cases that use this bed. Only the default bed is used
+    with wide channels (P3, h1 = h2 = 5); every other bed only with W <= 6 and delta <= 10."""
+    default = all(p[k] == BASE[k] for k in ('alpha', 'gam', 'beta', 'kb'))
+    return 170.0 if default else 90.0
 
 
 def floor_of(p):
+    """Stress-jump Brinkman bed: gamma lap v - alpha^2 v = grad p, jump coefficient S = beta alpha (beta mu / sqrt K
+    in dimensional form). All production cases have gamma = 1."""
     a, g, b = p['alpha'], p['gam'], p['beta']
-    return Floor('brinkman', gam=g, ad=a * a, S=b * a / np.sqrt(g))
+    return Floor('brinkman', gam=g, ad=a * a, S=b * a)
 
 
 def key_of(d):
@@ -50,7 +60,7 @@ def key_of(d):
 
 
 def table_key(p):
-    return key_of({k: p[k] for k in ('alpha', 'gam', 'beta', 'kb')} | dict(t_min=T_MIN, R_max=R_MAX, v=1))
+    return key_of({k: p[k] for k in ('alpha', 'gam', 'beta', 'kb')} | dict(t_min=T_MIN, R_max=r_max(p), v=1))
 
 
 def get_table(p):
@@ -61,7 +71,7 @@ def get_table(p):
         with open(f, 'rb') as fh:
             return pickle.load(fh)
     kb = p['kb']
-    G = GreenTable(floor_of(p), t_min=T_MIN, R_max=R_MAX, Cb=1.0, RT=(1 - kb) / (1 + kb))
+    G = GreenTable(floor_of(p), t_min=T_MIN, R_max=r_max(p), Cb=1.0, RT=(1 - kb) / (1 + kb))
     tmp = f.with_suffix('.tmp')
     with open(tmp, 'wb') as fh:
         pickle.dump(G, fh)
@@ -95,6 +105,12 @@ def all_cases():
         C += [case('P5', beta=b, delta=d, h1=2.0, h2=2.0) for d in DELTAS]
     for d in (0.2, 1.0, 5.0):                                         # P6 particle conductivity
         C.append(case('P6', delta=d, h1=2.0, h2=2.0, kps=list(np.round(np.logspace(-1, 2, 13), 6))))
+    for w in (1.5, 2.0, 3.0, 5.0):                                    # walls only (no bed): the delta -> inf limit
+        C.append(case('SLIT', delta=0.0, h1=w, h2=w, slit=True))
+    for d in (0.2, 1.0):                                              # convergence in N and in the wall layout
+        for n in (8, 10, 12, 14):
+            C.append(case('CONV', delta=d, h1=2.0, h2=2.0, N=n, lay='a'))
+        C.append(case('CONV', delta=d, h1=2.0, h2=2.0, N=12, lay='b'))
     for d in DELTAS:                                                  # P8 background flow on the centre line
         C.append(case('P8', delta=d, h1=2.0, h2=2.0, bg=True))
     return C
@@ -143,11 +159,21 @@ def run_case(p):
     from walls import WallLayout
     t0 = time.time()
     h = 1.0 + p['delta']
-    N = 12 if p['delta'] < 0.15 else 10
+    N = p.get('N') or (12 if p['delta'] < 0.15 else 10)
     U0 = brock(p['kp'], p['Cs'], p['Ct'], p['Cm'])
     fl = floor_of(p)
     out = dict(U0=U0, N=N)
-    if p['h1'] is None:
+    if p.get('slit'):
+        from channel import Channel
+        from walls import WallLayout
+        h1, h2 = p['h1'], p['h2']
+        W = h1 + h2
+        L = WallLayout(0.0, h1, h2, floor=False, Y=10 * W, Z=10 * W, d0=0.3, grow=0.35, dmax=np.inf)
+        ch = Channel(Floor('none'), 0.0, h1, h2, 1.0, p['kp'], Ct=p['Ct'], Cm=p['Cm'], Cs=p['Cs'], N=10, mmax=4,
+                     layout=L)
+        r = ch.solve(('Uz', 'Oy'))
+        out.update(Ua=r['Uz'], Ub=0.0, t_res=float(ch.t_res), f_res=float(np.max(ch.f_res)), wall_res=float(ch.wall_res))
+    elif p['h1'] is None:
         res = {}
         for name, cb in (('a', 0.0), ('ref', CB_REF)):
             s = Thermophoresis(fl, h, p['kb'], p['kp'], Ct=p['Ct'], Cm=p['Cm'], Cs=p['Cs'], Cb=cb, N=N, mmax=1)
@@ -157,7 +183,8 @@ def run_case(p):
         G = get_table(p)
         h1, h2 = p['h1'], p['h2']
         W = h1 + h2
-        L = WallLayout(h, h1, h2, floor=True, Y=5 * W, Z=h + 5 * W, dmax=np.inf, **LAYOUT)
+        lay = LAYOUT_FINE if p.get('lay') == 'b' else LAYOUT
+        L = WallLayout(h, h1, h2, floor=True, Y=5 * W, Z=h + 5 * W, dmax=np.inf, **lay)
         kps = p.get('kps') or [p['kp']]
         rows = []
         for kp in kps:
@@ -228,19 +255,24 @@ def main():
     print(f"{len(cases)} cases, {len(todo)} to compute", flush=True)
     if not todo:
         return
+    # ProcessPoolExecutor reports a worker killed by the system (e.g. out of memory) as BrokenProcessPool instead
+    # of hanging; finished cases are cached, so a rerun resumes where this one stopped.
+    from concurrent.futures import ProcessPoolExecutor, as_completed
     ctx = get_context('fork')
-    tabs = {table_key(c): c for c in todo if c['h1'] is not None}
+    tabs = {table_key(c): c for c in todo if c['h1'] is not None and not c.get('slit')}
     need = [c for k, c in tabs.items() if not (TABLES / f"T_{k}.pkl").exists()]
     if need:
         print(f"building {len(need)} Green tables", flush=True)
-        with ctx.Pool(a.workers) as pool:
-            for t in pool.imap_unordered(table_worker, need):
-                print(f"  table done ({t} s)", flush=True)
+        with ProcessPoolExecutor(a.workers, mp_context=ctx) as ex:
+            for f in as_completed([ex.submit(table_worker, c) for c in need]):
+                print(f"  table done ({f.result()} s)", flush=True)
     # expensive cases first (large delta and wide channels have more sources)
     todo.sort(key=lambda c: -((c['h1'] or 0) + (c['h2'] or 0) + c['delta']))
     t0 = time.time()
-    with ctx.Pool(a.workers, maxtasksperchild=4) as pool:
-        for i, (fig, st, dt) in enumerate(pool.imap_unordered(worker, todo)):
+    with ProcessPoolExecutor(a.workers, mp_context=ctx, max_tasks_per_child=4) as ex:
+        futs = [ex.submit(worker, c) for c in todo]
+        for i, f in enumerate(as_completed(futs)):
+            fig, st, dt = f.result()
             print(f"[{i + 1}/{len(todo)}] {fig} {st} {dt} s (elapsed {round(time.time() - t0)} s)", flush=True)
 
 
