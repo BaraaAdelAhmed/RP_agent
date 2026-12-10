@@ -106,8 +106,8 @@ def main():
     # stress jump: largest relative change of f_p and f_n from beta_s = 0 (lam = 1)
     bss = list(B["beta_s"])
     for n, t in (('Kpt', 'Pt'), ('Knt', 'Nt'), ('Kc', 'C')):
-        base = A[n][j1, :, ia]
-        rel = B[n][:, :, ia] / base[None, :] - 1 if n != 'Kc' else (B[n][:, :, ia] - base[None, :]) / A['Kpt'][j1, :, ia][None, :]
+        base = B[n][bss.index(0.0), :, ia]
+        rel = B[n][:, :, ia] / base[None, :] - 1 if n != 'Kc' else (B[n][:, :, ia] - base[None, :]) / B['Kpt'][bss.index(0.0), :, ia][None, :]
         k = np.unravel_index(np.argmax(np.abs(rel)), rel.shape)
         record(f"Jump{t}Max", 100 * rel[k], fmt="{:+.1f}", desc=f"largest change (%) of {n} with beta_s in [-1,1], lam=1, no slip")
         record(f"Jump{t}Bs", bss[k[0]], fmt="{:g}", desc=f"beta_s of that change ({n})")

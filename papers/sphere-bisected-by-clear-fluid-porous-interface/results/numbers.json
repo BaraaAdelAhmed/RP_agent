@@ -25,5 +25,455 @@
   "unit": "",
   "source": "code/corner.py",
   "recorded_at": 1796934836.066948
+ },
+ "ValAboveErr": {
+  "value": 4.926200751764753e-07,
+  "fmt": "{:.0e}",
+  "text": "\\ensuremath{5\\times10^{-7}}",
+  "desc": "largest relative difference MFS vs Lamb-Fourier solver",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938954.8916523
+ },
+ "ValAboveKc": {
+  "value": 0.5749934170083589,
+  "fmt": "{:.6f}",
+  "text": "0.574993",
+  "desc": "sphere at h=1.5 above the bed: MFS Kc",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938954.8903708
+ },
+ "ValAboveKnt": {
+  "value": 38.235990356406205,
+  "fmt": "{:.6f}",
+  "text": "38.235990",
+  "desc": "sphere at h=1.5 above the bed: MFS Knt",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938954.8832757
+ },
+ "ValAboveKpr": {
+  "value": 26.547604950121645,
+  "fmt": "{:.6f}",
+  "text": "26.547605",
+  "desc": "sphere at h=1.5 above the bed: MFS Kpr",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938954.8890333
+ },
+ "ValAboveKpt": {
+  "value": 27.057233135868813,
+  "fmt": "{:.6f}",
+  "text": "27.057233",
+  "desc": "sphere at h=1.5 above the bed: MFS Kpt",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938954.8872845
+ },
+ "ValAboveRefKc": {
+  "value": 0.5749931337551981,
+  "fmt": "{:.6f}",
+  "text": "0.574993",
+  "desc": "sphere at h=1.5 above the bed: Lamb-Fourier Kc",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938954.8910003
+ },
+ "ValAboveRefKnt": {
+  "value": 38.23599323787548,
+  "fmt": "{:.6f}",
+  "text": "38.235993",
+  "desc": "sphere at h=1.5 above the bed: Lamb-Fourier Knt",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938954.8843806
+ },
+ "ValAboveRefKpr": {
+  "value": 26.54760507007721,
+  "fmt": "{:.6f}",
+  "text": "26.547605",
+  "desc": "sphere at h=1.5 above the bed: Lamb-Fourier Kpr",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938954.889727
+ },
+ "ValAboveRefKpt": {
+  "value": 27.05723394034116,
+  "fmt": "{:.6f}",
+  "text": "27.057234",
+  "desc": "sphere at h=1.5 above the bed: Lamb-Fourier Kpt",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938954.8880832
+ },
+ "ValBasNExR": {
+  "value": 25.132741228718345,
+  "fmt": "{:.6f}",
+  "text": "25.132741",
+  "desc": "basset_noslip: exact rotation coefficient",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938952.4896474
+ },
+ "ValBasNExT": {
+  "value": 18.84955592153876,
+  "fmt": "{:.6f}",
+  "text": "18.849556",
+  "desc": "basset_noslip: exact translation coefficient",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938952.4886582
+ },
+ "ValBasNKc": {
+  "value": 1.687538997430238e-14,
+  "fmt": "{:.1e}",
+  "text": "\\ensuremath{1.7\\times10^{-14}}",
+  "desc": "basset_noslip: |Kc| (exact 0)",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938952.494941
+ },
+ "ValBasNKnr": {
+  "value": 25.132741228717396,
+  "fmt": "{:.6f}",
+  "text": "25.132741",
+  "desc": "basset_noslip: computed Knr",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938952.4938846
+ },
+ "ValBasNKnt": {
+  "value": 18.849555921538283,
+  "fmt": "{:.6f}",
+  "text": "18.849556",
+  "desc": "basset_noslip: computed Knt",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938952.4926245
+ },
+ "ValBasNKpr": {
+  "value": 25.132741228718288,
+  "fmt": "{:.6f}",
+  "text": "25.132741",
+  "desc": "basset_noslip: computed Kpr",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938952.494438
+ },
+ "ValBasNKpt": {
+  "value": 18.84955592153817,
+  "fmt": "{:.6f}",
+  "text": "18.849556",
+  "desc": "basset_noslip: computed Kpt",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938952.4933844
+ },
+ "ValBasSExR": {
+  "value": 6.283185307179586,
+  "fmt": "{:.6f}",
+  "text": "6.283185",
+  "desc": "basset_slip: exact rotation coefficient",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938952.4958565
+ },
+ "ValBasSExT": {
+  "value": 14.137166941154069,
+  "fmt": "{:.6f}",
+  "text": "14.137167",
+  "desc": "basset_slip: exact translation coefficient",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938952.495394
+ },
+ "ValBasSKc": {
+  "value": 8.881784197001252e-16,
+  "fmt": "{:.1e}",
+  "text": "\\ensuremath{8.9\\times10^{-16}}",
+  "desc": "basset_slip: |Kc| (exact 0)",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938952.498585
+ },
+ "ValBasSKnr": {
+  "value": 6.283185307167139,
+  "fmt": "{:.6f}",
+  "text": "6.283185",
+  "desc": "basset_slip: computed Knr",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938952.4972107
+ },
+ "ValBasSKnt": {
+  "value": 14.137166941153263,
+  "fmt": "{:.6f}",
+  "text": "14.137167",
+  "desc": "basset_slip: computed Knt",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938952.496314
+ },
+ "ValBasSKpr": {
+  "value": 6.28318530717948,
+  "fmt": "{:.6f}",
+  "text": "6.283185",
+  "desc": "basset_slip: computed Kpr",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938952.4978914
+ },
+ "ValBasSKpt": {
+  "value": 14.137166941156407,
+  "fmt": "{:.6f}",
+  "text": "14.137167",
+  "desc": "basset_slip: computed Kpt",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938952.4967575
+ },
+ "ValBriNExR": {
+  "value": 36.302848441482055,
+  "fmt": "{:.6f}",
+  "text": "36.302848",
+  "desc": "brinkman_noslip: exact rotation coefficient",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938952.499589
+ },
+ "ValBriNExT": {
+  "value": 64.92624817418906,
+  "fmt": "{:.6f}",
+  "text": "64.926248",
+  "desc": "brinkman_noslip: exact translation coefficient",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938952.4991415
+ },
+ "ValBriNKc": {
+  "value": 8.881784197001252e-15,
+  "fmt": "{:.1e}",
+  "text": "\\ensuremath{8.9\\times10^{-15}}",
+  "desc": "brinkman_noslip: |Kc| (exact 0)",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938952.5024853
+ },
+ "ValBriNKnr": {
+  "value": 36.30284844147679,
+  "fmt": "{:.6f}",
+  "text": "36.302848",
+  "desc": "brinkman_noslip: computed Knr",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938952.501248
+ },
+ "ValBriNKnt": {
+  "value": 64.92624817417139,
+  "fmt": "{:.6f}",
+  "text": "64.926248",
+  "desc": "brinkman_noslip: computed Knt",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938952.5000916
+ },
+ "ValBriNKpr": {
+  "value": 36.302848441481245,
+  "fmt": "{:.6f}",
+  "text": "36.302848",
+  "desc": "brinkman_noslip: computed Kpr",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938952.5019171
+ },
+ "ValBriNKpt": {
+  "value": 64.92624817416663,
+  "fmt": "{:.6f}",
+  "text": "64.926248",
+  "desc": "brinkman_noslip: computed Kpt",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938952.500558
+ },
+ "ValBriSExR": {
+  "value": 29.851148585834046,
+  "fmt": "{:.6f}",
+  "text": "29.851149",
+  "desc": "brinkman_slip: exact rotation coefficient",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938952.5034575
+ },
+ "ValBriSExT": {
+  "value": 156.30801343123954,
+  "fmt": "{:.6f}",
+  "text": "156.308013",
+  "desc": "brinkman_slip: exact translation coefficient",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938952.5030005
+ },
+ "ValBriSKc": {
+  "value": 4.796163466380676e-14,
+  "fmt": "{:.1e}",
+  "text": "\\ensuremath{4.8\\times10^{-14}}",
+  "desc": "brinkman_slip: |Kc| (exact 0)",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938952.5062075
+ },
+ "ValBriSKnr": {
+  "value": 29.85114858583389,
+  "fmt": "{:.6f}",
+  "text": "29.851149",
+  "desc": "brinkman_slip: computed Knr",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938952.5049148
+ },
+ "ValBriSKnt": {
+  "value": 156.30801343124094,
+  "fmt": "{:.6f}",
+  "text": "156.308013",
+  "desc": "brinkman_slip: computed Knt",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938952.5039597
+ },
+ "ValBriSKpr": {
+  "value": 29.851148585834135,
+  "fmt": "{:.6f}",
+  "text": "29.851149",
+  "desc": "brinkman_slip: computed Kpr",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938952.505552
+ },
+ "ValBriSKpt": {
+  "value": 156.30801343123898,
+  "fmt": "{:.6f}",
+  "text": "156.308013",
+  "desc": "brinkman_slip: computed Kpt",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938952.5044265
+ },
+ "ValDuAKc": {
+  "value": 3.5483441696851736,
+  "fmt": "{:.4f}",
+  "text": "3.5483",
+  "desc": "lam=2, alpha=0: Kc",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938952.51344
+ },
+ "ValDuAKnr": {
+  "value": 37.699111843079365,
+  "fmt": "{:.4f}",
+  "text": "37.6991",
+  "desc": "lam=2, alpha=0: Knr",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938952.5099742
+ },
+ "ValDuAKnt": {
+  "value": 28.1947874391611,
+  "fmt": "{:.4f}",
+  "text": "28.1948",
+  "desc": "lam=2, alpha=0: Knt",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938952.5089388
+ },
+ "ValDuAKpr": {
+  "value": 37.197010302186186,
+  "fmt": "{:.4f}",
+  "text": "37.1970",
+  "desc": "lam=2, alpha=0: Kpr",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938952.5122962
+ },
+ "ValDuAKpt": {
+  "value": 28.22615866292274,
+  "fmt": "{:.4f}",
+  "text": "28.2262",
+  "desc": "lam=2, alpha=0: Kpt",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938952.5111928
+ },
+ "ValDuBKc": {
+  "value": -1.774172149560671,
+  "fmt": "{:.4f}",
+  "text": "\\ensuremath{-1.7742}",
+  "desc": "lam=1/2, alpha=0: Kc",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938952.5141926
+ },
+ "ValDuBKnr": {
+  "value": 18.849555921539622,
+  "fmt": "{:.4f}",
+  "text": "18.8496",
+  "desc": "lam=1/2, alpha=0: Knr",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938952.5105844
+ },
+ "ValDuBKnt": {
+  "value": 14.09739362625885,
+  "fmt": "{:.4f}",
+  "text": "14.0974",
+  "desc": "lam=1/2, alpha=0: Knt",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938952.509432
+ },
+ "ValDuBKpr": {
+  "value": 18.59850513078611,
+  "fmt": "{:.4f}",
+  "text": "18.5985",
+  "desc": "lam=1/2, alpha=0: Kpr",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938952.5128634
+ },
+ "ValDuBKpt": {
+  "value": 14.113079328985247,
+  "fmt": "{:.4f}",
+  "text": "14.1131",
+  "desc": "lam=1/2, alpha=0: Kpt",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938952.5117447
+ },
+ "ValDual": {
+  "value": 6.619784054251454e-07,
+  "fmt": "{:.2f}",
+  "text": "0.00",
+  "desc": "duality defect (%) of the four diagonal coefficients, lam=2 vs 1/2",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938952.5077543
+ },
+ "ValDualC": {
+  "value": 3.6477905585030612e-06,
+  "fmt": "{:.2f}",
+  "text": "0.00",
+  "desc": "duality defect (%) of the coupling, lam=2 vs 1/2",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938952.5083542
+ },
+ "ValLimitErr": {
+  "value": 1.980970942838667e-12,
+  "fmt": "{:.0e}",
+  "text": "\\ensuremath{2\\times10^{-12}}",
+  "desc": "largest relative error against the exact limits",
+  "unit": "",
+  "source": "code/validation.py",
+  "recorded_at": 1796938952.506954
  }
 }

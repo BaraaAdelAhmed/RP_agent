@@ -88,9 +88,11 @@ def main():
     t0 = time.time()
     # A: alpha x lambda (beta_s = 0); B: alpha x beta_s (lambda = 1)
     lams = [0.5, 1.0, 2.0, 5.0]
-    bss = [-1.0, -0.5, 0.5, 1.0]
+    bss = [-1.0, -0.5, 0.0, 0.5, 1.0]
     jobsA = [(float(a), lam, 0.0, BETAS, {}) for lam in lams for a in ALPHAS]
-    jobsB = [(float(a), 1.0, bs, BETAS, {}) for bs in bss for a in ALPHAS]
+    # uniform resolution over alpha for this family: the stress jump with beta_s < 0 converges more slowly, and a
+    # switch of Nr at alpha = 3 would leave a visible step of up to ~0.5 %
+    jobsB = [(float(a), 1.0, bs, BETAS, {'Nr': 16, 'Ms': 48}) for bs in bss for a in ALPHAS]
     # C: beta sweep at fixed alpha (lambda = 1, beta_s = 0)
     betaC = list(np.geomspace(0.01, 1000.0, 201)) + [np.inf]
     alC = [0.1, 1.0, 3.0, 10.0]

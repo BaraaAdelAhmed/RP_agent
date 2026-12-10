@@ -23,14 +23,8 @@ def lam_curves(name, ib, norm):
 
 
 def bs_curves(name, ib, norm):
-    """beta_s family at lam = 1; beta_s = 0 is taken from the lambda sweep."""
-    j0 = LAMS.index(1.0)
-    vals = sorted(BSS + [0.0])
-    out = {}
-    for v in vals:
-        y = A[name][j0, :, ib] if v == 0.0 else B[name][BSS.index(v), :, ib]
-        out[fr"$\beta_s={v:g}$"] = y / norm
-    return out
+    """beta_s family at lam = 1 (computed with a uniform resolution over alpha)."""
+    return {fr"$\beta_s={v:g}$": B[name][i, :, ib] / norm for i, v in enumerate(BSS)}
 
 
 def two_panel(stem, x, panels, xlabel, ylabels, xscale="log", yscale=("log", "log"), legend_title=None,
@@ -75,8 +69,9 @@ two_panel("fig_p2_slip", bet, [cur_n, cur_p], r"$\beta$", [r"$f_n$", r"$f_p$"], 
 
 # P3: parallel translation vs alpha, beta_s family (lam = 1); plotted relative to beta_s = 0
 j0 = LAMS.index(1.0)
-rel_a = {k: v / (A["Kpt"][j0, :, ia] / SIX) for k, v in bs_curves("Kpt", ia, SIX).items()}
-rel_b = {k: v / (A["Kpt"][j0, :, i1] / SIX) for k, v in bs_curves("Kpt", i1, SIX).items()}
+i0 = BSS.index(0.0)
+rel_a = {k: v / (B["Kpt"][i0, :, ia] / SIX) for k, v in bs_curves("Kpt", ia, SIX).items()}
+rel_b = {k: v / (B["Kpt"][i0, :, i1] / SIX) for k, v in bs_curves("Kpt", i1, SIX).items()}
 two_panel("fig_p3_stress_jump", al, [rel_a, rel_b], xa,
           [r"$f_p/f_p|_{\beta_s=0}$  ($\beta=\infty$)", r"$f_p/f_p|_{\beta_s=0}$  ($\beta=1$)"],
           yscale=("linear", "linear"), hline=1.0)
@@ -90,9 +85,12 @@ cur_gn = {fr"$\alpha={a:g}$": C["Knr"][j, :-1] / EIGHT for j, a in enumerate(C["
 cur_gp = {fr"$\alpha={a:g}$": C["Kpr"][j, :-1] / EIGHT for j, a in enumerate(C["alpha"])}
 two_panel("fig_p5_normal_rotation", bet, [cur_gn, cur_gp], r"$\beta$", [r"$g_n$", r"$g_p$"], xname="beta")
 
-# P6: coupling vs alpha: (a) lambda family (beta_s = 0), (b) beta_s family (lam = 1); no slip
-two_panel("fig_p6_coupling", al, [lam_curves("Kc", ia, SIX), bs_curves("Kc", ia, SIX)], xa,
-          [r"$c$  ($\beta_s=0$)", r"$c$  ($\lambda=1$)"], yscale=("linear", "linear"), hline=0.0)
+# P6: rolling ratio Omega_y/U_x = -K^c/K_p^r of a torque-free sphere pushed along the interface (no slip):
+# (a) lambda family (beta_s = 0), (b) beta_s family (lambda = 1)
+roll_a = {fr"$\lambda={l:g}$": -A["Kc"][j, :, ia] / A["Kpr"][j, :, ia] for j, l in enumerate(LAMS)}
+roll_b = {fr"$\beta_s={v:g}$": -B["Kc"][i, :, ia] / B["Kpr"][i, :, ia] for i, v in enumerate(BSS)}
+two_panel("fig_p6_coupling", al, [roll_a, roll_b], xa,
+          [r"$\Omega_y/U_x$  ($\beta_s=0$)", r"$\Omega_y/U_x$  ($\lambda=1$)"], yscale=("linear", "linear"), hline=0.0)
 
 # P7: diffusivity anisotropy D_n/D_p vs alpha, beta family (lam = 1)
 def anis(j, ib, src=A):
