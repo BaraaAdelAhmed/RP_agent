@@ -66,3 +66,23 @@ C_s^b = 1.17, h1 = h2 = 2 (W = 4). U* = U / U0 > 0 means motion toward the bed (
 - Wall creep: on the channel axis -U_w/U_0 = 1.26 (toward the bed, the core counterflow); near a wall it reverses
   (W = 6, delta = 1: +1.05 at the centre, -0.29 at x_c = 1.8 from the centre). Arrest is therefore possible near
   the walls.
+
+## Verdicts after the production run (330 cases)
+
+### P2 (bed conductivity): prediction WRONG in sign; computation verified
+U* increases with k_b* (delta = 0.05: 0.376 at k_b* = 0.1, 0.817 at k_b* = 10). Two causes, both checked:
+1. Thermal image (creep-free part U_a*): the sphere's disturbance is the dipole A cos(theta)/r^2 with
+   A = (1/k* - 1 + C_t Kn)/(1 + 2 C_t Kn + 2/k*) = -0.571 (conducting particle). Its bed image changes the uniform
+   gradient at the sphere by A R_T/(4h^3): negative for a poorly conducting bed (R_T > 0). The prediction above had
+   the sign of the image field wrong. Bed-only check, U*(k_b*) - U*(1) against A R_T/(4h^3):
+   h = 4: -1.85e-3 vs -1.83e-3; h = 6: -5.43e-4 vs -5.41e-4; h = 11: -8.79e-5 vs -8.78e-5 (both signs of R_T).
+   In the channel the isothermal walls screen this image interaction (6 times smaller at delta = 3).
+2. Bed creep: the gas temperature on the bed surface is (1 + R_T) times the direct one, so the opposing bed creep
+   is strongest for an insulating bed: C_s^b U_b* = -0.199 (k_b* = 0.1) to -0.029 (k_b* = 10) at delta = 0.05.
+
+### P3 (channel width): partly as predicted; crossover near the bed explained
+At delta >= 0.5 narrower channels give lower U*, as predicted. Below delta ~ 0.3 the order reverses (delta = 0.05:
+0.665 at h = 1.5, 0.617 without walls). Decomposition at delta = 0.05: U_a* changes little (0.736 vs 0.726), while
+the opposing bed creep drops from -0.109 (no walls) to -0.071 (h = 1.5): the walls, held at T_inf, pin T' = 0 and
+cut off the tangential gradient along the bed surface beside the sphere. Near contact the bed resistance dominates
+the drag, so the creep screening outweighs the extra wall drag.

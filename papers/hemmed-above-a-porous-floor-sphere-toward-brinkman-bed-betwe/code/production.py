@@ -101,7 +101,7 @@ def all_cases():
         for d in (0.2, 0.5, 1.0, 3.0):
             for xc in np.linspace(0.0, xmax, 5):
                 C.append(case('P4', delta=d, h1=round(W / 2 + xc, 6), h2=round(W / 2 - xc, 6), bg=True))
-    for b in (-1.0, 0.0, 1.0):                                        # P5 stress-jump coefficient
+    for b in (-1.0, -0.5, 0.0, 1.0):                                  # P5 stress-jump coefficient
         C += [case('P5', beta=b, delta=d, h1=2.0, h2=2.0) for d in DELTAS]
     for d in (0.2, 1.0, 5.0):                                         # P6 particle conductivity
         C.append(case('P6', delta=d, h1=2.0, h2=2.0, kps=list(np.round(np.logspace(-1, 2, 13), 6))))

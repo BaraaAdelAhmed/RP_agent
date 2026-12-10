@@ -226,7 +226,7 @@ def fig_p4(R):
 
 def fig_p5(R):
     base = (0.5, pick(R, 'P1', alpha=10.0, h1=2.0))
-    fig, ax = simple_delta_fig(R, 'p5_stress_jump', 'P5', 'beta', (-1.0, 0.0, 0.5, 1.0),
+    fig, ax = simple_delta_fig(R, 'p5_stress_jump', 'P5', 'beta', (-1.0, -0.5, 0.0, 0.5, 1.0),
                                lambda v: rf"$\beta={v:g}$", base=base)
     finish(fig, 'p5_stress_jump')
 
