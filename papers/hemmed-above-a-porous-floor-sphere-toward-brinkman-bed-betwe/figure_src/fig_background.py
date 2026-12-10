@@ -45,7 +45,7 @@ def main():
     b = ax[1]
     curves = []
     xx = np.linspace(-W / 2, W / 2, 201)
-    for i, z in enumerate((0.25, 0.5, 1.0, 2.0, 4.0)):
+    for i, z in enumerate((0.1, 0.25, 0.5, 1.0)):
         uu, _ = B.velocity(np.array([xx, z + 0 * xx]), grad=False)
         b.plot(xx, uu[1], color=COLS[i], ls=STYLES[i], label=rf'$z/a={z:g}$')
         curves.append((rf'z={z:g}', xx, uu[1]))

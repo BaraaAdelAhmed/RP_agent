@@ -1,5 +1,7 @@
 code/production.py
 code/validation.py
+code/accuracy.py
+code/record_results.py
 figure_src/fig_schematic.py
 figure_src/figures.py
 figure_src/fig_background.py

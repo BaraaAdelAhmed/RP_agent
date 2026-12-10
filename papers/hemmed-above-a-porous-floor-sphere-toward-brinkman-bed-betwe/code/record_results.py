@@ -149,3 +149,49 @@ for d, n in ((0.2, 'Close'), (1.0, 'One')):
     b_ = [parts(r_)[2] for p_, r_ in R if p_['fig'] == 'CONV' and abs(p_['delta'] - d) < 1e-9 and p_.get('lay') == 'b']
     rec(f"ConvLay{n}", abs(b_[0] - a_[0]), fmt="{:.1e}", desc=f"change of U* with the fine wall layout, delta={d}")
 print("recorded")
+
+
+# --- quantities read off the figures, computed here so that the text quotes recorded values
+# P4: largest relative change of U* (no wall creep) across the channel, over W and delta
+dev = 0.0
+for W in (4.0, 6.0):
+    for d in (0.2, 0.5, 1.0, 3.0):
+        prs = [(p_, r_) for p_, r_ in R if p_['fig'] == 'P4' and abs(p_['delta'] - d) < 1e-9
+               and abs(p_['h1'] + p_['h2'] - W) < 1e-9]
+        cen = [parts(r_)[2] for p_, r_ in prs if abs(p_['h1'] - W / 2) < 1e-9][0]
+        dev = max(dev, max(abs(parts(r_)[2] / cen - 1) for _, r_ in prs))
+rec("PfourMaxDev", 100 * dev, fmt="{:.1f}", desc="largest change of U* across the channel, per cent")
+
+
+def crossing(xs, ys):
+    """First zero of ys (linear interpolation), or nan."""
+    for i in range(len(xs) - 1):
+        if ys[i] == 0 or ys[i] * ys[i + 1] < 0:
+            return xs[i] - ys[i] * (xs[i + 1] - xs[i]) / (ys[i + 1] - ys[i])
+    return float('nan')
+
+
+# P3: gap at which the wall factor U*/U*_bed crosses unity, h1 = h2 = 1.5 (interpolated in log delta)
+bed = {p_['delta']: parts(r_)[2] for p_, r_ in R if p_['fig'] == 'P1' and p_['alpha'] == 10.0 and p_['h1'] is None}
+nar = {p_['delta']: parts(r_)[2] for p_, r_ in R if p_['fig'] == 'P3' and p_['h1'] == 1.5}
+ds = sorted(set(bed) & set(nar))
+lx = crossing(np.log(ds), [nar[d] / bed[d] - 1 for d in ds])
+rec("PthreeCross", float(np.exp(lx)), fmt="{:.2f}", desc="delta where U*/U*_bed = 1, h1 = h2 = 1.5")
+
+# wall-creep reversal in W = 6: distance of the sphere centre from the nearer wall where U_w* = 0
+for d, n in ((1.0, 'One'), (3.0, 'Three')):
+    prs = sorted([(p_['h1'] - 3.0, -r_['Uw'] / r_['U0']) for p_, r_ in R if p_['fig'] == 'P4'
+                  and abs(p_['delta'] - d) < 1e-9 and abs(p_['h1'] + p_['h2'] - 6.0) < 1e-9])
+    xc0 = crossing([q[0] for q in prs], [q[1] for q in prs])
+    rec(f"ReverseWall{n}", 3.0 - xc0, fmt="{:.2f}", desc=f"centre-to-wall distance of the U_w* reversal, W=6, delta={d}")
+
+# P6: particle conductivity of the maximum of U* at delta = 0.2
+rows = get('P6', delta=0.2)['rows']
+best = max(rows, key=lambda q: -(q['Ua'] + CB * q['Ub']) / q['U0'])
+rec("PsixKmax", best['kp'], fmt="{:.1f}", desc="k* at the maximum of U*, delta = 0.2 (on the computed grid)")
+
+# background flow: vertical velocity on the axis at z = 0.25 a (W = 4, per unit C_s^w)
+B, _ = PR.background(dict(PR.BASE, h1=2.0, h2=2.0))
+u, _ = B.velocity(np.array([[0.0], [0.25]]), grad=False)
+rec("BgCore", float(u[1, 0]), fmt="{:.3f}", desc="v_z^w / C_s^w on the axis at z = 0.25a, W = 4")
+print("recorded (figure quantities)")
