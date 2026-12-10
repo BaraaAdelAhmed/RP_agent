@@ -1,0 +1,68 @@
+\section{Fourier reflection at the stress-jump Brinkman bed}
+\label{app:fourier}
+
+\paragraph{Incident spectra.} Every spectral field is written as a poloidal part, a toroidal part, a vertical part and a pressure,
+\begin{equation}
+\hat{\bm{v}}=\hat l\,\hat{\bm{k}}+\hat t\,\bm{e}_z\times\hat{\bm{k}}+\hat w\,\bm{e}_z,\qquad \hat p,
+\label{eq:app-split}
+\end{equation}
+with $\hat{\bm{k}}=\bm{k}/\kappa$. Below the source, $z<h$, the generators \cref{eq:generators} have spectra of the form $(a+b\,(z-h))\,\hat H_{mj}$, with $\hat H_{mj}$ given by \cref{eq:Hhat} and the coefficients
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+ & $\hat l$ & $\hat t$ & $\hat w$ & $\hat p$\\
+\midrule
+$\bm{G}^\phi_{mj}$ & $\ii\kappa$ & $0$ & $\kappa$ & $0$\\
+$\bm{G}^z_{mj}$ & $-\ii j-\ii\kappa(z-h)$ & $0$ & $1-j-\kappa(z-h)$ & $-2\kappa$\\
+$\bm{G}^d_{mj}$ & $-\ii(j+1)/\kappa-\ii(z-h)$ & $2/\kappa$ & $-j/\kappa-(z-h)$ & $-2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These follow from \cref{eq:Hhat}, from $\bm{\mathcal{S}}(\bm{x};\bm{e}_z)=\bm{e}_z/|\bm{x}|-z\nabla|\bm{x}|^{-1}$ and $\bm{\mathcal{S}}(\bm{x};\bm{e}_x+\ii\bm{e}_y)=(\bm{e}_x+\ii\bm{e}_y)/|\bm{x}|-(x+\ii y)\nabla|\bm{x}|^{-1}$, and from the fact that $D$ commutes with $x+\ii y$; the pressures are $-2H_{m,j+1}$ and $-2H_{mj}$. The incident values at $z=0$ are written $\hat l_0,\hat t_0,\hat w_0,\hat p_0$, and their $z$ derivatives $\hat l_0',\hat t_0',\hat w_0'$.
+
+\paragraph{Reflected and transmitted fields.} In the notation of \cref{eq:refl,eq:trans}, with amplitudes $\Psi,F,W$ for $\hat\psi,\hat\varphi,\hat\omega$ in the gas and $P,G,Q$ for $\hat\Pi,\hat g,\hat q$ in the bed,
+\begin{align}
+\text{gas:}&\quad \hat l=\ii\kappa(z\Psi+F)\,\mathrm{e}^{-\kappa z},\quad \hat t=-\ii\kappa W\mathrm{e}^{-\kappa z},\quad \hat w=-(\Psi+\kappa F+\kappa z\Psi)\,\mathrm{e}^{-\kappa z},\quad \hat p=-2\kappa\Psi\mathrm{e}^{-\kappa z},\\
+\text{bed:}&\quad \hat l=\ii\kappa P\mathrm{e}^{\kappa z}+\ii\kappa\lambda G\mathrm{e}^{\lambda z},\quad \hat t=-\ii\kappa Q\mathrm{e}^{\lambda z},\quad \hat w=\kappa P\mathrm{e}^{\kappa z}+\kappa^2G\mathrm{e}^{\lambda z},\quad \hat p=-\alpha^2P\mathrm{e}^{\kappa z}.
+\end{align}
+The poloidal conditions of \cref{eq:bed}, namely continuity of $\hat l$ and $\hat w$, continuity of normal stress and the stress jump in the poloidal direction, give with $S=\beta\alpha$
+\begin{equation}
+\begin{pmatrix}
+0 & \ii\kappa & -\ii\kappa & -\ii\kappa\lambda\\
+-1 & -\kappa & -\kappa & -\kappa^2\\
+2\kappa & 2\kappa^2 & -(\alpha^2+2\gamma\kappa^2) & -2\gamma\lambda\kappa^2\\
+0 & -2\ii\kappa^2 & -2\ii\gamma\kappa^2-\ii S\kappa & -\ii\gamma\kappa(\lambda^2+\kappa^2)-\ii S\kappa\lambda
+\end{pmatrix}
+\begin{pmatrix}\Psi\\F\\P\\G\end{pmatrix}
+=-\begin{pmatrix}\hat l_0\\ \hat w_0\\ 2\hat w_0'-\hat p_0\\ \hat l_0'+\ii\kappa\hat w_0+\ii\kappa SC_s^b\hat T_0\end{pmatrix},
+\label{eq:app-poloidal}
+\end{equation}
+where $\hat T_0$ is the spectrum of the gas temperature on the bed surface, so that $\ii\kappa C_s^b\hat T_0$ is the poloidal amplitude of the creep velocity. The toroidal conditions, continuity of $\hat t$ and the stress jump in the toroidal direction, give in closed form
+\begin{equation}
+Q=-\frac{\kappa\hat t_0+\hat t_0'}{\ii\kappa(\kappa+\gamma\lambda+S)},\qquad W=Q+\frac{\hat t_0}{\ii\kappa}.
+\label{eq:app-toroidal}
+\end{equation}
+The $4\times4$ system is solved numerically at each quadrature node; it is regular for every $\kappa>0$. As $\alpha\to\infty$ the bed amplitudes vanish and the reflection tends to that of a rigid no-slip plane, $F=-\hat l_0/(\ii\kappa)$, $\Psi=\hat w_0-\kappa F$, $W=\hat t_0/(\ii\kappa)$, which is the check used in \cref{sec:validation}.
+
+\paragraph{Two-dimensional reflection.} The background flow uses the same poloidal system with the one-dimensional transform in $x$, $\kappa\in\mathbb{R}$ and $\hat t\equiv0$. A two-dimensional Stokeslet at height $s$ has a spectrum that behaves like $|\kappa|^{-1}$ as $\kappa\to0$, and so has its reflection; the reflection integral therefore diverges at $\kappa=0$. Since the difference between the bed reflection and the mirror Stokeslet at $z=-s$ is regular at $\kappa=0$ (both carry the same total force and the bed conditions involve only derivatives of the velocity and the velocity itself), the reflected field is written as the mirror Stokeslet in closed form plus the transform of the difference, which converges absolutely. The difference integrals are evaluated on two Gauss--Legendre grids, a fine one resolving $\kappa\lesssim1/s$ and a coarse one for the exponentially decaying tail.
+
+\section{Derivation of the reciprocal identity}
+\label{app:reciprocal}
+
+Let $(\bm{v},p)$ be the force-free thermophoretic solution of the bed-only problem and $(\hat{\bm{v}},\hat p)$ the flow of the same sphere translating with velocity $\bm{e}_z$ in the absence of every creep, with the same frictional slip $C_m$ and the same bed. Both satisfy the Stokes equations in the gas $V_g$ and the Brinkman equations in the bed $V_b$, where the stress is $\bm{\sigma}_b=-p_b\bm{I}+\gamma\bm{\tau}_b$ and $\nabla\cdot\bm{\sigma}_b=\alpha^2\bm{v}_b$. Hence
+\begin{equation}
+\nabla\cdot(\bm{v}\cdot\hat{\bm{\sigma}}-\hat{\bm{v}}\cdot\bm{\sigma})=0\quad\text{in}\ V_g,\qquad
+\nabla\cdot(\bm{v}_b\cdot\hat{\bm{\sigma}}_b-\hat{\bm{v}}_b\cdot\bm{\sigma}_b)=\alpha^2(\bm{v}_b\cdot\hat{\bm{v}}_b-\hat{\bm{v}}_b\cdot\bm{v}_b)=0\quad\text{in}\ V_b,
+\end{equation}
+since $\nabla\bm{v}:\hat{\bm{\sigma}}=\nabla\hat{\bm{v}}:\bm{\sigma}$ for incompressible flows with the same viscosity. Integrating both identities and adding them, the contributions at infinity vanish, and on the bed surface the velocity is continuous and so is the normal stress; only the tangential stresses remain, and by \cref{eq:bed3}
+\begin{equation}
+\int_{z=0}\Big[\bm{v}_h\cdot(\hat{\bm{\sigma}}_b-\hat{\bm{\sigma}})\cdot\bm{e}_z-\hat{\bm{v}}_h\cdot(\bm{\sigma}_b-\bm{\sigma})\cdot\bm{e}_z\Big]\dd A
+=\int_{z=0}\Big[-\beta\alpha\,\bm{v}_h\cdot\hat{\bm{v}}_h+\beta\alpha\,\hat{\bm{v}}_h\cdot(\bm{v}_h-C_s^b\nabla_hT')\Big]\dd A
+=-\beta\alpha\,C_s^b\int_{z=0}\hat{\bm{v}}_h\cdot\nabla_hT'\,\dd A,
+\end{equation}
+where $\nabla_hT=\nabla_hT'$ because $T_\infty=z$. On the sphere, with $\bm{n}$ pointing into the gas, write $\bm{t}=(\bm{I}-\bm{n}\bm{n})\cdot\bm{\tau}\cdot\bm{n}$ for the tangential traction. By \cref{eq:vsphere} with $\bm{\Omega}=\bm{0}$ (the bed-only problem is axisymmetric), $\bm{v}=U\bm{e}_z+C_m\Kn\,\bm{t}+C_s\nabla_sT$ and $\hat{\bm{v}}=\bm{e}_z+C_m\Kn\,\hat{\bm{t}}$, so that
+\begin{equation}
+\int_{S_p}(\bm{v}\cdot\hat{\bm{\sigma}}-\hat{\bm{v}}\cdot\bm{\sigma})\cdot\bm{n}\,\dd S
+=U\hat F_z-F_z+C_m\Kn\int_{S_p}(\bm{t}\cdot\hat{\bm{t}}-\hat{\bm{t}}\cdot\bm{t})\,\dd S+C_s\int_{S_p}\nabla_sT\cdot\hat{\bm{\sigma}}\cdot\bm{n}\,\dd S,
+\end{equation}
+in which the slip terms cancel. The outward normal of $V_g$ on $S_p$ is $-\bm{n}$; equating the sum of the boundary integrals to zero and setting $F_z=0$ gives \cref{eq:reciprocal}.
