@@ -188,13 +188,13 @@ def fig_p3(R):
     for w in (1.5, 2.0, 3.0, 5.0):
         prs = pick(R, 'P3', h1=w) if w != 2.0 else pick(R, 'P1', alpha=10.0, h1=2.0)
         xs, ys = curve(prs)
-        if w != 5.0:
+        if w in (1.5, 2.0):                 # h = 3 and 5 are shown in (b), where they are distinguishable
             fam_a.append((rf"$h_1=h_2={w:g}$", xs, ys))
         yb_i = np.interp(np.log(xs), np.log(xb), yb)
         fam_b.append((rf"$h_1=h_2={w:g}$", xs, ys / yb_i))
     fam_a.append((r"no walls", xb, yb))
-    plot_family(axs[0], fam_a, stem='p3_channel_width', panel='a', idx=[0, 1, 2, 4])
-    for i, w in enumerate((1.5, 2.0, 3.0)):
+    plot_family(axs[0], fam_a, stem='p3_channel_width', panel='a', idx=[0, 1, 4])
+    for i, w in enumerate((1.5, 2.0)):
         sv = slit_value(R, w)
         if sv is not None:
             axs[0].plot([10.0], [sv], '<', color=COLS[i], ms=4, clip_on=False)

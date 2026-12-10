@@ -57,7 +57,7 @@ def main():
     b.set_xlabel(r'$x/a$ (from the channel centre)')
     b.set_ylabel(r'$v^w_z/C_s^w$')
     b.set_xlim(-W / 2, W / 2)
-    b.legend(frameon=False, loc='upper center', bbox_to_anchor=(0.56, 1.0), ncol=2)
+    b.legend(frameon=False, loc='upper center', bbox_to_anchor=(0.5, -0.2), ncol=3)
     b.text(0.02, 0.98, '(b)', transform=b.transAxes, va='top', fontweight='bold')
     save_csv('background_flow', 'b', 'x', curves, xscale='linear')
     finish(fig, 'background_flow')
