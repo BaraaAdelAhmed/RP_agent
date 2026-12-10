@@ -99,7 +99,10 @@ def all_cases():
     for W in (4.0, 6.0):                                              # P4 / P8 off-centre position
         xmax = W / 2 - 1.2                                            # smallest sphere-wall gap 0.2 a
         for d in (0.2, 0.5, 1.0, 3.0):
-            for xc in np.linspace(0.0, xmax, 5):
+            xcs = list(np.linspace(0.0, xmax, 5))
+            if W == 6.0:                                              # resolve the wall-creep reversal near the wall
+                xcs += [1.5, 1.6, 1.7]
+            for xc in xcs:
                 C.append(case('P4', delta=d, h1=round(W / 2 + xc, 6), h2=round(W / 2 - xc, 6), bg=True))
     for b in (-1.0, -0.5, 0.0, 1.0):                                  # P5 stress-jump coefficient
         C += [case('P5', beta=b, delta=d, h1=2.0, h2=2.0) for d in DELTAS]

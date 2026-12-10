@@ -35,10 +35,10 @@ TWO = 7.0
 
 
 def results():
-    R = []
-    for r in PR.load_results():
-        R.append((r['params'], r['result']))
-    return R
+    """(params, result) for every case of every figure. Identical cases of different figures share one cache entry
+    (the cache key ignores the figure label), so results are matched to all_cases() by key."""
+    cache = {PR.ckey(r['params']): r['result'] for r in PR.load_results()}
+    return [(c, cache[PR.ckey(c)]) for c in PR.all_cases() if PR.ckey(c) in cache]
 
 
 def pick(R, fig=None, **kw):
@@ -287,27 +287,42 @@ def fig_p8(R):
 
 
 def fig_arrest(R):
-    """Wall-creep coefficient that arrests the particle, C_s^w* = -(U_a + C_s^b U_b) / U_w, across the channel."""
-    fig, ax = plt.subplots(figsize=(ONE, 2.5))
-    fam = []
-    for i, d in enumerate((0.2, 0.5, 1.0, 3.0)):
-        for W in (4.0,):
+    """Wall-creep share per unit C_s^w across the channel (a), and the wall-creep coefficient that arrests the
+    particle, C_s^w* = U_th* / (-U_w*) with U_th* = U_a* + C_s^b U_b*, where it is positive (b)."""
+    fig, axs = plt.subplots(1, 2, figsize=(TWO, 2.6))
+    fam_a, fam_b = [], []
+    for W in (4.0, 6.0):
+        for d in (0.2, 1.0, 3.0):
             prs = [(p, r) for p, r in pick(R, 'P4', delta=d) if abs(p['h1'] + p['h2'] - W) < 1e-9]
             if not prs:
                 continue
             xc = np.array([p['h1'] - W / 2 for p, _ in prs])
-            cs = np.array([-(r['Ua'] + CB_DEF * r['Ub']) / r['Uw'] for _, r in prs])
+            uw = np.array([-r['Uw'] / r['U0'] for _, r in prs])
+            uth = np.array([ustar(r) for _, r in prs])
             o = np.argsort(xc)
-            xc, cs = xc[o], cs[o]
+            xc, uw, uth = xc[o], uw[o], uth[o]
             X = np.concatenate([-xc[::-1][:-1], xc]) / (W / 2)
-            Y = np.concatenate([cs[::-1][:-1], cs])
-            fam.append((rf"$\delta={d:g}$", X, Y))
-    plot_family(ax, fam, log=False, stem='arrest_map', panel='a', xname='xc_over_halfwidth', xscale='linear')
-    ax.set_xlabel(r'$x_c/(W/2)$')
-    ax.set_ylabel(r'$C_s^{w*}$ (arrest)')
-    ax.set_yscale('symlog', linthresh=1.0)
-    ax.axhline(0, color='0.5', lw=0.5)
-    ax.legend(loc='center left', bbox_to_anchor=(1.02, 0.5), frameon=False)
+            fam_a.append((rf"$W={W:g},\ \delta={d:g}$", X, np.concatenate([uw[::-1][:-1], uw])))
+            neg = uw < 0
+            if neg.sum() >= 2:
+                fam_b.append((rf"$W={W:g},\ \delta={d:g}$", xc[neg] / (W / 2), uth[neg] / (-uw[neg])))
+    plot_family(axs[0], fam_a, log=False, stem='arrest_map', panel='a', xname='xc_over_halfwidth', xscale='linear')
+    axs[0].axhline(0, color='0.5', lw=0.5)
+    axs[0].set_xlabel(r'$x_c/(W/2)$')
+    axs[0].set_ylabel(r'$U_w^*$ (per unit $C_s^w$)')
+    axs[0].text(0.03, 0.95, '(a)', transform=axs[0].transAxes, va='top')
+    if fam_b:
+        plot_family(axs[1], fam_b, log=False, stem='arrest_map', panel='b', xname='xc_over_halfwidth',
+                    xscale='linear')
+    axs[1].axhline(1.17, color='0.5', lw=0.6, ls=':')
+    axs[1].text(0.98, 1.17, r'$C_s=1.17$', transform=axs[1].get_yaxis_transform(), ha='right', va='bottom',
+                fontsize=7, color='0.4')
+    axs[1].set_xlabel(r'$x_c/(W/2)$')
+    axs[1].set_ylabel(r'$C_s^{w*}$ (arrest)')
+    axs[1].text(0.03, 0.95, '(b)', transform=axs[1].transAxes, va='top')
+    for ax in axs:
+        ax.legend(loc='upper center', bbox_to_anchor=(0.5, -0.22), frameon=False, ncol=2)
+    fig.subplots_adjust(wspace=0.3)
     finish(fig, 'arrest_map')
 
 
