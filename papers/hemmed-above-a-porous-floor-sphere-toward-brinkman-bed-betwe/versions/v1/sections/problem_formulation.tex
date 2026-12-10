@@ -1,0 +1,104 @@
+\section{Thermophoresis of a Confined Aerosol Sphere above a Brinkman Bed: Problem Formulation}
+\label{sec:formulation}
+
+A thermophoretic collector works by keeping the particle-laden gas warmer than the surface that captures the particles, so that every particle drifts down the temperature gradient toward that surface. When the collecting surface is a fibrous or packed porous bed and the gas flows in a narrow channel, the drifting particle feels three bodies at once: the permeable, heat-conducting bed it is moving toward, and two side walls that confine it laterally and carry their own thermal slip. The question this section makes precise is how fast a single particle approaches the bed under these combined influences, which demands a model in which the temperature and the flow are coupled through the slip conditions on the particle, on the bed surface and on the walls, and in which no symmetry reduces the three-dimensional problem.
+
+\subsection{Geometry, assumptions and governing equations}
+\label{sec:geometry}
+
+An aerosol sphere of radius $a$ and thermal conductivity $k_p$ is suspended in a gas of viscosity $\mu$, kinematic viscosity $\nu=\mu/\rho$ (with $\rho$ the gas density) and thermal conductivity $k$, as sketched in \cref{fig:schematic}. Cartesian coordinates $(x,y,z)$ have their origin $O$ on the plane surface of a porous bed, directly below the centre of the sphere, with $z$ pointing into the gas. The sphere centre is at $(0,0,z_0)$ and the gap between the sphere and the bed is $z_0-a$. The bed occupies $z<0$ and is a homogeneous porous medium of permeability $K$, porosity $\epsilon$, effective viscosity $\mu_e$ and effective thermal conductivity $k_b$. Two rigid side walls with plane faces $x=-d_1$ and $x=d_2$ bound the gas laterally; each wall is a solid block that fills $x<-d_1$ or $x>d_2$ above the bed and rests on it, so that the bed continues beneath the walls and its surface is sealed there. The distances $d_1$ and $d_2$ from the axis of the sphere to the two walls are in general unequal, and the channel width is $d_1+d_2$. The channel and the bed extend to infinity in the $y$ direction and the channel is open to infinity in the $+z$ direction. Far from the particle the temperature varies linearly with height, with the gas hotter above the bed: the undisturbed gradient in the gas is $E\,\bm{e}_z$, where $E>0$ is its magnitude and $\bm{e}_z$ the unit vector along $z$. The particle therefore drifts toward the bed (the cold side) with an unknown velocity $\bm{U}$ and rotates with an unknown angular velocity $\bm{\Omega}$.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.4\linewidth]{figures/schematic}
+\caption{An aerosol sphere of radius $a$ and conductivity $k_p$ between two rigid side walls at distances $d_1$ and $d_2$ from its axis, at height $z_0$ above a Brinkman bed of permeability $K$, effective viscosity $\mu_e$ and conductivity $k_b$ on which the walls rest. The gas (viscosity $\mu$, conductivity $k$) carries the temperature gradient $\nabla T_\infty$ normal to the bed, hot above and cold below, and the sphere drifts toward the bed with velocity $U$.}
+\label{fig:schematic}
+\end{figure}
+
+The model rests on the following assumptions, each stated with its range of validity. The gas is in the slip-flow regime: the Knudsen number $\Kn=\ell_g/a$, with $\ell_g$ the mean free path of the gas molecules, is small (below about $0.1$), so that the gas obeys the continuum equations with velocity slip and temperature jump at solid surfaces, and the Knudsen layers are thin compared with $a$ and with the gaps considered here (the smallest gap used is $0.05a$, larger than $\ell_g$ for $\Kn\le0.05$). The Reynolds number $Ua/\nu$ and the P\'eclet number $Ua/\kappa_g$, with $\kappa_g$ the thermal diffusivity of the gas, are both far below unity for micrometre particles drifting at thermophoretic speeds of order $\nu E/T_0$, where $T_0$ is the mean absolute temperature; the flow is therefore creeping and the temperature quasi-steady and governed by conduction alone. The temperature differences across the particle are small compared with $T_0$, so that $\mu$, $k$, $k_p$ and $k_b$ are constants. The bed is modelled by the Brinkman equation \citep{brinkman1949calculation}, which is appropriate for high-porosity fibrous media ($\epsilon\gtrsim0.8$) where the viscous term matters close to the bed surface, and its surface is the plane $z=0$ with the stress-jump condition of \citet{ochoatapia1995momentum}. The walls are good conductors held at the undisturbed temperature of the gas, as assumed by \citet{keh2003thermophoresis} for conducting walls, so that they do not distort the far-field gradient.
+
+The lengths are scaled by $a$, the velocities by $\nu E/T_0$, the pressures and stresses by $\mu\nu E/(aT_0)$ and the temperatures by $Ea$; the same symbols are kept for the dimensionless quantities from here on. The sphere then has unit radius and its centre is at height $h=z_0/a$; its distance from the bed is measured by the dimensionless gap $\delta=h-1$, and the walls are at $x=-h_1$ and $x=h_2$ with $h_1=d_1/a$ and $h_2=d_2/a$. The channel width is $W=h_1+h_2$ and the offset of the sphere from the mid-plane of the channel is $x_c=(h_1-h_2)/2$, positive when the sphere is nearer the wall at $x=h_2$. In the gas $\Omega_1$ (outside the sphere, $z>0$, $-h_1<x<h_2$), inside the particle $\Omega_p$ and in the bed $\Omega_2$ ($z<0$), the temperatures $T$, $T_p$ and $T_b$ satisfy Laplace's equation,
+\begin{equation}
+\nabla^2T=0\ \text{in}\ \Omega_1,\qquad \nabla^2T_p=0\ \text{in}\ \Omega_p,\qquad \nabla^2T_b=0\ \text{in}\ \Omega_2,
+\label{eq:laplace}
+\end{equation}
+where $\nabla$ is the gradient operator and $\nabla^2$ the Laplacian. The gas velocity $\bm{v}$ and pressure $p$ obey the Stokes equations, and the seepage (Darcy) velocity $\bm{v}_b$ and pressure $p_b$ in the bed obey the Brinkman equations,
+\begin{align}
+\nabla^2\bm{v}&=\nabla p,\qquad \nabla\cdot\bm{v}=0\quad\text{in}\ \Omega_1, \label{eq:stokes}\\
+\gamma\nabla^2\bm{v}_b-\alpha^2\bm{v}_b&=\nabla p_b,\qquad \nabla\cdot\bm{v}_b=0\quad\text{in}\ \Omega_2, \label{eq:brinkman}
+\end{align}
+with the viscosity ratio $\gamma=\mu_e/\mu$ and the dimensionless inverse screening length of the bed $\alpha=a/\sqrt{K}$. Disturbances in the bed are screened over the length $\sqrt{\gamma}/\alpha$ by the Darcy drag $\alpha^2\bm{v}_b$; $\alpha\to\infty$ is an impermeable bed and $\alpha\to0$ a bed that offers no resistance.
+
+\subsection{Thermal and hydrodynamic boundary conditions}
+\label{sec:bcs}
+
+The temperature far from the particle is the undisturbed linear field. In the gas it is $T_\infty=z$, and continuity of temperature and of normal heat flux at the bed surface give $T_{b,\infty}=z/k_b^*$ in the bed, with the conductivity ratio $k_b^*=k_b/k$. The disturbance $T'=T-T_\infty$ vanishes far away and on the faces of the walls, which are held at the undisturbed temperature:
+\begin{equation}
+T'\to0\ \text{as}\ |\bm{x}|\to\infty,\qquad T'=0\ \text{at}\ x=-h_1\ \text{and}\ x=h_2,
+\label{eq:Tfar}
+\end{equation}
+where $\bm{x}=(x,y,z)$ is the position vector. On the bed surface the temperature and the normal heat flux are continuous,
+\begin{equation}
+T=T_b,\qquad \frac{\partial T}{\partial z}=k_b^*\frac{\partial T_b}{\partial z}\qquad\text{at}\ z=0,\ -h_1<x<h_2.
+\label{eq:Tbed}
+\end{equation}
+Beneath the walls the bed is in contact with the wall solids, which are at the undisturbed temperature, so that $T_b'=T_b-T_{b,\infty}$ vanishes on the sealed strips $z=0$, $x<-h_1$ and $x>h_2$. On the surface $S_p$ of the particle, $r=|\bm{x}-h\bm{e}_z|=1$ with outward unit normal $\bm{n}$, the gas temperature jumps over the Knudsen layer and the normal heat flux is continuous \citep{brock1962thermophoresis},
+\begin{equation}
+T-T_p=C_t\Kn\,\frac{\partial T}{\partial r},\qquad \frac{\partial T}{\partial r}=k^*\frac{\partial T_p}{\partial r}\qquad\text{on}\ S_p,
+\label{eq:Tsphere}
+\end{equation}
+where $\partial/\partial r=\bm{n}\cdot\nabla$, $C_t$ is the temperature-jump coefficient and $k^*=k_p/k$ the conductivity ratio.
+
+The tangential temperature gradient drives thermal creep of the gas along every solid surface, from cold to hot, with the velocity $C\,\nabla_sT$ in the present units \citep{maxwell1879stresses}, where $\nabla_s=(\bm{I}-\bm{n}\bm{n})\cdot\nabla$ is the surface gradient, $\bm{I}$ the identity tensor and $C$ the creep coefficient of the surface. On the particle, which also slips with the frictional (velocity) slip coefficient $C_m$, the gas velocity satisfies
+\begin{equation}
+\bm{v}\cdot\bm{n}=(\bm{U}+\bm{\Omega}\times\bm{x}_p)\cdot\bm{n},\qquad (\bm{I}-\bm{n}\bm{n})\cdot\big(\bm{v}-C_m\Kn\,\bm{\tau}\cdot\bm{n}\big)=(\bm{I}-\bm{n}\bm{n})\cdot\big(\bm{U}+\bm{\Omega}\times\bm{x}_p\big)+C_s\nabla_sT\quad\text{on}\ S_p,
+\label{eq:vsphere}
+\end{equation}
+where $\bm{x}_p=\bm{x}-h\bm{e}_z$ is the position relative to the centre, $\bm{\tau}=\nabla\bm{v}+(\nabla\bm{v})^{\mathsf{T}}$ the viscous stress (with $\mathsf{T}$ the transpose) and $C_s$ the creep coefficient of the particle. The thermal-stress slip, which is of second order in $\Kn$ for the near-linear temperature fields considered here, is not included. Accommodation coefficients near unity give $C_s\approx1.17$, $C_t\approx2.18$ and $C_m\approx1.14$ \citep{talbot1980thermophoresis}.
+
+On the bed surface the velocity is continuous, the normal stress is continuous and the tangential stress jumps in proportion to the slip of the gas relative to the thermal creep along the bed fibres, following \citet{ochoatapia1995momentum} and the form used by \citet{faltas2021axisymmetric}:
+\begin{subequations}
+\label{eq:bed}
+\begin{align}
+\bm{v}&=\bm{v}_b, \label{eq:bed1}\\
+-p+2\frac{\partial v_z}{\partial z}&=-p_b+2\gamma\frac{\partial v_{b,z}}{\partial z}, \label{eq:bed2}\\
+\tau_{zt}-\gamma\tau_{b,zt}&=\beta\alpha\,\big(v_t-C_s^b\,\partial_tT\big),\qquad t=x,y, \label{eq:bed3}
+\end{align}
+\end{subequations}
+at $z=0$ in the channel, $-h_1<x<h_2$, where $\tau_{zt}=\partial_zv_t+\partial_tv_z$ and $\tau_{b,zt}$ are the shear stresses on the gas and bed sides, $\beta$ is the dimensionless stress-jump coefficient of \citet{ochoatapia1995momentum} and $C_s^b$ the creep coefficient of the bed surface. Thermal creep enters \cref{eq:bed3} as a prescribed tangential velocity of the solid phase at the interface: the stress jump resists the slip of the gas relative to the fibres, and the fibres themselves induce the creep, so the jump acts on $v_t-C_s^b\partial_tT$. On the sealed strips beneath the walls the bed meets the wall solid, and $\bm{v}_b=\bm{0}$ at $z=0$, $x<-h_1$ and $x>h_2$.
+
+The wall faces are impermeable, with thermal creep along them. The temperature on the faces is the undisturbed field $T_\infty=z$, so the creep velocity is uniform and vertical:
+\begin{equation}
+\bm{v}=C_s^w\,\chi(z)\,\bm{e}_z\qquad\text{at}\ x=-h_1\ \text{and}\ x=h_2,\ z>0,
+\label{eq:wall}
+\end{equation}
+with $C_s^w$ the creep coefficient of the walls. The factor $\chi(z)=1-\mathrm{e}^{-z/\ell}$ lets the creep vanish at the foot of each wall, where the slipping face meets the base sealed on the bed; without it the wall velocity would jump from $C_s^w$ to zero at the corner, as at the corners of a lid-driven cavity. The length $\ell=0.1$ is of the order of the Knudsen layer, within which the continuum creep law does not hold, and \cref{sec:background} shows that the results are insensitive to it. The wall creep drives a flow $\bm{v}^w$ in the whole channel, which exists without the particle and does not depend on $y$, because the walls, the bed and the creep velocity \cref{eq:wall} are all independent of $y$. Far above the bed it becomes fully developed, and the channel carries no net volume flux of gas,
+\begin{equation}
+\int_{-h_1}^{h_2}v^w_z\,\dd x=0\qquad\text{for every}\ z>0,
+\label{eq:flux}
+\end{equation}
+which models a channel closed at its upper end, or a sampler run without a net through-flow; a net leakage into the bed, which is unbounded, would require an unbounded pressure difference between the channel and the far bed. The flow caused by the particle vanishes far from it.
+
+\subsection{Decomposition and the force-free condition}
+\label{sec:decomposition}
+
+The governing equations \cref{eq:laplace,eq:stokes,eq:brinkman} and every boundary and interface condition \cref{eq:Tfar,eq:Tbed,eq:Tsphere,eq:vsphere,eq:bed,eq:wall,eq:flux} are linear in $(T,T_p,T_b)$ and in $(\bm{v},p,\bm{v}_b,p_b,\bm{U},\bm{\Omega})$, and the temperature problem does not depend on the flow. The temperature is therefore solved first. The flow is then the sum of the background flow $\bm{v}^{w}$ of the channel without the particle and a disturbance caused by the particle, which vanishes far away and satisfies homogeneous conditions on the walls, the sealed strips and the bed (with bed creep driven by the temperature disturbance only, since $\partial_tT_\infty=0$ on the bed). On the particle the disturbance satisfies \cref{eq:vsphere} with $\bm{v}$ replaced by $\bm{v}-\bm{v}^w$. The disturbance in turn is the sum of a thermal-slip problem, with the particle held fixed and driven by the particle creep, the bed creep and the background flow, and translation and rotation problems with unit velocities. The hydrodynamic force and torque on the particle are linear in $\bm{U}$, $\bm{\Omega}$ and the three slip forcings. In the absence of external forces the particle is force-free along $z$ and torque-free; it is held on its vertical path ($U_x=U_y=0$), so that the lateral force, which the off-centre position induces, is not imposed to vanish. The two unknowns $U=U_z$ and $\Omega_y$ follow from
+\begin{equation}
+F_z=0,\qquad T_y=0,
+\label{eq:forcefree}
+\end{equation}
+where $F_z$ is the $z$ component of the hydrodynamic force and $T_y$ the $y$ component of the hydrodynamic torque. The rotation about $y$ is the only one allowed by the reflection symmetry $y\to-y$ of the geometry and of the forcing, which maps $(v_x,v_y,v_z)$ to $(v_x,-v_y,v_z)$ and leaves the equations and conditions unchanged; $\Omega_x=\Omega_z=0$ and $F_y=0$ follow.
+
+The particle velocity is reported as $U^*=-U/U_0$, positive toward the bed, with the velocity of the same particle in an unbounded gas \citep{brock1962thermophoresis},
+\begin{equation}
+U_0=\frac{2C_s\,(1+C_t\Kn\,k^*)}{(1+2C_m\Kn)(2+k^*+2C_t\Kn\,k^*)}.
+\label{eq:brock}
+\end{equation}
+The superposition above makes $U^*$ affine in the creep coefficients of the bed and of the walls,
+\begin{equation}
+U^*=U^*_a+C_s^b\,U^*_b+C_s^w\,U^*_w,
+\label{eq:budget}
+\end{equation}
+where $U^*_a$ is the velocity driven by the particle's own creep in the bounded domain, $U^*_b$ the contribution per unit bed creep and $U^*_w$ that per unit wall creep. The three coefficients depend on the geometry $(\delta,h_1,h_2)$, on the bed $(\alpha,\gamma,\beta,k_b^*)$ and on the particle $(k^*,C_t\Kn,C_m\Kn)$; \cref{eq:budget} is the budget that identifies where the motion comes from.
+
+The problem is hard for reasons that no single classical method resolves. There is no common coordinate system: the sphere calls for spherical harmonics, the bed for a Fourier transform in the plane $z=0$, and the walls for a representation in the planes $x=\text{const}$; the side walls break the axial symmetry that reduces the sphere--bed problem to a two-dimensional one, so the full three-dimensional problem must be solved. The bed couples the gas to a second medium with its own screening length, through the stress jump, so the image system of a point force at the bed surface is not the classical one of \citet{blake1971note}. The wall feet are junctions of a no-slip solid with a slipping, permeable surface, where the solution is singular. Finally, the temperature and the flow are coupled through three creep laws, on the particle, on the bed and on the walls, and the wall creep drives a flow in the whole channel that the particle sees even when it is far from the walls.
