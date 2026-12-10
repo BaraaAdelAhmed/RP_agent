@@ -1,0 +1,118 @@
+\section{Deposition Velocity above a Permeable, Conducting Bed in a Channel}
+\label{sec:results}
+
+The deposition velocity of a particle close to a collector decides how efficiently the collector works. It is exactly where the particle is close to the bed that the bed's permeability and conductivity and the side walls act together. This section first establishes that the solution is accurate in that region. It then asks which property of the bed controls the final approach, how the walls of a narrow channel change it, and whether the effects of the bed and of the walls can be estimated separately. The thermal creep of the walls is left out here and treated in \cref{sec:creep}, because it changes the transport throughout the channel rather than near the bed alone.
+
+\subsection{Parameters, validation and convergence}
+\label{sec:validation}
+
+\Cref{tab:params} lists the parameters with the default values used in every figure unless the figure varies them. They describe a particle of radius $a\approx1.5\,\mu$m in air at atmospheric pressure. The mean free path $0.068\,\mu$m then gives $\Kn\approx0.045$, so that $C_t\Kn\approx0.1$ and $C_m\Kn\approx0.05$ with the coefficients given by \citet{talbot1980thermophoresis}. The default bed, $\alpha=10$, corresponds to a permeability $K\approx2\times10^{-14}\,$m$^2$, that of a nanofibre mat with fibres of $0.2\,\mu$m diameter and a solid fraction of $0.1$. Conventional glass-fibre filters, with fibres of $5$--$10\,\mu$m, are far more permeable, $\alpha\lesssim1$, and the range $\alpha=1$--$1000$ covers both. The conductivity ratio $k_b^*=2$ is that of a polymer or glass mat of solid fraction $0.1$ in air, which lies between the series and parallel bounds, and $k^*=10$ is that of a weakly conducting particle such as soot or an organic droplet with inclusions.
+
+\begin{table}[!htbp]
+\centering
+\caption{Dimensionless parameters, their default values and the ranges studied.}
+\label{tab:params}
+\begin{tabular}{llll}
+\toprule Symbol & Meaning & Default & Range\\
+\midrule $\delta$ & sphere--bed gap $/a$ & -- & $0.05$--$10$\\
+$h_1,h_2$ & distances of the walls from the sphere axis $/a$ & $2,\ 2$ & $1.5$--$5$\\
+$\alpha$ & $a/\sqrt{K}$ & $10$ & $1$--$1000$\\
+$\gamma$ & $\mu_e/\mu$ & $1$ & --\\
+$\beta$ & stress-jump coefficient & $0.5$ & $-1$--$1$\\
+$k^*$ & $k_p/k_g$ & $10$ & $0.1$--$100$\\
+$k_b^*$ & $k_b/k_g$ & $2$ & $0.1$--$10$\\
+$C_t\Kn$ & temperature jump & $0.1$ & --\\
+$C_m\Kn$ & frictional slip & $0.05$ & --\\
+$C_s$ & particle creep & $1.17$ & --\\
+$C_s^b$ & bed creep & $1.17$ & $0$--$2$\\
+$C_s^w$ & wall creep & $1.17$ & $0$--$4$\\
+$\ell$ & wall-foot smoothing length $/a$ & $0.1$ & $0.05$--$0.2$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The solver is checked in \cref{tab:validation} against every limit for which an exact or independent result exists. The first six rows test the sphere generators, the thermal problem and the bed images. They compare the drag of a slip sphere in unbounded fluid \citep{happel1983low}, Brock's velocity \cref{eq:brock} and the exact bispherical drag of a no-slip sphere approaching a rigid plane \citep{brenner1961slow}. They also compare the drag of a slip sphere approaching a stress-jump bed with an independent axisymmetric code written for an earlier study and with the value tabulated by \citet{faltas2021axisymmetric}. The next two rows test the thermal images with the gradient parallel to a plane, insulated or isothermal, against \citet{keh2003thermophoresis}. The slit row tests the wall collocation alone, the walls being represented by point forces and heat sources rather than by images. The last row compares the force-free velocity with the velocity given by the reciprocal identity \cref{eq:reciprocal}; their agreement to $\valValRecipErr$ confirms the bed-creep forcing of the image system, which no published result can test. Every row agrees to at least four significant figures except the drag tabulated by \citet{faltas2021axisymmetric}, which differs by $\valValFaltasErr$. Since the independent code agrees with the present images to $\valValIndepErr$ for the same bed, the difference most likely lies in the truncation of the tabulated reference.
+
+\begin{table}[!htbp]
+\centering
+\caption{Validation of the solver. $U^*$ is normalised by Brock's velocity of the same particle, and the drag factors by the unbounded Stokes drag of the same sphere.}
+\label{tab:validation}
+\begin{tabular}{p{0.52\linewidth}ccc}
+\toprule Case & Present & Reference & Rel.\ diff.\\
+\midrule Slip sphere, unbounded, slip length $0.2a$ (drag factor) & \valValBassetPresent & \valValBassetRef & \valValBassetErr\\
+Unbounded thermophoresis, defaults ($U$) & \valValBrockPresent & \valValBrockRef & \valValBrockErr\\
+No-slip sphere toward a rigid plane, $\delta=2/3$ \citep{brenner1961slow} & \valValBrennerAPresent & \valValBrennerARef & \valValBrennerAErr\\
+No-slip sphere toward a rigid plane, $\delta=1/9$ \citep{brenner1961slow} & \valValBrennerBPresent & \valValBrennerBRef & \valValBrennerBErr\\
+Slip sphere toward a stress-jump bed, $\delta=7/3$ (independent code) & \valValIndepPresent & \valValIndepRef & \valValIndepErr\\
+Slip sphere toward a stress-jump bed, $\delta=4$ \citep{faltas2021axisymmetric} & \valValFaltasPresent & \valValFaltasRef & \valValFaltasErr\\
+One insulated wall at $1.25a$, $k^*=10$ \citep{keh2003thermophoresis} & \valValKehInsPresent & \valValKehInsRef & \valValKehInsErr\\
+One isothermal wall at $1.25a$, $k^*=10$ \citep{keh2003thermophoresis} & \valValKehIsoPresent & \valValKehIsoRef & \valValKehIsoErr\\
+Insulated slit, $h_1=h_2=2.5$, $k^*=0$ \citep{keh2003thermophoresis} & \valValKehSlitPresent & \valValKehSlitRef & \valValKehSlitErr\\
+Reciprocal identity \cref{eq:reciprocal}, default bed, $\delta=0.5$ & \valValRecipPresent & \valValRecipRef & \valValRecipErr\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The channel computations are checked in four further ways. First, the resistance matrix of the sphere between the walls must be symmetric. On the default bed the cross-coefficients $F_x$ for $U_z$ and $F_z$ for $U_x$ are $\valSymBedFxUz$ and $\valSymBedFzUx$ (relative difference $\valSymBedErr$), and $L_y$ for $U_z$ and $F_z$ for $\Omega_y$ are $\valSymBedTyUz$ and $\valSymBedFzOy$ ($\valSymBedErrRot$). The refinement of the force points along the wall feet is essential here: without it the slip and seepage of the bed at the junction with the walls are not resolved, and the first pair differs by several per cent. Second, $U^*$ does not change when the truncation order is raised, its spread over $N=8$--$14$ being $\valConvNClose$ at $\delta=0.2$ and $\valConvNOne$ at $\delta=1$. Refining the wall layout (finer spacing everywhere, narrower foot band) changes it by $\valConvLayClose$ and $\valConvLayOne$. Third, the size of the truncated wall patch matters only far from the bed, where the walls below the sphere are resolved only coarsely. In the default channel $h_1=h_2=2$, doubling the patch and refining the layout together changes the creep-free velocity $U_a^*$ by $\valAccDiffOne$ at $\delta=1$, $\valAccDiffThree$ at $\delta=3$ and $\valAccDiffTen$ at $\delta=10$. Differences between curves smaller than this at $\delta\geq5$ are therefore not significant, and none is interpreted. Fourth, halving or doubling the smoothing length $\ell$ of the wall creep \cref{eq:wall} changes the wall-creep share $U_w^*$ on the axis of the channel $W=4$ by at most $\valEllSpread$ per cent for $\delta=0.2$--$3$. The smoothed region is a small fraction of the wall height that drives the flow, and the largest change occurs at the smallest gap.
+
+\subsection{Permeability, conductivity and stress jump of the bed}
+\label{sec:bed}
+
+The permeability of the bed controls how strongly the particle is slowed as it comes close (\cref{fig:p1}). Far from the bed every curve approaches the value set by the walls alone, the slit value $\valSlitDefault$ in (a) and unity in (b). Closer to the bed the particle slows down, and \finding{the slowdown depends strongly on $\alpha$: at $\delta=0.05$ in the channel, $U^*$ falls to $\valPoneWallRigid$ above a nearly impermeable bed ($\alpha=1000$) but only to $\valPoneWallTen$ for $\alpha=10$ and to $\valPoneWallOne$ for $\alpha=1$}. The thermal slip on the sphere drives the particle with a force that depends only weakly on the bed. The resistance, by contrast, grows as the gap closes, because the gas must be squeezed out of the gap. A permeable bed lets part of this gas escape downward and slip along the surface, so that the resistance remains finite even at contact, as found for a sphere approaching a permeable wall by \citet{goren1979hydrodynamic}. A fine fibrous mat with $\alpha$ of order $10$ therefore lets the particle cover the last tenth of a radius about twice as fast as a nearly impermeable surface at the same temperature. The walls change these near-bed values only by a few hundredths ($\valPoneBedTen$ without walls for $\alpha=10$), for the reason given with \cref{fig:p3}.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=1\linewidth]{figures/p1_permeability.pdf}
+\caption{Effect of the bed permeability on the normalised deposition velocity $U^*$ as the sphere approaches the bed: (a) on the axis of the channel $h_1=h_2=2$; (b) above the bed alone. Symbols are computed values and lines monotone interpolants through them, here and in the following figures; the dotted line in (a) is the slit value without the bed. Other parameters as in \cref{tab:params}, without wall creep.}
+\label{fig:p1}
+\end{figure}
+
+The conductivity of the bed has an even stronger effect near contact (\cref{fig:p2}): at $\delta=0.05$, \finding{$U^*=\valPtwoULow$ for a poorly conducting bed, $k_b^*=0.1$, but $\valPtwoUHigh$ for a well-conducting one, $k_b^*=10$}. Two mechanisms act in the same direction. The first is the thermal image. Far from the conducting sphere its temperature disturbance is the dipole $\mathcal{A}\cos\theta/r^2$, where $\mathcal{A}=(1/k^*-1+C_t\Kn)/(1+2C_t\Kn+2/k^*)=\valDipoleA$ for the default particle. \Cref{eq:Trep} reflects it with the factor $R$ of \cref{eq:RT}, which extends the reflection analysis of a sphere moving normal to an impermeable plane by \citet{chen1999thermophoretic} to a conducting, permeable bed. The image changes the gradient at the centre of the sphere by $\mathcal{A}R/(4h^3)$, which for the default particle ($\mathcal{A}<0$) slows it when $R>0$, that is, when $k_b^*<1$. Above the bed alone this far-field estimate is exact to leading order. At $h=4$ the computed difference $U^*(k_b^*=0.1)-U^*(k_b^*=1)$ is $\valImageNumFour$ against $\valImageFormulaFour$ from the formula, and at $h=6$ it is $\valImageNumSix$ against $\valImageFormulaSix$. The relative error falls roughly as $h^{-2}$, as the next (quadrupole) image term requires. Between the walls, which are held at the far-field temperature, this image interaction is partly screened. The second mechanism is bed creep. The gas temperature on the bed surface is $(1+R)$ times the temperature the sphere would produce in unbounded gas. A poorly conducting bed therefore doubles the tangential gradient along its surface and the creep it drives, whereas a well-conducting bed suppresses it. The creep share of $U^*$ at $\delta=0.05$ is $\valPtwoCreepLow$ for $k_b^*=0.1$ and $\valPtwoCreepHigh$ for $k_b^*=10$, while the creep-free part rises from $\valPtwoUaLow$ to $\valPtwoUaHigh$. A metallic or carbon-fibre collector, with $k_b^*\gg1$, therefore keeps deposition fast close to its surface, whereas a collector that conducts heat less well than the gas, such as a highly porous foam in a light gas, slows it markedly.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.55\linewidth]{figures/p2_bed_conductivity.pdf}
+\caption{Effect of the thermal conductivity ratio $k_b^*$ of the bed on $U^*$ on the axis of the channel $h_1=h_2=2$ ($\alpha=10$, bed creep $C_s^b=1.17$, no wall creep).}
+\label{fig:p2}
+\end{figure}
+
+The stress-jump coefficient acts through the friction that the bed surface opposes to the gas sliding over it (\cref{fig:p5p6}a). For $\beta\geq0$ its effect is moderate and monotone, $U^*$ at $\delta=0.05$ rising from $\valPfiveUOne$ for $\beta=1$ to $\valPfiveUZero$ for $\beta=0$. However, \finding{it becomes strong as $\beta$ becomes negative, with $U^*=\valPfiveUMinusHalf$ for $\beta=-0.5$ and $\valPfiveUMinusOne$ for $\beta=-1$}. The toroidal reflection \cref{eq:app-toroidal} explains this. Its denominator $\kappa+\gamma\lambda+S$, with $\lambda$ from \cref{eq:lambda}, tends to $\alpha(\sqrt{\gamma}+\beta)$ as $\kappa\to0$. The interface thus resists a long-wave tangential motion of the gas with a friction proportional to $\sqrt{\gamma}+\beta$, which vanishes at $\beta=-\sqrt{\gamma}$, that is, $-1$ for the present $\gamma=1$. As $\beta$ approaches this bound, the gas slides almost freely over the bed, the resistance of the gap collapses and $U^*$ exceeds unity. The value at $\beta=-1$ is the continuous limit of the admissible range, unchanged when the quadrature is refined. For $\beta<-\sqrt{\gamma}$ the interface would supply energy to long-wave motions, and the problem is no longer well posed. Fitted stress-jump coefficients take values of order one and of either sign \citep{ochoatapia1995momentumII,valdesparada2007jump}. \finding{Such coefficients should therefore be checked against $\beta>-\sqrt{\gamma}$, in the sign convention of \cref{eq:bed3}, before they are used in confined geometries.}
+
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\includegraphics[width=\linewidth]{figures/p5_stress_jump.pdf}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\includegraphics[width=\linewidth]{figures/p6_particle_conductivity.pdf}
+\end{minipage}
+\caption{(a) Effect of the stress-jump coefficient $\beta$ on $U^*$ on the axis of the channel $h_1=h_2=2$; the default $\beta=0.5$ is the $\alpha=10$ curve of \cref{fig:p1}(a), and $\beta=-1=-\sqrt{\gamma}$ is the limit of the admissible range. (b) Effect of the particle conductivity ratio $k^*$ on $U^*$ at three gaps in the same channel. Bed creep $C_s^b=1.17$, no wall creep.}
+\label{fig:p5p6}
+\end{figure}
+
+The conductivity of the particle changes $U^*$ by a few per cent far from the bed (\cref{fig:p5p6}b), where only the reflections of the dipole by the walls and the bed depend on $k^*$. Near the bed the dependence is non-monotonic, with a maximum near $k^*=\valPsixKmax$ on the computed grid, and the split of $U^*$ explains it. At $\delta=0.2$ the creep-free part rises steadily, from $\valPsixUaLow$ at $k^*=0.1$ to $\valPsixUaHigh$ at $k^*=100$. In a bed more conducting than the gas ($R<0$) the image of the dipole steepens the gradient on the sphere, the more so the larger $|\mathcal{A}|$ on the conducting side. The bed creep, however, changes sign with $\mathcal{A}$, which vanishes at $k^*=1/(1-C_t\Kn)\approx1.1$. A weakly conducting particle cools the bed surface beneath it, so that the creep, from cold to hot, diverges from that point and draws gas down behind the particle ($C_s^bU_b^*=\valPsixCreepLow$ at $k^*=0.1$). A strongly conducting particle, by contrast, warms the surface and the converging creep pushes the particle back ($\valPsixCreepHigh$ at $k^*=100$). The maximum lies where the growth of the opposing creep overtakes the rise of the creep-free part.
+
+\subsection{Channel width, off-centre paths and the coupling of bed and walls}
+\label{sec:channel}
+
+The width of the channel sets $U^*$ far from the bed (\cref{fig:p3}), where the slit values $\valSlitNarrow$, $\valSlitDefault$ and $\valSlitWide$ for $h_1=h_2=1.5$, $2$ and $5$ are reached. Down to $\delta\approx0.3$ narrower channels slow the particle down, as the wall drag requires: at $\delta=1$ the creep-free part $U_a^*$ is $\valPthreeUaOneNarrow$ for $h_1=h_2=1.5$ against $\valPthreeUaOneNone$ without walls. Closer to the bed \finding{the order reverses, and the narrowest channel gives the fastest deposition: at $\delta=0.05$, $U^*=\valPthreeUNarrow$ for $h_1=h_2=1.5$ against $\valPthreeUNone$ without walls}. The wall factor in \cref{fig:p3}(b), the ratio of $U^*$ to its value $U^*_{\mathrm{bed}}$ above the bed alone at the same gap, makes the crossover explicit. It exceeds unity near the bed for every width and crosses it at $\delta\approx\valPthreeCross$ for $h_1=h_2=1.5$ and at larger gaps for wider channels. Beyond the crossing the walls slow the particle, the more so the narrower the channel. The split of $U^*$ shows why. The creep-free part changes little near the bed, but the opposing bed creep falls from $\valPthreeCreepNone$ without walls to $\valPthreeCreepNarrow$ for $h_1=h_2=1.5$. \finding{The walls, held at the far-field temperature, absorb the temperature disturbance that the sphere spreads along the bed surface, and with it the tangential gradient that drives the creep}, much as an isothermal wall pins the temperature next to a particle moving parallel to it \citep{keh2003thermophoresis}. Near contact the bed dominates the drag, so that this screening outweighs the extra wall drag. For a collector in a narrow slot the walls protect deposition against bed creep exactly where it matters.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/p3_channel_width.pdf}
+\caption{Effect of the channel width for the sphere on the channel axis: (a) $U^*$ for the two narrowest channels and without walls, with the slit values without the bed as triangles on the right edge; (b) the wall factor $U^*/U^*_{\mathrm{bed}}$, the ratio to the value above the bed alone at the same gap. Other parameters as in \cref{tab:params}, without wall creep.}
+\label{fig:p3}
+\end{figure}
+
+Moving the path off the channel axis changes $U^*$ by at most $\valPfourMaxDev$ per cent even when the gap to the nearer wall is $0.2a$ (\cref{fig:p4}), and the change is mostly an increase. A sphere next to a wall held at the far-field temperature moves faster parallel to it than in unbounded gas, because the wall pins the temperature and so steepens the gradient on the facing side of the particle \citep{keh2003thermophoresis}. This thermal enhancement nearly compensates the extra drag of the nearer wall, and the stronger screening of the bed creep adds to it. Without wall creep the deposition velocity is therefore nearly uniform across the channel, which justifies characterising a collector by its axial value. With wall creep this conclusion fails, as \cref{sec:creep} shows.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/p4_offcentre.pdf}
+\caption{Effect of the off-centre position $x_c$ of the sphere's path on $U^*$ in channels of width (a) $W=h_1+h_2=4$ and (b) $W=6$ at four gaps; the largest $|x_c|$ leaves a gap of $0.2a$ to the nearer wall. Other parameters as in \cref{tab:params}, without wall creep.}
+\label{fig:p4}
+\end{figure}
+
+Whether the effects of the bed and of the walls can be estimated separately is measured by the interaction term $U^*_{\mathrm{full}}-U^*_{\mathrm{bed}}-U^*_{\mathrm{slit}}+1$. Here $U^*_{\mathrm{full}}$ is the velocity in the channel above the bed, $U^*_{\mathrm{bed}}$ that above the bed alone and $U^*_{\mathrm{slit}}$ that between the walls without the bed, all at the same position. The term vanishes if the bed and the walls each multiply the unbounded velocity by an independent correction to first order. For the channel $h_1=h_2=2$ it is $\valInteractThree$ at $\delta=3$, $\valInteractOne$ at $\delta=1$ and $\valInteractClose$ at $\delta=0.2$. The corrections of the bed and of the walls thus add up when the sphere is more than a few radii from the bed, as a method of reflections would predict for distant boundaries \citep{happel1983low}. They do not add up near the bed, where the walls modify the bed's own contribution through the creep screening described above. Simple additive confinement corrections therefore miss a coupling term of $\valInteractClose$ in $U^*$ in the deposition zone.
