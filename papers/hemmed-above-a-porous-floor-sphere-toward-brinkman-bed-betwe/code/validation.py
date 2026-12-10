@@ -79,13 +79,26 @@ def compute():
     from reciprocal_check import reciprocal_velocity
     r = reciprocal_velocity(PR.floor_of(PR.BASE), 1.5, 2.0, 10.0, 0.1, 0.05, 1.17, 1.17)
     V['recip'] = dict(present=-r['U_rec'] / r['U0'], exact=-r['U'] / r['U0'])
+    V.update(slip_mfs())
     V['time'] = round(time.time() - t, 1)
     return V
+
+
+def slip_mfs():
+    """Slip sphere (beta* = 5) toward a rigid plane at a/z0 = 0.8: images against an independent MFS solver with
+    Blake's closed-form image system (code/blake_mfs.py), which shares no code with the image solver."""
+    from blake_mfs import drag
+    Fz = resistance(Floor('rigid'), 1.25, 22, 0, slip=0.2, U=(0, 0, 1))[1]
+    W, _ = drag(1.25, 0.2, 500, 1200)
+    return {'slipMFS': dict(present=-Fz / (6 * np.pi * 7 / 8), exact=W)}
 
 
 def main():
     if OUT.exists() and '--fresh' not in sys.argv:
         V = json.loads(OUT.read_text())
+        if 'slipMFS' not in V:
+            V.update(slip_mfs())
+            OUT.write_text(json.dumps(V, indent=1, default=float))
     else:
         V = compute()
         OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -93,7 +106,7 @@ def main():
     from rp_agent.numbers import record
     names = dict(basset='Basset', brock='Brock', brennerA='BrennerA', brennerB='BrennerB', indep='Indep',
                  faltas='Faltas', kehIns='KehIns', kehIso='KehIso', kehSlit='KehSlit',
-                 recip='Recip')
+                 recip='Recip', slipMFS='SlipMFS')
     for k, n in names.items():
         v = V[k]
         record(f"Val{n}Present", v['present'], fmt="{:.6f}", desc=f"validation {k}: present")

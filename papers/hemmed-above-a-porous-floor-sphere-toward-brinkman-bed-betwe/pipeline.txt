@@ -2,6 +2,8 @@ code/production.py
 code/validation.py
 code/accuracy.py
 code/ell_sensitivity.py
+code/image_asymptote.py
+code/flowfields.py
 code/record_results.py
 figure_src/fig_schematic.py
 figure_src/figures.py

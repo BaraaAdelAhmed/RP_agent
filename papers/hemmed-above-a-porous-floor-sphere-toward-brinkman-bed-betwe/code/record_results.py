@@ -148,6 +148,31 @@ for d, n in ((0.2, 'Close'), (1.0, 'One')):
           and p_.get('lay') != 'b']
     b_ = [parts(r_)[2] for p_, r_ in R if p_['fig'] == 'CONV' and abs(p_['delta'] - d) < 1e-9 and p_.get('lay') == 'b']
     rec(f"ConvLay{n}", abs(b_[0] - a_[0]), fmt="{:.1e}", desc=f"change of U* with the fine wall layout, delta={d}")
+# --- non-monotonic approach above the most permeable bed (alpha = 1, bed alone): minimum of U* and U_a* at contact
+pr = sorted([(p_['delta'], parts(r_)) for p_, r_ in R if p_['fig'] == 'P1' and p_['alpha'] == 1.0 and p_['h1'] is None])
+dmin, (_, _, umin) = min(pr, key=lambda q: q[1][2])
+rec("PoneBedOneMin", umin, desc="smallest U* above the bed alone, alpha = 1 (computed grid)")
+rec("PoneBedOneMinDelta", dmin, fmt="{:.2f}", desc="gap of the smallest U*, alpha = 1, bed alone (computed grid)")
+rec("PoneBedOneUa", pr[0][1][0], desc="U_a* above the bed alone, alpha = 1, delta = 0.05")
+
+# --- delta = 0.2 counterparts of the near-contact numbers (gap of several mean free paths for the default particle)
+for a, n in ((1.0, 'One'), (10.0, 'Ten'), (1000.0, 'Rigid')):
+    rec(f"PoneWall{n}Pt", parts(get('P1', alpha=a, delta=0.2, h1=2.0))[2], desc=f"U*, alpha={a}, delta=0.2, h=2")
+for kb, n in ((0.1, 'Low'), (10.0, 'High')):
+    rec(f"PtwoU{n}Pt", parts(get('P2', kb=kb, delta=0.2))[2], desc=f"U*, k_b*={kb}, delta=0.2")
+rec("PthreeUNarrowPt", parts(get('P3', delta=0.2, h1=1.5))[2], desc="U*, h1=h2=1.5, delta=0.2")
+rec("PthreeUNonePt", parts(get('P1', alpha=10.0, delta=0.2, h1=None))[2], desc="U*, no walls, delta=0.2")
+rec("PfiveUMinusOnePt", parts(get('P5', beta=-1.0, delta=0.2))[2], desc="U*, beta=-1, delta=0.2")
+ua, ub, u = parts(get('P1', alpha=10.0, delta=0.2, h1=2.0))
+rec("PsevenArrestPt", ua / (-ub / CB), fmt="{:.1f}", desc="C_s^b that stops the particle, delta=0.2, h=2")
+
+# --- convergence at the smallest gap (delta = 0.05, h = 2): spread over N = 8..16 and the fine-layout change
+us = [parts(r_)[2] for p_, r_ in R if p_['fig'] == 'CONV' and abs(p_['delta'] - 0.05) < 1e-9 and p_.get('lay') != 'b']
+rec("ConvNContact", max(us) - min(us), fmt="{:.0e}", desc="spread of U* over N=8..16, delta=0.05")
+a_ = [parts(r_)[2] for p_, r_ in R if p_['fig'] == 'CONV' and abs(p_['delta'] - 0.05) < 1e-9 and p_.get('N') == 14
+      and p_.get('lay') != 'b']
+b_ = [parts(r_)[2] for p_, r_ in R if p_['fig'] == 'CONV' and abs(p_['delta'] - 0.05) < 1e-9 and p_.get('lay') == 'b']
+rec("ConvLayContact", abs(b_[0] - a_[0]), fmt="{:.1e}", desc="change of U* with the fine wall layout, delta=0.05")
 print("recorded")
 
 
@@ -187,8 +212,14 @@ for d, n in ((1.0, 'One'), (3.0, 'Three')):
 
 # P6: particle conductivity of the maximum of U* at delta = 0.2
 rows = get('P6', delta=0.2)['rows']
-best = max(rows, key=lambda q: -(q['Ua'] + CB * q['Ub']) / q['U0'])
-rec("PsixKmax", best['kp'], fmt="{:.1f}", desc="k* at the maximum of U*, delta = 0.2 (on the computed grid)")
+fine = sorted(get('P6F', delta=0.2)['rows'], key=lambda q: q['kp'])
+lk = np.log([q['kp'] for q in fine])
+us = np.array([-(q['Ua'] + CB * q['Ub']) / q['U0'] for q in fine])
+i = int(np.argmax(us))
+sl = slice(max(i - 2, 0), min(i + 3, len(us)))
+c2, c1, _ = np.polyfit(lk[sl], us[sl], 2)                 # parabola in log k* through the points around the peak
+rec("PsixKmax", float(np.exp(-c1 / (2 * c2))), fmt="{:.1f}", desc="k* at the maximum of U*, delta = 0.2 (refined)")
+rec("PsixUmax", float(us.max()), desc="largest U* over k*, delta = 0.2")
 
 # background flow: vertical velocity on the axis at z = 0.25 a (W = 4, per unit C_s^w)
 B, _ = PR.background(dict(PR.BASE, h1=2.0, h2=2.0))

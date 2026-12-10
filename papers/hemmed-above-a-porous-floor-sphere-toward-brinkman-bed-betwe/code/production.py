@@ -108,12 +108,19 @@ def all_cases():
         C += [case('P5', beta=b, delta=d, h1=2.0, h2=2.0) for d in DELTAS]
     for d in (0.2, 1.0, 5.0):                                         # P6 particle conductivity
         C.append(case('P6', delta=d, h1=2.0, h2=2.0, kps=list(np.round(np.logspace(-1, 2, 13), 6))))
+    C.append(case('P6F', delta=0.2, h1=2.0, h2=2.0, kps=[1.0, 1.25, 1.5, 1.75, 2.0, 2.25, 2.5, 3.0]))  # P6 maximum
     for w in (1.5, 2.0, 3.0, 5.0):                                    # walls only (no bed): the delta -> inf limit
         C.append(case('SLIT', delta=0.0, h1=w, h2=w, slit=True))
     for d in (0.2, 1.0):                                              # convergence in N and in the wall layout
         for n in (8, 10, 12, 14):
             C.append(case('CONV', delta=d, h1=2.0, h2=2.0, N=n, lay='a'))
         C.append(case('CONV', delta=d, h1=2.0, h2=2.0, N=12, lay='b'))
+    for n in (8, 10, 12, 14, 16):                                     # convergence at the smallest gap
+        C.append(case('CONV', delta=0.05, h1=2.0, h2=2.0, N=n, lay='a'))
+    C.append(case('CONV', delta=0.05, h1=2.0, h2=2.0, N=14, lay='b'))
+    for n in (6, 8, 10, 12, 14, 16, 18, 20, 24, 28):                  # bed alone: convergence in N (images only)
+        for d in (0.05, 0.2):
+            C.append(case('CONVBED', delta=d, h1=None, h2=None, N=n))
     for d in DELTAS:                                                  # P8 background flow on the centre line
         C.append(case('P8', delta=d, h1=2.0, h2=2.0, bg=True))
     return C
