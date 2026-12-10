@@ -2,4 +2,5 @@ figure_src/data/tables/
 figure_src/data/production.log
 **/__pycache__/
 .pytest_cache/
-figure_src/data/cache/  # TEMPORARY during the production run; removed and committed when it finishes
+# TEMPORARY during the production run; removed and committed when it finishes
+figure_src/data/cache/
