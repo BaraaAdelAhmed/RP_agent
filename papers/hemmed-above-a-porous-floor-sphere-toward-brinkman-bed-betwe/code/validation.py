@@ -69,6 +69,10 @@ def compute():
         Fz = ch.resistance(U=(0, 0, 1))
         Fx = ch.resistance(U=(1, 0, 0))
         V[key] = dict(present=Fz[0], exact=Fx[1], fzz=Fz[1] / (6 * np.pi))
+    # 9. reciprocal identity (eq:reciprocal), bed-only default bed with bed creep, delta = 0.5
+    from reciprocal_check import reciprocal_velocity
+    r = reciprocal_velocity(PR.floor_of(PR.BASE), 1.5, 2.0, 10.0, 0.1, 0.05, 1.17, 1.17)
+    V['recip'] = dict(present=-r['U_rec'] / r['U0'], exact=-r['U'] / r['U0'])
     V['time'] = round(time.time() - t, 1)
     return V
 
@@ -82,7 +86,8 @@ def main():
         OUT.write_text(json.dumps(V, indent=1, default=float))
     from rp_agent.numbers import record
     names = dict(basset='Basset', brock='Brock', brennerA='BrennerA', brennerB='BrennerB', indep='Indep',
-                 faltas='Faltas', kehIns='KehIns', kehIso='KehIso', kehSlit='KehSlit')
+                 faltas='Faltas', kehIns='KehIns', kehIso='KehIso', kehSlit='KehSlit',
+                 recip='Recip')
     for k, n in names.items():
         v = V[k]
         record(f"Val{n}Present", v['present'], fmt="{:.6f}", desc=f"validation {k}: present")
