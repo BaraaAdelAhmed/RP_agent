@@ -25,3 +25,21 @@ without foot-line refinement the symmetry error is 3.6%. A finer Green table (48
 
 U* changes by 1e-4 to 3e-4 between layouts. Residuals: thermal 3.7e-4, flow (relative) 4-7e-3, max wall velocity 4e-3.
 Runtime: Green table 490 s once per bed and kb (t_min = 0.03 with creep); about 70-90 s per flow solve (868 sources).
+
+## Symmetry diagnostic before production (2026-12-10)
+
+h = 2, h1 = 2, h2 = 3, N = 10, mmax = 4. "foot" = production layout (0.30, 0.35, 0.05, 0.10, zb = 1); "plain" = (0.30, 0.35).
+
+| floor | layout | Ty(Uz) | Fz(Oy) | Fx(Uz) | Fz(Ux) | Fz(Uz) |
+|---|---|---|---|---|---|---|
+| rigid (Blake) | foot | +0.61028 | +0.60793 | -2.23017 | -2.37425 | -47.5776 |
+| rigid (Blake) | plain | +0.61235 | +0.60865 | -2.23901 | -2.23426 | -47.5855 |
+| alpha = 1000 | foot | +0.61084 | +0.60897 | -2.23493 | -2.23204 | -47.5624 |
+| alpha = 1000 | plain | +0.60955 | +0.61006 | -2.22319 | -2.22818 | -47.5518 |
+| alpha = 10 | foot | +0.62669 | +0.63040 | -1.90005 | -1.89971 | -45.5554 |
+| alpha = 10 | plain | +0.62717 | +0.64411 | -1.89544 | -1.96688 | -45.5728 |
+
+The foot band is needed with a Brinkman bed and is accurate there (symmetry 0.02-0.6 %); with the exact rigid (Blake)
+floor it spoils only the lateral Ux solution (Fz(Ux) 6 % off), because foot sources sit almost on their own images.
+Production has no exactly rigid channel case (alpha = 1000 is the near-rigid limit), so the production layout stands;
+the validation's rigid row uses the plain layout.

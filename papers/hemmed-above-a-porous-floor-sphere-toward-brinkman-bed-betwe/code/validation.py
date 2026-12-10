@@ -63,12 +63,18 @@ def compute():
     # 8. reciprocal symmetry of the channel resistance (side walls on the default bed), Fx(Uz) = Fz(Ux)
     import production as PR
     G = PR.get_table(dict(PR.BASE))
-    for key, fl, green in (('symRigid', Floor('rigid'), None), ('symBed', PR.floor_of(PR.BASE), G)):
-        L = WallLayout(2.0, 2.0, 3.0, floor=True, Y=25, Z=27, dmax=np.inf, **PR.LAYOUT)
+    # The rigid floor uses plain wall spacing: with the exact Blake images, foot-band sources sit almost on their
+    # own images and the lateral (Ux) solution loses accuracy. Every production case has a Brinkman bed and uses
+    # the foot band, which the Brinkman wall foot needs.
+    plain = dict(d0=0.3, grow=0.35)
+    for key, fl, green, lay in (('symRigid', Floor('rigid'), None, plain),
+                                ('symBed', PR.floor_of(PR.BASE), G, PR.LAYOUT)):
+        L = WallLayout(2.0, 2.0, 3.0, floor=True, Y=25, Z=27, dmax=np.inf, **lay)
         ch = Channel(fl, 2.0, 2.0, 3.0, 1.0, 0.0, N=10, mmax=4, layout=L, green=green)
         Fz = ch.resistance(U=(0, 0, 1))
         Fx = ch.resistance(U=(1, 0, 0))
-        V[key] = dict(present=Fz[0], exact=Fx[1], fzz=Fz[1] / (6 * np.pi))
+        To = ch.resistance(Om=(0, 1, 0))
+        V[key] = dict(present=Fz[0], exact=Fx[1], fzz=Fz[1] / (6 * np.pi), tyuz=Fz[2], fzoy=To[1])
     # 9. reciprocal identity (eq:reciprocal), bed-only default bed with bed creep, delta = 0.5
     from reciprocal_check import reciprocal_velocity
     r = reciprocal_velocity(PR.floor_of(PR.BASE), 1.5, 2.0, 10.0, 0.1, 0.05, 1.17, 1.17)
@@ -98,6 +104,9 @@ def main():
         record(f"Sym{n}FxUz", v['present'], fmt="{:.4f}", desc=f"resistance Fx(Uz), {k}")
         record(f"Sym{n}FzUx", v['exact'], fmt="{:.4f}", desc=f"resistance Fz(Ux), {k}")
         record(f"Sym{n}Err", abs(v['present'] / v['exact'] - 1), fmt="{:.1e}", desc=f"symmetry error, {k}")
+        record(f"Sym{n}TyUz", v['tyuz'], fmt="{:.4f}", desc=f"resistance Ty(Uz), {k}")
+        record(f"Sym{n}FzOy", v['fzoy'], fmt="{:.4f}", desc=f"resistance Fz(Oy), {k}")
+        record(f"Sym{n}ErrRot", abs(v['tyuz'] / v['fzoy'] - 1), fmt="{:.1e}", desc=f"rotation symmetry error, {k}")
     print(json.dumps(V, indent=1, default=float))
 
 
