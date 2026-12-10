@@ -1,12 +1,12 @@
 \section{Fourier reflection at the stress-jump Brinkman bed}
 \label{app:fourier}
 
-This appendix gives the incident spectra of the generators \cref{eq:generators}, the reflected and transmitted spectra of the representations \cref{eq:refl,eq:trans}, the linear systems that the bed conditions \cref{eq:bed} impose on their amplitudes, and the regularization of the two-dimensional reflection used for the background flow. Every spectral velocity field is split into a poloidal part along $\hat{\bm{k}}=\bm{k}/\kappa$, a toroidal part along $\bm{e}_z\times\hat{\bm{k}}$ and a vertical part, together with the pressure,
+This appendix gives the incident spectra of the generators \cref{eq:generators} and the reflected and transmitted spectra of the representations \cref{eq:refl,eq:trans}. It then gives the linear systems that the bed conditions \cref{eq:bed} impose on their amplitudes and the regularization of the two-dimensional reflection used for the background flow. Every spectral velocity field is split into a poloidal part along $\hat{\bm{k}}=\bm{k}/\kappa$, a toroidal part along $\bm{e}_z\times\hat{\bm{k}}$ and a vertical part,
 \begin{equation}
-\hat{\bm{v}}=\hat l\,\hat{\bm{k}}+\hat t\,\bm{e}_z\times\hat{\bm{k}}+\hat w\,\bm{e}_z,\qquad \hat p.
+\hat{\bm{v}}=\hat l\,\hat{\bm{k}}+\hat t\,\bm{e}_z\times\hat{\bm{k}}+\hat w\,\bm{e}_z,
 \label{eq:app-split}
 \end{equation}
-Below the source, $z<h$, the generators have spectra of the form $(e_0+e_1\,(z-h))\,\hat H_{mj}$, with $\hat H_{mj}$ given by \cref{eq:Hhat}, so that in the split \cref{eq:app-split} the factors multiplying $\hat H_{mj}$ are
+and the spectrum of the pressure is written $\hat p$. Below the source, $z<h$, the generators have spectra of the form $(e_0+e_1\,(z-h))\,\hat H_{mj}$, with $\hat H_{mj}$ given by \cref{eq:Hhat}, so that in the split \cref{eq:app-split} the factors multiplying $\hat H_{mj}$ are
 \begin{equation}
 \begin{array}{lcccc}
  & \hat l & \hat t & \hat w & \hat p\\[2pt]
@@ -16,14 +16,14 @@ Below the source, $z<h$, the generators have spectra of the form $(e_0+e_1\,(z-h
 \end{array}
 \label{eq:app-spectra}
 \end{equation}
-These follow from \cref{eq:Hhat}, from the forms $\bm{\mathcal{S}}(\bm{x};\bm{e}_z)=\bm{e}_z/|\bm{x}|-z\nabla|\bm{x}|^{-1}$ and $\bm{\mathcal{S}}(\bm{x};\bm{e}_x+\ii\bm{e}_y)=(\bm{e}_x+\ii\bm{e}_y)/|\bm{x}|-(x+\ii y)\nabla|\bm{x}|^{-1}$ of the Stokeslet, and from $D(x+\ii y)=0$, which lets $D$ commute with multiplication by $x+\ii y$; the corresponding pressures are $-2H_{m,j+1}$ and $-2H_{mj}$. The incident values at $z=0$ are written $\hat l_0,\hat t_0,\hat w_0,\hat p_0$, and their $z$ derivatives $\hat l_0',\hat t_0',\hat w_0'$.
+These follow from \cref{eq:Hhat}, from the forms $\bm{\mathcal{S}}(\bm{x};\bm{e}_z)=\bm{e}_z/|\bm{x}|-z\nabla|\bm{x}|^{-1}$ and $\bm{\mathcal{S}}(\bm{x};\bm{e}_x+\ii\bm{e}_y)=(\bm{e}_x+\ii\bm{e}_y)/|\bm{x}|-(x+\ii y)\nabla|\bm{x}|^{-1}$ of the Stokeslet, and from $D(x+\ii y)=0$, which lets $D$ commute with multiplication by $x+\ii y$. The corresponding pressures are $-2H_{m,j+1}$ and $-2H_{mj}$. The incident values at $z=0$ are written $\hat l_0,\hat t_0,\hat w_0,\hat p_0$, and their $z$ derivatives $\hat l_0',\hat t_0',\hat w_0'$.
 
-In the gas the reflected potentials of \cref{eq:refl} have the amplitudes $\psi_0$, $\varphi_0$ and $\omega_0$, so that $\hat\psi=\psi_0\mathrm{e}^{-\kappa z}$ and similarly for the others, and in the bed the potentials of \cref{eq:trans} have the amplitudes $\Pi_0$, $g_0$ and $q_0$. Substituting these into \cref{eq:refl,eq:trans} gives
+In the gas the reflected potentials of \cref{eq:refl} have the amplitudes $\psi_0$, $\varphi_0$ and $\omega_0$, so that $\hat\psi=\psi_0\mathrm{e}^{-\kappa z}$ and similarly for the others. In the bed the potentials of \cref{eq:trans} have the amplitudes $\Pi_0$, $g_0$ and $q_0$. Substituting these into \cref{eq:refl,eq:trans} gives
 \begin{align}
 \text{gas:}&\quad \hat l=\ii\kappa(z\psi_0+\varphi_0)\,\mathrm{e}^{-\kappa z},\quad \hat t=-\ii\kappa\omega_0\mathrm{e}^{-\kappa z},\quad \hat w=-(\psi_0+\kappa\varphi_0+\kappa z\psi_0)\,\mathrm{e}^{-\kappa z},\quad \hat p=-2\kappa\psi_0\mathrm{e}^{-\kappa z}, \label{eq:app-gas}\\
 \text{bed:}&\quad \hat l=\ii\kappa\Pi_0\mathrm{e}^{\kappa z}+\ii\kappa\lambda g_0\mathrm{e}^{\lambda z},\quad \hat t=-\ii\kappa q_0\mathrm{e}^{\lambda z},\quad \hat w=\kappa\Pi_0\mathrm{e}^{\kappa z}+\kappa^2g_0\mathrm{e}^{\lambda z},\quad \hat p=-\alpha^2\Pi_0\mathrm{e}^{\kappa z}. \label{eq:app-bed}
 \end{align}
-The poloidal conditions of \cref{eq:bed}, namely continuity of $\hat l$ and $\hat w$, continuity of the normal stress and the stress jump in the poloidal direction, give with $S=\beta\alpha$
+Applied to \cref{eq:app-gas,eq:app-bed}, the poloidal conditions of \cref{eq:bed}, namely continuity of $\hat l$ and $\hat w$, continuity of the normal stress and the stress jump in the poloidal direction, give with $S=\beta\alpha$
 \begin{equation}
 \begin{pmatrix}
 0 & \ii\kappa & -\ii\kappa & -\ii\kappa\lambda\\
@@ -40,11 +40,11 @@ where $\hat T_0$ is the spectrum of the gas temperature on the bed surface, so t
 q_0=-\frac{\kappa\hat t_0+\hat t_0'}{\ii\kappa(\kappa+\gamma\lambda+S)},\qquad \omega_0=q_0+\frac{\hat t_0}{\ii\kappa}.
 \label{eq:app-toroidal}
 \end{equation}
-The $4\times4$ system is solved numerically at each quadrature node. For $\beta>-\sqrt{\gamma}$ neither its determinant nor the toroidal denominator $\kappa+\gamma\lambda+S$ vanishes for $\kappa>0$, as a scan over $10^{-6}\le\kappa\le10^4$, $1\le\alpha\le1000$ and $0.5\le\gamma\le2$ confirms; the toroidal denominator tends to $\alpha(\sqrt{\gamma}+\beta)$ as $\kappa\to0$. As $\alpha\to\infty$ the bed amplitudes vanish and the reflection tends to that of a rigid no-slip plane,
+The $4\times4$ system is solved numerically at each quadrature node. For $\beta>-\sqrt{\gamma}$ neither its determinant nor the toroidal denominator $\kappa+\gamma\lambda+S$ vanishes for $\kappa>0$, as a scan over $10^{-6}\le\kappa\le10^4$, $1\le\alpha\le1000$ and $0.5\le\gamma\le2$ confirms. The toroidal denominator tends to $\alpha(\sqrt{\gamma}+\beta)$ as $\kappa\to0$. As $\alpha\to\infty$ the bed amplitudes vanish and the reflection tends to that of a rigid no-slip plane,
 \begin{equation}
 \varphi_0=-\frac{\hat l_0}{\ii\kappa},\qquad \psi_0=\hat w_0-\kappa\varphi_0,\qquad \omega_0=\frac{\hat t_0}{\ii\kappa},
 \label{eq:app-rigid}
 \end{equation}
 which is the reflection checked against the rigid-plane results of \cref{tab:validation}.
 
-For the background flow the same poloidal system \cref{eq:app-poloidal} is used with a one-dimensional transform in $x$, real $\kappa$ and $\hat t\equiv0$. The spectrum of a two-dimensional Stokeslet at height $s$ behaves like $|\kappa|^{-1}$ as $\kappa\to0$, and so does that of its reflection, so that the reflection integral diverges at $\kappa=0$. For $\kappa\to0$, however, the Darcy resistance $\alpha^2$ dominates the bed rows of \cref{eq:app-poloidal}, and the reflection coefficients of the bed approach those of the rigid plane \cref{eq:app-rigid} with a relative difference of order $\kappa$, which a direct evaluation of \cref{eq:app-poloidal} confirms for $\kappa$ down to $10^{-5}$. The leading $|\kappa|^{-1}$ term of the rigid-plane reflection is the spectrum of the mirror Stokeslet, of force $-\bm{f}$ at $(x,-s)$, as in the image system of \citet{blake1971note}. The reflected field is therefore written as that mirror Stokeslet in closed form plus the transform of the difference between the bed reflection and the mirror field, which is bounded at $\kappa=0$ and converges absolutely. The difference integrals are evaluated on two Gauss--Legendre grids, a fine one resolving $\kappa\lesssim1/s$ and a coarse one for the exponentially decaying tail.
+For the background flow the same poloidal system \cref{eq:app-poloidal} is used with a one-dimensional transform in $x$, real $\kappa$ and $\hat t\equiv0$. The spectrum of a two-dimensional Stokeslet at height $s$ behaves like $|\kappa|^{-1}$ as $\kappa\to0$, and so does that of its reflection, so that the reflection integral diverges at $\kappa=0$. For $\kappa\to0$, however, the Darcy resistance $\alpha^2$ dominates the bed rows of \cref{eq:app-poloidal}. The reflection coefficients of the bed then approach those of the rigid plane \cref{eq:app-rigid} with a relative difference of order $\kappa$, which a direct evaluation of \cref{eq:app-poloidal} confirms for $\kappa$ down to $10^{-5}$. The leading $|\kappa|^{-1}$ term of the rigid-plane reflection is the spectrum of the mirror Stokeslet, of force $-\bm{f}$ at $(x,-s)$, as in the image system of \citet{blake1971note}. The reflected field is therefore written as that mirror Stokeslet in closed form plus the transform of the difference between the bed reflection and the mirror field, which is bounded at $\kappa=0$ and converges absolutely. The difference integrals are evaluated on two Gauss--Legendre grids, a fine one resolving $\kappa\lesssim1/s$ and a coarse one for the exponentially decaying tail.

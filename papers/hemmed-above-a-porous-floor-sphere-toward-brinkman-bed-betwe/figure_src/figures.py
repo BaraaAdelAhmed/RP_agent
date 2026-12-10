@@ -142,7 +142,7 @@ def fig_p1(R):
             s = slit_value(R, 2.0)
             if s is not None:
                 ax.axhline(s, color='0.5', lw=0.6, ls=':')
-                ax.text(9.5, s - 0.008, 'walls only', ha='right', va='top', fontsize=7, color='0.4')
+                ax.text(0.06, s - 0.012, 'walls only', ha='left', va='top', fontsize=7, color='0.4')
         else:
             ax.axhline(1.0, color='0.5', lw=0.6, ls=':')
         ax.text(0.03, 0.95, f"({panel})", transform=ax.transAxes, va='top')
