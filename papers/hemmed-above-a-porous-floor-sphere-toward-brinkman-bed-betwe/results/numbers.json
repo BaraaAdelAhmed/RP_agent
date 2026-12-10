@@ -1,4 +1,85 @@
 {
+ "AccDiffOne": {
+  "value": 8.500791753018877e-05,
+  "fmt": "{:.1e}",
+  "text": "\\ensuremath{8.5\\times10^{-5}}",
+  "desc": "|difference|, delta = 1",
+  "unit": "",
+  "source": "code/accuracy.py",
+  "recorded_at": 1796906171.2069163
+ },
+ "AccDiffTen": {
+  "value": 0.0015001660778652948,
+  "fmt": "{:.1e}",
+  "text": "\\ensuremath{1.5\\times10^{-3}}",
+  "desc": "|difference|, delta = 10",
+  "unit": "",
+  "source": "code/accuracy.py",
+  "recorded_at": 1796906171.2320852
+ },
+ "AccDiffThree": {
+  "value": 0.00010470120782102299,
+  "fmt": "{:.1e}",
+  "text": "\\ensuremath{10^{-4}}",
+  "desc": "|difference|, delta = 3",
+  "unit": "",
+  "source": "code/accuracy.py",
+  "recorded_at": 1796906171.217588
+ },
+ "AccFineOne": {
+  "value": 0.9293176836488141,
+  "fmt": "{:.5f}",
+  "text": "0.92932",
+  "desc": "U_a* fine layout, double patch, delta = 1",
+  "unit": "",
+  "source": "code/accuracy.py",
+  "recorded_at": 1796906171.2056031
+ },
+ "AccFineTen": {
+  "value": 0.9710449500323628,
+  "fmt": "{:.5f}",
+  "text": "0.97104",
+  "desc": "U_a* fine layout, double patch, delta = 10",
+  "unit": "",
+  "source": "code/accuracy.py",
+  "recorded_at": 1796906171.2255664
+ },
+ "AccFineThree": {
+  "value": 0.9628063576616916,
+  "fmt": "{:.5f}",
+  "text": "0.96281",
+  "desc": "U_a* fine layout, double patch, delta = 3",
+  "unit": "",
+  "source": "code/accuracy.py",
+  "recorded_at": 1796906171.2136154
+ },
+ "AccProdOne": {
+  "value": 0.9292326757312839,
+  "fmt": "{:.5f}",
+  "text": "0.92923",
+  "desc": "U_a* production, delta = 1, h1 = h2 = 2",
+  "unit": "",
+  "source": "code/accuracy.py",
+  "recorded_at": 1796906171.1992497
+ },
+ "AccProdTen": {
+  "value": 0.9695447839544975,
+  "fmt": "{:.5f}",
+  "text": "0.96954",
+  "desc": "U_a* production, delta = 10, h1 = h2 = 2",
+  "unit": "",
+  "source": "code/accuracy.py",
+  "recorded_at": 1796906171.2216866
+ },
+ "AccProdThree": {
+  "value": 0.9627016564538706,
+  "fmt": "{:.5f}",
+  "text": "0.96270",
+  "desc": "U_a* production, delta = 3, h1 = h2 = 2",
+  "unit": "",
+  "source": "code/accuracy.py",
+  "recorded_at": 1796906171.2095144
+ },
  "SymBedErr": {
   "value": 0.0001785116762607064,
   "fmt": "{:.1e}",
