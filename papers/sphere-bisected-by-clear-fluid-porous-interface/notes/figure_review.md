@@ -91,3 +91,15 @@ Expected behaviour written BEFORE looking at the plots (Stage 4), then compared.
 - Seen: K_n^t up to +15% (lambda = 1, alpha ~ 2.9), +23% for lambda = 0.5; K_p^t first above (+6% near alpha ~ 1)
   then far below (-17% at alpha = 10, still growing); rotations +6-8%. Verdict: consistent; the large-alpha trend
   of K_p^t is outside the computed range and is flagged in the text.
+
+## Remaining `rp.py curves` visibility warnings (accepted, with reasons)
+- fig_p5_normal_rotation (a, b): curves for alpha = 0.1, 1, 3 coincide at small beta because the torque is limited
+  by the slip friction alone (g -> beta/3 for every alpha); the coincidence is the result and is stated in the caption.
+- fig_halfsum (a): K_n^r and K_p^r ratios nearly coincide: both rotations deviate from the half-sum by the same
+  6-8%; distinguished by line style and stated in the text.
+- fig_p6_coupling (b): the rolling ratio changes little for beta_s >= -0.5 and noticeably only for beta_s = -1; this
+  insensitivity is the finding (values quoted in the text). A ratio to beta_s = 0 would divide by a coupling that is
+  at the noise level of the solver (~1e-4) for alpha < 0.1.
+- fig_creative (a-c): 9 values of alpha per curve, plotted with markers, because each point needs a volume
+  integration of the dissipation (821 s for the whole set on 4 cores); normal and parallel translation give similar
+  shares, which is itself a result (the share is set by the media, not the direction of motion).
