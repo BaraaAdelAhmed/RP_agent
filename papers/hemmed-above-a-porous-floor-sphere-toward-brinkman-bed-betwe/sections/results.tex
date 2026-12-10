@@ -31,5 +31,28 @@ $\ell$ & wall-foot smoothing length $/a$ & $0.1$ & --\\
 \end{tabular}
 \end{table}
 
-% VALIDATION TABLE, CONVERGENCE TABLE AND THE FIGURES FOLLOW ONCE THE PRODUCTION RUN IS COMPLETE.
+The solver is checked in \cref{tab:validation} against every limit for which an exact or independent result exists. The first five rows test the sphere generators and the bed images alone: the drag of a slip sphere in unbounded fluid \citep{happel1983low}, Brock's velocity \cref{eq:brock}, the exact bispherical drag of a no-slip sphere approaching a rigid plane \citep{brenner1961slow}, the drag of a slip sphere approaching a stress-jump bed from an independent axisymmetric code written for an earlier study, and the corresponding value tabulated by \citet{faltas2021axisymmetric}. The next three rows test the thermal problem and the wall collocation against \citet{keh2003thermophoresis}: thermophoresis parallel to one insulated or one isothermal wall, and parallel to the mid-plane of an insulated slit, where the walls are represented by point forces and heat sources, not images. The reciprocal row compares the force-free velocity with the velocity recovered from \cref{eq:reciprocal}, which uses only the drag problem and the temperature; its agreement confirms the bed-creep forcing of the image system. In all rows the relative difference is \TODO{max} or smaller.
+
+\begin{table}[!htbp]
+\centering
+\caption{Validation of the solver. $U^*$ is normalised by Brock's velocity of the same particle, the drag factors by the unbounded Stokes drag of the same sphere.}
+\label{tab:validation}
+\begin{tabular}{lccc}
+\toprule
+Case & Present & Reference & Rel.\ diff.\\
+\midrule
+Slip sphere, unbounded, slip length $0.2a$ (drag factor) & \valValBassetPresent & \valValBassetRef & \valValBassetErr\\
+Unbounded thermophoresis, defaults ($U$) & \valValBrockPresent & \valValBrockRef & \valValBrockErr\\
+No-slip sphere toward a rigid plane, $a/z_0=0.6$ \citep{brenner1961slow} & \valValBrennerAPresent & \valValBrennerARef & \valValBrennerAErr\\
+No-slip sphere toward a rigid plane, $a/z_0=0.9$ \citep{brenner1961slow} & \valValBrennerBPresent & \valValBrennerBRef & \valValBrennerBErr\\
+Slip sphere toward a stress-jump bed, $a/z_0=0.3$ (independent code) & \valValIndepPresent & \valValIndepRef & \valValIndepErr\\
+Slip sphere toward a stress-jump bed, $a/z_0=0.2$ \citep{faltas2021axisymmetric} & \valValFaltasPresent & \valValFaltasRef & \valValFaltasErr\\
+One insulated wall, $a/b=0.8$, $k^*=10$ \citep{keh2003thermophoresis} & \valValKehInsPresent & \valValKehInsRef & \valValKehInsErr\\
+One isothermal wall, $a/b=0.8$, $k^*=10$ \citep{keh2003thermophoresis} & \valValKehIsoPresent & \valValKehIsoRef & \valValKehIsoErr\\
+Insulated slit, $a/b=0.4$, $k^*=0$ \citep{keh2003thermophoresis} & \valValKehSlitPresent & \valValKehSlitRef & \valValKehSlitErr\\
+Reciprocal identity \cref{eq:reciprocal}, default bed, $\delta=0.5$ & \valValRecipPresent & \valValRecipRef & \valValRecipErr\\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \TODO{Validation table, convergence table and the results subsections.}
