@@ -138,8 +138,10 @@ def background(p):
         else:
             B = Background(floor_of(p), W / 2, W / 2)
             B.bed._amp = {}
-            with open(f, 'wb') as fh:
+            tmp = f.with_suffix(f'.{os.getpid()}.tmp')
+            with open(tmp, 'wb') as fh:
                 pickle.dump(B, fh)
+            os.replace(tmp, f)
             _BG[k] = B
     return _BG[k], p['h1'] - W / 2                    # sphere axis sits at x = shift in centred coordinates
 
