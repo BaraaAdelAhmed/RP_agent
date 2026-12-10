@@ -113,7 +113,6 @@ def plot_family(ax, fam, log=True, stem=None, panel=None, xname='delta', xscale=
 def finish(fig, stem):
     FIG.mkdir(exist_ok=True)
     fig.savefig(FIG / f"{stem}.pdf", bbox_inches='tight', pad_inches=0.02)
-    fig.savefig(FIG / f"{stem}.png", dpi=200, bbox_inches='tight', pad_inches=0.02)
     plt.close(fig)
 
 

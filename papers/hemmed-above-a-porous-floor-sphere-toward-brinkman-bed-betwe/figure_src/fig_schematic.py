@@ -125,7 +125,6 @@ def main():
     ax.set_ylim(z0 - 0.1, z1 + 0.15)
     OUT.mkdir(exist_ok=True)
     fig.savefig(OUT / 'schematic.pdf', bbox_inches='tight', pad_inches=0.02)
-    fig.savefig(OUT / 'schematic.png', dpi=300, bbox_inches='tight', pad_inches=0.02)
 
 
 if __name__ == '__main__':

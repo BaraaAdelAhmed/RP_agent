@@ -1,6 +1,6 @@
 # Build report — hemmed-above-a-porous-floor-sphere-toward-brinkman-bed-betwe
 
-Run at 2026-12-10 12:43
+Run at 2026-12-10 12:54
 
 ## 1. Solver tests
 
@@ -8,33 +8,33 @@ Run at 2026-12-10 12:43
 
 ```
 PASS  test_background.py::test_brinkman_tends_to_rigid  (0.4s)
-PASS  test_background.py::test_rigid_background_flow  (23.3s)
+PASS  test_background.py::test_rigid_background_flow  (18.4s)
 PASS  test_background.py::test_rigid_reflection_and_gradient  (0.1s)
-PASS  test_images.py::test_brenner_rigid_plane  (4.6s)
+PASS  test_images.py::test_brenner_rigid_plane  (4.7s)
 PASS  test_images.py::test_brock_unbounded  (0.0s)
 PASS  test_images.py::test_faltas2021_far_field  (0.3s)
-PASS  test_images.py::test_floor_conditions_with_creep  (0.3s)
+PASS  test_images.py::test_floor_conditions_with_creep  (0.4s)
 PASS  test_images.py::test_harmonic_ladder  (0.0s)
-PASS  test_images.py::test_independent_solver_m0_m1  (3.2s)
-PASS  test_images.py::test_keh_chen_2003_single_wall  (50.5s)
+PASS  test_images.py::test_independent_solver_m0_m1  (2.9s)
+PASS  test_images.py::test_keh_chen_2003_single_wall  (47.3s)
 PASS  test_images.py::test_spectrum_equals_physical_field  (0.1s)
 PASS  test_images.py::test_unbounded_slip_sphere  (0.0s)
 PASS  test_walls.py::test_blake_equals_fourier_rigid_reflection  (0.2s)
-PASS  test_walls.py::test_green_table_brinkman  (16.5s)
-PASS  test_walls.py::test_keh_chen_2003_slit  (20.1s)
+PASS  test_walls.py::test_green_table_brinkman  (15.5s)
+PASS  test_walls.py::test_keh_chen_2003_slit  (18.1s)
 ```
 
 ## 2. Pipeline
 
 | Script | Exit | Time (s) |
 |---|---|---|
-| code/production.py | 0 | 0.3 |
-| code/validation.py | 0 | 0.4 |
-| code/accuracy.py | 0 | 0.4 |
-| code/record_results.py | 0 | 2.7 |
+| code/production.py | 0 | 0.5 |
+| code/validation.py | 0 | 0.5 |
+| code/accuracy.py | 0 | 0.5 |
+| code/record_results.py | 0 | 3.4 |
 | figure_src/fig_schematic.py | 0 | 1.3 |
-| figure_src/figures.py | 0 | 6.3 |
-| figure_src/fig_background.py | 0 | 153.7 |
+| figure_src/figures.py | 0 | 5.7 |
+| figure_src/fig_background.py | 0 | 128.4 |
 
 ## 3. Figures
 
@@ -46,7 +46,7 @@ clean
 
 ## 5. Figure data
 
-1 visibility warnings (`rp.py curves`)
+0 visibility warnings (`rp.py curves`)
 
 ## 6. LaTeX checks
 
