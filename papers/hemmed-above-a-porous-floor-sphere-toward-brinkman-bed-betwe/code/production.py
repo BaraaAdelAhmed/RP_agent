@@ -269,7 +269,8 @@ def main():
     # expensive cases first (large delta and wide channels have more sources)
     todo.sort(key=lambda c: -((c['h1'] or 0) + (c['h2'] or 0) + c['delta']))
     t0 = time.time()
-    with ProcessPoolExecutor(a.workers, mp_context=ctx, max_tasks_per_child=4) as ex:
+    # spawned workers, recycled every 4 cases, bound the memory of the per-worker table cache
+    with ProcessPoolExecutor(a.workers, mp_context=get_context('spawn'), max_tasks_per_child=4) as ex:
         futs = [ex.submit(worker, c) for c in todo]
         for i, f in enumerate(as_completed(futs)):
             fig, st, dt = f.result()
