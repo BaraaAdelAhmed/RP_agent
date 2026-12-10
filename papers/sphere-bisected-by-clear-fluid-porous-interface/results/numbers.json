@@ -1,0 +1,29 @@
+{
+ "CornerPfive": {
+  "value": 0.6934094496859187,
+  "fmt": "{:.3f}",
+  "text": "0.693",
+  "desc": "leading corner exponent, no slip, lambda=5.0",
+  "unit": "",
+  "source": "code/corner.py",
+  "recorded_at": 1796934836.2071707
+ },
+ "CornerPtwenty": {
+  "value": 0.49079441551678227,
+  "fmt": "{:.3f}",
+  "text": "0.491",
+  "desc": "leading corner exponent, no slip, lambda=20.0",
+  "unit": "",
+  "source": "code/corner.py",
+  "recorded_at": 1796934836.3763237
+ },
+ "CornerPtwo": {
+  "value": 0.9138703836619492,
+  "fmt": "{:.3f}",
+  "text": "0.914",
+  "desc": "leading corner exponent, no slip, lambda=2.0",
+  "unit": "",
+  "source": "code/corner.py",
+  "recorded_at": 1796934836.066948
+ }
+}

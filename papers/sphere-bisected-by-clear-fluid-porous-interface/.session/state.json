@@ -1,13 +1,18 @@
 {
-  "stage": "structure",
+  "stage": "drafting",
   "novelty_approved": true,
-  "structure_approved": false,
-  "working_title": "",
+  "structure_approved": true,
+  "working_title": "Mobilities of a slip sphere bisected by a permeable fluid--porous interface",
   "novelty_verdict": "Novel (medium-high confidence)",
   "approvals": [
     {
       "gate": "novelty",
       "quote": "I agree with the verdict, go ahead to titles and structure",
+      "verified_by_hook": true
+    },
+    {
+      "gate": "structure",
+      "quote": "title mobilities of a slip sphere bisected by a permeable fluid\u2013porous interface, I approve the structure, go ahead",
       "verified_by_hook": true
     }
   ],
