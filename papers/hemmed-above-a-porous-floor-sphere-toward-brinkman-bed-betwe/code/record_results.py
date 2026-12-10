@@ -1,0 +1,151 @@
+"""Numbers quoted in the Results and Conclusion, recorded as \\val macros from the production cache (code/production.py)
+and from a few bed-only solves (the far-field thermal-image check). Run with
+`python3 scripts/rp.py run <slug> code/record_results.py`."""
+import numpy as np
+
+import production as PR
+from solver import Thermophoresis, brock
+from rp_agent.numbers import record
+
+CB = PR.CB_REF
+
+
+def table():
+    cache = {PR.ckey(r['params']): r['result'] for r in PR.load_results()}
+    return [(c, cache[PR.ckey(c)]) for c in PR.all_cases() if PR.ckey(c) in cache]
+
+
+R = table()
+
+
+def get(fig=None, **kw):
+    out = []
+    for p, r in R:
+        if fig and p['fig'] != fig:
+            continue
+        ok = True
+        for k, v in kw.items():
+            pv = p.get(k)
+            if v is None:
+                ok &= pv is None
+            elif pv is None:
+                ok = False
+            else:
+                ok &= abs(pv - v) < 1e-9
+        if ok:
+            out.append(r)
+    if len(out) != 1:
+        raise KeyError(f"{fig} {kw}: {len(out)} matches")
+    return out[0]
+
+
+def parts(r):
+    ua = -r['Ua'] / r['U0']
+    ub = -CB * r['Ub'] / r['U0']
+    return ua, ub, ua + ub
+
+
+def rec(name, v, fmt="{:.3f}", desc=""):
+    record(name, float(v), fmt=fmt, desc=desc)
+
+
+# --- P1: permeability, near contact (delta = 0.05) with walls (h = 2) and bed only
+for a, n in ((1.0, 'One'), (10.0, 'Ten'), (1000.0, 'Rigid')):
+    rec(f"PoneWall{n}", parts(get('P1', alpha=a, delta=0.05, h1=2.0))[2], desc=f"U*, alpha={a}, delta=0.05, h=2")
+    rec(f"PoneBed{n}", parts(get('P1', alpha=a, delta=0.05, h1=None))[2], desc=f"U*, alpha={a}, delta=0.05, bed only")
+
+# --- P2: bed conductivity at delta = 0.05 (h = 2), with the split into U_a* and the bed-creep share
+for kb, n in ((0.1, 'Low'), (10.0, 'High')):
+    ua, ub, u = parts(get('P2', kb=kb, delta=0.05))
+    rec(f"PtwoU{n}", u, desc=f"U*, k_b*={kb}, delta=0.05")
+    rec(f"PtwoUa{n}", ua, desc=f"U_a*, k_b*={kb}, delta=0.05")
+    rec(f"PtwoCreep{n}", ub, fmt="{:.3f}", desc=f"C_s^b U_b*, k_b*={kb}, delta=0.05")
+
+# --- far-field thermal image: U*(k_b*) - U*(1) against A R_T / (4 h^3), bed only, no creep
+p = PR.BASE
+c = p['Ct']
+A = (1 / p['kp'] - 1 + c) / (1 + 2 * c + 2 / p['kp'])
+rec("DipoleA", A, desc="dipole coefficient A of the particle's temperature disturbance")
+fl = PR.floor_of(p)
+U0 = brock(p['kp'], p['Cs'], p['Ct'], p['Cm'])
+for h, n in ((4.0, 'Four'), (6.0, 'Six')):
+    u = {}
+    for kb in (0.1, 1.0):
+        s = Thermophoresis(fl, h, kb, p['kp'], Ct=c, Cm=p['Cm'], Cs=p['Cs'], Cb=0.0, N=10, mmax=1)
+        u[kb] = -s.solve(('Uz',))['Uz'] / U0
+    RT = (1 - 0.1) / (1 + 0.1)
+    rec(f"ImageNum{n}", u[0.1] - u[1.0], fmt="{:.2e}", desc=f"U*(k_b*=0.1) - U*(1), bed only, h={h}")
+    rec(f"ImageFormula{n}", A * RT / (4 * h ** 3), fmt="{:.2e}", desc=f"A R_T/(4h^3), k_b*=0.1, h={h}")
+
+# --- P3: channel width near contact; creep screening by the walls
+for w, n in ((1.5, 'Narrow'), (5.0, 'Wide')):
+    ua, ub, u = parts(get('P3', delta=0.05, h1=w))
+    rec(f"PthreeU{n}", u, desc=f"U*, h1=h2={w}, delta=0.05")
+    rec(f"PthreeCreep{n}", ub, desc=f"C_s^b U_b*, h1=h2={w}, delta=0.05")
+ua, ub, u = parts(get('P1', alpha=10.0, delta=0.05, h1=None))
+rec("PthreeUNone", u, desc="U*, no walls, delta=0.05")
+rec("PthreeCreepNone", ub, desc="C_s^b U_b*, no walls, delta=0.05")
+for w, n in ((1.5, 'Narrow'),):
+    rec(f"PthreeUaOne{n}", parts(get('P3', delta=1.0, h1=w))[0], desc=f"U_a*, h1=h2={w}, delta=1")
+rec("PthreeUaOneNone", parts(get('P1', alpha=10.0, delta=1.0, h1=None))[0], desc="U_a*, no walls, delta=1")
+# slit values (no bed)
+for w, n in ((1.5, 'Narrow'), (2.0, 'Default'), (5.0, 'Wide')):
+    rec(f"Slit{n}", parts(get('SLIT', h1=w))[2], fmt="{:.4f}", desc=f"U*, slit h1=h2={w}, no bed")
+
+# --- interaction of bed and walls (creative angle 3): U*_full - U*_bed - U*_slit + 1, h = 2
+for d, n in ((0.2, 'Close'), (1.0, 'One'), (3.0, 'Three')):
+    full = parts(get('P1', alpha=10.0, delta=d, h1=2.0))[2]
+    bed = parts(get('P1', alpha=10.0, delta=d, h1=None))[2]
+    slit = parts(get('SLIT', h1=2.0))[2]
+    rec(f"Interact{n}", full - bed - slit + 1.0, fmt="{:+.3f}", desc=f"interaction term, delta={d}, h=2")
+
+# --- P5: stress-jump coefficient near contact
+for b, n in ((-1.0, 'MinusOne'), (-0.5, 'MinusHalf'), (0.0, 'Zero'), (1.0, 'One')):
+    try:
+        rec(f"PfiveU{n}", parts(get('P5', beta=b, delta=0.05))[2], desc=f"U*, beta={b}, delta=0.05")
+    except KeyError:
+        pass
+
+# --- P7: bed creep share near contact (default C_s^b = 1.17) and for C_s^b = 2
+ua, ub, u = parts(get('P1', alpha=10.0, delta=0.05, h1=2.0))
+rec("PsevenUa", ua, desc="U_a*, delta=0.05, h=2")
+rec("PsevenU", u, desc="U*, C_s^b=1.17, delta=0.05, h=2")
+rec("PsevenUtwo", ua + 2.0 / CB * ub, desc="U*, C_s^b=2, delta=0.05, h=2")
+
+rec("PsevenArrest", ua / (-ub / CB), fmt="{:.1f}", desc="C_s^b that stops the particle, delta=0.05, h=2")
+
+# --- P6: particle conductivity at delta = 0.2, the creep-free part and the bed-creep share at the ends
+rows = get('P6', delta=0.2)['rows']
+for row, n in ((min(rows, key=lambda q: q['kp']), 'Low'), (max(rows, key=lambda q: q['kp']), 'High')):
+    rec(f"PsixUa{n}", -row['Ua'] / row['U0'], desc=f"U_a*, k*={row['kp']:g}, delta=0.2")
+    rec(f"PsixCreep{n}", -CB * row['Ub'] / row['U0'], fmt="{:+.3f}", desc=f"C_s^b U_b*, k*={row['kp']:g}, delta=0.2")
+
+# --- P8: wall creep on the axis (h = 2)
+r = get('P8', delta=10.0, h1=2.0)
+uw = -r['Uw'] / r['U0']
+rec("PeightUw", uw, fmt="{:.2f}", desc="U_w* per unit C_s^w on the axis, delta=10, h=2")
+rec("PeightTot", parts(r)[2] + CB * uw, fmt="{:.2f}", desc="U_tot* with C_s^w=1.17, axis, delta=10")
+r = get('P8', delta=0.05, h1=2.0)
+rec("PeightUwClose", -r['Uw'] / r['U0'], fmt="{:.2f}", desc="U_w* per unit C_s^w on the axis, delta=0.05")
+
+# --- arrest near the walls (W = 6): smallest positive C_s^w* over the computed positions, per delta
+for d, n in ((1.0, 'One'), (3.0, 'Three')):
+    best = np.inf
+    for p_, r_ in R:
+        if p_['fig'] == 'P4' and abs(p_['delta'] - d) < 1e-9 and abs(p_['h1'] + p_['h2'] - 6.0) < 1e-9:
+            uw = -r_['Uw'] / r_['U0']
+            if uw < 0:
+                best = min(best, parts(r_)[2] / (-uw))
+    if np.isfinite(best):
+        rec(f"Arrest{n}", best, fmt="{:.2f}", desc=f"smallest arresting C_s^w, W=6, delta={d}")
+
+# --- convergence (CONV): spread in N = 8..14 and the change with the fine layout
+for d, n in ((0.2, 'Close'), (1.0, 'One')):
+    us = [parts(r_)[2] for p_, r_ in R if p_['fig'] == 'CONV' and abs(p_['delta'] - d) < 1e-9
+          and p_.get('lay') != 'b']
+    rec(f"ConvN{n}", max(us) - min(us), fmt="{:.0e}", desc=f"spread of U* over N=8..14, delta={d}")
+    a_ = [parts(r_)[2] for p_, r_ in R if p_['fig'] == 'CONV' and abs(p_['delta'] - d) < 1e-9 and p_.get('N') == 12
+          and p_.get('lay') != 'b']
+    b_ = [parts(r_)[2] for p_, r_ in R if p_['fig'] == 'CONV' and abs(p_['delta'] - d) < 1e-9 and p_.get('lay') == 'b']
+    rec(f"ConvLay{n}", abs(b_[0] - a_[0]), fmt="{:.1e}", desc=f"change of U* with the fine wall layout, delta={d}")
+print("recorded")

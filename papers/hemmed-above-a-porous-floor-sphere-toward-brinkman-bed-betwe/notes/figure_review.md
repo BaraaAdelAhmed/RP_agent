@@ -86,3 +86,38 @@ At delta >= 0.5 narrower channels give lower U*, as predicted. Below delta ~ 0.3
 the opposing bed creep drops from -0.109 (no walls) to -0.071 (h = 1.5): the walls, held at T_inf, pin T' = 0 and
 cut off the tangential gradient along the bed surface beside the sphere. Near contact the bed resistance dominates
 the drag, so the creep screening outweighs the extra wall drag.
+
+### Far-field limit: prediction of a 1/delta approach WRONG; data follow h^-3
+The force-free particle carries no Stokeslet, so the hydrodynamic reflection is O(h^-3), not O(h^-1). Bed only,
+alpha = 10: (1 - U*) h^3 = 0.67 at delta = 10 and 0.61 at delta = 7, consistent with h^-3.
+
+### P1 (permeability): as predicted
+More permeable beds give larger U* near contact (alpha = 1: 0.98, alpha = 1000: 0.31 at delta = 0.05 with walls);
+U* monotone in delta for alpha >= 3. For alpha = 1, U* has a shallow minimum near delta ~ 0.3 above the bed alone
+(the bed hardly resists, and the creep term varies non-monotonically); differences are 5e-3, above the accuracy.
+
+### P4 (off-centre): prediction of a decrease toward the wall WRONG; U* mostly increases (< 1.5 %)
+Walls at T_inf enhance thermophoresis parallel to them (Keh & Chen 2003, isothermal wall: U* = 1.0089 > 1 at
+a/b = 0.8, k* = 10, reproduced in the validation table) and screen the bed creep; this nearly compensates the wall
+drag. Symmetric in x_c by construction (computed for x_c >= 0, mirrored).
+
+### P5 (stress jump): predicted weak effect holds for beta >= 0; strong as beta -> -sqrt(gamma)
+The toroidal denominator kappa + gamma lambda + S -> alpha (sqrt(gamma) + beta) as kappa -> 0: the long-wave
+interfacial friction vanishes at beta = -sqrt(gamma) (-1 here). The drag factor at delta = 0.05 falls from 4.39
+(beta = 0) to 2.78 (beta = -1) and U* rises above 1. beta = -0.5 added to show the approach.
+
+### P6 (particle conductivity): not anticipated in detail; explained
+U_a* rises monotonically with k*; the bed-creep share changes sign at k* ~ 1.1 (A = 0): +0.013 at k* = 0.1,
+-0.138 at k* = 100 (delta = 0.2). The maximum of U* near k* ~ 2 is the crossing of the two trends.
+
+### P7 (bed creep): as predicted
+Bed creep opposes deposition and grows as delta -> 0; exact linearity in C_s^b.
+
+### P8 / arrest (wall creep): as predicted, quantified
+On the axis U_w* = 1.26 per unit C_s^w far from the bed (descending core); it decays toward the bed. In W = 4 the
+share is positive at every accessible x_c (no arrest with C_s^w > 0); in W = 6 it reverses within ~1.2a of the
+walls. Extra x_c = 1.5, 1.6, 1.7 computed to resolve the arresting coefficient.
+
+### Background flow: as predicted, plus seepage
+Fully developed zero-flux profile from about one width above the bed; near the bed the core stream enters the bed
+and returns near the wall feet (v_z = -0.08 C_s^w across the core at z = 0.25a).
