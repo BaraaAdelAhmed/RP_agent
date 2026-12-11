@@ -1,0 +1,205 @@
+\section{Results and discussion}
+\label{sec:results}
+
+The resistance of a bisected sphere is governed by four parameters: the permeability parameter $\alpha$, which compares the radius with the screening length of the porous medium; the viscosity ratio $\lambda$; the slip parameter $\beta$; and the stress-jump coefficient $\beta_s$. Before the dependence of the five coefficients on these parameters is described, the accuracy of the computations is established, since the contact circle, where the sphere meets the interface, is the most demanding part of the problem. The computed flows are then used to explain how the two media share the load and how the interface couples them.
+
+\subsection{Numerical setup, convergence and validation}
+\label{sec:validation}
+
+The parameters of the computations are listed in \cref{tab:parameters}. The coefficients were computed on $201$ values of $\alpha$, spaced geometrically between $0.01$ and $10$, for the viscosity ratios $\lambda = 0.5$, $1$, $2$ and $5$, the slip parameters $\beta = \infty$ (no slip), $10$, $1$ and $0.1$, and the stress-jump coefficients $\beta_s = -1$, $-0.5$, $0$, $0.5$ and $1$; a second set covers $201$ values of $\beta$ between $0.01$ and $1000$ at four values of $\alpha$. The upper limit $\alpha = 10$ is set by the method: at larger $\alpha$ the porous flow is confined to layers of thickness $1/\alpha$ along the sphere and the interface, the porous rings must then lie within a fraction of a radius of the surface, and the convergence in $N_r$ slows down. The coefficients are reported in the normalised forms \cref{eq:normalised}, which equal one for a no-slip sphere in an unbounded clear liquid.
+
+\begin{table}[!htbp]
+\centering
+\caption{Discretisation parameters of the method of fundamental solutions used for all results.}
+\label{tab:parameters}
+\begin{tabular}{@{}llr@{}}
+\toprule Quantity & Symbol & Value \\
+\midrule Rings per hemisphere ($\alpha \le 3$ / $\alpha > 3$) & $N_r$ & $12$ / $16$ \\
+Corner rings per side, distances & $N_c$, $d_\ell$ & $2$; $0.25$, $0.125$ \\
+Radius of the interior ring hemisphere & $R_C$, $R_P$ & $0.6$, $\max(0.6, 1 - 3/\alpha)$ \\
+Collocation points per hemisphere, grading & $M$, $g$ & $3N_r$, $2$ \\
+Quadrature nodes for the loads per hemisphere & $M_f$ & $60$ \\
+Wavenumber cut-off & $k_{\max}$ & $30/\min|z_0|$ \\
+Gauss nodes per wavenumber panel, panel width & & $10$, $2$ \\
+Azimuthal nodes of the free-space ring fields & $N_\phi$ & $\max(128, 30\rho_0/d)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:convergence} shows the five coefficients for six cases as the number of rings grows from $12$ to $24$ per hemisphere. The cases cover equal and unequal viscosities, a stress jump, strong screening and slip. In the cases with $\alpha \le 2$ the coefficients settle to four or five significant digits already at $N_r = 12$. The slowest convergence occurs for strong screening, $\alpha = 10$, with $\lambda = 5$ and $\beta = 1$ (case F), where the porous rings must resolve a boundary layer of thickness $0.1$: there $f_p$ changes in the third digit between $N_r = 12$ and $16$. Over all cases the production discretisation differs from the result with $N_r = 24$ by at most \valConvMaxErr\% in the four diagonal coefficients, and the coupling coefficient by at most \valConvCoupErr\% of $K_p^t$. The coupling is computed twice, from the force in the rotation problem and from the torque in the translation problem, and the two values agree to \valConvRecip\% of $K_p^t$, as the reciprocal theorem requires (columns $c$ and $c'$ of the table). In case F the coupling is two orders of magnitude smaller than in the other cases and changes sign with the viscosity contrast, so only its first digit is reliable there; it is so small that the parallel motion is practically uncoupled.
+
+\begin{table}[!htbp]
+\centering
+\caption{Convergence of the normalised coefficients \cref{eq:normalised} with the number of rings $N_r$ per hemisphere. Cases: A, $(\alpha, \lambda, \beta_s, \beta) = (1, 1, 0, \infty)$; B, $(2, 2, 0.5, \infty)$; C, $(2, 5, 0, \infty)$; D, $(10, 1, 0, \infty)$; E, $(2, 2, 0, 1)$; F, $(10, 5, 0, 1)$. The coupling is computed from the force in the rotation problem ($c$) and from the torque in the translation problem ($c'$).}
+\label{tab:convergence} \small
+\begin{tabular}{@{}clrrrrrr@{}}
+\toprule Case & $N_r$ & $f_n$ & $g_n$ & $f_p$ & $g_p$ & $c$ & $c'$ \\
+\midrule \multirow{4}{*}{A} & $12$ & $\valConvATwelvefn$ & $\valConvATwelvegn$ & $\valConvATwelvefp$ & $\valConvATwelvegp$ & $\valConvATwelvec$ & $\valConvATwelvecc$ \\
+ & $16$ & $\valConvASixteenfn$ & $\valConvASixteengn$ & $\valConvASixteenfp$ & $\valConvASixteengp$ & $\valConvASixteenc$ & $\valConvASixteencc$ \\
+ & $20$ & $\valConvATwentyfn$ & $\valConvATwentygn$ & $\valConvATwentyfp$ & $\valConvATwentygp$ & $\valConvATwentyc$ & $\valConvATwentycc$ \\
+ & $24$ & $\valConvATwentyfourfn$ & $\valConvATwentyfourgn$ & $\valConvATwentyfourfp$ & $\valConvATwentyfourgp$ & $\valConvATwentyfourc$ & $\valConvATwentyfourcc$ \\
+\midrule \multirow{4}{*}{B} & $12$ & $\valConvBTwelvefn$ & $\valConvBTwelvegn$ & $\valConvBTwelvefp$ & $\valConvBTwelvegp$ & $\valConvBTwelvec$ & $\valConvBTwelvecc$ \\
+ & $16$ & $\valConvBSixteenfn$ & $\valConvBSixteengn$ & $\valConvBSixteenfp$ & $\valConvBSixteengp$ & $\valConvBSixteenc$ & $\valConvBSixteencc$ \\
+ & $20$ & $\valConvBTwentyfn$ & $\valConvBTwentygn$ & $\valConvBTwentyfp$ & $\valConvBTwentygp$ & $\valConvBTwentyc$ & $\valConvBTwentycc$ \\
+ & $24$ & $\valConvBTwentyfourfn$ & $\valConvBTwentyfourgn$ & $\valConvBTwentyfourfp$ & $\valConvBTwentyfourgp$ & $\valConvBTwentyfourc$ & $\valConvBTwentyfourcc$ \\
+\midrule \multirow{4}{*}{C} & $12$ & $\valConvCTwelvefn$ & $\valConvCTwelvegn$ & $\valConvCTwelvefp$ & $\valConvCTwelvegp$ & $\valConvCTwelvec$ & $\valConvCTwelvecc$ \\
+ & $16$ & $\valConvCSixteenfn$ & $\valConvCSixteengn$ & $\valConvCSixteenfp$ & $\valConvCSixteengp$ & $\valConvCSixteenc$ & $\valConvCSixteencc$ \\
+ & $20$ & $\valConvCTwentyfn$ & $\valConvCTwentygn$ & $\valConvCTwentyfp$ & $\valConvCTwentygp$ & $\valConvCTwentyc$ & $\valConvCTwentycc$ \\
+ & $24$ & $\valConvCTwentyfourfn$ & $\valConvCTwentyfourgn$ & $\valConvCTwentyfourfp$ & $\valConvCTwentyfourgp$ & $\valConvCTwentyfourc$ & $\valConvCTwentyfourcc$ \\
+\midrule \multirow{4}{*}{D} & $12$ & $\valConvDTwelvefn$ & $\valConvDTwelvegn$ & $\valConvDTwelvefp$ & $\valConvDTwelvegp$ & $\valConvDTwelvec$ & $\valConvDTwelvecc$ \\
+ & $16$ & $\valConvDSixteenfn$ & $\valConvDSixteengn$ & $\valConvDSixteenfp$ & $\valConvDSixteengp$ & $\valConvDSixteenc$ & $\valConvDSixteencc$ \\
+ & $20$ & $\valConvDTwentyfn$ & $\valConvDTwentygn$ & $\valConvDTwentyfp$ & $\valConvDTwentygp$ & $\valConvDTwentyc$ & $\valConvDTwentycc$ \\
+ & $24$ & $\valConvDTwentyfourfn$ & $\valConvDTwentyfourgn$ & $\valConvDTwentyfourfp$ & $\valConvDTwentyfourgp$ & $\valConvDTwentyfourc$ & $\valConvDTwentyfourcc$ \\
+\midrule \multirow{4}{*}{E} & $12$ & $\valConvETwelvefn$ & $\valConvETwelvegn$ & $\valConvETwelvefp$ & $\valConvETwelvegp$ & $\valConvETwelvec$ & $\valConvETwelvecc$ \\
+ & $16$ & $\valConvESixteenfn$ & $\valConvESixteengn$ & $\valConvESixteenfp$ & $\valConvESixteengp$ & $\valConvESixteenc$ & $\valConvESixteencc$ \\
+ & $20$ & $\valConvETwentyfn$ & $\valConvETwentygn$ & $\valConvETwentyfp$ & $\valConvETwentygp$ & $\valConvETwentyc$ & $\valConvETwentycc$ \\
+ & $24$ & $\valConvETwentyfourfn$ & $\valConvETwentyfourgn$ & $\valConvETwentyfourfp$ & $\valConvETwentyfourgp$ & $\valConvETwentyfourc$ & $\valConvETwentyfourcc$ \\
+\midrule \multirow{4}{*}{F} & $12$ & $\valConvFTwelvefn$ & $\valConvFTwelvegn$ & $\valConvFTwelvefp$ & $\valConvFTwelvegp$ & $\valConvFTwelvec$ & $\valConvFTwelvecc$ \\
+ & $16$ & $\valConvFSixteenfn$ & $\valConvFSixteengn$ & $\valConvFSixteenfp$ & $\valConvFSixteengp$ & $\valConvFSixteenc$ & $\valConvFSixteencc$ \\
+ & $20$ & $\valConvFTwentyfn$ & $\valConvFTwentygn$ & $\valConvFTwentyfp$ & $\valConvFTwentygp$ & $\valConvFTwentyc$ & $\valConvFTwentycc$ \\
+ & $24$ & $\valConvFTwentyfourfn$ & $\valConvFTwentyfourgn$ & $\valConvFTwentyfourfp$ & $\valConvFTwentyfourgp$ & $\valConvFTwentyfourc$ & $\valConvFTwentyfourcc$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The validation rests on three exact results and one independent solver, collected in \cref{tab:limits}. When both half-spaces hold the same clear liquid, the interface disappears and the coefficients must reduce to the results for a slip sphere in an unbounded liquid quoted in \cref{sec:limits}; when both hold the same Brinkman medium, they must reduce to the closed-form results of Faltas et al.~\cite{faltas2021mobilities} for a slip sphere in a Brinkman medium, and the coupling must vanish in both cases. The computed coefficients reproduce these limits with a largest relative error of \valValLimitErr. At $\alpha = 0$ the viscosity duality of \cref{sec:limits} relates the coefficients at $\lambda = 2$ and $\lambda = 1/2$; it holds with a relative defect of \valValDual{} for the diagonal coefficients and \valValDualC{} for the coupling. Because the duality maps the discrete problem onto itself, this checks the implementation of the interface conditions and of the two-medium Green's function rather than the discretisation error, which \cref{tab:convergence} measures. Finally, a sphere lying wholly in the clear liquid with its centre at height $3/2$ above a Brinkman half-space with $\alpha = 2$, $\lambda = 3/2$ and $\beta_s = 0.3$ was computed both by the present code and by an independent solver that expands the flow about the sphere in Lamb's solution and represents the half-space by Fourier integrals. The two agree to a relative difference of \valValAboveErr{} in every coefficient, which verifies the reflected and transmitted parts of the Green's function independently of the sphere geometry studied here.
+
+\begin{table}[!htbp]
+\centering
+\caption{Validation of the computed resistance coefficients (un-normalised) against exact limits, the duality \cref{eq:duality} (the $\lambda = 2$ values are twice those at $\lambda = 1/2$, the coupling with reversed sign) and an independent solver. For the exact limits the magnitude of the computed coupling is given.}
+\label{tab:limits} \small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule Test & $K_n^t$ & $K_p^t$ & $K_n^r$ & $K_p^r$ & $K^c$ \\
+\midrule Clear liquid, $\beta = \infty$: computed & $\valValBasNKnt$ & $\valValBasNKpt$ & $\valValBasNKnr$ & $\valValBasNKpr$ & $\valValBasNKc$ \\
+\quad exact (Basset) & $\valValBasNExT$ & $\valValBasNExT$ & $\valValBasNExR$ & $\valValBasNExR$ & $0$ \\
+Clear liquid, $\beta = 1$: computed & $\valValBasSKnt$ & $\valValBasSKpt$ & $\valValBasSKnr$ & $\valValBasSKpr$ & $\valValBasSKc$ \\
+\quad exact (Basset) & $\valValBasSExT$ & $\valValBasSExT$ & $\valValBasSExR$ & $\valValBasSExR$ & $0$ \\
+Brinkman, $\alpha = 2$, $\lambda = 1$, $\beta = \infty$: computed & $\valValBriNKnt$ & $\valValBriNKpt$ & $\valValBriNKnr$ & $\valValBriNKpr$ & $\valValBriNKc$ \\
+\quad exact~\cite{faltas2021mobilities} & $\valValBriNExT$ & $\valValBriNExT$ & $\valValBriNExR$ & $\valValBriNExR$ & $0$ \\
+Brinkman, $\alpha = 4$, $\lambda = 2$, $\beta = 5$: computed & $\valValBriSKnt$ & $\valValBriSKpt$ & $\valValBriSKnr$ & $\valValBriSKpr$ & $\valValBriSKc$ \\
+\quad exact~\cite{faltas2021mobilities} & $\valValBriSExT$ & $\valValBriSExT$ & $\valValBriSExR$ & $\valValBriSExR$ & $0$ \\
+\midrule Two clear liquids, $\lambda = 2$, $\beta = \infty$ & $\valValDuAKnt$ & $\valValDuAKpt$ & $\valValDuAKnr$ & $\valValDuAKpr$ & $\valValDuAKc$ \\
+\quad $\lambda = 1/2$ & $\valValDuBKnt$ & $\valValDuBKpt$ & $\valValDuBKnr$ & $\valValDuBKpr$ & $\valValDuBKc$ \\
+\midrule Sphere above the bed: present & $\valValAboveKnt$ & $\valValAboveKpt$ & & $\valValAboveKpr$ & $\valValAboveKc$ \\
+\quad Lamb--Fourier solver & $\valValAboveRefKnt$ & $\valValAboveRefKpt$ & & $\valValAboveRefKpr$ & $\valValAboveRefKc$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Resistance coefficients}
+\label{sec:coefficients}
+
+\Cref{fig:p1} shows the normal translation coefficient. At small $\alpha$ the porous medium behaves as a second clear liquid of viscosity $\lambda$, and $f_n$ tends to a constant that lies between the unbounded values $1$ and $\lambda$: \valFnZeroHalf, \valFnZeroOne, \valFnZeroTwo{} and \valFnZeroFive{} for $\lambda = 0.5$, $1$, $2$ and $5$ at $\alpha = 0.01$. As $\alpha$ increases, the Darcy resistance of the matrix takes over and $f_n$ grows towards the quadratic growth $\lambda\alpha^2$ of a sphere pushed through a Darcy medium; at $\alpha = 10$ it reaches \valFnTenHalf, \valFnTenOne, \valFnTenTwo{} and \valFnTenFive. The transition takes place for $\alpha$ of order one, that is, when the screening length $\sqrt{K\mu_e/\mu}$ is comparable with the radius. Slip with $\beta = 1$ (panel b) lowers the drag at every $\alpha$ without changing this picture. The parallel coefficient $f_p$ behaves alike and is smaller than $f_n$ once $\alpha \gtrsim 1$, at $\alpha = 10$ and $\lambda = 1$, for example, $f_p = \valFpTenOne$ against $f_n = \valFnTenOne$, because normal translation forces liquid through the interface while parallel translation mostly shears it.
+
+The dependence on slip is shown in \cref{fig:p2} for $\lambda = 1$. Both translation coefficients fall monotonically from the no-slip value to a finite perfect-slip value as $\beta$ decreases, the change being concentrated in $0.1 \lesssim \beta \lesssim 100$ as for an unbounded sphere. The relative reduction by slip depends on $\alpha$, and not monotonically: the ratio of the normal drag at $\beta = 0.01$ to the no-slip drag is \valSlipNtPointOne{} at $\alpha = 0.1$, close to the unbounded value $2/3$, \valSlipNtOne{} at $\alpha = 1$, \valSlipNtThree{} at $\alpha = 3$ and \valSlipNtTen{} at $\alpha = 10$. Slip is thus most effective when the screening length is a fraction of the radius. A plausible reading is that the viscous shear in the Brinkman layer along the porous hemisphere, which grows like $\lambda\alpha$ and which slip relieves, then carries a large part of the drag, whereas at still larger $\alpha$ the Darcy pressure, of order $\lambda\alpha^2$ and insensitive to slip, takes over.
+
+\Cref{fig:p3} shows the effect of the stress-jump coefficient on the parallel translation coefficient, relative to its value for $\beta_s = 0$. The effect vanishes as $\alpha \to 0$, since the jump $\beta_s\alpha\sqrt{\lambda}\,u_h$ is proportional to $\alpha$, but only slowly: at $\alpha = 0.01$ the value $\beta_s = -1$ still changes $f_p$ by \valJumpPtMinusTenth\%, because the interface traction acts over the large area over which the parallel flow decays. The effect is largest at moderate $\alpha$: $\beta_s = 1$ raises $f_p$ by up to \valJumpPtPlus\% at $\alpha \approx \valJumpPtPlusAlpha$, whereas $\beta_s = -1$ lowers it by up to \valJumpPtMax\% at $\alpha \approx \valJumpPtAlpha$. A positive $\beta_s$ adds friction to the liquid sliding along the interface and resists the parallel motion; a negative one lets the interface supply momentum to the flow. The asymmetry between the two signs reflects the fact that the interfacial work is positive for $\beta_s > 0$ only. The normal coefficient is affected much less, by \valJumpNtMinusTen\% at $\alpha = 10$ for $\beta_s = -1$, because normal motion drives mainly flow across the interface, on which the jump condition does not act. For all computed cases the diagonal coefficients stay positive (the smallest normalised value is \valDiagMin) and the parallel block stays positive definite, with $(K_p^t K_p^r - (K^c)^2)/(K_p^t K_p^r) \ge \valPosDefMin$; the range $|\beta_s| \le 1$ reported by Ochoa-Tapia and Whitaker~\cite{ochoatapia1995momentum} is therefore physically admissible for the bisected sphere even though $\beta_s < 0$ is not covered by the dissipation argument.
+
+The rotation coefficients are shown in \cref{fig:p4,fig:p5}. The in-plane coefficient $g_p$ follows the pattern of the translation coefficients but grows only linearly at large $\alpha$, since the torque on a rotating sphere comes from the viscous shear in a Brinkman layer of thickness $1/\alpha$ rather than from a pressure field. With $\beta = 1$ (\cref{fig:p4}b) the dependence on both $\alpha$ and $\lambda$ is much weaker, since the torque is then limited by the slip at the surface. \Cref{fig:p5} shows this limitation directly: as $\beta \to 0$ both rotation coefficients tend to $\beta/3$ for every $\alpha$, the torque of a slipping sphere being set by the slip friction $\beta(\bm{u} - \bm{V})$ with $\bm{u} \approx \bm{0}$, independently of the surrounding media. The curves for different $\alpha$ separate only for $\beta \gtrsim 1$, where the surrounding flow starts to matter.
+
+\subsection{How far the interface couples the two media}
+\label{sec:halfsum}
+
+A natural estimate of the coefficients treats the two hemispheres as independent, each loaded as half of a sphere in its own unbounded medium,
+\begin{equation}
+K_{\mathrm{half}} = \tfrac{1}{2}\left(K_{\mathrm{clear}} + K_{\mathrm{Brinkman}}(\lambda, \alpha, \beta)\right),
+\label{eq:halfsum}
+\end{equation}
+with $K_{\mathrm{clear}}$ the slip-sphere result in a clear liquid and $K_{\mathrm{Brinkman}}$ the result of Faltas et al.~\cite{faltas2021mobilities} with the same dimensional slip coefficient. For rotation about the normal and translation parallel to the plane, each half of an unbounded sphere sees a flow that is symmetric about $z = 0$ and carries exactly half the load, so \cref{eq:halfsum} would be exact if the interface did not transmit stress between the media. The deviation from it therefore measures the interaction across the interface. For $\alpha \to 0$ and no slip, the estimate is exact for rotation about the normal: the azimuthal flow $u_\phi = \Omega\rho/r^3$ of the unbounded rotating sphere satisfies the Stokes equations in both media, is continuous across $z = 0$, and has $\partial u_\phi/\partial z = 0$ there, so that the shear stress vanishes on both sides of the interface for any viscosity ratio. Each hemisphere then carries half the torque of a sphere in its own liquid, and $g_n = (1 + \lambda)/2$ exactly; the computed values at $\alpha = 0.01$ agree with this to a relative difference of \valGnZeroErr.
+
+\Cref{fig:halfsum} shows the ratio of each coefficient to \cref{eq:halfsum}. For $\lambda = 1$ and no slip, the normal translation coefficient exceeds the estimate by up to \valHalfNtDev\% at $\alpha \approx \valHalfNtAlpha$, while the parallel translation coefficient falls below it by \valHalfPtDev\% at $\alpha = \valHalfPtAlpha$, the end of the computed range, with the deviation still growing; the rotation coefficients exceed the estimate by \valHalfNrDev\% and \valHalfPrDev\% at $\alpha = 10$. Over all viscosity ratios and both slip values, the largest deviation is \valHalfMaxDev\%. The signs admit a simple interpretation. In normal translation the porous half pushes liquid into the clear half and the clear half pulls liquid out of the porous medium, so the interface makes each hemisphere work against the flow driven by the other, and the drag exceeds the sum of the parts. In parallel translation the clear liquid, which offers the smaller resistance, is entrained along the interface and carries part of the load that the porous hemisphere would bear alone, so the drag is below the sum. The estimate is thus a useful first guess within some tens of per cent, but the interface interaction is not a small correction at $\alpha$ of order one or larger.
+
+\subsection{Coupling, mobility and the share of each medium}
+\label{sec:insights}
+
+The coupling coefficient and the rotation it causes are shown in \cref{fig:p6}. A sphere that is pushed along the interface and free of torque rotates with $\Omega_y/U_x = -K^c/K_p^r$. For $\lambda = 1$ the ratio is negative: the sphere rolls as if on the porous medium, the side with the larger resistance, and its magnitude reaches \valRollOne{} at $\alpha = \valRollOneAlpha$; for $\lambda = 5$ it reaches \valRollFive. For $\lambda = 0.5$ the coupling changes sign at $\alpha = \valCrossHalf$ (\valCrossHalfSlip{} for $\beta = 1$): at smaller $\alpha$ the clear liquid, now the more viscous medium, is the side with the larger resistance and the sphere rolls along it, whereas at larger $\alpha$ the Darcy resistance of the matrix wins. The sign of the rolling thus marks which medium holds the sphere more strongly, a quantity that could be measured with an optically tracked particle. The stress jump (\cref{fig:p6}b) acts mainly through its negative values: at $\alpha = 10$ the rolling ratio is \valRollBsMinusTen{} for $\beta_s = -1$ against \valRollOne{} for $\beta_s = 0$ and \valRollBsPlusTen{} for $\beta_s = 1$. A negative $\beta_s$ lowers the resistance to the parallel motion (\cref{fig:p3}) while the torque needed to hold the sphere from rolling changes less, so that the free sphere rolls faster.
+
+The anisotropy of Brownian motion follows from the mobilities, \cref{fig:p7}. At small $\alpha$ the ratio $D_n/D_p$ is close to one for $\lambda = 1$ and is \valAnisZeroFive{} for $\lambda = 5$ and \valAnisZeroHalf{} for $\lambda = 0.5$; it falls to \valAnisTenOne{} at $\alpha = 10$ for $\lambda = 1$ (\valAnisTenOneSlip{} for $\beta = 0.1$), and the smallest value over all no-slip cases with $\beta_s = 0$ is \valAnisMin. A particle held at the boundary of a porous bed thus diffuses markedly faster along the interface than across it. The stress jump changes the ratio appreciably at large $\alpha$, to \valAnisBsMinusTen{} for $\beta_s = -1$ and \valAnisBsPlusTen{} for $\beta_s = 1$ at $\alpha = 10$, because it acts on the parallel motion and hardly on the normal one. For $\beta_s = 1$ the anisotropy even reverses at moderate permeability, with $D_n/D_p$ up to \valAnisBsPlusMax{} at $\alpha \approx \valAnisBsPlusMaxAlpha$: the added interfacial friction makes motion along the interface harder than motion across it.
+
+\Cref{fig:p8} shows the share of the force carried by the porous hemisphere. For $\lambda = 1$ and $\alpha \to 0$ it is one half, as it must be, and for other viscosity ratios it is close to $\lambda/(1 + \lambda)$ at small $\alpha$, \valShareNtZeroHalf, \valShareNtZeroTwo{} and \valShareNtZeroFive{} for $\lambda = 0.5$, $2$ and $5$ in normal translation. At $\alpha = 10$ the porous hemisphere carries \valShareNtTenOne{} of the normal force and \valSharePtTenOne{} of the parallel force for $\lambda = 1$, and up to \valShareNtTenFive{} for $\lambda = 5$. The clear hemisphere is then a small correction to a sphere half embedded in a Darcy medium.
+
+The flow structure is shown in \cref{fig:streamlines} for normal translation towards the porous medium. For $\alpha = 0.1$ the streamlines differ little from those of a sphere in an unbounded liquid and cross the interface freely. As $\alpha$ increases, the porous medium resists the flow, the liquid displaced by the sphere is diverted into the clear half-space, and for $\alpha = 3$ and $10$ a closed eddy appears in the clear liquid next to the interface: the liquid that is pushed out of the porous medium near the sphere returns into it farther out, so that the normal velocity on the interface changes sign at a finite radius $\rho_0$. Inside the porous medium the flow is confined to a layer of thickness of order $1/\alpha$ around the sphere.
+
+The work done by the sphere, $K U^2$ with the appropriate coefficient, is dissipated by viscous stresses in the two media, by Darcy friction in the matrix, by slip at the surface and by the stress jump at the interface. \Cref{fig:creative} shows the shares of these mechanisms for $\lambda = 1$, $\beta_s = 0$, computed by integrating the dissipation densities over $r < 8$. For $\alpha \ge 1$ the budget closes to within \valBudgetClose\% of the work, and the shortfall at $\alpha = 0.1$, up to \valBudgetFarTenth\%, is the dissipation of the slowly decaying Stokes flow beyond $r = 8$, which is shown as a separate curve. At small $\alpha$ the work is shared almost equally between viscous dissipation in the two media; at $\alpha = 10$ Darcy friction takes \valDarcyShareTenN{} of the work in normal translation and \valDarcyShareTenP{} in parallel translation, and viscous dissipation in the clear liquid only \valViscCShareTenN. With $\beta = 1$ the slip at the surface dissipates \valSlipShareTenthN{} of the work at $\alpha = 0.1$ and \valSlipShareTenN{} at $\alpha = 10$. Panel (c) shows the flux through the collar $1 < \rho < \rho_0$ of the interface next to the sphere and the reversal radius $\rho_0$, for normal translation. The reversal radius lies beyond $r = 8$ for $\alpha < \valCollarAlphaMin$ and moves in to \valCollarRTen{} at $\alpha = 10$, while the collar flux falls from $\valCollarQMin\pi$ to $\valCollarQTen\pi$. Slip moves the reversal closer to the sphere (\valCollarRSlipFive{} at $\alpha = 5.6$ for $\beta = 1$) and reduces the collar flux, since a slipping sphere drags less liquid with it.
+
+\subsection{Range of validity}
+\label{sec:validity}
+
+The results rest on four assumptions whose limits should be kept in mind. The interface is flat and fixed, and the sphere is held exactly at the bisected position; the coefficients describe the instantaneous resistance, not the stability of that position, which also depends on contact-line or matrix forces not modelled here. The Brinkman equation with an effective viscosity is a continuum model that needs the pores to be much smaller than the sphere, $\sqrt{K} \ll a$, that is $\alpha\sqrt{\lambda} \gg 1$ in the present scaling; results at small $\alpha$ should therefore be read as those of a highly permeable but still continuous medium, such as a sparse fibre network. The computations cover $\alpha \le 10$, set by the convergence of the method. Finally, $\beta_s$ is an empirical coefficient whose value is not known a priori for a given medium; the results show the trends over $|\beta_s| \le 1$ and remain physically admissible in that range.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_p1_normal_translation.pdf}
+\caption{Normal translation coefficient $f_n$ against the permeability parameter $\alpha$ for four viscosity ratios, $\beta_s = 0$: (a) no slip; (b) $\beta = 1$.}
+\label{fig:p1}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_p2_slip.pdf}
+\caption{Translation coefficients against the slip parameter $\beta$ for four values of $\alpha$, $\lambda = 1$, $\beta_s = 0$: (a) normal, $f_n$; (b) parallel, $f_p$.}
+\label{fig:p2}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_p3_stress_jump.pdf}
+\caption{Parallel translation coefficient relative to its value for $\beta_s = 0$, for five stress-jump coefficients, $\lambda = 1$: (a) no slip; (b) $\beta = 1$.}
+\label{fig:p3}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_p4_inplane_rotation.pdf}
+\caption{In-plane rotation coefficient $g_p$ against $\alpha$ for four viscosity ratios, $\beta_s = 0$: (a) no slip; (b) $\beta = 1$.}
+\label{fig:p4}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_p5_normal_rotation.pdf}
+\caption{Rotation coefficients against the slip parameter $\beta$ for four values of $\alpha$, $\lambda = 1$, $\beta_s = 0$: (a) about the normal, $g_n$; (b) in the plane, $g_p$. For $\beta \to 0$ all curves approach $\beta/3$.}
+\label{fig:p5}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/fig_halfsum.pdf}
+\caption{Ratio of the computed coefficients to the half-sum estimate \cref{eq:halfsum}, no slip: (a) the four diagonal coefficients for $\lambda = 1$; (b) normal translation for four viscosity ratios.}
+\label{fig:halfsum}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_p6_coupling.pdf}
+\caption{Rotation rate of a torque-free no-slip sphere pushed along the interface, $\Omega_y/U_x = -K^c/K_p^r$: (a) four viscosity ratios, $\beta_s = 0$; (b) five stress-jump coefficients, $\lambda = 1$. A negative value means rolling along the porous medium.}
+\label{fig:p6}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_p7_anisotropy.pdf}
+\caption{Anisotropy of the translational diffusivity, $D_n/D_p = M_n/M_p$, of a no-slip sphere held at the interface: (a) five stress-jump coefficients, $\lambda = 1$; (b) four viscosity ratios, $\beta_s = 0$.}
+\label{fig:p7}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_p8_porous_share.pdf}
+\caption{Share of the force carried by the porous hemisphere, no slip, $\beta_s = 0$: (a) normal translation; (b) parallel translation.}
+\label{fig:p8}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.75\linewidth]{figures/fig_streamlines.pdf}
+\caption{Streamlines, in the frame in which the liquid is at rest far away, for normal translation of the sphere towards the porous medium ($z > 0$), $\lambda = 1$, $\beta = 10$, $\beta_s = 0$, for four values of $\alpha$. The shaded half-space is the porous medium, the arrow shows the direction of motion, and the colour gives the speed.}
+\label{fig:streamlines}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_creative.pdf}
+\caption{Dissipation budget and exchange flow, $\lambda = 1$, $\beta_s = 0$. (a, b) Share of the work dissipated by each mechanism within $r < 8$, and the part dissipated beyond, for (a) no slip and (b) $\beta = 1$; solid lines, normal translation; dashed lines, parallel translation. (c) Collar flux $Q$ through $1 < \rho < \rho_0$ and reversal radius $\rho_0$ of the interface flow, normal translation. Markers show the computed values.}
+\label{fig:creative}
+\end{figure}
