@@ -1,4 +1,4 @@
-# Key findings (first draft)
+# Key findings (revised in the second draft)
 
 Main points of Sections 5–6, in the order the reader meets them. Each blue `\finding{}` in the text is listed with its evidence, the check that it is not a numerical artefact, and the supporting reference.
 
@@ -46,7 +46,16 @@ Main points of Sections 5–6, in the order the reader meets them. Each blue `\f
   - Only 4 values of α were swept, so the location of the maximum is approximate. The text says so.
 - **Reference:** brinkman1949calculation (Brinkman 1949, Appl. Sci. Res. A1, 27). This is the classical drag of a sphere in a Brinkman medium; its terms in α and α² separate shear from pressure.
 
-### 2. The interface acts as a partially resisting wall (half-sum deviations: + normal, − parallel)
+### 2. The interaction across the interface has two origins (revised in draft 2)
+
+- **Revision (draft 2):** the draft-1 wording ("partially resisting wall") was replaced. The Darcy limit
+  (code/asymptotics.py, notes/checks/check_darcy_limit.py) shows that the interface is not a wall at large α:
+  Darcy flow crosses it at O(U). In normal translation f_n → λα²/18, exactly the half-sum, so the excess
+  (HalfNtPeak per λ: 22.6, 14.9, 8.7, 3.2 % for λ = 0.5, 1, 2, 5) is an O(1/α) Brinkman-layer effect. In parallel
+  translation the clear liquid relieves the Darcy pressure on the interface; the deficit begins at α = 3.42
+  (HalfPtCross, after a +6.2 % maximum near α = 1.1) and grows to 45 % (DarcyDeficit) as α → ∞.
+- Draft-1 notes follow, kept for the record.
+
 
 - **Evidence:** fig_halfsum.
   - HalfNtDev +14.9% at α = 2.9.
@@ -96,7 +105,7 @@ Main points of Sections 5–6, in the order the reader meets them. Each blue `\f
   - The eddy location agrees with the reversal radius ρ_* ≈ 1.6 at α ≈ 3. That radius was computed independently from the interface normal velocity.
   - At α ≥ 1 the dissipation budget closes to within 2.1% of the work, so the computed flow field is consistent with the computed loads.
 - **Reference:** beavers1967boundary (Beavers & Joseph 1967, J. Fluid Mech. 30, 197). It is the classical demonstration that liquid is exchanged across a permeable boundary, which causes the slip of the clear flow.
-- **Status:** the link "closed circulation → excess drag over the half-sum" is an interpretation supported by the coincidence in α. It is worded as a mechanism, not proved; a referee may ask for a direct check, for example the half-sum deviation against the collar flux.
+- **Status (draft 2):** text weakened to "suggests … contributes"; the excess is now attributed mainly to the Brinkman layers (finding 2). Draft-1 status: the link "closed circulation → excess drag over the half-sum" is an interpretation supported by the coincidence in α. It is worded as a mechanism, not proved; a referee may ask for a direct check, for example the half-sum deviation against the collar flux.
 
 ## Switch-off
 

@@ -2132,6 +2132,60 @@
   "source": "code/derived.py",
   "recorded_at": 1796965489.9151375
  },
+ "RegimeAcHalf": {
+  "value": 3.303936197190988,
+  "fmt": "{:.2f}",
+  "text": "3.30",
+  "desc": "alpha_c at lambda=0.5 from root finding",
+  "unit": "",
+  "source": "code/regime.py",
+  "recorded_at": 1796965861.3124213
+ },
+ "RegimeAcPointNine": {
+  "value": 0.43838566082024094,
+  "fmt": "{:.2f}",
+  "text": "0.44",
+  "desc": "alpha_c at lambda=0.9",
+  "unit": "",
+  "source": "code/regime.py",
+  "recorded_at": 1796965861.3157837
+ },
+ "RegimeAcPointThree": {
+  "value": 9.411073711409367,
+  "fmt": "{:.2f}",
+  "text": "9.41",
+  "desc": "alpha_c at lambda=0.3",
+  "unit": "",
+  "source": "code/regime.py",
+  "recorded_at": 1796965861.3142304
+ },
+ "RegimeAdFive": {
+  "value": 2.6433036138263546,
+  "fmt": "{:.1f}",
+  "text": "2.6",
+  "desc": "alpha where porous share = 0.9, lambda=5",
+  "unit": "",
+  "source": "code/regime.py",
+  "recorded_at": 1796965861.3202238
+ },
+ "RegimeAdTwo": {
+  "value": 7.151421725728835,
+  "fmt": "{:.1f}",
+  "text": "7.2",
+  "desc": "alpha where porous share of normal force = 0.9, lambda=2",
+  "unit": "",
+  "source": "code/regime.py",
+  "recorded_at": 1796965861.3187776
+ },
+ "RegimeSlope": {
+  "value": 4.311078226407618,
+  "fmt": "{:.1f}",
+  "text": "4.3",
+  "desc": "alpha_c/(1 - lambda) near lambda = 1 (mean over 0.8, 0.9)",
+  "unit": "",
+  "source": "code/regime.py",
+  "recorded_at": 1796965861.3172958
+ },
  "RollBsMinusTen": {
   "value": -0.4425923533995718,
   "fmt": "{:.3f}",

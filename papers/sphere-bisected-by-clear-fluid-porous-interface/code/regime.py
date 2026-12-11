@@ -66,8 +66,9 @@ if __name__ == "__main__":
              c=np.array([o['c'] for o in out]), share=np.array([o['share'] for o in out]))
     get = {o['lam']: o for o in out}
     record("RegimeAcHalf", get[0.5]['alpha_c'], fmt="{:.2f}", desc="alpha_c at lambda=0.5 from root finding")
-    record("RegimeAcPointTwo", get[0.2]['alpha_c'], fmt="{:.2f}", desc="alpha_c at lambda=0.2")
+    record("RegimeAcPointThree", get[0.3]['alpha_c'], fmt="{:.2f}", desc="alpha_c at lambda=0.3")
     record("RegimeAcPointNine", get[0.9]['alpha_c'], fmt="{:.2f}", desc="alpha_c at lambda=0.9")
-    record("RegimeAdOne", get[1.0]['alpha_d'], fmt="{:.1f}", desc="alpha where porous share of normal force = 0.9, lambda=1")
+    slope = np.mean([get[l]['alpha_c'] / (1 - l) for l in (0.8, 0.9)])
+    record("RegimeSlope", slope, fmt="{:.1f}", desc="alpha_c/(1 - lambda) near lambda = 1 (mean over 0.8, 0.9)")
+    record("RegimeAdTwo", get[2.0]['alpha_d'], fmt="{:.1f}", desc="alpha where porous share of normal force = 0.9, lambda=2")
     record("RegimeAdFive", get[5.0]['alpha_d'], fmt="{:.1f}", desc="alpha where porous share = 0.9, lambda=5")
-    record("RegimeAdPointTwo", get[0.2]['alpha_d'], fmt="{:.1f}", desc="alpha where porous share = 0.9, lambda=0.2")
