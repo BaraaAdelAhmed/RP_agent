@@ -80,6 +80,60 @@
   "source": "code/derived.py",
   "recorded_at": 1797018389.615106
  },
+ "BsIsoOne": {
+  "value": 0.2860676010342402,
+  "fmt": "{:.2f}",
+  "text": "0.29",
+  "desc": "beta_s at which D_n/D_p = 1, alpha=1, lam=1, no slip",
+  "unit": "",
+  "source": "code/sweep_stressjump_fine.py",
+  "recorded_at": 1797019225.6625533
+ },
+ "BsIsoPointThree": {
+  "value": 0.09175945933652994,
+  "fmt": "{:.2f}",
+  "text": "0.09",
+  "desc": "beta_s at which D_n/D_p = 1, alpha=0.3, lam=1, no slip",
+  "unit": "",
+  "source": "code/sweep_stressjump_fine.py",
+  "recorded_at": 1797019225.6521337
+ },
+ "BsSensOne": {
+  "value": 0.18447830374827745,
+  "fmt": "{:.2f}",
+  "text": "0.18",
+  "desc": "d ln(D_n/D_p)/d beta_s at beta_s=0, alpha=1, lam=1, no slip",
+  "unit": "",
+  "source": "code/sweep_stressjump_fine.py",
+  "recorded_at": 1797019225.6585035
+ },
+ "BsSensPointThree": {
+  "value": 0.14324312614343077,
+  "fmt": "{:.2f}",
+  "text": "0.14",
+  "desc": "d ln(D_n/D_p)/d beta_s at beta_s=0, alpha=0.3, lam=1, no slip",
+  "unit": "",
+  "source": "code/sweep_stressjump_fine.py",
+  "recorded_at": 1797019225.5788882
+ },
+ "BsSensTen": {
+  "value": 0.0845864583319922,
+  "fmt": "{:.2f}",
+  "text": "0.08",
+  "desc": "d ln(D_n/D_p)/d beta_s at beta_s=0, alpha=10, lam=1, no slip",
+  "unit": "",
+  "source": "code/sweep_stressjump_fine.py",
+  "recorded_at": 1797019225.6684928
+ },
+ "BsSensThree": {
+  "value": 0.16022002062750323,
+  "fmt": "{:.2f}",
+  "text": "0.16",
+  "desc": "d ln(D_n/D_p)/d beta_s at beta_s=0, alpha=3, lam=1, no slip",
+  "unit": "",
+  "source": "code/sweep_stressjump_fine.py",
+  "recorded_at": 1797019225.6654282
+ },
  "BudgetClose": {
   "value": 2.132899403783728,
   "fmt": "{:.1f}",
@@ -2158,6 +2212,24 @@
   "unit": "",
   "source": "code/derived.py",
   "recorded_at": 1797018389.5908496
+ },
+ "PressReliefOne": {
+  "value": 0.8610982962515833,
+  "fmt": "{:.2f}",
+  "text": "0.86",
+  "desc": "max |p| on the interface (|x| > 1.02) / max |p| on the sphere, parallel translation, alpha=1, lam=1, beta=10",
+  "unit": "",
+  "source": "code/pressure_par.py",
+  "recorded_at": 1797018688.8247495
+ },
+ "PressReliefTen": {
+  "value": 0.3874058703347844,
+  "fmt": "{:.2f}",
+  "text": "0.39",
+  "desc": "max |p| on the interface (|x| > 1.02) / max |p| on the sphere, parallel translation, alpha=10, lam=1, beta=10",
+  "unit": "",
+  "source": "code/pressure_par.py",
+  "recorded_at": 1797018688.8290539
  },
  "RegimeAcHalf": {
   "value": 3.303936197190988,
