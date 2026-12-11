@@ -6,7 +6,7 @@
   "desc": "D_n/D_p at alpha=10, beta_s=-1, lam=1, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.7271242
+  "recorded_at": 1796963998.1447446
  },
  "AnisBsPlusMax": {
   "value": 1.1101903477110624,
@@ -15,7 +15,7 @@
   "desc": "largest D_n/D_p for beta_s=+1, lam=1, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.7330039
+  "recorded_at": 1796963998.1478589
  },
  "AnisBsPlusMaxAlpha": {
   "value": 0.5128613839913648,
@@ -24,7 +24,7 @@
   "desc": "alpha of that maximum",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.7349038
+  "recorded_at": 1796963998.1493304
  },
  "AnisBsPlusTen": {
   "value": 0.7683469095822344,
@@ -33,7 +33,7 @@
   "desc": "D_n/D_p at alpha=10, beta_s=+1, lam=1, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.731235
+  "recorded_at": 1796963998.1464045
  },
  "AnisMin": {
   "value": 0.6466899168984416,
@@ -42,7 +42,7 @@
   "desc": "smallest D_n/D_p over lam, alpha, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.690909
+  "recorded_at": 1796963998.116943
  },
  "AnisTenOne": {
   "value": 0.7240854247177435,
@@ -51,7 +51,7 @@
   "desc": "D_n/D_p at alpha=10, lam=1, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.6855316
+  "recorded_at": 1796963998.113832
  },
  "AnisTenOneSlip": {
   "value": 0.6934072535807331,
@@ -60,7 +60,7 @@
   "desc": "D_n/D_p at alpha=10, lam=1, beta=0.1",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.6890228
+  "recorded_at": 1796963998.1153858
  },
  "AnisZeroFive": {
   "value": 0.9525079709959474,
@@ -69,7 +69,7 @@
   "desc": "D_n/D_p at alpha=0.01, lam=5, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.7388303
+  "recorded_at": 1796963998.152374
  },
  "AnisZeroHalf": {
   "value": 0.9886198132847646,
@@ -78,7 +78,7 @@
   "desc": "D_n/D_p at alpha=0.01, lam=0.5, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.742945
+  "recorded_at": 1796963998.153903
  },
  "BudgetClose": {
   "value": 2.132899403783728,
@@ -87,7 +87,7 @@
   "desc": "largest relative gap (%) between the dissipation in r<8 and the work, alpha>=1",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.7860081
+  "recorded_at": 1796963998.1856673
  },
  "BudgetFarTenth": {
   "value": 13.449917675327915,
@@ -96,7 +96,7 @@
   "desc": "share (%) of the work dissipated beyond r=8 at alpha=0.1 (largest over cases)",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.7879121
+  "recorded_at": 1796963998.1875434
  },
  "CmaxLFive": {
   "value": 8.502937002006565,
@@ -105,7 +105,7 @@
   "desc": "coupling c at alpha=10, lam=5.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.6475546
+  "recorded_at": 1796963998.0718124
  },
  "CmaxLHalf": {
   "value": 0.32005709408796296,
@@ -114,7 +114,7 @@
   "desc": "coupling c at alpha=10, lam=0.5, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.6361744
+  "recorded_at": 1796963998.0546536
  },
  "CmaxLOne": {
   "value": 1.1626338562124707,
@@ -123,7 +123,7 @@
   "desc": "coupling c at alpha=10, lam=1.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.639732
+  "recorded_at": 1796963998.060791
  },
  "CmaxLTwo": {
   "value": 2.9533885194444784,
@@ -132,7 +132,7 @@
   "desc": "coupling c at alpha=10, lam=2.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.6441486
+  "recorded_at": 1796963998.066877
  },
  "CollarAlphaMin": {
   "value": 0.5623413251903491,
@@ -141,7 +141,7 @@
   "desc": "smallest alpha with the reversal radius inside rho<8 (no slip)",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.8003638
+  "recorded_at": 1796963998.2029912
  },
  "CollarQMin": {
   "value": 2.327917359264535,
@@ -150,7 +150,7 @@
   "desc": "collar flux / pi at that alpha, normal translation, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.8020134
+  "recorded_at": 1796963998.2047684
  },
  "CollarQTen": {
   "value": 0.13068992546910826,
@@ -159,7 +159,7 @@
   "desc": "collar flux / pi, normal translation, alpha=10, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.8052208
+  "recorded_at": 1796963998.2091978
  },
  "CollarRMin": {
   "value": 5.115289455635207,
@@ -168,7 +168,7 @@
   "desc": "reversal radius at that alpha, normal translation, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.80361
+  "recorded_at": 1796963998.2066255
  },
  "CollarRSlipFive": {
   "value": 1.059353405983892,
@@ -177,7 +177,7 @@
   "desc": "reversal radius, normal translation, alpha=5.62, beta=1",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.8085148
+  "recorded_at": 1796963998.2125041
  },
  "CollarRTen": {
   "value": 1.1691462680649372,
@@ -186,7 +186,7 @@
   "desc": "reversal radius, normal translation, alpha=10, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.806862
+  "recorded_at": 1796963998.2108712
  },
  "ConvASixteenc": {
   "value": 0.07462515362978063,
@@ -1545,7 +1545,7 @@
   "desc": "alpha where c changes sign, lam=0.5, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.6508977
+  "recorded_at": 1796963998.0786169
  },
  "CrossHalfSlip": {
   "value": 1.1005621627571713,
@@ -1554,7 +1554,7 @@
   "desc": "alpha where c changes sign, lam=0.5, beta=1",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.6526532
+  "recorded_at": 1796963998.0821195
  },
  "CzeroLFive": {
   "value": 0.7695239425430351,
@@ -1563,7 +1563,7 @@
   "desc": "coupling c at alpha=0.01, lam=5.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.6490796
+  "recorded_at": 1796963998.0746531
  },
  "CzeroLHalf": {
   "value": -0.09458346369679543,
@@ -1572,7 +1572,7 @@
   "desc": "coupling c at alpha=0.01, lam=0.5, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.6378493
+  "recorded_at": 1796963998.0577192
  },
  "CzeroLOne": {
   "value": 5.2752336742616314e-05,
@@ -1581,7 +1581,7 @@
   "desc": "coupling c at alpha=0.01, lam=1.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.6413732
+  "recorded_at": 1796963998.0636587
  },
  "CzeroLTwo": {
   "value": 0.18980423669991472,
@@ -1590,7 +1590,7 @@
   "desc": "coupling c at alpha=0.01, lam=2.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.6457984
+  "recorded_at": 1796963998.068543
  },
  "DarcyShareTenN": {
   "value": 0.6638587314353177,
@@ -1599,7 +1599,7 @@
   "desc": "Darcy share of the work, normal translation, alpha=10, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.7898204
+  "recorded_at": 1796963998.1890352
  },
  "DarcyShareTenP": {
   "value": 0.5890466185965171,
@@ -1608,7 +1608,7 @@
   "desc": "Darcy share, parallel translation, alpha=10, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.7916818
+  "recorded_at": 1796963998.1905262
  },
  "DiagMin": {
   "value": 0.042955774500383764,
@@ -1617,7 +1617,7 @@
   "desc": "smallest diagonal coefficient (/6pi) over the beta_s sweep",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.716627
+  "recorded_at": 1796963998.139489
  },
  "FnTenFive": {
   "value": 56.90067563659643,
@@ -1626,7 +1626,7 @@
   "desc": "f_n at alpha=10, lam=5.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.7650044
+  "recorded_at": 1796963998.1721485
  },
  "FnTenHalf": {
   "value": 7.005265453009958,
@@ -1635,7 +1635,7 @@
   "desc": "f_n at alpha=10, lam=0.5, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.7472897
+  "recorded_at": 1796963998.1555388
  },
  "FnTenOne": {
   "value": 12.652848127127173,
@@ -1644,7 +1644,7 @@
   "desc": "f_n at alpha=10, lam=1.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.7536154
+  "recorded_at": 1796963998.1622732
  },
  "FnTenTwo": {
   "value": 23.78276620225085,
@@ -1653,7 +1653,7 @@
   "desc": "f_n at alpha=10, lam=2.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.7592087
+  "recorded_at": 1796963998.1673527
  },
  "FnZeroFive": {
   "value": 2.990363353623531,
@@ -1662,7 +1662,7 @@
   "desc": "f_n at alpha=0.01, lam=5.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.7717319
+  "recorded_at": 1796963998.175422
  },
  "FnZeroHalf": {
   "value": 0.7520240513055084,
@@ -1671,7 +1671,7 @@
   "desc": "f_n at alpha=0.01, lam=0.5, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.7511632
+  "recorded_at": 1796963998.1587825
  },
  "FnZeroOne": {
   "value": 1.006914671999744,
@@ -1680,7 +1680,7 @@
   "desc": "f_n at alpha=0.01, lam=1.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.7573195
+  "recorded_at": 1796963998.1657104
  },
  "FnZeroTwo": {
   "value": 1.5076427565284656,
@@ -1689,7 +1689,7 @@
   "desc": "f_n at alpha=0.01, lam=2.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.7629955
+  "recorded_at": 1796963998.1705348
  },
  "FpTenFive": {
   "value": 41.84651717222369,
@@ -1698,7 +1698,7 @@
   "desc": "f_p at alpha=10, lam=5.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.7671032
+  "recorded_at": 1796963998.1737368
  },
  "FpTenHalf": {
   "value": 5.353133326182888,
@@ -1707,7 +1707,7 @@
   "desc": "f_p at alpha=10, lam=0.5, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.749224
+  "recorded_at": 1796963998.1571524
  },
  "FpTenOne": {
   "value": 9.540935375014831,
@@ -1716,7 +1716,7 @@
   "desc": "f_p at alpha=10, lam=1.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.7555196
+  "recorded_at": 1796963998.1640654
  },
  "FpTenTwo": {
   "value": 17.70226702016425,
@@ -1725,7 +1725,7 @@
   "desc": "f_p at alpha=10, lam=2.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.7611496
+  "recorded_at": 1796963998.1689358
  },
  "GnZeroErr": {
   "value": 2.7518029251272225e-05,
@@ -1734,7 +1734,7 @@
   "desc": "max relative deviation of g_n at alpha=0.01 from (1+lam)/2, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.6337702
+  "recorded_at": 1796963998.0470784
  },
  "HalfMaxDev": {
   "value": 32.31649197232274,
@@ -1743,7 +1743,7 @@
   "desc": "largest deviation (%) of a diagonal coefficient from the half-sum estimate, all lambda, alpha, beta=inf,1",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.607651
+  "recorded_at": 1796963998.0175774
  },
  "HalfNrAlpha": {
   "value": 10.0,
@@ -1752,7 +1752,7 @@
   "desc": "Knr: alpha of the extreme deviation, lam=1, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.6212125
+  "recorded_at": 1796963998.0295682
  },
  "HalfNrDev": {
   "value": 5.641616719860676,
@@ -1761,7 +1761,7 @@
   "desc": "Knr: deviation (%) from half-sum, lam=1, no slip, at its extreme",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.6197906
+  "recorded_at": 1796963998.0281832
  },
  "HalfNrDevMax": {
   "value": 7.786574347581787,
@@ -1770,7 +1770,7 @@
   "desc": "Knr: max |dev| (%) over lam, alpha, beta=inf,1",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.622723
+  "recorded_at": 1796963998.0331175
  },
  "HalfNtAlpha": {
   "value": 2.8840315031266055,
@@ -1779,7 +1779,7 @@
   "desc": "Knt: alpha of the extreme deviation, lam=1, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.611352
+  "recorded_at": 1796963998.0211546
  },
  "HalfNtDev": {
   "value": 14.89217600193089,
@@ -1788,7 +1788,7 @@
   "desc": "Knt: deviation (%) from half-sum, lam=1, no slip, at its extreme",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.6097546
+  "recorded_at": 1796963998.0196726
  },
  "HalfNtDevMax": {
   "value": 22.5960604262033,
@@ -1797,7 +1797,7 @@
   "desc": "Knt: max |dev| (%) over lam, alpha, beta=inf,1",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.6128464
+  "recorded_at": 1796963998.0225437
  },
  "HalfPrAlpha": {
   "value": 10.0,
@@ -1806,7 +1806,7 @@
   "desc": "Kpr: alpha of the extreme deviation, lam=1, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.6256065
+  "recorded_at": 1796963998.0370936
  },
  "HalfPrDev": {
   "value": 6.297571647879208,
@@ -1815,7 +1815,7 @@
   "desc": "Kpr: deviation (%) from half-sum, lam=1, no slip, at its extreme",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.6242187
+  "recorded_at": 1796963998.0347502
  },
  "HalfPrDevMax": {
   "value": 8.191765813780938,
@@ -1824,7 +1824,7 @@
   "desc": "Kpr: max |dev| (%) over lam, alpha, beta=inf,1",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.6271496
+  "recorded_at": 1796963998.0410707
  },
  "HalfPtAlpha": {
   "value": 10.0,
@@ -1833,7 +1833,7 @@
   "desc": "Kpt: alpha of the extreme deviation, lam=1, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.6166267
+  "recorded_at": 1796963998.0254257
  },
  "HalfPtDev": {
   "value": -17.434213100833183,
@@ -1842,7 +1842,7 @@
   "desc": "Kpt: deviation (%) from half-sum, lam=1, no slip, at its extreme",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.6146238
+  "recorded_at": 1796963998.0240254
  },
  "HalfPtDevMax": {
   "value": 32.31649197232274,
@@ -1851,7 +1851,7 @@
   "desc": "Kpt: max |dev| (%) over lam, alpha, beta=inf,1",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.6182902
+  "recorded_at": 1796963998.0267897
  },
  "JumpCAlpha": {
   "value": 3.9355007545577725,
@@ -1860,7 +1860,7 @@
   "desc": "alpha of that change (Kc)",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.70675
+  "recorded_at": 1796963998.130877
  },
  "JumpCBs": {
   "value": -1.0,
@@ -1869,7 +1869,7 @@
   "desc": "beta_s of that change (Kc)",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.7052138
+  "recorded_at": 1796963998.1293933
  },
  "JumpCMax": {
   "value": 4.931498481021617,
@@ -1878,7 +1878,7 @@
   "desc": "largest change (%) of Kc with beta_s in [-1,1], lam=1, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.7035947
+  "recorded_at": 1796963998.1279905
  },
  "JumpNtAlpha": {
   "value": 5.956621435290104,
@@ -1887,7 +1887,7 @@
   "desc": "alpha of that change (Knt)",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.7013927
+  "recorded_at": 1796963998.1261797
  },
  "JumpNtBs": {
   "value": -1.0,
@@ -1896,7 +1896,7 @@
   "desc": "beta_s of that change (Knt)",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.6998096
+  "recorded_at": 1796963998.124682
  },
  "JumpNtMax": {
   "value": -2.06347015191235,
@@ -1905,7 +1905,7 @@
   "desc": "largest change (%) of Knt with beta_s in [-1,1], lam=1, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.6982443
+  "recorded_at": 1796963998.1232936
  },
  "JumpNtMinusTen": {
   "value": -1.8725035712757632,
@@ -1914,7 +1914,7 @@
   "desc": "change (%) of Knt at beta_s=-1, alpha=10",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.7122998
+  "recorded_at": 1796963998.1357803
  },
  "JumpPtAlpha": {
   "value": 1.4962356560944328,
@@ -1923,7 +1923,7 @@
   "desc": "alpha of that change (Kpt)",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.696324
+  "recorded_at": 1796963998.1215408
  },
  "JumpPtBs": {
   "value": -1.0,
@@ -1932,7 +1932,7 @@
   "desc": "beta_s of that change (Kpt)",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.6947906
+  "recorded_at": 1796963998.120182
  },
  "JumpPtMax": {
   "value": -36.426847125003384,
@@ -1941,7 +1941,7 @@
   "desc": "largest change (%) of Kpt with beta_s in [-1,1], lam=1, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.6931438
+  "recorded_at": 1796963998.1187582
  },
  "JumpPtMinusTenth": {
   "value": -2.714701063527347,
@@ -1950,7 +1950,7 @@
   "desc": "change (%) of Kpt at beta_s=-1, alpha=0.01",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.7367194
+  "recorded_at": 1796963998.150854
  },
  "JumpPtPlus": {
   "value": 14.896604892470954,
@@ -1959,7 +1959,7 @@
   "desc": "largest change (%) of Kpt at beta_s=+1, lam=1, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.7087178
+  "recorded_at": 1796963998.1325474
  },
  "JumpPtPlusAlpha": {
   "value": 1.0592537251772887,
@@ -1968,7 +1968,7 @@
   "desc": "alpha of that change",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.7104025
+  "recorded_at": 1796963998.1341102
  },
  "PosDefMin": {
   "value": 0.9111363042562189,
@@ -1977,7 +1977,7 @@
   "desc": "min of (Kpt Kpr - Kc^2)/(Kpt Kpr) over the beta_s sweep, all beta",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.7145393
+  "recorded_at": 1796963998.137621
  },
  "RollBsMinusTen": {
   "value": -0.4425923533995718,
@@ -1986,7 +1986,7 @@
   "desc": "rolling ratio at alpha=10, beta_s=-1, lam=1, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.7192833
+  "recorded_at": 1796963998.141433
  },
  "RollBsPlusTen": {
   "value": -0.3087756212670133,
@@ -1995,7 +1995,7 @@
   "desc": "rolling ratio at alpha=10, beta_s=+1, lam=1, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.7212498
+  "recorded_at": 1796963998.143075
  },
  "RollFive": {
   "value": -0.593844688269051,
@@ -2004,7 +2004,7 @@
   "desc": "extreme rolling ratio, lam=5, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.6577172
+  "recorded_at": 1796963998.0890017
  },
  "RollFiveAlpha": {
   "value": 10.0,
@@ -2013,7 +2013,7 @@
   "desc": "alpha of the extreme rolling ratio, lam=5, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.6593354
+  "recorded_at": 1796963998.0907316
  },
  "RollOne": {
   "value": -0.3261495121345819,
@@ -2022,7 +2022,7 @@
   "desc": "extreme rolling ratio Omega_y/U_x, lam=1, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.6545677
+  "recorded_at": 1796963998.0837572
  },
  "RollOneAlpha": {
   "value": 10.0,
@@ -2031,7 +2031,7 @@
   "desc": "alpha of the extreme rolling ratio, lam=1, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.6561856
+  "recorded_at": 1796963998.085387
  },
  "ShareNtTenFive": {
   "value": 0.9665669805639151,
@@ -2040,7 +2040,7 @@
   "desc": "porous share of K_n^t at alpha=10, lam=5.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.6793964
+  "recorded_at": 1796963998.1073039
  },
  "ShareNtTenHalf": {
   "value": 0.8022001879272119,
@@ -2049,7 +2049,7 @@
   "desc": "porous share of K_n^t at alpha=10, lam=0.5, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.6611392
+  "recorded_at": 1796963998.0924268
  },
  "ShareNtTenOne": {
   "value": 0.877353239130003,
@@ -2058,7 +2058,7 @@
   "desc": "porous share of K_n^t at alpha=10, lam=1.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.6667325
+  "recorded_at": 1796963998.0974388
  },
  "ShareNtTenTwo": {
   "value": 0.9274318952626264,
@@ -2067,7 +2067,7 @@
   "desc": "porous share of K_n^t at alpha=10, lam=2.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.6722414
+  "recorded_at": 1796963998.1023936
  },
  "ShareNtZeroFive": {
   "value": 0.8038438425881731,
@@ -2076,7 +2076,7 @@
   "desc": "porous share of K_n^t at alpha=0.01, lam=5.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.683344
+  "recorded_at": 1796963998.1118968
  },
  "ShareNtZeroHalf": {
   "value": 0.35786404813051775,
@@ -2085,7 +2085,7 @@
   "desc": "porous share of K_n^t at alpha=0.01, lam=0.5, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.6648612
+  "recorded_at": 1796963998.0958111
  },
  "ShareNtZeroOne": {
   "value": 0.5000660266963743,
@@ -2094,7 +2094,7 @@
   "desc": "porous share of K_n^t at alpha=0.01, lam=1.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.6704428
+  "recorded_at": 1796963998.1006908
  },
  "ShareNtZeroTwo": {
   "value": 0.6422548949889206,
@@ -2103,7 +2103,7 @@
   "desc": "porous share of K_n^t at alpha=0.01, lam=2.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.6774654
+  "recorded_at": 1796963998.1055725
  },
  "SharePtTenFive": {
   "value": 0.959245969450304,
@@ -2112,7 +2112,7 @@
   "desc": "porous share of K_p^t at alpha=10, lam=5.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.6812882
+  "recorded_at": 1796963998.1090493
  },
  "SharePtTenHalf": {
   "value": 0.7843482855873447,
@@ -2121,7 +2121,7 @@
   "desc": "porous share of K_p^t at alpha=10, lam=0.5, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.6630564
+  "recorded_at": 1796963998.0942726
  },
  "SharePtTenOne": {
   "value": 0.8598256159427513,
@@ -2130,7 +2130,7 @@
   "desc": "porous share of K_p^t at alpha=10, lam=1.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.668578
+  "recorded_at": 1796963998.0990884
  },
  "SharePtTenTwo": {
   "value": 0.9139052938680899,
@@ -2139,7 +2139,7 @@
   "desc": "porous share of K_p^t at alpha=10, lam=2.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.674099
+  "recorded_at": 1796963998.1039386
  },
  "SlipNtOne": {
   "value": 0.5594205692074239,
@@ -2148,7 +2148,7 @@
   "desc": "K_n^t(beta=0.01)/K_n^t(no slip), alpha=1.0, lam=1",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.7765813
+  "recorded_at": 1796963998.178771
  },
  "SlipNtPointOne": {
   "value": 0.6530115187836069,
@@ -2157,7 +2157,7 @@
   "desc": "K_n^t(beta=0.01)/K_n^t(no slip), alpha=0.1, lam=1",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.7743995
+  "recorded_at": 1796963998.177122
  },
  "SlipNtTen": {
   "value": 0.556779637701439,
@@ -2166,7 +2166,7 @@
   "desc": "K_n^t(beta=0.01)/K_n^t(no slip), alpha=10.0, lam=1",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.7807848
+  "recorded_at": 1796963998.182475
  },
  "SlipNtThree": {
   "value": 0.48681145793823716,
@@ -2175,7 +2175,7 @@
   "desc": "K_n^t(beta=0.01)/K_n^t(no slip), alpha=3.0, lam=1",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.7787635
+  "recorded_at": 1796963998.1806452
  },
  "SlipShareTenN": {
   "value": 0.06002328994063407,
@@ -2184,7 +2184,7 @@
   "desc": "slip share, normal translation, alpha=10, beta=1",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.7970698
+  "recorded_at": 1796963998.1953294
  },
  "SlipShareTenthN": {
   "value": 0.08750442086030445,
@@ -2193,7 +2193,7 @@
   "desc": "slip share, normal translation, alpha=0.1, beta=1",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.7987442
+  "recorded_at": 1796963998.198795
  },
  "TimeSixteen": {
   "value": 17.31271133900009,
@@ -2670,7 +2670,7 @@
   "desc": "clear viscous share, normal translation, alpha=10",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.795296
+  "recorded_at": 1796963998.1936295
  },
  "ViscPShareOneN": {
   "value": 0.4026981559298175,
@@ -2679,6 +2679,6 @@
   "desc": "porous viscous share, normal translation, alpha=1",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1796947322.793535
+  "recorded_at": 1796963998.192127
  }
 }
