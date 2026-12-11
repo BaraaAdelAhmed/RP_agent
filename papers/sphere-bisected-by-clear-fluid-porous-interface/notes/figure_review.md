@@ -139,3 +139,12 @@ Expected behaviour written BEFORE looking at the plots (Stage 4), then compared.
 - fig_asymptotics (b): λ = 0.5, 1, 2 nearly coincide because K/(λα²) collapses onto one λ-independent Darcy limit;
   the collapse is the result. Points are solver evaluations (markers), not a sampled curve.
 - fig_convergence: three N_r values per case (each a full solve); plotted with markers on log axes.
+
+### fig_asymptotics redrawn (author request: "very hard to read")
+- Cause: the four lambda curves showed the porous hemisphere scaled by lambda alpha^2, which is lambda-independent to
+  within 2.4 % (DarcyLamSpread), so they lay on top of each other whatever lambda values were chosen.
+- Now: whole-sphere coefficients for lambda = 0.5, 1, 2, 5 (separated by the clear-hemisphere term, which decays as
+  1/(lambda alpha^2)) converging to the Darcy stars; porous half for lambda = 1 as one thick grey line with its fit;
+  alpha >= 2; legend above the panels; width 0.9 linewidth.
+- Remaining `curves` warning: lambda = 5 runs close to the porous-half line, as it must (the clear half is smallest
+  for the largest lambda); distinguished by colour and line weight.

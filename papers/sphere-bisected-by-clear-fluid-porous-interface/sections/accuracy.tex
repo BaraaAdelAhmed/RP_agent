@@ -28,12 +28,12 @@ gives the force by integrating $p\sin\theta\cos\phi$ over the hemisphere. The co
 \frac{f_n}{\lambda\alpha^2} \to \frac{1}{18} = \valDarcyFn, \qquad \frac{f_p}{\lambda\alpha^2} \to \valDarcyFp \qquad (\alpha \to \infty),
 \label{eq:darcy_limits}
 \end{equation}
-to which the clear hemisphere adds only terms of order one. Fitting the computed porous-hemisphere coefficients for $\alpha \ge 3$ in powers of $1/\alpha$ reproduces both limits to within \valDarcyExtrapDev\% for all four viscosity ratios (\cref{fig:asymptotics}), which tests the method at large $\alpha$ by an entirely different route. The next term in normal translation is close to $\lambda\alpha/2$, half the Brinkman-layer drag of a whole sphere in \cref{eq:brinkman_sphere}. The limits \cref{eq:darcy_limits} also extend the results beyond the computed range and explain the large-$\alpha$ behaviour discussed in \cref{sec:coefficients,sec:halfsum}.
+to which the clear hemisphere adds only terms of order one. Fitting the computed porous-hemisphere coefficients for $\alpha \ge 3$ in powers of $1/\alpha$ reproduces both limits to within \valDarcyExtrapDev\% for all four viscosity ratios, and the whole-sphere coefficients of \cref{fig:asymptotics} approach the same limits, the clear hemisphere adding a $\lambda$-dependent correction that decays as $1/(\lambda\alpha^2)$; this tests the method at large $\alpha$ by an entirely different route. The next term in normal translation is close to $\lambda\alpha/2$, half the Brinkman-layer drag of a whole sphere in \cref{eq:brinkman_sphere}. The limits \cref{eq:darcy_limits} also extend the results beyond the computed range and explain the large-$\alpha$ behaviour discussed in \cref{sec:coefficients,sec:halfsum}.
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.7\linewidth]{figures/fig_asymptotics.pdf}
-\caption{Approach of the porous-hemisphere translation coefficients to the Darcy limits \cref{eq:darcy_limits} (stars), for $\alpha \ge 3$, no slip, $\beta_s = 0$ and four viscosity ratios: (a) normal translation, with the two-term estimate $1/18 + 1/(2\alpha)$ (dotted); (b) parallel translation. Grey dashes: the fit in powers of $1/\alpha$ for $\lambda = 1$, extended to $1/\alpha = 0$. Scaled by $\lambda\alpha^2$, the curves for different $\lambda$ nearly coincide.}
+\includegraphics[width=0.9\linewidth]{figures/fig_asymptotics.pdf}
+\caption{Approach of the translation coefficients to the Darcy limits \cref{eq:darcy_limits} (stars) for $\alpha \ge 2$, no slip, $\beta_s = 0$: (a) normal translation, with the two-term estimate $1/18 + 1/(2\alpha)$ (dotted); (b) parallel translation. Coloured lines: whole sphere for four viscosity ratios, whose differences come from the clear hemisphere and vanish as $1/(\lambda\alpha^2)$. Thick grey line: porous hemisphere for $\lambda = 1$, which differs from the other viscosity ratios by less than \valDarcyLamSpread\%; grey dashes: its fit in powers of $1/\alpha$, extended to $1/\alpha = 0$.}
 \label{fig:asymptotics}
 \end{figure}
 

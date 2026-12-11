@@ -69,6 +69,11 @@ if __name__ == "__main__":
         for key in ('Knt', 'Kpt'):
             out[f"{key}_{j}"] = d[key][j, :, 0] / (6.0 * np.pi) / (lam * al ** 2)
     np.savez(RES / "asymptotics.npz", **out)
+    m3 = al >= 3.0
+    spread = max(np.max(np.abs(out[f"{key}_{j}"][m3] / out[f"{key}_1"][m3] - 1.0))
+                 for key in ('Knt_P', 'Kpt_P') for j in range(len(lams)))
+    record("DarcyLamSpread", 100 * spread, fmt="{:.1f}",
+           desc="max spread over lambda of the porous-hemisphere f/(lam alpha^2), alpha >= 3, relative to lambda = 1, %")
     record("DarcyFn", Cn, fmt="{:.4f}", desc="Darcy limit of f_n/(lam alpha^2), porous hemisphere (=1/18)")
     record("DarcyFp", Cp, fmt="{:.4f}", desc="Darcy limit of f_p/(lam alpha^2), porous hemisphere")
     record("DarcyRatio", Cp / Cn, fmt="{:.3f}", desc="limit of f_p/f_n and of f_p/half-sum as alpha -> inf")

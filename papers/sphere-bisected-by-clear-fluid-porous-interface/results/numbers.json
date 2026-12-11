@@ -1599,7 +1599,7 @@
   "desc": "asymptotic deficit of f_p below half-sum, %",
   "unit": "",
   "source": "code/asymptotics.py",
-  "recorded_at": 1796967313.2452428
+  "recorded_at": 1797017149.2090158
  },
  "DarcyExtrapDev": {
   "value": 1.9461587596840801,
@@ -1608,7 +1608,7 @@
   "desc": "max deviation of extrapolated c0 from the Darcy limit over lam, both directions, %",
   "unit": "",
   "source": "code/asymptotics.py",
-  "recorded_at": 1796967313.2490664
+  "recorded_at": 1797017149.2117407
  },
  "DarcyFn": {
   "value": 0.05555555555555555,
@@ -1617,7 +1617,7 @@
   "desc": "Darcy limit of f_n/(lam alpha^2), porous hemisphere (=1/18)",
   "unit": "",
   "source": "code/asymptotics.py",
-  "recorded_at": 1796967313.2290866
+  "recorded_at": 1797017149.2008781
  },
  "DarcyFp": {
   "value": 0.03035995423838924,
@@ -1626,7 +1626,16 @@
   "desc": "Darcy limit of f_p/(lam alpha^2), porous hemisphere",
   "unit": "",
   "source": "code/asymptotics.py",
-  "recorded_at": 1796967313.2373
+  "recorded_at": 1797017149.204169
+ },
+ "DarcyLamSpread": {
+  "value": 2.4042589276439763,
+  "fmt": "{:.1f}",
+  "text": "2.4",
+  "desc": "max spread over lambda of the porous-hemisphere f/(lam alpha^2), alpha >= 3, relative to lambda = 1, %",
+  "unit": "",
+  "source": "code/asymptotics.py",
+  "recorded_at": 1797017149.190195
  },
  "DarcyRatio": {
   "value": 0.5464791762910064,
@@ -1635,7 +1644,7 @@
   "desc": "limit of f_p/f_n and of f_p/half-sum as alpha -> inf",
   "unit": "",
   "source": "code/asymptotics.py",
-  "recorded_at": 1796967313.2404807
+  "recorded_at": 1797017149.2064931
  },
  "DarcyShareTenN": {
   "value": 0.6638587314353177,
