@@ -103,3 +103,26 @@ Expected behaviour written BEFORE looking at the plots (Stage 4), then compared.
 - fig_creative (a-c): 9 values of alpha per curve, plotted with markers, because each point needs a volume
   integration of the dissipation (821 s for the whole set on 4 cores); normal and parallel translation give similar
   shares, which is itself a result (the share is set by the media, not the direction of motion).
+
+## Draft 2: new figures
+
+### fig_asymptotics (accuracy §4)
+- Expected: as α → ∞, K/(λα²) tends to the Darcy limits 1/18 (normal, equal to the half-sum) and 0.0304 (parallel);
+  approach linear in 1/α, with slope about 1/2 for normal translation (half of the full-sphere Brinkman-layer term).
+- Seen: solver points for α ≥ 3 lie on straight lines in 1/α that extrapolate to 0.0554–0.0556 and 0.0298–0.0300,
+  within about 1.9 % of the Darcy values (stars); the dotted 1/18 + 1/(2α) follows the normal points. Verdict: consistent.
+- Quality: linear axes in 1/α (log axes hid the approach); one grey dashed fit line; legend outside the data.
+
+### fig_convergence (accuracy §4)
+- Expected: algebraic convergence for cases with the contact-circle singularity active (cases B and C), fast for
+  the smooth cases.
+- Seen: B and C decay like N_r^−3 (reference line), A at rounding level, D and E fast, F slowest. Verdict: consistent
+  with the corner exponent of the appendix.
+- Quality: log axes, slope label moved off curve F.
+
+### fig_regime (flow §6.1)
+- Expected: crossover only for λ < 1, with α_c → 0 as λ → 1 and growing as λ decreases; no crossover for λ ≥ 1.
+- Seen: α_c = 9.41, 3.30, 0.44 for λ = 0.3, 0.5, 0.9, linear in 1 − λ near λ = 1; beyond α = 10 for λ = 0.2. The
+  porous-share-0.9 curve exists only for λ > 1 within α ≤ 10. Verdict: consistent; λ = 0.5 root equals the
+  independently computed CrossHalf.
+- Quality: plain tick labels on the λ axis; the dotted extension to λ = 1 is marked as a fit in the caption.
