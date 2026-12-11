@@ -126,3 +126,16 @@ Expected behaviour written BEFORE looking at the plots (Stage 4), then compared.
   porous-share-0.9 curve exists only for λ > 1 within α ≤ 10. Verdict: consistent; λ = 0.5 root equals the
   independently computed CrossHalf.
 - Quality: plain tick labels on the λ axis; the dotted extension to λ = 1 is marked as a fit in the caption.
+
+### fig_streamlines_par (flow §6.2)
+- Expected: Stokeslet-like open streamlines at small α; at large α a Darcy potential-dipole flow in the matrix
+  (closed loops in the plane of motion, irrotational, speed well below U), and, since p ≈ 0 on the interface,
+  outflow from the matrix ahead of the sphere and inflow behind (u_z = −∂p/∂z with p > 0 ahead).
+- Seen: exactly this; the velocity next to the sphere front is +x (sign checked); speed at |z| = 1.5 above/below the centre: 0.05 vs 0.34 (α = 3), 0.12 vs 0.30 (α = 10), matrix vs clear.
+  Verdict: consistent, and it shows the pressure-relief mechanism of the parallel half-sum deficit.
+- Quality: same layout and colour scale as fig_streamlines; 4 panels; equal aspect.
+
+### Draft-2 visibility warnings (accepted)
+- fig_asymptotics (b): λ = 0.5, 1, 2 nearly coincide because K/(λα²) collapses onto one λ-independent Darcy limit;
+  the collapse is the result. Points are solver evaluations (markers), not a sampled curve.
+- fig_convergence: three N_r values per case (each a full solve); plotted with markers on log axes.

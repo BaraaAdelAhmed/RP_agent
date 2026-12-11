@@ -1,6 +1,6 @@
 # Self-overlap report — sphere-bisected-by-clear-fluid-porous-interface
 
-Manuscript: 10762 words (prose only; equations, citations and labels removed). Verbatim runs of 12+ words are listed.
+Manuscript: 11249 words (prose only; equations, citations and labels removed). Verbatim runs of 12+ words are listed.
 
 | Source | Shared 8-word sequences (% of manuscript) | Verbatim runs ≥ min | Words in those runs |
 |---|---|---|---|

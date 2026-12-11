@@ -23,7 +23,7 @@ Finally, when the sphere is moved wholly into the clear liquid, the same code de
 p = \lambda\alpha^2 U_x\cos\phi\sum_{l = 2, 4, \dots} \frac{g_l}{l + 1}\,r^{-(l+1)}P_l^1(\cos\theta), \qquad \operatorname{sign}(\cos\theta)\sin\theta = \sum_{l = 2, 4, \dots} g_l P_l^1(\cos\theta),
 \label{eq:darcy_parallel}
 \end{equation}
-gives the force by integrating $p\sin\theta\cos\phi$ over the hemisphere. The coefficients $g_l$ decay slowly because the data jump at the contact circle, and a Richardson extrapolation of the truncations at $l = 100$, $200$ and $400$ gives
+gives the force by integrating $p\sin\theta\cos\phi$ over the hemisphere. The coefficients $g_l$ of the expansion \cref{eq:darcy_parallel} decay slowly because the data jump at the contact circle, and a Richardson extrapolation of the truncations at $l = 100$, $200$ and $400$ gives
 \begin{equation}
 \frac{f_n}{\lambda\alpha^2} \to \frac{1}{18} = \valDarcyFn, \qquad \frac{f_p}{\lambda\alpha^2} \to \valDarcyFp \qquad (\alpha \to \infty),
 \label{eq:darcy_limits}
@@ -32,7 +32,7 @@ to which the clear hemisphere adds only terms of order one. Fitting the computed
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.72\linewidth]{figures/fig_asymptotics.pdf}
+\includegraphics[width=0.7\linewidth]{figures/fig_asymptotics.pdf}
 \caption{Approach of the porous-hemisphere translation coefficients to the Darcy limits \cref{eq:darcy_limits} (stars), for $\alpha \ge 3$, no slip, $\beta_s = 0$ and four viscosity ratios: (a) normal translation, with the two-term estimate $1/18 + 1/(2\alpha)$ (dotted); (b) parallel translation. Grey dashes: the fit in powers of $1/\alpha$ for $\lambda = 1$, extended to $1/\alpha = 0$. Scaled by $\lambda\alpha^2$, the curves for different $\lambda$ nearly coincide.}
 \label{fig:asymptotics}
 \end{figure}
