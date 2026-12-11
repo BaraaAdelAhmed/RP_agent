@@ -1518,7 +1518,7 @@
   "desc": "leading corner exponent, no slip, lambda=5.0",
   "unit": "",
   "source": "code/corner.py",
-  "recorded_at": 1796946252.711684
+  "recorded_at": 1796962940.931228
  },
  "CornerPtwenty": {
   "value": 0.49079441551678227,
@@ -1527,7 +1527,7 @@
   "desc": "leading corner exponent, no slip, lambda=20.0",
   "unit": "",
   "source": "code/corner.py",
-  "recorded_at": 1796946252.858293
+  "recorded_at": 1796962941.080016
  },
  "CornerPtwo": {
   "value": 0.9138703836619492,
@@ -1536,7 +1536,7 @@
   "desc": "leading corner exponent, no slip, lambda=2.0",
   "unit": "",
   "source": "code/corner.py",
-  "recorded_at": 1796946252.5595865
+  "recorded_at": 1796962940.7842107
  },
  "CrossHalf": {
   "value": 3.3037904882457245,

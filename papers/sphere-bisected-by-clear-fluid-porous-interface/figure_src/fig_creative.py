@@ -45,8 +45,8 @@ Qn, Qs = res[:, 0, 0, -1] / np.pi, res[:, 1, 0, -1] / np.pi
 rn, rs = res[:, 0, 0, -2], res[:, 1, 0, -2]
 ax.plot(al, Qn, marker="o", ms=3, label=r"$Q/\pi$, $\beta=\infty$", **style(0))
 ax.plot(al, Qs, marker="s", ms=3, label=r"$Q/\pi$, $\beta=1$", **style(1))
-ax.plot(al, rn, marker="^", ms=3, label=r"$\rho_0$, $\beta=\infty$", **style(2))
-ax.plot(al, rs, marker="v", ms=3, label=r"$\rho_0$, $\beta=1$", **style(3))
+ax.plot(al, rn, marker="^", ms=3, label=r"$\rho_*$, $\beta=\infty$", **style(2))
+ax.plot(al, rs, marker="v", ms=3, label=r"$\rho_*$, $\beta=1$", **style(3))
 ax.set_xscale("log")
 ax.set_xlim(al[0] * 0.9, al[-1] * 1.1)
 ax.set_xlabel(r"$\alpha$")
