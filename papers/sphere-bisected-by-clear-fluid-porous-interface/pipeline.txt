@@ -4,6 +4,7 @@ code/convergence.py
 code/validation.py
 code/creative.py
 code/streamlines.py
+code/streamlines_par.py
 code/derived.py
 code/asymptotics.py
 code/regime.py
@@ -11,6 +12,7 @@ figure_src/fig1_schematic.py
 figure_src/fig_resistance.py
 figure_src/fig_halfsum.py
 figure_src/fig_streamlines.py
+figure_src/fig_streamlines_par.py
 figure_src/fig_creative.py
 figure_src/fig_asymptotics.py
 figure_src/fig_convergence.py

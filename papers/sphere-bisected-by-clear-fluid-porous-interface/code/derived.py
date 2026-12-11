@@ -60,6 +60,20 @@ def main():
         record(f"Half{tag}Dev", 100 * (r[k] - 1), fmt="{:+.1f}", desc=f"{n}: deviation (%) from half-sum, lam=1, no slip, at its extreme")
         record(f"Half{tag}Alpha", al[k], fmt="{:.2g}", desc=f"{n}: alpha of the extreme deviation, lam=1, no slip")
         record(f"Half{tag}DevMax", 100 * np.max(np.abs(ratio[n] - 1)), fmt="{:.1f}", desc=f"{n}: max |dev| (%) over lam, alpha, beta=inf,1")
+    # changes of behaviour of the half-sum ratio (draft 2): parallel translation first exceeds the estimate, then
+    # crosses below it; the normal-translation excess peaks at an alpha that depends on lambda
+    rp = ratio['Kpt'][j1, :, 0]
+    kmax = np.argmax(rp)
+    record("HalfPtPlus", 100 * (rp[kmax] - 1), fmt="{:+.1f}", desc="K_p^t: largest excess (%) over the half-sum, lam=1, no slip")
+    record("HalfPtPlusAlpha", al[kmax], fmt="{:.2g}", desc="alpha of that excess")
+    record("HalfPtCross", interp_root(al[kmax:], rp[kmax:] - 1), fmt="{:.2f}",
+           desc="alpha where K_p^t crosses the half-sum estimate from above, lam=1, no slip")
+    for j, lam in enumerate(LAMS):
+        rn = ratio['Knt'][j, :, 0]
+        k = np.argmax(rn)
+        tg = {0.5: 'Half', 1.0: 'One', 2.0: 'Two', 5.0: 'Five'}[lam]
+        record(f"HalfNtPeak{tg}", 100 * (rn[k] - 1), fmt="{:.1f}", desc=f"K_n^t: peak excess (%) over the half-sum, lam={lam}, no slip")
+        record(f"HalfNtPeakAlpha{tg}", al[k], fmt="{:.2g}", desc=f"alpha of that peak, lam={lam}")
     # exact two-fluid rotation about the normal at alpha -> 0, no slip: g_n = (1 + lam)/2
     for j, lam in enumerate(LAMS):
         out[f"gn0_{lam}"] = A['Knr'][j, 0, ia] / EIGHT
@@ -170,6 +184,9 @@ def main():
         visC = res[..., 1 + terms.index('visc_C')] / work
         record("ViscPShareOneN", visP[list(alc).index(1.0), 0, 0], fmt="{:.2f}", desc="porous viscous share, normal translation, alpha=1")
         record("ViscCShareTenN", visC[-1, 0, 0], fmt="{:.2f}", desc="clear viscous share, normal translation, alpha=10")
+        visc = visP + visC
+        record("DarcyViscCross", interp_root(alc, darcy[:, 0, 0] - visc[:, 0, 0]), fmt="{:.1f}",
+               desc="alpha where Darcy friction overtakes viscous dissipation, normal translation, no slip")
         slip = (res[..., 1 + terms.index('slip_C')] + res[..., 1 + terms.index('slip_P')]) / work
         record("SlipShareTenN", slip[-1, 1, 0], fmt="{:.2f}", desc="slip share, normal translation, alpha=10, beta=1")
         record("SlipShareTenthN", slip[0, 1, 0], fmt="{:.2f}", desc="slip share, normal translation, alpha=0.1, beta=1")
