@@ -1,0 +1,93 @@
+\section{A slip sphere bisected by a Stokes--Brinkman interface}
+\label{sec:formulation}
+
+A particle that sits across the boundary between a clear liquid and a porous medium feels two different kinds of resistance at once. Its upper half is opposed by viscous stresses alone, its lower half also by the Darcy friction of the liquid that it drives through the pores, and the two halves are linked by liquid that crosses the permeable boundary. Neither half can be treated on its own, because the flow on each side of the boundary is set by the stresses on the other side. The question this section makes precise is how the five independent resistances of such a particle, to translation and rotation normal and parallel to the boundary, depend on the permeability of the medium, on the viscosity of the liquid in its pores, on the slip at the particle surface and on the stress jump at the boundary. The formulation contains as special cases the slip sphere in an unbounded liquid~\cite{happel1983low}, the slip sphere in an unbounded Brinkman medium studied by Faltas et al.~\cite{faltas2021mobilities}, and a sphere straddling the flat interface between two immiscible liquids of different viscosities, here with a permeable rather than an impermeable interface.
+
+\subsection{Geometry, media and governing equations}
+\label{sec:geometry}
+
+A rigid sphere of radius $a$ is bisected by the plane boundary between a clear Newtonian liquid of viscosity $\mu$ and a porous medium saturated by the same liquid, as sketched in \cref{fig:schematic}. Cartesian coordinates $\bm{x} = (x, y, z)$ have their origin at the centre of the sphere, and the boundary is the plane $z = 0$, so that the clear liquid occupies the region $\Omega_C = \{z < 0,\ |\bm{x}| > a\}$ and the porous medium the region $\Omega_P = \{z > 0,\ |\bm{x}| > a\}$; the unit vectors along the axes are $\bm{e}_x$, $\bm{e}_y$ and $\bm{e}_z$, so that $\bm{e}_z$ points into the porous medium. Spherical coordinates $(r, \theta, \phi)$ are centred at the origin with the polar axis along $\bm{e}_z$, and cylindrical coordinates $(\rho, \phi, z)$ share the same axis, with $\rho = r\sin\theta$ the distance from the $z$ axis. The sphere meets the boundary along the contact circle $\rho = a$, $z = 0$. It translates with velocity $\bm{U}$ and rotates with angular velocity $\bm{\Omega}$, and its surface $S$ is divided by the contact circle into the clear-liquid hemisphere $S_C$ ($\theta > \pi/2$) and the porous hemisphere $S_P$ ($\theta < \pi/2$).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.75\linewidth]{figures/fig1_schematic.pdf}
+\caption{A slip sphere of radius $a$ bisected by the plane boundary $z = 0$ between a clear liquid of viscosity $\mu$ ($z < 0$) and a porous medium of permeability $K$ and effective viscosity $\mu_e$ ($z > 0$), translating with velocity $\bm{U}$ and rotating with angular velocity $\bm{\Omega}$.}
+\label{fig:schematic}
+\end{figure}
+
+Lengths are made dimensionless with $a$, velocities with a characteristic speed $U$ of the sphere (or with $a|\bm{\Omega}|$ for a rotation), and pressures and stresses with $\mu U/a$; the same symbols denote dimensionless quantities from here on. The Reynolds number $Re = \varrho_f U a/\mu$, with $\varrho_f$ the density of the liquid, is assumed small, so that inertia is negligible in both media and the flow is quasi-steady; for colloidal particles of micrometre size moving at micrometres per second it is of order $10^{-6}$. The velocity $\bm{u}$ and pressure $p$ of the clear liquid then satisfy the Stokes equations
+\begin{equation}
+\nabla\cdot\bm{u} = 0, \qquad \nabla p = \nabla^2\bm{u}, \qquad \bm{x} \in \Omega_C,
+\label{eq:stokes}
+\end{equation}
+where $\nabla$ is the gradient operator and $\nabla^2$ the Laplacian. In the porous medium the Darcy friction of the matrix and the viscous stresses of the pore liquid are both retained through the Brinkman equation~\cite{brinkman1949calculation}. With the permeability $K$ of the matrix and the effective viscosity $\mu_e$ of the liquid in the pores, the seepage velocity, again denoted $\bm{u}$, and the pore pressure $p$ satisfy
+\begin{equation}
+\nabla\cdot\bm{u} = 0, \qquad \nabla p = \lambda\left(\nabla^2\bm{u} - \alpha^2\bm{u}\right), \qquad \bm{x} \in \Omega_P,
+\label{eq:brinkman}
+\end{equation}
+in which the viscosity ratio and the permeability parameter are
+\begin{equation}
+\lambda = \frac{\mu_e}{\mu}, \qquad \alpha = a\left(\frac{\mu}{\mu_e K}\right)^{1/2}.
+\label{eq:lambda_alpha}
+\end{equation}
+The product $\lambda\alpha^2 = a^2/K$ is the dimensionless Darcy friction coefficient, and $1/\alpha$ is the Brinkman screening length in units of $a$, over which a velocity disturbance decays inside the medium. Writing $\lambda_C = 1$, $\alpha_C = 0$, $\lambda_P = \lambda$ and $\alpha_P = \alpha$, the stress tensor in medium $j \in \{C, P\}$ is
+\begin{equation}
+\bm{\sigma} = -p\,\mathsf{I} + \lambda_j\left[\nabla\bm{u} + (\nabla\bm{u})^{\top}\right],
+\label{eq:stress}
+\end{equation}
+where $\mathsf{I}$ is the identity tensor and the superscript $\top$ the transpose, and \cref{eq:stokes,eq:brinkman} both read $\nabla\cdot\bm{\sigma} = \lambda_j\alpha_j^2\bm{u}$.
+
+Four assumptions on the media complete the model. First, the matrix is rigid, homogeneous and isotropic, and its boundary is a plane through the centre of the sphere. A rigid matrix does not deform under the stresses of the flow, so that the boundary keeps its position; unlike a fluid--fluid interface, it has no tension and needs no contact-angle condition, and the position of the sphere relative to it is set by how the particle was placed, for example by a particle partly embedded in a gel, a biofilm or a sediment bed. Second, the Brinkman description of the medium averages over the pores and holds on length scales larger than the pore size, which is of order $\sqrt{K}$. Since $\sqrt{K}/a = 1/(\alpha\sqrt{\lambda})$, it requires $\alpha\sqrt{\lambda} \gg 1$ for the medium to look continuous on the scale of the particle; smaller values are kept as the formal limit that connects the problem to the clear-liquid case, as in the work of Faltas et al.~\cite{faltas2021mobilities}. Third, the sphere moves without obstruction by the matrix, so that the matrix is either displaced locally or is much finer than the particle, and the liquid in contact with the porous hemisphere is the pore liquid described by \cref{eq:brinkman}. Fourth, the effective viscosity is kept independent of $\mu$. It is often taken equal to $\mu$, but it depends on the porosity and the microstructure of the matrix and may be smaller or larger than $\mu$, so $\lambda$ is treated as a parameter of order one.
+
+\subsection{Conditions on the sphere and at the permeable interface}
+\label{sec:conditions}
+
+On the sphere surface $S$, $r = 1$, let $\bm{n} = \bm{e}_r$ be the unit normal pointing into the liquid and $\mathsf{P}_n = \mathsf{I} - \bm{n}\bm{n}$ the projection onto the tangent plane. The surface is impermeable, and the liquid slips along it in proportion to the local tangential traction. Following the slip model used for straddling particles by O'Neill et al.~\cite{oneill1986slip} and Faltas et al.~\cite{faltas2021mobilities}, the conditions are
+\begin{subequations}
+\label{eq:bc_sphere}
+\begin{align}
+\bm{u}\cdot\bm{n} &= \bm{V}\cdot\bm{n}, \label{eq:bc_kin}\\
+\beta\,\mathsf{P}_n\cdot(\bm{u} - \bm{V}) &= \mathsf{P}_n\cdot\bm{\sigma}\cdot\bm{n}, \label{eq:bc_slip}
+\end{align}
+\end{subequations}
+on both hemispheres, where $\bm{V} = \bm{U} + \bm{\Omega}\times\bm{x}$ is the rigid-body velocity of the surface and $\beta = \hat{\beta}a/\mu$ is the dimensionless slip coefficient made from the dimensional coefficient $\hat{\beta}$, which has units of viscosity per length. The coefficient $\hat{\beta}$ is a property of the particle surface and is the same on both hemispheres, while the traction on the right of \cref{eq:bc_slip} contains the viscosity of the medium in contact through \cref{eq:stress}. The ratio of the slip length to the radius is therefore $\lambda_j/\beta$ on hemisphere $S_j$, so that for the same surface the porous hemisphere slips $\lambda$ times more, in units of $a$, than the clear one. Faltas et al.~\cite{faltas2021mobilities} scale the slip coefficient with $\mu_e$ instead, so that their parameter equals $\beta/\lambda$. The limit $\beta \to \infty$ gives the no-slip condition and $\beta = 0$ a perfectly slipping surface.
+
+At the interface $z = 0$, $\rho > 1$, the velocity and the normal stress are continuous, and the tangential stress jumps in proportion to the tangential velocity, as derived by Ochoa-Tapia and Whitaker~\cite{ochoatapia1995momentum} from volume averaging. With $\bm{u}^C$, $\bm{\sigma}^C$ and $\bm{u}^P$, $\bm{\sigma}^P$ the limits on the two sides and the subscript $h \in \{x, y\}$ denoting the components parallel to the interface,
+\begin{subequations}
+\label{eq:bc_interface}
+\begin{align}
+\bm{u}^C &= \bm{u}^P, \label{eq:bc_if_u}\\
+\sigma_{zz}^C &= \sigma_{zz}^P, \label{eq:bc_if_n}\\
+\sigma_{hz}^P - \sigma_{hz}^C &= \beta_s\,\alpha\sqrt{\lambda}\;u_h. \label{eq:bc_if_jump}
+\end{align}
+\end{subequations}
+The coefficient on the right of \cref{eq:bc_if_jump} is the dimensional coefficient $\mu\beta_s/\sqrt{K}$ of Ochoa-Tapia and Whitaker made dimensionless with $\mu/a$, using $a/\sqrt{K} = \alpha\sqrt{\lambda}$. The stress-jump coefficient $\beta_s$ is of order one, may be positive or negative and depends on the microstructure near the boundary; $\beta_s = 0$ is continuity of the tangential stress. In \cref{eq:bc_if_jump} the left side is the tangential traction exerted on a slab of the interface by the porous side minus that exerted by the clear side, both on planes of normal $\bm{e}_z$, so that a positive $\beta_s$ removes momentum from the interface in proportion to its velocity. Unlike the impermeable interfaces of O'Neill et al.~\cite{oneill1986slip}, Pozrikidis~\cite{pozrikidis2007particle} and D\"orr et al.~\cite{dorr2016drag}, the interface here carries liquid across in both directions, and $u_z$ is not zero on $z = 0$. Finally, the disturbance decays far from the sphere, $\bm{u} \to \bm{0}$ and $p \to 0$ as $|\bm{x}| \to \infty$ in both media, and the force and torque on the sphere are finite.
+
+The contact circle is the one place where the conditions of \cref{eq:bc_sphere,eq:bc_interface} meet. Close to it, the meridian plane looks like a corner of angle $\pi$ formed by the sphere surface and divided by the interface into two right-angled wedges, one filled with liquid of viscosity $1$ and the other with liquid of viscosity $\lambda$; the Darcy term and the stress jump are of lower order there. \Cref{app:corner} solves this local problem in the manner of Moffatt~\cite{moffatt1964viscous}. With a no-slip surface and $\lambda \neq 1$ the velocity behaves as $\varrho^{p}$ and the stress as $\varrho^{p-1}$, where $\varrho$ is the distance from the contact circle and $p(\lambda) < 1$ is the smallest root of a transcendental equation, invariant under $\lambda \to 1/\lambda$; for example $p = \valCornerPtwo$ for $\lambda = 2$ and $p = \valCornerPfive$ for $\lambda = 5$. The stress is singular but integrable, so the force and torque are finite. With a slipping surface ($\beta$ finite) or with $\lambda = 1$ the leading local flow is regular. This differs from a sphere at a free surface, where the contact line makes the force of a no-slip sphere diverge logarithmically~\cite{oneill1986slip}: the permeable interface carries shear stress and has no contact line, so no slip is needed to obtain a finite force.
+
+\subsection{Resistance matrix, symmetries and the four canonical problems}
+\label{sec:resistance}
+
+\Cref{eq:stokes,eq:brinkman,eq:stress,eq:bc_sphere,eq:bc_interface} are linear and homogeneous in $(\bm{u}, p)$ apart from the prescribed velocity $\bm{V}$, which is linear in $(\bm{U}, \bm{\Omega})$. The force $\bm{F} = \int_S \bm{\sigma}\cdot\bm{n}\,\dd S$ and the torque $\bm{T} = \int_S \bm{x}\times(\bm{\sigma}\cdot\bm{n})\,\dd S$ exerted by the liquid on the sphere, in units of $\mu U a$ and $\mu U a^2$, are therefore linear in $(\bm{U}, \bm{\Omega})$. The geometry and every condition are unchanged by rotations about the $z$ axis and by reflections in planes that contain it, so the resistance tensors are transversely isotropic about $\bm{e}_z$. A reflection $z \to -z$ is not a symmetry, because it exchanges the two media; this is what allows a translation parallel to the interface to produce a torque. Taking the parallel translation along $\bm{e}_x$ and the parallel rotation about $\bm{e}_y$ restricts nothing, and the loads are
+\begin{subequations}
+\label{eq:resistance}
+\begin{align}
+F_z &= -K_n^t\,U_z, \qquad T_z = -K_n^r\,\Omega_z, \label{eq:res_normal}\\
+F_x &= -K_p^t\,U_x - K^c\,\Omega_y, \qquad T_y = -K^c\,U_x - K_p^r\,\Omega_y, \label{eq:res_parallel}
+\end{align}
+\end{subequations}
+with the normal and parallel translation coefficients $K_n^t$ and $K_p^t$, the normal and parallel rotation coefficients $K_n^r$ and $K_p^r$, and the coupling coefficient $K^c$. Only the $\cos\phi$ and $\sin\phi$ harmonics are forced by $U_x$ and $\Omega_y$, so the parallel block does not couple to the normal motions. The same coefficient $K^c$ appears in both relations of \cref{eq:res_parallel} by the Lorentz reciprocal theorem~\cite{happel1983low}: for two flows $(\bm{u}', \bm{\sigma}')$ and $(\bm{u}'', \bm{\sigma}'')$ in the same geometry, $\nabla\cdot(\bm{\sigma}'\cdot\bm{u}'' - \bm{\sigma}''\cdot\bm{u}') = \lambda_j\alpha_j^2(\bm{u}'\cdot\bm{u}'' - \bm{u}''\cdot\bm{u}') = 0$ in each medium, and the interface terms cancel because \cref{eq:bc_if_u,eq:bc_if_n} are continuity conditions and \cref{eq:bc_if_jump} makes the tangential interface work $\beta_s\alpha\sqrt{\lambda}\,\bm{u}'_h\cdot\bm{u}''_h$ symmetric in the two flows; the slip condition \cref{eq:bc_slip} gives the symmetric surface term $\beta(\bm{u}' - \bm{V}')\cdot(\bm{u}'' - \bm{V}'')$ in the same way. The resistance matrix of the parallel block is thus symmetric, and the dissipation argument of \cref{sec:insights} shows that it is positive definite when $\beta_s \ge 0$, since every term of the dissipation is then non-negative; for $\beta_s < 0$ the interface term can remove energy, and positive definiteness is a property to be checked rather than guaranteed.
+
+In units of the unbounded Stokes values, the coefficients are written as
+\begin{equation}
+f_n = \frac{K_n^t}{6\pi}, \qquad f_p = \frac{K_p^t}{6\pi}, \qquad g_n = \frac{K_n^r}{8\pi}, \qquad g_p = \frac{K_p^r}{8\pi}, \qquad c = \frac{K^c}{6\pi}.
+\label{eq:normalised}
+\end{equation}
+For a sphere in an unbounded clear liquid with the slip condition \cref{eq:bc_slip}, $f_n = f_p = (\beta + 2)/(\beta + 3)$, $g_n = g_p = \beta/(\beta + 3)$ and $c = 0$~\cite{happel1983low}. The mobilities follow from the inverse of the resistance matrix. A sphere that is free of torque and is pushed parallel to the interface rotates with $\Omega_y = -(K^c/K_p^r)U_x$ and has the parallel mobility
+\begin{equation}
+M_p = \frac{K_p^r}{K_p^t K_p^r - (K^c)^2},
+\label{eq:mobility}
+\end{equation}
+while the normal mobility is $M_n = 1/K_n^t$. By the generalised Stokes--Einstein relation~\cite{happel1983low}, the translational diffusivities normal and parallel to the interface are $D_n = k_B T M_n/(\mu a)$ and $D_p = k_B T M_p/(\mu a)$, with $k_B$ the Boltzmann constant and $T$ the temperature, and the anisotropy $D_n/D_p = M_n/M_p$ measures how much harder it is for a Brownian particle to move across the interface than along it. This interpretation needs the particle to stay bisected, which a rigid matrix enforces only if the particle is held at the interface; the ratio then describes the short-time diffusion of a trapped particle, as for particles trapped at liquid interfaces~\cite{dorr2016drag}.
+
+The four canonical problems are the translation along $\bm{e}_z$ (an axisymmetric flow with no swirl), the rotation about $\bm{e}_z$ (a pure swirl), and the translation along $\bm{e}_x$ and the rotation about $\bm{e}_y$ (both with azimuthal dependence $\cos\phi$ and $\sin\phi$). What makes them hard is that the two media have different differential operators. The separable solutions of the Stokes equations in spherical coordinates are built from powers $r^{-n}$, those of the Brinkman equation from the modified spherical Bessel functions $k_n(\alpha r)$, and a single term of either family cannot satisfy \cref{eq:bc_interface} on the plane $z = 0$; this is why the free-surface method of O'Neill et al.~\cite{oneill1986slip}, which relies on the reflection symmetry of a stress-free plane, does not extend to a permeable interface. Matching the two families on the interface couples every term of one to every term of the other, and since the Brinkman layer of thickness $1/\alpha$ along the interface is not a separable structure in spherical coordinates, such expansions converge slowly when $\alpha$ is large. In addition, the corner singularity of \cref{app:corner} limits the convergence of any representation that is smooth at the contact circle. The method of \cref{sec:analysis} removes the first difficulty by building the interface conditions into the basis functions themselves, and it handles the second by grading the basis towards the contact circle.

@@ -46,10 +46,10 @@ a\,kJ_1' - b\,\frac{J_1}{\rho} &= F_\rho\,\frac{\delta(\rho - \rho_0)}{2\pi\rho_
 \end{subequations}
 under the integral, where the Bessel functions have the argument $k\rho$. Subtracting and adding the two rows and using $kJ_1' + J_1/\rho = kJ_0$ and $kJ_1' - J_1/\rho = -kJ_2$ separates them into Hankel transforms of orders $0$ and $2$, with the result
 \begin{equation}
-\begin{gathered}
-a = \frac{\hat g}{2\pi}, \qquad b = -\frac{\hat h}{2\pi}, \qquad \hat g = \frac{\hat Q + \hat R}{2}, \qquad \hat h = \frac{\hat Q - \hat R}{2},\\
-\hat Q = \frac{(F_\rho + F_\phi)J_0(k\rho_0)}{k}, \qquad \hat R = -\frac{(F_\rho - F_\phi)J_2(k\rho_0)}{k}.
-\end{gathered}
+\begin{aligned}
+a &= \frac{\hat g}{2\pi}, \qquad b = -\frac{\hat h}{2\pi}, \qquad \hat g = \frac{\hat Q + \hat R}{2}, \qquad \hat h = \frac{\hat Q - \hat R}{2},\\
+\hat Q &= \frac{(F_\rho + F_\phi)J_0(k\rho_0)}{k}, \qquad \hat R = -\frac{(F_\rho - F_\phi)J_2(k\rho_0)}{k}.
+\end{aligned}
 \label{eq:app_gh}
 \end{equation}
 Since the traction on the plane of the ring jumps by minus the force density, $[T_A] = -a$, $[T_W] = -\hat f_W$ and $[T_B] = -b$ across $z = z_0$, which are the jumps quoted in \cref{sec:green} for $m = 0$ and give $[T_A] = -\hat g/(2\pi)$, $[T_W] = -F_z J_1(k\rho_0)/(2\pi)$ and $[T_B] = \hat h/(2\pi)$ for $m = 1$.
@@ -61,10 +61,10 @@ In an unbounded medium $X$, the field of the ring is, for each $k$, a combinatio
 
 At the interface the free-space field supplies the incident amplitudes $(A^{i}, W^{i}, T_A^{i}, T_W^{i})$ and $(B^{i}, T_B^{i})$, evaluated at $z = 0$ from the modes that decay towards the interface. The correction consists of the reflected modes in $X$, which decay away from the interface into $X$, with amplitudes $(r_1, r_2)$ and $r_B$, and of the transmitted modes in the other medium $Y$, with amplitudes $(t_1, t_2)$ and $t_B$. Substituting the sum into \cref{eq:interface_modal} gives, for a ring in the clear liquid ($X = C$),
 \begin{equation}
-\begin{gathered}
-\sum_{n=1}^{2} r_n\,\bm{s}^{C}_n - \sum_{n=1}^{2} t_n\,\bm{s}^{P}_n = -\bm{s}^{i},\\
-\bm{s} = \left(A,\ W,\ T_W,\ -T_A - \beta_s\alpha\sqrt{\lambda}\,A\right)^{\top}\ \text{on the clear side}, \qquad \bm{s} = \left(A,\ W,\ T_W,\ -T_A\right)^{\top}\ \text{on the porous side},
-\end{gathered}
+\begin{aligned}
+\sum_{n=1}^{2} r_n\,\bm{s}^{C}_n - \sum_{n=1}^{2} t_n\,\bm{s}^{P}_n &= -\bm{s}^{i},\\
+\bm{s} &= \left(A,\ W,\ T_W,\ -T_A - \beta_s\alpha\sqrt{\lambda}\,A\right)^{\top}\ \text{on the clear side}, \qquad \bm{s} = \left(A,\ W,\ T_W,\ -T_A\right)^{\top}\ \text{on the porous side},
+\end{aligned}
 \label{eq:app_pol_system}
 \end{equation}
 where $\bm{s}^{C}_n$ and $\bm{s}^{P}_n$ are the state vectors of the reflected and transmitted modes at $z = 0$ and $\bm{s}^{i}$ that of the incident field; the last row is the stress-jump condition $T_A^P - T_A^C - \beta_s\alpha\sqrt{\lambda}A^C = 0$, and a ring in the porous medium gives the same system with the roles of the two state vectors exchanged. The $4\times 4$ matrix depends only on $k$ and on the media. The toroidal conditions reduce to

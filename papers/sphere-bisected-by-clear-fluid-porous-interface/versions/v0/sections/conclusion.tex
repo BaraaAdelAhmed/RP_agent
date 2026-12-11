@@ -1,0 +1,13 @@
+\section{Conclusions}
+\label{sec:conclusion}
+
+\begin{itemize}
+\item Contribution: first solution for a slip sphere bisected by a permeable Stokes--Brinkman interface with a stress jump and an effective viscosity, giving all five resistance coefficients and the mobilities.
+\item Method: fundamental solutions that satisfy the interface conditions exactly (ring Green's function by Hankel transforms of the poloidal and toroidal modes), graded corner rings guided by the local analysis (leading exponent \valCornerPtwo{} for $\lambda = 2$); accuracy \valConvMaxErr\% or better, validated against exact limits and an independent solver.
+\item Load sharing: the porous half carries \valShareNtTenOne{} of the normal force at $\alpha = 10$ for $\lambda = 1$; Darcy friction dissipates \valDarcyShareTenN{} of the work there.
+\item Interface interaction: deviations from the half-sum estimate up to \valHalfMaxDev\%, positive for normal and negative for parallel translation; the estimate is exact for rotation about the normal at $\alpha \to 0$.
+\item Coupling: rolling along the more resistive medium, sign change for $\lambda < 1$; a possible experimental signature.
+\item Stress jump: \valJumpPtMax\% to \valJumpPtPlus\% on the parallel drag, little effect on the normal drag; the parallel block stays positive definite over $|\beta_s| \le 1$.
+\item Limitations: flat fixed interface, sphere held at the bisected position, Brinkman continuum ($\sqrt{K} \ll a$), $\alpha \le 10$.
+\item Future work: other immersion depths and contact angles; the Darcy limit $\alpha \to \infty$ by matched asymptotics; deformable or curved interfaces; unsteady and thermophoretic motion~\cite{faltas2026thermophoresis}.
+\end{itemize}

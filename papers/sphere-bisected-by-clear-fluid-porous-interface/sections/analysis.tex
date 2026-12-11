@@ -69,18 +69,7 @@ The surface conditions \cref{eq:bc_sphere} are imposed at $M$ points on each hem
 \caption{Resistance coefficients of the bisected sphere for one set $(\alpha, \lambda, \beta_s)$ and a list of slip coefficients $\beta$.}
 \label{alg:mfs}
 \begin{algorithmic}[1]
-\State Build the $k$ quadrature and, for each $k$, invert the free-space source matrices and the interface matrices of \cref{eq:interface_modal} for sources in either medium.
-\For{each canonical problem (normal translation, normal rotation, parallel mode $m = 1$)}
-\For{each ring $i$ and each force pattern of the mode}
-\State Solve for the incident and correction amplitudes at every $k$ (\cref{app:green}).
-\State Evaluate the velocity and the traction at the collocation and quadrature points: free-space part in closed form, correction by \cref{eq:hankel}, derivatives by complex steps.
-\EndFor
-\For{each $\beta$ and each prescribed motion of the mode}
-\State Solve the weighted least-squares problem for the strengths $c_i$.
-\State Integrate the traction over $S_C$ and $S_P$ to obtain the force and the torque.
-\EndFor
-\EndFor
-\State Return $K_n^t$, $K_n^r$, $K_p^t$, $K_p^r$, $K^c$ from \cref{eq:resistance}, the reciprocal partner of $K^c$, the residuals and the hemisphere shares.
+\State Build the $k$ quadrature and, for each $k$, invert the free-space source matrices and the interface matrices of \cref{eq:interface_modal} for sources in either medium. \For{each canonical problem (normal translation, normal rotation, parallel mode $m = 1$)} \For{each ring $i$ and each force pattern of the mode} \State Solve for the incident and correction amplitudes at every $k$ (\cref{app:green}). \State Evaluate the velocity and the traction at the collocation and quadrature points: free-space part in closed form, correction by \cref{eq:hankel}, derivatives by complex steps. \EndFor \For{each $\beta$ and each prescribed motion of the mode} \State Solve the weighted least-squares problem for the strengths $c_i$. \State Integrate the traction over $S_C$ and $S_P$ to obtain the force and the torque. \EndFor \EndFor \State Return $K_n^t$, $K_n^r$, $K_p^t$, $K_p^r$, $K^c$ from \cref{eq:resistance}, the reciprocal partner of $K^c$, the residuals and the hemisphere shares.
 \end{algorithmic}
 \end{algorithm}
 
