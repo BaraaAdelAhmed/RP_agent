@@ -100,7 +100,7 @@ paper, so no permissions are needed.
 
 ## 10. Reproducibility
 
-`rp.py build`: see the result line at the end of this report.
+`rp.py build`: **REPRODUCED** — every script and figure regenerated from scratch, all recorded numbers consistent, LaTeX checks clean (`notes/build_report.md`). The 69 visibility warnings are the accepted ones listed in `notes/figure_review.md` (discrete solver points, and curves whose coincidence is the result).
 
 ## 11. For the author to check
 
