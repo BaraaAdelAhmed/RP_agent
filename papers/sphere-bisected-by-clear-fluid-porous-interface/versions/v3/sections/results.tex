@@ -1,0 +1,72 @@
+\section{Resistance coefficients}
+\label{sec:results}
+
+The five coefficients of \cref{eq:resistance} depend on four parameters: the permeability parameter $\alpha$, which compares the radius with the screening length of the porous medium; the viscosity ratio $\lambda$; the slip parameter $\beta$; and the stress-jump coefficient $\beta_s$. The questions are which of them controls each resistance and in which range, and how far the result differs from what the two media would give if each acted on its own half of the sphere. The answer decides whether a bisected particle can be described by the known results for a sphere in one medium, the only approximation available so far.
+
+\subsection{Translation: permeability, viscosity ratio and slip}
+\label{sec:coefficients}
+
+The normal translation coefficient is shown in \cref{fig:p1}. At small $\alpha$ the porous medium behaves as a second clear liquid of viscosity $\lambda$, and $f_n$ tends to a constant that lies between the unbounded values $1$ and $\lambda$, namely \valFnZeroHalf, \valFnZeroOne, \valFnZeroTwo{} and \valFnZeroFive{} for $\lambda = 0.5$, $1$, $2$ and $5$ at $\alpha = 0.01$. As $\alpha$ increases, the Darcy resistance of the matrix takes over and $f_n$ approaches the quadratic growth $\lambda\alpha^2$ estimated in \cref{sec:limits}, reaching \valFnTenHalf, \valFnTenOne, \valFnTenTwo{} and \valFnTenFive{} at $\alpha = 10$. The transition takes place for $\alpha$ of order one, that is, when the screening length $(K\mu_e/\mu)^{1/2}$ is comparable with the radius, and slip with $\beta = 1$ (\cref{fig:p1}(b)) lowers the drag at every $\alpha$ without changing this picture. The parallel coefficient $f_p$ behaves alike but is smaller than $f_n$ once $\alpha \gtrsim 1$; at $\alpha = 10$ and $\lambda = 1$, for example, $f_p = \valFpTenOne$ against $f_n = \valFnTenOne$, since normal translation forces liquid through the interface whereas parallel translation drives it mainly along the interface.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_p1_normal_translation.pdf}
+\caption{Normal translation coefficient $f_n$ against the permeability parameter $\alpha$ for four viscosity ratios $\lambda$, $\beta_s = 0$: (a) no slip; (b) slip parameter $\beta = 1$. The plateau at small $\alpha$ is the two-liquid limit, the steep rise the onset of Darcy resistance.}
+\label{fig:p1}
+\end{figure}
+
+The dependence on slip is shown in \cref{fig:p2} for $\lambda = 1$. Both translation coefficients fall monotonically from the no-slip value to a finite perfect-slip value as $\beta$ decreases, the change being concentrated in $0.1 \lesssim \beta \lesssim 100$ as for an unbounded sphere. The relative reduction by slip depends on $\alpha$, and not monotonically: the ratio of the normal drag at $\beta = 0.01$ to the no-slip drag is \valSlipNtPointOne{} at $\alpha = 0.1$, close to the unbounded value $2/3$, \valSlipNtOne{} at $\alpha = 1$, \valSlipNtThree{} at $\alpha = 3$ and \valSlipNtTen{} at $\alpha = 10$. \finding{Slip is thus most effective when the screening length is a fraction of the radius. The traction on a sphere in a Brinkman medium consists of a viscous part, which grows like $\lambda\alpha$ and comes from the shear in the Brinkman layer along the surface, and a pressure part, which grows like $\lambda\alpha^2$. Both appear in \cref{eq:brinkman_sphere} and in the classical result of Brinkman~\cite{brinkman1949calculation}. Slip relieves the shear but not the pressure, so its effect is largest where the Brinkman-layer shear carries the largest share of the drag, near $\alpha \approx 3$, and declines as the Darcy pressure takes over.} Since the slip sweep covers only four values of $\alpha$, the position of the maximum is approximate.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_p2_slip.pdf}
+\caption{Translation coefficients against the slip parameter $\beta$ for four values of $\alpha$, $\lambda = 1$, $\beta_s = 0$: (a) normal, $f_n$; (b) parallel, $f_p$. The relative reduction by slip is largest for $\alpha = 3$.}
+\label{fig:p2}
+\end{figure}
+
+\subsection{Stress jump and rotation}
+\label{sec:stressjump}
+
+The stress jump acts on the liquid sliding along the interface and should therefore affect mainly the parallel motion. \Cref{fig:p3} shows the parallel translation coefficient relative to its value for $\beta_s = 0$. The effect vanishes as $\alpha \to 0$, since the jump $\beta_s\alpha\sqrt{\lambda}\,u_h$ in \cref{eq:bc_if_jump} is proportional to $\alpha$, but only slowly: at $\alpha = 0.01$ the value $\beta_s = -1$ still changes $f_p$ by \valJumpPtMinusTenth\%, presumably because the jump acts over the large area of interface on which the slowly decaying parallel flow is felt. The effect is largest at moderate $\alpha$, where $\beta_s = 1$ raises $f_p$ by up to \valJumpPtPlus\% at $\alpha \approx \valJumpPtPlusAlpha$ and $\beta_s = -1$ lowers it by up to \valJumpPtMax\% at $\alpha \approx \valJumpPtAlpha$. A positive $\beta_s$ adds friction to the liquid sliding along the interface, the last term of \cref{eq:dissipation}, and so resists the parallel motion, whereas a negative one lets the interface supply momentum to the flow. The normal coefficient changes much less, by \valJumpNtMinusTen\% at $\alpha = 10$ for $\beta_s = -1$, because normal motion drives mainly flow across the interface, on which the jump does not act. For all computed cases the diagonal coefficients stay positive, the smallest normalised value being \valDiagMin, and the parallel block stays positive definite, with $(K_p^t K_p^r - (K^c)^2)/(K_p^t K_p^r) \ge \valPosDefMin$. The range $|\beta_s| \le 1$ reported by Ochoa-Tapia and Whitaker~\cite{ochoatapia1995momentum} is therefore physically admissible for the bisected sphere, although \cref{eq:dissipation} guarantees it only for $\beta_s \ge 0$.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_p3_stress_jump.pdf}
+\caption{Parallel translation coefficient relative to its value for $\beta_s = 0$, for five stress-jump coefficients $\beta_s$, $\lambda = 1$: (a) no slip; (b) $\beta = 1$. A negative $\beta_s$ lowers the parallel drag by up to about a third near $\alpha = \valJumpPtAlpha$.}
+\label{fig:p3}
+\end{figure}
+
+The rotation coefficients, shown in \cref{fig:p4,fig:p5}, respond to the media differently. The in-plane coefficient $g_p$ in \cref{fig:p4}(a) follows the pattern of the translation coefficients but grows only linearly at large $\alpha$. The torque on a rotating sphere comes from the viscous shear in a Brinkman layer of thickness $1/\alpha$ rather than from a pressure field, as the torque coefficient in \cref{eq:brinkman_sphere} shows. With $\beta = 1$ (\cref{fig:p4}(b)) the dependence on both $\alpha$ and $\lambda$ is much weaker, because the torque is then limited by the slip at the surface. \Cref{fig:p5} shows this limitation directly: as $\beta \to 0$ both rotation coefficients tend to $\beta/3$ for every $\alpha$. In this limit the liquid barely follows the rotating surface, so the slip condition \cref{eq:bc_slip} fixes the tangential traction at $\beta$ times the surface velocity, and the torque follows independently of the surrounding media. The curves for different $\alpha$ separate only for $\beta \gtrsim 1$, where the surrounding flow starts to matter.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_p4_inplane_rotation.pdf}
+\caption{In-plane rotation coefficient $g_p$ against $\alpha$ for four viscosity ratios, $\beta_s = 0$: (a) no slip; (b) $\beta = 1$, where the torque is limited by slip and depends only weakly on the media.}
+\label{fig:p4}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_p5_normal_rotation.pdf}
+\caption{Rotation coefficients against the slip parameter $\beta$ for four values of $\alpha$, $\lambda = 1$, $\beta_s = 0$: (a) about the normal, $g_n$; (b) in the plane, $g_p$. For $\beta \to 0$ all curves approach $\beta/3$, independently of the media.}
+\label{fig:p5}
+\end{figure}
+
+\subsection{Interaction across the interface}
+\label{sec:halfsum}
+
+A natural estimate of the coefficients treats the two hemispheres as independent, each loaded as half of a sphere in its own unbounded medium,
+\begin{equation}
+K_{\mathrm{half}} = \tfrac{1}{2}\left[K_{\mathrm{clear}}(\beta) + K_{\mathrm{Brinkman}}(\lambda, \alpha, \beta)\right],
+\label{eq:halfsum}
+\end{equation}
+with $K_{\mathrm{clear}}$ the slip-sphere coefficient in a clear liquid and $K_{\mathrm{Brinkman}}$ that of Faltas et al.~\cite{faltas2021mobilities} with the same dimensional slip coefficient. For rotation about the normal and translation parallel to the plane, the flow around an unbounded sphere is symmetric under the reflection $z \to -z$, so each half carries exactly half the load, and \cref{eq:halfsum} would be exact if the interface transmitted no stress between the media. The deviation from it therefore measures the interaction across the interface. For $\alpha \to 0$ and no slip the estimate is exact for rotation about the normal. The azimuthal flow $u_\phi = \Omega_z\rho/r^3$ of the unbounded rotating sphere satisfies the Stokes equations in both media, is continuous across $z = 0$, and has $\partial u_\phi/\partial z = -3\Omega_z\rho z/r^5 = 0$ there, so that the shear stress vanishes on both sides of the interface for any viscosity ratio. Each hemisphere then carries half the torque of a sphere in its own liquid, and $g_n = (1 + \lambda)/2$. The computed values at $\alpha = 0.01$ agree with this to a relative difference of \valGnZeroErr.
+
+\Cref{fig:halfsum} shows the ratio of each coefficient to \cref{eq:halfsum}. For $\lambda = 1$ and no slip, the normal translation coefficient exceeds the estimate by up to \valHalfNtDev\% at $\alpha \approx \valHalfNtAlpha$, while the parallel translation coefficient falls below it by \valHalfPtDev\% at $\alpha = \valHalfPtAlpha$, the end of the computed range, with the deviation still growing. The rotation coefficients exceed the estimate by \valHalfNrDev\% and \valHalfPrDev\% at $\alpha = 10$. Over all viscosity ratios and both slip values the largest deviation is \valHalfMaxDev\%, reached by $K_p^t$ at $\alpha = 10$. \finding{The interface therefore acts on each hemisphere like a partially resisting wall that hinders motion towards it more than motion along it, as a rigid wall does for a sphere approaching it, studied by Brenner~\cite{brenner1961slow}, compared with one moving parallel to it, studied by Goldman et al.~\cite{goldman1967slow}. In normal translation the liquid displaced by each hemisphere must cross into the other medium, so each hemisphere works against the flow driven by the other and the drag exceeds the sum of the parts. In parallel translation the clear liquid, which offers the smaller resistance, is entrained along the interface and relieves the porous hemisphere, so the drag falls below the sum.} The estimate is thus a useful first guess within some tens of per cent, but the interaction across the interface is not a small correction once $\alpha$ is of order one or larger. The coupling between translation and rotation that this interaction produces is the subject of \cref{sec:flow}.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/fig_halfsum.pdf}
+\caption{Ratio of the computed coefficients to the half-sum estimate \cref{eq:halfsum}, no slip, $\beta_s = 0$: (a) the four diagonal coefficients for $\lambda = 1$; (b) normal translation for four viscosity ratios. Values above one mean that the interaction across the interface adds resistance.}
+\label{fig:halfsum}
+\end{figure}

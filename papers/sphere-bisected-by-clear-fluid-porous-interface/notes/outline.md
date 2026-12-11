@@ -52,30 +52,23 @@ the clear fluid occupies z < 0.
     - Why the problem is hard: separation of variables fails on z = 0 because r^n and k_n(alpha r) modes cannot be
       matched term by term. This leads into the hybrid method.
 
-### 3. Analysis: Hybrid Spherical–Hankel Representation and Collocation
-3.1 General solutions in the two half-spaces
-    - Clear fluid: Lamb's general solution (spherical singular harmonics) plus a Hankel-transform (cylindrical)
-      solution that is regular in z < 0.
-    - Porous medium: the Brinkman analogue (modified spherical Bessel functions k_n(alpha r)) plus a Hankel-transform
-      Brinkman solution.
-    - Axisymmetric problems (normal translation, swirl rotation) in stream-function and swirl form; asymmetric
-      problems with the cos(phi) and sin(phi) dependence of O'Neill et al.
-3.2 Exact satisfaction of the interface conditions
-    - The Hankel transforms of the spherical modes on z = 0 are written in closed form.
-    - The interface conditions give the transform amplitudes as linear functionals of the series coefficients, so
-      every mode then satisfies the interface conditions identically.
-    - Full derivation in Appendix A.
-3.3 Collocation on the bisected sphere, forces, torques and the algorithm
-    - Collocation points on both hemispheres (avoiding the equator); the linear system; force and torque from the
-      Stokeslet and rotlet coefficients of each medium (the contribution of each half is reported separately).
-    - Algorithm environment; cost; convergence in the truncation N.
-    - Independent check: a least-squares variant (interface imposed by collocation on a mapped ray) for the
-      axisymmetric cases.
-    - Limiting regimes:
-      - alpha -> 0 with lambda = 1 and beta_s = 0 gives the unbounded slip sphere (Basset);
-      - both sides porous gives the unbounded Brinkman sphere, F = 6 pi lambda (1 + alpha + alpha^2/3) for no slip;
-      - alpha >> 1 gives a Darcy-limit asymptotic estimate built from Brinkman boundary layers of thickness 1/alpha;
-      - beta -> 0 gives perfect slip.
+### 3. Analysis: Fundamental Solutions that Satisfy the Interface Conditions Exactly (revised in drafting)
+The hybrid spherical-Hankel collocation planned at Stage 3 was implemented first and did not converge: spherical
+expansions cannot represent the Brinkman layer of thickness 1/alpha along the interface, and different weightings
+gave coefficients differing by 0.5-1 %. It was replaced by the method of fundamental solutions (MFS) with the exact
+two-medium Green's function:
+3.1 Ring Green's function of the interface: free-space Stokeslet/Brinkmanlet rings (closed form, trapezoidal rule in
+    azimuth with adaptive node count) plus reflected/transmitted fields by Hankel transforms, solved per wavenumber
+    with a poloidal (4x4) and toroidal (2x2) modal system; derivatives by complex steps.
+3.2 Collocation on the bisected sphere: rings on interior hemispheres plus graded rings approaching the contact
+    circle; graded least-squares collocation; loads by graded quadrature per hemisphere (gives the hemisphere shares).
+3.3 Accuracy, limits and checks: residuals, reciprocity Kc = Kc2 (not built in), convergence; exact limits (Basset,
+    unbounded Brinkman sphere, lambda <-> 1/lambda duality at alpha = 0, sphere above the half-space against the
+    Lamb-Fourier solver of the skewed-descent study).
+Appendix A: modal construction of the Green's function. Appendix B: corner analysis at the contact circle (exponent
+p(lambda) < 1 for no slip and lambda != 1, regular for slip or lambda = 1).
+Range: alpha in [0.01, 10]; beyond alpha ~ 10-15 the porous rings must sit within 1/alpha of the surface and the
+basis needs many more rings (alpha = 30 did not converge with 20 rings per hemisphere).
 
 ### 4. Results and Discussion
 4.1 Numerical setup, convergence and validation

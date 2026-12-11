@@ -1,0 +1,143 @@
+\section{Accuracy of the computed resistance}
+\label{sec:accuracy}
+
+A method that builds the interface into its basis functions is only as good as two things that cannot be seen from the coefficients themselves: the evaluation of the two-medium Green's function and the resolution of the corner at the contact circle. Since there is no exact solution of the bisected problem to compare with, accuracy has to be established indirectly, by exact limits that test each part of the method separately, by error indicators that the method does not enforce, and by convergence under refinement. This matters here because several of the physical effects discussed below, such as the coupling between translation and rotation, are differences of a few per cent between large numbers.
+
+\subsection{Exact limits and error indicators}
+\label{sec:limits}
+
+Three properties make the accuracy of the method checkable. First, the method is exact apart from the surface conditions, so the maximum of the surface residual over a fine set of points, independent of the collocation points, bounds the error of the flow near the sphere. Through the reciprocal theorem, the same residual also controls the error of the loads. Second, the reciprocal identity of \cref{sec:resistance}, which states that the torque per unit parallel translation equals the force per unit parallel rotation, is not built into the method: the two coupling coefficients come from different problems, and their difference measures the error of the coupled block. Third, the convergence with the number of rings can be compared with the local analysis of \cref{app:corner}. When the surface is no-slip and $\lambda \neq 1$, the true flow behaves as $\xi^{\nu}$ near the contact circle, which a finite sum of fields that are smooth there can only approximate. The error then decreases algebraically rather than geometrically with $N_r$, and the graded rings and nodes only reduce its constant. For $\lambda = 1$ or a slipping surface the local flow is regular and the convergence is faster.
+
+The method also contains several exact limits, each of which tests a different part of it. When both media are clear liquids of the same viscosity ($\lambda = 1$, $\alpha = 0$), the interface is a fictitious plane, and the coefficients reduce to those of the unbounded slip sphere, $K_n^t = K_p^t = 6\pi(\beta + 2)/(\beta + 3)$, $K_n^r = K_p^r = 8\pi\beta/(\beta + 3)$ and $K^c = 0$~\cite{happel1983low}; this limit tests the ring fields, the modal transmission through a fictitious interface and the collocation together. When both media are the same Brinkman medium, which the solver allows by setting $\lambda_C = \lambda$ and $\alpha_C = \alpha$, the coefficients reduce to those of a slip sphere in an unbounded Brinkman medium derived by Faltas et al.~\cite{faltas2021mobilities}; for a no-slip sphere they are
+\begin{equation}
+K^t = 6\pi\lambda\left(1 + \alpha + \frac{\alpha^2}{9}\right), \qquad K^r = \frac{8\pi\lambda}{3}\,\frac{\alpha^2 + 3\alpha + 3}{1 + \alpha},
+\label{eq:brinkman_sphere}
+\end{equation}
+where the force is the integral of the surface traction. The familiar coefficient $\alpha^2/3$ in place of $\alpha^2/9$ includes in addition the Darcy force $\lambda\alpha^2\cdot 4\pi/3$ on the liquid that would occupy the volume of the sphere; we confirmed \cref{eq:brinkman_sphere} independently from the stream-function solution of the Brinkman sphere. Consider next two clear liquids of viscosities $1$ and $\lambda$ ($\alpha = 0$) and a no-slip surface. Exchanging the media and dividing all stresses by $\lambda$ maps the problem for $\lambda$ onto the mirror image $z \to -z$ of the problem for $1/\lambda$, which reverses the sign of the coupling and gives the duality
+\begin{equation}
+K(\lambda) = \lambda\,K(1/\lambda) \quad \text{for } K \in \{K_n^t, K_n^r, K_p^t, K_p^r\}, \qquad K^c(\lambda) = -\lambda\,K^c(1/\lambda).
+\label{eq:duality}
+\end{equation}
+Finally, when the sphere is moved wholly into the clear liquid, the same code describes a sphere above a Brinkman half-space with a stress jump. This problem can be solved by a completely different method, a Lamb expansion about the sphere coupled to a Fourier representation of the half-space, and the comparison tests the reflected and transmitted fields of the Green's function away from the contact circle. At the other end of the permeability range the porous medium approaches a Darcy medium, and the leading-order loads follow from potential theory. For $\alpha \to \infty$ the Brinkman equation \cref{eq:brinkman} reduces, outside layers of thickness $1/\alpha$ along the sphere and the interface, to Darcy's law $\nabla p = -\lambda\alpha^2\bm{u}$, so that the pressure in the porous medium is harmonic and of order $\lambda\alpha^2$, whereas the stresses in the clear liquid remain of order one. Continuity of the normal stress \cref{eq:bc_if_n} then requires $p = 0$ on $z = 0$ at leading order, and impermeability \cref{eq:bc_kin} gives $-\partial p/\partial r = \lambda\alpha^2\,\bm{V}\cdot\bm{n}$ on the porous hemisphere. The interface is therefore not impermeable in this limit: the Darcy flow crosses it with a speed of order $U$ near the sphere, and the clear liquid acts as a reservoir at constant pressure. The odd extension $p(x, y, -z) = -p(x, y, z)$ satisfies the interface condition identically and turns the problem into the exterior Neumann problem of a whole sphere whose lower half moves with the velocity $(-U_x, -U_y, U_z)$. In normal translation this is a uniformly translating sphere, whose Darcy pressure is the dipole $p = \lambda\alpha^2 U_z\cos\theta/(2r^2)$, and the porous hemisphere carries half of its pressure force, $K_n^t \simeq \pi\lambda\alpha^2/3$. In parallel translation the two halves move in opposite directions, and the expansion of the boundary data in the associated Legendre functions $P_l^1$,
+\begin{equation}
+p = \lambda\alpha^2 U_x\cos\phi\sum_{l = 2, 4, \dots} \frac{g_l}{l + 1}\,r^{-(l+1)}P_l^1(\cos\theta), \qquad \operatorname{sign}(\cos\theta)\sin\theta = \sum_{l = 2, 4, \dots} g_l P_l^1(\cos\theta),
+\label{eq:darcy_parallel}
+\end{equation}
+gives the force by integrating $p\sin\theta\cos\phi$ over the hemisphere. The coefficients $g_l$ of the expansion \cref{eq:darcy_parallel} decay slowly because the data jump at the contact circle, and a Richardson extrapolation of the truncations at $l = 100$, $200$ and $400$ gives
+\begin{equation}
+\frac{f_n}{\lambda\alpha^2} \to \frac{1}{18} = \valDarcyFn, \qquad \frac{f_p}{\lambda\alpha^2} \to \valDarcyFp \qquad (\alpha \to \infty),
+\label{eq:darcy_limits}
+\end{equation}
+to which the clear hemisphere adds only terms of order one. Fitting the computed porous-hemisphere coefficients for $\alpha \ge 3$ in powers of $1/\alpha$ reproduces both limits to within \valDarcyExtrapDev\% for all four viscosity ratios, and the whole-sphere coefficients of \cref{fig:asymptotics} approach the same limits, the clear hemisphere adding a $\lambda$-dependent correction that decays as $1/(\lambda\alpha^2)$; this tests the method at large $\alpha$ by an entirely different route. The next term in normal translation is close to $\lambda\alpha/2$, half the Brinkman-layer drag of a whole sphere in \cref{eq:brinkman_sphere}. The limits \cref{eq:darcy_limits} also extend the results beyond the computed range and explain the large-$\alpha$ behaviour discussed in \cref{sec:coefficients,sec:halfsum}.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/fig_asymptotics.pdf}
+\caption{Approach of the translation coefficients to the Darcy limits \cref{eq:darcy_limits} (stars) for $\alpha \ge 2$, no slip, $\beta_s = 0$: (a) normal translation, with the two-term estimate $1/18 + 1/(2\alpha)$ (dotted); (b) parallel translation. Coloured lines: whole sphere for four viscosity ratios, whose differences come from the clear hemisphere and vanish as $1/(\lambda\alpha^2)$. Thick grey line: porous hemisphere for $\lambda = 1$, which differs from the other viscosity ratios by less than \valDarcyLamSpread\%; grey dashes: its fit in powers of $1/\alpha$, extended to $1/\alpha = 0$.}
+\label{fig:asymptotics}
+\end{figure}
+
+\subsection{Convergence and validation}
+\label{sec:validation}
+
+The parameters of the computations are listed in \cref{tab:parameters}. The coefficients were computed on $201$ values of $\alpha$, spaced geometrically between $0.01$ and $10$, for the viscosity ratios $\lambda = 0.5$, $1$, $2$ and $5$, the slip parameters $\beta = \infty$ (no slip), $10$, $1$ and $0.1$, and the stress-jump coefficients $\beta_s = -1$, $-0.5$, $0$, $0.5$ and $1$, the last set with $N_r = 16$ throughout. A second set covers $201$ values of $\beta$ between $0.01$ and $1000$ at four values of $\alpha$. The upper limit $\alpha = 10$ is set by the method, because at larger $\alpha$ the porous rings must lie within a fraction of a radius of the surface to resolve the Brinkman layer and the convergence in $N_r$ slows down. The coefficients are reported in the normalised forms \cref{eq:normalised}, which equal one for a no-slip sphere in an unbounded clear liquid.
+
+\begin{table}[!htbp]
+\centering
+\caption{Discretisation parameters of the method of fundamental solutions used for all results.}
+\label{tab:parameters}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Quantity & Symbol & Value \\
+\midrule
+Rings per hemisphere ($\alpha \le 3$ / $\alpha > 3$) & $N_r$ & $12$ / $16$ \\
+Corner rings per side, distances & $N_c$, $d_\ell$ & $2$; $0.25$, $0.125$ \\
+Radius of the interior ring hemisphere & $R_C$, $R_P$ & $0.6$, $\max(0.6, 1 - 3/\alpha)$ \\
+Collocation points per hemisphere, grading & $N_s$, $\gamma$ & $3N_r$, $2$ \\
+Quadrature nodes for the loads per hemisphere & $N_f$ & $60$ \\
+Wavenumber cut-off & $k_{\max}$ & $30/\min|z_0|$ \\
+Gauss nodes per wavenumber panel, panel width & & $10$, $2$ \\
+Azimuthal nodes of the free-space ring fields & $N_\phi$ & $\max(128, 30\rho_0/d)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:convergence} shows the five coefficients for six cases as the number of rings grows from $12$ to $24$ per hemisphere; the cases cover equal and unequal viscosities, a stress jump, strong screening and slip. For $\lambda = 1$ (cases A and D) the coefficients are converged to all five digits at $N_r = 12$, as expected from the regular corner flow. For the no-slip cases with $\lambda = 2$ and $5$ (B and C) they still drift in the fourth or fifth digit up to $N_r = 24$, the algebraic convergence caused by the corner singularity. The slowest convergence occurs for strong screening with $\alpha = 10$, $\lambda = 5$ and $\beta = 1$ (case F), where the porous rings must resolve a boundary layer of thickness $0.1$ and $f_p$ changes in the third digit between $N_r = 12$ and $16$. Over all cases the production discretisation differs from the result with $N_r = 24$ by at most \valConvMaxErr\% in the four diagonal coefficients, and the coupling coefficient by at most \valConvCoupErr\% of $K_p^t$. The two values of the coupling, from the force in the rotation problem and from the torque in the translation problem (columns $c$ and $c'$), agree to \valConvRecip\% of $K_p^t$, as the reciprocal theorem requires. In case F the coupling is two orders of magnitude smaller than in the other cases, so only its first digit is reliable there; it is so small that the parallel motion is practically uncoupled. \Cref{fig:convergence} shows the same data as the largest relative change of the four diagonal coefficients against $N_r$, on logarithmic axes. For the no-slip cases with $\lambda \neq 1$ (B and C) the change decreases roughly as $N_r^{-3}$, the algebraic rate expected when a basis that is smooth at the contact circle approximates the corner flow $\xi^{\nu}$ of \cref{app:corner}, whereas it falls much faster for $\lambda = 1$ (case A, at rounding level, and case D) and for the slipping sphere (case E). The plotted coefficients therefore carry a relative error below \valConvMaxErr\%, smaller than the line width in every figure.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.6\linewidth]{figures/fig_convergence.pdf}
+\caption{Largest relative change of the four diagonal coefficients with respect to the result for $N_r = 24$, against the number of rings per hemisphere, for the six cases of \cref{tab:convergence}. The grey line shows the slope $N_r^{-3}$ expected from the corner singularity.}
+\label{fig:convergence}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Convergence of the normalised coefficients \cref{eq:normalised} with the number of rings $N_r$ per hemisphere. Cases: A, $(\alpha, \lambda, \beta_s, \beta) = (1, 1, 0, \infty)$; B, $(2, 2, 0.5, \infty)$; C, $(2, 5, 0, \infty)$; D, $(10, 1, 0, \infty)$; E, $(2, 2, 0, 1)$; F, $(10, 5, 0, 1)$. The coupling is computed from the force in the rotation problem ($c$) and from the torque in the translation problem ($c'$).}
+\label{tab:convergence}
+\small
+\begin{tabular}{@{}clrrrrrr@{}}
+\toprule
+Case & $N_r$ & $f_n$ & $g_n$ & $f_p$ & $g_p$ & $c$ & $c'$ \\
+\midrule
+\multirow{4}{*}{A} & $12$ & $\valConvATwelvefn$ & $\valConvATwelvegn$ & $\valConvATwelvefp$ & $\valConvATwelvegp$ & $\valConvATwelvec$ & $\valConvATwelvecc$ \\
+ & $16$ & $\valConvASixteenfn$ & $\valConvASixteengn$ & $\valConvASixteenfp$ & $\valConvASixteengp$ & $\valConvASixteenc$ & $\valConvASixteencc$ \\
+ & $20$ & $\valConvATwentyfn$ & $\valConvATwentygn$ & $\valConvATwentyfp$ & $\valConvATwentygp$ & $\valConvATwentyc$ & $\valConvATwentycc$ \\
+ & $24$ & $\valConvATwentyfourfn$ & $\valConvATwentyfourgn$ & $\valConvATwentyfourfp$ & $\valConvATwentyfourgp$ & $\valConvATwentyfourc$ & $\valConvATwentyfourcc$ \\
+\midrule
+\multirow{4}{*}{B} & $12$ & $\valConvBTwelvefn$ & $\valConvBTwelvegn$ & $\valConvBTwelvefp$ & $\valConvBTwelvegp$ & $\valConvBTwelvec$ & $\valConvBTwelvecc$ \\
+ & $16$ & $\valConvBSixteenfn$ & $\valConvBSixteengn$ & $\valConvBSixteenfp$ & $\valConvBSixteengp$ & $\valConvBSixteenc$ & $\valConvBSixteencc$ \\
+ & $20$ & $\valConvBTwentyfn$ & $\valConvBTwentygn$ & $\valConvBTwentyfp$ & $\valConvBTwentygp$ & $\valConvBTwentyc$ & $\valConvBTwentycc$ \\
+ & $24$ & $\valConvBTwentyfourfn$ & $\valConvBTwentyfourgn$ & $\valConvBTwentyfourfp$ & $\valConvBTwentyfourgp$ & $\valConvBTwentyfourc$ & $\valConvBTwentyfourcc$ \\
+\midrule
+\multirow{4}{*}{C} & $12$ & $\valConvCTwelvefn$ & $\valConvCTwelvegn$ & $\valConvCTwelvefp$ & $\valConvCTwelvegp$ & $\valConvCTwelvec$ & $\valConvCTwelvecc$ \\
+ & $16$ & $\valConvCSixteenfn$ & $\valConvCSixteengn$ & $\valConvCSixteenfp$ & $\valConvCSixteengp$ & $\valConvCSixteenc$ & $\valConvCSixteencc$ \\
+ & $20$ & $\valConvCTwentyfn$ & $\valConvCTwentygn$ & $\valConvCTwentyfp$ & $\valConvCTwentygp$ & $\valConvCTwentyc$ & $\valConvCTwentycc$ \\
+ & $24$ & $\valConvCTwentyfourfn$ & $\valConvCTwentyfourgn$ & $\valConvCTwentyfourfp$ & $\valConvCTwentyfourgp$ & $\valConvCTwentyfourc$ & $\valConvCTwentyfourcc$ \\
+\midrule
+\multirow{4}{*}{D} & $12$ & $\valConvDTwelvefn$ & $\valConvDTwelvegn$ & $\valConvDTwelvefp$ & $\valConvDTwelvegp$ & $\valConvDTwelvec$ & $\valConvDTwelvecc$ \\
+ & $16$ & $\valConvDSixteenfn$ & $\valConvDSixteengn$ & $\valConvDSixteenfp$ & $\valConvDSixteengp$ & $\valConvDSixteenc$ & $\valConvDSixteencc$ \\
+ & $20$ & $\valConvDTwentyfn$ & $\valConvDTwentygn$ & $\valConvDTwentyfp$ & $\valConvDTwentygp$ & $\valConvDTwentyc$ & $\valConvDTwentycc$ \\
+ & $24$ & $\valConvDTwentyfourfn$ & $\valConvDTwentyfourgn$ & $\valConvDTwentyfourfp$ & $\valConvDTwentyfourgp$ & $\valConvDTwentyfourc$ & $\valConvDTwentyfourcc$ \\
+\midrule
+\multirow{4}{*}{E} & $12$ & $\valConvETwelvefn$ & $\valConvETwelvegn$ & $\valConvETwelvefp$ & $\valConvETwelvegp$ & $\valConvETwelvec$ & $\valConvETwelvecc$ \\
+ & $16$ & $\valConvESixteenfn$ & $\valConvESixteengn$ & $\valConvESixteenfp$ & $\valConvESixteengp$ & $\valConvESixteenc$ & $\valConvESixteencc$ \\
+ & $20$ & $\valConvETwentyfn$ & $\valConvETwentygn$ & $\valConvETwentyfp$ & $\valConvETwentygp$ & $\valConvETwentyc$ & $\valConvETwentycc$ \\
+ & $24$ & $\valConvETwentyfourfn$ & $\valConvETwentyfourgn$ & $\valConvETwentyfourfp$ & $\valConvETwentyfourgp$ & $\valConvETwentyfourc$ & $\valConvETwentyfourcc$ \\
+\midrule
+\multirow{4}{*}{F} & $12$ & $\valConvFTwelvefn$ & $\valConvFTwelvegn$ & $\valConvFTwelvefp$ & $\valConvFTwelvegp$ & $\valConvFTwelvec$ & $\valConvFTwelvecc$ \\
+ & $16$ & $\valConvFSixteenfn$ & $\valConvFSixteengn$ & $\valConvFSixteenfp$ & $\valConvFSixteengp$ & $\valConvFSixteenc$ & $\valConvFSixteencc$ \\
+ & $20$ & $\valConvFTwentyfn$ & $\valConvFTwentygn$ & $\valConvFTwentyfp$ & $\valConvFTwentygp$ & $\valConvFTwentyc$ & $\valConvFTwentycc$ \\
+ & $24$ & $\valConvFTwentyfourfn$ & $\valConvFTwentyfourgn$ & $\valConvFTwentyfourfp$ & $\valConvFTwentyfourgp$ & $\valConvFTwentyfourc$ & $\valConvFTwentyfourcc$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The validation rests on the exact limits of \cref{sec:limits} and the independent solver, collected in \cref{tab:limits}. With the same clear liquid on both sides, and with the same Brinkman medium on both sides, the computed coefficients reproduce the exact values with a largest relative error of \valValLimitErr, and the coupling vanishes to rounding error. At $\alpha = 0$ the duality \cref{eq:duality} between $\lambda = 2$ and $\lambda = 1/2$ holds with a relative defect of \valValDual{} for the diagonal coefficients and \valValDualC{} for the coupling. Because the duality maps the discrete problem onto itself, this checks the implementation of the interface conditions and of the two-medium Green's function rather than the discretisation error, which \cref{tab:convergence} measures. Finally, a sphere lying wholly in the clear liquid with its centre at height $3/2$ above a Brinkman half-space with $\alpha = 2$, $\lambda = 3/2$ and $\beta_s = 0.3$ was computed both by the present code and by the independent Lamb--Fourier solver, and the two agree to a relative difference of \valValAboveErr{} in every coefficient. Together with the convergence study, these tests show that the coefficients reported below are accurate to better than \valConvMaxErr\% over the whole parameter range.
+
+\begin{table}[!htbp]
+\centering
+\caption{Validation of the computed resistance coefficients (un-normalised) against exact limits, the duality \cref{eq:duality} (the $\lambda = 2$ values are twice those at $\lambda = 1/2$, the coupling with reversed sign) and an independent solver. For the exact limits the magnitude of the computed coupling is given.}
+\label{tab:limits}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Test & $K_n^t$ & $K_p^t$ & $K_n^r$ & $K_p^r$ & $K^c$ \\
+\midrule
+Clear liquid, $\beta = \infty$: computed & $\valValBasNKnt$ & $\valValBasNKpt$ & $\valValBasNKnr$ & $\valValBasNKpr$ & $\valValBasNKc$ \\
+\quad exact (Basset) & $\valValBasNExT$ & $\valValBasNExT$ & $\valValBasNExR$ & $\valValBasNExR$ & $0$ \\
+Clear liquid, $\beta = 1$: computed & $\valValBasSKnt$ & $\valValBasSKpt$ & $\valValBasSKnr$ & $\valValBasSKpr$ & $\valValBasSKc$ \\
+\quad exact (Basset) & $\valValBasSExT$ & $\valValBasSExT$ & $\valValBasSExR$ & $\valValBasSExR$ & $0$ \\
+Brinkman, $\alpha = 2$, $\lambda = 1$, $\beta = \infty$: computed & $\valValBriNKnt$ & $\valValBriNKpt$ & $\valValBriNKnr$ & $\valValBriNKpr$ & $\valValBriNKc$ \\
+\quad exact~\cite{faltas2021mobilities} & $\valValBriNExT$ & $\valValBriNExT$ & $\valValBriNExR$ & $\valValBriNExR$ & $0$ \\
+Brinkman, $\alpha = 4$, $\lambda = 2$, $\beta = 5$: computed & $\valValBriSKnt$ & $\valValBriSKpt$ & $\valValBriSKnr$ & $\valValBriSKpr$ & $\valValBriSKc$ \\
+\quad exact~\cite{faltas2021mobilities} & $\valValBriSExT$ & $\valValBriSExT$ & $\valValBriSExR$ & $\valValBriSExR$ & $0$ \\
+\midrule
+Two clear liquids, $\lambda = 2$, $\beta = \infty$ & $\valValDuAKnt$ & $\valValDuAKpt$ & $\valValDuAKnr$ & $\valValDuAKpr$ & $\valValDuAKc$ \\
+\quad $\lambda = 1/2$ & $\valValDuBKnt$ & $\valValDuBKpt$ & $\valValDuBKnr$ & $\valValDuBKpr$ & $\valValDuBKc$ \\
+\midrule
+Sphere above the bed: present & $\valValAboveKnt$ & $\valValAboveKpt$ & & $\valValAboveKpr$ & $\valValAboveKc$ \\
+\quad Lamb--Fourier solver & $\valValAboveRefKnt$ & $\valValAboveRefKpt$ & & $\valValAboveRefKpr$ & $\valValAboveRefKc$ \\
+\bottomrule
+\end{tabular}
+\end{table}
