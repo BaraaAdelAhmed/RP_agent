@@ -37,7 +37,7 @@ Its convergence rate (about N_r^−3) is explained by the corner singularity.
 
 **Statement.**
 - A torque-free sphere pushed along the interface rotates in the sense of rolling along whichever medium resists more: Ω_y/U_x = −0.326 at λ = 1 and −0.594 at λ = 5.
-- For λ < 1 the sense reverses at α_c(λ), which is located by root finding.
+- For λ < 1 the sense reverses at α_c(λ), located by root finding: 9.41, 3.30, 0.44 for λ = 0.3, 0.5, 0.9, with α_c ≈ 4.3(1 − λ) near λ = 1; no reversal for λ ≥ 1.
 
 **Evidence:** fig_p6, fig_regime, duality eq:duality.
 
