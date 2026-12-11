@@ -2220,7 +2220,7 @@
   "desc": "largest relative difference MFS vs Lamb-Fourier solver",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946392.74984
+  "recorded_at": 1796963080.2484195
  },
  "ValAboveKc": {
   "value": 0.5749934170083589,
@@ -2229,7 +2229,7 @@
   "desc": "sphere at h=1.5 above the bed: MFS Kc",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946392.747044
+  "recorded_at": 1796963080.2434175
  },
  "ValAboveKnt": {
   "value": 38.235990356406205,
@@ -2238,7 +2238,7 @@
   "desc": "sphere at h=1.5 above the bed: MFS Knt",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946392.7318747
+  "recorded_at": 1796963080.2300797
  },
  "ValAboveKpr": {
   "value": 26.547604950121645,
@@ -2247,7 +2247,7 @@
   "desc": "sphere at h=1.5 above the bed: MFS Kpr",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946392.7436647
+  "recorded_at": 1796963080.236358
  },
  "ValAboveKpt": {
   "value": 27.057233135868813,
@@ -2256,7 +2256,7 @@
   "desc": "sphere at h=1.5 above the bed: MFS Kpt",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946392.7395258
+  "recorded_at": 1796963080.2333622
  },
  "ValAboveRefKc": {
   "value": 0.5749931337551981,
@@ -2265,7 +2265,7 @@
   "desc": "sphere at h=1.5 above the bed: Lamb-Fourier Kc",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946392.748425
+  "recorded_at": 1796963080.2469895
  },
  "ValAboveRefKnt": {
   "value": 38.23599323787548,
@@ -2274,7 +2274,7 @@
   "desc": "sphere at h=1.5 above the bed: Lamb-Fourier Knt",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946392.737022
+  "recorded_at": 1796963080.2317345
  },
  "ValAboveRefKpr": {
   "value": 26.54760507007721,
@@ -2283,7 +2283,7 @@
   "desc": "sphere at h=1.5 above the bed: Lamb-Fourier Kpr",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946392.7453399
+  "recorded_at": 1796963080.239984
  },
  "ValAboveRefKpt": {
   "value": 27.05723394034116,
@@ -2292,7 +2292,7 @@
   "desc": "sphere at h=1.5 above the bed: Lamb-Fourier Kpt",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946392.7421412
+  "recorded_at": 1796963080.2349675
  },
  "ValBasNExR": {
   "value": 25.132741228718345,
@@ -2301,7 +2301,7 @@
   "desc": "basset_noslip: exact rotation coefficient",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946389.9905155
+  "recorded_at": 1796963077.85252
  },
  "ValBasNExT": {
   "value": 18.84955592153876,
@@ -2310,7 +2310,7 @@
   "desc": "basset_noslip: exact translation coefficient",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946389.987382
+  "recorded_at": 1796963077.8487954
  },
  "ValBasNKc": {
   "value": 1.687538997430238e-14,
@@ -2319,7 +2319,7 @@
   "desc": "basset_noslip: |Kc| (exact 0)",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946390.0025752
+  "recorded_at": 1796963077.8596382
  },
  "ValBasNKnr": {
   "value": 25.132741228717396,
@@ -2328,7 +2328,7 @@
   "desc": "basset_noslip: computed Knr",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946389.9987316
+  "recorded_at": 1796963077.8568847
  },
  "ValBasNKnt": {
   "value": 18.849555921538283,
@@ -2337,7 +2337,7 @@
   "desc": "basset_noslip: computed Knt",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946389.9953232
+  "recorded_at": 1796963077.8539963
  },
  "ValBasNKpr": {
   "value": 25.132741228718288,
@@ -2346,7 +2346,7 @@
   "desc": "basset_noslip: computed Kpr",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946390.000826
+  "recorded_at": 1796963077.8582745
  },
  "ValBasNKpt": {
   "value": 18.84955592153817,
@@ -2355,7 +2355,7 @@
   "desc": "basset_noslip: computed Kpt",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946389.9970887
+  "recorded_at": 1796963077.8554857
  },
  "ValBasSExR": {
   "value": 6.283185307179586,
@@ -2364,7 +2364,7 @@
   "desc": "basset_slip: exact rotation coefficient",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946390.0058053
+  "recorded_at": 1796963077.8624213
  },
  "ValBasSExT": {
   "value": 14.137166941154069,
@@ -2373,7 +2373,7 @@
   "desc": "basset_slip: exact translation coefficient",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946390.0042818
+  "recorded_at": 1796963077.8610168
  },
  "ValBasSKc": {
   "value": 8.881784197001252e-16,
@@ -2382,7 +2382,7 @@
   "desc": "basset_slip: |Kc| (exact 0)",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946390.0130591
+  "recorded_at": 1796963077.8691947
  },
  "ValBasSKnr": {
   "value": 6.283185307167139,
@@ -2391,7 +2391,7 @@
   "desc": "basset_slip: computed Knr",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946390.010181
+  "recorded_at": 1796963077.8664832
  },
  "ValBasSKnt": {
   "value": 14.137166941153263,
@@ -2400,7 +2400,7 @@
   "desc": "basset_slip: computed Knt",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946390.0072734
+  "recorded_at": 1796963077.863778
  },
  "ValBasSKpr": {
   "value": 6.28318530717948,
@@ -2409,7 +2409,7 @@
   "desc": "basset_slip: computed Kpr",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946390.0115974
+  "recorded_at": 1796963077.8678427
  },
  "ValBasSKpt": {
   "value": 14.137166941156407,
@@ -2418,7 +2418,7 @@
   "desc": "basset_slip: computed Kpt",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946390.0086808
+  "recorded_at": 1796963077.8651083
  },
  "ValBriNExR": {
   "value": 36.302848441482055,
@@ -2427,7 +2427,7 @@
   "desc": "brinkman_noslip: exact rotation coefficient",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946390.0164244
+  "recorded_at": 1796963077.8719132
  },
  "ValBriNExT": {
   "value": 64.92624817418906,
@@ -2436,7 +2436,7 @@
   "desc": "brinkman_noslip: exact translation coefficient",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946390.0146575
+  "recorded_at": 1796963077.8705163
  },
  "ValBriNKc": {
   "value": 8.881784197001252e-15,
@@ -2445,7 +2445,7 @@
   "desc": "brinkman_noslip: |Kc| (exact 0)",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946390.0251935
+  "recorded_at": 1796963077.8786032
  },
  "ValBriNKnr": {
   "value": 36.30284844147679,
@@ -2454,7 +2454,7 @@
   "desc": "brinkman_noslip: computed Knr",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946390.0215962
+  "recorded_at": 1796963077.8758738
  },
  "ValBriNKnt": {
   "value": 64.92624817417139,
@@ -2463,7 +2463,7 @@
   "desc": "brinkman_noslip: computed Knt",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946390.0181334
+  "recorded_at": 1796963077.8731759
  },
  "ValBriNKpr": {
   "value": 36.302848441481245,
@@ -2472,7 +2472,7 @@
   "desc": "brinkman_noslip: computed Kpr",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946390.0233865
+  "recorded_at": 1796963077.877179
  },
  "ValBriNKpt": {
   "value": 64.92624817416663,
@@ -2481,7 +2481,7 @@
   "desc": "brinkman_noslip: computed Kpt",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946390.0198534
+  "recorded_at": 1796963077.874545
  },
  "ValBriSExR": {
   "value": 29.851148585834046,
@@ -2490,7 +2490,7 @@
   "desc": "brinkman_slip: exact rotation coefficient",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946390.032203
+  "recorded_at": 1796963077.881259
  },
  "ValBriSExT": {
   "value": 156.30801343123954,
@@ -2499,7 +2499,7 @@
   "desc": "brinkman_slip: exact translation coefficient",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946390.0269072
+  "recorded_at": 1796963077.8799014
  },
  "ValBriSKc": {
   "value": 4.796163466380676e-14,
@@ -2508,7 +2508,7 @@
   "desc": "brinkman_slip: |Kc| (exact 0)",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946390.044829
+  "recorded_at": 1796963077.887562
  },
  "ValBriSKnr": {
   "value": 29.85114858583389,
@@ -2517,7 +2517,7 @@
   "desc": "brinkman_slip: computed Knr",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946390.0408478
+  "recorded_at": 1796963077.8850594
  },
  "ValBriSKnt": {
   "value": 156.30801343124094,
@@ -2526,7 +2526,7 @@
   "desc": "brinkman_slip: computed Knt",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946390.0338757
+  "recorded_at": 1796963077.8825564
  },
  "ValBriSKpr": {
   "value": 29.851148585834135,
@@ -2535,7 +2535,7 @@
   "desc": "brinkman_slip: computed Kpr",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946390.0423913
+  "recorded_at": 1796963077.8863227
  },
  "ValBriSKpt": {
   "value": 156.30801343123898,
@@ -2544,7 +2544,7 @@
   "desc": "brinkman_slip: computed Kpt",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946390.0377598
+  "recorded_at": 1796963077.883838
  },
  "ValDuAKc": {
   "value": 3.5483441696851736,
@@ -2553,7 +2553,7 @@
   "desc": "lam=2, alpha=0: Kc",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946390.0804088
+  "recorded_at": 1796963077.904162
  },
  "ValDuAKnr": {
   "value": 37.699111843079365,
@@ -2562,7 +2562,7 @@
   "desc": "lam=2, alpha=0: Knr",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946390.061819
+  "recorded_at": 1796963077.894977
  },
  "ValDuAKnt": {
   "value": 28.1947874391611,
@@ -2571,7 +2571,7 @@
   "desc": "lam=2, alpha=0: Knt",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946390.0550497
+  "recorded_at": 1796963077.8924923
  },
  "ValDuAKpr": {
   "value": 37.197010302186186,
@@ -2580,7 +2580,7 @@
   "desc": "lam=2, alpha=0: Kpr",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946390.0766098
+  "recorded_at": 1796963077.8998978
  },
  "ValDuAKpt": {
   "value": 28.22615866292274,
@@ -2589,7 +2589,7 @@
   "desc": "lam=2, alpha=0: Kpt",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946390.0690641
+  "recorded_at": 1796963077.8974094
  },
  "ValDuBKc": {
   "value": -1.774172149560671,
@@ -2598,7 +2598,7 @@
   "desc": "lam=1/2, alpha=0: Kc",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946390.0824285
+  "recorded_at": 1796963077.9066067
  },
  "ValDuBKnr": {
   "value": 18.849555921539622,
@@ -2607,7 +2607,7 @@
   "desc": "lam=1/2, alpha=0: Knr",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946390.0674672
+  "recorded_at": 1796963077.8962271
  },
  "ValDuBKnt": {
   "value": 14.09739362625885,
@@ -2616,7 +2616,7 @@
   "desc": "lam=1/2, alpha=0: Knt",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946390.0572453
+  "recorded_at": 1796963077.8937156
  },
  "ValDuBKpr": {
   "value": 18.59850513078611,
@@ -2625,7 +2625,7 @@
   "desc": "lam=1/2, alpha=0: Kpr",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946390.0788276
+  "recorded_at": 1796963077.9024093
  },
  "ValDuBKpt": {
   "value": 14.113079328985247,
@@ -2634,7 +2634,7 @@
   "desc": "lam=1/2, alpha=0: Kpt",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946390.0732157
+  "recorded_at": 1796963077.8986576
  },
  "ValDual": {
   "value": 6.619784054251454e-09,
@@ -2643,7 +2643,7 @@
   "desc": "relative duality defect of the four diagonal coefficients, lam=2 vs 1/2",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946390.0517876
+  "recorded_at": 1796963077.8900666
  },
  "ValDualC": {
   "value": 3.647790558503061e-08,
@@ -2652,7 +2652,7 @@
   "desc": "relative duality defect of the coupling, lam=2 vs 1/2",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946390.053494
+  "recorded_at": 1796963077.8912828
  },
  "ValLimitErr": {
   "value": 1.980970942838667e-12,
@@ -2661,7 +2661,7 @@
   "desc": "largest relative error against the exact limits",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1796946390.048713
+  "recorded_at": 1796963077.8888059
  },
  "ViscCShareTenN": {
   "value": 0.11433616474755642,
