@@ -34,3 +34,15 @@
 - The 4 new figures address referee issues and strongest points.
 - That gives 16 figures in total, which is acceptable for a full-length JFM-style paper.
 - The streamline sets were kept as two separate figures so that each keeps 4 panels at a readable size.
+
+## Further candidate figures (suggested to the author after draft 2; not yet made)
+1. Pressure field for parallel translation (contours, 4 panels in alpha) - shows p ~ 0 on the interface directly.
+2. Normal velocity across the interface u_z(rho) for several alpha - quantifies the exchange flow and rho_*.
+3. Surface traction near the contact circle on log axes, slope nu - 1 - numerical check of the corner analysis.
+4. Corner exponent nu(lambda), no slip (results/corner.json) - supports strongest point 5.
+5. Contour maps of the drag over (alpha, beta) or (alpha, lambda) - whole parameter space in one panel.
+6. Comparison with published fluid-fluid interface results at alpha -> 0 (sphere straddling a flat liquid-liquid
+   interface, 90 deg contact angle) - needs tabulated values from the papers.
+7. Diffusivities in physical units for real systems (agarose, fibre network, sand bed) - application figure.
+8. D_n/D_p against beta_s at fixed alpha - the stress-jump measurement route.
+9. Streamlines around a freely rolling (torque-free) sphere - shows the rolling of strongest point 3.
