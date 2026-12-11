@@ -42,6 +42,8 @@
 \setcounter{totalnumber}{4}
 
 \newcommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}
+\newif\ifshowfindings \showfindingstrue   % \showfindingsfalse for submission: findings print in black
+\newcommand{\finding}[1]{\ifshowfindings\textcolor{blue}{#1}\else#1\fi}
 \newcommand{\dd}{\mathrm{d}}
 \newcommand{\e}{\mathrm{e}}
 \newcommand{\ii}{\mathrm{i}}
@@ -359,7 +361,9 @@
 \input{sections/introduction}
 \input{sections/problem_formulation}
 \input{sections/analysis}
+\input{sections/accuracy}
 \input{sections/results}
+\input{sections/flow}
 \input{sections/conclusion}
 \appendix \crefalias{section}{appendix} \crefalias{subsection}{subappendix}
 \input{sections/appendix}
