@@ -10,7 +10,7 @@ from common import plt, panel_label, savefig, save_csv, style, HERE
 D = np.load(HERE.parent / "results" / "pressure_par.npz")
 x, z, al = D["x"], D["z"], D["alpha"]
 fig = plt.figure(figsize=(5.4, 6.6))
-gs = GridSpec(3, 2, height_ratios=[1, 1, 0.62], hspace=0.28, wspace=0.12)
+gs = GridSpec(3, 2, height_ratios=[1, 1, 0.62], hspace=0.34, wspace=0.12)
 levels = np.linspace(-1, 1, 21)
 for k in range(4):
     ax = fig.add_subplot(gs[k // 2, k % 2])
@@ -35,7 +35,7 @@ for k in range(4):
     else: ax.set_yticklabels([])
 cax = fig.add_axes([0.93, 0.42, 0.02, 0.45])
 cb = fig.colorbar(cf, cax=cax, ticks=[-1, -0.5, 0, 0.5, 1])
-cb.set_label(r"$p/\max_{\mathrm{sphere}}|p|$")
+cb.set_label(r"$p/p_{\max}$")
 ax = fig.add_subplot(gs[2, :])
 curves = {}
 for k in range(4):
@@ -43,9 +43,9 @@ for k in range(4):
     ax.plot(D["rho_i"], y, label=fr"$\alpha={al[k]:g}$", **style(k))
     curves[fr"$\alpha={al[k]:g}$"] = y
 ax.axhline(0, color="0.6", lw=0.5)
-ax.set_xlim(1, 4); ax.set_xlabel(r"distance from the axis on the interface, $|x|$")
-ax.set_ylabel(r"$p/\max_{\mathrm{sphere}}|p|$ at $z = 0$")
+ax.set_xlim(1, 4); ax.set_ylim(-0.02, 1.05); ax.set_xlabel(r"$|x|$ on the interface $z = 0$")
+ax.set_ylabel(r"$p/p_{\max}$")
 ax.legend(loc="upper right", ncol=4, fontsize=7, frameon=False)
-panel_label(ax, "e")
+panel_label(ax, "e", y=1.04)
 save_csv("fig_pressure_par", "e", D["rho_i"], curves, xscale="linear", yscale="linear", xname="rho")
 savefig(fig, "fig_pressure_par")

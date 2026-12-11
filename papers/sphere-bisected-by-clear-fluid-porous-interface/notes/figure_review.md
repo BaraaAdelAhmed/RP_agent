@@ -148,3 +148,26 @@ Expected behaviour written BEFORE looking at the plots (Stage 4), then compared.
   alpha >= 2; legend above the panels; width 0.9 linewidth.
 - Remaining `curves` warning: lambda = 5 runs close to the porous-half line, as it must (the clear half is smallest
   for the largest lambda); distinguished by colour and line weight.
+
+## Figures added at the author's request (items 1, 2, 6 of the further-candidates list)
+
+### fig_corner (§2, now Fig. 2)
+- Expected: nu = 1 at lambda = 1 (single liquid, regular); invariance under lambda -> 1/lambda (exchange of the
+  wedges); nu in (0, 1) otherwise so the stress is integrable; finite limit as lambda -> 0, infinity.
+- Seen: symmetric in ln(lambda), nu -> 0.405 (stress exponent -0.595) at both ends, 1 at lambda = 1. The clustered
+  root search agrees with corner.py to 1e-10 at lambda = 0.2, 2, 5, 20 (asserted in code/corner_curve.py).
+  Verdict: consistent. Quality: single curve, stress exponent on the secondary axis.
+
+### fig_pressure_par (§6.2)
+- Expected: single-liquid dipole pressure at small alpha; at large alpha a Darcy pressure of order lam alpha^2
+  confined to the porous side, held near zero on the interface by the clear liquid (the assumption of the Darcy
+  analysis); continuity of p across z = 0 (normal-stress continuity with continuous velocity gradients there).
+- Seen: exactly this. Max |p| on the interface / max on the sphere: 0.96, 0.86, 0.66, 0.39 for alpha = 0.1, 1, 3, 10;
+  the porous-side and clear-side interface pressures agree to the printed digits. Verdict: consistent.
+
+### fig_stressjump_aniso (§6.1)
+- Expected: beta_s acts on the tangential interface velocity, so mainly on parallel motion; D_n/D_p increasing in
+  beta_s; at alpha = 10 the values must reproduce AnisBsMinusTen and AnisBsPlusTen of the coarse sweep.
+- Seen: monotone increase for all alpha; K_n^t changes by at most 1.9 % against -36 % to +15 % for K_p^t;
+  alpha = 10 gives 0.5603 and 0.7683, identical to the coarse sweep. Isotropy at beta_s = 0.09 (alpha = 0.3) and
+  0.29 (alpha = 1). Verdict: consistent.

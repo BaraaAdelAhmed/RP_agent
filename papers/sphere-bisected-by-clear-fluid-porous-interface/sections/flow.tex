@@ -33,6 +33,15 @@ The anisotropy of Brownian motion follows from the mobilities \cref{eq:mobility}
 \label{fig:p7}
 \end{figure}
 
+How sensitive the anisotropy is to the stress jump is shown in \cref{fig:stressjump_aniso} on a fine grid of $\beta_s$ for four values of $\alpha$. The ratio $D_n/D_p$ rises monotonically with $\beta_s$ for every $\alpha$, with logarithmic slope $\mathrm{d}\ln(D_n/D_p)/\mathrm{d}\beta_s$ at $\beta_s = 0$ of \valBsSensPointThree, \valBsSensOne, \valBsSensThree{} and \valBsSensTen{} for $\alpha = 0.3$, $1$, $3$ and $10$, so that the sensitivity is largest when the screening length is comparable with the radius. Diffusion becomes isotropic at $\beta_s = \valBsIsoPointThree$ for $\alpha = 0.3$ and \valBsIsoOne{} for $\alpha = 1$, whereas for $\alpha \ge 3$ it stays faster along the interface over the whole range $|\beta_s| \le 1$. \Cref{fig:stressjump_aniso}(b) gives the reason: the stress jump changes the parallel translation coefficient by tens of per cent but the normal one by about two per cent at most, because the jump acts on the tangential velocity at the interface, which is driven mainly by motion along it. Since the normal mobility is nearly independent of $\beta_s$, a measurement of both diffusivities of a particle held at the interface, with $\alpha$ known from the permeability, would determine $\beta_s$ most precisely for $\alpha$ of order one.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/fig_stressjump_aniso.pdf}
+\caption{Effect of the stress-jump coefficient on a no-slip sphere, $\lambda = 1$, for four values of $\alpha$: (a) anisotropy of the diffusivity $D_n/D_p$; (b) translation coefficients relative to $\beta_s = 0$, parallel (solid) and normal (dotted). The stress jump acts almost only on motion along the interface.}
+\label{fig:stressjump_aniso}
+\end{figure}
+
 \subsection{Load sharing, exchange flow and dissipation}
 \label{sec:loadsharing}
 
@@ -61,6 +70,15 @@ Parallel translation, shown in \cref{fig:streamlines_par} in the plane of motion
 \includegraphics[width=0.75\linewidth]{figures/fig_streamlines_par.pdf}
 \caption{Streamlines in the plane of motion $y = 0$, in the frame in which the liquid is at rest far away, for translation of the sphere parallel to the interface (arrow), $\lambda = 1$, $\beta = 10$, $\beta_s = 0$, for four values of $\alpha$. The shaded half-space $z > 0$ is the porous medium and the colour gives the speed on the same scale as \cref{fig:streamlines}. For $\alpha \ge 3$ the matrix flow closes into dipole loops and liquid leaves the matrix ahead of the sphere and re-enters it behind.}
 \label{fig:streamlines_par}
+\end{figure}
+
+The pressure field behind this leakage is shown in \cref{fig:pressure_par}, scaled in each panel by its largest value $p_{\max}$ on the sphere. For $\alpha = 0.1$ it is the antisymmetric pressure of a translating sphere in a single liquid, high ahead and low behind, and it crosses the interface without change. As $\alpha$ grows the pressure concentrates in the porous half-space, where the Darcy friction must be balanced, while in the clear liquid it remains of the order of the viscous stresses, so that the contours bend away from the interface and meet it only near the sphere. On the interface (\cref{fig:pressure_par}(e)) the largest pressure falls from \valPressReliefOne{} of $p_{\max}$ for $\alpha = 1$ to \valPressReliefTen{} for $\alpha = 10$ and decays within a fraction of the radius from the contact circle. The clear liquid thus acts as the reservoir at nearly constant pressure assumed in the Darcy analysis of \cref{sec:accuracy}, which is the pressure relief that lowers the parallel resistance below the half-sum.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.75\linewidth]{figures/fig_pressure_par.pdf}
+\caption{Pressure in the plane of motion $y = 0$ for translation parallel to the interface (arrow), $\lambda = 1$, $\beta = 10$, $\beta_s = 0$: (a)--(d) four values of $\alpha$, each scaled by the largest pressure $p_{\max}$ on the sphere, with the zero contour dashed and the porous medium above the interface; (e) pressure on the interface $z = 0$ against the distance from the axis, on the same scale. As $\alpha$ grows the pressure is confined to the porous half-space and held close to zero on the interface.}
+\label{fig:pressure_par}
 \end{figure}
 
 Where the work $-(\bm{F}\cdot\bm{U} + \bm{T}\cdot\bm{\Omega})$ done by the sphere is spent follows from the dissipation identity \cref{eq:dissipation}, whose terms are shown separately in \cref{fig:creative} for $\lambda = 1$ and $\beta_s = 0$, each integrated over $r < 8$. For $\alpha \ge 1$ the budget closes to within \valBudgetClose\% of the work, and the shortfall at $\alpha = 0.1$, up to \valBudgetFarTenth\%, is the dissipation of the slowly decaying Stokes flow beyond $r = 8$, which is shown as a separate curve. At small $\alpha$ the work is shared almost equally between viscous dissipation in the two media, whereas at $\alpha = 10$ Darcy friction takes \valDarcyShareTenN{} of the work in normal translation and \valDarcyShareTenP{} in parallel translation, and viscous dissipation in the clear liquid only \valViscCShareTenN. The total viscous dissipation of the two media is overtaken by Darcy friction near $\alpha = \valDarcyViscCross$ in normal translation, which marks the transition to the Darcy-dominated regime of \cref{eq:darcy_limits}. With $\beta = 1$ the slip at the surface dissipates \valSlipShareTenthN{} of the work at $\alpha = 0.1$ and \valSlipShareTenN{} at $\alpha = 10$, so that its share falls as the Darcy friction grows, in line with the decline of the slip effect at large $\alpha$ found in \cref{sec:coefficients}. \Cref{fig:creative}(c) quantifies the exchange flow by the flux $Q$ through the collar $1 < \rho < \rho_*$ of the interface next to the sphere and by the reversal radius $\rho_*$ itself. The reversal radius lies beyond $r = 8$ for $\alpha < \valCollarAlphaMin$ and moves in to \valCollarRTen{} at $\alpha = 10$, while the collar flux falls from $\valCollarQMin\pi$ to $\valCollarQTen\pi$. Slip moves the reversal closer to the sphere, to \valCollarRSlipFive{} at $\alpha = 5.6$ for $\beta = 1$, and reduces the collar flux, since a slipping sphere drags less liquid with it.

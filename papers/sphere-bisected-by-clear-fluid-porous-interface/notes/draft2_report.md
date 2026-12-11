@@ -113,3 +113,20 @@ paper, so no permissions are needed.
 - The heuristic explanation of the linear law α_c ∝ 1 − λ (§6.1) is a scaling argument, not a derivation.
 - The blue `\finding` highlighting is still on; switch it off with `\showfindingsfalse` in `main.tex` before submission.
 - Compile and look at every page (float placement of the four new figures).
+
+
+## 12. After the author's review of the PDF
+
+- **Fig. 2 (Darcy-limit approach, now Fig. 3) redrawn.** The porous-hemisphere coefficient scaled by λα² depends on
+  λ by less than 2.4 %, so its four curves coincided for any choice of λ. The figure now shows the whole-sphere
+  coefficients, which separate clearly (the clear half adds a term decaying as 1/(λα²)) and converge to the Darcy
+  limits, with the porous half for λ = 1 as one reference line. Caption and §4 sentence updated.
+- **Three figures added (author's choice from the candidate list):**
+  - fig_corner (§2): corner exponent ν(λ) over 10⁻³ ≤ λ ≤ 10³; ν → 0.405 as λ → 0, ∞, so the stress exponent never
+    falls below −0.595: the force is finite for every viscosity ratio (supports strongest point 5).
+  - fig_pressure_par (§6.2): pressure field of parallel translation for α = 0.1, 1, 3, 10 plus the interface pressure;
+    the largest interface pressure falls to 0.39 of the sphere maximum at α = 10 (supports strongest point 1).
+  - fig_stressjump_aniso (§6.1): D_n/D_p on a fine β_s grid for α = 0.3, 1, 3, 10; isotropy at β_s = 0.09 and 0.29 for
+    α = 0.3 and 1; the stress jump changes K_p^t by tens of per cent and K_n^t by under 2 % (supports point 4).
+- New scripts: code/corner_curve.py, code/pressure_par.py, code/sweep_stressjump_fine.py and their figure scripts,
+  all in pipeline.txt. Physics review of each in notes/figure_review.md.
