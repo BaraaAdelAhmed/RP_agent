@@ -1,7 +1,8 @@
 # Second draft: report
 
-Open this first, then the PDF. LaTeX is not installed in this environment, so compile `main.tex` on Overleaf
-(or locally) and look at every page; send `main.log` back if anything overflows (`rp.py layout --log main.log`).
+Open this first, then `main.pdf` (29 pages, compiled here with TeX Live: no LaTeX errors, no undefined
+references, no overfull boxes after splitting two appendix equations, eq:app_state and eq:app_corner_if, onto two
+lines; a duplicate keywords line left over in `main.tex` was removed).
 
 Snapshot of the state before draft 2: `versions/v3/`. Word diff against it: `notes/draft2_word_diff_v3.txt`
 (for a highlighted PDF: `latexdiff --flatten versions/v3/main.tex main.tex > diff.tex`).

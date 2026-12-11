@@ -79,7 +79,10 @@ At the interface the free-space field supplies the incident amplitudes $(A^{i}, 
 \end{equation}
 with the state vectors
 \begin{equation}
-\bm{w} = \left(A,\ W,\ \Sigma_W,\ -\Sigma_A - \beta_s\alpha\sqrt{\lambda}\,A\right)^{\top}\ \text{on the clear side}, \qquad \bm{w} = \left(A,\ W,\ \Sigma_W,\ -\Sigma_A\right)^{\top}\ \text{on the porous side},
+\begin{aligned}
+\bm{w} &= \left(A,\ W,\ \Sigma_W,\ -\Sigma_A - \beta_s\alpha\sqrt{\lambda}\,A\right)^{\top} && \text{on the clear side},\\
+\bm{w} &= \left(A,\ W,\ \Sigma_W,\ -\Sigma_A\right)^{\top} && \text{on the porous side},
+\end{aligned}
 \label{eq:app_state}
 \end{equation}
 where the vectors \cref{eq:app_state} $\bm{w}^{C}_n$ and $\bm{w}^{P}_n$ belong to the reflected and transmitted modes at $z = 0$ and $\bm{w}^{i}$ to the incident field. The last row of \cref{eq:app_pol_system} is the stress-jump condition $\Sigma_A^P - \Sigma_A^C - \beta_s\alpha\sqrt{\lambda}A^C = 0$, and a ring in the porous medium gives the same system with the roles of the two state vectors exchanged. The $4\times 4$ matrix depends only on $k$ and on the media. The decaying toroidal modes have the tractions $\Sigma_B^C(r_B) = s_C r_B$ and $\Sigma_B^P(t_B) = -\lambda s_P t_B$ at $z = 0$, with $s_C = k$ and $s_P = (k^2 + \alpha^2)^{1/2}$, and the toroidal conditions of \cref{eq:interface_modal} reduce, for a ring in the clear liquid, to the $2\times 2$ system
@@ -113,7 +116,10 @@ F_w^{C\prime\prime}(-\tfrac{\pi}{2}) = F_w^{P\prime\prime}(\tfrac{\pi}{2}) = 0 &
 \end{equation}
 where the shear-free condition has been simplified with $F_w = 0$, and continuity of $u_\omega$, $u_\xi$, $\sigma_{\xi\omega}$ and $\sigma_{\omega\omega}$ on the interface $\omega = 0$ requires
 \begin{equation}
-F_w^{C} = F_w^{P}, \qquad F_w^{C\prime} = F_w^{P\prime}, \qquad F_w^{C\prime\prime} + (1 - \nu^2)F_w^{C} = \lambda\left[F_w^{P\prime\prime} + (1 - \nu^2)F_w^{P}\right], \qquad \Pi^{C} + 2\nu F_w^{C\prime} = \Pi^{P} + 2\nu\lambda F_w^{P\prime}.
+\begin{aligned}
+&F_w^{C} = F_w^{P}, \qquad F_w^{C\prime} = F_w^{P\prime},\\
+&F_w^{C\prime\prime} + (1 - \nu^2)F_w^{C} = \lambda\left[F_w^{P\prime\prime} + (1 - \nu^2)F_w^{P}\right], \qquad \Pi^{C} + 2\nu F_w^{C\prime} = \Pi^{P} + 2\nu\lambda F_w^{P\prime}.
+\end{aligned}
 \label{eq:app_corner_if}
 \end{equation}
 With \cref{eq:app_corner_f,eq:app_corner_stress} inserted, the eight conditions \cref{eq:app_corner_wall,eq:app_corner_if} form a homogeneous linear system $\mathsf{M}(\nu;\lambda)\bm{b} = \bm{0}$ for the eight coefficients $\bm{b}$ of the two wedges, and nontrivial corner flows exist when
