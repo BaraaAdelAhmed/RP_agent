@@ -1,35 +1,35 @@
 # Build report — sphere-bisected-by-clear-fluid-porous-interface
 
-Run at 2026-12-11 04:21
+Run at 2026-12-11 04:40
 
 ## 1. Solver tests
 
 6 passed, 0 failed
 
 ```
-PASS  test_mfs.py::test_identical_brinkman_media_give_unbounded_brinkman_sphere  (21.4s)
-PASS  test_mfs.py::test_identical_stokes_media_give_basset  (8.7s)
-PASS  test_mfs.py::test_reciprocity_and_positive_dissipation  (15.2s)
-PASS  test_mfs.py::test_ring_green_function_matches_hankel_transmission  (0.6s)
-PASS  test_mfs.py::test_sphere_above_half_space_matches_independent_solver  (3.3s)
-PASS  test_mfs.py::test_viscosity_ratio_duality_two_stokes_fluids  (17.3s)
+PASS  test_mfs.py::test_identical_brinkman_media_give_unbounded_brinkman_sphere  (19.1s)
+PASS  test_mfs.py::test_identical_stokes_media_give_basset  (7.8s)
+PASS  test_mfs.py::test_reciprocity_and_positive_dissipation  (14.5s)
+PASS  test_mfs.py::test_ring_green_function_matches_hankel_transmission  (0.5s)
+PASS  test_mfs.py::test_sphere_above_half_space_matches_independent_solver  (3.0s)
+PASS  test_mfs.py::test_viscosity_ratio_duality_two_stokes_fluids  (17.0s)
 ```
 
 ## 2. Pipeline
 
 | Script | Exit | Time (s) |
 |---|---|---|
-| code/corner.py | 0 | 4.5 |
+| code/corner.py | 0 | 2.7 |
 | code/sweep.py | 0 | 1.2 |
-| code/convergence.py | 0 | 117.5 |
-| code/validation.py | 0 | 20.5 |
-| code/creative.py | 0 | 832.3 |
-| code/streamlines.py | 0 | 85.2 |
-| code/derived.py | 0 | 0.5 |
-| figure_src/fig1_schematic.py | 0 | 1.1 |
-| figure_src/fig_resistance.py | 0 | 3.0 |
-| figure_src/fig_halfsum.py | 0 | 0.8 |
-| figure_src/fig_streamlines.py | 0 | 2.1 |
+| code/convergence.py | 0 | 125.6 |
+| code/validation.py | 0 | 28.8 |
+| code/creative.py | 0 | 823.4 |
+| code/streamlines.py | 0 | 62.4 |
+| code/derived.py | 0 | 0.4 |
+| figure_src/fig1_schematic.py | 0 | 1.0 |
+| figure_src/fig_resistance.py | 0 | 2.7 |
+| figure_src/fig_halfsum.py | 0 | 0.7 |
+| figure_src/fig_streamlines.py | 0 | 1.8 |
 | figure_src/fig_creative.py | 0 | 0.8 |
 
 ## 3. Figures
@@ -47,7 +47,8 @@ problems — see `rp.py numbers`
 ## 6. LaTeX checks
 
 ```
-Checked 10 .tex files, 22 cited keys, 22 .bib entries, 87 labels, 0 \TODO items.
+Checked 10 .tex files, 22 cited keys, 27 .bib entries, 87 labels, 0 \TODO items.
+Unused .bib entries (fine if the Introduction will cite them): faltas2026oscillations, jackson1986permeability, johnson1996hydraulic, martys1994computer, nield2017convection
 No problems found.
 ```
 

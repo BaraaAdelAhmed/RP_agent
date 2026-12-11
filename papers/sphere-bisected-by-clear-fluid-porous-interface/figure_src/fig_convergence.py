@@ -12,8 +12,8 @@ for i, c in enumerate("ABCDEF"):
     ax.plot(N[:3], e, marker=MARKERS[i], ms=3.5, label=c, **style(i))
     curves[c] = e
 x = np.array([12.0, 20.0])
-ax.plot(x, 3e-3 * (x / 12) ** -3, color="0.5", lw=0.7)
-ax.text(16.5, 2.6e-3, r"$N_r^{-3}$", fontsize=7.5, color="0.4")
+ax.plot(x, 6e-7 * (x / 12) ** -3, color="0.5", lw=0.7)
+ax.text(13.5, 1.6e-7, r"$N_r^{-3}$", fontsize=7.5, color="0.4")
 ax.set_xscale("log"); ax.set_yscale("log")
 ax.set_xticks([12, 16, 20]); ax.set_xticklabels(["12", "16", "20"]); ax.minorticks_off()
 ax.set_xlabel(r"$N_r$"); ax.set_ylabel("max relative change")

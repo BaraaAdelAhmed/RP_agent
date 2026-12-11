@@ -5,6 +5,9 @@ Two boundaries are located by root finding on the full solution (production disc
                    along the clear liquid and starts rolling along the porous medium (exists for lambda < 1);
   alpha_d(lambda): the porous hemisphere carries 90% of the normal translation force (Darcy-dominated loading).
 """
+import os
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import pathlib, sys, json, hashlib
 import numpy as np
 from multiprocessing import Pool
