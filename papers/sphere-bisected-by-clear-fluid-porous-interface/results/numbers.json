@@ -6,7 +6,7 @@
   "desc": "D_n/D_p at alpha=10, beta_s=-1, lam=1, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.6011386
+  "recorded_at": 1797020673.7319748
  },
  "AnisBsPlusMax": {
   "value": 1.1101903477110624,
@@ -15,7 +15,7 @@
   "desc": "largest D_n/D_p for beta_s=+1, lam=1, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.6061594
+  "recorded_at": 1797020673.736791
  },
  "AnisBsPlusMaxAlpha": {
   "value": 0.5128613839913648,
@@ -24,7 +24,7 @@
   "desc": "alpha of that maximum",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.6082368
+  "recorded_at": 1797020673.7392755
  },
  "AnisBsPlusTen": {
   "value": 0.7683469095822344,
@@ -33,7 +33,7 @@
   "desc": "D_n/D_p at alpha=10, beta_s=+1, lam=1, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.6040618
+  "recorded_at": 1797020673.734492
  },
  "AnisMin": {
   "value": 0.6466899168984416,
@@ -42,7 +42,7 @@
   "desc": "smallest D_n/D_p over lam, alpha, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.5577104
+  "recorded_at": 1797020673.683978
  },
  "AnisTenOne": {
   "value": 0.7240854247177435,
@@ -51,7 +51,7 @@
   "desc": "D_n/D_p at alpha=10, lam=1, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.5537646
+  "recorded_at": 1797020673.679733
  },
  "AnisTenOneSlip": {
   "value": 0.6934072535807331,
@@ -60,7 +60,7 @@
   "desc": "D_n/D_p at alpha=10, lam=1, beta=0.1",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.5557716
+  "recorded_at": 1797020673.6818664
  },
  "AnisZeroFive": {
   "value": 0.9525079709959474,
@@ -69,7 +69,7 @@
   "desc": "D_n/D_p at alpha=0.01, lam=5, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.6123266
+  "recorded_at": 1797020673.7459884
  },
  "AnisZeroHalf": {
   "value": 0.9886198132847646,
@@ -78,7 +78,7 @@
   "desc": "D_n/D_p at alpha=0.01, lam=0.5, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.615106
+  "recorded_at": 1797020673.748264
  },
  "BsIsoOne": {
   "value": 0.2860676010342402,
@@ -87,7 +87,7 @@
   "desc": "beta_s at which D_n/D_p = 1, alpha=1, lam=1, no slip",
   "unit": "",
   "source": "code/sweep_stressjump_fine.py",
-  "recorded_at": 1797019225.6625533
+  "recorded_at": 1797020956.0413125
  },
  "BsIsoPointThree": {
   "value": 0.09175945933652994,
@@ -96,7 +96,7 @@
   "desc": "beta_s at which D_n/D_p = 1, alpha=0.3, lam=1, no slip",
   "unit": "",
   "source": "code/sweep_stressjump_fine.py",
-  "recorded_at": 1797019225.6521337
+  "recorded_at": 1797020956.035974
  },
  "BsSensOne": {
   "value": 0.18447830374827745,
@@ -105,7 +105,7 @@
   "desc": "d ln(D_n/D_p)/d beta_s at beta_s=0, alpha=1, lam=1, no slip",
   "unit": "",
   "source": "code/sweep_stressjump_fine.py",
-  "recorded_at": 1797019225.6585035
+  "recorded_at": 1797020956.0386672
  },
  "BsSensPointThree": {
   "value": 0.14324312614343077,
@@ -114,7 +114,7 @@
   "desc": "d ln(D_n/D_p)/d beta_s at beta_s=0, alpha=0.3, lam=1, no slip",
   "unit": "",
   "source": "code/sweep_stressjump_fine.py",
-  "recorded_at": 1797019225.5788882
+  "recorded_at": 1797020956.0329318
  },
  "BsSensTen": {
   "value": 0.0845864583319922,
@@ -123,7 +123,7 @@
   "desc": "d ln(D_n/D_p)/d beta_s at beta_s=0, alpha=10, lam=1, no slip",
   "unit": "",
   "source": "code/sweep_stressjump_fine.py",
-  "recorded_at": 1797019225.6684928
+  "recorded_at": 1797020956.0469358
  },
  "BsSensThree": {
   "value": 0.16022002062750323,
@@ -132,7 +132,7 @@
   "desc": "d ln(D_n/D_p)/d beta_s at beta_s=0, alpha=3, lam=1, no slip",
   "unit": "",
   "source": "code/sweep_stressjump_fine.py",
-  "recorded_at": 1797019225.6654282
+  "recorded_at": 1797020956.0440934
  },
  "BudgetClose": {
   "value": 2.132899403783728,
@@ -141,7 +141,7 @@
   "desc": "largest relative gap (%) between the dissipation in r<8 and the work, alpha>=1",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.6693175
+  "recorded_at": 1797020673.8036425
  },
  "BudgetFarTenth": {
   "value": 13.449917675327915,
@@ -150,7 +150,7 @@
   "desc": "share (%) of the work dissipated beyond r=8 at alpha=0.1 (largest over cases)",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.6718
+  "recorded_at": 1797020673.8063207
  },
  "CmaxLFive": {
   "value": 8.502937002006565,
@@ -159,7 +159,7 @@
   "desc": "coupling c at alpha=10, lam=5.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.50797
+  "recorded_at": 1797020673.6231415
  },
  "CmaxLHalf": {
   "value": 0.32005709408796296,
@@ -168,7 +168,7 @@
   "desc": "coupling c at alpha=10, lam=0.5, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.4939237
+  "recorded_at": 1797020673.6084685
  },
  "CmaxLOne": {
   "value": 1.1626338562124707,
@@ -177,7 +177,7 @@
   "desc": "coupling c at alpha=10, lam=1.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.4982927
+  "recorded_at": 1797020673.6135247
  },
  "CmaxLTwo": {
   "value": 2.9533885194444784,
@@ -186,7 +186,7 @@
   "desc": "coupling c at alpha=10, lam=2.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.503414
+  "recorded_at": 1797020673.618654
  },
  "CollarAlphaMin": {
   "value": 0.5623413251903491,
@@ -195,7 +195,7 @@
   "desc": "smallest alpha with the reversal radius inside rho<8 (no slip)",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.6920292
+  "recorded_at": 1797020673.830638
  },
  "CollarQMin": {
   "value": 2.327917359264535,
@@ -204,7 +204,7 @@
   "desc": "collar flux / pi at that alpha, normal translation, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.6948476
+  "recorded_at": 1797020673.835437
  },
  "CollarQTen": {
   "value": 0.13068992546910826,
@@ -213,7 +213,7 @@
   "desc": "collar flux / pi, normal translation, alpha=10, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.6995165
+  "recorded_at": 1797020673.8425095
  },
  "CollarRMin": {
   "value": 5.115289455635207,
@@ -222,7 +222,7 @@
   "desc": "reversal radius at that alpha, normal translation, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.6971014
+  "recorded_at": 1797020673.8380227
  },
  "CollarRSlipFive": {
   "value": 1.059353405983892,
@@ -231,7 +231,7 @@
   "desc": "reversal radius, normal translation, alpha=5.62, beta=1",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.7043493
+  "recorded_at": 1797020673.853495
  },
  "CollarRTen": {
   "value": 1.1691462680649372,
@@ -240,7 +240,7 @@
   "desc": "reversal radius, normal translation, alpha=10, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.701984
+  "recorded_at": 1797020673.84864
  },
  "ConvASixteenc": {
   "value": 0.07462515362978063,
@@ -249,7 +249,7 @@
   "desc": "convergence case A (1.0, 1.0, 0.0, inf), Nr=16, Kc/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.011891
+  "recorded_at": 1797019557.900243
  },
  "ConvASixteencc": {
   "value": 0.07462515367424248,
@@ -258,7 +258,7 @@
   "desc": "convergence case A (1.0, 1.0, 0.0, inf), Nr=16, Kc2/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.0136473
+  "recorded_at": 1797019557.9027865
  },
  "ConvASixteenfn": {
   "value": 1.727594138762011,
@@ -267,7 +267,7 @@
   "desc": "convergence case A (1.0, 1.0, 0.0, inf), Nr=16, Knt/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.0019925
+  "recorded_at": 1797019557.8888464
  },
  "ConvASixteenfp": {
   "value": 1.650973075777445,
@@ -276,7 +276,7 @@
   "desc": "convergence case A (1.0, 1.0, 0.0, inf), Nr=16, Kpt/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.0081336
+  "recorded_at": 1797019557.8936574
  },
  "ConvASixteengn": {
   "value": 1.0910092907132038,
@@ -285,7 +285,7 @@
   "desc": "convergence case A (1.0, 1.0, 0.0, inf), Nr=16, Knr/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.0033994
+  "recorded_at": 1797019557.89154
  },
  "ConvASixteengp": {
   "value": 1.0897210969854674,
@@ -294,7 +294,7 @@
   "desc": "convergence case A (1.0, 1.0, 0.0, inf), Nr=16, Kpr/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.0100737
+  "recorded_at": 1797019557.8958664
  },
  "ConvATwelvec": {
   "value": 0.07462515358444798,
@@ -303,7 +303,7 @@
   "desc": "convergence case A (1.0, 1.0, 0.0, inf), Nr=12, Kc/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017392.9983363
+  "recorded_at": 1797019557.8846915
  },
  "ConvATwelvecc": {
   "value": 0.07462515363632885,
@@ -312,7 +312,7 @@
   "desc": "convergence case A (1.0, 1.0, 0.0, inf), Nr=12, Kc2/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.0003028
+  "recorded_at": 1797019557.8868358
  },
  "ConvATwelvefn": {
   "value": 1.7275941393861842,
@@ -321,7 +321,7 @@
   "desc": "convergence case A (1.0, 1.0, 0.0, inf), Nr=12, Knt/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017392.9882627
+  "recorded_at": 1797019557.8708518
  },
  "ConvATwelvefp": {
   "value": 1.6509730266779328,
@@ -330,7 +330,7 @@
   "desc": "convergence case A (1.0, 1.0, 0.0, inf), Nr=12, Kpt/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017392.9943855
+  "recorded_at": 1797019557.8797493
  },
  "ConvATwelvegn": {
   "value": 1.0910092481915572,
@@ -339,7 +339,7 @@
   "desc": "convergence case A (1.0, 1.0, 0.0, inf), Nr=12, Knr/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017392.9903152
+  "recorded_at": 1797019557.8753796
  },
  "ConvATwelvegp": {
   "value": 1.0897210972458915,
@@ -348,7 +348,7 @@
   "desc": "convergence case A (1.0, 1.0, 0.0, inf), Nr=12, Kpr/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017392.996391
+  "recorded_at": 1797019557.882191
  },
  "ConvATwentyc": {
   "value": 0.07462515345214835,
@@ -357,7 +357,7 @@
   "desc": "convergence case A (1.0, 1.0, 0.0, inf), Nr=20, Kc/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.0226934
+  "recorded_at": 1797019557.9137912
  },
  "ConvATwentycc": {
   "value": 0.0746251536726014,
@@ -366,7 +366,7 @@
   "desc": "convergence case A (1.0, 1.0, 0.0, inf), Nr=20, Kc2/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.0244606
+  "recorded_at": 1797019557.915825
  },
  "ConvATwentyfn": {
   "value": 1.7275941452790886,
@@ -375,7 +375,7 @@
   "desc": "convergence case A (1.0, 1.0, 0.0, inf), Nr=20, Knt/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.015517
+  "recorded_at": 1797019557.905053
  },
  "ConvATwentyfourc": {
   "value": 0.07462515800005855,
@@ -384,7 +384,7 @@
   "desc": "convergence case A (1.0, 1.0, 0.0, inf), Nr=24, Kc/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.034018
+  "recorded_at": 1797019557.9347093
  },
  "ConvATwentyfourcc": {
   "value": 0.07462515368786996,
@@ -393,7 +393,7 @@
   "desc": "convergence case A (1.0, 1.0, 0.0, inf), Nr=24, Kc2/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.0372615
+  "recorded_at": 1797019557.93716
  },
  "ConvATwentyfourfn": {
   "value": 1.7275941813285098,
@@ -402,7 +402,7 @@
   "desc": "convergence case A (1.0, 1.0, 0.0, inf), Nr=24, Knt/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.0261397
+  "recorded_at": 1797019557.9180694
  },
  "ConvATwentyfourfp": {
   "value": 1.6509730846266635,
@@ -411,7 +411,7 @@
   "desc": "convergence case A (1.0, 1.0, 0.0, inf), Nr=24, Kpt/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.0292687
+  "recorded_at": 1797019557.9273214
  },
  "ConvATwentyfourgn": {
   "value": 1.0910092902991115,
@@ -420,7 +420,7 @@
   "desc": "convergence case A (1.0, 1.0, 0.0, inf), Nr=24, Knr/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.02769
+  "recorded_at": 1797019557.9222474
  },
  "ConvATwentyfourgp": {
   "value": 1.0897210965723862,
@@ -429,7 +429,7 @@
   "desc": "convergence case A (1.0, 1.0, 0.0, inf), Nr=24, Kpr/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.031176
+  "recorded_at": 1797019557.9313622
  },
  "ConvATwentyfp": {
   "value": 1.650973080554953,
@@ -438,7 +438,7 @@
   "desc": "convergence case A (1.0, 1.0, 0.0, inf), Nr=20, Kpt/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.0192072
+  "recorded_at": 1797019557.9092846
  },
  "ConvATwentygn": {
   "value": 1.091009290819741,
@@ -447,7 +447,7 @@
   "desc": "convergence case A (1.0, 1.0, 0.0, inf), Nr=20, Knr/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.0173929
+  "recorded_at": 1797019557.9070773
  },
  "ConvATwentygp": {
   "value": 1.0897210969553295,
@@ -456,7 +456,7 @@
   "desc": "convergence case A (1.0, 1.0, 0.0, inf), Nr=20, Kpr/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.020943
+  "recorded_at": 1797019557.9115171
  },
  "ConvBSixteenc": {
   "value": 0.6747854562467565,
@@ -465,7 +465,7 @@
   "desc": "convergence case B (2.0, 2.0, 0.5, inf), Nr=16, Kc/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.0577402
+  "recorded_at": 1797019557.9638748
  },
  "ConvBSixteencc": {
   "value": 0.674797435890661,
@@ -474,7 +474,7 @@
   "desc": "convergence case B (2.0, 2.0, 0.5, inf), Nr=16, Kc2/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.059724
+  "recorded_at": 1797019557.965891
  },
  "ConvBSixteenfn": {
   "value": 4.288670601425379,
@@ -483,7 +483,7 @@
   "desc": "convergence case B (2.0, 2.0, 0.5, inf), Nr=16, Knt/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.0502064
+  "recorded_at": 1797019557.954805
  },
  "ConvBSixteenfp": {
   "value": 4.132091390186574,
@@ -492,7 +492,7 @@
   "desc": "convergence case B (2.0, 2.0, 0.5, inf), Nr=16, Kpt/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.0535312
+  "recorded_at": 1797019557.9594598
  },
  "ConvBSixteengn": {
   "value": 2.045639967989619,
@@ -501,7 +501,7 @@
   "desc": "convergence case B (2.0, 2.0, 0.5, inf), Nr=16, Knr/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.0518434
+  "recorded_at": 1797019557.957171
  },
  "ConvBSixteengp": {
   "value": 1.9708510026895971,
@@ -510,7 +510,7 @@
   "desc": "convergence case B (2.0, 2.0, 0.5, inf), Nr=16, Kpr/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.0555627
+  "recorded_at": 1797019557.961591
  },
  "ConvBTwelvec": {
   "value": 0.675166455941592,
@@ -519,7 +519,7 @@
   "desc": "convergence case B (2.0, 2.0, 0.5, inf), Nr=12, Kc/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.0463583
+  "recorded_at": 1797019557.9500966
  },
  "ConvBTwelvecc": {
   "value": 0.675147307983417,
@@ -528,7 +528,7 @@
   "desc": "convergence case B (2.0, 2.0, 0.5, inf), Nr=12, Kc2/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.0481694
+  "recorded_at": 1797019557.9525034
  },
  "ConvBTwelvefn": {
   "value": 4.2882921980795805,
@@ -537,7 +537,7 @@
   "desc": "convergence case B (2.0, 2.0, 0.5, inf), Nr=12, Knt/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.0391016
+  "recorded_at": 1797019557.9411895
  },
  "ConvBTwelvefp": {
   "value": 4.131668884788396,
@@ -546,7 +546,7 @@
   "desc": "convergence case B (2.0, 2.0, 0.5, inf), Nr=12, Kpt/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.0429287
+  "recorded_at": 1797019557.945338
  },
  "ConvBTwelvegn": {
   "value": 2.0455923680769006,
@@ -555,7 +555,7 @@
   "desc": "convergence case B (2.0, 2.0, 0.5, inf), Nr=12, Knr/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.040953
+  "recorded_at": 1797019557.9433618
  },
  "ConvBTwelvegp": {
   "value": 1.9705949815467458,
@@ -564,7 +564,7 @@
   "desc": "convergence case B (2.0, 2.0, 0.5, inf), Nr=12, Kpr/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.0445848
+  "recorded_at": 1797019557.947549
  },
  "ConvBTwentyc": {
   "value": 0.6746939363842192,
@@ -573,7 +573,7 @@
   "desc": "convergence case B (2.0, 2.0, 0.5, inf), Nr=20, Kc/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.0711782
+  "recorded_at": 1797019557.9784663
  },
  "ConvBTwentycc": {
   "value": 0.6747066137823127,
@@ -582,7 +582,7 @@
   "desc": "convergence case B (2.0, 2.0, 0.5, inf), Nr=20, Kc2/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.0733633
+  "recorded_at": 1797019557.9805613
  },
  "ConvBTwentyfn": {
   "value": 4.28878795519925,
@@ -591,7 +591,7 @@
   "desc": "convergence case B (2.0, 2.0, 0.5, inf), Nr=20, Knt/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.0617428
+  "recorded_at": 1797019557.9681349
  },
  "ConvBTwentyfourc": {
   "value": 0.6746035663400614,
@@ -600,7 +600,7 @@
   "desc": "convergence case B (2.0, 2.0, 0.5, inf), Nr=24, Kc/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.0850043
+  "recorded_at": 1797019557.9936087
  },
  "ConvBTwentyfourcc": {
   "value": 0.6745916004848515,
@@ -609,7 +609,7 @@
   "desc": "convergence case B (2.0, 2.0, 0.5, inf), Nr=24, Kc2/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.0889637
+  "recorded_at": 1797019557.9958901
  },
  "ConvBTwentyfourfn": {
   "value": 4.288909187025202,
@@ -618,7 +618,7 @@
   "desc": "convergence case B (2.0, 2.0, 0.5, inf), Nr=24, Knt/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.0754056
+  "recorded_at": 1797019557.9825804
  },
  "ConvBTwentyfourfp": {
   "value": 4.132302712642744,
@@ -627,7 +627,7 @@
   "desc": "convergence case B (2.0, 2.0, 0.5, inf), Nr=24, Kpt/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.0791566
+  "recorded_at": 1797019557.9868276
  },
  "ConvBTwentyfourgn": {
   "value": 2.0456373122085525,
@@ -636,7 +636,7 @@
   "desc": "convergence case B (2.0, 2.0, 0.5, inf), Nr=24, Knr/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.07727
+  "recorded_at": 1797019557.9847536
  },
  "ConvBTwentyfourgp": {
   "value": 1.9709881857203055,
@@ -645,7 +645,7 @@
   "desc": "convergence case B (2.0, 2.0, 0.5, inf), Nr=24, Kpr/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.0828514
+  "recorded_at": 1797019557.9888966
  },
  "ConvBTwentyfp": {
   "value": 4.1321854612414874,
@@ -654,7 +654,7 @@
   "desc": "convergence case B (2.0, 2.0, 0.5, inf), Nr=20, Kpt/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.0657196
+  "recorded_at": 1797019557.9742708
  },
  "ConvBTwentygn": {
   "value": 2.045638796740919,
@@ -663,7 +663,7 @@
   "desc": "convergence case B (2.0, 2.0, 0.5, inf), Nr=20, Knr/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.0639148
+  "recorded_at": 1797019557.9721694
  },
  "ConvBTwentygp": {
   "value": 1.9709182230771407,
@@ -672,7 +672,7 @@
   "desc": "convergence case B (2.0, 2.0, 0.5, inf), Nr=20, Kpr/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.0678353
+  "recorded_at": 1797019557.976436
  },
  "ConvCSixteenc": {
   "value": 2.229441742507251,
@@ -681,7 +681,7 @@
   "desc": "convergence case C (2.0, 5.0, 0.0, inf), Nr=16, Kc/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.1307628
+  "recorded_at": 1797019558.0221694
  },
  "ConvCSixteencc": {
   "value": 2.228679174498905,
@@ -690,7 +690,7 @@
   "desc": "convergence case C (2.0, 5.0, 0.0, inf), Nr=16, Kc2/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.1325123
+  "recorded_at": 1797019558.0244443
  },
  "ConvCSixteenfn": {
   "value": 9.396812199323275,
@@ -699,7 +699,7 @@
   "desc": "convergence case C (2.0, 5.0, 0.0, inf), Nr=16, Knt/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.1181912
+  "recorded_at": 1797019558.0137737
  },
  "ConvCSixteenfp": {
   "value": 8.557140506726498,
@@ -708,7 +708,7 @@
   "desc": "convergence case C (2.0, 5.0, 0.0, inf), Nr=16, Kpt/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.12732
+  "recorded_at": 1797019558.0177896
  },
  "ConvCSixteengn": {
   "value": 4.144518029514134,
@@ -717,7 +717,7 @@
   "desc": "convergence case C (2.0, 5.0, 0.0, inf), Nr=16, Knr/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.1240947
+  "recorded_at": 1797019558.0157714
  },
  "ConvCSixteengp": {
   "value": 4.0815094580559625,
@@ -726,7 +726,7 @@
   "desc": "convergence case C (2.0, 5.0, 0.0, inf), Nr=16, Kpr/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.1291595
+  "recorded_at": 1797019558.0197487
  },
  "ConvCTwelvec": {
   "value": 2.23084151387578,
@@ -735,7 +735,7 @@
   "desc": "convergence case C (2.0, 5.0, 0.0, inf), Nr=12, Kc/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.1087477
+  "recorded_at": 1797019558.0063977
  },
  "ConvCTwelvecc": {
   "value": 2.2293263537149577,
@@ -744,7 +744,7 @@
   "desc": "convergence case C (2.0, 5.0, 0.0, inf), Nr=12, Kc2/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.1148953
+  "recorded_at": 1797019558.0101454
  },
  "ConvCTwelvefn": {
   "value": 9.394856117504212,
@@ -753,7 +753,7 @@
   "desc": "convergence case C (2.0, 5.0, 0.0, inf), Nr=12, Knt/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.092848
+  "recorded_at": 1797019557.998147
  },
  "ConvCTwelvefp": {
   "value": 8.55660696938753,
@@ -762,7 +762,7 @@
   "desc": "convergence case C (2.0, 5.0, 0.0, inf), Nr=12, Kpt/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.1008582
+  "recorded_at": 1797019558.0022912
  },
  "ConvCTwelvegn": {
   "value": 4.1444334029230046,
@@ -771,7 +771,7 @@
   "desc": "convergence case C (2.0, 5.0, 0.0, inf), Nr=12, Knr/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.0950553
+  "recorded_at": 1797019558.0002403
  },
  "ConvCTwelvegp": {
   "value": 4.080063875728362,
@@ -780,7 +780,7 @@
   "desc": "convergence case C (2.0, 5.0, 0.0, inf), Nr=12, Kpr/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.1029406
+  "recorded_at": 1797019558.0043533
  },
  "ConvCTwentyc": {
   "value": 2.229238602427286,
@@ -789,7 +789,7 @@
   "desc": "convergence case C (2.0, 5.0, 0.0, inf), Nr=20, Kc/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.143862
+  "recorded_at": 1797019558.035713
  },
  "ConvCTwentycc": {
   "value": 2.2286788030105327,
@@ -798,7 +798,7 @@
   "desc": "convergence case C (2.0, 5.0, 0.0, inf), Nr=20, Kc2/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.1457443
+  "recorded_at": 1797019558.0379362
  },
  "ConvCTwentyfn": {
   "value": 9.397121166298625,
@@ -807,7 +807,7 @@
   "desc": "convergence case C (2.0, 5.0, 0.0, inf), Nr=20, Knt/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.134688
+  "recorded_at": 1797019558.0266292
  },
  "ConvCTwentyfourc": {
   "value": 2.229007405006569,
@@ -816,7 +816,7 @@
   "desc": "convergence case C (2.0, 5.0, 0.0, inf), Nr=24, Kc/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.15701
+  "recorded_at": 1797019558.049289
  },
  "ConvCTwentyfourcc": {
   "value": 2.228540051079186,
@@ -825,7 +825,7 @@
   "desc": "convergence case C (2.0, 5.0, 0.0, inf), Nr=24, Kc2/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.1621737
+  "recorded_at": 1797019558.0516543
  },
  "ConvCTwentyfourfn": {
   "value": 9.397568693405617,
@@ -834,7 +834,7 @@
   "desc": "convergence case C (2.0, 5.0, 0.0, inf), Nr=24, Knt/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.1477191
+  "recorded_at": 1797019558.0401163
  },
  "ConvCTwentyfourfp": {
   "value": 8.55725506278134,
@@ -843,7 +843,7 @@
   "desc": "convergence case C (2.0, 5.0, 0.0, inf), Nr=24, Kpt/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.1508605
+  "recorded_at": 1797019558.0444674
  },
  "ConvCTwentyfourgn": {
   "value": 4.14452227401981,
@@ -852,7 +852,7 @@
   "desc": "convergence case C (2.0, 5.0, 0.0, inf), Nr=24, Knr/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.149298
+  "recorded_at": 1797019558.0423126
  },
  "ConvCTwentyfourgp": {
   "value": 4.0819807998807045,
@@ -861,7 +861,7 @@
   "desc": "convergence case C (2.0, 5.0, 0.0, inf), Nr=24, Kpr/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.1526923
+  "recorded_at": 1797019558.046793
  },
  "ConvCTwentyfp": {
   "value": 8.5571525185378,
@@ -870,7 +870,7 @@
   "desc": "convergence case C (2.0, 5.0, 0.0, inf), Nr=20, Kpt/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.1392503
+  "recorded_at": 1797019558.0313675
  },
  "ConvCTwentygn": {
   "value": 4.1445203621469,
@@ -879,7 +879,7 @@
   "desc": "convergence case C (2.0, 5.0, 0.0, inf), Nr=20, Knr/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.1373074
+  "recorded_at": 1797019558.0288641
  },
  "ConvCTwentygp": {
   "value": 4.081730994607737,
@@ -888,7 +888,7 @@
   "desc": "convergence case C (2.0, 5.0, 0.0, inf), Nr=20, Kpr/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.141209
+  "recorded_at": 1797019558.0335076
  },
  "ConvCoupErr": {
   "value": 0.021433378527986238,
@@ -897,7 +897,7 @@
   "desc": "max |Kc(production) - Kc(Nr=24)| / Kpt (%)",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.3376522
+  "recorded_at": 1797019558.2366006
  },
  "ConvDSixteenc": {
   "value": 1.1626338562124707,
@@ -906,7 +906,7 @@
   "desc": "convergence case D (10.0, 1.0, 0.0, inf), Nr=16, Kc/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.1951845
+  "recorded_at": 1797019558.084285
  },
  "ConvDSixteencc": {
   "value": 1.162635118434604,
@@ -915,7 +915,7 @@
   "desc": "convergence case D (10.0, 1.0, 0.0, inf), Nr=16, Kc2/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.1999638
+  "recorded_at": 1797019558.0865123
  },
  "ConvDSixteenfn": {
   "value": 12.652848127127173,
@@ -924,7 +924,7 @@
   "desc": "convergence case D (10.0, 1.0, 0.0, inf), Nr=16, Knt/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.1808212
+  "recorded_at": 1797019558.070847
  },
  "ConvDSixteenfp": {
   "value": 9.540935375014831,
@@ -933,7 +933,7 @@
   "desc": "convergence case D (10.0, 1.0, 0.0, inf), Nr=16, Kpt/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.1873817
+  "recorded_at": 1797019558.0753024
  },
  "ConvDSixteengn": {
   "value": 2.657046723560132,
@@ -942,7 +942,7 @@
   "desc": "convergence case D (10.0, 1.0, 0.0, inf), Nr=16, Knr/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.183191
+  "recorded_at": 1797019558.0730443
  },
  "ConvDSixteengp": {
   "value": 2.6735449838709013,
@@ -951,7 +951,7 @@
   "desc": "convergence case D (10.0, 1.0, 0.0, inf), Nr=16, Kpr/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.1919293
+  "recorded_at": 1797019558.0793734
  },
  "ConvDTwelvec": {
   "value": 1.1626328890240363,
@@ -960,7 +960,7 @@
   "desc": "convergence case D (10.0, 1.0, 0.0, inf), Nr=12, Kc/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.1736467
+  "recorded_at": 1797019558.0654526
  },
  "ConvDTwelvecc": {
   "value": 1.1626524123749495,
@@ -969,7 +969,7 @@
   "desc": "convergence case D (10.0, 1.0, 0.0, inf), Nr=12, Kc2/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.1765964
+  "recorded_at": 1797019558.0677629
  },
  "ConvDTwelvefn": {
   "value": 12.652852109085746,
@@ -978,7 +978,7 @@
   "desc": "convergence case D (10.0, 1.0, 0.0, inf), Nr=12, Knt/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.1641989
+  "recorded_at": 1797019558.0537953
  },
  "ConvDTwelvefp": {
   "value": 9.5404892423482,
@@ -987,7 +987,7 @@
   "desc": "convergence case D (10.0, 1.0, 0.0, inf), Nr=12, Kpt/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.1690824
+  "recorded_at": 1797019558.0587034
  },
  "ConvDTwelvegn": {
   "value": 2.65662459119551,
@@ -996,7 +996,7 @@
   "desc": "convergence case D (10.0, 1.0, 0.0, inf), Nr=12, Knr/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.1663508
+  "recorded_at": 1797019558.0561905
  },
  "ConvDTwelvegp": {
   "value": 2.6735496640908707,
@@ -1005,7 +1005,7 @@
   "desc": "convergence case D (10.0, 1.0, 0.0, inf), Nr=12, Kpr/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.1712294
+  "recorded_at": 1797019558.0633287
  },
  "ConvDTwentyc": {
   "value": 1.162631671740234,
@@ -1014,7 +1014,7 @@
   "desc": "convergence case D (10.0, 1.0, 0.0, inf), Nr=20, Kc/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.2128778
+  "recorded_at": 1797019558.0967138
  },
  "ConvDTwentycc": {
   "value": 1.1626332191213657,
@@ -1023,7 +1023,7 @@
   "desc": "convergence case D (10.0, 1.0, 0.0, inf), Nr=20, Kc2/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.2146
+  "recorded_at": 1797019558.0988605
  },
  "ConvDTwentyfn": {
   "value": 12.652846327608563,
@@ -1032,7 +1032,7 @@
   "desc": "convergence case D (10.0, 1.0, 0.0, inf), Nr=20, Knt/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.2052257
+  "recorded_at": 1797019558.088486
  },
  "ConvDTwentyfourc": {
   "value": 1.1626315626862889,
@@ -1041,7 +1041,7 @@
   "desc": "convergence case D (10.0, 1.0, 0.0, inf), Nr=24, Kc/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.2252865
+  "recorded_at": 1797019558.1091602
  },
  "ConvDTwentyfourcc": {
   "value": 1.1626324500868759,
@@ -1050,7 +1050,7 @@
   "desc": "convergence case D (10.0, 1.0, 0.0, inf), Nr=24, Kc2/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.227319
+  "recorded_at": 1797019558.1111655
  },
  "ConvDTwentyfourfn": {
   "value": 12.652844573509405,
@@ -1059,7 +1059,7 @@
   "desc": "convergence case D (10.0, 1.0, 0.0, inf), Nr=24, Knt/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.2165644
+  "recorded_at": 1797019558.100859
  },
  "ConvDTwentyfourfp": {
   "value": 9.54103614163816,
@@ -1068,7 +1068,7 @@
   "desc": "convergence case D (10.0, 1.0, 0.0, inf), Nr=24, Kpt/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.2211673
+  "recorded_at": 1797019558.105226
  },
  "ConvDTwentyfourgn": {
   "value": 2.657049867232552,
@@ -1077,7 +1077,7 @@
   "desc": "convergence case D (10.0, 1.0, 0.0, inf), Nr=24, Knr/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.218824
+  "recorded_at": 1797019558.1027243
  },
  "ConvDTwentyfourgp": {
   "value": 2.673543510087762,
@@ -1086,7 +1086,7 @@
   "desc": "convergence case D (10.0, 1.0, 0.0, inf), Nr=24, Kpr/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.2232819
+  "recorded_at": 1797019558.1072483
  },
  "ConvDTwentyfp": {
   "value": 9.541015554826373,
@@ -1095,7 +1095,7 @@
   "desc": "convergence case D (10.0, 1.0, 0.0, inf), Nr=20, Kpt/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.2094307
+  "recorded_at": 1797019558.0924118
  },
  "ConvDTwentygn": {
   "value": 2.657047215004367,
@@ -1104,7 +1104,7 @@
   "desc": "convergence case D (10.0, 1.0, 0.0, inf), Nr=20, Knr/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.2075639
+  "recorded_at": 1797019558.0904353
  },
  "ConvDTwentygp": {
   "value": 2.6735442078039298,
@@ -1113,7 +1113,7 @@
   "desc": "convergence case D (10.0, 1.0, 0.0, inf), Nr=20, Kpr/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.2111442
+  "recorded_at": 1797019558.0945177
  },
  "ConvESixteenc": {
   "value": 0.017491498697126375,
@@ -1122,7 +1122,7 @@
   "desc": "convergence case E (2.0, 2.0, 0.0, 1.0), Nr=16, Kc/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.2500303
+  "recorded_at": 1797019558.1345658
  },
  "ConvESixteencc": {
   "value": 0.01747635239240566,
@@ -1131,7 +1131,7 @@
   "desc": "convergence case E (2.0, 2.0, 0.0, 1.0), Nr=16, Kc2/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.2521856
+  "recorded_at": 1797019558.1399558
  },
  "ConvESixteenfn": {
   "value": 2.370868885746058,
@@ -1140,7 +1140,7 @@
   "desc": "convergence case E (2.0, 2.0, 0.0, 1.0), Nr=16, Knt/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.241128
+  "recorded_at": 1797019558.1261423
  },
  "ConvESixteenfp": {
   "value": 2.2067165969759532,
@@ -1149,7 +1149,7 @@
   "desc": "convergence case E (2.0, 2.0, 0.0, 1.0), Nr=16, Kpt/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.2449703
+  "recorded_at": 1797019558.130403
  },
  "ConvESixteengn": {
   "value": 0.278776526442072,
@@ -1158,7 +1158,7 @@
   "desc": "convergence case E (2.0, 2.0, 0.0, 1.0), Nr=16, Knr/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.2431726
+  "recorded_at": 1797019558.1282516
  },
  "ConvESixteengp": {
   "value": 0.2791529778020694,
@@ -1167,7 +1167,7 @@
   "desc": "convergence case E (2.0, 2.0, 0.0, 1.0), Nr=16, Kpr/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.2470188
+  "recorded_at": 1797019558.1325796
  },
  "ConvETwelvec": {
   "value": 0.017515447759311048,
@@ -1176,7 +1176,7 @@
   "desc": "convergence case E (2.0, 2.0, 0.0, 1.0), Nr=12, Kc/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.2371385
+  "recorded_at": 1797019558.121637
  },
  "ConvETwelvecc": {
   "value": 0.01754772950204842,
@@ -1185,7 +1185,7 @@
   "desc": "convergence case E (2.0, 2.0, 0.0, 1.0), Nr=12, Kc2/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.2390563
+  "recorded_at": 1797019558.1238475
  },
  "ConvETwelvefn": {
   "value": 2.3708859621541345,
@@ -1194,7 +1194,7 @@
   "desc": "convergence case E (2.0, 2.0, 0.0, 1.0), Nr=12, Knt/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.2294018
+  "recorded_at": 1797019558.1131063
  },
  "ConvETwelvefp": {
   "value": 2.2066873784627017,
@@ -1203,7 +1203,7 @@
   "desc": "convergence case E (2.0, 2.0, 0.0, 1.0), Nr=12, Kpt/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.2335289
+  "recorded_at": 1797019558.1174319
  },
  "ConvETwelvegn": {
   "value": 0.278382493107414,
@@ -1212,7 +1212,7 @@
   "desc": "convergence case E (2.0, 2.0, 0.0, 1.0), Nr=12, Knr/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.2315106
+  "recorded_at": 1797019558.1154304
  },
  "ConvETwelvegp": {
   "value": 0.27913255137140386,
@@ -1221,7 +1221,7 @@
   "desc": "convergence case E (2.0, 2.0, 0.0, 1.0), Nr=12, Kpr/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.235419
+  "recorded_at": 1797019558.1195
  },
  "ConvETwentyc": {
   "value": 0.0174863156966796,
@@ -1230,7 +1230,7 @@
   "desc": "convergence case E (2.0, 2.0, 0.0, 1.0), Nr=20, Kc/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.2633657
+  "recorded_at": 1797019558.1525607
  },
  "ConvETwentycc": {
   "value": 0.01748037867859654,
@@ -1239,7 +1239,7 @@
   "desc": "convergence case E (2.0, 2.0, 0.0, 1.0), Nr=20, Kc2/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.2652955
+  "recorded_at": 1797019558.1551895
  },
  "ConvETwentyfn": {
   "value": 2.3708687974143277,
@@ -1248,7 +1248,7 @@
   "desc": "convergence case E (2.0, 2.0, 0.0, 1.0), Nr=20, Knt/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.2541683
+  "recorded_at": 1797019558.142132
  },
  "ConvETwentyfourc": {
   "value": 0.017477142423132443,
@@ -1257,7 +1257,7 @@
   "desc": "convergence case E (2.0, 2.0, 0.0, 1.0), Nr=24, Kc/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.276331
+  "recorded_at": 1797019558.16702
  },
  "ConvETwentyfourcc": {
   "value": 0.017476419236862134,
@@ -1266,7 +1266,7 @@
   "desc": "convergence case E (2.0, 2.0, 0.0, 1.0), Nr=24, Kc2/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.2782056
+  "recorded_at": 1797019558.1689358
  },
  "ConvETwentyfourfn": {
   "value": 2.370870065132636,
@@ -1275,7 +1275,7 @@
   "desc": "convergence case E (2.0, 2.0, 0.0, 1.0), Nr=24, Knt/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.2674263
+  "recorded_at": 1797019558.1571963
  },
  "ConvETwentyfourfp": {
   "value": 2.2067578209471757,
@@ -1284,7 +1284,7 @@
   "desc": "convergence case E (2.0, 2.0, 0.0, 1.0), Nr=24, Kpt/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.2722955
+  "recorded_at": 1797019558.1623518
  },
  "ConvETwentyfourgn": {
   "value": 0.2788020248193306,
@@ -1293,7 +1293,7 @@
   "desc": "convergence case E (2.0, 2.0, 0.0, 1.0), Nr=24, Knr/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.2694447
+  "recorded_at": 1797019558.1592464
  },
  "ConvETwentyfourgp": {
   "value": 0.2791660775085738,
@@ -1302,7 +1302,7 @@
   "desc": "convergence case E (2.0, 2.0, 0.0, 1.0), Nr=24, Kpr/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.2742755
+  "recorded_at": 1797019558.1649575
  },
  "ConvETwentyfp": {
   "value": 2.206740708765561,
@@ -1311,7 +1311,7 @@
   "desc": "convergence case E (2.0, 2.0, 0.0, 1.0), Nr=20, Kpt/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.2591498
+  "recorded_at": 1797019558.1483264
  },
  "ConvETwentygn": {
   "value": 0.2787934182196391,
@@ -1320,7 +1320,7 @@
   "desc": "convergence case E (2.0, 2.0, 0.0, 1.0), Nr=20, Knr/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.256239
+  "recorded_at": 1797019558.1463244
  },
  "ConvETwentygp": {
   "value": 0.27915759610596114,
@@ -1329,7 +1329,7 @@
   "desc": "convergence case E (2.0, 2.0, 0.0, 1.0), Nr=20, Kpr/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.2612326
+  "recorded_at": 1797019558.150426
  },
  "ConvFSixteenc": {
   "value": -0.005701648940930639,
@@ -1338,7 +1338,7 @@
   "desc": "convergence case F (10.0, 5.0, 0.0, 1.0), Nr=16, Kc/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.3030324
+  "recorded_at": 1797019558.194834
  },
  "ConvFSixteencc": {
   "value": -0.0018732679129917832,
@@ -1347,7 +1347,7 @@
   "desc": "convergence case F (10.0, 5.0, 0.0, 1.0), Nr=16, Kc2/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.3069153
+  "recorded_at": 1797019558.1971335
  },
  "ConvFSixteenfn": {
   "value": 33.156700978095266,
@@ -1356,7 +1356,7 @@
   "desc": "convergence case F (10.0, 5.0, 0.0, 1.0), Nr=16, Knt/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.291415
+  "recorded_at": 1797019558.1842191
  },
  "ConvFSixteenfp": {
   "value": 22.15694839183823,
@@ -1365,7 +1365,7 @@
   "desc": "convergence case F (10.0, 5.0, 0.0, 1.0), Nr=16, Kpt/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.2955844
+  "recorded_at": 1797019558.1902442
  },
  "ConvFSixteengn": {
   "value": 0.29896931788410985,
@@ -1374,7 +1374,7 @@
   "desc": "convergence case F (10.0, 5.0, 0.0, 1.0), Nr=16, Knr/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.293241
+  "recorded_at": 1797019558.1879802
  },
  "ConvFSixteengp": {
   "value": 0.30090656182513875,
@@ -1383,7 +1383,7 @@
   "desc": "convergence case F (10.0, 5.0, 0.0, 1.0), Nr=16, Kpr/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.2979548
+  "recorded_at": 1797019558.1927168
  },
  "ConvFTwelvec": {
   "value": -0.005367618258385498,
@@ -1392,7 +1392,7 @@
   "desc": "convergence case F (10.0, 5.0, 0.0, 1.0), Nr=12, Kc/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.2876096
+  "recorded_at": 1797019558.179832
  },
  "ConvFTwelvecc": {
   "value": -0.00013003306686684875,
@@ -1401,7 +1401,7 @@
   "desc": "convergence case F (10.0, 5.0, 0.0, 1.0), Nr=12, Kc2/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.2893806
+  "recorded_at": 1797019558.1820774
  },
  "ConvFTwelvefn": {
   "value": 33.16755402531237,
@@ -1410,7 +1410,7 @@
   "desc": "convergence case F (10.0, 5.0, 0.0, 1.0), Nr=12, Knt/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.2802117
+  "recorded_at": 1797019558.1709275
  },
  "ConvFTwelvefp": {
   "value": 22.10234699351968,
@@ -1419,7 +1419,7 @@
   "desc": "convergence case F (10.0, 5.0, 0.0, 1.0), Nr=12, Kpt/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.2839506
+  "recorded_at": 1797019558.1752403
  },
  "ConvFTwelvegn": {
   "value": 0.2974758420832179,
@@ -1428,7 +1428,7 @@
   "desc": "convergence case F (10.0, 5.0, 0.0, 1.0), Nr=12, Knr/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.2821546
+  "recorded_at": 1797019558.1732252
  },
  "ConvFTwelvegp": {
   "value": 0.30087000210927833,
@@ -1437,7 +1437,7 @@
   "desc": "convergence case F (10.0, 5.0, 0.0, 1.0), Nr=12, Kpr/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.2857237
+  "recorded_at": 1797019558.177491
  },
  "ConvFTwentyc": {
   "value": -0.006324293817310831,
@@ -1446,7 +1446,7 @@
   "desc": "convergence case F (10.0, 5.0, 0.0, 1.0), Nr=20, Kc/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.3185604
+  "recorded_at": 1797019558.2112482
  },
  "ConvFTwentycc": {
   "value": -0.006520917039069056,
@@ -1455,7 +1455,7 @@
   "desc": "convergence case F (10.0, 5.0, 0.0, 1.0), Nr=20, Kc2/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.3207405
+  "recorded_at": 1797019558.2133167
  },
  "ConvFTwentyfn": {
   "value": 33.15024193169687,
@@ -1464,7 +1464,7 @@
   "desc": "convergence case F (10.0, 5.0, 0.0, 1.0), Nr=20, Knt/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.3088717
+  "recorded_at": 1797019558.2022352
  },
  "ConvFTwentyfourc": {
   "value": -0.006677861238390905,
@@ -1473,7 +1473,7 @@
   "desc": "convergence case F (10.0, 5.0, 0.0, 1.0), Nr=24, Kc/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.3311794
+  "recorded_at": 1797019558.2241518
  },
  "ConvFTwentyfourcc": {
   "value": -0.006993704688996802,
@@ -1482,7 +1482,7 @@
   "desc": "convergence case F (10.0, 5.0, 0.0, 1.0), Nr=24, Kc2/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.33334
+  "recorded_at": 1797019558.228052
  },
  "ConvFTwentyfourfn": {
   "value": 33.1466177364069,
@@ -1491,7 +1491,7 @@
   "desc": "convergence case F (10.0, 5.0, 0.0, 1.0), Nr=24, Knt/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.3226166
+  "recorded_at": 1797019558.215334
  },
  "ConvFTwentyfourfp": {
   "value": 22.20873101594357,
@@ -1500,7 +1500,7 @@
   "desc": "convergence case F (10.0, 5.0, 0.0, 1.0), Nr=24, Kpt/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.3269095
+  "recorded_at": 1797019558.2198837
  },
  "ConvFTwentyfourgn": {
   "value": 0.29928505985064724,
@@ -1509,7 +1509,7 @@
   "desc": "convergence case F (10.0, 5.0, 0.0, 1.0), Nr=24, Knr/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.3245988
+  "recorded_at": 1797019558.217432
  },
  "ConvFTwentyfourgp": {
   "value": 0.3010155493244059,
@@ -1518,7 +1518,7 @@
   "desc": "convergence case F (10.0, 5.0, 0.0, 1.0), Nr=24, Kpr/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.3292174
+  "recorded_at": 1797019558.221941
  },
  "ConvFTwentyfp": {
   "value": 22.205756819536585,
@@ -1527,7 +1527,7 @@
   "desc": "convergence case F (10.0, 5.0, 0.0, 1.0), Nr=20, Kpt/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.3129299
+  "recorded_at": 1797019558.2067888
  },
  "ConvFTwentygn": {
   "value": 0.2992470561788415,
@@ -1536,7 +1536,7 @@
   "desc": "convergence case F (10.0, 5.0, 0.0, 1.0), Nr=20, Knr/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.3108761
+  "recorded_at": 1797019558.2046268
  },
  "ConvFTwentygp": {
   "value": 0.30096778979719946,
@@ -1545,7 +1545,7 @@
   "desc": "convergence case F (10.0, 5.0, 0.0, 1.0), Nr=20, Kpr/norm",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.316428
+  "recorded_at": 1797019558.2087758
  },
  "ConvMaxErr": {
   "value": 0.23316336295020612,
@@ -1554,7 +1554,7 @@
   "desc": "max relative difference (%) production vs Nr=24",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.3355746
+  "recorded_at": 1797019558.2342155
  },
  "ConvRecip": {
   "value": 0.005461493480725684,
@@ -1563,7 +1563,7 @@
   "desc": "max |Kc - Kc2| / Kpt (%) at Nr=24",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.3473399
+  "recorded_at": 1797019558.244118
  },
  "CornerNuInf": {
   "value": 0.405388373896363,
@@ -1572,7 +1572,7 @@
   "desc": "limit of the leading corner exponent as lambda -> 0 or infinity (lambda = 1e-8)",
   "unit": "",
   "source": "code/corner_curve.py",
-  "recorded_at": 1797018184.4431372
+  "recorded_at": 1797019430.8791256
  },
  "CornerPfive": {
   "value": 0.6934094496859187,
@@ -1581,7 +1581,7 @@
   "desc": "leading corner exponent, no slip, lambda=5.0",
   "unit": "",
   "source": "code/corner.py",
-  "recorded_at": 1797017276.8386445
+  "recorded_at": 1797019365.3942158
  },
  "CornerPtwenty": {
   "value": 0.49079441551678227,
@@ -1590,7 +1590,7 @@
   "desc": "leading corner exponent, no slip, lambda=20.0",
   "unit": "",
   "source": "code/corner.py",
-  "recorded_at": 1797017277.018466
+  "recorded_at": 1797019365.5672016
  },
  "CornerPtwo": {
   "value": 0.9138703836619492,
@@ -1599,7 +1599,7 @@
   "desc": "leading corner exponent, no slip, lambda=2.0",
   "unit": "",
   "source": "code/corner.py",
-  "recorded_at": 1797017276.6730583
+  "recorded_at": 1797019365.222166
  },
  "CornerStressInf": {
   "value": -0.5946116261036369,
@@ -1608,7 +1608,7 @@
   "desc": "stress exponent nu - 1 in that limit",
   "unit": "",
   "source": "code/corner_curve.py",
-  "recorded_at": 1797018184.4459336
+  "recorded_at": 1797019430.883546
  },
  "CrossHalf": {
   "value": 3.3037904882457245,
@@ -1617,7 +1617,7 @@
   "desc": "alpha where c changes sign, lam=0.5, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.5124152
+  "recorded_at": 1797020673.6290102
  },
  "CrossHalfSlip": {
   "value": 1.1005621627571713,
@@ -1626,7 +1626,7 @@
   "desc": "alpha where c changes sign, lam=0.5, beta=1",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.5147433
+  "recorded_at": 1797020673.6316502
  },
  "CzeroLFive": {
   "value": 0.7695239425430351,
@@ -1635,7 +1635,7 @@
   "desc": "coupling c at alpha=0.01, lam=5.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.5099626
+  "recorded_at": 1797020673.625469
  },
  "CzeroLHalf": {
   "value": -0.09458346369679543,
@@ -1644,7 +1644,7 @@
   "desc": "coupling c at alpha=0.01, lam=0.5, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.4958327
+  "recorded_at": 1797020673.610813
  },
  "CzeroLOne": {
   "value": 5.2752336742616314e-05,
@@ -1653,7 +1653,7 @@
   "desc": "coupling c at alpha=0.01, lam=1.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.500812
+  "recorded_at": 1797020673.6156583
  },
  "CzeroLTwo": {
   "value": 0.18980423669991472,
@@ -1662,7 +1662,7 @@
   "desc": "coupling c at alpha=0.01, lam=2.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.5056741
+  "recorded_at": 1797020673.6207411
  },
  "DarcyDeficit": {
   "value": 45.35208237089936,
@@ -1671,7 +1671,7 @@
   "desc": "asymptotic deficit of f_p below half-sum, %",
   "unit": "",
   "source": "code/asymptotics.py",
-  "recorded_at": 1797018397.922658
+  "recorded_at": 1797020682.4366102
  },
  "DarcyExtrapDev": {
   "value": 1.9461587596840801,
@@ -1680,7 +1680,7 @@
   "desc": "max deviation of extrapolated c0 from the Darcy limit over lam, both directions, %",
   "unit": "",
   "source": "code/asymptotics.py",
-  "recorded_at": 1797018397.9244852
+  "recorded_at": 1797020682.4386463
  },
  "DarcyFn": {
   "value": 0.05555555555555555,
@@ -1689,7 +1689,7 @@
   "desc": "Darcy limit of f_n/(lam alpha^2), porous hemisphere (=1/18)",
   "unit": "",
   "source": "code/asymptotics.py",
-  "recorded_at": 1797018397.9165876
+  "recorded_at": 1797020682.4293199
  },
  "DarcyFp": {
   "value": 0.03035995423838924,
@@ -1698,7 +1698,7 @@
   "desc": "Darcy limit of f_p/(lam alpha^2), porous hemisphere",
   "unit": "",
   "source": "code/asymptotics.py",
-  "recorded_at": 1797018397.9186912
+  "recorded_at": 1797020682.431649
  },
  "DarcyLamSpread": {
   "value": 2.4042589276439763,
@@ -1707,7 +1707,7 @@
   "desc": "max spread over lambda of the porous-hemisphere f/(lam alpha^2), alpha >= 3, relative to lambda = 1, %",
   "unit": "",
   "source": "code/asymptotics.py",
-  "recorded_at": 1797018397.9099314
+  "recorded_at": 1797020682.4213622
  },
  "DarcyRatio": {
   "value": 0.5464791762910064,
@@ -1716,7 +1716,7 @@
   "desc": "limit of f_p/f_n and of f_p/half-sum as alpha -> inf",
   "unit": "",
   "source": "code/asymptotics.py",
-  "recorded_at": 1797018397.920689
+  "recorded_at": 1797020682.433821
  },
  "DarcyShareTenN": {
   "value": 0.6638587314353177,
@@ -1725,7 +1725,7 @@
   "desc": "Darcy share of the work, normal translation, alpha=10, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.6741931
+  "recorded_at": 1797020673.8086143
  },
  "DarcyShareTenP": {
   "value": 0.5890466185965171,
@@ -1734,7 +1734,7 @@
   "desc": "Darcy share, parallel translation, alpha=10, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.677796
+  "recorded_at": 1797020673.8110394
  },
  "DarcyViscCross": {
   "value": 4.536301525090167,
@@ -1743,7 +1743,7 @@
   "desc": "alpha where Darcy friction overtakes viscous dissipation, normal translation, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.685127
+  "recorded_at": 1797020673.818393
  },
  "DiagMin": {
   "value": 0.042955774500383764,
@@ -1752,7 +1752,7 @@
   "desc": "smallest diagonal coefficient (/6pi) over the beta_s sweep",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.5936112
+  "recorded_at": 1797020673.7239432
  },
  "FnTenFive": {
   "value": 56.90067563659643,
@@ -1761,7 +1761,7 @@
   "desc": "f_n at alpha=10, lam=5.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.6465976
+  "recorded_at": 1797020673.77547
  },
  "FnTenHalf": {
   "value": 7.005265453009958,
@@ -1770,7 +1770,7 @@
   "desc": "f_n at alpha=10, lam=0.5, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.6186278
+  "recorded_at": 1797020673.751115
  },
  "FnTenOne": {
   "value": 12.652848127127173,
@@ -1779,7 +1779,7 @@
   "desc": "f_n at alpha=10, lam=1.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.626488
+  "recorded_at": 1797020673.7587996
  },
  "FnTenTwo": {
   "value": 23.78276620225085,
@@ -1788,7 +1788,7 @@
   "desc": "f_n at alpha=10, lam=2.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.6378186
+  "recorded_at": 1797020673.7672772
  },
  "FnZeroFive": {
   "value": 2.990363353623531,
@@ -1797,7 +1797,7 @@
   "desc": "f_n at alpha=0.01, lam=5.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.6537192
+  "recorded_at": 1797020673.7806215
  },
  "FnZeroHalf": {
   "value": 0.7520240513055084,
@@ -1806,7 +1806,7 @@
   "desc": "f_n at alpha=0.01, lam=0.5, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.6232412
+  "recorded_at": 1797020673.7562199
  },
  "FnZeroOne": {
   "value": 1.006914671999744,
@@ -1815,7 +1815,7 @@
   "desc": "f_n at alpha=0.01, lam=1.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.635417
+  "recorded_at": 1797020673.763891
  },
  "FnZeroTwo": {
   "value": 1.5076427565284656,
@@ -1824,7 +1824,7 @@
   "desc": "f_n at alpha=0.01, lam=2.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.6434119
+  "recorded_at": 1797020673.773053
  },
  "FpTenFive": {
   "value": 41.84651717222369,
@@ -1833,7 +1833,7 @@
   "desc": "f_p at alpha=10, lam=5.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.6511312
+  "recorded_at": 1797020673.7780354
  },
  "FpTenHalf": {
   "value": 5.353133326182888,
@@ -1842,7 +1842,7 @@
   "desc": "f_p at alpha=10, lam=0.5, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.6208508
+  "recorded_at": 1797020673.7535138
  },
  "FpTenOne": {
   "value": 9.540935375014831,
@@ -1851,7 +1851,7 @@
   "desc": "f_p at alpha=10, lam=1.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.6326942
+  "recorded_at": 1797020673.7612972
  },
  "FpTenTwo": {
   "value": 17.70226702016425,
@@ -1860,7 +1860,7 @@
   "desc": "f_p at alpha=10, lam=2.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.640601
+  "recorded_at": 1797020673.7705994
  },
  "GnZeroErr": {
   "value": 2.7518029251272225e-05,
@@ -1869,7 +1869,7 @@
   "desc": "max relative deviation of g_n at alpha=0.01 from (1+lam)/2, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.4914427
+  "recorded_at": 1797020673.6053815
  },
  "HalfMaxDev": {
   "value": 32.31649197232274,
@@ -1878,7 +1878,7 @@
   "desc": "largest deviation (%) of a diagonal coefficient from the half-sum estimate, all lambda, alpha, beta=inf,1",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.4339337
+  "recorded_at": 1797020673.5334876
  },
  "HalfNrAlpha": {
   "value": 10.0,
@@ -1887,7 +1887,7 @@
   "desc": "Knr: alpha of the extreme deviation, lam=1, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.4546952
+  "recorded_at": 1797020673.5638957
  },
  "HalfNrDev": {
   "value": 5.641616719860676,
@@ -1896,7 +1896,7 @@
   "desc": "Knr: deviation (%) from half-sum, lam=1, no slip, at its extreme",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.452424
+  "recorded_at": 1797020673.5616746
  },
  "HalfNrDevMax": {
   "value": 7.786574347581787,
@@ -1905,7 +1905,7 @@
   "desc": "Knr: max |dev| (%) over lam, alpha, beta=inf,1",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.4587681
+  "recorded_at": 1797020673.566036
  },
  "HalfNtAlpha": {
   "value": 2.8840315031266055,
@@ -1914,7 +1914,7 @@
   "desc": "Knt: alpha of the extreme deviation, lam=1, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.43897
+  "recorded_at": 1797020673.5387897
  },
  "HalfNtDev": {
   "value": 14.89217600193089,
@@ -1923,7 +1923,7 @@
   "desc": "Knt: deviation (%) from half-sum, lam=1, no slip, at its extreme",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.4366467
+  "recorded_at": 1797020673.5366604
  },
  "HalfNtDevMax": {
   "value": 22.5960604262033,
@@ -1932,7 +1932,7 @@
   "desc": "Knt: max |dev| (%) over lam, alpha, beta=inf,1",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.440936
+  "recorded_at": 1797020673.5438225
  },
  "HalfNtPeakAlphaFive": {
   "value": 3.0902954325135887,
@@ -1941,7 +1941,7 @@
   "desc": "alpha of that peak, lam=5.0",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.4886262
+  "recorded_at": 1797020673.5986445
  },
  "HalfNtPeakAlphaHalf": {
   "value": 3.672823004980846,
@@ -1950,7 +1950,7 @@
   "desc": "alpha of that peak, lam=0.5",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.476351
+  "recorded_at": 1797020673.5857174
  },
  "HalfNtPeakAlphaOne": {
   "value": 2.8840315031266055,
@@ -1959,7 +1959,7 @@
   "desc": "alpha of that peak, lam=1.0",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.4802778
+  "recorded_at": 1797020673.5905764
  },
  "HalfNtPeakAlphaTwo": {
   "value": 2.6001595631652723,
@@ -1968,7 +1968,7 @@
   "desc": "alpha of that peak, lam=2.0",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.4845755
+  "recorded_at": 1797020673.594628
  },
  "HalfNtPeakFive": {
   "value": 3.2470822739938843,
@@ -1977,7 +1977,7 @@
   "desc": "K_n^t: peak excess (%) over the half-sum, lam=5.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.4865289
+  "recorded_at": 1797020673.5967453
  },
  "HalfNtPeakHalf": {
   "value": 22.5960604262033,
@@ -1986,7 +1986,7 @@
   "desc": "K_n^t: peak excess (%) over the half-sum, lam=0.5, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.4742017
+  "recorded_at": 1797020673.5824888
  },
  "HalfNtPeakOne": {
   "value": 14.89217600193089,
@@ -1995,7 +1995,7 @@
   "desc": "K_n^t: peak excess (%) over the half-sum, lam=1.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.4783416
+  "recorded_at": 1797020673.588239
  },
  "HalfNtPeakTwo": {
   "value": 8.711938029816046,
@@ -2004,7 +2004,7 @@
   "desc": "K_n^t: peak excess (%) over the half-sum, lam=2.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.482225
+  "recorded_at": 1797020673.5925758
  },
  "HalfPrAlpha": {
   "value": 10.0,
@@ -2013,7 +2013,7 @@
   "desc": "Kpr: alpha of the extreme deviation, lam=1, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.4638572
+  "recorded_at": 1797020673.5703745
  },
  "HalfPrDev": {
   "value": 6.297571647879208,
@@ -2022,7 +2022,7 @@
   "desc": "Kpr: deviation (%) from half-sum, lam=1, no slip, at its extreme",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.4617264
+  "recorded_at": 1797020673.5682003
  },
  "HalfPrDevMax": {
   "value": 8.191765813780938,
@@ -2031,7 +2031,7 @@
   "desc": "Kpr: max |dev| (%) over lam, alpha, beta=inf,1",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.466164
+  "recorded_at": 1797020673.5726182
  },
  "HalfPtAlpha": {
   "value": 10.0,
@@ -2040,7 +2040,7 @@
   "desc": "Kpt: alpha of the extreme deviation, lam=1, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.4461553
+  "recorded_at": 1797020673.5536466
  },
  "HalfPtCross": {
   "value": 3.4163498678506135,
@@ -2049,7 +2049,7 @@
   "desc": "alpha where K_p^t crosses the half-sum estimate from above, lam=1, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.4722745
+  "recorded_at": 1797020673.5797904
  },
  "HalfPtDev": {
   "value": -17.434213100833183,
@@ -2058,7 +2058,7 @@
   "desc": "Kpt: deviation (%) from half-sum, lam=1, no slip, at its extreme",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.4437869
+  "recorded_at": 1797020673.5512211
  },
  "HalfPtDevMax": {
   "value": 32.31649197232274,
@@ -2067,7 +2067,7 @@
   "desc": "Kpt: max |dev| (%) over lam, alpha, beta=inf,1",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.4483762
+  "recorded_at": 1797020673.5576842
  },
  "HalfPtPlus": {
   "value": 6.165254627481498,
@@ -2076,7 +2076,7 @@
   "desc": "K_p^t: largest excess (%) over the half-sum, lam=1, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.46819
+  "recorded_at": 1797020673.5747414
  },
  "HalfPtPlusAlpha": {
   "value": 1.096478196143185,
@@ -2085,7 +2085,7 @@
   "desc": "alpha of that excess",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.4702036
+  "recorded_at": 1797020673.5773337
  },
  "JumpCAlpha": {
   "value": 3.9355007545577725,
@@ -2094,7 +2094,7 @@
   "desc": "alpha of that change (Kc)",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.5799057
+  "recorded_at": 1797020673.7092495
  },
  "JumpCBs": {
   "value": -1.0,
@@ -2103,7 +2103,7 @@
   "desc": "beta_s of that change (Kc)",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.5772038
+  "recorded_at": 1797020673.7066655
  },
  "JumpCMax": {
   "value": 4.931498481021617,
@@ -2112,7 +2112,7 @@
   "desc": "largest change (%) of Kc with beta_s in [-1,1], lam=1, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.5747666
+  "recorded_at": 1797020673.7046156
  },
  "JumpNtAlpha": {
   "value": 5.956621435290104,
@@ -2121,7 +2121,7 @@
   "desc": "alpha of that change (Knt)",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.5711389
+  "recorded_at": 1797020673.7016885
  },
  "JumpNtBs": {
   "value": -1.0,
@@ -2130,7 +2130,7 @@
   "desc": "beta_s of that change (Knt)",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.5691087
+  "recorded_at": 1797020673.699444
  },
  "JumpNtMax": {
   "value": -2.06347015191235,
@@ -2139,7 +2139,7 @@
   "desc": "largest change (%) of Knt with beta_s in [-1,1], lam=1, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.5670667
+  "recorded_at": 1797020673.697036
  },
  "JumpNtMinusTen": {
   "value": -1.8725035712757632,
@@ -2148,7 +2148,7 @@
   "desc": "change (%) of Knt at beta_s=-1, alpha=10",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.588094
+  "recorded_at": 1797020673.717901
  },
  "JumpPtAlpha": {
   "value": 1.4962356560944328,
@@ -2157,7 +2157,7 @@
   "desc": "alpha of that change (Kpt)",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.5643432
+  "recorded_at": 1797020673.6920488
  },
  "JumpPtBs": {
   "value": -1.0,
@@ -2166,7 +2166,7 @@
   "desc": "beta_s of that change (Kpt)",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.5622427
+  "recorded_at": 1797020673.6898713
  },
  "JumpPtMax": {
   "value": -36.426847125003384,
@@ -2175,7 +2175,7 @@
   "desc": "largest change (%) of Kpt with beta_s in [-1,1], lam=1, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.560174
+  "recorded_at": 1797020673.686867
  },
  "JumpPtMinusTenth": {
   "value": -2.714701063527347,
@@ -2184,7 +2184,7 @@
   "desc": "change (%) of Kpt at beta_s=-1, alpha=0.01",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.6103187
+  "recorded_at": 1797020673.7436874
  },
  "JumpPtPlus": {
   "value": 14.896604892470954,
@@ -2193,7 +2193,7 @@
   "desc": "largest change (%) of Kpt at beta_s=+1, lam=1, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.5823703
+  "recorded_at": 1797020673.712998
  },
  "JumpPtPlusAlpha": {
   "value": 1.0592537251772887,
@@ -2202,7 +2202,7 @@
   "desc": "alpha of that change",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.5842934
+  "recorded_at": 1797020673.7154148
  },
  "PosDefMin": {
   "value": 0.9111363042562189,
@@ -2211,7 +2211,7 @@
   "desc": "min of (Kpt Kpr - Kc^2)/(Kpt Kpr) over the beta_s sweep, all beta",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.5908496
+  "recorded_at": 1797020673.720886
  },
  "PressReliefOne": {
   "value": 0.8610982962515833,
@@ -2220,7 +2220,7 @@
   "desc": "max |p| on the interface (|x| > 1.02) / max |p| on the sphere, parallel translation, alpha=1, lam=1, beta=10",
   "unit": "",
   "source": "code/pressure_par.py",
-  "recorded_at": 1797018688.8247495
+  "recorded_at": 1797020955.451478
  },
  "PressReliefTen": {
   "value": 0.3874058703347844,
@@ -2229,7 +2229,7 @@
   "desc": "max |p| on the interface (|x| > 1.02) / max |p| on the sphere, parallel translation, alpha=10, lam=1, beta=10",
   "unit": "",
   "source": "code/pressure_par.py",
-  "recorded_at": 1797018688.8290539
+  "recorded_at": 1797020955.4541118
  },
  "RegimeAcHalf": {
   "value": 3.303936197190988,
@@ -2238,7 +2238,7 @@
   "desc": "alpha_c at lambda=0.5 from root finding",
   "unit": "",
   "source": "code/regime.py",
-  "recorded_at": 1797018398.3470178
+  "recorded_at": 1797020682.89088
  },
  "RegimeAcPointNine": {
   "value": 0.43838566082024094,
@@ -2247,7 +2247,7 @@
   "desc": "alpha_c at lambda=0.9",
   "unit": "",
   "source": "code/regime.py",
-  "recorded_at": 1797018398.3515408
+  "recorded_at": 1797020682.8963947
  },
  "RegimeAcPointThree": {
   "value": 9.411073711409367,
@@ -2256,7 +2256,7 @@
   "desc": "alpha_c at lambda=0.3",
   "unit": "",
   "source": "code/regime.py",
-  "recorded_at": 1797018398.3494136
+  "recorded_at": 1797020682.894274
  },
  "RegimeAdFive": {
   "value": 2.6433036138263546,
@@ -2265,7 +2265,7 @@
   "desc": "alpha where porous share = 0.9, lambda=5",
   "unit": "",
   "source": "code/regime.py",
-  "recorded_at": 1797018398.3594456
+  "recorded_at": 1797020682.908264
  },
  "RegimeAdTwo": {
   "value": 7.151421725728835,
@@ -2274,7 +2274,7 @@
   "desc": "alpha where porous share of normal force = 0.9, lambda=2",
   "unit": "",
   "source": "code/regime.py",
-  "recorded_at": 1797018398.3573918
+  "recorded_at": 1797020682.9041348
  },
  "RegimeSlope": {
   "value": 4.311078226407618,
@@ -2283,7 +2283,7 @@
   "desc": "alpha_c/(1 - lambda) near lambda = 1 (mean over 0.8, 0.9)",
   "unit": "",
   "source": "code/regime.py",
-  "recorded_at": 1797018398.3537447
+  "recorded_at": 1797020682.9003406
  },
  "RollBsMinusTen": {
   "value": -0.4425923533995718,
@@ -2292,7 +2292,7 @@
   "desc": "rolling ratio at alpha=10, beta_s=-1, lam=1, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.5964139
+  "recorded_at": 1797020673.7272627
  },
  "RollBsPlusTen": {
   "value": -0.3087756212670133,
@@ -2301,7 +2301,7 @@
   "desc": "rolling ratio at alpha=10, beta_s=+1, lam=1, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.598792
+  "recorded_at": 1797020673.729709
  },
  "RollFive": {
   "value": -0.593844688269051,
@@ -2310,7 +2310,7 @@
   "desc": "extreme rolling ratio, lam=5, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.5210228
+  "recorded_at": 1797020673.639216
  },
  "RollFiveAlpha": {
   "value": 10.0,
@@ -2319,7 +2319,7 @@
   "desc": "alpha of the extreme rolling ratio, lam=5, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.5230463
+  "recorded_at": 1797020673.6415722
  },
  "RollOne": {
   "value": -0.3261495121345819,
@@ -2328,7 +2328,7 @@
   "desc": "extreme rolling ratio Omega_y/U_x, lam=1, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.5172532
+  "recorded_at": 1797020673.6345184
  },
  "RollOneAlpha": {
   "value": 10.0,
@@ -2337,7 +2337,7 @@
   "desc": "alpha of the extreme rolling ratio, lam=1, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.5191472
+  "recorded_at": 1797020673.6368294
  },
  "ShareNtTenFive": {
   "value": 0.9665669805639151,
@@ -2346,7 +2346,7 @@
   "desc": "porous share of K_n^t at alpha=10, lam=5.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.5467374
+  "recorded_at": 1797020673.6720388
  },
  "ShareNtTenHalf": {
   "value": 0.8022001879272119,
@@ -2355,7 +2355,7 @@
   "desc": "porous share of K_n^t at alpha=10, lam=0.5, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.5256763
+  "recorded_at": 1797020673.64407
  },
  "ShareNtTenOne": {
   "value": 0.877353239130003,
@@ -2364,7 +2364,7 @@
   "desc": "porous share of K_n^t at alpha=10, lam=1.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.5331833
+  "recorded_at": 1797020673.655177
  },
  "ShareNtTenTwo": {
   "value": 0.9274318952626264,
@@ -2373,7 +2373,7 @@
   "desc": "porous share of K_n^t at alpha=10, lam=2.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.539799
+  "recorded_at": 1797020673.6629014
  },
  "ShareNtZeroFive": {
   "value": 0.8038438425881731,
@@ -2382,7 +2382,7 @@
   "desc": "porous share of K_n^t at alpha=0.01, lam=5.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.5512707
+  "recorded_at": 1797020673.676956
  },
  "ShareNtZeroHalf": {
   "value": 0.35786404813051775,
@@ -2391,7 +2391,7 @@
   "desc": "porous share of K_n^t at alpha=0.01, lam=0.5, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.5300236
+  "recorded_at": 1797020673.6526031
  },
  "ShareNtZeroOne": {
   "value": 0.5000660266963743,
@@ -2400,7 +2400,7 @@
   "desc": "porous share of K_n^t at alpha=0.01, lam=1.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.5376585
+  "recorded_at": 1797020673.6603992
  },
  "ShareNtZeroTwo": {
   "value": 0.6422548949889206,
@@ -2409,7 +2409,7 @@
   "desc": "porous share of K_n^t at alpha=0.01, lam=2.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.5443547
+  "recorded_at": 1797020673.6696005
  },
  "SharePtTenFive": {
   "value": 0.959245969450304,
@@ -2418,7 +2418,7 @@
   "desc": "porous share of K_p^t at alpha=10, lam=5.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.5490232
+  "recorded_at": 1797020673.6744316
  },
  "SharePtTenHalf": {
   "value": 0.7843482855873447,
@@ -2427,7 +2427,7 @@
   "desc": "porous share of K_p^t at alpha=10, lam=0.5, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.5279498
+  "recorded_at": 1797020673.6477425
  },
  "SharePtTenOne": {
   "value": 0.8598256159427513,
@@ -2436,7 +2436,7 @@
   "desc": "porous share of K_p^t at alpha=10, lam=1.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.5353472
+  "recorded_at": 1797020673.6577892
  },
  "SharePtTenTwo": {
   "value": 0.9139052938680899,
@@ -2445,7 +2445,7 @@
   "desc": "porous share of K_p^t at alpha=10, lam=2.0, no slip",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.542089
+  "recorded_at": 1797020673.6657221
  },
  "SlipNtOne": {
   "value": 0.5594205692074239,
@@ -2454,7 +2454,7 @@
   "desc": "K_n^t(beta=0.01)/K_n^t(no slip), alpha=1.0, lam=1",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.6592093
+  "recorded_at": 1797020673.789853
  },
  "SlipNtPointOne": {
   "value": 0.6530115187836069,
@@ -2463,7 +2463,7 @@
   "desc": "K_n^t(beta=0.01)/K_n^t(no slip), alpha=0.1, lam=1",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.6564305
+  "recorded_at": 1797020673.7867236
  },
  "SlipNtTen": {
   "value": 0.556779637701439,
@@ -2472,7 +2472,7 @@
   "desc": "K_n^t(beta=0.01)/K_n^t(no slip), alpha=10.0, lam=1",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.664135
+  "recorded_at": 1797020673.79876
  },
  "SlipNtThree": {
   "value": 0.48681145793823716,
@@ -2481,7 +2481,7 @@
   "desc": "K_n^t(beta=0.01)/K_n^t(no slip), alpha=3.0, lam=1",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.661681
+  "recorded_at": 1797020673.794711
  },
  "SlipShareTenN": {
   "value": 0.06002328994063407,
@@ -2490,7 +2490,7 @@
   "desc": "slip share, normal translation, alpha=10, beta=1",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.6875193
+  "recorded_at": 1797020673.8207235
  },
  "SlipShareTenthN": {
   "value": 0.08750442086030445,
@@ -2499,25 +2499,25 @@
   "desc": "slip share, normal translation, alpha=0.1, beta=1",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.6897829
+  "recorded_at": 1797020673.8246722
  },
  "TimeSixteen": {
-  "value": 17.477681247500016,
+  "value": 18.514359929999955,
   "fmt": "{:.0f}",
-  "text": "17",
+  "text": "19",
   "desc": "median wall time (s, one core) of one solve with Nr=16",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.3452873
+  "recorded_at": 1797019558.2417753
  },
  "TimeTwelve": {
-  "value": 7.9663816999999995,
+  "value": 9.165574340000148,
   "fmt": "{:.0f}",
-  "text": "8",
+  "text": "9",
   "desc": "median wall time (s, one core) of one solve with Nr=12, all five coefficients",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797017393.342933
+  "recorded_at": 1797019558.2394123
  },
  "ValAboveErr": {
   "value": 4.926200751764753e-07,
@@ -2526,7 +2526,7 @@
   "desc": "largest relative difference MFS vs Lamb-Fourier solver",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017417.9092813
+  "recorded_at": 1797019584.550043
  },
  "ValAboveKc": {
   "value": 0.5749934170083589,
@@ -2535,7 +2535,7 @@
   "desc": "sphere at h=1.5 above the bed: MFS Kc",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017417.9052906
+  "recorded_at": 1797019584.5408592
  },
  "ValAboveKnt": {
   "value": 38.235990356406205,
@@ -2544,7 +2544,7 @@
   "desc": "sphere at h=1.5 above the bed: MFS Knt",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017417.8896136
+  "recorded_at": 1797019584.5270624
  },
  "ValAboveKpr": {
   "value": 26.547604950121645,
@@ -2553,7 +2553,7 @@
   "desc": "sphere at h=1.5 above the bed: MFS Kpr",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017417.9012468
+  "recorded_at": 1797019584.5361953
  },
  "ValAboveKpt": {
   "value": 27.057233135868813,
@@ -2562,7 +2562,7 @@
   "desc": "sphere at h=1.5 above the bed: MFS Kpt",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017417.894464
+  "recorded_at": 1797019584.5315256
  },
  "ValAboveRefKc": {
   "value": 0.5749931337551981,
@@ -2571,7 +2571,7 @@
   "desc": "sphere at h=1.5 above the bed: Lamb-Fourier Kc",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017417.9073136
+  "recorded_at": 1797019584.5477357
  },
  "ValAboveRefKnt": {
   "value": 38.23599323787548,
@@ -2580,7 +2580,7 @@
   "desc": "sphere at h=1.5 above the bed: Lamb-Fourier Knt",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017417.8922048
+  "recorded_at": 1797019584.5292838
  },
  "ValAboveRefKpr": {
   "value": 26.54760507007721,
@@ -2589,7 +2589,7 @@
   "desc": "sphere at h=1.5 above the bed: Lamb-Fourier Kpr",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017417.9033573
+  "recorded_at": 1797019584.5383368
  },
  "ValAboveRefKpt": {
   "value": 27.05723394034116,
@@ -2598,7 +2598,7 @@
   "desc": "sphere at h=1.5 above the bed: Lamb-Fourier Kpt",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017417.8990352
+  "recorded_at": 1797019584.533947
  },
  "ValBasNExR": {
   "value": 25.132741228718345,
@@ -2607,7 +2607,7 @@
   "desc": "basset_noslip: exact rotation coefficient",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017414.984156
+  "recorded_at": 1797019581.381979
  },
  "ValBasNExT": {
   "value": 18.84955592153876,
@@ -2616,7 +2616,7 @@
   "desc": "basset_noslip: exact translation coefficient",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017414.981275
+  "recorded_at": 1797019581.3776226
  },
  "ValBasNKc": {
   "value": 1.687538997430238e-14,
@@ -2625,7 +2625,7 @@
   "desc": "basset_noslip: |Kc| (exact 0)",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017414.9942853
+  "recorded_at": 1797019581.395655
  },
  "ValBasNKnr": {
   "value": 25.132741228717396,
@@ -2634,7 +2634,7 @@
   "desc": "basset_noslip: computed Knr",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017414.9903564
+  "recorded_at": 1797019581.390178
  },
  "ValBasNKnt": {
   "value": 18.849555921538283,
@@ -2643,7 +2643,7 @@
   "desc": "basset_noslip: computed Knt",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017414.9860656
+  "recorded_at": 1797019581.385642
  },
  "ValBasNKpr": {
   "value": 25.132741228718288,
@@ -2652,7 +2652,7 @@
   "desc": "basset_noslip: computed Kpr",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017414.9923658
+  "recorded_at": 1797019581.3926067
  },
  "ValBasNKpt": {
   "value": 18.84955592153817,
@@ -2661,7 +2661,7 @@
   "desc": "basset_noslip: computed Kpt",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017414.988419
+  "recorded_at": 1797019581.3877664
  },
  "ValBasSExR": {
   "value": 6.283185307179586,
@@ -2670,7 +2670,7 @@
   "desc": "basset_slip: exact rotation coefficient",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017414.9990127
+  "recorded_at": 1797019581.4062564
  },
  "ValBasSExT": {
   "value": 14.137166941154069,
@@ -2679,7 +2679,7 @@
   "desc": "basset_slip: exact translation coefficient",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017414.9962673
+  "recorded_at": 1797019581.4016905
  },
  "ValBasSKc": {
   "value": 8.881784197001252e-16,
@@ -2688,7 +2688,7 @@
   "desc": "basset_slip: |Kc| (exact 0)",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017415.0101638
+  "recorded_at": 1797019581.4200628
  },
  "ValBasSKnr": {
   "value": 6.283185307167139,
@@ -2697,7 +2697,7 @@
   "desc": "basset_slip: computed Knr",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017415.0060468
+  "recorded_at": 1797019581.4144416
  },
  "ValBasSKnt": {
   "value": 14.137166941153263,
@@ -2706,7 +2706,7 @@
   "desc": "basset_slip: computed Knt",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017415.0013428
+  "recorded_at": 1797019581.409287
  },
  "ValBasSKpr": {
   "value": 6.28318530717948,
@@ -2715,7 +2715,7 @@
   "desc": "basset_slip: computed Kpr",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017415.0080912
+  "recorded_at": 1797019581.41761
  },
  "ValBasSKpt": {
   "value": 14.137166941156407,
@@ -2724,7 +2724,7 @@
   "desc": "basset_slip: computed Kpt",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017415.0033765
+  "recorded_at": 1797019581.4114933
  },
  "ValBriNExR": {
   "value": 36.302848441482055,
@@ -2733,7 +2733,7 @@
   "desc": "brinkman_noslip: exact rotation coefficient",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017415.0138435
+  "recorded_at": 1797019581.425039
  },
  "ValBriNExT": {
   "value": 64.92624817418906,
@@ -2742,7 +2742,7 @@
   "desc": "brinkman_noslip: exact translation coefficient",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017415.0120575
+  "recorded_at": 1797019581.4223015
  },
  "ValBriNKc": {
   "value": 8.881784197001252e-15,
@@ -2751,7 +2751,7 @@
   "desc": "brinkman_noslip: |Kc| (exact 0)",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017415.0251386
+  "recorded_at": 1797019581.4371035
  },
  "ValBriNKnr": {
   "value": 36.30284844147679,
@@ -2760,7 +2760,7 @@
   "desc": "brinkman_noslip: computed Knr",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017415.0212615
+  "recorded_at": 1797019581.4320993
  },
  "ValBriNKnt": {
   "value": 64.92624817417139,
@@ -2769,7 +2769,7 @@
   "desc": "brinkman_noslip: computed Knt",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017415.0156395
+  "recorded_at": 1797019581.4272535
  },
  "ValBriNKpr": {
   "value": 36.302848441481245,
@@ -2778,7 +2778,7 @@
   "desc": "brinkman_noslip: computed Kpr",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017415.0232277
+  "recorded_at": 1797019581.4347963
  },
  "ValBriNKpt": {
   "value": 64.92624817416663,
@@ -2787,7 +2787,7 @@
   "desc": "brinkman_noslip: computed Kpt",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017415.019075
+  "recorded_at": 1797019581.4296088
  },
  "ValBriSExR": {
   "value": 29.851148585834046,
@@ -2796,7 +2796,7 @@
   "desc": "brinkman_slip: exact rotation coefficient",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017415.0298247
+  "recorded_at": 1797019581.4418073
  },
  "ValBriSExT": {
   "value": 156.30801343123954,
@@ -2805,7 +2805,7 @@
   "desc": "brinkman_slip: exact translation coefficient",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017415.0274372
+  "recorded_at": 1797019581.4396744
  },
  "ValBriSKc": {
   "value": 4.796163466380676e-14,
@@ -2814,7 +2814,7 @@
   "desc": "brinkman_slip: |Kc| (exact 0)",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017415.0404181
+  "recorded_at": 1797019581.456404
  },
  "ValBriSKnr": {
   "value": 29.85114858583389,
@@ -2823,7 +2823,7 @@
   "desc": "brinkman_slip: computed Knr",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017415.0359304
+  "recorded_at": 1797019581.4487484
  },
  "ValBriSKnt": {
   "value": 156.30801343124094,
@@ -2832,7 +2832,7 @@
   "desc": "brinkman_slip: computed Knt",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017415.0318913
+  "recorded_at": 1797019581.4438758
  },
  "ValBriSKpr": {
   "value": 29.851148585834135,
@@ -2841,7 +2841,7 @@
   "desc": "brinkman_slip: computed Kpr",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017415.0381923
+  "recorded_at": 1797019581.450793
  },
  "ValBriSKpt": {
   "value": 156.30801343123898,
@@ -2850,7 +2850,7 @@
   "desc": "brinkman_slip: computed Kpt",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017415.0337555
+  "recorded_at": 1797019581.4461179
  },
  "ValDuAKc": {
   "value": 3.5483441696851736,
@@ -2859,7 +2859,7 @@
   "desc": "lam=2, alpha=0: Kc",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017415.0628827
+  "recorded_at": 1797019581.4867606
  },
  "ValDuAKnr": {
   "value": 37.699111843079365,
@@ -2868,7 +2868,7 @@
   "desc": "lam=2, alpha=0: Knr",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017415.0511048
+  "recorded_at": 1797019581.4720325
  },
  "ValDuAKnt": {
   "value": 28.1947874391611,
@@ -2877,7 +2877,7 @@
   "desc": "lam=2, alpha=0: Knt",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017415.0479202
+  "recorded_at": 1797019581.467063
  },
  "ValDuAKpr": {
   "value": 37.197010302186186,
@@ -2886,7 +2886,7 @@
   "desc": "lam=2, alpha=0: Kpr",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017415.0578725
+  "recorded_at": 1797019581.482661
  },
  "ValDuAKpt": {
   "value": 28.22615866292274,
@@ -2895,7 +2895,7 @@
   "desc": "lam=2, alpha=0: Kpt",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017415.0541754
+  "recorded_at": 1797019581.477665
  },
  "ValDuBKc": {
   "value": -1.774172149560671,
@@ -2904,7 +2904,7 @@
   "desc": "lam=1/2, alpha=0: Kc",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017415.065995
+  "recorded_at": 1797019581.488818
  },
  "ValDuBKnr": {
   "value": 18.849555921539622,
@@ -2913,7 +2913,7 @@
   "desc": "lam=1/2, alpha=0: Knr",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017415.0525675
+  "recorded_at": 1797019581.474573
  },
  "ValDuBKnt": {
   "value": 14.09739362625885,
@@ -2922,7 +2922,7 @@
   "desc": "lam=1/2, alpha=0: Knt",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017415.0494432
+  "recorded_at": 1797019581.469721
  },
  "ValDuBKpr": {
   "value": 18.59850513078611,
@@ -2931,7 +2931,7 @@
   "desc": "lam=1/2, alpha=0: Kpr",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017415.061325
+  "recorded_at": 1797019581.484715
  },
  "ValDuBKpt": {
   "value": 14.113079328985247,
@@ -2940,7 +2940,7 @@
   "desc": "lam=1/2, alpha=0: Kpt",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017415.0558803
+  "recorded_at": 1797019581.4804537
  },
  "ValDual": {
   "value": 6.619784054251454e-09,
@@ -2949,7 +2949,7 @@
   "desc": "relative duality defect of the four diagonal coefficients, lam=2 vs 1/2",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017415.0446582
+  "recorded_at": 1797019581.4624114
  },
  "ValDualC": {
   "value": 3.647790558503061e-08,
@@ -2958,7 +2958,7 @@
   "desc": "relative duality defect of the coupling, lam=2 vs 1/2",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017415.0463386
+  "recorded_at": 1797019581.4647453
  },
  "ValLimitErr": {
   "value": 1.980970942838667e-12,
@@ -2967,7 +2967,7 @@
   "desc": "largest relative error against the exact limits",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797017415.0423074
+  "recorded_at": 1797019581.4601338
  },
  "ViscCShareTenN": {
   "value": 0.11433616474755642,
@@ -2976,7 +2976,7 @@
   "desc": "clear viscous share, normal translation, alpha=10",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.682424
+  "recorded_at": 1797020673.81622
  },
  "ViscPShareOneN": {
   "value": 0.4026981559298175,
@@ -2985,6 +2985,6 @@
   "desc": "porous viscous share, normal translation, alpha=1",
   "unit": "",
   "source": "code/derived.py",
-  "recorded_at": 1797018389.6801956
+  "recorded_at": 1797020673.813633
  }
 }
