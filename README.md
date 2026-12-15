@@ -111,6 +111,17 @@ Later rounds start from the previous revision.
 - aligns multi-line equations at the relation sign;
 - numbers every appendix equation.
 
+### Writing without the signs of AI
+
+The `human-writing` skill applies to every text in the repository and to replies. It combines two sources:
+- Wikipedia's catalogue of AI-writing signs (WP:AISIGNS): significance puffery, "-ing" analysis tails, vague
+  attribution, AI vocabulary by era, "serves as" instead of "is", negative parallelisms, the rule of three, chatbot
+  correspondence, hedging disclaimers, em dashes, placeholders and more;
+- all of the author's own writing rules.
+
+`rp.py aisigns <project>` lists each candidate by category with its location and what to write instead. Add
+`--files` to check a response letter or note.
+
 ## Using the skills in another repository
 
 Install the toolkit into any repository with `python3 scripts/install_toolkit.py <path-to-repo>`, and re-run the

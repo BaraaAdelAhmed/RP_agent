@@ -208,6 +208,7 @@ text recycling.
    source is below about 5%. Record every run with its decision in the report.
 
 ## Stage 7 — Verify and hand over
+0. `rp.py aisigns <slug>`: no signs of AI writing left (human-writing skill).
 0. `rp.py tidy <slug>` (submission-ready source, `docs/paper-standards.md` §8): no dead code (blue notes kept), one
    line per paragraph, tables inside their section files, only used figure files in `figures/` (everything else in
    `figure_src/`), floats `[!htbp]`, margins and figure widths, equations aligned at the relation sign, numbered

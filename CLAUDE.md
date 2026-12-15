@@ -18,6 +18,9 @@ This repository helps an academic author turn a research idea into a structured 
   20.10+ and Chrome/Chromium. Only publish to its community gallery if the user explicitly asks.
 - When the user wants the skills in another repository, follow `docs/INSTALL_IN_ANOTHER_REPO.md`
   (`python3 scripts/install_toolkit.py <target>`).
+- All writing in this repository (papers, letters, chapters, reports, notes) and every reply to the author follows
+  the `human-writing` skill (`.claude/skills/human-writing/SKILL.md`): none of the signs of AI writing from Wikipedia's catalogue, and all of the author's writing rules. Check
+  texts with `python3 scripts/rp.py aisigns <slug>`.
 - Papers live in `papers/<slug>/`. When resuming, run `python3 scripts/rp.py status <slug>` first.
 - `app.py` + `rp_agent/agent.py` are an alternative standalone web app that needs an Anthropic API key; the skill
   doesn't use them (it reuses only `rp_agent/literature.py` and `rp_agent/project.py`).

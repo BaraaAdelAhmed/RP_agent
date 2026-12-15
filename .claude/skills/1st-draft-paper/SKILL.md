@@ -155,6 +155,8 @@ approve or adjust the plan. Only when they explicitly approve, run `rp.py approv
 - Render every figure and look at it before moving on.
 
 ## Pass 3 — Language: a scientific paper, not a textbook
+Follow the `human-writing` skill (`.claude/skills/human-writing/SKILL.md`) throughout this pass, and finish it with `rp.py aisigns <slug>` until no unjustified candidate
+remains.
 - **Register:** report and argue; do not teach. No pedagogical scaffolding ("we will now", "let us", "recall that"
   for standard material, step-by-step walkthroughs of routine algebra). Assume an expert reader.
 - **Sentences:** build them with logical connections that carry the argument (subordinate clauses with "whereas",
@@ -209,6 +211,7 @@ current format (guide bullets stay bullets) unless the author asks for prose. Le
 updating its contribution bullets and organisation paragraph to the new structure.
 
 ## Pass 6 — Verify and hand over
+0. `rp.py aisigns <slug>`: no signs of AI writing left (human-writing skill).
 0. `rp.py tidy <slug>` (submission-ready source, `docs/paper-standards.md` §8): no dead code (blue notes kept), one
    line per paragraph, tables inside their section files, only used figure files in `figures/` (everything else in
    `figure_src/`), floats `[!htbp]`, margins and figure widths, equations aligned at the relation sign, numbered

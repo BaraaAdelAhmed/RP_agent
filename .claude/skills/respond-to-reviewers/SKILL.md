@@ -73,6 +73,9 @@ If the hooks are not active (repository attached after the session started), app
 - For a duplicate comment, make the change once and label it with the first comment's ID.
 
 ## Stage 3 — Final responses in the letter
+Write the letter, the cover letter and every change following the `human-writing` skill (`.claude/skills/human-writing/SKILL.md`) (no customer-service tone, no canned
+assurances); check with `rp.py aisigns <slug> --files revisions/roundN/letter/response_letter.tex
+revisions/roundN/letter/cover_letter.tex`.
 For each comment, replace the suggestions with the final text:
 - **Response:** courteous and specific; thank each reviewer once at the start of their section, not in every answer;
   answer exactly what was asked; never defensive. For a disagreement, give the evidence in the letter (numbers,

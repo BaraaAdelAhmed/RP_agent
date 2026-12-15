@@ -201,6 +201,8 @@ LaTeX conventions:
   fit one column.
 
 ## Stage 5 — Check and hand over (stage "review")
+- Write every fully written section following the `human-writing` skill (`.claude/skills/human-writing/SKILL.md`); run `rp.py aisigns <slug>` and rewrite every real
+  sign it finds.
 - Run `rp.py tidy <slug>` (submission-ready source, `docs/paper-standards.md` §8) and act on its notes (figures too
   wide for their space, scripts that wrote table files).
 - Run `rp.py compile <slug>` (it falls back to static checks when LaTeX is not installed). Fix every problem it

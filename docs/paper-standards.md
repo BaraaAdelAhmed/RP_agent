@@ -159,6 +159,8 @@ interpreted. Creativity never replaces rigour, and an unconventional result that
 
 ## 6. House writing style (the author's rules — apply everywhere except the Introduction guide points)
 
+No text may carry the signs of AI writing listed in the `human-writing` skill (`.claude/skills/human-writing/SKILL.md`); check with `python3 scripts/rp.py aisigns <slug>`.
+
 - **Section openings:** open each section with a strong paragraph that states the scientific question the section
   answers, why it matters at this point of the argument, and what is at stake physically. Never list or announce the
   section's contents ("In this section we first …, then …", "This section is organised as …", "The rest of …").

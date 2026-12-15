@@ -34,6 +34,9 @@
   python3 scripts/rp.py test <project>          # run tests/test_*.py (classical limits of the solver)
   python3 scripts/rp.py build <project>         # tests -> pipeline.txt scripts -> figures -> numbers -> checks
 
+  Signs of AI writing (all skills; human-writing skill):
+  python3 scripts/rp.py aisigns <project> [--files letter.tex ...] [--all]   # Wikipedia WP:AISIGNS patterns in the prose
+
   Submission-ready source (all skills, final step):
   python3 scripts/rp.py tidy <project> [--dry-run] [--margin 2cm]  # inline tables, figures/ = used figures only,
       dead code removed, one line per paragraph, floats [!htbp], margins + figure widths, aligned equations,
@@ -1225,6 +1228,37 @@ def cmd_tidy(a):
               "aligned equations.")
 
 
+# ------------------------------------------------------------------ signs of AI writing
+
+from rp_agent import aisigns as rpai  # noqa: E402
+
+
+def cmd_aisigns(a):
+    p = existing(a.project)
+    lines = texscan.collect(p.root, main_rel(a))
+    extra = []
+    for f in a.files or []:
+        fp = (p.root / f) if not Path(f).is_absolute() else Path(f)
+        for i, line in enumerate(fp.read_text(errors="replace").splitlines(), 1):
+            extra.append(texscan.TexLine(str(fp.relative_to(p.root)) if p.root in fp.parents else fp.name, i,
+                                         texscan.strip_comments(line), False))
+    res = rpai.scan(lines + extra, skip_guide_points=not a.all)
+    st = res["stats"]
+    print(f"Signs of AI writing (Wikipedia WP:AISIGNS catalogue): {st['sentences']} sentences, {st['words']} words, "
+          f"AI vocabulary {st['ai_vocab_per_1000_words']} per 1000 words"
+          + (f", {int(100 * st['share_8_to_20_words'])}% of sentences 8-20 words" if "share_8_to_20_words" in st else ""))
+    total = 0
+    for cat, hits in sorted(res["found"].items(), key=lambda kv: -len(kv[1])):
+        total += len(hits)
+        print(f"\n{cat} ({len(hits)}) -> {rpai.ADVICE.get(cat, '')}")
+        for loc, m, s in hits[:a.show]:
+            print(f"  {loc}: [{m}] {s}")
+        if len(hits) > a.show:
+            print(f"  ... {len(hits) - a.show} more")
+    print(f"\n{total} candidate(s). Judge each one; rewrite the real ones in plain, specific, author-named prose.")
+    sys.exit(1 if total else 0)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -1286,6 +1320,10 @@ def main():
     s.add_argument("--margin", default="2cm")
     s.add_argument("--final", action="store_true", help="submission version: type the \\val numbers into the text")
     s.set_defaults(f=cmd_tidy)
+    s = sub.add_parser("aisigns"); s.add_argument("project"); s.add_argument("--main")
+    s.add_argument("--files", nargs="*", help="also check these files (e.g. the response letter or notes)")
+    s.add_argument("--all", action="store_true", help="include the guide-point Introduction and Abstract")
+    s.add_argument("--show", type=int, default=6); s.set_defaults(f=cmd_aisigns)
     a = ap.parse_args()
     a.f(a)
 

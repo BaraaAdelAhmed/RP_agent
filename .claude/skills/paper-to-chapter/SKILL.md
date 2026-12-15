@@ -150,6 +150,7 @@ and numerical details. **References** at the end (the wrapper prints them).
 - All figures follow §4–§5; render and look at each one.
 
 ## Verify and hand over
+0. Follow the `human-writing` skill (`.claude/skills/human-writing/SKILL.md`); `rp.py aisigns <slug> --main chapter/main_chapter.tex --all` shows no unjustified sign.
 1. With `--main chapter/main_chapter.tex`: `compile` (or `check`), `layout`, `lint` (the relaxed items above may
    remain; everything else empty or justified), `symbols`, `figures`, `cites`.
 2. Every symbol in `symbols` appears in the nomenclature with its units and defining equation; every acronym is in
