@@ -1,0 +1,1302 @@
+                                                      European Journal of Mechanics / B Fluids 90 (2021) 73–88
+
+
+
+                                                           Contents lists available at ScienceDirect
+
+
+                                          European Journal of Mechanics / B Fluids
+                                                     journal homepage: www.elsevier.com/locate/ejmflu
+
+
+
+
+Axisymmetric motion of a slip spherical particle in the presence of a
+Brinkman interface with stress jump
+                                                                                                   ∗
+M.S. Faltas a , H.H. Sherief a , Allam A. Allam b , Baraa A. Ahmed b ,
+a
+ Department of Mathematics, Faculty of Science, Alexandria University, Alexandria, Egypt
+b
+ Institute of Basic and Applied Science, College of Engineering and Technology, Arab Academy for Science, Technology and Maritime
+Transport, Alexandria, Egypt
+
+
+
+article              info                            a b s t r a c t
+
+Article history:                                     The axisymmetric motion of a spherical particle in the presence of a porous interface is considered in
+Received 21 December 2020                            the limit of small Reynolds and capillary numbers where the interface is of negligible deformation.
+Received in revised form 18 July 2021                We consider the translation along and the rotation about an axis perpendicular to the interface.
+Accepted 18 August 2021
+                                                     The flow through the porous medium is modeled by Brinkman equation with a tangential stress
+Available online 26 August 2021
+                                                     jump condition applied at the interface and a slip boundary condition is used at the surface of the
+Keywords:                                            particle. A semi-analytical approach based on a collocation technique is used. Due to the linearity
+Interface effect                                     of the present problem, the flow variables for the two flow regions are constructed by superposing
+Brinkman model                                       basic solutions in both cylindrical and spherical coordinate systems. The collocation solutions for
+Stress jump                                          the normalized hydrodynamic drag force and torque acted on the particle are calculated with good
+Collocation technique                                convergence for various values of the separation parameter, the stress jump coefficient, viscosity ratio
+                                                     and the permeability parameter. The results for the normalized drag and torque coefficients are in
+                                                     good agreement with the available solutions in the literature for the limiting cases.
+                                                                                                            © 2021 Elsevier Masson SAS. All rights reserved.
+
+
+
+
+1. Introduction                                                                       Sellier and Pasol [9] addressed the problem of the slow migration
+                                                                                      of a small solid particle in the vicinity of gas–liquid, fluid–fluid or
+    The motion of a particle in the presence of a flat interface                      solid–fluid plane boundary when subject to gravity or an external
+which separates two non-mixing fluids is a basic component                            flow field.
+in a wide range of biological and engineering applications. The                           Pozrikidis [10] used the boundary integral formulation for
+particulate flows in microfluidic devices, cell stickiness, slurry                    Stokes flow to investigate the motion of a spherical particle near
+transport, movement of microorganism, Brownian motion of col-                         the interface between two non-mixing viscous fluids under the
+loidal particles and simulating biofilms formed by bacteria [1–3]                     action of a simple shear flow in the limit of small Reynolds and
+are few examples of such applications.                                                capillary numbers where the interface exhibits negligible defor-
+    The motion of a spherical particle in the proximity of a rigid                    mation. An extension to the above investigations is considered by
+plane wall has been treated extensively in the past using various                     Ozarkar and Sangani [11]; in which they used the image system
+techniques under different physical circumstances [4,5]. How-                         based on Lamb’s multipoles to determine the Stokes flow around
+ever, there have been a relatively few works reported in the                          particles near a wall or in a thin film bounded by a wall on one
+literature for the motion of particles of simple shapes in the                        side and a nondeformable interface on the other side. Another
+presence of flat interfaces. In the early studies of interface prob-                  extension considered by Bławzdziewicz et al. [12]; in which they
+lems, Bart [6] used the general bipolar coordinate solution of the                    investigate the problem of hydrodynamic coupling of a spherical
+Stokes approximated equations to investigate the motion of a                          particle to an undeformable planar fluid–fluid interface under
+fluid sphere perpendicular to a flat interface. Lee et al. [7] used the               Stokes-flow conditions. The interface can be either surfactant-free
+method of reflections to obtain an approximate solution for the                       or covered with an incompressible surfactant monolayer.
+flow induced by the motion of a spherical particle in the presence                        To avoid significant deformation of the interface from the
+of an interface. Again, Lee and Lea1 [8] used a series expansion of                   undisturbed flat shape, the surface tension must be large enough.
+eigen solutions in bipolar coordinates to obtain exact solutions for                  This requires that the capillary number be sufficiently small.
+the arbitrary motion of a spherical particle near a plane interface.                  Derivations of appropriate boundary conditions that must to be
+                                                                                      satisfied at the interface can be found in [10]. Several papers have
+    ∗ Corresponding author.                                                           discussed the effect of deformable interfaces on the motion of
+      E-mail address: baraa@aast.edu (B.A. Ahmed).                                    spherical particles, e.g. [13–16].
+
+https://doi.org/10.1016/j.euromechflu.2021.08.005
+0997-7546/© 2021 Elsevier Masson SAS. All rights reserved.
+M.S. Faltas, H.H. Sherief, A.A. Allam et al.                                                            European Journal of Mechanics / B Fluids 90 (2021) 73–88
+
+
+    A wide range of studies have been carried out on the flow of
+Newtonian fluid through porous media with significant applica-
+tions. Viscous flow in porous media is frequently described by
+the Brinkman equation [17]. This equation balances the forces
+from the pressure gradient and the drag force from the viscosity
+and damping effect due to the porous matrix. A considerable
+attention over the years has been given to the motion of particles
+embedded in porous media e.g. [18–25].
+    O’Neill and Bhatt [19] used bi-spherical coordinates to obtain
+exact solutions of the Stokes–Navier equations under the creeping
+conditions for spherical particle moving in the presence of a natu-
+rally permeable flat surface bounding a porous medium when the
+permeability is small. They considered the cases of translational
+motion perpendicular to the interface and the rotational mo-
+tion about a diameter perpendicular also to the plane interface.
+Brody [23] modeled an interesting biological system as a spherical
+particle translating parallel to a proximate interface separating
+two Brinkman media. The author developed an efficient boundary
+integral method that is suitable for solving the flow problem in
+the presence of a flat interface which separates two porous media
+of different permeabilities. He evaluated the drag and torque
+acted on the particle with a good accuracy and compered his                       Fig. 1. Geometrical sketch showing the motion of the spherical particle.
+results with the available data in the literature. Again, Damiano
+et al. [24] modeled a biological system as a sphere in a Stokes flow
+translating parallel to the bounding plane of a Brinkman half-               2. Translation of a spherical particle perpendicular to a flat
+space and rotating about an axis that is parallel to the plane and           interface
+perpendicular to the direction of translation. They obtained exact
+solutions for the velocity fields in the Stokes-flow above the flat              In this section, we consider the quasisteady axisymmetrical
+interface and in the Brinkman medium below the interface and                 motion of a spherical particle of radius a translating with a
+completed their investigations by finding the series expansions              uniform velocity U through a viscous incompressible fluid of
+of the complementary solutions only for small values of the                  viscosity µ in a direction normal to a flat interface bounding a
+                                                                             semi-infinite porous medium of permeability K . The center of
+dimensionless hydraulic permeability of the Brinkman medium.
+                                                                             the particle is at a distance h from the interface. Let (ρ, φ, z )
+Recently Sherief et al. [26] used an analytical–numerical method
+                                                                             and (r , θ, φ) be circular cylindrical and spherical coordinates,
+to investigate the problem of determining Stokes’ flow caused by
+                                                                             respectively, with origin at( the center  ) of the
+                                                                                                                            ( particle     ) and with
+a spherical particle moving perpendicularly to a plane interface
+                                                                             corresponding unit vectors ⃗eρ , ⃗eφ , ⃗ez and ⃗er , ⃗eθ , ⃗eφ , see Fig. 1.
+separating two semi-infinite immiscible fluid phases. Attention              In the limit of small Reynolds number, the flow region, where the
+is focused on the case when one of the two fluid phases is of a              spherical particle is moving, is governed by
+microstructure nature (micropolar fluid). Also, Sherief et al. [27]
+employed a bipolar coordinate system to find the exact solution              ∇ · q⃗ = 0,                                                                  (2.1)
+of the axisymmetric creeping flow caused by translational and                ∇ p = µ∇ q⃗, 2
+                                                                                                                                                          (2.2)
+rotational motion of a solid spherical particle with slip-flow sur-
+faces in the presence of a fluid–fluid plane interface. They studied         while the flow in porous region, underneath the interface z = −h,
+                                                                             is governed by
+the predicted changes in the drag force and torque due to the
+presence of the plane interface and the slippage at the surface of           ∇ · q⃗ ′ = 0,                                                                (2.3)
+the particle. Very recently Faltas et al. [28] found exact analytical                               µ
+expressions for the hydrodynamic mobilities of a spherical parti-            ∇ p′ = µ̃ ∇ 2 q⃗ ′ −        ⃗ ′,
+                                                                                                         q                                                (2.4)
+                                                                                                    K
+cle straddling the interface of a semi-infinite Brinkman flow. The
+                                                                             where q  ⃗ and p are the velocity and pressure fields in Stokes
+analysis is performed to the case of 90◦ contact angle and when
+                                                                             region z > −h and q  ⃗ ′ and p ′ are the corresponding velocity and
+the viscosity of the constituent fluid in the Brinkman region is             pressure fields in Brinkman region z < −h. Here µ̃ is the effective
+much more than that of the adjacent fluid.                                   viscosity. The porous medium is assumed to be homogeneous and
+    In this article, we determine semi-analytical solutions to two           isotropic. Note that (′ ) designate the quantities which define the
+problems posed for a spherical particle moving axisymmetrically              porous region. In general, µ̃ is different from µ. Breugem [29]
+in the presence of a flat interface bounding a porous medium.                suggested that the effective viscosity is a function of the geomet-
+The spherical particle either translates or rotates so as to cause           rical structure and the porosity of the porous medium. Brinkman
+axisymmetric flow in both the Stokes- and Brinkman-flow re-                  equation (2.4) reduces to Darcy’s equation when µ̃ → 0 and
+gions. Stress jump boundary condition at the interface is applied.           to the Stokes equation when K → ∞. The flow is axially
+Calculations for the drag or torque experienced by the particle              symmetric and the hydrodynamical variables of the flow regions
+are carried out for the entire range of the non-dimensional per-             are independent of φ . Therefore, the components of the velocities,
+meability parameter characterizing the Brinkman region. The lack             in terms of cylindrical coordinates are given by
+of previous studies on the axisymmetric motion of the particle               ⃗ = qρ (ρ, z ) ⃗eρ + qz (ρ, z ) ⃗ez ,
+                                                                             q                                               z ≥ −h,                      (2.5)
+indicates a need for a formulation of such problems with slip
+surfaces.                                                                    ⃗ = q ρ (ρ, z ) ⃗eρ + q z (ρ, z ) ⃗ez ,
+                                                                             q′       ′                    ′
+                                                                                                                            z ≤ −h.                       (2.6)
+
+                                                                        74
+M.S. Faltas, H.H. Sherief, A.A. Allam et al.                                                                                            European Journal of Mechanics / B Fluids 90 (2021) 73–88
+
+                                                                                                                     ∞
+   We define the Stokes stream functions ψ and ψ ′ to satisfy                                                        ∑                                  ∫ ∞
+                                                                                                            qz =           (An A2n + Bn B2n ) +                M1 (τ , z)τ J0 (ρτ )dτ ,                   (3.6)
+equation (2.1) and (2.3), respectively by
+                                                                                                                     n=2                                  0
+            1 ∂ψ                             1 ∂ψ                                                                    ∫ ∞
+qρ =                   ,           qz = −             ,                                        (2.7)         ′
+                                                                                                                            L2 (τ , z)τ J1 (ρτ )dτ ,
+       ρ ∂z                                  ρ ∂ρ                                                           qρ =                                                                                          (3.7)
+        1 ∂ψ ′                               1 ∂ψ ′                                                                  ∫ 0∞
+q′ ρ =         ,                  q′ z = −            .                                        (2.8)
+       ρ ∂z                                  ρ ∂ρ                                                           q′ z =          M2 (τ , z)τ J0 (ρτ )dτ ,                                                      (3.8)
+                                                                                                                      0
+   It is convenient to normalize lengths, velocities and pressure,
+respectively, by a, U and µU /a. Eliminating the pressures from                                             where Ain , Bin , Li , Mi , i = 1, 2 are defined in Appendix A. The
+the field Eqs. (2.2) and (2.4) and then inserting (2.5)–(2.8) into the                                      pressure distributions then can be found, in both regions, from
+resulting equations, we obtain the differential equations satisfied                                         the field Eqs. (2.2) and (2.4), respectively, as
+by the stream functions as
+E 4 ψ = 0,                           z ≥ −h and r ≥ a,
+                                                                                                                       (∞                                                                                    )
+                                                                                               (2.9)                    ∑ 2n − 3                                    ∫ ∞
+                                                                                                            p = −2                        Bn r   −n
+                                                                                                                                                      Pn−1 (ζ ) +         τ B1 (τ ) e
+                                                                                                                                                                           2            −τ z
+                                                                                                                                                                                               J0 (ρτ ) dτ       ,
+    2
+      E −α                  ψ ′ = 0,         z ≤ −h,
+      ( 2             2
+                        )
+E                                                                                          (2.10)                                   n                               0
+                                                                                                                           n=2
+
+              ∂2    1 ∂    ∂2                                                                                                                                                                             (3.9)
+where E 2 =       −      + 2 is the Stokes operator in cylin-                                                               ∫ ∞
+             ∂ρ 2   ρ ∂ρ  ∂ z√                                                                              p′ = η−2 α 2            A2 (τ )eτ z J0 (ρτ )dτ ,                                             (3.10)
+drical coordinates and α =    a2 µ/(µ̃ K ) is the dimensionless                                                               0
+hydraulic permeability.
+                                                                                                            where η = µ/µ̃ is known as the viscosity ratio and Pn (·) is the
+                                                                                                                             √
+  Far away from the spherical particle, the conditions of no
+motion require that                                                                                         Legendre polynomial of order n.
+                                                                                                               The solution procedure of this problem requires first to de-
+ψ                 ψ′
+      → 0,                  → 0 as r → ∞.                                                  (2.11)           termine the unknown functions A1 (τ ), B1 (τ ), A2 (τ ) and B2 (τ )
+r2                r2                                                                                        which appear in the integrals (3.2) and (3.4) in terms of the spher-
+3. Solution procedure                                                                                       ical coefficients An and Bn . Therefor, it is necessary to specify four
+                                                                                                            matching conditions at the interface separating the Brinkman and
+   To solve equation (2.9) in the Stokes flow region, we express                                            Stokes-flow regions. Here it is appropriate to define, the capillary
+the stream function ψ in the form [30]
+                                                                                                                            µ̃U                                          µ̃aΩ
+                                                                                                            number Ca =           for translational motion and Ca =             for
+                                                                                                                                    γ                                                                γ
+ψ = ψs + ψw ,                                                                                  (3.1)        rotational motion; where γ is the interfacial tension and Ω is
+                                                                                                            the angular velocity of the particle. We restrict our attention to
+where ψw is the solution of the Stokes equation (2.9) in cylin-
+                                                                                                            situations where the surface tension is strong enough to prevent
+drical coordinates and it represents the disturbance induced by
+                                                                                                            significant deformation of the interface from the undisturbed flat
+the interface in the absence of the particle. Using Fourier–Bessel
+                                                                                                            shape, z = −h. The formal requirement is that the capillary
+integral transform, we obtain
+                                                                                                            number be sufficiently small, Ca ≪ 1 [10]. It should be noted
+            ∫ ∞
+                                                                                                            here that, for the case when an interface separating two New-
+ψw =                  (A1 (τ ) + τ zB1 (τ )) e−τ z ρ J1 (ρτ ) dτ ,                   z ≥ −h,                tonian fluids, the kinematic condition of zero normal velocity
+             0
+                                                                                                            replaces the usual dynamic condition requiring that the normal
+                                                                                               (3.2)        component of the traction jump be balanced by the capillary
+where A1 (τ ) and B1 (τ ) are unknown functions of the separation                                           force due to the surface tension [10]. However, in the present
+variable τ and Jn (·) is the Bessel function of the first kind of                                           analysis, we require that the velocity vector and the normal
+order n. ψs is a separable solution of (2.9) in spherical coordinates                                       stress be continuous across the interfacial plane, separating the
+representing the disturbance generated by the particle in the                                               Stokes-flow region and Brinkman half-space associated with the
+absence of the interface, and it is given by                                                                condition of discontinuity in tangential stress. These interfacial
+                                                                                                            conditions are consistent with those used by Davis and Stone [20]
+         ∞
+         ∑                                                                                                  at the interface between two Brinkman media as well as with
+ψs =                  An r −n+1 + Bn r −n+3 Gn (ζ ); ζ = cos θ,                      z ≥ −h,
+           (                                     )
+                                                                                                            those derived by Hou et al. [31] at the interface between a binary
+            n=2                                                                                             mixture and a homogeneous fluid in the limit as the fluid volume
+                                                                                               (3.3)        fraction approaches unity. Broday [23] used similar conditions at
+                                                                                                            the interface between two Brinkman media but required that the
+where An and Bn are unknown constants to be determined, and
+                                                                                                            normal velocities vanish at the interface. Such a restriction, how-
+Gn (·) is the Gegenbauer polynomial of the first kind of order n
+                                                                                                            ever, is not necessary and is technically justified only in the limit
+and degree − 21 . Note that the solutions (3.2) and (3.3) satisfy
+                                                                                                            as the hydraulic permeability α → 0 (see Damiano et al. [24]). In
+(2.11). The solution of (2.10), in the Brinkman region, which
+                                                                                                            the literature, the continuity of the normal stress at an interface is
+satisfy (2.11) is given by
+             ∫ ∞                                                                                            used extensively under various physical circumstances e.g., [32–
+                                                                                                            38]. Thus, at the separating interface we have the following four
+    ψ′ =                    A2 (τ ) eτ z + B2 (τ ) eξ z ρ J1 (ρτ ) dτ ,
+                       (                                   )
+                                                                                                            matching conditions
+              0                                                                                (3.4)
+         √
+    ξ=τ + α , z ≤ −h,
+                  2           2                                                                             qρ = q′ ρ ,           qz = q′ z ,                                                            (3.11)
+where A2 (τ ) and B2 (τ ) are unknown functions of τ . Inserting                                            τzz = τ zz ,
+                                                                                                                      ′
+                                                                                                                                                                                                         (3.12)
+(3.1)–(3.4) into (2.7) and (2.8), we obtain the components of                                                                µσ
+velocity, in both regions, as                                                                               τz ρ − τ ′ z ρ = √ qρ ,                                                                      (3.13)
+                                                                                                                                    K
+         ∞                                      ∫ ∞
+                                                                                                            where σ is a non-dimensional quantity known as the ‘‘stress jump
+         ∑
+qρ =              (An A1n + Bn B1n ) +                    L1 (τ , z)τ J1 (ρτ )dτ ,             (3.5)
+         n=2                                     0                                                          coefficient". The expressions of normal and tangential stresses to
+                                                                                                       75
+M.S. Faltas, H.H. Sherief, A.A. Allam et al.                                                                                       European Journal of Mechanics / B Fluids 90 (2021) 73–88
+
+
+the interface in both regions are given by                                                          τr θ at the surface of the particle as
+                ∂ qz                             ∂q           ′                                                    ∞
+τzz = −p + 2µ        ,       τ ′ zz = −p′ + 2µ̃ z ,                                   (3.14)
+                                                                                                                   ∑
+                ∂ z                               ∂z )                                              τr θ = 2              (An A5n + Bn B5n ) + 2r −2
+           ∂ qρ    ∂ qz                   ∂        ∂ q′ z
+         (              )                ( ′
+                                            q ρ
+                                                                                                                    n=2
+τρ z = µ        +         , τ ′ ρ z = µ̃        +         .                           (3.15)                        ∫ ∞
+            ∂z     ∂ρ                      ∂z       ∂ρ                                                                         z ρ 2 − τ z 2 − z J1 (ρτ ) + 2z ρτ J0 (ρτ ) τ L1 (τ , z ) dτ ,
+                                                                                                                           ((                   )                             )
+                                                                                                              ×
+                                                                                                                      0
+   The momentum transfer condition (3.13) was developed by                                                                                                                                (3.24)
+Ochoa-Tapia and Whittaker [39] using a volume averaging ap-
+proach. Their treatment was found to be more satisfied than                                         where A5n , B5n are defined in Appendix A.
+the empirical relation suggested by Beavers and Joseph [40]. An                                         Inserting (3.5)–(3.8) and (3.20)–(3.23) into the boundary con-
+expression for the stress jump condition was given by Valdes-                                       ditions (3.11)–(3.13), we obtain
+Parada et al. [41], for unidirectional channel flow. The authors                                    ∫ ∞
+found that, the stress jump coefficient depends on the porosity
+                                                                                                              (L1 (τ , −h) − L2 (τ , −h)) τ J1 (ρτ ) dτ
+and Darcy number of the Brinkman region. Moreover, an approx-                                         0
+imated range of values between −0.9 and 0.9 for the stress jump                                                    ∞
+                                                                                                                   ∑
+coefficient was suggested by Sekhar and Sano [42]. Many authors                                           =−              (An A1n + Bn B1n ),                                             (3.25)
+employed the stress jump coefficient in their investigations of the                                                 n=2
+coupled flow problems at the interface which separates Stocks                                       ∫ ∞
+and Brinkman regions e.g., [34,43].                                                                           (M1 (τ , −h) − M2 (τ , −h)) τ J0 (ρτ ) dτ
+   On the surface of the particle, the kinematical and the slip                                       0
+                                                                                                                   ∞
+conditions take the forms:                                                                                         ∑
+                                                                                                          =−              (An A2n + Bn B2n ),                                             (3.26)
+       1
+qz +       τr θ sin θ = U ,                                                           (3.16)                        n=2
+       β
+                                                                                                    ∫ ∞
+                                                                                                                  M1 (τ , −h) − 21 η−2 L3 (τ , −h) τ 2 J0 (ρτ ) dτ
+                                                                                                              (                                           )
+       1
+qρ −       τr θ cos θ = 0,                                                            (3.17)          0
+       β                                                                                                      ∞
+                                                                                                              ∑
+                                                                                                          =          (An A3n + Bn B3n ),                                                  (3.27)
+where β is the sliding friction coefficient [44] and τr θ is the tan-
+                                                                                                              n=2
+gential stress component at the surface of the spherical particle                                   ∫ ∞
+which is given by the expression                                                                                   ασ η−1 + 2τ L1 (τ , −h) + η−2 τ M3 (τ , −h) τ J1 (ρτ ) dτ
+                                                                                                              ((              )                               )
+                                                                                                      0
+                1 ∂ qr  ∂ ( qθ )
+            (                   )
+                                                                                                              ∞
+τr θ = µ             +r           ,                                                   (3.18)                  ∑
+                r ∂θ    ∂r r                                                                                              2A4n − ασ η−1 A1n An + 2B4n − ασ η−1 B1n Bn ,
+                                                                                                                ((                              )         (                       )   )
+                                                                                                          =
+                                                                                                              n=2
+in which qr , qθ are the velocity components in spherical coordi-
+                                                                                                                                                                                          (3.28)
+nates and related to qρ , qz by the following relations
+                                                                                                    where now Ain , Bin , i = 1, 2, 3, 4, are evaluated at z = −h. Using
+qr = qz cos θ + qρ sin θ ,            qθ = −qz sin θ + qρ cos θ.                      (3.19)        the inversion formula of the Fourier–Bessel integral transform,
+                                                                                                    with respect to ρ , on Eqs. (3.25)–(3.28), we obtain
+    The friction coefficient β depends only on the nature of the
+fluid and the solid particle. As β → ∞, we have the case of no-                                                                             ∞
+slip and in the case of a perfect slip, β = 0. The ‘‘slip coefficient"
+                                                                                                                                            ∑
+                                                                                                    L1 (τ , −h) − L2 (τ , −h) =                     (An e1n + Bn f1n ),                   (3.29)
+µ/β has been determined experimentally and found to agree                                                                                   n=2
+with the general kinetic theory of gases and can be calculated                                                                                ∞
+from the formula µ/β = Aλ where A = 1 − 1.5 and λ is the
+                                                                                                                                              ∑
+                                                                                                    M1 (τ , −h) − M2 (τ , −h) =                       (An e2n + Bn f2n ),                 (3.30)
+mean free path of a gas molecule [44–46]. The phenomena that                                                                                   n=2
+the adjacent fluid can slip over a solid surface has been widely                                                                                         ∞
+                                                                                                                                                         ∑
+treated in various flow problems e.g., [47–53].                                                     τ M1 (τ , −h) − 12 η−2 τ L3 (τ , −h) =                      (An e3n + Bn f3n ),       (3.31)
+    Therefore, the components of the stresses involved in the                                                                                             n=2
+boundary conditions (3.12) and (3.13) are given by
+                                                                                                     ασ η−1 + 2τ L1 (τ , −h) + η−2 τ M3 (τ , −h)
+                                                                                                    (             )
+           (∞                                                                 )
+            ∑                                ∫ ∞                                                         ∞
+τzz = 2             (An A3n + Bn B3n ) −           M1 (τ , z)τ 2 J0 (ρτ )dτ       ,
+                                                                                                         ∑
+                                                                                                               2 e4n − ασ η−1 e1n An + 2f4n − ασ η−1 f1n Bn ,
+                                                                                                            ((                   )     (                ) )
+                                                                                                      =
+             n=2                               0
+                                                                                                              n=2
+                                                                                      (3.20)                                                                                              (3.32)
+           (∞                                ∫ ∞                              )
+                                                                                                    where the values of the integrals ein , fin , i = 1, 2, 3, 4, are
+            ∑
+τρ z = 2              (An A4n + Bn B4n ) −         L1 (τ , z)τ 2 J1 (ρτ )dτ       ,
+              n=2                              0                                                    given in Appendix A. Substituting for Li (τ , −h) , Mi (τ , −h) , i =
+                                                                                                    1, 2, 3, from (A.2) and (A.4) into (3.29)–(3.32), we obtain a set
+                                                                                      (3.21)
+                   ∫ ∞                                                                              of four simultaneous equations which determine the functions
+τ ′ zz = −η−2     L3 (τ , z)τ 2 J0 (ρτ )dτ ,                                          (3.22)        Ai (τ ) , Bi (τ ) , i = 1, 2 in terms of the coefficients An , Bn . There-
+               0                                                                                    fore from (A.2), we obtain
+             ∫ ∞
+τ ρz = η
+  ′       −2
+                 M3 (τ , z)τ 2 J1 (ρτ )dτ ,                                           (3.23)                                     ∞
+                                                                                                                          e−z̃ τ ∑
+                  0                                                                                 L1 (τ , z ) =                     (An (δ1 e1n + δ2 e2n + δ3 e3n + δ4 e4n )
+                                                                                                                           ∆
+where Ain , Bin , i = 3, 4, L3 , M3 are defined in Appendix A. From                                                             n=2
+
+(3.18), (3.19), (3.5) and (3.6), we have also the tangential stress                                       + Bn (δ1 f1n + δ2 f2n + δ3 f3n + δ4 f4n )) ,                                    (3.33)
+                                                                                               76
+M.S. Faltas, H.H. Sherief, A.A. Allam et al.                                                                                   European Journal of Mechanics / B Fluids 90 (2021) 73–88
+
+                               ∞
+                         −z̃ τ ∑
+                     e                                                                           The normalized drag force acted on the particle is then given
+M1 (τ , z ) =                      (An (δ5 e1n + δ6 e2n + δ7 e3n + δ8 e4n )
+                         ∆                                                                  by
+                             n=2
+                                                                                                     2 β a + 3µ
+   + Bn (δ5 f1n + δ6 f2n + δ7 f3n + δ8 f4n )) ,                               (3.34)        Wt =                             B2 .                                              (3.39)
+                                                                                                     3 β a + 2µ
+where δi , i = 1, 2, . . . , 8 and ∆ are defined in Appendix A                                   The following special cases can be recovered from our results:
+and z̃ = z + h. Inserting (3.33) and (3.34) into (3.5), (3.6) and
+(3.24), then applying the boundary conditions (3.16) and (3.17),                                  1. The motion of a solid spherical particle with no-slip surface
+we obtain the following set of linear equations that determine the                                   can be obtained by letting β → ∞.
+coefficients An , Bn :                                                                            2. The motion of a spherical gas bubble is obtained when
+                                                                                                     β → 0.
+∞          [
+∑                                                                                                 3. The case of a slip spherical particle moving perpendicularly
+      An       (A1n (1, θ) + a1n (1, θ))                                                             to a solid wall can be recovered by letting the permeability
+n=2
+                                                                                                     parameter, α → ∞ and η → 0.
+       2µ
+                                                      ]
+   −           (A5n (1, θ) + a3n (1, θ)) cos θ
+       aβ                                                                                   4. Rotational motion of a spherical particle in the presence of
+        ∞            [                                                                      an interface bounding a semi-infinite Brinkman region
+        ∑
+   +            Bn       (B1n (1, θ) + b1n (1, θ))
+                                                                                               In this section, we consider the steady axisymmetrical motion
+        n=2
+                                                                                            of a spherical particle of radius a rotating with a uniform angular
+       2µ
+                                                      ]
+   −           (B5n (1, θ) + b3n (1, θ)) cos θ = 0,                           (3.35)        velocity Ω about a diameter perpendicular to a flat interface
+       aβ                                                                                   bounding a semi-infinite porous medium of permeability K (see
+∞                                                                                           Fig. 1). All physical quantities are independent of φ , so that the
+∑          [
+      An       (A2n (1, θ) + a2n (1, θ))                                                    velocities of the flow in both regions are given respectively by
+n=2
+                                                                                            ⃗ = qφ (r , θ) ⃗eφ ,
+                                                                                            q                                                                                    (4.1)
+       2µ
+                                                     ]
+   +           (A5n (1, θ) + a3n (1, θ)) sin θ                                              ⃗ = q φ (r , θ) ⃗eφ .
+                                                                                            q′       ′
+                                                                                                                                                                                 (4.2)
+       aβ
+        ∞                                                                                                                                                              ′
+        ∑            [                                                                         Therefore, the equations satisfied by qφ and q φ are given
+   +            Bn       (B2n (1, θ) + b2n (1, θ))                                          respectively by
+        n=2
+                                                                                                             E 2 (ρ qφ ) = 0, z ≥ −h and r ≥ a,                                  (4.3)
+       2µ
+                                                      ]
+   +           (B5n (1, θ) + b3n (1, θ)) sin θ = 1,                           (3.36)         E −α                 ρ q φ = 0, z ≤ −h.
+                                                                                            ( 2          2
+                                                                                                           )(        ′
+                                                                                                                         )
+       aβ                                                                                                                                                                        (4.4)
+                                                                                              The pressure throughout the flow regions is constant. The
+where the definitions of the integrals ain (r , θ) , bin (r , θ) , i =
+                                                                                            boundary conditions at z = −h are:
+1, 2, 3 are given in Appendix A and are calculated numerically
+during the numerical scheme of solving the system (3.35) and                                qφ = q′ φ ,                                                                          (4.5)
+(3.36). To determine the velocity components in both fluid flow                                            µσ
+regions, the system of Eqs. (3.35) and (3.36) should be satisfied                           τz φ − τ z φ = √ qφ ,
+                                                                                                         ′
+                                                                                                                                                                                 (4.6)
+                                                                                                                         K
+exactly along the surface of the spherical particle. This would
+result in an infinite system of linear algebraic equations with an                          while at the surface of the spherical particle, we consider the slip
+infinite number of unknown coefficients An , Bn , n ≥ 2, which is                           condition:
+impossible to solve. To escape from this situation, we use a mul-                                        1
+                                                                                            qφ − ρ Ω = τr φ .                                              (4.7)
+tipole collocation method [30,50,54]. This method needs, at first,                                                  β
+that the infinite series involved in the system (3.35) and (3.36) be                          Far away from the spherical particle, the conditions of no
+abridged after a finite number of terms, N, so that the number of                           motion require that
+the unknown coefficients become finite. Next, sufficient points on
+the surface of the particle are chosen as collocation points, where                         qφ → 0, q′ φ → 0 as r → ∞.                                                           (4.8)
+the boundary conditions are enforced to give the same number of                                To solve equation (4.3) in the Stokes flow region, we express
+equations as that of the unknown coefficients, 2N. Finally, solving                         the velocity component qφ in the form [53]
+the 2N equations, we obtain the values of the unknown coeffi-
+cients and then we can determine the hydrodynamical variables                               qφ = qφ s + qφw ,                                                                    (4.9)
+of the flow in both regions. Accurate results can be reached by
+                                                                                            where qφw is the solution of (4.3) in cylindrical coordinates which
+taking more collocation points.
+                                                                                            represents the disturbance induced by the interface in the ab-
+    The symmetry of the flow about the normal to the bounding
+                                                                                            sence of the particle. Using Fourier–Bessel integral transform, we
+interface gives vanishing torque resultant and only non-zero hy-
+                                                                                            obtain
+drodynamic drag force component in the direction of e⃗z which                                        ∫ ∞
+could be calculated from Leichtberg et al. [55]                                             qφw =                 A (τ ) e−τ z τ J1 (ρτ ) dτ ,                                 (4.10)
+                                                                                                             0
+F = 4π µaUB2 .                                                                (3.37)
+                                                                                            where A (τ ) is an unknown function of the separation variable
+   It is interesting to note that only the lowest order coefficient                         τ . qφ s is a separable solution of (4.3) in spherical coordinates
+B2 appears in the drag force expression (3.37). We normalize the                            representing the disturbance generated by the particle in the
+drag force with respect to the drag F0 acted on a slip spherical                            absence of the interface. Therefore, the solution qφ s is then given
+particle embedded in an unbounded viscous fluid [44],                                       by
+                                                                                                     ∞
+            β a + 2µ
+                                                                                                     ∑
+F0 = 6π µaU          .                                                        (3.38)        qφ s =               Cn r −n−1 Pn1 (ζ ),                                           (4.11)
+            β a + 3µ                                                                                 n=1
+
+                                                                                       77
+M.S. Faltas, H.H. Sherief, A.A. Allam et al.                                                                                    European Journal of Mechanics / B Fluids 90 (2021) 73–88
+
+
+where Cn is an unknown constant to be determined, and Pn1 (·)                                          where ∆′ = τ + ασ η−1 + η−2 ξ , δ = τ − ασ η−1 − η−2 ξ .
+is the associated Legendre polynomial of the first kind and with                                       Substituting for A (τ ) from (4.23) into (4.12) and (4.18), we obtain
+order n and degree unity. Thus,                                                                               ∞
+                                                                                                              ∑
+         ∞
+         ∑                       ∫ ∞                                                                   qφ =         Cn (C1n (r , θ) + c1n (r , θ)),                             (4.24)
+qφ =             Cn C1n +              A (τ ) e−τ z τ J1 (ρτ ) dτ ,        z ≥ −h,       (4.12)               n=1
+                                 0                                                                                 ∞
+         n=1                                                                                                       ∑
+                                                                                                       τr φ = −          Cn (C3n (r , θ) + c2n (r , θ)),                        (4.25)
+where C1n (r , θ) is defined in Appendix B. Note that the solution                                                 n=1
+(4.12) satisfy the condition of no motion at infinity, (4.8). The
+solution of (4.4), in the Brinkman region, which satisfy (4.8) is                                      where ci (r , θ) , i = 1, 2 are defined in Appendix B. Here note
+given by                                                                                               that, qφ is scaled with respect to aΩ . Inserting (4.24) and (4.25)
+                                                                                                       into the slip boundary condition (4.7) at the surface of the parti-
+                                                                                                       cle, we obtain
+            ∫ ∞
+                  B (τ ) eξ z τ J1 (ρτ )dτ , ξ =
+                                                            √
+q′ φ =                                                          τ 2 + α2 ,     z ≤ −h,
+            0
+                                                                                                       ∞
+                                                                                                                                              µ
+                                                                                                               [                                                          ]
+                                                                                         (4.13)        ∑
+                                                                                                             Cn C1n (1, θ) + c1n (1, θ) +        (C3n (1, θ) + c2n (1, θ)) = sin θ .
+                                                                                                                                              aβ
+where B (τ ) is an unknown function of τ . The expressions for                                         n=1
+
+the tangential stresses which are involved in the boundary con-                                                                                                                 (4.26)
+ditions (4.6) and (4.7) are given respectively by
+                                                                                                          Again, as in the case of translation, the infinite series in (4.26)
+         ∂ qφ                ∂ q′ φ                                                                    must cut off into finite number of terms, N, to allow the applica-
+τz φ = µ      , τ ′ z φ = µ̃        ,                                                    (4.14)        tion of multipole collocation technique as explained before.
+          ∂z                  ∂z
+           ∂ qφ
+              (  )                                                                                        The hydrodynamic torque acted on the particle can be calcu-
+τr φ = µr            .                                                                   (4.15)        lated from
+          ∂r r
+   Inserting (4.12) , (4.13) into (4.14), (4.15), and using the chain                                  T = 8π µ a3 Ω C1 .                                                       (4.27)
+rule, we obtain τz φ and τ ′ z φ , in non-dimensional forms as:
+                                                                                                          We normalize the torque, T , with respect to the torque T0
+                ∞                    ∫ ∞                                                               acted on a slip spherical particle embedded in an unbounded
+                                                                                                       viscous fluid and rotating with angular Ω velocity about its
+                ∑
+τz φ = −               Cn C2n −             A (τ ) e−τ z τ 2 J1 (ρτ ) dτ ,               (4.16)
+                n=1                    0                                                               diameter, [56]
+                      ∫ ∞
+τ ′ z φ = η −2              B (τ ) eξ z ξ τ J1 (ρτ )dτ ,
+                                                                                                                              βa
+                                                                                         (4.17)        T0 = 8πµa3 Ω                 .                                           (4.28)
+                       0                                                                                                   β a + 3µ
+                ∞
+                                                                                                          Therefore, the normalized torque Wr acted on the particle is
+                ∑
+τr φ = −               Cn C3n + r −1
+                                                                                                       given by
+        ∫ ∞n=1
+                                                                                                               β a + 3µ
+      ×      (τ ρ J0 (ρτ ) − (τ z + 2) J1 (ρτ )) τ A (τ ) e−τ z dτ ,                     (4.18)        Wr =             C1 .                                                    (4.29)
+            0                                                                                                     βa
+where Cin (r , θ) , i = 2, 3 are defined in Appendix B. Substituting                                       The numerical data of the normalized drag force Wt in (3.39)
+q′ φ , qφ , τz φ and τ ′ z φ into the boundary conditions (4.5), (4.6), we                             and the normalized torque Wr in (4.29) are calculated using
+obtain                                                                                                 the boundary collocation described above. The system of linear
+                                                                                                       algebraic equations to be solved for the coefficients An , Bn is
+∫ ∞                                                                ∞
+                                                                                                       constructed from Eqs. (3.35), (3.36) for translational motion and
+          B (τ ) e−ξ h − A (τ ) eτ h τ J1 (ρτ )dτ =
+                                                                   ∑
+                                                                          Cn C1n ,
+        (                                    )
+                                                                                         (4.19)
+                                                                                                       for rotational motion, the system of equation for Cn is constructed
+  0                                                                 n=1
+∫ ∞                                                                                                    from (4.26). When specifying the points along the semi-circular
+        ((
+          ασ η−1 − η−2 ξ e−ξ h B (τ ) + τ A (τ ) eτ h τ J1 (ρτ )dτ
+                        )                            )                                                 generating arc of the spherical particle where the boundary con-
+  0                                                                                                    ditions are exactly satisfied, the first two points that should
+             ∞
+             ∑                                                                                         be chosen are θ = 0 and π , since these points control the
+      =−              Cn C2n ,                                                           (4.20)        gap between the particle and the interface. Moreover, the point
+                n=1                                                                                    θ = π/2 is also a critical point. However, an examination of
+                                                                                                       the system of the linear algebraic equations for the unknown
+where now Cin (r , θ) , i = 1, 2 are evaluated at z = −h. Apply                                        coefficients An , Bn , or the system for Cn , shows that the coeffi-
+the inversion of Fourier–Bessel transform to the above equations,                                      cient matrix becomes singular if these points are used. To escape
+                                           ∞                                                           from these singularities and accomplish good accuracy, we follow
+B (τ ) e−ξ h − A (τ ) eτ h =
+                                           ∑
+                                                 Cn hn1 ,                                (4.21)        the method recommended in the literature [30,53,54]. Therefore,
+                                           n=1
+                                                                                                       we choose the collocation points as follows: on the half unit
+                                               ∞                                                       circle 0 ≤ θ ≤ π , in any meridional plane, the points θ =
+ ασ η−1 + η−2 ξ e−ξ h B (τ ) + τ A (τ ) eτ h =                                                         ε, π/2 − ε, π/2 + ε, π − ε are taken as four basic multipoles,
+                                               ∑
+                                                 τ Cn hn1 ,
+(              )
+                                                                                         (4.22)
+                                                                     n=1
+                                                                                                       where ε is specified by a small value so that the singularities at
+                                                                                                       θ = 0, π/2, π can be avoided. The other points are selected as
+where h1n (τ , −h) is defined in Appendix B. Solving (4.21), (4.22),                                   mirror-image pairs about θ = π/2 which are evenly distributed
+we obtain                                                                                              on the two quarter circles, excluding those singularity points. A
+                             ∞                                         ∞                               Gaussian elimination technique is used to solve the two system of
+                δ −τ h ∑                  2τ       ∑
+                                                                                                       the linear equations to determine the coefficients. The normalized
+A (τ ) =           e     Cn h1n , B (τ ) = ′ e−ξ h   Cn h1n ,                            (4.23)
+                ∆′                        ∆                                                            drag force and the normalized torque are then calculated.
+                            n=1                                       n=1
+
+                                                                                                  78
+M.S. Faltas, H.H. Sherief, A.A. Allam et al.                                                                              European Journal of Mechanics / B Fluids 90 (2021) 73–88
+
+                           Table 1(a)
+                           Convergence of Wt at values of δ very close to the interface (δ ≥ 0.8) with σ = 0.3, η = 0.4, β ∗ = 5 and α = 1, 10.
+                                           Wt
+                                                    δ = 0.999                δ = 0.99                      δ = 0.9                     δ = 0.8
+                             N |α=         1                  10         1              10             1             10            1             10
+                             2             2.99459            4.37244    2.9664         4.29585        2.72179       3.68443       2.41792       3.03464
+                             4             3.5574             16.25694   3.5496         15.8508        3.26365       8.17784       2.66224       3.92429
+                             6             3.28455            9.72139    3.26426        9.48665        3.00194       5.8194        2.54675       3.51671
+                             8             3.3046             7.99145    3.27324        7.72299        2.96192       5.14055       2.53238       3.44543
+                             10            3.31652            7.95057    3.28439        7.62626        2.96033       5.0691        2.53195       3.44199
+                             12            3.3054             7.70535    3.28549        7.58682        2.96047       5.0598        2.53197       3.4419
+                             14            3.32903            8.26575    3.30227        8.41298        2.96053       5.05901       2.53197       3.44193
+                             16            3.32631            8.12651    3.29185        7.72874        2.96054       5.05917                     3.44193
+                             18            3.32606            8.09079    3.29148        7.69733        2.96054       5.05924
+                             20            3.32595            8.07941    3.29142        7.6876                       5.05927
+                             22            3.32624            8.08647    3.2918         7.68718                      5.05927
+                             24            3.32593            8.08768    3.29148        7.68581
+                             26            3.3257             8.06201    3.29118        7.6789
+                             28            3.32572            8.06688    3.29122        7.67951
+                             30            3.32569            8.06887    3.29125        7.68116
+                             32            3.32568            8.06933    3.29125        7.68136
+                             34            3.32567            8.06938                   7.68156
+                             36            3.32567            8.06931                   7.68161
+                             38                               8.06925                   7.68163
+                             40                               8.06922                   7.68163
+                             42                               8.06922
+                             44                               8.06921
+                             46                               8.06921
+
+
+                           Table 1(b)
+                           Convergence of Wt at values of δ very far from the interface (δ ≤ 0.6) with σ = 0.3, η = 0.4, β ∗ = 5 and α = 1, 10.
+                                           Wt
+                                                    δ = 0.6                  δ = 0.4                       δ = 0.2                     δ = 0.1
+                             N |α=              1             10         1              10             1             10            1             10
+                             2             1.92024            2.16327    1.52555        1.60233        1.22627       1.2398        1.10524       1.10782
+                             4             1.94862            2.22484    1.52563        1.60311        1.22599       1.23948       1.1052        1.10778
+                             6             1.93248            2.19496    1.52408        1.6009         1.22594       1.23942       1.1052        1.10778
+                             8             1.9319             2.19368    1.52407        1.60088        1.22594       1.23942
+                             10            1.9319             2.19369    1.52407        1.60088
+                             12                               2.19369
+
+
+5. Numerical results and discussions                                                                  Table 2 and Figs. 2, 3 represent the collocation solutions of
+                                                                                                  Wt for various values of δ, η, α and β ∗ . Evidently, Wt = 1 as
+                                                                                                  δ → 0 for any given value of β ∗ . This is expected because,
+    The collocation solutions for the normalized drag force Wt ,                                  when the spacing parameter δ tends to zero it means that the
+given by (3.39)), exerted on a spherical particle translating per-                                particle is very far from the interface and is considered as if it
+pendicularly to the plane interface of a Brinkman medium are                                      is embedded in an unbounded fluid flow region. Physically when
+presented in Table 2 and Figs. 2–7 for various values of the slip                                 the permeability parameter of the porous medium α ≫ 1 (K ≪
+parameter √ at the surface of the particle, β ∗ = aβ/µ, √
+                                                        the viscosity                             1), the fluid flow through the porous medium obeys Darcy’s low
+ratio η = µ/µ̃, the permeability parameter α = a2 µ/(µ̃K ),                                       and in the limit as α → ∞, the porous medium becomes a
+the separation parameter δ = a/h and the non-dimensional stress                                   bulk of solid material, that the interface becomes a solid wall
+coefficient σ . Also, the collocation solutions of the normalized                                 and the condition of no penetration is satisfied at the wall z =
+torque Wr , given by (4.29), acted on a spherical particle rotating                               −h. For this case (α → ∞), as expected, Fig. 2 indicates that,
+about an axis perpendicular to the plane interface are presented                                  for the entire range of the slip parameter the normalized drag
+in Table 3 and Figs. 8–12 versus the same set of parameters as                                    force Wt is a monotonic increasing function of δ and will become
+stated above.                                                                                     infinite in the limit as δ → 1. Also, when the viscosity ratio η
+    In Tables 1(a) and 1(b), several collocation solutions of the                                 approaches zero, the bounding interface becomes again a solid
+normalized drag force Wt are presented for various values of the                                  wall. Therefore, Fig. 3 indicates that, the normalized drag force Wt
+separation values δ with permeability α = 1, 10. It indicates                                     has the same behavior for the cases α → ∞ and η → 0, Figs. 2,
+that, the accuracy and convergence behavior of the boundary-                                      3 also indicate that, for the range of δ and η, the normalized drag
+collocation and truncation technique depends mainly upon the                                      force Wt increases slowly with δ in the range of δ < 0.8, which
+separation parameter δ . The rate of convergence is rapid for small                               is expected because the particle will be far from the bounding
+values of δ (≤ 0.6) and deteriorates monotonically as the particle                                interface. Given a specified value of δ , the normalized drag force
+become near the contact with the interface. For the difficult                                     Wt increases as the permeability parameter α increases and the
+case of δ = 0.999, the number of collocation points N = 46                                        viscosity ratio η decreases. Fig. 4 shows the effect of the stress
+is sufficiently large to achieve this convergence. All the results                                jump coefficient σ on the normalized drag force. It indicates
+obtained under the collocation schemes converge satisfactorily to                                 that, as it should be, when the particle is far from the interface
+six significant figures. The accuracy of the truncation technique                                 (say δ < 0.8), the coefficient σ has no significant effect on Wt .
+can be improved to any degree by taking a sufficiently large value                                The significant effect of σ on Wt appears when the particle is
+of N. In principle, the truncation error vanishes as N → ∞.
+                                                                                             79
+M.S. Faltas, H.H. Sherief, A.A. Allam et al.                                                             European Journal of Mechanics / B Fluids 90 (2021) 73–88
+
+
+
+
+              Fig. 2. Normalized drag force Wt versus the separation parameter δ for σ = −0.3 and η = 0.2 with permeability α ranges from 0 to ∞.
+
+
+
+
+Fig. 3. Normalized drag force Wt versus the separation parameter δ for σ = −0.3, α = 10 and η = 0, 0.1, 0.2, 0.4 with slip parameter ranges from perfect slip to
+no-slip.
+
+
+very close to the bounding interface. It should be noted that, the                     As illustrated in Fig. 6, the normalized drag force in general
+value of σ = 0, corresponds to the case of the continuity of                       increases with the increase of the slip parameter β ∗ keeping the
+tangential stress at the interface. Fig. 5, shows the normalized                   other parameters unchanged. For any specified value of δ , the
+drag force Wt versus the permeability parameter for some values                    normalized drag force Wt increases as β ∗ increases. Physically the
+of the spacing parameter. The plots indicate that, for the values                  value β ∗ = 0 corresponds to a gas bubble with Wt minimum;
+of the permeability parameter in the range of α < 1, Wt has                        while as β ∗ → ∞, we have the case of no-slip surface with
+constant values for the entire range of the spacing parameter. This                Wt maximum. Fig. 7 shows the variation of the normalized drag
+is interpreted physically as follows: for small values of α < 1, the               force Wt versus the slip parameter β ∗ for different values of the
+fluid flow through the porous medium may be considered as near                     permeability parameter α . Clearly Wt is a monotonic increasing
+as a Stokes flow and the particle is moving in an unbounded one                    function of β ∗ for the entire range of the permeability parameter
+fluid phase.                                                                       α . Again, given a fixed value of β ∗ , the normalized drag force
+
+
+                                                                              80
+M.S. Faltas, H.H. Sherief, A.A. Allam et al.                                                               European Journal of Mechanics / B Fluids 90 (2021) 73–88
+
+                      Table 2
+                      Normalized drag in translational motion with σ = 0.1 and β = 5.
+                        η           α          Wt
+                                               δ = 0.2     δ = 0.4       δ = 0.6        δ = 0.8       δ = 0.9        δ = 0.99      δ = 0.999
+                                    0.001      1.240416    1.608081      2.227438       3.646163      6.052791       27.13117      111.9200
+                                    1          1.240417    1.608082      2.227442       3.646174      6.052828       27.13223      111.9416
+                                    10         1.240417    1.608083      2.227444       3.646185      6.052878       27.13587      112.0671
+                        0.001
+                                    100        1.240417    1.608083      2.227444       3.646187      6.052887       27.13778      112.1977
+                                    1000       1.240417    1.608083      2.227444       3.646187      6.052888       27.13787      112.2063
+                                    →∞         1.240417    1.608083      2.227444       3.646187      6.052888       27.13787      112.2064
+                                    0.001      1.131596    1.290499      1.473945       1.678100      1.785507       1.85450       1.8613
+                                    1          1.218049    1.484103      1.815332       2.236976      2.492324       2.67239       2.6909
+                                    10         1.238774    1.596395      2.173744       3.337909      4.699487       6.55118       6.8047
+                        0.5
+                                    100        1.240275    1.607168      2.223571       3.625131      5.946882       18.48605      24.9986
+                                    1000       1.240403    1.607995      2.22708        3.644311      6.044349       26.49354      89.0323
+                                    →∞         1.240417    1.608083      2.227444       3.646187      6.052888       27.13787      112.2064
+                                    0.001      1.020934    1.040778      1.057981       1.07167       1.077317       1.08073       1.0811
+                                    1          1.182736    1.329485      1.447664       1.543305      1.585394       1.61235       1.6151
+                                    10         1.235465    1.574184      2.081189       2.936344      3.6681         4.37683       4.4623
+                        0.9
+                                    100        1.239975    1.605252      2.215538       3.582691      5.748721       13.88043      16.5463
+                                    1000       1.240374    1.607808      2.226308       3.640353      6.026436       25.29998      66.814
+                                    →∞         1.240417    1.608083      2.227444       3.646187      6.052888       27.13787      112.2064
+
+
+
+
+           Fig. 4. Normalized drag force Wt versus the separation parameter δ for α = 10, η = 0.4, β ∗ = 2 with stress jump coefficient σ = −0.6, 0, 0.6.
+
+
+Wt increases as the permeability parameter increases keeping the                         Table 3 and Figs. 8–10 represent the collocation solutions of
+other parameter unchanged.                                                           Wr for various values of δ, η, α and β ∗ . As expected, the results
+   To compare our results with previous results in the literature,                   illustrate that the normalized torque exerted on the particle is a
+we consider the following two special cases: (i) Stokes clear fluid                  monotonic increasing function of the separation parameter δ . For
+case, α = 0 (K → ∞) and by letting η → 1. (ii) The case of                           any specified value of δ , the normalized torque increases as the
+solid bounding wall α → ∞. In the first case, the solid matrix of                    permeability α increases, viscosity ratio decreases and the slip
+the porous medium disappear, and the velocity and the stresses                       parameter increases keeping the other parameters unchanged.
+become continuous at the bounding surface. This means that the                       For the values of the spacing parameter δ < 0.2, that is when
+whole system reduces to the motion of a slip spherical particle                      the particle is far from the interface of the porous medium, as
+embedded in an infinite viscous fluid region of viscosity µ. There-                  expected, the permeability of the porous medium and the slip
+fore, our collocation scheme gives Wt → 1, where the other                           parameter has no significant effect on the normalized torque. For
+parameters are irrelevant. This result is in perfect agreement                       the values of δ < 0.4 that is when the particle is relatively far
+with the exact values available in the literature. In the second                     from the interface of the porous medium, the viscosity ratio is
+case, the system reduces to a slip spherical particle translates                     of negligible effect on the normalized torque. Obviously Wr = 1
+perpendicular to a bounding solid plane with no penetration and                      as δ → 0 (a rotating spherical in an unbounded fluid) for any
+no slip condition. A comparison between our collocation scheme                       specified values of α, η and β ∗ . Physically the two extreme values
+and exact solution shown in Table 4.
+
+                                                                                81
+M.S. Faltas, H.H. Sherief, A.A. Allam et al.                                                                European Journal of Mechanics / B Fluids 90 (2021) 73–88
+
+
+
+
+        Fig. 5. Normalized drag force Wt versus the permeability parameter α , for η = 0.4, σ = 0.3, β ∗ = 5 with spacing parameter δ = 0.99, 0.9, 0.8, 0.4.
+
+
+
+
+                           Fig. 6. Normalized drag force Wt versus δ , for η = 0.4, σ = 0.1, α = 20 with slip parameter ranges from 0 to ∞.
+
+
+of β ∗ = 0 and β ∗ → ∞ represent a gas bubble and a no-                               the permeability α . For any specified value of β ∗ , the normalized
+slip condition at the surface of the particle. The torque acted                       torque increases as the permeability parameter increases.
+on the particle has greater values for no-slip condition when it                          Also here, for the sake of comparison we consider the fol-
+is compared with the partial slip surface. That is because the                        lowing two special cases: (i) Stokes clear fluid case, α = 0 and
+fluid elements for the no-slip case are sticking around at the                        η = 1. With the same explanation as the case of translation, our
+surface of the spherical particle. Fig. 11 illustrates the plots of                   collocation scheme gives Wr → 1 where the other parameters are
+the normalized torque Wr versus the permeability parameter α .                        irrelevant. Again, this result is in perfect agreement with the exact
+It indicates that Wr is a monotonic increasing function of α . As                     values available in the literature, (ii) The case of a solid bounding
+expected, the spacing parameter δ has no significant on Wr for                        wall α → ∞. The system reduces to a slip spherical particle
+the values of α near the Stokes flow limit, α < 0.05. Fig. 12                         rotates an axis perpendicular to a bouncing solid plane with no
+shows the normalized torque versus the slip parameter. Again, Wr                      penetration and no slip condition. A comparison between our
+is a monotonic increasing function of β ∗ for the entire range of                     collocation scheme and solutions given in [58] shown in Table 4.
+
+                                                                                 82
+M.S. Faltas, H.H. Sherief, A.A. Allam et al.                                                               European Journal of Mechanics / B Fluids 90 (2021) 73–88
+
+
+
+
+           Fig. 7. Normalized drag force Wt versus slip parameter β ∗ , for η = 0.4, σ = −0.3, δ = 0.99 with permeability parameter α = 0.001, 10, 20, ∞.
+
+
+
+
+                     Fig. 8. Normalized torque Wr versus the separation parameter δ for different values of α with σ = 0.1, η = 0.4 and β ∗ = 2.
+
+
+Fig. 13 shows a comparison between the normalized drag force                          translation and rotation are small so that we neglect the deforma-
+and the normalized torque versus the permeability of the porous                       tion of the bounding interface. A semi-analytical method with the
+medium. The plots show that the effect of the porous bounding                         boundary collocation technique has been used to solve the Stokes
+interface is much smaller for rotation than for translation.                          and Brinkman equations for the fluid flow field. The results for the
+                                                                                      normalized drag force and the normalized torque exerted on the
+6. Conclusions                                                                        particle indicate that the solution procedure converges rapidly,
+                                                                                      and accurate solutions can be obtained for various values of the
+                                                                                      various parameters of the problems. The effect of the bounding
+   In this work the slow translational and rotational motions
+                                                                                      porous interface is strong when the particle is relatively close
+of a solid spherical particle embedded in a viscous fluid in the
+                                                                                      from interface. However, it has been found that the normal-
+presence of a flat interface bounding a porous medium modeled
+                                                                                      ized drag force/normalized torque increases monotonically with a
+by Brinkman equation are studied theoretically, where the fluid
+may slip at the particle surface. The capillarity numbers for the
+                                                                                 83
+M.S. Faltas, H.H. Sherief, A.A. Allam et al.                                                                   European Journal of Mechanics / B Fluids 90 (2021) 73–88
+
+
+
+
+                     Fig. 9. Normalized torque Wr versus the separation parameter δ for different values of η with σ = 0.1, α = 20 and β ∗ = 10.
+
+
+
+
+                    Fig. 10. Normalized torque Wr versus the separation parameter δ for different values of β ∗ with σ = 0.1, η = 0.4 and α = 20.
+
+
+decrease in the ratio of particle-to-interface distance. The normal-                  Appendix A
+ized drag force/normalized torque increases monotonically as the
+porous medium tends to the Darcy’s limit or when the viscosity
+                                                                                      A1n (r , θ) = −(n + 1)r −n−1 Gn+1 (ζ ) csc θ,
+                                                                                                                                                          ⎫
+ratio approaches zero.                                                                                                                                    ⎪
+                                                                                                                                                          ⎪
+                                                                                      B1n (r , θ) = −r 1−n ((n + 1)Gn+1 (ζ ) csc θ − 2Gn (ζ ) cot θ ) ,
+                                                                                                                                                          ⎪
+                                                                                                                                                          ⎬
+                                                                                                                                                                 (A.1)
+                                                                                      A2n (r , θ) = −r −n−1 Pn (ζ ) ,                                     ⎪
+                                                                                                                                                          ⎪
+                                                                                                                                                          ⎪
+                                                                                      B2n (r , θ) = −r 1−n (2Gn (ζ ) + Pn (ζ )) .
+                                                                                                                                                          ⎭
+Declaration of competing interest
+                                                                                      L1 (τ , z ) = −A1 (τ ) e−τ z + B1 (τ ) (1 − τ z ) e−τ z , ⎪
+                                                                                                                                              ⎫
+                                                                                                                                              ⎪
+                                                                                      M1 (τ , z ) = −A1 (τ ) e−τ z − B1 (τ ) τ ze−τ z ,
+                                                                                                                                              ⎪
+                                                                                                                                              ⎬
+    The authors declare that they have no known competing finan-                                                                                                 (A.2)
+cial interests or personal relationships that could have appeared                     L2 (τ , z ) = A2 (τ ) eτ z + B2 (τ ) ξ τ −1 eξ z ,      ⎪
+                                                                                                                                              ⎪
+                                                                                                                                              ⎪
+to influence the work reported in this paper.                                         M2 (τ , z ) = −A2 (τ ) eτ z − B2 (τ ) eξ z .
+                                                                                                                                              ⎭
+
+                                                                                 84
+M.S. Faltas, H.H. Sherief, A.A. Allam et al.                                                                  European Journal of Mechanics / B Fluids 90 (2021) 73–88
+
+
+
+
+           Fig. 11. Normalized torque Wr versus the permeability α , for different values of the separation parameter δ with σ = 0.3, η = 0.4 and β ∗ = 5.
+
+
+
+
+                      Fig. 12. Normalized torque Wr versus β ∗ , for different values of the permeability α with σ = −0.3, η = 0.4 and δ = 0.99.
+
+
+ A3n (r , θ) = r −n−2 (1 − n) nGn (ζ ) + (1 + 2n) ζ 2 − n Pn (ζ ) sec θ, ⎪                                      τ n−1 −hτ                               τ n−1 −hτ ⎪
+                        (                       (                 )   )     ⎫                                                                                       ⎫
+                                                                         ⎪              e1n (τ , −h) = (−1)n−1        e   ,     e2n (τ , −h) = (−1)n          e    ,⎪
+ B3n (r , θ) = n−1 r −n (3 − n) (n − 1)2 Gn (ζ )
+                                                                         ⎪
+                                                                                                                   n!                                     n!
+                        (                                                ⎪                                                                                          ⎪
+                                                                                                                                                                    ⎪
+                                                                         ⎪
+                                                                         ⎪                                                                                          ⎪
+                                                                                        e3n (τ , −h) = −τ e2n (τ , −h) ,           e4n (τ , −h) = τ e2n (τ , −h) , ⎪
+                                                                         ⎪                                                                                          ⎪
+                                                                                                                                                                    ⎪
+                                                                         ⎪
+                          + n 4 − n + (2n − 3) ζ − 3 Pn (ζ ) . sec θ, ⎬
+                            ( (                  2
+                                                   )   )       )         ⎪                                                                                          ⎪
+                                                                                                                                                                    ⎪
+                                                                                                                                                                    ⎪
+                                                                                                                 τ n −3                                             ⎬
+                                                                                                                                                     −hτ
+ A4n (r , θ) = r −2−n (n − 1) nGn (ζ ) − (1 + 2n) ζ 2 − 1 Pn (ζ ) csc θ, ⎪              f1n (τ , −h) = (−1)             ((2n − 3) hτ − n (n − 2)) e ,
+                      (                          (        )      )                                          n−3
+                                                                                                                   n!
+                                                                         ⎪
+                                                                         ⎪                                                                                          ⎪
+ B4n (r , θ) = r −n 3 − 3n + n2 Gn (ζ )
+                   ((             )                                      ⎪                                                                                          ⎪
+                                                                                                            nτ
+                                                                         ⎪                                                                                          ⎪
+                                                                         ⎪                                      n−3                                                 ⎪
+                                                                                                                                                          −hτ
+                                                                         ⎪
+                                                                                        f2n (τ , −h) = (−1)           ((2n − 3) hτ − (n − 1) (n − 3)) e ,
+                                                                         ⎪                                                                                          ⎪
+                                                                                                                                                                    ⎪
+                                                                         ⎪
+                          + (3 − 2n) ζ − 1 Pn (ζ ) csc θ .
+                                    ( 2      )     )                     ⎭                                                                                          ⎪
+                                                                                                                                                                    ⎪
+                                                                                                                n!                                                  ⎪
+                                                                                                                                                                    ⎪
+                                                                                                                                                                    ⎪
+                                                                                        f3n (τ , −h) = −τ f2n (τ , −h) ,          f4n (τ , −h) = −τ f1n (τ , −h) .
+                                                                                                                                                                    ⎭
+                                                                          (A.3)
+ L3 (τ , z ) = 2 L2 + α 2 τ −2 ez τ A2 (τ ) ,                                                                                                                     (A.5)
+                                                              }
+                                                                          (A.4)
+ M3 (τ , z ) = 2 ez τ A2 (τ ) + ξ 2 τ −2 + 1 ez ξ B2 (τ ) .
+                               (            )
+
+
+                                                                                          Note that the integrals in (A.5) are evaluated rigorously using
+                                                                                       tables of Fourier–Bessel transforms [59] and induction.
+                                                                                  85
+M.S. Faltas, H.H. Sherief, A.A. Allam et al.                                                                 European Journal of Mechanics / B Fluids 90 (2021) 73–88
+
+
+
+
+Fig. 13. A comparison between the normalized drag force and the normalized torque versus the permeability parameter α for different values of separation parameter
+δ with σ = 0.3, η = 0.4 and β ∗ = 5.
+
+
+
+                      Table 3
+                      Normalized torque Wr for different values of δ, α and η with σ = 0.1, β ∗ = 5.
+                        η             α         Wr
+                                                δ = 0.2       δ = 0.4       δ = 0.6      δ = 0.8        δ = 0.9       δ = 0.99        δ = 0.999
+                                      0.001     1.000114      1.000521      1.001232     1.002265       1.00296       1.003537        1.003604
+                                      1         1.000622      1.004968      1.016818     1.041374       1.062875      1.084598        1.087381
+                                      10        1.000625      1.005021      1.017093     1.042322       1.064606      1.087312        1.090237
+                        0.001
+                                      100       1.000625      1.005027      1.017121     1.04242        1.064785      1.087595        1.090534
+                                      1000      1.000625      1.005027      1.017123     1.042429       1.064803      1.087623        1.090564
+                                      →∞        1.000625      1.005027      1.017124     1.04243        1.064805      1.087626        1.090568
+                                      0.001     1             1.000001      1.000003     1.000005       1.000006      1.000008        1.000008
+                                      1         1.000398      1.002223      1.00559      1.010468       1.013698      1.016357        1.016663
+                                      10        1.000595      1.004555      1.014756     1.034551       1.05081       1.06631         1.068231
+                        0.5
+                                      100       1.000622      1.004977      1.016864     1.041531       1.063157      1.085034        1.087839
+                                      1000      1.000625      1.005022      1.017097     1.042339       1.064638      1.087361        1.090289
+                                      →∞        1.000625      1.005027      1.017124     1.04243        1.064805      1.087626        1.090568
+                                      0.001     1             1.000001      1.000002     1.000003       1.000004      1.000004        1.000004
+                                      1         1.000385      1.002095      1.005158     1.00948        1.012289      1.014575        1.014837
+                                      10        1.000593      1.004519      1.014586     1.03401        1.049881      1.064946        1.066808
+                        0.9
+                                      100       1.000622      1.004973      1.016843     1.04146        1.063028      1.084831        1.087627
+                                      1000      1.000625      1.005022      1.017095     1.042332       1.064624      1.08734         1.090267
+                                      →∞        1.000625      1.005027      1.017124     1.04243        1.064805      1.087626        1.090568
+
+
+
+
+                              Table 4
+                              Comparison of the Normalized drag Wt and torque Wr between the present work and previous work for different
+                              values of δ in case of a solid wall (α → ∞) and no-slip condition (β ∗ → ∞).
+                                δ         Translational normalized drag                                Rotational normalized torque
+                                          Present work       Sherief [27]      Chen & Keh [57]         Present work       Wan & Keh [58]
+                                0.2       1.2850             1.2850            1.2850                  1.00100            1.00100
+                                0.4       1.7563             1.7562            1.7562                  1.00807            1.00807
+                                0.6       2.6695             2.6695            2.6695                  1.02800            1.02800
+                                0.8       5.3051             5.3053            5.3050                  1.07186            1.07186
+                                0.9       10.4412            10.4405           10.4384                 1.11216            1.11221
+
+
+
+
+                                                                                  86
+M.S. Faltas, H.H. Sherief, A.A. Allam et al.                                                                                       European Journal of Mechanics / B Fluids 90 (2021) 73–88
+
+
+                                                                                                                 nrmicro821.
+                                                                        ) ) ⎫                                [2] I. Chang, E.S. Gilbert, N. Eliashberg, J.D. Keasling, A three-dimensional,
+ δ1 (r , θ) = α 2 ξ (αησ + ξ ) − z̃ ξ (αησ + ξ ) τ + τ 2 + z̃ 2η2 − 1 τ 3
+                 (                                              (
+                                                                               ⎪
+                                                                               ⎪
+                                                                               ⎪                                 stochastic simulation of biofilm growth and transport-related factors
+               −2 (ξ − τ ) τ η ασ τ z̃ − 1 + (ξ − τ ) τ z̃ − 1
+                            2
+                               ( 3 (          )             (      )           ⎪
+                                                                                                                 that affect structure, Microbiology 149 (10) (2003) 2859–2871, http://
+                                                                               ⎪
+                                                                               ⎪
+                                                                               ⎪
+                                                                               ⎪
+                                                                               ⎪                                 dx.doi.org/10.1099/mic.0.26211-0, https://www.microbiologyresearch.org/
+               +η ξ τ z̃ − 1 + τ 3z̃ τ − 1 ,
+                   2
+                     (   (      )     (         )))                            ⎪
+                                                                               ⎪
+                                                                                                                 content/journal/micro/10.1099/mic.0.26211-0.
+                                                                               ⎪
+                                                                               ⎪
+                                                                               ⎬
+ δ2 (r , θ) = τ 2η (ξ − τ ) τ + z̃ 2 1 − η2 (ξ − τ ) τ 2
+                             2                            2
+                ( 2                 ( (         )
+                                                                                                             [3] J.U. Kreft, C. Picioreanu, J.W. Wimpenny, M.C. van Loosdrecht, Individual-
+                                                                                                                 based modelling of biofilms., Microbiology (Reading, England) 147 (Pt 11)
+                                                                               ⎪
+                +α 2 ξ 2 + τ 2 + ηξ (ασ + 2ητ ) ,
+                      (                           )))                          ⎪
+                                                                               ⎪
+                                                                               ⎪
+                                                                               ⎪
+                                                                               ⎪
+                                                                               ⎪                                 (2001) 2897–2912, http://dx.doi.org/10.1099/00221287-147-11-2897.
+ δ3 (r , θ) = 2η τ (ξ − τ ) ξ 2τ z̃ − 1 + τ 1 + ηz̃ (ασ + 2ητ ) ,
+                 2
+                            (   (          )    (                    ))        ⎪
+                                                                               ⎪
+                                                                               ⎪
+                                                                               ⎪                             [4] J. Happel, H. Brenner, Low Reynolds Number Hydrodynamics., Nijhoff,
+                                                                                                                 Dordrecht, 1973, http://dx.doi.org/10.1016/0009-2509(66)85045-5.
+                                                                               ⎪
+ δ4 (r , θ) = 2η2 α 2 ξ − τ z̃ ξ − τ 2 z̃ − 2τ 2 (ξ − τ ) η2 τ z̃ − 1 − τ z̃ .
+                   (    (                )               (    (      )      )) ⎪
+                                                                               ⎭
+                                                                                                             [5] S. Kim, S.J. Karrila, Microhydrodynamics: Principles and Selected Appli-
+                                                                                               (A.6)             cations, Butterworth - Heinemann series in chemical engineering, Dover
+                                                                                 ⎫                               Publications, 1991, https://books.google.com.eg/books?id={_}8llnUUGo0wC.
+ δ5 (r , θ) = τ −α 2 z̃ ξ (ηασ + ξ ) + 2α 2 η2 τ + τ 2 z̃ α 2 2η2 − 1
+                (                                            (         )
+                                                                                                             [6] E. Bart, The slow unsteady settling of a fluid sphere toward a flat fluid
+                                                                                 ⎪
+                                                                                 ⎪
+                                                                                 ⎪
+               −2τ 2 η2 2 + z̃ ηασ ξ − 2τ 2 z̃ 1 + η2 ξ 2
+                         (          )           (          )                     ⎪
+                                                                                                                 interface, Chem. Eng. Sci. 23 (3) (1968) 193–210, http://dx.doi.org/10.1016/
+                                                                                 ⎪
+                                                                                 ⎪
+                                                                                 ⎪
+                                                                                 ⎪
+                                                                                 ⎪                               0009-2509(86)85144-2.
+               +2 2η + z̃ η ασ − 2z̃ η − 1 ξ τ + 2z̃ 3η − 1 τ , ⎪
+                    ( 2        3
+                                        (  2
+                                                   ) )    3
+                                                                   ( 2
+                                                                          ) 4
+                                                                              )  ⎪
+                                                                                 ⎪
+                                                                                 ⎪
+                                                                                 ⎬                           [7] S.H. Lee, R.S. Chadwick, L.G. Leal, Motion of a sphere in the presence
+ δ6 (r , θ) = −2τ 2 (ξ − τ )2 τ z̃ η2 − 1 − 1
+                               (  (       )      )
+                                                                                                                 of a plane interface. Part 1. An approximate solution by generalization
+                                                                                 ⎪                               of the method of Lorentz, J. Fluid Mech. 93 (04) (1979) 705, http://dx.
+               +α 2 τ z̃ + 1 ξ 2 + τ 2 + ηξ (ασ + 2ητ ) ,
+                     (       )(                               )                  ⎪
+                                                                                 ⎪
+                                                                                                                 doi.org/10.1017/S0022112079001981, http://www.journals.cambridge.org/
+                                                                                 ⎪
+                                                                                 ⎪
+                                                                                 ⎪
+                                                                                 ⎪
+ δ7 (r , θ) = 2τ η (ξ − τ ) ξ + τ + 2τ z̃ ξ + η (ασ + 2ητ ) τ z̃ + 1 ,
+                             (                                     (     ))
+                   2                                                                                             abstract{_}S0022112079001981.
+                                                                                 ⎪
+                                                                                 ⎪
+                                                                                 ⎪
+                                                                                 ⎪
+                                                                              )) ⎪                           [8] S.H. Lee, L.G. Leal, Motion of a sphere in the presence of a plane
+ δ8 (r , θ) = 2η τ −2τ (ξ − τ ) z̃ η − 1 τ − 1 − α 1 + z̃ (ξ + τ ) .
+                 2
+                     (             ( ( 2      )        )       2
+                                                                 (               ⎪
+                                                                                 ⎭
+                                                                                                                 interface. Part 2. An exact solution in bipolar co-ordinates, J. Fluid Mech.
+                                                                                               (A.7)             98 (1) (1980) 193–224, http://dx.doi.org/10.1017/S0022112080000109,
+                                                                                                                 https://www.cambridge.org/core/product/identifier/S0022112080000109/
+∆ = 2τ (ξ − τ ) ξ − τ + η (ξ + τ ) + η (λ + 2τ )
+        2                              2              4
+                     (                                             )
+                                                                                  (A.8)                          type/journal{_}article.
+                 + α ξ + τ + ηξ (ασ + 2ητ ) .
+                    2
+                      ( 2     2
+                                                      )                                                      [9] A. Sellier, L. Pasol, Migration of a solid particle in the vicinity of a
+                                                                                                                 plane fluid-fluid interface, Eur. J. Mech. B Fluids 30 (1) (2011) 76–88,
+A5n (r , θ) = n2 − 1 r −n−1 Gn (ζ ) csc θ, B5n (r , θ) = n (n − 2) Gn (ζ ) csc θ.
+             (      )
+                                                                                                                 http://dx.doi.org/10.1016/j.euromechflu.2010.09.006.
+                                                                                               (A.9)        [10] C. Pozrikidis, Particle motion near and inside an interface, J. Fluid Mech.
+                                                                                                                 575 (2007) 333–357, http://dx.doi.org/10.1017/S0022112006004046,
+                         e−z̃ τ
+                 ∫ ∞                                                                 ⎫
+                                                                                                                 https://www.cambridge.org/core/product/identifier/S0022112006004046/
+ a1n (r , θ) =                    (δ1 e1n + δ2 e2n + δ3 e3n + δ4 e4n ) τ J1 (ρτ )dτ ,⎪
+                          ∆
+                                                                                     ⎪
+                 0
+                                                                                     ⎬                           type/journal{_}article.
+                                                                                              (A.10)        [11] S.S. Ozarkar, A.S. Sangani, A method for determining Stokes flow around
+                         e−z̃ τ
+                 ∫ ∞
+ b2n (r , θ) =                    (δ1 f1n + δ2 f2n + δ3 f3n + δ4 f4n ) τ J0 (ρτ )dτ . ⎭
+                                                                                      ⎪
+                                                                                                                 particles near a wall or in a thin film bounded by a wall and a gas-liquid
+                                                                                      ⎪
+                 0        ∆                                                                                      interface, Phys. Fluids 20 (6) (2008) 063301, http://dx.doi.org/10.1063/1.
+                         e−z̃ τ
+                 ∫ ∞                                                                 ⎫
+                                                                                                                 2930667, http://aip.scitation.org/doi/10.1063/1.2930667.
+ a2n (r , θ) =                    (δ5 e1n + δ6 e2n + δ7 e3n + δ8 e4n ) τ J0 (ρτ )dτ ,⎪
+                          ∆
+                                                                                     ⎪
+                 0
+                                                                                     ⎬                      [12] J. Bławzdziewicz, M.L. Ekiel-Jeżewska, E. Wajnryb, Motion of a spherical
+                                                                                              (A.11)             particle near a planar fluid-fluid interface: The effect of surface incom-
+                         e−z̃ τ
+                 ∫ ∞
+ b2n (r , θ) =                    (δ5 f1n + δ6 f2n + δ7 f3n + δ8 f4n ) τ J0 (ρτ )dτ . ⎭
+                                                                                      ⎪
+                                                                                      ⎪                          pressibility, J. Chem. Phys. 133 (11) (2010) 114702, http://dx.doi.org/10.
+                 0        ∆                                                                                      1063/1.3475197, http://aip.scitation.org/doi/10.1063/1.3475197.
+                                  e−z̃ τ (( 2
+                         ∫ ∞                                                              ⎫
+                                                                                                            [13] C. Berdan, L.G. Leal, Motion of a sphere in the presence of a deformable
+ a3n (r , θ) = 2r −2                       z ρ − τ z 2 − z J1 (ρτ ) + 2z ρτ J0 (ρτ ) ⎪
+                                                          )                         )⎪
+                             ∆
+                                                                                     ⎪
+                                                                                     ⎪                           interface. i. perturbation of the interface from flat: the effects on drag and
+                       0                                                     ⎪
+                                                                                                                 torque, J. Colloid Interface Sci. 87 (1) (1982) 62–80, http://dx.doi.org/10.
+                                                                             ⎪
+                                                                             ⎪
+               (δ5 e1n + δ6 e2n + δ7 e3n + δ8 e4n ) τ dτ ,
+                                                                             ⎪
+                                                                             ⎬
+                                                                                                                 1016/0021-9797(82)90372-1.
+                      ∫ ∞ −z̃ τ                                                (A.12)
+                           e                                                                                [14] S.H. Lee, L.G. Leal, The motion of a sphere in the presence of a deformable
+ b3n (r , θ) = 2r −2               z ρ − τ z 2 − z J1 (ρτ ) + 2z ρτ J0 (ρτ ) ⎪
+                                 (( 2                  )                    )⎪
+                                                                             ⎪
+                                                                                                                 interface. II. a numerical study of the translation of a sphere normal to an
+                              ∆
+                                                                             ⎪
+                                                                             ⎪
+                       0                                                     ⎪
+                                                                             ⎪
+                                                                             ⎪                                   interface, J. Colloid Interface Sci. 87 (1) (1982) 81–106, http://dx.doi.org/
+               (δ5 f1n + δ6 f2n + δ7 f3n + δ8 f4n ) τ dτ .
+                                                                             ⎭
+                                                                                                                 10.1016/0021-9797(82)90373-3.
+                                                                                                            [15] A.P. Berke, L. Turner, H.C. Berg, E. Lauga, Hydrodynamic attraction of
+Appendix B                                                                                                       swimming microorganisms by surfaces., Phys. Rev. Lett. 101 (3) (2008)
+                                                                                                                 38102, http://dx.doi.org/10.1103/PhysRevLett.101.038102.
+                                                                                                            [16] V.A. Shaik, A.M. Ardekani, Motion of a model swimmer near a weakly
+                                                                                                                 deforming interface, J. Fluid Mech. 824 (2017) 42–73, http://dx.doi.org/
+ C1n (r , θ) = r −n−1 Pn1 (ζ ) ,
+                                                      ⎫
+                                                      ⎪
+                                                      ⎬                                                          10.1017/jfm.2017.285, https://www.cambridge.org/core/product/identifier/
+ C2n (r , θ) = nr −n−2 Pn1+1 (ζ ) ,                                                            (B.1)             S0022112017002853/type/journal{_}article.
+                                                                                                            [17] H.C. Brinkman, A calculation of the viscous force exerted by a flowing
+ C3n (r , θ) = (n + 2) r −n−2 Pn1 (ζ ) .
+                                                      ⎪
+                                                      ⎭
+                                                                                                                 fluid on a dense swarm of particles, Flow Turbul. Combust. 1 (1) (1949)
+                                                                                                                 27, https://doi.org/10.1007/BF02120313.
+                                     τ n−1 −hτ
+h1n (τ , −h) = (−1)n                        e  .                                               (B.2)        [18] S. Kim, W.B. Russel, The hydrodynamic interactions between two spheres
+                                   (n − 1)!                                                                      in a brinkman medium, J. Fluid Mech. 154 (1985) 253–268, http://
+                                                                                                                 dx.doi.org/10.1017/S0022112085001513, https://www.cambridge.org/core/
+                     δ
+                     ∫ ∞                                               ⎫
+ c1n (r , θ) =          h 1n (τ , − h) e −τ z̃
+                                               τ J 1 (ρτ ) d τ ,       ⎪                                         product/identifier/S0022112085001513/type/journal{_}article.
+                    ∆′
+                                                                       ⎪
+                                                                       ⎪
+                0
+                                                                       ⎪
+                                                                       ⎬                                    [19] M.E. O’Neill, B.S. Bhatt, Slow motion of a solid sphere in the presence
+                              δ
+                     ∫ ∞                                                                                         of a naturally permeable surface, Quart. J. Mech. Appl. Math. 44 (1)
+ c2n (r , θ) = −r −1
+                                h1n (τ ρ J0 (ρτ ) − (τ z + 2) J1 (ρτ ))⎪                                         (1991) 91–104, http://dx.doi.org/10.1093/qjmam/44.1.91, https://academic.
+                       0     ∆′                                        ⎪
+                                                                       ⎪
+                                                                       ⎪                                         oup.com/qjmam/article-lookup/doi/10.1093/qjmam/44.1.91.
+                  × τ e e dτ .
+                         −τ h −τ z
+                                                                       ⎭
+                                                                                                            [20] R.H. Davis, H.A. Stone, Flow through beds of porous particles, Chem. Eng.
+                                                                                                                 Sci. 48 (23) (1993) 3993–4005, http://dx.doi.org/10.1016/0009-2509(93)
+                                                                                               (B.3)             80378-4.
+                                                                                                            [21] Y.E. Solomentsev, J.L. Anderson, Rotation of a sphere in Brinkman fluids,
+                                                                                                                 Phys. Fluids 8 (4) (1996) 1119–1121, http://dx.doi.org/10.1063/1.868890,
+References                                                                                                       http://aip.scitation.org/doi/10.1063/1.868890.
+                                                                                                            [22] J. Feng, P. Ganatos, S. Weinbaum, Motion of a sphere near planar confining
+ [1] L. Hall-Stoodley, J.W. Costerton, P. Stoodley, Bacterial biofilms: From the                                 boundaries in a Brinkman medium, J. Fluid Mech. 375 (1998) 265–296,
+     natural environment to infectious diseases, in: Nature Reviews Microbi-                                     http://dx.doi.org/10.1017/S002211209800278X,          https://www.cambridge.
+     ology, Nat. Rev. Microbiol. 2 (2) (2004) 95–108, http://dx.doi.org/10.1038/                                 org/core/product/identifier/S002211209800278X/type/journal{_}article.
+
+                                                                                                       87
+M.S. Faltas, H.H. Sherief, A.A. Allam et al.                                                                       European Journal of Mechanics / B Fluids 90 (2021) 73–88
+
+
+[23] D.M. Broday, Motion of nanobeads proximate to plasma membranes                         [41] F.J. Valdés-Parada, J. Alvarez-Ramírez, B. Goyeau, J.A. Ochoa-Tapia, Com-
+     during single particle tracking, Bull. Math. Biol. 64 (3) (2002) 531–                       putation of jump coefficients for momentum transfer between a porous
+     563, http://dx.doi.org/10.1006/bulm.2002.0289, http://www.sciencedirect.                    medium and a fluid using a closed generalized transfer equation, Transp.
+     com/science/article/pii/S0092824002902892.                                                  Porous Media 78 (3) (2009) 439–457, https://doi.org/10.1007/s11242-009-
+[24] E.R. Damiano, D.S. Long, F.H. El-Khatib, T.M. Stace, On the motion of                       9370-9.
+     a sphere in a Stokes flow parallel to a brinkman half-space, J. Fluid                  [42] G.P. Raja Sekhar, O. Sano, Two-dimensional viscous flow in a granular
+     Mech. 500 (2004) 75–101, http://dx.doi.org/10.1017/S0022112003006566,                       material with a void of arbitrary shape, Phys. Fluids 15 (2) (2003) 554–567,
+     http://www.journals.cambridge.org/abstract{_}S0022112003006566.                             http://dx.doi.org/10.1063/1.1536165, http://aip.scitation.org/doi/10.1063/1.
+[25] S. El-Sapa, E.I. Saad, M.S. Faltas, Axisymmetric motion of two spherical                    1536165.
+     particles in a brinkman medium with slip surfaces, Eur. J. Mech. B/Fluids              [43] J. Prakash, G.P. Raja Sekhar, M. Kohr, Stokes flow of an assemblage of
+     67 (2018) 306–313, http://dx.doi.org/10.1016/j.euromechflu.2017.10.003,                     porous particles: stress jump condition, Z. Angew. Math. Phys. 62 (6)
+     http://www.sciencedirect.com/science/article/pii/S0997754615303745.                         (2011) 1027–1046, https://doi.org/10.1007/s00033-011-0123-6.
+[26] H.H. Sherief, M.S. Faltas, K.E. Ragab, Motion of a slip spherical par-                 [44] J. Happel, H. Brenner, Low Reynolds Number Hydrodynamics-with Special
+     ticle near a planar micropolar-viscous interface, Eur. J. Mech. B/Fluids                    Applications To Particulate Media, third ed., Springer Netherlands, 1983,
+     89 (2021) 274–288, http://dx.doi.org/10.1016/j.euromechflu.2021.06.004,                     p. 553, http://dx.doi.org/10.1007/978-94-009-8352-6.
+     https://www.sciencedirect.com/science/article/pii/S0997754621000893.                   [45] M.H. Davis, Collisions of small cloud droplets: Gas kinetic effects, J. Atmos.
+[27] H.H. Sherief, M.S. Faltas, K.E. Ragab, Exact solution for the slow motion of                Sci. 29 (5) (1972) 911–915, http://dx.doi.org/10.1175/1520-0469(1972)
+     a spherical particle in the presence of an interface with slip regime, Eur.                 029<0911:COSCDG>2.0.CO;2.
+     Phys. J. Plus 136 (4) (2021) 466, https://doi.org/10.1140/epjp/s13360-021-             [46] L. Talbot, R.K. Cheng, R.W. Schefer, D.R. Willis, Thermophoresis of particles
+     01428-6.                                                                                    in a heated boundary layer, J. Fluid Mech. 101 (4) (1980) 737–758, http://
+[28] M.S. Faltas, H.H. Sherief, A.A. Allam, B.A. Ahmed, Mobilities of a spherical                dx.doi.org/10.1017/S0022112080001905, https://www.cambridge.org/core/
+     particle straddling the interface of a semi-infinite brinkman flow, J.                      product/identifier/S0022112080001905/type/journal{_}article.
+     Fluids Eng., Trans. ASME 143 (7) (2021) 1–17, http://dx.doi.org/10.1115/               [47] D.C. Tretheway, C.D. Meinhart, Apparent fluid slip at hydrophobic mi-
+     1.4049931.                                                                                  crochannel walls, Phys. Fluids 14 (3) (2002) L9–L12, http://dx.doi.org/10.
+[29] W.-P. Breugem, The effective viscosity of a channel-type porous medium,                     1063/1.1432696, http://aip.scitation.org/doi/10.1063/1.1432696.
+     Phys. Fluids 19 (10) (2007) 103104, http://dx.doi.org/10.1063/1.2792323,               [48] C.-H. Choi, U. Ulmanella, J. Kim, C.-M. Ho, C.-J. Kim, Effective slip and
+     http://aip.scitation.org/doi/10.1063/1.2792323.                                             friction reduction in nanograted superhydrophobic microchannels, Phys.
+[30] P. Ganatos, S. Weinbaum, R. Pfeffer, A strong interaction theory for the                    Fluids 18 (8) (2006) 087105, http://dx.doi.org/10.1063/1.2337669, http:
+     creeping motion of a sphere between plane parallel boundaries. Part                         //aip.scitation.org/doi/10.1063/1.2337669.
+     1. Perpendicular motion, J. Fluid Mech. 99 (4) (1980) 739–753, http://                 [49] G. Willmott, Dynamics of a sphere with inhomogeneous slip boundary
+     dx.doi.org/10.1017/S0022112080000870, https://www.cambridge.org/core/                       conditions in Stokes flow, Phys. Rev. E 77 (2008) 55302, http://dx.doi.org/
+     product/identifier/S0022112080000870/type/journal{_}article.                                10.1103/PhysRevE.77.055302.
+[31] J.S. Hou, M.H. Holmes, W.M. Lai, V.C. Mow, Boundary conditions at                      [50] H.J. Keh, T.C. Lee, Axisymmetric creeping motion of a slip spherical particle
+     the cartilage-synovial fluid interface for joint lubrication and theoretical                in a nonconcentric spherical cavity, Theor. Comput. Fluid Dyn. 24 (5)
+     verifications., J. Biomech. Eng. 111 (1) (1989) 78–87, http://dx.doi.org/10.                (2010) 497–510, https://doi.org/10.1007/s00162-010-0181-y.
+     1115/1.3168343.                                                                        [51] C.Y. Li, H.J. Keh, Axisymmetric thermophoresis of an aerosol particle in
+[32] M.S. Faltas, E.I. Saad, Slow motion of a porous eccentric spherical particle-               a spherical cavity, J. Aerosol Sci. 135 (2019) 33–45, http://dx.doi.org/10.
+     in-cell models, Transp. Porous Media 95 (1) (2012) 133–150, https://doi.                    1016/j.jaerosci.2019.05.002, http://www.sciencedirect.com/science/article/
+     org/10.1007/s11242-012-0036-7.                                                              pii/S0021850218304300.
+[33] E.I. Saad, Stokes flow past an assemblage of axisymmetric porous spherical             [52] E.I. Saad, M.S. Faltas, Theory of thermophoresis of a spherical par-
+     shell-in-cell models: effect of stress jump condition, Meccanica 48 (7)                     ticle embedded in a micropolar fluid, J. Molecular Liquids 282
+     (2013) 1747–1759, https://doi.org/10.1007/s11012-013-9706-y.                                (2019) 527–544, http://dx.doi.org/10.1016/j.molliq.2019.02.118, http://
+[34] E.I. Saad, M.S. Faltas, Slow motion of a porous sphere translating along the                www.sciencedirect.com/science/article/pii/S0167732218367679.
+     axis of a circular cylindrical pore subject to a stress jump condition, Transp.        [53] E.I. Saad, M.S. Faltas, Thermophoresis of a spherical particle straddling
+     Porous Media 102 (1) (2014) 91–109, https://doi.org/10.1007/s11242-013-                     the interface of a semi-infinite micropolar fluid, J. Molecular Liquids
+     0263-6.                                                                                     312 (2020) 113289, http://dx.doi.org/10.1016/j.molliq.2020.113289, http:
+[35] H.C. Liu, H.J. Keh, Electrophoresis and electric conduction in a suspension                 //www.sciencedirect.com/science/article/pii/S0167732220302853.
+     of charged soft particles, Colloid Polym. Sci. 294 (7) (2016) 1129–1141,               [54] M.J. Gluckman, R. Pfeffer, S. Weinbaum, A new technique for treating
+     https://doi.org/10.1007/s00396-016-3863-1.                                                  multiparticle slow viscous flow: Axisymmetric flow past spheres and
+[36] H.H. Sherief, M.S. Faltas, E.I. Saad, Stokes resistance of a porous spherical               spheroids, J. Fluid Mech. 50 (4) (1971) 705–740, http://dx.doi.org/10.1017/
+     particle in a spherical cavity, Acta Mech. 227 (4) (2016) 1075–1093,                        S0022112071002854, https://www.cambridge.org/core/product/identifier/
+     https://doi.org/10.1007/s00707-015-1506-0.                                                  S0022112071002854/type/journal{_}article.
+[37] S.K. Maurya, P.P. Gopmandal, H. Ohshima, Electrophoresis of concentrated               [55] S. Leichtberg, R. Pfeffer, S. Weinbaum, Stokes flow past finite coaxial
+     suspension of soft particles with volumetrically charged inner core, Colloid                clusters of spheres in a circular cylinder, Int. J. Multiph. Flow. 3 (2)
+     Polym. Sci. 296 (4) (2018) 721–732, https://doi.org/10.1007/s00396-018-                     (1976) 147–169, http://dx.doi.org/10.1016/0301-9322(76)90005-7, http://
+     4292-0.                                                                                     www.sciencedirect.com/science/article/pii/0301932276900057.
+[38] Y.C. Lai, H.J. Keh, Transient electrophoresis of a charged porous particle,            [56] A.B. Basset., A Treatise on Hydrodynamics with Numerous Examples,
+     ELECTROPHORESIS 41 (3–4) (2020) 259–265, http://dx.doi.org/10.1002/                         second ed., Dover Publications, New York, 1961.
+     elps.201900413, arXiv:https://analyticalsciencejournals.onlinelibrary.wiley.           [57] S.H. Chen, H.J. Keh, Axisymmetric motion of two spherical particles with
+     com/doi/pdf/10.1002/elps.201900413.                                                         slip surfaces, J. Colloid Interface Sci. 171 (1) (1995) 63–72, http://dx.doi.
+[39] J.A. Ochoa-Tapia, S. Whitaker, Momentum transfer at the boundary                            org/10.1006/jcis.1995.1151, https://www.sciencedirect.com/science/article/
+     between a porous medium and a homogeneous fluid-I. Theoretical de-                          pii/S0021979785711514.
+     velopment, Int. J. Heat Mass Transfer 38 (14) (1995) 2635–2646, http:                  [58] Y.W. Wan, H.J. Keh, Slow rotation of an axially symmetric particle about its
+     //dx.doi.org/10.1016/0017-9310(94)00346-W.                                                  axis of revolution normal to one or two plane walls, CMES Comput. Model.
+[40] G.S. Beavers, D.D. Joseph, Boundary conditions at a naturally permeable                     Eng. Sci. 74 (2) (2011) 109–138, http://dx.doi.org/10.3970/cmes.2011.074.
+     wall, J. Fluid Mech. 30 (1) (1967) 197–207, http://dx.doi.org/10.1017/                      109, http://www.techscience.com/CMES/v74n2/25678.
+     S0022112067001375, https://www.cambridge.org/core/product/identifier/                  [59] F.G. Erdelyi, A., Magnus, W., Oberhettinger, F. and Trcomi, Tables of
+     S0022112067001375/type/journal{_}article.                                                   Integral Transforms, volume 2, McGraw-Hill, New York, 1954, p. 468,
+                                                                                                 https://resolver.caltech.edu/CaltechAUTHORS:20140123-101456353.
+
+
+
+
+                                                                                       88
+

@@ -1,0 +1,1278 @@
+ Thermophoresis of an Aerosol Sphere Parallel to
+           One or Two Plane Walls
+                                                              Huan J. Keh and Po Y. Chen
+                        Dept. of Chemical Engineering, National Taiwan University, Taipei 106-17, Taiwan, ROC
+
+
+                          The steady thermophoretic motion of a spherical particle in a gaseous medium lo-
+                       cated in an arbitrary position between two infinite parallel-plane walls is studied theoret-
+                       ically in the absence of fluid inertia and thermal con®ection. The Knudsen number is
+                       assumed small to describe the fluid flow by a continuum model with a temperature
+                       jump, thermal slip, and frictional slip at the particle surface. The imposed temperature
+                       gradient is constant and parallel to the two plane walls, which may be insulated or
+                       prescribed with the far-field temperature distribution. The presence of neighboring walls
+                       causes two basic effects on the particle ®elocity: the local temperature gradient on the
+                       particle surface is enhanced or reduced by the walls, to speed up or slow down the
+                       particle; the walls increase ®iscous retardation of the mo®ing particle. A boundary
+                       collocation method is used to sol®e the thermal and hydrodynamic go®erning equations
+                       of the system. Numerical results for the thermophoretic ®elocity of the particle relati®e
+                       to that under identical conditions in an unbounded gaseous medium are presented for
+                       ®arious relati®e thermal conducti®ity and surface properties of the particle, as well as
+                       relati®e separation distances between the particle and two plates. For thermophoretic
+                       motions of a spherical particle parallel to a single plate and on the central plane of a
+                       slit, the collocation results agree well with the approximate analytical solutions obtained
+                       by a method of reflections. The presence of lateral walls can reduce or enhance the
+                       particle ®elocity, depending on the relati®e thermal conducti®ity and surface properties of
+                       the particle, the relati®e particle-wall separation distances, and the thermal boundary
+                       condition at the walls. In general, the boundary effect on thermophoresis is compli-
+                       cated and weaker than that on sedimentation.
+
+Introduction
+   Thermophoresis refers to the motion of aerosol particles                    attendant reduction of the heat-transfer coefficient ŽFried-
+in response to a temperature gradient. This phenomenon                         lander, 1977; Montassier et al., 1991.. Convincing evidence
+was first described in 1870 by Tyndall, who observed a dust-                   has been provided that, in the modified chemical-vapor de-
+free zone in a dusty gas around a hot body ŽWaldmann and                       position process for the manufacture of high-quality optical
+Schmitt, 1966; Bakanov, 1991.. Being a mechanism for the                       fibers, thermophoresis is the primary mechanism responsible
+capture of aerosol particles on cold surfaces, thermophoresis                  for the deposition of aerosol particles Žsoot. onto the inner
+is of considerable importance in many practical applications.                  walls of the containing tube ŽSimpkins et al., 1979; Weinberg,
+For example, thermophoresis can be effective in removing or                    1982; Morse et al., 1985.. On the other hand, deposition of
+collecting small particles from laminar gas streams in air-                    contaminant particles by thermophoresis on wafers in clean
+cleaning and aerosol-sampling devices ŽBatchelor and Shen,                     rooms during manufacturing steps can be a major cause of
+1985; Sasse et al., 1994.. The phenomenon has also been                        loss of product yields in the microelectronics industry ŽYe et
+cited as an origin for the deposition of particulate matter on                 al., 1991.. In the area of nuclear safety, knowledge of ther-
+surfaces of heat exchangers, causing scale formation with the                  mophoresis is required to calculate the deposition rates of
+                                                                               radioactive aerosol particles released in reactor accident situ-
+                                                                               ations where large temperature gradients exist ŽWilliams,
+ Correspondence concerning this article should be addressed to H. J. Keh.      1986; Williams and Loyalka, 1991..
+
+AIChE Journal                                                  September 2003 Vol. 49, No. 9                                              2283
+  The thermophoretic effect can be explained in part by ap-        appear to be C s s1.17, Ct s 2.18, and Cm s1.14 ŽTalbot et
+pealing to the kinetic theory of gases ŽKennard, 1938.. The        al., 1980.. It has been shown that Eqs. 1 and 3 with no parti-
+higher energy molecules in the hot region of the gas impinge       cle rotation holds even if ⵜT⬁ varies appreciably over length
+on the particles with greater momenta than molecules com-          scales comparable to the particle radius, with ⵜT⬁ evaluated
+ing from the cold region, thus leading to the migration of the     at the position of the particle center ŽKeh and Chen, 1995..
+particles in the direction opposite to the temperature gradi-         Recently, the thermophoretic force on single aerosol
+ent. It is convenient to express the thermophoretic velocity       spheres was measured over a wide range of Knudsen num-
+of an isolated particle in a constant-temperature gradient,        bers and particle thermal conductivities ŽLi and Davis, 1995..
+ⵜT⬁, as                                                            It was found that the data in the transition regime w lras O Ž1.x
+                                                                   overlap Loyalka’s Ž1992. solution of the linearized Boltzmann
+                         U0 sy AⵜT⬁                         Ž1.    equation for hard-sphere molecules, and the data in the slip
+                                                                   regime agree with Brock’s results of Eq. 3.
+where the negative sign indicates that the motion is in the           In practical applications of thermophoresis, aerosol parti-
+direction of decreasing temperature. The thermophoretic            cles usually are not isolated and will move in the presence of
+mobility, A, depends on the magnitude of the Knudsen num-          neighboring particles andror boundaries. Through the use of
+ber, lra, where l is the mean free path of the gas molecules       a boundary collocation technique, the quasi-steady ther-
+and a is the radius of the particle.                               mophoretic motion of an aerosol sphere in the direction per-
+   In the free molecule regime Ž lra41., the velocity distribu-    pendicular to a plane wall was semianalytically examined
+tion of the incoming gas molecules may be taken to be unin-        ŽChen and Keh, 1995.. Numerical results of correction to
+fluenced by the small particle and given by the Maxwell or         Eq. 3 for the particle were presented for various cases. Later,
+Chapman᎐Enskog distributions ŽWaldmann and Schmitt,                analytical solutions for the thermophoretic mobility of a
+1966; Whitmore, 1981.. Under this assumption, the ther-            sphere near a plane wall in asymptotic forms were obtained
+mophoretic mobility was found to be                                by using a method of reflections ŽChen, 2000.. On the other
+                                                                   hand, the quasi-steady thermophoresis of an aerosol sphere
+                                  3␩                               in a spherical cavity has been investigated ŽKeh and Chang,
+                    As                                      Ž2.    1998; Lu and Lee, 2001.. An analytical expression for the
+                         4 Ž 1q␲␤tr8 . ␳ f T0
+                                                                   wall-corrected velocity of the particle located at the center of
+                                                                   the cavity was derived in a closed form.
+where ␩ is the fluid viscosity, ␳ f is the fluid density, and T0      The purpose of this article is to obtain exact numerical so-
+is the bulk gas absolute temperature at the particle center in     lutions and approximate analytical solutions for the ther-
+the absence of the particle Žor the mean gas temperature in        mophoretic motions of a spherical particle parallel to a single
+the vicinity of the particle .. The theory adopts the usual as-    plane wall and to two plane walls at an arbitrary position
+sumption that a fraction ␤t of the gas molecules colliding         between them. The plane walls may be either insulated or
+with the particle is reflected diffusely Žthermally. with a        prescribed with the linear far-field temperature distribution.
+Maxwellian distribution and the remaining fraction Ž1y ␤t . is     The effects of fluid inertia as well as thermal convection are
+reflected specularly. The value of the coefficient of diffuse      neglected. For the case of a particle with a relatively low
+reflection Ž ␤t . is usually about 0.9 ŽFriedlander, 1977.. Note   thermal conductivity undergoing thermophoresis near insu-
+that ␳ f T0 is constant for an ideal gas at constant pressure      lated plane walls or of a particle with a relatively high con-
+and the thermophoretic mobility for the ‘‘small particle’’         ductivity undergoing thermophoresis near plane walls pre-
+regime is independent of particle size.                            scribed with the far-field temperature distribution, the heat
+   In the ‘‘large particle’’ regime Ž lra<1., the fluid flow may   conduction around the particle will generate larger tempera-
+be described by a continuum model and the thermophoretic           ture gradients on the particle surface relative to those in
+force arises from an induced thermal slip along the particle       an infinite medium. These gradients enhance the ther-
+surface due to the existence of a tangential temperature gra-      mophoretic velocity, although their action will be retarded by
+dient at the particle᎐fluid interface. On the basis of the as-     the viscous interaction of the migrating particle with the walls.
+sumptions of small thermal Peclet number and small Reynolds        Both effects of this thermal enhancement and the hydrody-
+number as well as the effects of temperature jump, thermal         namic retardation increase as the ratios of the radius of the
+slip, and frictional slip at the particle surface, Brock Ž1962.    particle to its distances from the walls increase. Determining
+obtained the thermophoretic mobility of an aerosol sphere as       which effect is overriding at small particle-wall gap widths is
+                                                                   a main target of this study.
+                      2C s Ž k q k 1Ct lra .        ␩
+       As                                                   Ž3.
+              Ž 1q2Cm lra.Ž 2 k q k 1 q2 kCt lra. ␳ f T0           Analysis
+                                                                      We consider the steady thermophoresis of a rigid spherical
+In Eq. 3, k and k 1 are the thermal conductivities of the gas      particle of radius a in a gaseous medium parallel to two infi-
+and of the particle, respectively; C s , Ct , and Cm are dimen-    nite plane walls whose distances from the center of the parti-
+sionless coefficients accounting for the thermal slip, tempera-    cle are b and c, as shown in Figure 1. Here Ž x, y, z ., Ž ␳ , ␾ , z .,
+ture jump, and frictional slip phenomena, respectively, at the     and Ž r, ␪ , ␾ . denote the rectangular, circular cylindrical, and
+particle surface and must be determined experimentally for         spherical coordinate systems, respectively, and the origin of
+each gas᎐solid system. A set of reasonable kinetic-theory          coordinates is chosen at the particle center. A linear temper-
+values for perfect energy and momentum accommodations              ature field T⬁Ž x . with a uniform thermal gradient y E⬁ e x Ž s
+
+2284                                              September 2003 Vol. 49, No. 9                                         AIChE Journal
+                                                                     where k 1 is the thermal conductivity of the particle, and Ct is
+                                                                     the temperature jump coefficient about the surface of the
+                                                                     particle; both are assumed to be constant.
+                                                                       The temperature far away from the particle approaches the
+                                                                     undisturbed values. We can write
+
+                                                                                                                ⭸T
+                                                                                     z s c,y b:               s0                            Ž6.
+                                                                                                           ⭸z
+                                                                                                                                            Ž7.
+                                                                                       ␳ ™⬁:           T ™T⬁ sT0 y E⬁ x
+
+
+                                                                     Note that the boundary conditions given by Eq. 6 apply for
+                                                                     the case of two insulated plane walls. For the case of ther-
+                                                                     mophoretic motion of a particle parallel to two plane walls
+                                                                     prescribed with a linear temperature profile consistent with
+Figure 1. Geometrical sketch for the thermophoresis of               the far-field distribution, Eq. 6 should be replaced by
+          a spherical particle parallel to two plane walls
+          at an arbitrary position between them.                                        z s c,y b:         T sT0 y E⬁ x                      Ž8.
+
+                                                                        Since the governing equation and boundary conditions are
+ⵜT⬁, where E⬁ is taken to be positive. is imposed in the sur-        linear, one can express the external temperature distribution,
+rounding fluid far away from the particle, where x is the po-        T, which is symmetric with respect to y and antisymmetric
+sition vector and e x together with e y and e z are the unit vec-    with respect to x, as the superposition
+tors in rectangular coordinates. It is assumed that the Knud-
+sen number lra is small, so that the fluid flow is in the con-
+tinuum regime and the Knudsen layer at the particle surface                                      T sTw qTp                                   Ž9.
+is thin in comparison with the radius of the particle and the
+spacing between the particle and each wall. The objective is         Here, Tw is a double Fourier integral solution of Eq. 4a in
+to determine the correction to Eq. 3 for the particle mobility       rectangular coordinates that represents the disturbance pro-
+due to the presence of the plane walls.                              duced by the plane walls plus the undisturbed temperature
+   Before determining the thermophoretic velocity of the par-        field, and is given by
+ticle, the velocity field in the fluid phase needs to be found.
+Because the boundary condition of the velocity field is cou-                                ⬁    ⬁
+pled with the temperature gradient at the particle surface, it       Tw sT0 y E⬁ x y E⬁   H0 H0 Ž Xe ␬ qYe ␬ . sin Ž ␣ x .
+                                                                                                            z        y z
+
+is necessary to determine the temperature distribution first.
+                                                                                                                     =cos Ž ␤ y . d ␣ d ␤   Ž 10.
+Temperature distribution
+   The thermal Peclet number of the steady system is as-             where X and Y are unknown functions of separation vari-
+sumed to be small. Hence, the equation of energy governing           ables ␣ and ␤ , and ␬ s Ž ␣ 2 q ␤ 2 .1r2 . The second term on
+the temperature distribution T Ž x . for the fluid phase of con-     the righthand side of Eq. 9, Tp , is a solution of Eq. 4a in
+stant thermal conductivity k is the Laplace equation                 spherical coordinates representing the disturbance generated
+                                                                     by the particle, and is given by an infinite series in harmonics,
+                       ⵜ 2T s 0       Ž r G a.              Ž 4a .                               ⬁
+                                                                                  Tp sy E⬁ Ý R n ryny1 Pn1 Ž ␮ . cos ␾                      Ž 11.
+For the temperature field T1Ž x . inside the particle, one has                                  ns 1
+
+
+
+                      ⵜ 2 T1 s 0      Ž r F a.              Ž 4b .   where Pn1 is the associated Legendre function of the order n
+                                                                     and degree one, ␮ is used to denote cos ␪ for brevity, and R n
+                                                                     are unknown constants. Note that a solution for T of the
+  The boundary conditions at the particle surface require that       form given by Eqs. 9᎐11 immediately satisfies the boundary
+the normal component of heat flux be continuous and a tem-           condition at infinity in Eq. 7. Since the temperature is finite
+perature jump that is proportional to the normal tempera-            for any position in the interior of the particle, the solution to
+ture gradient ŽKennard, 1938. occur. Thus                            Eq. 4b can be written as
+
+                                 ⭸T          ⭸ T1                                                      ⬁
+                   r s a:    k        s k1                                          T1 sT0 y E⬁ Ý R n r nPn1 Ž ␮ . cos ␾                    Ž 12.
+                                 ⭸r   ⭸r                   Ž 5a .
+                                                                                                     ns 1
+                                        ⭸T                 Ž 5b .
+                            T yT1 sCt l
+                                        ⭸r                           where R n are unknown constants.
+
+AIChE Journal                                       September 2003 Vol. 49, No. 9                                                           2285
+  Substituting the temperature distribution T given by Eqs.                     the Stokes equations
+9᎐11 into the boundary conditions in Eq. 6 or 8, and applying
+the Fourier sine and cosine transforms on the variables x                                                    ␩ ⵜ 2 ©yⵜps 0                                  Ž 15a .
+and y, respectively, lead to a solution for the functions X
+and Y in terms of the coefficients R n. After the substitution                                                   ⵜⴢ ©s 0                                    Ž 15b .
+of this solution into Eq. 10 and utilization of the integral rep-
+resentations of the modified Bessel functions of the second                     where © Ž x . is the velocity field for the fluid flow and pŽ x . is
+kind, the temperature distribution, T, can be expressed as                      the dynamic pressure distribution.
+                                                                                   The boundary conditions for the fluid velocity at the parti-
+                                      ⬁
+                                                                                cle surface ŽBrock, 1962., on the plane walls, and far re-
+            T sT0 y E⬁ x y E⬁ Ý R n ␦nŽ1. Ž r , ␮ . cos ␾              Ž 13.
+                                     ns 1
+                                                                                moved from the particle are
+
+where the function ␦nŽ1. Ž r, ␮ . is defined by Eq. B1 in Ap-                                                             Cm l
+pendix B.                                                                        r s a:           ©sUq a⍀ = e r q                  Ž I y e r e r . e r :␶
+                                                                                                                            ␩
+  Applying the boundary conditions given by Eq. 5 to Eqs. 12                                                                ␩
+and 13 yields                                                                                                      qC s            Ž I y e r e r . ⴢⵜT Ž 16.
+                                                                                                                          ␳ f T0
+     ⬁
+                                                                       1r2       z s c,y b:       ©s 0                                                      Ž 17.
+     Ý    R n ␦nŽ2. Ž a, ␮ . y R n kU na ny1 Pn1 Ž ␮ . sy Ž 1y ␮2 .
+   ns 1                                                                          ␳ ™⬁:            ©s 0                                                      Ž 18.
+                                                                      Ž 14a .
+ ⬁
+                                                                                Here, ␶ s␩ w ⵜ©qŽ ⵜ© .T x is the viscous stress tensor for the
+                                                                                fluid; e r , together with e␪ and e␾ , are the unit vectors in
+ Ý  R n ␦nŽ1. Ž a, ␮ . y aCtU␦nŽ2. Ž a, ␮ . y R n a n Pn1 Ž ␮ . 4              spherical coordinates; I is the unit dyadic; Cm and C s are the
+ns 1
+                                                                                frictional and thermal slip coefficients, respectively, about the
+                                                                1r2
+                                  sy a Ž 1yCtU . Ž 1y ␮2 .            Ž 14b .   surface of the particle; and UsUe x and ⍀ s ⍀ e y are the
+                                                                                translational and angular velocities of the particle undergoing
+where kU s k 1rk, CU      t sC t lra, and the definition of the func-
+                                                                                thermophoresis to be determined. For the asymmetric prob-
+tion ␦nŽ2. Ž r, ␮ . is given by Eq. B2. Note that the dependence                lem as b/ c, the assumption that the sphere would migrate
+on ␾ factors out in Eq. 14 and the definite integrals in ␦nŽ1.                  in a direction parallel to the temperature gradient is justified
+and ␦nŽ2. must be performed numerically.                                        in the absence of inertia. Note that the possible thermoos-
+   To satisfy the condition in Eq. 14 exactly along the entire                  motic flow caused by the plane walls is ignored.
+surface of the particle would require the solution of the en-                      A fundamental solution to Eq. 15, which satisfies Eqs. 17
+tire infinite array of unknown constants, R n and R n. How-                     and 18, can be constructed by the procedure used in the pre-
+ever, the collocation method ŽO’Brien, 1968; Ganatos et al.,                    vious subsection for the solution of the temperature field and
+1980; Chen and Keh, 1995. enforces the boundary conditions                      expressed as
+at a finite number of discrete points on the half-circular gen-
+erating arc of the sphere Žfrom ␪ s 0 to ␪ s␲ . and truncates                                            ©s ®x e x q ®y e y q ®z e z                         Ž 19.
+the infinite series in Eqs. 12 and 13 into finite ones. If the
+spherical boundary is approximated by satisfying the condi-                     where
+tions of Eq. 5 at M discrete points on its generating arc, the
+infinite series in Eqs. 12 and 13 are truncated after M terms,                                ⬁
+resulting in a system of 2 M simultaneous linear algebraic                         ®x s Ý w A n Ž AXn q ␣ nX . q Bn Ž BnX q ␤nX . qCn Ž CXn q␥nX . x
+equations in the truncated form of Eq. 14. This matrix equa-                              ns 1
+tion can be numerically solved to yield the 2 M unknown con-                                                                                                Ž 20a .
+stants R n and R n required in the truncated form of Eqs. 12
+                                                                                           ⬁
+and 13 for the temperature distribution. The accuracy of the
+boundary᎐collocationrtruncation technique can be improved                          ®y s Ý w A n Ž AYn q ␣ nY . q Bn Ž BYn q ␤nY . qCn Ž CYn q␥nY . x
+                                                                                          ns 1
+to any degree by taking a sufficiently large value of M. Natu-
+rally, as M ™⬁, the truncation error vanishes and the overall                                                                                               Ž 20b .
+accuracy of the solution depends only on the numerical inte-                              ⬁
+gration required in evaluating the matrix elements.                              ®z s Ý w A n Ž AZn q ␣ nZ . q Bn Ž BnZ q ␤nZ . qCn Ž CZ    Z
+                                                                                                                                       n q ␥n . x
+                                                                                        ns 1
+
+Fluid ©elocity distribution                                                                                                                                 Ž 20c .
+   With knowledge of the solution for the temperature distri-
+bution on the particle surface, which drives the ther-                          Here, the primed A n , Bn , Cn , ␣ n , ␤n , and ␥n are functions of
+mophoretic migration, we can now proceed to find the flow                       the position involving associated Legendre functions of ␮ or
+field. The fluid is assumed to be incompressible and Newto-                     cos ␪ defined by Eq. 2.6 and in the form of integration Žwhich
+nian. Owing to the low Reynolds number, the fluid motion                        must be performed numerically. defined by Eq. C1 of Ganatos
+caused by the thermophoresis of the particle is governed by                     et al. Ž1980., and A n , Bn , and Cn are unknown constants.
+
+2286                                                        September 2003 Vol. 49, No. 9                                                      AIChE Journal
+  The boundary condition that remains to be satisfied is that                                        1980.
+on the particle surface. Substituting Eqs. 13 and 19 into Eq.
+16, one obtains                                                                                                              F sy8␲␩ A1 e x                     Ž 22a .
+  ⬁
+                                                                                                                             T sy8␲␩ C1 e y                     Ž 22b .
+ Ý w A n AUn Ž a, ␮ , ␾ . q Bn BnU Ž a, ␮ , ␾ . qCnCnU Ž a, ␮ , ␾ . x
+ns 1                                                                                                 These expressions show that only the lowest-order coeffi-
+                                                                             1r2
+                                                                                                     cients A1 and C1 contribute to the hydrodynamic force and
+                                                       sU Ž 1y ␮2 .                cos ␾   Ž 21a .   couple acting on the particle.
+  ⬁                                                                                                     Because the particle is freely suspended in the surrounding
+ Ý w A n AUU                   UU                    UU
+          n Ž a, ␮ , ␾ . q Bn Bn Ž a, ␮ , ␾ . qC n C n Ž a, ␮ , ␾ . x                                fluid, the net force and torque exerted on the particle must
+ns 1                                                                                                 vanish. Applying this constraint to Eq. 22, one has
+
+                  ½ž
+            ⬁              ⭸
+ yCU
+   m Ý
+           ns 1
+                       r
+                           ⭸r        /
+                                y1 w A n AUU                    UU
+                                          n Ž r , ␮ , ␾ . q Bn Bn Ž r , ␮ , ␾ .                                                A1 sC1 s 0                        Ž 23.
+
+                                                           1r2   ⭸                                   To determine the translational and angular velocities U and
+      qCnCUU                        2
+          n Ž r , ␮ , ␾ . x y Ž 1y ␮ .                                w A n AUn Ž r , ␮ , ␾ .        ⍀ of the particle, Eq. 23 and the 3 N algebraic equations re-
+                                                                 ⭸␮
+                                                                                                     sulting from Eq. 21 are to be solved simultaneously. Note
+q Bn BnU Ž r , ␮ , ␾ . qCnCnU Ž r , ␮ , ␾ . x 4 r s a sU␮ cos ␾ q a⍀ cos ␾                           that, similar to the thermophoretic velocity of an isolated
+                                                                                                     sphere given by Eqs. 1 and 3, both values of U and ⍀ are
+                            ␩ E⬁              1    ⬁
+                                                                                                     proportional to the quantity C s␩ E⬁r␳ f T0 and dependent on
+                  yC s                   ␮q     Ý R n ␦nŽ3. Ž a, ␮ . cos ␾ Ž21b.                     the dimensionless parameters kU , CU          U
+                                                                                                                                                     Ž
+                            ␳ f T0            a   ns 1                                                                                   t , and C m in addition to
+                                                                                                     the length ratios among a, b, and c ..
+  ⬁
+ Ý w A n AUUU
+          n   Ž a, ␮ , ␾ . q Bn BUUU
+                                 n   Ž a, ␮ , ␾ . qCnCUUU
+                                                      n   Ž a, ␮ , ␾ . x
+ns 1                                                                                                 Results and Discussion
+
+                  ½ž
+            ⬁              ⭸                                                                            The solution for the thermophoretic motion of a spherical
+yCU
+  m        Ý
+          ns 1
+                       r
+                           ⭸r        /
+                                y1 w A n AUUU
+                                          n   Ž r , ␮ , ␾ . q Bn BUUU
+                                                                  n   Ž r , ␮ ,␾ .                   particle parallel to two plane walls at an arbitrary position
+                                                                                                     between them, obtained by using the boundary collocation
+                                                         y1r2     ⭸                                  method described in the previous section, is presented in this
+      qCnCnUUU Ž r , ␮ , ␾ . x q Ž 1y ␮2 .                             w A n AUn Ž r , ␮ , ␾ .       section. The system of linear algebraic equations to be solved
+                                                                 ⭸␾
+                                                                                                     for the coefficients R n and R n is constructed from Eq. 14,
+          q Bn BnU Ž r , ␮ , ␾ . qCnCU
+                                     n Ž r , ␮ ,␾ .                   4   rs a
+                                                                                 syUsin ␾            while that for A n , Bn , and Cn is composed of Eq. 21. All the
+                                                                                                     numerical integrations to evaluate the primed ␣ n , ␤n , and ␥n
+                                                  ␩ E⬁                       1r2                     as well as ␦ nŽi. functions were done by the 80-point
+                   y a⍀ ␮ sin ␾ qC s
+                                                  ␳ f T0
+                                                             Ž 1y ␮2 .
+                                                                                                     Gauss᎐Laguerre quadrature.
+                                                                                                        When specifying the points along the semicircular generat-
+                                              1    ⬁
+                                                                                                     ing arc of the sphere Žwith a constant value of ␾ ., where the
+                                          q
+                                              a
+                                                Ý R n ␦nŽ1. Ž a, ␮ . sin ␾ Ž21c.                     boundary conditions are to be exactly satisfied, the first points
+                                                  ns 1
+                                                                                                     that should be chosen are ␪ s 0 and ␲ , since these points
+where CU                             Ž3. Ž
+                                           r, ␮ . is defined by Eq.                                  define the projected area of the particle normal to the direc-
+          m sC m lra; the function ␦ n
+B3; and the definitions of the starred A n , Bn , and Cn func-                                       tion of motion and control the gaps between the particle and
+tions are given by Eq. B6. The first 2 M coefficients R n and                                        the neighboring plates. In addition, the point ␪ s␲r2 is also
+R n have been determined through the procedure given in the                                          important. However, an examination of the systems of linear
+previous subsection.                                                                                 algebraic equations in Eqs. 14 and 21 shows that the matrix
+   Careful examination of Eq. 21 shows that the solution of                                          equations become singular if these points are used. To over-
+the coefficient matrix generated is independent of the ␾ co-                                         come this difficulty, these points are replaced by closely adja-
+ordinate of the boundary points on the surface of the sphere                                         cent points, that is, ␪ s ␦ , ␲r2y ␦ , ␲r2q ␦ , and ␲ y ␦
+r s a. Thus, these relations can be satisfied by utilizing the                                       ŽGanatos et al., 1980.. Additional points along the boundary
+collocation technique presented for the solution of the tem-                                         are selected as mirror-image pairs about the plane ␪ s␲r2 to
+perature field. At the particle surface, Eq. 21 is applied at N                                      divide the two quarter-circular arcs of the particle into equal
+discrete points Žvalues of ␪ between 0 and ␲ . and the infi-                                         segments. The optimum value of ␦ in this work is found to
+nite series in Eq. 20 are truncated after N terms. This gener-                                       be 0.1⬚, with which the numerical results of the particle veloc-
+ates a set of 3 N linear algebraic equations for the 3 N un-                                         ities converge satisfactorily. In selecting the boundary points,
+known coefficients A n , Bn , and Cn. The fluid velocity field is                                    any value of ␾ can be used, except for ␾ s 0, ␲r2, and ␲ ,
+completely obtained once these coefficients are solved for a                                         since the coefficient matrix in Eq. 21 is singular for these
+sufficiently large value of N.                                                                       values.
+                                                                                                        For the continuum-with-slippage approach employed in this
+                                                                                                     work, the Knudsen number Ž lra. of the system should be
+Deri©ation of the particle ©elocities                                                                smaller than about 0.1. As mentioned in the first section, a
+  The drag force and torque exerted by the fluid on the                                              set of well-adapted values for the temperature jump and fric-
+spherical particle can be determined from ŽGanatos et al.,                                           tional slip coefficients under the condition of complete ther-
+
+AIChE Journal                                                                     September 2003 Vol. 49, No. 9                                                  2287
+mal and momentum accommodations are 2.18 and 1.14, re-                  Table 2. Normalized Translational and Rotational Velocities
+spectively. Consequently, the normalized coefficients CU   t and
+                                                                        of a Spherical Particle Undergoing Thermophoresis Parallel
+CU                                                                      to a Single Plane Wall Prescribed with the Far-Field Temper-
+  m must be restricted to be less than unity. For convenience
+we will use the ratio CU           U
+                                          Ža rounded value to                          ature Profile with C U    U
+                                                                                                            t s Cm s 0
+                                                                                                                       U
+                              t rC m s 2
+2.18r1.14 s1.91. throughout this section, without the loss of                                    UrU0                       y a⍀rU0
+reality or generality. On the other hand, the thermal conduc-                          Exact       Asymptotic         Exact       Asymptotic
+tivity of an aerosol particle is usually greater than that of the             arb     Solution      Solution         Solution      Solution
+surrounding gas. Thus, the value of the relative conductivity,                                              kU s 0
+kU , will exceed unity under most practical circumstances.                   0.2      0.99853           0.99853      0.00030        0.00030
+                                                                             0.4      0.98840           0.98837      0.00498        0.00500
+                                                                             0.6      0.95922           0.95883      0.02767        0.02774
+Motion parallel to a single plane wall                                       0.8      0.88358           0.88659      0.10880        0.10261
+   The collocation solutions for the translational and rota-                 0.9      0.79405           0.81880      0.21593        0.18187
+                                                                             0.95     0.7070            0.77229      0.3200         0.23865
+tional velocities of a spherical particle with CU        U
+                                                    t sC m s 0 un-           0.99     0.5509            0.72732      0.4940         0.29480
+dergoing thermophoresis parallel to a plane wall Žthat is, with              0.995    0.510                          0.538
+c™⬁. for different values of the parameters kU and arb are                   0.999    0.465                          0.580
+presented in Tables 1 and 2 for the cases of an insulated wall                                             kU s10
+and a wall with the imposed far-field temperature gradient,                  0.2      0.99978           0.99978      0.00030        0.00030
+respectively. The velocity for the thermophoretic motion of                  0.4      0.99888           0.99883      0.00492        0.00493
+                                                                             0.6      0.99907           0.99784      0.02676        0.02658
+an identical particle in an infinite fluid, U0 s AE⬁ , given by              0.8      1.00890           0.99614      0.10276        0.09386
+Eqs. 1 and 3, is used to normalize the boundary-corrected                    0.9      1.03209           0.99261      0.20872        0.16192
+values. Thus, the normalized particle velocities are indepen-                0.95     1.0678            0.98912      0.3312         0.20952
+dent of the values of C s , E⬁ , ␩ , and ␳ f T0 . The limiting case          0.99     1.1836            0.98506      0.6613         0.25592
+                                                                             0.995    1.247                          0.817
+of kU s 0, which is not likely to exist in practice, is consid-
+                                                                             0.999    1.391                          1.105
+ered here for the sake of numerical comparison. All of the
+                                                                        U
+results obtained under the collocation scheme converge satis-               Computed from the Exact Boundary᎐Collocation Solution and the
+factorily to at least the significant figures shown in the tables.          Asymptotic Method-of-Reflection Solution
+The accuracy and convergence behavior of the truncation
+technique is principally a function of the ratio arb. For the
+most difficult case with arbs 0.999, the numbers of colloca-            obtained by using a method of reflections. The translational
+tion points M s 36 and N s 36 are sufficiently large to                 and angular velocities of a spherical particle near a lateral
+achieve this convergence.                                               plate is given by Eqs. A11a and A11b, which are power-series
+   In Appendix A, an approximate analytical solution for the            expansions in ␭ Ž s arb .. The values of the wall-corrected
+same thermophoretic motion as that considered here is also              normalized particle velocities calculated from this asymptotic
+                                                                        solution, with the O Ž ␭8 . term neglected, are also listed in
+                                                                        Tables 1 and 2 for comparison. It can be seen that the
+Table 1. Normalized Translational and Rotational Velocities
+of a Spherical Particle Undergoing Thermophoresis Parallel              asymptotic formula of Eq. A11a from the method of reflec-
+     to a Single Insulated Plane Wall with C U    U     U               tions for UrU0 agrees very well with the exact results as long
+                                             t s Cm s 0
+                                                                        as ␭ F 0.8; the errors in all cases are less than 1.3%. How-
+                         UrU0                       y a⍀rU0             ever, the accuracy of Eqs. A11a and A11b wespecially of Eq.
+               Exact       Asymptotic         Exact      Asymptotic     A11b for a⍀rU0 , in which the leading term is O Ž ␭4 .x, deteri-
+      arb     Solution      Solution         Solution     Solution      orates rapidly, as expected, when the relative spacing be-
+                                    kU s 0                              tween the particle and the plane wall becomes small.
+     0.2      0.99953           0.99953      0.00030      0.00030          The exact numerical solutions for the normalized velocities
+     0.4      0.99684           0.99678      0.00492      0.00493
+     0.6      0.99172           0.99057      0.02669      0.02660       UrU0 and a⍀rU0 of a spherical particle with CU          U
+                                                                                                                         t s 2C m s 0.02
+     0.8      0.98853           0.97722      0.10164      0.09400       undergoing thermophoresis parallel to a plane wall as func-
+     0.9      0.99789           0.96390      0.20389      0.16225       tions of arb are depicted in Figure 2 for various values of kU.
+     0.95     1.0223            0.95412      0.3189       0.21001       It is evident that the wall-corrected normalized thermo-
+     0.99     1.1450            0.94422      0.6162       0.25657
+                                                                        phoretic mobility UrU0 of the particle decreases with an in-
+     0.995    1.231                          0.759
+     0.999    1.440                          1.063                      crease in kU for the case of an insulated wall Žthe boundary
+                                   kU s10                               condition Eq. 6 is used., but increases with an increase in kU
+     0.2      0.99828           0.99828      0.00030      0.00030       for the case of a plane wall prescribed with the far-field tem-
+     0.4      0.98640           0.98636      0.00498      0.00500       perature distribution Žthe boundary condition Eq. 8 is used.,
+     0.6      0.95251           0.95202      0.02759      0.02776       keeping the other factors Ž CU      U
+                                                                                                                       .
+                                                                                                      t , C m , and arb unchanged. This
+     0.8      0.86845           0.87022      0.10766      0.10275
+     0.9      0.77441           0.79527      0.21183      0.18221
+                                                                        decrease and increase in the particle mobility becomes more
+     0.95     0.6864            0.74447      0.3119       0.23914       pronounced as arb increases. This behavior is expected,
+     0.99     0.5324            0.69568      0.4778       0.29545       knowing that the temperature gradients on the particle sur-
+     0.995    0.492                          0.520                      face near an insulated wall decrease as the relative conduc-
+     0.999    0.449                          0.559                      tivity kU increases and these gradients near a wall with the
+U
+    Computed from the Exact Boundary᎐Collocation Solution and the       imposed far-field temperature gradient increase as kU in-
+    Asymptotic Method-of-Reflection Solution                            creases Žsee the analysis in Appendix A.. When kU s Ž1y
+
+2288                                                    September 2003 Vol. 49, No. 9                                           AIChE Journal
+                                                                                    Examination of the results shown in Tables 1 and 2 and
+                                                                                 Figure 2a reveals an interesting feature when the particle has
+                                                                                 small values of CU          U
+                                                                                                     t and C m . For the case that the wall is an
+                                                                                 insulated plane under the situation of small kU Žsuch as with
+                                                                                 kU s 0., the thermophoretic mobility of the particle decreases
+                                                                                 with an increase in arb, as arb is small, but increases from a
+                                                                                 minimum with increasing arb, as arb is sufficiently large.
+                                                                                 When the gap between the particle and the wall turns thin,
+                                                                                 the particle can even move faster than it would at arbs 0.
+                                                                                 For example, as CU         U       U
+                                                                                                       t sC m s 0, k s 0, and arbs 0.999, the
+                                                                                 thermophoretic velocity can be as much as 45% higher than
+                                                                                 the value with the wall that is far away from the particle.
+                                                                                 Under the situations of relatively large k U , the ther-
+                                                                                 mophoretic mobility of the particle near the insulated wall is
+                                                                                 a monotonically decreasing function of arb. For the case
+                                                                                 that a linear temperature profile is prescribed on the plane
+                                                                                 wall, which is consistent with the far-field distribution under
+                                                                                 the situation of large kU Žsuch as with kU s10., the ther-
+                                                                                 mophoretic mobility of the particle first goes through a mini-
+                                                                                 mum with the increase of arb from arbs 0 and then in-
+                                                                                 creases monotonically. Again, the value of UrU0 can be
+                                                                                 greater than unity when arb™1. Under the situation of rela-
+                                                                                 tively small kU , the thermophoretic mobility of the particle
+                                                                                 near the wall prescribed with the far-field temperature distri-
+                                                                                 bution becomes a monotonically decreasing function of arb.
+                                                                                 This interesting feature that UrU0 may not be a monotonic
+                                                                                 function of arb and can even be greater than unity is under-
+                                                                                 standable, because the wall effect of hydrodynamic resistance
+                                                                                 on the particle is in competition with the wall effect of ther-
+                                                                                 mal enhancement when a particle with small kU is undergo-
+                                                                                 ing thermophoretic motion parallel to an insulated plate or
+                                                                                 when a particle with large kU is moving near a lateral plate
+                                                                                 with the imposed far-field temperature gradient. A careful
+                                                                                 examination of the asymptotic formula for UrU0 given by Eq.
+                                                                                 A11a shows the good agreement of the numerical outcome in
+                                                                                 Figure 2a with the analytical solution.
+                                                                                    The results in Tables 1 and 2 and Figure 2b indicate that
+                                                                                 the spherical particle undergoing thermophoresis parallel to
+                                                                                 a plane wall rotates in the direction opposite to that for a
+                                                                                 sphere migrating in the same direction but under a
+                                                                                 body᎐force field Žsuch as a gravitational field ŽO’Neill, 1964...
+                                                                                  The explanation for this behavior is analogous to the case of
+                                                                                 electrophoresis of a charged sphere with a thin electric dou-
+                                                                                 ble layer parallel to a nonconducting plate ŽKeh and Chen,
+                                                                                 1988.. For any specified values of CU       U        U
+                                                                                                                       t , C m , and k , the mag-
+Figure 2. Normalized velocities of a spherical particle
+                                                                                 nitude of the normalized rotational velocity of the ther-
+          with C Ut s 2 C Um s 0.02 undergoing ther-
+                                                                                 mophoretic sphere near a given plane wall is a monotonically
+          mophoresis parallel to a plane wall vs. sepa-
+                                                                                 increasing function of arb. For a fixed value of arb not close
+          ration parameter arr b for values of k U .
+                                                                                 to unity, the magnitude of a⍀rU0 is not a sensitive function
+           Ža . Translational velocity UrU0 ; Žb . rotational velocity a⍀rU0 .
+           The solid curves represent the case of an insulated wall, and         of kU. On the other hand, for a given value of arb close to
+           the dashed curves denote the case of a wall on which the              unity, the magnitude of a⍀rU0 decreases with an increase in
+           far-field temperature gradient is imposed.
+                                                                                 kU for the thermophoresis of a particle with constant values
+                                                                                 of CU           U
+                                                                                       t and C m parallel to an insulated plate, but increases
+                                                                                 with an increase in kU for the migration parallel to a wall
+CUt
+    .y1, the two types of plane wall will result in the same                     prescribed with the far-field temperature profile.
+effects on the thermophoretic motion of the particle. In this                       Figures 3a and 3b show the effect of a variation in CU      t
+particular case, the effect of thermal interaction between the                   Ž s 2CU                                                 .
+                                                                                         m , proportional to the Knudsen number, lra on the
+particle and the wall disappears, and the relative ther-                         wall-corrected normalized particle velocities, UrU0 and
+mophoretic mobility of the particle decreases monotonically                      a⍀rU0 , respectively, for the case of kU s100. It can be seen
+with arb solely owing to the hydrodynamic resistance exerted                     that there exist extreme points along the curves for both ve-
+by the presence of the wall.                                                     locities. For the case of an insulated plane wall, UrU0 in-
+
+AIChE Journal                                               September 2003 Vol. 49, No. 9                                                    2289
+                                                                                 the simultaneous increase in CU   m , and the net effect leads to a
+                                                                                 maximum Žwhose value can be much greater than unity, since
+                                                                                 kU is large in the present case.. In general, these extreme
+                                                                                 points occur in the vicinity of CU  m s 0.01.
+                                                                                    The effect of varying the relative thermal conductivity kU
+                                                                                 on the wall-corrected normalized particle velocities UrU0 and
+                                                                                 a⍀rU0 is illustrated in Figures 4a and 4b, respectively, for
+                                                                                 the case of CU         U
+                                                                                               t s 2C m s 0.2. As expected, the curves for UrU0
+                                                                                       U
+                                                                                 vs. k show a monotonically decreasing tendency for the case
+                                                                                 of an insulated plane wall and a monotonically increasing
+                                                                                 trend for the case of a plane wall imposed with the far-field
+                                                                                 temperature profile. However, the value of UrU0 may no
+                                                                                 longer be greater than unity in this case Žwith relatively large
+                                                                                 values of CU           U
+                                                                                                          .
+                                                                                              t and C m . Again, the value of a⍀rU0 is not a
+                                                                                 sensitive function of kU for most values of arb.
+                                                                                    For the creeping motion of a free-rotating spherical aerosol
+                                                                                 particle with a frictional Žbut isothermal. slip surface on which
+                                                                                 a constant body force Fe x Žsuch as a gravitational field. is
+                                                                                 exerted parallel to an infinite plane wall, the exact result of
+                                                                                 the particle velocity has recently been developed by using the
+                                                                                 boundary-collocation technique ŽChen and Keh, 2003.. A
+                                                                                 comparison of the boundary effects on the motion of the
+                                                                                 aerosol sphere under gravity Žin which U0 s Ž Fr6␲␩ a.Ž1q
+                                                                                     U
+                                                                                 3Cm   .rŽ1q2CU m
+                                                                                                  .. and on the thermophoresis is given in Fig-
+                                                                                 ure 5. Obviously, the wall effect on thermophoretic motion is
+                                                                                 much weaker than that on a sedimenting particle. Note that
+                                                                                 the wall effect on the particle motion in a gravitational field
+                                                                                 is stronger when the value of CU     m becomes smaller, which is
+                                                                                 opposite to that which would occur if a particle with a rela-
+                                                                                 tively large value of CU  m migrates near a plane wall due to a
+                                                                                 thermophoretic driving force.
+
+
+                                                                                 Motion parallel to two plane walls
+                                                                                    The converged collocation solutions for the normalized ve-
+                                                                                 locity UrU0 of a spherical particle with CU          U
+                                                                                                                                t sC m s 0 under-
+                                                                                 going thermophoresis on the median plane between two par-
+                                                                                 allel plane walls Žwith cs b and ⍀ s 0. for various values of
+                                                                                 the parameters kU and arb are presented in Table 3 for both
+                                                                                 cases of insulated walls and walls prescribed with the far-field
+                                                                                 temperature distribution. The corresponding method-of-re-
+                                                                                 flection soultions, given by Eq. A20 in Appendix A as a power
+                                                                                 series expansion in ␭Ž s arb . correct to O Ž ␭7 ., are also listed
+                                                                                 in this table for comparison. Similar to the case of the migra-
+                                                                                 tion of a spherical particle parallel to a single plane wall con-
+Figure 3. Normalized velocities of a spherical particle                          sidered in the previous subsection, the approximate analyti-
+          with CU       U        U
+                t s 2C m and k s100 undergoing ther-                             cal formula of Eq. A20 agrees very well with the exact results
+          mophoresis parallel to a plane wall vs. nor-                           as long as ␭ F 0.6, but can have significant errors when ␭ G
+          malized frictional slip coefficient for values of                      0.8. In general, Eq. A20 overestimates the thermophoretic
+          the separation parameter ar  r b.                                      velocity of the particle. A comparison between Table 3 for
+           Ža . Translational velocity UrU0 ; Žb . rotational velocity a⍀rU0 .   the case of a slit and Tables 1 and 2 for the case of a single
+           The solid curves represent the case of an insulated wall, and
+           the dashed curves denote the case of a wall on which the              parallel plane indicates that the assumption that the bound-
+           far-field temperature gradient is imposed.                            ary effect for two walls can be obtained by simple addition of
+                                                                                 single-wall effects leads to a smaller correction to ther-
+                                                                                 mophoretic motion as arb is small, but can give a greater
+creases with an increase in CU  t , but decreases with the ac-                   correction as arb becomes large.
+companying increase in CU   m , and  the competition between                        In Figure 6, the collocation results for the normalized ther-
+these two opposite effects results in a minimum of UrU0 . On                     mophoretic mobility UrU0 of a sphere migrating on the me-
+the other hand, for the case of a plane wall prescribed with a                   dian plane between two parallel plane walls are plotted as
+linear temperature profile consistent with the far-field distri-                 functions of arb for two related sets of CU            U
+                                                                                                                               t and C m and sev-
+bution, UrU0 drops with an increase in CU    t , but grows with
+                                                                                                  U
+                                                                                 eral values of k . Analogous to the corresponding motion of
+
+2290                                                        September 2003 Vol. 49, No. 9                                          AIChE Journal
+                                                                                 Figure 5. Normalized thermophoretic mobility [solid
+                                                                                           curves, with CU               U
+                                                                                                                           (
+                                                                                                           t s 2C m and k s 1I C t
+                                                                                                                                  U I1
+                                                                                                                                    ) ]
+                                                                                           and sedimenting mobility dashed curves) of
+                                                                                                                      (
+                                                                                           a spherical particle migrating parallel to a
+                                                                                           plane wall vs. separation parameter arrb for
+                                                                                           different values of CUm .
+
+
+                                                                                 ues of CU          U
+                                                                                           t and C m , for the case of insulated walls under the
+                                                                                 situation of small kU , or for the case of walls prescribed with
+                                                                                 the far-field temperature distribution under the situation of
+                                                                                 large kU , the thermophoretic mobility of the particle first goes
+
+
+                                                                                 Table 3. Normalized Thermophoretic Velocity of a Spherical
+                                                                                 Particle along the Median Plane between Two Parallel Plane
+                                                                                                   Walls with C U    U
+                                                                                                                t s Cm s 0
+                                                                                                                           U
+
+
+                                                                                                                           UrU0
+                                                                                                            kU s 0                           kU s10
+                                                                                                  Exact        Asymptotic          Exact        Asymptotic
+                                                                                       arb       Solution       Solution          Solution       Solution
+                                                                                                            For insulated plane walls
+                                                                                      0.2        0.99796         0.99796          0.99497         0.99497
+                                                                                      0.4        0.98597         0.98617          0.96241         0.96288
+                                                                                      0.6        0.96339         0.96661          0.88479         0.89411
+Figure 4. Normalized velocities of a spherical particle                               0.8        0.94684         0.96326          0.74853         0.81948
+                                                                                      0.9        0.96662         0.98325          0.64244         0.80784
+          with C Ut s 2C Um s 0.2 undergoing thermo-
+                                                                                      0.95       1.0163          1.00270          0.5649          0.81679
+          phoresis parallel to a plane wall vs. relative                              0.99       1.2243          1.02412          0.4577          0.83402
+          thermal conductivity of the particle for values                             0.995      1.362                            0.441
+          of the separation parameter arrb.                                           0.999      1.712                            0.446
+           Ža . Translational velocity UrU0 ; Žb . rotational velocity a⍀rU0 .           For plane walls prescribed with the far-field temperature profile
+           The solid curves represent the case of an insulated wall, and              0.2        0.99586         0.99587          0.99811         0.99811
+           the dashed curves denote the case of a wall on which the                   0.4        0.96931         0.96975          0.98717         0.98736
+           far-field temperature gradient is imposed.                                 0.6        0.90602         0.91448          0.96745         0.97058
+                                                                                      0.8        0.79069         0.85485          0.95706         0.97239
+                                                                                      0.9        0.69390         0.84471          0.98248         0.99596
+                                                                                      0.95       0.6184          0.85078          1.0352          1.01744
+a particle parallel to a single plane wall, for specified values                      0.99       0.5075          0.86316          1.2164          1.04060
+of CU      U
+     t , C m , and arb, UrU0 increases with an increase in k
+                                                               U                      0.995      0.490                            1.324
+for the case of walls with the imposed far-field temperature                          0.999      0.495                            1.582
+gradient and decreases with an increase in kU for the case of                    U
+                                                                                     Computed from the Exact Boundary᎐Collocation Solution and the
+insulated walls. Again, as shown in Figure 6a with small val-                        Asymptotic Method-of-Reflection Solution.
+
+
+AIChE Journal                                               September 2003 Vol. 49, No. 9                                                                2291
+through a minimum with the increase of arb from arbs 0                             A careful comparison of the curves in Figure 6a for the
+and then increases monotonically, and the particle can even                    case of a slit with the corresponding curves in Figure 2a for
+move faster than it would be at arbs 0. This result indicates                  the case of a single wall reveals an interesting feature of the
+that the effect of thermal enhancement, rather than that of                    boundary effect on thermophoresis of an aerosol sphere. The
+hydrodynamic resistance, can be overriding when the parti-                     presence of a second, identical, lateral plane wall, even at a
+cle-wall gap thickness is small. An examination of the asymp-                  symmetric position with respect to the sphere against the first,
+totic formula for UrU0 in Eq. A20 also shows a good agree-                     does not always enhance the wall effect on the ther-
+ment of the trend in Figure 6 with the analytical solution.                    mophoretic particle induced by the first plate only. This re-
+                                                                               sult reflects again the fact that the lateral wall can affect the
+                                                                               thermal driving force and the viscous drag force on a particle
+                                                                               in opposite directions. Each force is increased in its own
+                                                                               direction as the value of arb turns small, but to a different
+                                                                               degree, for the case of thermophoretic motion of a particle in
+                                                                               a slit relative to that for the case of migration parallel to a
+                                                                               single plate. Thus, the net effect composed of these two op-
+                                                                               posite forces for the slit case is not necessarily to enhance
+                                                                               that for the case of a single wall.
+                                                                                   Figure 7 shows the collocation results for the normalized
+                                                                               translational velocity UrU0 and rotational velocity a⍀rU0 of
+                                                                               an aerosol sphere undergoing thermophoresis parallel to two
+                                                                               plane walls at various positions between them for the case
+                                                                               with kU s Ž1y CU    t
+                                                                                                     .y1 and CtU s 2Cm  U
+                                                                                                                          s 0.2. The dashed
+                                                                               curves Žwith arbs constant. illustrate the effect of the posi-
+                                                                               tion of the second wall Žat z s c . on the particle velocities for
+                                                                               various values of the relative sphere-to-first-wall spacing bra.
+                                                                               The solid curves wwith 2 arŽ bq c . s constantx indicate the
+                                                                               variation of the particle velocities as functions of the sphere
+                                                                               position at various values of the relative wall-to-wall spacing
+                                                                               Ž bq c .r2 a. As illustrated in Figure 7a, the net wall effect for
+                                                                               the given case is to reduce the thermophoretic mobility UrU0
+                                                                               of the particle. At a constant value of 2 arŽ bq c ., the parti-
+                                                                               cle experiences a minimum viscous drag force and has the
+                                                                               greatest translational velocity Žwithout rotation. when it is lo-
+                                                                               cated midway between the two walls Žwith cs b .. The hy-
+                                                                               drodynamic drag increases, the translational velocity de-
+                                                                               creases, and the rotational velocity increases as the particle
+                                                                               approaches either of the walls Žor the ratio brŽ bq c . de-
+                                                                               creases ..
+                                                                                   At a specified value of arb for the thermophoretic particle
+                                                                               near a first lateral wall, the presence of a second plate is to
+                                                                               further reduce the translational and rotational velocities of
+                                                                               the particle, and the degree of this reduction increases mono-
+                                                                               tonically with a decrease in the relative distance between the
+                                                                               particle and the second plate Žor with an increase in brŽ bq
+                                                                               c ...
+                                                                                   On the other hand, for some cases such as the migration of
+                                                                               an aerosol sphere with a small value of kU parallel to two
+                                                                               insulated plane walls or with a large value of kU parallel to
+                                                                               two plates prescribed with the far-field temperature distribu-
+                                                                               tion, as shown in Figure 8 for the latter case Ž kU s100., the
+                                                                               net wall effect can increase the thermophoretic mobility of
+                                                                               the particle relative to its isolated value Žwhen the values of
+                                                                               CU           U
+                                                                                                        .                             Ž
+                                                                                  t and C m are small . At a fixed value of 2 ar bq c in
+                                                                                                                                             .
+Figure 6. Normalized thermophoretic mobility Ur r U 0 of                       these cases, the normalized thermophoretic mobility of the
+          a spherical particle migrating on the median                         particle has a relatively small value, as it is located midway
+          plane between two parallel plane walls (with                         between the two walls, where the particle experiences a mini-
+          c s b ) vs. separation parameter ar
+                                            rb for sev-                        mum effect of thermal enhancement, and becomes relatively
+          eral values of k U .                                                 large when it approaches either of the walls Žthis dependence
+           Ža . C U       U                U       U
+                  t s 2 C m s 0.02; Žb . C t s 2 C m s 0.2. The solid curves   is not graphically presented here for conciseness .. At a given
+           represent the case of insulated walls, and the dashed curves
+           denote the case of walls prescribed with the far-field tem-         value of arb for the thermophoretic particle and the first
+           perature distribution.                                              lateral plate, the effect induced by the presence of the sec-
+
+2292                                                      September 2003 Vol. 49, No. 9                                         AIChE Journal
+Figure 7. Normalized velocities of a spherical particle                          Figure 8. Normalized velocities of a spherical particle
+          undergoing thermophoresis parallel to two                                        undergoing thermophoresis parallel to two
+          plane walls vs. ratio brr( b H c ) for CU      U                                 plane walls vs. ratio brr( b H c ) for the case of
+                                                  t s 2C m
+                        U
+          s 0.2 and k s (1I C t )U I1
+                                       with ar rb and 2 ar
+                                                         r                                 CUt s 2C U
+                                                                                                    m , k U
+                                                                                                            s100, and   rb s 0.9 with CU
+                                                                                                                       ar                t as
+          ( b H c ) as parameters.                                                         a parameter.
+           Ža . Translational velocity UrU0 ; Žb . rotational velocity a⍀rU0 .              Ža . Translational velocity UrU0 ; Žb . rotational velocity a⍀rU0 .
+                                                                                            The solid curves represent the case of insulated walls, and
+                                                                                            the dashed curves denote the case of walls prescribed with
+                                                                                            the far-field temperature distribution.
+
+
+ond plate on the particle mobility is not necessarily a mono-
+tonic function of its distance from the particle. Again, the
+effect of variation in CU
+                        t
+                          Ž s 2CmU
+                                   . on the wall-corrected nor-                  plane walls at an arbitrary position between them was also
+malized particle velocities UrU0 and a⍀rU0 does not exhibit                      obtained ŽChen and Keh, 2003.. Comparing that solution
+a monotonic trend.                                                               with the present results, we still find that the wall effect on
+   The collocation solution for the problem of sedimentation                     thermophoresis in general is much weaker than that on sedi-
+of an aerosol sphere with a slip-flow surface parallel to two                    mentation.
+
+AIChE Journal                                               September 2003 Vol. 49, No. 9                                                               2293
+Conclusions                                                                              T⬁ sprescribed temperature field defined by Eq. 7, K
+                                                                                      U,U stranslational velocity of the particle, m ⴢ sy1
+   In this work, the exact numerical solutions and approxi-                         U0 ,U0 sthermophoretic velocity of an isolated particle de-
+mate analytical solutions for the steady thermophoretic mo-                                   fined by Eq. 1, m ⴢ sy1
+tion of an aerosol sphere parallel to two infinite plane walls                             ©svelocity field of the fluid, m ⴢ sy1
+at an arbitrary position between them have been obtained by                          x, y, z srectangular coordinates, m
+using the boundary᎐collocation technique and the method of
+                                                                             Greek letters
+reflections, respectively. Both the cases of insulated walls
+and of walls with the imposed far-field temperature gradient                  ␦nŽ1., ␦nŽ2., ␦nŽ3. sfunctions of r and ␮ defined by Eqs. B1᎐B3, myn y1 ,
+                                                                                                   myn y2 , myn y1
+were examined in the limit of vanishingly small Reynolds and                                   ␩ sviscosity of the fluid, kg ⴢ my1 ⴢ sy1
+Peclet numbers. It has been found that the boundary effect                                 ␪ , ␾ sangular spherical coordinates
+on the thermophoretic motion of a particle is quite compli-                                    ␭ sarb
+cated. The thermophoretic mobility of a particle near a wall                                   ␮ scos ␪
+                                                                                               ␳ sradial cylindrical coordinate, m
+is generally, but not necessarily, a monotonic decreasing
+                                                                                              ␳ f sdensity of the fluid, kg ⴢ my3
+function of the separation parameter, arb. When the value                                ⍀,⍀ sangular velocity of the particle, sy1
+of arb is close to unity, the effect of a lateral wall can speed
+up or slow down the particle velocity relative to its isolated               Subscripts and superscripts
+value depending on the value of the parameter kU of the                                    psparticle
+particle and the thermal boundary condition at the wall. This                            w swall
+behavior reflects the competition between the weak hydrody-                             Ž i . sthe ith reflection
+namic retardation exerted by the neighboring wall on the
+particle migration and the possible, relatively strong ther-                 Literature Cited
+mophoretic enhancement due to the thermal interaction be-                    Bakanov, S. P., ‘‘Thermophoresis in Gases at Small Knudsen Num-
+tween the particle and the lateral wall.                                       bers,’’ Aerosol Sci. Technol., 15, 77 Ž1991..
+                                                                             Batchelor, G. K., and C. Shen, ‘‘Thermophoretic Deposition of Par-
+                                                                               ticles in Gas Flowing Over Cold Surfaces,’’ J. Colloid Interface Sci.,
+Acknowledgment                                                                 107, 21 Ž1985..
+   This research was partly supported by the National Science Coun-          Brock, J. R., ‘‘On the Theory of Thermal Forces Acting on Aerosol
+cil of the Republic of China.                                                  Particles,’’ J. Colloid Sci., 17, 768 Ž1962..
+                                                                             Chen, P. Y., and H. J. Keh, ‘‘Slow Motion of a Slip Spherical Particle
+                                                                               Parallel to One or Two Plane Walls,’’ J. Chin. Inst. Chem. Eng., 34,
+                                                                               123 Ž2003..
+Notation                                                                     Chen, S. H., ‘‘Boundary Effects on a Thermophoretic Sphere in an
+                 asradius of the particle, m                                   Arbitrary Direction of a Plane Surface,’’ AIChE J., 46, 2352 Ž2000..
+               Asthermophoretic mobility defined by Eq. 3, m2 ⴢ sy1 ⴢ        Chen, S. H., and H. J. Keh, ‘‘Axisymmetric Thermophoretic Motion
+                    Ky1                                                        of Two Spheres,’’ J. Aerosol Sci., 26, 429 Ž1995..
+   A n , Bn ,Cn scoefficients in Eq. 20 for the flow field, m nq 1 ⴢ sy1 ,   Friedlander, S. K., Smoke, Dust and Haze, Wiley, New York Ž1977..
+                    m nq 3 ⴢ sy1 , m nq 2 ⴢ sy1                              Ganatos, P., S. Weinbaum, and R. Pfeffer, ‘‘A Strong Interaction
+               Bscoefficient defined right after Eq. A8, m2 ⴢ sy1 ⴢ Ky1        Theory for the Creeping Motion of a Sphere Between Plane Paral-
+             b,csthe respective distances from the particle center to          lel Boundaries. Part 2. Parallel Motion,’’ J. Fluid Mech., 99, 755
+                    the two plates, m                                          Ž1980..
+         C1 ,C2 sdimensionless parameters defined right after Eq. A8         Happel, J., and H. Brenner, Low Reynolds Number Hydrodynamics,
+             Cm sdimensionless coefficient accounting for the fric-            Nijhoff, Dordrecht, The Netherlands Ž1983..
+                    tional slip                                              Keh, H. J., and J. H. Chang, ‘‘Boundary Effects on the Creeping-Flow
+             CU m sC m lra                                                     and Thermophoretic Motions of an Aerosol Particle in a Spherical
+              C s sdimensionless coefficient accounting for the thermal        Cavity,’’ Chem. Eng. Sci., 53, 2365 Ž1998..
+                    slip                                                     Keh, H. J., and S. B. Chen, ‘‘Electrophoresis of a Colloidal Sphere
+               Ct sdimensionless coefficient accounting for the temper-        Parallel to a Dielectric Plane,’’ J. Fluid Mech., 194, 377 Ž1988..
+                    ature jump                                               Keh, H. J., and S. H. Chen, ‘‘Particle Interactions in Thermophore-
+             CU t sC t lra                                                     sis,’’ Chem. Eng. Sci., 50, 3395 Ž1995..
+               Dsdimensionless parameter defined right after Eq. A3          Kennard, E. H., Kinetic Theory of Gases, McGraw-Hill, New York
+     e x ,e y ,e z sunit vectors in rectangular coordinates                    Ž1938..
+     e r ,e␪ ,e␾ sunit vectors in spherical coordinates                      Li, W., and E. J. Davis, ‘‘Measurement of the Thermophoretic Force
+              E⬁ s< ⵜT⬁ <, K ⴢ my1                                             by Electrodynamic Levitation: Microspheres in Air,’’ J. Aerosol Sci.,
+               Gsdimensionless parameter defined right after Eq. A4            26, 1063 Ž1995..
+                k sthermal conductivity of the fluid, W ⴢ my1 ⴢ Ky1          Loyalka, S. K., ‘‘Thermophoretic Force on a Single ParticleᎏI. Nu-
+               k 1 sthermal conductivity of the particle, W ⴢ my1 ⴢ Ky1        merical Solution of the Lineralized Boltzmann Equation,’’ J. Aerosol
+              kU sk 1rk                                                        Sci., 23, 291 Ž1992..
+                 l smean free path of the gas molecules, m                   Lu, S.-Y., and C.-T. Lee, ‘‘Thermophoretic Motion of an Aerosol
+              Pn1 sthe associated Legendre function of order n and de-         Particle in a Non-Concentric Pore,’’ J. Aerosol Sci., 32, 1341 Ž2001..
+                    gree one                                                 Montassier, N., D. Boulaud, and A. Renoux, ‘‘Experimental Study of
+                 r sradial spherical coordinate, m                             Thermophoretic Particle Deposition in Laminar Tube Flow,’’ J.
+              R n scoefficients in Eqs. 11 and 13 for the temperature          Aerosol Sci., 22, 677 Ž1991..
+                    field T, m nq 2                                          Morse, T. F., C. Y. Wang, and J. W. Cipolla, ‘‘Laser-Induced Ther-
+              R n scoefficients in Eq. 12 for the temperature field T1 ,       mophoresis and Particle Deposition Efficiency,’’ J. Heat Transfer,
+                    myn q1                                                     107, 155 Ž1985..
+               T stemperature field in the fluid, K                          O’Brien, V., ‘‘Form Factors for Deformed Spheroids in Stokes Flow,’’
+               T1 stemperature field inside the particle, K                     AIChE J., 14, 870 Ž1968..
+              T0 smean gas temperature in the vicinity of the particle,      O’Neill, M. E., ‘‘A Slow Motion of Viscous Liquid Caused by a Slowly
+                    K                                                          Moving Solid Sphere,’’ Mathematika, 11, 67 Ž1964..
+
+2294                                                     September 2003 Vol. 49, No. 9                                              AIChE Journal
+Sasse, A. G. B. M., W. W. Nazaroff, and A. J. Gadgil, ‘‘Particle Fil-        According to Eq. A1, the translational and angular veloci-
+  ter Based on Thermophoretic Deposition from Nature Convection           ties of the particle can also be expressed in the series form
+  Flow,’’ Aerosol Sci. Technol., 20, 227 Ž1994..
+Simpkins, P. G., S. Greenberg-Kosinski, and J. B. MacChesney,
+  ‘‘Thermophoresis: The Mass Transfer Mechanism in Modified                                 UsU0 e x qU Ž1. qU Ž2. q ⭈⭈⭈                        Ž A2a.
+  Chemical Vapor Deposition,’’ J. Appl. Phys., 50, 5676 Ž1979..
+Talbot, L., R. K. Cheng, R. W. Schefer, and D. R. Willis, ‘‘Thermo-                             ⍀ s ⍀ Ž1. q ⍀ Ž2. q ⭈⭈⭈                         Ž A2b.
+  phoresis of Particles in Heated Boundary Layer,’’ J. Fluid Mech.,
+  101, 737 Ž1980..
+Waldmann, L., and K. H. Schmitt, ‘‘Thermophoresis and Diffusio-           In these expressions, U0 s AE⬁ is the thermophoretic veloc-
+  phoresis of Aerosols,’’ Aerosol Science, C. N. Davies, ed., Aca-        ity of an identical particle suspended freely in the continuous
+  demic Press, New York Ž1966..                                           phase far from the wall given by Eqs. 1 and 3; U Ži. and ⍀ Ži.
+Weinberg, M. C., ‘‘Thermophoretic Efficiency in Modified Chemical
+  Vapor Deposition Process,’’ J. Amer. Ceram. Soc., 65, 81 Ž1982..
+                                                                          are related to ⵜTwŽi. and ©wŽ i. by ŽKeh and Chen, 1995.
+Whitmore, P. J., ‘‘Thermo- and Diffusiophoresis for Small Aerosol
+  Particles,’’ J. Aerosol Sci., 12, 1 Ž1981..                                                                             a2 D
+Williams, M. M. R., ‘‘Thermophoretic Forces Acting on a Spheroid,’’               U Ži. sy A ⵜTwŽ i. 0q ©wŽ i. 0q                    ⵜ 2 ©wŽ i. 0 Ž A3a.
+  J. Phys. D., 19, 1631 Ž1986..                                                                                               6
+Williams, M. M. R., and S. K. Loyalka, Aerosol Science: Theory and
+  Practice, with Special Applications to the Nuclear Industry, Pergamon                                    1
+                                                                                                 ⍀ Ži. s       ⵜ = ©wŽ i. 0                     Ž A3b.
+  Press, Oxford Ž1991..                                                                                    2
+Ye, Y., D. Y. H. Pui, B. Y. H. Liu, S. Opiolka, S. Blumhorst, and H.
+  Fissan, ‘‘Thermophoretic Effect of Particle Deposition on a Free
+  Standing Semiconductor Wafer in a Clean Room,’’ J. Aerosol Sci.,        Here, Ds Ž1q2CU   m
+                                                                                              .y1 and the subscript 0 to variables inside
+  22, 63 Ž1991..                                                          brackets denotes evaluation at the position of the particle
+                                                                          center.
+                                                                             The solution for the first reflected fields from the particle
+Appendix A: Analysis of the Thermophoresis of                             is
+Spherical Particle Parallel to Plane Walls by
+Method of Reflections                                                                       TpŽ1. syGE⬁ a3 ry2 sin ␪ cos ␾                      Ž A4a.
+   In this Appendix, we analyze the steady thermophoretic                           1
+motion of an aerosol sphere with the relative thermal con-                   ©pŽ1. s U0 a3 ry3 Ž 2sin ␪ cos ␾ e r ycos ␪ cos ␾ e␪ qsin ␾ e␾ .
+                                                                                    2
+ductivity, kU , temperature jump coefficient, CU    t , and fric-
+tional slip coefficient, CUm , either parallel to an infinite flat
+                                                                                                                                         Ž A4b.
+wall Ž c™⬁. or on the median plane between two parallel
+plates Ž cs b ., as shown in Figure 1, by the method of reflec-           where Gs Ž1y kU q kU CU    t
+                                                                                                       .Ž2q kU q2 kU CtU .y1. Obviously,
+tions. The effect of the walls on the translational velocity U            y1FGF1r2, with the upper and lower bounds occurring at
+and angular velocity ⍀ of the particle is sought in expansions            the limits kU s 0 and kU ™⬁ Žwhen CU             .
+                                                                                                                   t <1 , respectively.
+of ␭, which equals arb, the ratio of the particle radius to the           The velocity distribution shown in Eq. A4b is identical to the
+distance between the wall and the center of the particle.                 irrotational flow surrounding a rigid sphere moving with ve-
+                                                                          locity U0 e x .
+                                                                             The boundary conditions for the ith reflected fields from
+Motion parallel to an infinite plane wall                                 the wall are derived from Eqs. 6, 7, 17, and 18,
+  For the problem of thermophoretic motion of a spherical
+particle parallel to an insulated plane wall, the governing                                                     ⭸ TwŽi.           ⭸ TpŽi.
+equations ŽEqs. 4 and 15. must be solved by satisfying the                                  z sy b:                       sy                    Ž A5a.
+                                                                                                                 ⭸z           ⭸z
+boundary conditions 5᎐7 and 16᎐18 with c ™⬁. The
+                                                                                                                  ©wŽi. sy ©pŽ i.
+                                                                                                                                                Ž A5b.
+method-of-reflection solution consists of the following series,                                                                                 Ž A5c.
+whose terms depend on increasing powers of ␭                                            r ™⬁, z )y b:                TwŽi. ™ 0
+                                                                                                                                                Ž A5d.
+                                                                                                                     ©wŽi. ™ 0
+
+         T sT0 y E⬁ x qTpŽ1. qTwŽ1. qTpŽ2. qTwŽ2. q ⭈⭈⭈         Ž A1a.       The solution of TwŽ1. is obtained by applying complex
+                                                                          Fourier transforms on x and y in Eqs. 4a, A5a, and A5c
+                                                                          Žtaking is1., with the result
+                 ©s ©pŽ1. q ©wŽ1. q ©pŽ2. q ©wŽ2. q ⭈⭈⭈         Ž A1b.
+                                                                                                                                       2 y3r2
+                                                                                    TwŽ1. syGE⬁ a3 x x 2 q y 2 q Ž z q2 b .                     Ž A6a.
+where subscripts w and p represent the reflections from wall
+and particle, respectively, and the superscript Ž i . denotes the         This reflected temperature field can be interpreted as arising
+ith reflection from that surface. In these series, all the ex-            from the reflection of the imposed field y E⬁ e x from a ficti-
+pansion sets of the corresponding temperature and velocity                tious particle identical to the actual particle, its location be-
+for the fluid phase must satisfy Eqs. 4a and 15. The advan-               ing at the mirror-image position of the actual particle with
+tage of this method is that it is necessary to consider bound-            respect to the plane z sy b Žthat is, at x s 0, y s 0, z s
+ary conditions associated with only one surface at a time.                y2 b .. The solution for ©wŽ1. can be found by fitting the
+
+AIChE Journal                                             September 2003 Vol. 49, No. 9                                                           2295
+boundary conditions Eqs. A5b and A5d with the general so-                                                a rigid sphere moving under a body force field ŽHappel and
+lution to Eq. 15 established by Faxen ŽHappel and Brenner,                                               Brenner, 1983, p. 327..
+1983, p. 323., which results in                                                                             The solution for the second reflected fields from the parti-
+                                                                                                         cle is
+          U0 a3     ⬁        ⬁
+©wŽ1. s       H H e␣ ␤
+           4␲ y⬁ y⬁
+                                     iŽ xq y .y ␬ Ž zq2 b.
+                                                                                                                 1
+                                                                                                         TpŽ2. sy E⬁ w G 2␭3 a3 ry2 sin ␪ cos ␾
+                                                                                                                 8
+                             =  y w 2 ␬ Ž z q b . q1 x i ␣ e z
+                                                                                                                            q3GH ␭4 a4 ry3 cos ␪ sin ␪ cos ␾ q O Ž ␭5a5 .                          Ž A8a.
+
+                                                                                   /5
+                                                           2
+             y w 2 ␬ Ž z q b . y1 x
+                                                  ž    ␣
+                                                       ␬
+                                                               ex q
+                                                                      ␣␤
+                                                                      ␬
+                                                                            ey          d␣ d␤   Ž A6b.
+                                                                                                         ©pŽ2. s
+                                                                                                                   1
+                                                                                                                   32
+                                                                                                                        U0 2G␭3 a3 ry3 Ž 2sin ␪ cos ␾ e r ycos ␪ cos ␾ e␪
+
+                                                                                                                                               B
+where ␬ s Ž ␣ 2 q ␤ 2 .1r2 and is'y1 .
+  The contributions of TwŽ1. and ©wŽ1. to the translational and
+                                                                                                             qsin ␾ e␾ . q 48G       ž         A                /
+                                                                                                                                                    q60C1 ␭4 a2 ry2 cos ␪ sin ␪ cos ␾ e r
+
+angular velocities of the particle are determined by using Eq.
+A3                                                                                                                          q3C2 ␭4 a2 ry2 Ž cos ␾ e␪ ycos ␪ sin ␾ e␾ .
+
+
+                                                                      1                                                                                                 q O Ž ␭4 a4 , ␭5a3 .       Ž A8b.
+                   UtŽ1. sy A             ⵜTwŽ1. r s 0 s                       3
+                                                                          G␭ U0 e x             Ž A7a.
+                                                                      8
+                                                                                                         Here, H s ␣ 1Ž1y kU q2 kU CU     .      Ž           .       Ž
+                                                                                                                                        t , Bs 5C s␩r2 ␳ f T0 ␣ 1 ␣ 2 1q
+                        a2 D                                    1                                        2 kU C U .         Ž      U
+                                                                                                                                     .          Ž
+                                                                                                                t , C1 s ␣ 2 1q2C m , and C 2 s 1q3C m
+                                                                                                                                                       U y1
+                                                                                                                                                        . , with ␣ 1 s
+UhŽ1. s ©wŽ1. q                  ⵜ 2 ©wŽ1.             sy           Ž ␭3 y D␭5 . U0 e x Ž A7b.           Ž3q2 kU q6kU CtU .y1 and ␣ 2 s Ž1q5Cm    U y1
+                                                                                                                                                   . .
+                         6                       rs0
+                                                                8
+                                                                                                            The boundary conditions for the second reflected fields
+                                             1                                                           from the wall are obtained by substituting the results of TpŽ2.
+       U Ž1. sUtŽ1. qUhŽ1. s                      y Ž 1yG . ␭3 q D␭5 U0 e x Ž A7c.                       and ©pŽ2. into Eq. A5, with which Eqs. 4a and 15 can be solved
+                                             8
+                                                                                                         as before to yield
+                                 a                                         3
+                  a⍀ Ž1. s             ⵜ = ©wŽ1. r s 0 sy                      ␭4 U0 e y        Ž A7d.
+                                 2                                        16                                                                            1
+                                                                                                                            ⵜTwŽ2. r s 0 sy                  G 2␭6 q O Ž ␭8 . E⬁ e x               Ž A9a.
+                                                                                                                                                        64
+Equation A7a shows that the reflected temperature field from
+the insulated wall can increase Žif G) 0 or kU - Ž1yCU
+                               U         U y1
+or decrease Žif G- 0 or k ) Ž1yCt . . the translational
+velocity of the thermophoretic particle, while Eq. A7b indi-
+                                                            t
+                                                              .y1 .
+                                                                                                          ©wŽ2. r s 0 s y    ½       1
+                                                                                                                                     256
+                                                                                                                                              4G 1q9ž        B
+                                                                                                                                                             A      /   y45C1 ␭6
+
+
+cates that the reflected velocity field is to decrease this veloc-
+ity; the net effect of the reflected fields is expressed by Eq.
+A7c, which can enhance or retard the movement of the parti-
+                                                                                                                                                                                      5
+                                                                                                                                                                          q O Ž ␭8 . U0 e x        Ž A9b.
+
+cle, depending on the combination of the values of G Žor kU
+and CU    .    Ž      U
+                        .
+        t , D or C m , and ␭.       When Gs 0 Žor kU s Ž1y                                               The contribution of the second reflected fields to the transla-
+  U y1                                                                                                   tional and angular velocities of the particle is obtained by
+Ct . ., the reflected temperature field makes no contribu-
+tion to the thermophoretic velocity. Equation A7c indicates                                              combining Eqs. A3 and A9, which gives
+that the wall correction to the translational velocity of the
+thermophoretic particle is O Ž ␭3 ., which is weaker than that
+obtained for the corresponding sedimentation problem, in
+which the leading boundary effect is O Ž ␭.. Note that, when
+                                                                                                         U Ž2. s   ½    1
+                                                                                                                       256
+                                                                                                                                 4G 2 y4G 1q9   ž           B
+                                                                                                                                                            A   /   y45C1 ␭6 q O Ž ␭8 . U0 e x 5
+the values of CU          U
+                 t and C m are small, the necessary condition                                                                                                                                  Ž A10a.
+for the wall enhancement on the thermophoretic motion to
+occur is a small value of kU and a value of ␭ close to unity                                                                     1                      B
+such that the relation D␭5 ) Ž1yG . ␭3 is warranted.
+   Equation A7d shows that the thermophoretic sphere ro-
+                                                                                                         a⍀ Ž2. s y
+                                                                                                                             1,024       ž   18Gq72
+                                                                                                                                                        A
+                                                                                                                                                             Gq90C1 q15C2 ␭7              /
+tates about an axis that is perpendicular to the direction of
+the applied gradient and parallel to the plane wall. The di-                                                                                                             q O Ž ␭9 . U0 e y     Ž A10b.
+rection of rotation is opposite to that which would occur if
+the sphere were driven to move by a body force. Note that
+the angular velocity ⍀ Ž1. in Eq. A7d does not depend on the                                             The errors for U Ž2. and a⍀ Ž2. are O Ž ␭8 . and O Ž ␭9 ., respec-
+parameters G and D Žsince ©wŽ1. is not a function of G and                                               tively, because the O Ž ␭7 . terms in the expansions of ⵜTwŽ2.
+D .. Also, the wall-induced angular velocity of the ther-                                                and ©wŽ2. vanish at the position of the particle center.
+mophoretic particle is O Ž ␭4 ., which is the same in order as,                                             Obviously, U Ž3. and ␣ ⍀ Ž3. will be O Ž ␭9 . and O Ž ␭10 ., re-
+but different, in its coefficient Žy3r16 vs. 3r32. from that of                                          spectively. With the substitution of Eqs. A7c, A7d, and A10
+
+2296                                                                                    September 2003 Vol. 49, No. 9                                                                AIChE Journal
+into Eq. A2, the particle velocities can be expressed as Us                      and 18, the boundary conditions for TwŽi. and ©wŽi. are found
+Ue x and ⍀ s ⍀ e y with                                                          to be
+
+
+                                                                                                                                    ⭸ TwŽi.           ⭸ TpŽi.
+UsU0 1y½     1
+             8
+                  Ž 1yG . ␭3 q
+                                     D
+                                     8
+                                          ␭5                                                        < z < s b:
+                                                                                                                                       ⭸z
+                                                                                                                                              sy
+                                                                                                                                                    ⭸z
+                                                                                                                                                                           Ž A13a.
+                                                                                                                                                                           Ž A13b.
+                                                                                                                                    ©wŽi. sy ©pŽ i.
+                                                                                                                                                                           Ž A13c.
+  q
+      1
+      256             ž
+            4G 2 y4 1q9
+                                B
+                                A    /   Gy45C1 ␭6 q O Ž ␭8 .      5   Ž A11a.                      r ™⬁, < z < F b                 TwŽi. ™0
+                                                                                                                                    ©wŽi. ™ 0
+                                                                                                                                                                           Ž A13d.
+
+              3             1                    B
+a⍀ sU0 y
+             16
+                   ␭4 y
+                          1024   ž   18Gq72
+                                                 A
+                                                     Gq90C1 q15C2       /          The first wall-reflected fields can be solved by the same
+                                                                                 method as used for a single lateral plate in the previous sub-
+                                                                                 section, with the results
+                                                 = ␭7 q O Ž ␭9 .       Ž A11b.
+                                                                                           GE⬁ a3       ⬁       ⬁    i␣                           cosh Ž ␬ z .
+                                                                                 TwŽ1. s
+                                                                                             2␲
+                                                                                                Hy⬁ Hy⬁ ␬ e ␣ ␤               iŽ xq y .y ␬ b
+                                                                                                                                                  sinh Ž ␬ b .
+                                                                                                                                                                 d␣ d␤
+The particle migrates along the imposed temperature gradi-
+ent at a rate that can increase or decrease as the particle                                                                                                                Ž A14a.
+approaches the wall. Owing to the neglect of inertial effects,
+the wall does not deflect the direction of thermophoresis.                                 U0 a3    ⬁       ⬁                   1
+   For the case that a linear temperature profile is prescribed
+                                                                                 ©wŽ1. s       H H
+                                                                                            2␲ y⬁ y⬁ sinh Ž 2 ␬ b . y2 ␬ b
+                                                                                                                           e ␣ ␤                   iŽ xq y .
+
+
+on the plane wall that is consistent with the far-field distribu-
+tion, namely, the boundary condition Eq. 6 is replaced by Eq.                                =  w y ␬ zcosh Ž ␬ z . q Ž 1q g . sinh Ž ␬ z . x i ␣ e z
+8, the series expansions ŽEqs. A1 and A2., the solution of
+TpŽ1. and ©pŽ1. in Eq. A4, and the boundary conditions for TwŽi.
+and ©wŽi. in Eqs. A5b᎐A5d are still valid, while Eq. A5a be-
+comes
+                                                                                     q w ␬ zsinh Ž ␬ z . y gcosh Ž ␬ z . x
+                                                                                                                                        ž   ␣2
+                                                                                                                                              ␬
+                                                                                                                                                  ex q
+                                                                                                                                                         ␣␤
+                                                                                                                                                         ␬
+                                                                                                                                                                ey
+                                                                                                                                                                     /5   d␣ d␤
+
+                                                                                                                                                                           Ž A14b.
+
+                          z sy b:         TwŽi. syTpŽi.                 Ž A12.
+                                                                                 where ␬ s Ž ␣ 2 q ␤ 2 .1r2 and g s ␬ by ey ␬ b sinhŽ ␬ b .. The
+                                                                                 contributions of TwŽ1. and ©wŽ1. to the particle velocity are de-
+                                                                                 termined using Eq. A3a, which leads to a result similar to
+With this change, it can be shown that the results of the fol-
+                                                                                 Eqs. A7a᎐A7c
+lowing reflected fields and of the particle velocities are also
+obtained from Eqs. A6᎐A11 by replacing G with yG. Thus,
+contrary to the effect of an insulated plane wall, the reflected                                                     UtŽ1. s d1G␭3U0 e x                                   Ž A15a.
+temperature field from a parallel wall with the imposed far-
+field temperature gradient reduces the translational velocity                                           UhŽ1. sy Ž d 2 ␭3 y d 3 D␭5 . U0 e x                               Ž A15b.
+of the particle if G) 0 or kU - Ž1yCU     t
+                                            .y1 and enhances this
+velocity if G- 0 or kU ) Ž1yCU     . y1
+                                        . When   Gs 0 or kU s Ž1                 U Ž1. sUtŽ1. qUhŽ1. s y Ž d 2 y d1G . ␭3 q d 3 D␭5 U0 e x Ž A15c.
+                                 t
+     U y1
+yCt . , the two types of plane wall will produce the same
+effects Žwith no contribution from the reflected temperature                     where
+field. on the thermophoretic motion of the particle. Under
+the condition that the values of CU           U
+                                     t and C m are small and the
+            U
+values of k and ␭ are sufficiently large such that D␭5 ) Ž1q                                                         ⬁        ␳2
+G . ␭3, the net effect of a lateral plane wall prescribed with
+                                                                                                        d1 s    H0 e ␳ y1 d ␳ s 0.300514
+                                                                                                                          2                                                Ž A16a.
+the far-field temperature distribution can enhance the ther-
+mophoretic migration of a particle.                                                                1    ⬁ ␳
+                                                                                                                2
+                                                                                                                    Ž ␳ y ey␳ sinh ␳ .
+                                                                                            d2 s    H
+                                                                                                   2 0              sinh Ž 2 ␳ . y2 ␳
+                                                                                                                                       d ␳ s 0.417956 Ž A16b.
+
+Motion on the median plane between two parallel flat walls
+                                                                                                        1       ⬁              ␳4
+  For the problem of thermophoretic motion of a sphere on                                      d3 s      H
+                                                                                                        6 0 sinh Ž 2 ␳ . y2 ␳
+                                                                                                                              d ␳ s 0.338324                               Ž A16c.
+the median plane between two insulated parallel plates, the
+boundary conditions corresponding to governing Eqs. 4a and
+15 are given by Eqs. 5᎐7 and 16᎐18 with cs b. But, the                             Analogous to the previous case, the results of the second
+angular velocity ⍀ of the particle vanishes now because of                       reflections can be obtained as
+the symmetry. With ␭ s arb<1, the series expansions of
+the temperature, fluid velocity, and particle velocity given by
+Eqs. A1, A2a, and A4 remain valid here. From Eqs. 6, 7, 17,                            TpŽ2. sy E⬁ d1G 2␭3 a3 ry2 sin ␪ cos ␾ q O Ž ␭5a5 .                                 Ž A17a.
+
+AIChE Journal                                                September 2003 Vol. 49, No. 9                                                                                    2297
+          U0                                                                                    ␦nŽ2. Ž r , ␮ . sy Ž nq1 . ryny2 Pn1 Ž ␮ .
+©pŽ2. s         d1G␭3 a3 ry3 Ž 2sin ␪ cos ␾ e r ycos ␪ cos ␾ e␪
+          2                                                                                                                                2ym
+                                                                                                                                    ⬁␬
+                                                                                                                                                                              2 1r2
+                                               qsin ␾ e␾ . q O Ž ␭ a . 5 3
+                                                                                 Ž A17b.                        y Žy n .
+                                                                                                                            m
+                                                                                                                                H0 sinh␶  J Ž ␬␳ . Ž 1y ␮ .
+                                                                                                                                                     X
+                                                                                                                                                     1
+
+                                                                                                                                                         1y m                     m
+                  ⵜTwŽ2. r s 0 sy d12 G 2␭6 q O Ž ␭8 . E⬁ e x                    Ž A18a.                          = c 2 Vnqm Ž c .Ž sinh ␴ .                      Ž cosh ␴ .
+                                                                                                                                                                                  m
+                  ©wŽ2. r s 0 s y d1 d 2 G␭6 q O Ž ␭8 . U0 e x                   Ž A18b.                        y b 2 Vnqm Ž y b .Ž sinh ␻ .
+                                                                                                                                                         1y m
+                                                                                                                                                                  Ž cosh ␻ .
+                                                                                                                                                                  1y m                   m
+and                                                                                                      q J1Ž ␬␳ . ␮ c 2 Vnqm Ž c .Ž cosh ␴ .                              Ž sinh ␴ .
+
+              U Ž2. s y Ž d1 d 2 Gy d12 G 2 . ␭6 q O Ž ␭8 . U0 e x                   Ž A19.                    y b 2 Vnqm Ž y b .Ž cosh ␻ .
+                                                                                                                                                         1y m
+                                                                                                                                                                Ž sinh ␻ .
+                                                                                                                                                                               m
+                                                                                                                                                                                      5 d␬ ŽB2.
+                                                                                                                                ⭸ Pn1 Ž ␮ .
+Note that the ␭4 a2 and ␭4 a4 terms in the expressions for TpŽ2.                                ␦nŽ3. Ž r , ␮ . sy ryny1                        Ž 1y ␮2 .
+                                                                                                                                                               1r2
+
+and ©pŽ2. vanish. With the combination of Eqs. A2a, A15c,                                                                             ⭸␮
+and A19, the particle velocity can be expressed as UsUe x                                                                                          2ym
+                                                                                                                                      m      ⬁␬
+with                                                                                                                  y Žy n . r           H0 sinh␶  J Ž ␬␳ . ␮
+                                                                                                                                                              X
+                                                                                                                                                              1
+
+
+UsU0 1y Ž d 2 y d1G . ␭3 q d 3 D␭5                                                                                = c 2 Vnqm Ž c .Ž sinh ␴ .
+                                                                                                                                                         1y m
+                                                                                                                                                                  Ž cosh ␴ .
+                                                                                                                                                                                  m
+
+
+                             y Ž d1 d 2 Gy d12 G 2 . ␭6 q O Ž ␭8 .                   Ž A20.                     y b 2 Vnqm Ž y b .Ž sinh ␻ .
+                                                                                                                                                         1y m
+                                                                                                                                                                  Ž cosh ␻ .
+                                                                                                                                                                                  m
+
+
+                                                                                                                                1r2                                         1y m                m
+   For the case that the particle is undergoing thermophore-                                       y J1Ž ␬␳ . Ž 1y ␮2 .               c 2 Vnqm Ž c .Ž cosh ␴ .                     Ž sinh ␴ .
+sis on the median plane between two parallel plates on which
+a linear temperature profile consistent with the far-field dis-
+tribution is imposed, the boundary condition given by Eq. 6
+                                                                                                           y b 2 Vnqm Ž y b .Ž cosh ␻ .
+                                                                                                                                                      1y m
+                                                                                                                                                             Ž sinh ␻ .
+                                                                                                                                                                              m
+                                                                                                                                                                                   5 d␬      Ž B3 .
+should be replaced by Eq. 8. In this case, Eqs. A1, A2a, A4,                                    Here
+and A13b᎐A13d are still applicable, while Eq. A13a becomes
+                                                                                                                                                                  Ž     .
+                                                                                                               Ž 2r␲ . 1r2 w nr2x           Ž ␬ < z i < . n y q y 1r2
+                           < z < s b:          TwŽi. syTpŽ i.                        Ž A21.     Vn Ž z i . s
+                                                                                                                 z inq1
+                                                                                                                            Ý Žy2. q q! Ž ny2 qy1. !
+                                                                                                                           qs 0
+
+With this change, it can be shown that the results of the re-                                                                                            = K nyqy3r2 Ž ␬ < z i < .           Ž B4 .
+flected fields and of the particle velocity are also obtained
+from Eqs. A14᎐A20 by replacing G and d1 by yG and d1,                                              ␴ s ␬ Ž z q b. ,         ␻ s ␬ Ž z y c . , ␶ s ␬ Ž bq c . , Ž B5a,b,c .
+respectively, where
+                                                                                                where J1 is the Bessel function of the first kind of order one
+                                           2                                                    and the prime on it denotes differentiation with respect to its
+                               ⬁       ␳
+                      d1 s H0 e ␳ q1 d ␳ s 0.225386
+                                   2                                                 Ž A22.     argument, K ® is the modified Bessel function of the second
+                                                                                                kind of order ®, and the square bracket w ® x denotes the largest
+                                                                                                integer, which is less than or equal to ®. In Eqs. B1᎐B3,
+   Comparing Eq. A20 for the slit case with Eq. A11a for the                                    ms1 if Eq. 6 is used for the boundary condition of the tem-
+case of a single parallel plane, one can find that the wall                                     perature field at the plane walls and ms 0 if Eq. 8 is used.
+effects on the thermophoretic velocity of a particle in the two                                    The starred A n , Bn , and Cn functions in Eq. 21 are de-
+cases are qualitatively similar. However, the assumption that                                   fined by
+the result of the boundary effect for two walls can be ob-
+tained by simple addition of the single-wall effects generally                                                                      1r2
+                                                                                                AUn Ž r , ␮ , ␾ . s Ž 1y ␮2 .             Ž AXn q ␣ nX . cos ␾
+gives a smaller correction to the thermophoretic velocity,
+                                                                                                                            1r2
+while for the corresponding sedimentation problem this ap-                                                 q Ž 1y ␮2 .            Ž AYn q ␣ nY . sin ␾ q ␮ Ž AZn q ␣ nZ . Ž B6a .
+proximation overestimates the wall correction.                                                                                      1r2
+                                                                                                BnU Ž r , ␮ , ␾ . s Ž 1y ␮2 .             Ž BnX q ␤nX . cos ␾
+Appendix B: Definitions of Some Functions in the                                                           q Ž 1y ␮2 .
+                                                                                                                             1r2
+                                                                                                                                   Ž BnY q ␤nY . sin ␾ q ␮ Ž BnZ q ␤nZ . Ž B6b .
+Second Section
+                                                                                                                                    1r2
+  The functions ␦nŽi. with is1, 2, and 3 in Eqs. 13, 14, and                                    CU                       2
+                                                                                                 n Ž r , ␮ , ␾ . s Ž 1y ␮ .               Ž CnX q␥nX . cos ␾
+21 are defined by                                                                                                             1r2
+                                                                                                               q Ž 1y ␮2 .          Ž CYn q␥nY . sin ␾ q ␮ Ž CnZ q␥nZ . Ž B6c .
+                                                    m    ⬁           J1Ž ␬␳ .                  AUU                     X      X
+                                                                                                n Ž r , ␮ , ␾ . s ␮ Ž A n q ␣ n . cos ␾
+␦nŽ1. Ž r , ␮ . s ryny1 Pn1 Ž ␮ . y Ž y n .             H0   ␬ 1ym
+                                                                      sinh␶                                                                                       1r2
+                                                                                                          q ␮ Ž AYn q ␣ nY . sin ␾ y Ž 1y ␮2 .                          Ž AZn q ␣ nZ . Ž B6d .
+                                                        1y m                m
+                  = c 2 Vnqm Ž c .Ž sinh ␴ .                   Ž cosh ␴ .                      BUU                     X     X
+                                                                                                n Ž r , ␮ , ␾ . s ␮ Ž Bn q ␤ n . cos ␾
+                                                        1y m                m
+                 y b 2 Vnqm Ž y b .Ž sinh ␻ .                  Ž cosh ␻ .       d␬    Ž B1 .               q ␮ Ž BnY q ␤nY . sin ␾ y Ž 1y ␮2 .
+                                                                                                                                                                  1r2
+                                                                                                                                                                        Ž BnZ q ␤nZ . Ž B6e .
+
+2298                                                                        September 2003 Vol. 49, No. 9                                                                     AIChE Journal
+                          X    X
+ CUU
+  n Ž r , ␮ , ␾ . s ␮ Ž C n q ␥n . cos ␾                                            CUUU
+                                                                                     n   Ž r , ␮ , ␾ . sy Ž CnX q␥nX . sin ␾ q Ž CnY q␥nY . cos ␾      Ž B6i .
+                                                  2 1r2
+               q ␮ Ž CYn q␥nY . sin ␾ y Ž 1y ␮ .          Ž CnZ q␥nZ . Ž B6f .
+                                                                                 Here, the primed A n , Bn , Cn , ␣ n , ␤n , and ␥n are functions of
+AUUU
+ n   Ž r , ␮ , ␾ . sy Ž AXn q ␣ nX . sin ␾ q Ž AYn q ␣ nY . cos ␾      Ž B6g.    the position in Eq. 20.
+BUUU
+ n   Ž r , ␮ , ␾ . sy Ž BXn q ␤nX . sin ␾ q Ž BnY q ␤nY . cos ␾        Ž B6h .   Manuscript recei®ed July 11, 2002, and re®ision recei®ed Feb. 24, 2003.
+
+
+
+
+  AIChE Journal                                                September 2003 Vol. 49, No. 9                                                           2299
+

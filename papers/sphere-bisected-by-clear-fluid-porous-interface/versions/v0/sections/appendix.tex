@@ -1,0 +1,92 @@
+\section{Modal construction of the ring Green's function}
+\label{app:green}
+
+This appendix gives the steps behind \cref{sec:green}: the modal flows of each medium, the Hankel amplitudes of the ring forces, the free-space solution of a ring in modal form, and the interface systems that give the correction amplitudes. Throughout, $k > 0$ is the radial wavenumber, $s = (k^2 + \alpha_j^2)^{1/2}$ in medium $j$, and the azimuthal order $m$ is fixed by the problem ($m = 0$ or $1$).
+
+\subsection{Poloidal and toroidal flows of one wavenumber}
+\label{app:modes}
+
+With $S = J_m(k\rho)\cos m\phi$, the poloidal velocity $\bm{u} = W(z) S\,\bm{e}_z + A(z)\nabla_h S$ has divergence
+\begin{equation}
+\nabla\cdot\bm{u} = \left(W' - k^2 A\right) S,
+\label{eq:app_div}
+\end{equation}
+because $\nabla_h^2 S = -k^2 S$ for the Bessel function of order $m$. Setting $W = f$ and $A = f'/k^2$ removes it. The horizontal components of the momentum equation $\nabla p = \lambda_j(\nabla^2 - \alpha_j^2)\bm{u}$ are satisfied by $p = P(z) S$ with $P = \lambda_j(A'' - s^2 A) = \lambda_j(f''' - s^2 f')/k^2$, since $(\nabla^2 - \alpha_j^2)(A\nabla_h S) = (A'' - s^2 A)\nabla_h S$. The vertical component then requires
+\begin{equation}
+P' = \lambda_j\left(f'' - s^2 f\right),
+\label{eq:app_vert}
+\end{equation}
+which, with the expression for $P$, is the fourth-order equation $f'''' - (k^2 + s^2) f'' + k^2 s^2 f = 0$, that is $(\partial_z^2 - k^2)(\partial_z^2 - s^2)f = 0$. Its solutions are $\e^{\pm kz}$ and $\e^{\pm sz}$ when $\alpha_j > 0$, and $\e^{\pm kz}$ and $z\e^{\pm kz}$ when $\alpha_j = 0$. The pair
+\begin{equation}
+f_1 = \e^{-\varsigma kz}, \qquad f_2 = \frac{\e^{-\varsigma sz} - \e^{-\varsigma kz}}{s - k},
+\label{eq:app_modes}
+\end{equation}
+with $\varsigma = \pm 1$ the direction of decay, spans both cases continuously, since $f_2 \to -\varsigma z\e^{-\varsigma kz}$ as $s \to k$. For $(s - k)(|z| + 4/k) < 10^{-3}$, $f_2$ and its first three derivatives are evaluated from the first four terms of the Taylor series of $g(\kappa) = (-\varsigma\kappa)^{n}\e^{-\varsigma\kappa z}$ about $\kappa = k$, where $n = 0, \dots, 3$ is the order of the derivative, which avoids the cancellation in the difference quotient. The traction on a plane $z = $ constant is $\bm{\sigma}\cdot\bm{e}_z = (-p + 2\lambda_j\,\partial_z u_z)\bm{e}_z + \lambda_j(\partial_z\bm{u}_h + \nabla_h u_z)$, with $\bm{u}_h$ the horizontal velocity, which gives
+\begin{equation}
+\bm{\sigma}\cdot\bm{e}_z = T_W S\,\bm{e}_z + T_A\nabla_h S, \qquad T_W = -P + 2\lambda_j f', \qquad T_A = \lambda_j\left(A' + W\right) = \lambda_j\left(\frac{f''}{k^2} + f\right).
+\label{eq:app_trac_pol}
+\end{equation}
+The toroidal velocity $\bm{u} = B(z)\,\bm{e}_z\times\nabla_h S_s$ is divergence-free and horizontal, carries no pressure, and satisfies the momentum equation when $B'' = s^2 B$; its traction is $\bm{\sigma}\cdot\bm{e}_z = \lambda_j B'\,\bm{e}_z\times\nabla_h S_s$, so $T_B = \lambda_j B'$. In cylindrical components, the velocity amplitudes used in the computations are
+\begin{equation}
+u_\rho = k A J_m'(k\rho)\cos m\phi - \frac{mB}{\rho}J_m(k\rho)\cos m\phi, \qquad u_\phi = \left(-\frac{mA}{\rho}J_m(k\rho) + kBJ_m'(k\rho)\right)\sin m\phi, \qquad u_z = W J_m(k\rho)\cos m\phi,
+\label{eq:app_components}
+\end{equation}
+where the toroidal terms of order $m = 0$ are taken with $\sin m\phi$ replaced by $1$ (the swirl problem).
+
+\subsection{Hankel amplitudes of the ring forces}
+\label{app:ringforce}
+
+A ring force density $\bm{f} = \delta(\rho - \rho_0)\delta(z - z_0)\bm{F}(\phi)/(2\pi\rho_0)$ is written on the plane $z = z_0$ as $\delta(z - z_0)\int_0^\infty[\hat f_W S\,\bm{e}_z + a\,\nabla_h S + b\,\bm{e}_z\times\nabla_h S_s]\,k\,\dd k$, and the amplitudes follow from the Hankel inversion $\delta(\rho - \rho_0)/(2\pi\rho_0) = \int_0^\infty [J_n(k\rho_0)/(2\pi)] J_n(k\rho)\,k\,\dd k$, valid for any order $n$. For the vertical force, $\hat f_W = F_z J_m(k\rho_0)/(2\pi)$ directly. For $m = 0$, the radial force gives $\nabla_h J_0(k\rho) = -kJ_1(k\rho)\bm{e}_\rho$, so $a = -F_\rho J_1(k\rho_0)/(2\pi k)$, and the azimuthal force gives $\bm{e}_z\times\nabla_h J_0 = -kJ_1\bm{e}_\phi$, so $b = -F_\phi J_1(k\rho_0)/(2\pi k)$. For $m = 1$ the horizontal pattern $F_\rho\cos\phi\,\bm{e}_\rho - F_\phi\sin\phi\,\bm{e}_\phi$ is matched by
+\begin{subequations}
+\label{eq:app_m1}
+\begin{align}
+a\,kJ_1' - b\,\frac{J_1}{\rho} &= F_\rho\,\frac{\delta(\rho - \rho_0)}{2\pi\rho_0}, \\
+-a\,\frac{J_1}{\rho} + b\,kJ_1' &= -F_\phi\,\frac{\delta(\rho - \rho_0)}{2\pi\rho_0},
+\end{align}
+\end{subequations}
+under the integral, where the Bessel functions have the argument $k\rho$. Subtracting and adding the two rows and using $kJ_1' + J_1/\rho = kJ_0$ and $kJ_1' - J_1/\rho = -kJ_2$ separates them into Hankel transforms of orders $0$ and $2$, with the result
+\begin{equation}
+\begin{gathered}
+a = \frac{\hat g}{2\pi}, \qquad b = -\frac{\hat h}{2\pi}, \qquad \hat g = \frac{\hat Q + \hat R}{2}, \qquad \hat h = \frac{\hat Q - \hat R}{2},\\
+\hat Q = \frac{(F_\rho + F_\phi)J_0(k\rho_0)}{k}, \qquad \hat R = -\frac{(F_\rho - F_\phi)J_2(k\rho_0)}{k}.
+\end{gathered}
+\label{eq:app_gh}
+\end{equation}
+Since the traction on the plane of the ring jumps by minus the force density, $[T_A] = -a$, $[T_W] = -\hat f_W$ and $[T_B] = -b$ across $z = z_0$, which are the jumps quoted in \cref{sec:green} for $m = 0$ and give $[T_A] = -\hat g/(2\pi)$, $[T_W] = -F_z J_1(k\rho_0)/(2\pi)$ and $[T_B] = \hat h/(2\pi)$ for $m = 1$.
+
+\subsection{Free-space field in modal form and the interface systems}
+\label{app:systems}
+
+In an unbounded medium $X$, the field of the ring is, for each $k$, a combination of the two modes \cref{eq:app_modes} decaying upwards ($\varsigma = 1$, argument $z - z_0$) above the ring and of the two decaying downwards ($\varsigma = -1$) below it. The four amplitudes follow from continuity of $A$ and $W$ and from the jumps of $T_A$ and $T_W$ at $z = z_0$, a $4\times 4$ linear system whose matrix, made of the mode values at zero argument, is the same for every ring in medium $X$ and is inverted once for each $k$. The toroidal part is $B = \hat a\,\e^{-s|z - z_0|}$, and the jump $[T_B] = -2\lambda_X s\hat a$ gives $\hat a = -[T_B]/(2\lambda_X s)$.
+
+At the interface the free-space field supplies the incident amplitudes $(A^{i}, W^{i}, T_A^{i}, T_W^{i})$ and $(B^{i}, T_B^{i})$, evaluated at $z = 0$ from the modes that decay towards the interface. The correction consists of the reflected modes in $X$, which decay away from the interface into $X$, with amplitudes $(r_1, r_2)$ and $r_B$, and of the transmitted modes in the other medium $Y$, with amplitudes $(t_1, t_2)$ and $t_B$. Substituting the sum into \cref{eq:interface_modal} gives, for a ring in the clear liquid ($X = C$),
+\begin{equation}
+\begin{gathered}
+\sum_{n=1}^{2} r_n\,\bm{s}^{C}_n - \sum_{n=1}^{2} t_n\,\bm{s}^{P}_n = -\bm{s}^{i},\\
+\bm{s} = \left(A,\ W,\ T_W,\ -T_A - \beta_s\alpha\sqrt{\lambda}\,A\right)^{\top}\ \text{on the clear side}, \qquad \bm{s} = \left(A,\ W,\ T_W,\ -T_A\right)^{\top}\ \text{on the porous side},
+\end{gathered}
+\label{eq:app_pol_system}
+\end{equation}
+where $\bm{s}^{C}_n$ and $\bm{s}^{P}_n$ are the state vectors of the reflected and transmitted modes at $z = 0$ and $\bm{s}^{i}$ that of the incident field; the last row is the stress-jump condition $T_A^P - T_A^C - \beta_s\alpha\sqrt{\lambda}A^C = 0$, and a ring in the porous medium gives the same system with the roles of the two state vectors exchanged. The $4\times 4$ matrix depends only on $k$ and on the media. The toroidal conditions reduce to
+\begin{equation}
+B^{i} + r_B = t_B, \qquad \lambda\,T^{P}_{B}(t_B) - \left[T_B^{i} + T^{C}_{B}(r_B)\right] = \beta_s\alpha\sqrt{\lambda}\left(B^{i} + r_B\right),
+\label{eq:app_tor_system}
+\end{equation}
+for a ring in the clear liquid, where $T^{C}_{B}(r_B) = \lambda_C s_C r_B$ and $T^{P}_{B}(t_B) = -s_P t_B$ are the tractions of the decaying toroidal modes at $z = 0$, with $s_C = k$ and $s_P = (k^2 + \alpha^2)^{1/2}$; it is solved by Cramer's rule. With the amplitudes known for every $k$, the field of the correction at any point follows from \cref{eq:app_components} by the inverse Hankel transform \cref{eq:hankel}.
+
+\section{Local flow at the contact circle}
+\label{app:corner}
+
+Near the contact circle, at distances $\varrho$ small compared with the radius of the sphere and with the screening length $1/\alpha$, the meridian plane contains a straight wall (the sphere surface) and a ray normal to it (the interface). Polar coordinates $(\varrho, \omega)$ centred on the contact circle are chosen so that the clear liquid occupies $-\pi/2 < \omega < 0$, the porous medium $0 < \omega < \pi/2$, and the wall is $\omega = \pm\pi/2$. The curvature of the sphere, the azimuthal curvature of the circle, the Darcy term $\lambda\alpha^2\bm{u}$ and the stress jump $\beta_s\alpha\sqrt{\lambda}\,\bm{u}_h$ are all smaller than the viscous stresses by a factor of order $\varrho$, so at leading order the flow is two-dimensional Stokes flow in two right-angled wedges of viscosities $1$ and $\lambda$. Subtracting the rigid-body velocity of the wall, which is locally uniform, leaves a homogeneous problem. Following Moffatt~\cite{moffatt1964viscous}, the stream function in each wedge is $\psi = \varrho^{p+1}F(\omega)$ with
+\begin{equation}
+F(\omega) = a_1\cos(p+1)\omega + a_2\sin(p+1)\omega + a_3\cos(p-1)\omega + a_4\sin(p-1)\omega,
+\label{eq:app_corner_f}
+\end{equation}
+which solves the biharmonic equation. The velocity components $u_\varrho = \varrho^{p}F'$ and $u_\omega = -(p+1)\varrho^{p}F$ behave as $\varrho^{p}$, and the shear and normal stresses
+\begin{equation}
+\sigma_{\varrho\omega} = \mu\varrho^{p-1}\left[F'' + (1 - p^2)F\right], \qquad \sigma_{\omega\omega} = -\varrho^{p-1}\left[\Pi(\omega) + 2p\mu F'\right],
+\label{eq:app_corner_stress}
+\end{equation}
+behave as $\varrho^{p-1}$, where $\mu$ is the viscosity of the wedge ($1$ or $\lambda$) and $\varrho^{p-1}\Pi$ is the pressure, with $\Pi = 4p\mu\left[a_3\sin(p-1)\omega - a_4\cos(p-1)\omega\right]$ from the radial momentum equation. On the wall, impermeability requires $F = 0$, and no slip requires $F' = 0$. For a finite slip coefficient the slip condition \cref{eq:bc_slip} reads $\beta u_\varrho = \sigma_{\varrho\omega}$; its left side is of order $\varrho^{p}$ and its right side of order $\varrho^{p-1}$, so at leading order it becomes $\sigma_{\varrho\omega} = 0$, a shear-free wall. On the interface $\omega = 0$, $u_\varrho$, $u_\omega$, $\sigma_{\varrho\omega}$ and $\sigma_{\omega\omega}$ are continuous. The eight conditions form a homogeneous linear system for the eight coefficients of the two wedges, and nontrivial solutions exist when its determinant $\Delta(p; \lambda)$ vanishes.
+
+The real roots in $0 < p < 2.5$ are found by locating the sign changes of $\Delta$ on a fine grid and refining them by Brent's method. For the no-slip wall and $\lambda \neq 1$, the smallest root lies below one, for example $p = \valCornerPtwo$ for $\lambda = 1/2$ and $2$, $p = \valCornerPfive$ for $\lambda = 1/5$ and $5$, and $p = \valCornerPtwenty$ for $\lambda = 20$, and $p$ decreases as the viscosity contrast grows. The invariance under $\lambda \to 1/\lambda$ follows from exchanging the two wedges ($\omega \to -\omega$) and dividing all stresses by $\lambda$, which maps the system onto itself. Since $p > 0$, the velocity is continuous and the stress, of order $\varrho^{p-1}$, is integrable over the surface, so the force and torque are finite; the singularity is weaker than the $\varrho^{-1}$ of a contact line on a free surface, whose integral diverges logarithmically~\cite{oneill1986slip}. For $\lambda = 1$ the interface conditions are identities, the wedges form a half-plane bounded by a no-slip wall, and the roots are the integers, so the local flow is regular. For the shear-free wall the determinant vanishes only at integer $p$ for every $\lambda$ tested, so a slipping sphere has a regular leading-order corner flow. The leading root controls the error of the method of \cref{sec:collocation}: a representation by fields that are smooth at the contact circle approximates $\varrho^{p}$ with an error that decreases algebraically with the resolution, which is the slow convergence observed for no-slip spheres with $\lambda \neq 1$ in \cref{tab:convergence}.

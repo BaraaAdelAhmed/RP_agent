@@ -1,0 +1,870 @@
+=================== main.tex
+diff --git a/home/user/RP_agent/papers/sphere-bisected-by-clear-fluid-porous-interface/versions/v1/main.tex b/home/user/RP_agent/papers/sphere-bisected-by-clear-fluid-porous-interface/main.tex
+index c2a376f..25291d0 100644
+--- a/home/user/RP_agent/papers/sphere-bisected-by-clear-fluid-porous-interface/versions/v1/main.tex
++++ b/home/user/RP_agent/papers/sphere-bisected-by-clear-fluid-porous-interface/main.tex
+@@ -43,4 +43,6 @@
+
+\newcommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}
+{+\newif\ifshowfindings \showfindingstrue+}
+{+\newcommand{\finding}[1]{\ifshowfindings\textcolor{blue}{#1}\else#1\fi}+}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\e}{\mathrm{e}}
+@@ -360,5 +362,7 @@
+\input{sections/problem_formulation}
+\input{sections/analysis}
+{+\input{sections/accuracy}+}
+\input{sections/results}
+{+\input{sections/flow}+}
+\input{sections/conclusion}
+\appendix \crefalias{section}{appendix} \crefalias{subsection}{subappendix}
+
+=================== references.bib
+diff --git a/home/user/RP_agent/papers/sphere-bisected-by-clear-fluid-porous-interface/versions/v1/references.bib b/home/user/RP_agent/papers/sphere-bisected-by-clear-fluid-porous-interface/references.bib
+index 68a4e7e..9a67190 100644
+--- a/home/user/RP_agent/papers/sphere-bisected-by-clear-fluid-porous-interface/versions/v1/references.bib
++++ b/home/user/RP_agent/papers/sphere-bisected-by-clear-fluid-porous-interface/references.bib
+@@ -254,2 +254,62 @@
+  pages = {110--112}
+}
+
+{+@article{goldman1967slow,+}
+{+  title = {Slow viscous motion of a sphere parallel to a plane wall---I Motion through a quiescent fluid},+}
+{+  volume = {22},+}
+{+  ISSN = {0009-2509},+}
+{+  url = {http://dx.doi.org/10.1016/0009-2509(67)80047-2},+}
+{+  DOI = {10.1016/0009-2509(67)80047-2},+}
+{+  number = {4},+}
+{+  journal = {Chemical Engineering Science},+}
+{+  publisher = {Elsevier BV},+}
+{+  author = {Goldman, A.J. and Cox, R.G. and Brenner, H.},+}
+{+  year = {1967},+}
+{+  month = Apr,+}
+{+  pages = {637--651}+}
+{+}+}
+
+{+@article{beavers1967boundary,+}
+{+  title = {Boundary conditions at a naturally permeable wall},+}
+{+  volume = {30},+}
+{+  ISSN = {1469-7645},+}
+{+  url = {http://dx.doi.org/10.1017/S0022112067001375},+}
+{+  DOI = {10.1017/s0022112067001375},+}
+{+  number = {1},+}
+{+  journal = {Journal of Fluid Mechanics},+}
+{+  publisher = {Cambridge University Press (CUP)},+}
+{+  author = {Beavers, Gordon S. and Joseph, Daniel D.},+}
+{+  year = {1967},+}
+{+  month = Oct,+}
+{+  pages = {197--207}+}
+{+}+}
+
+{+@article{faucheux1994confined,+}
+{+  title = {Confined Brownian motion},+}
+{+  volume = {49},+}
+{+  ISSN = {1095-3787},+}
+{+  url = {http://dx.doi.org/10.1103/PhysRevE.49.5158},+}
+{+  DOI = {10.1103/physreve.49.5158},+}
+{+  number = {6},+}
+{+  journal = {Physical Review E},+}
+{+  publisher = {American Physical Society (APS)},+}
+{+  author = {Faucheux, Luc P. and Libchaber, Albert J.},+}
+{+  year = {1994},+}
+{+  month = June,+}
+{+  pages = {5158--5163}+}
+{+}+}
+
+{+@article{brenner1961slow,+}
+{+  title = {The slow motion of a sphere through a viscous fluid towards a plane surface},+}
+{+  volume = {16},+}
+{+  ISSN = {0009-2509},+}
+{+  url = {http://dx.doi.org/10.1016/0009-2509(61)80035-3},+}
+{+  DOI = {10.1016/0009-2509(61)80035-3},+}
+{+  number = {3-4},+}
+{+  journal = {Chemical Engineering Science},+}
+{+  publisher = {Elsevier BV},+}
+{+  author = {Brenner, Howard},+}
+{+  year = {1961},+}
+{+  month = Dec,+}
+{+  pages = {242--251}+}
+{+}+}
+
+=================== sections/abstract.tex
+diff --git a/home/user/RP_agent/papers/sphere-bisected-by-clear-fluid-porous-interface/versions/v1/sections/abstract.tex b/home/user/RP_agent/papers/sphere-bisected-by-clear-fluid-porous-interface/sections/abstract.tex
+index 72235d0..cbae3c3 100644
+--- a/home/user/RP_agent/papers/sphere-bisected-by-clear-fluid-porous-interface/versions/v1/sections/abstract.tex
++++ b/home/user/RP_agent/papers/sphere-bisected-by-clear-fluid-porous-interface/sections/abstract.tex
+@@ -5,6 +5,6 @@
+\item What we do: the full resistance matrix (normal and parallel translation, rotation about the normal and in the plane, and their coupling) by a method of fundamental solutions whose rings carry the exact two-medium Green's function, so that only the sphere conditions are approximated; a local corner analysis guides the discretisation.
+\item Accuracy: exact limits reproduced to \valValLimitErr, an independent solver to \valValAboveErr, and a convergence error below \valConvMaxErr\% over $\alpha \le 10$.
+\item Key results: the porous half carries up to \valShareNtTenFive{} of the force at $\alpha = 10$; the interface interaction changes the coefficients by up to \valHalfMaxDev\% relative to the sum of the two halves; a torque-free sphere rolls along the more resistive medium, with a sign change at $\alpha = \valCrossHalf$ for $\lambda = 0.5$; the stress jump changes the parallel drag by \valJumpPtMax\% to \valJumpPtPlus\%; Brownian diffusion across the interface is slower than along it, $D_n/D_p$ down to \valAnisMin{} for $\beta_s = 0$ and \valAnisBsMinusTen{} for $\beta_s = [--1$.-]{+-1$, but reverses to \valAnisBsPlusMax{} for $\beta_s = 1$; slip reduces the drag most when the screening length is a fraction of the radius ($\alpha \approx 3$); in normal translation the expelled liquid returns into the matrix through a closed eddy in the clear liquid.+}
+\item Implication: a mobility table for bisected particles, a measurable rolling signature of the interface, and a dissipation budget that shows when Darcy friction takes [-over.-]{+over, and a diffusion anisotropy that could be used to measure the stress-jump coefficient.+}
+\end{itemize}
+\end{abstract}
+
+=================== sections/accuracy.tex
+diff --git a/home/user/RP_agent/papers/sphere-bisected-by-clear-fluid-porous-interface/sections/accuracy.tex b/home/user/RP_agent/papers/sphere-bisected-by-clear-fluid-porous-interface/sections/accuracy.tex
+new file mode 100644
+index 0000000..0e096b0
+--- /dev/null
++++ b/home/user/RP_agent/papers/sphere-bisected-by-clear-fluid-porous-interface/sections/accuracy.tex
+@@ -0,0 +1,119 @@
+{+\section{Accuracy of the computed resistance}+}
+{+\label{sec:accuracy}+}
+
+{+A method that builds the interface into its basis functions is only as good as two things that cannot be seen from the coefficients themselves: the evaluation of the two-medium Green's function and the resolution of the corner at the contact circle. Since there is no exact solution of the bisected problem to compare with, accuracy has to be established indirectly, by exact limits that test each part of the method separately, by error indicators that the method does not enforce, and by convergence under refinement. This matters here because several of the physical effects discussed below, such as the coupling between translation and rotation, are differences of a few per cent between large numbers.+}
+
+{+\subsection{Exact limits and error indicators}+}
+{+\label{sec:limits}+}
+
+{+Three properties make the accuracy of the method checkable. First, the method is exact apart from the surface conditions, so the maximum of the surface residual over a fine set of points, independent of the collocation points, bounds the error of the flow near the sphere. Through the reciprocal theorem, the same residual also controls the error of the loads. Second, the reciprocal identity of \cref{sec:resistance}, which states that the torque per unit parallel translation equals the force per unit parallel rotation, is not built into the method: the two coupling coefficients come from different problems, and their difference measures the error of the coupled block. Third, the convergence with the number of rings can be compared with the local analysis of \cref{app:corner}. When the surface is no-slip and $\lambda \neq 1$, the true flow behaves as $\xi^{\nu}$ near the contact circle, which a finite sum of fields that are smooth there can only approximate. The error then decreases algebraically rather than geometrically with $N_r$, and the graded rings and nodes only reduce its constant. For $\lambda = 1$ or a slipping surface the local flow is regular and the convergence is faster.+}
+
+{+The method also contains several exact limits, each of which tests a different part of it. When both media are clear liquids of the same viscosity ($\lambda = 1$, $\alpha = 0$), the interface is a fictitious plane, and the coefficients reduce to those of the unbounded slip sphere, $K_n^t = K_p^t = 6\pi(\beta + 2)/(\beta + 3)$, $K_n^r = K_p^r = 8\pi\beta/(\beta + 3)$ and $K^c = 0$~\cite{happel1983low}; this limit tests the ring fields, the modal transmission through a fictitious interface and the collocation together. When both media are the same Brinkman medium, which the solver allows by setting $\lambda_C = \lambda$ and $\alpha_C = \alpha$, the coefficients reduce to those of a slip sphere in an unbounded Brinkman medium derived by Faltas et al.~\cite{faltas2021mobilities}; for a no-slip sphere they are+}
+{+\begin{equation}+}
+{+K^t = 6\pi\lambda\left(1 + \alpha + \frac{\alpha^2}{9}\right), \qquad K^r = \frac{8\pi\lambda}{3}\,\frac{\alpha^2 + 3\alpha + 3}{1 + \alpha},+}
+{+\label{eq:brinkman_sphere}+}
+{+\end{equation}+}
+{+where the force is the integral of the surface traction. The familiar coefficient $\alpha^2/3$ in place of $\alpha^2/9$ includes in addition the Darcy force $\lambda\alpha^2\cdot 4\pi/3$ on the liquid that would occupy the volume of the sphere; we confirmed \cref{eq:brinkman_sphere} independently from the stream-function solution of the Brinkman sphere. Consider next two clear liquids of viscosities $1$ and $\lambda$ ($\alpha = 0$) and a no-slip surface. Exchanging the media and dividing all stresses by $\lambda$ maps the problem for $\lambda$ onto the mirror image $z \to -z$ of the problem for $1/\lambda$, which reverses the sign of the coupling and gives the duality+}
+{+\begin{equation}+}
+{+K(\lambda) = \lambda\,K(1/\lambda) \quad \text{for } K \in \{K_n^t, K_n^r, K_p^t, K_p^r\}, \qquad K^c(\lambda) = -\lambda\,K^c(1/\lambda).+}
+{+\label{eq:duality}+}
+{+\end{equation}+}
+{+Finally, when the sphere is moved wholly into the clear liquid, the same code describes a sphere above a Brinkman half-space with a stress jump. This problem can be solved by a completely different method, a Lamb expansion about the sphere coupled to a Fourier representation of the half-space, and the comparison tests the reflected and transmitted fields of the Green's function away from the contact circle. At the other end of the permeability range, $\alpha \to \infty$, no exact result is available, but the scaling is clear. The porous medium approaches a Darcy medium in which the disturbance is confined to layers of thickness $1/\alpha$ along the sphere and the interface. The porous hemisphere then carries a force of order $\lambda\alpha^2$, the pressure force of potential Darcy flow, plus a Brinkman boundary-layer correction of order $\lambda\alpha$, whereas the clear hemisphere sees a liquid bounded by a nearly impermeable but stress-transmitting plane. This estimate is used in \cref{sec:coefficients} to interpret the large-$\alpha$ behaviour.+}
+
+{+\subsection{Convergence and validation}+}
+{+\label{sec:validation}+}
+
+{+The parameters of the computations are listed in \cref{tab:parameters}. The coefficients were computed on $201$ values of $\alpha$, spaced geometrically between $0.01$ and $10$, for the viscosity ratios $\lambda = 0.5$, $1$, $2$ and $5$, the slip parameters $\beta = \infty$ (no slip), $10$, $1$ and $0.1$, and the stress-jump coefficients $\beta_s = -1$, $-0.5$, $0$, $0.5$ and $1$, the last set with $N_r = 16$ throughout. A second set covers $201$ values of $\beta$ between $0.01$ and $1000$ at four values of $\alpha$. The upper limit $\alpha = 10$ is set by the method, because at larger $\alpha$ the porous rings must lie within a fraction of a radius of the surface to resolve the Brinkman layer and the convergence in $N_r$ slows down. The coefficients are reported in the normalised forms \cref{eq:normalised}, which equal one for a no-slip sphere in an unbounded clear liquid.+}
+
+{+\begin{table}[!htbp]+}
+{+\centering+}
+{+\caption{Discretisation parameters of the method of fundamental solutions used for all results.}+}
+{+\label{tab:parameters}+}
+{+\begin{tabular}{@{}llr@{}}+}
+{+\toprule+}
+{+Quantity & Symbol & Value \\+}
+{+\midrule+}
+{+Rings per hemisphere ($\alpha \le 3$ / $\alpha > 3$) & $N_r$ & $12$ / $16$ \\+}
+{+Corner rings per side, distances & $N_c$, $d_\ell$ & $2$; $0.25$, $0.125$ \\+}
+{+Radius of the interior ring hemisphere & $R_C$, $R_P$ & $0.6$, $\max(0.6, 1 - 3/\alpha)$ \\+}
+{+Collocation points per hemisphere, grading & $N_s$, $\gamma$ & $3N_r$, $2$ \\+}
+{+Quadrature nodes for the loads per hemisphere & $N_f$ & $60$ \\+}
+{+Wavenumber cut-off & $k_{\max}$ & $30/\min|z_0|$ \\+}
+{+Gauss nodes per wavenumber panel, panel width & & $10$, $2$ \\+}
+{+Azimuthal nodes of the free-space ring fields & $N_\phi$ & $\max(128, 30\rho_0/d)$ \\+}
+{+\bottomrule+}
+{+\end{tabular}+}
+{+\end{table}+}
+
+{+\Cref{tab:convergence} shows the five coefficients for six cases as the number of rings grows from $12$ to $24$ per hemisphere; the cases cover equal and unequal viscosities, a stress jump, strong screening and slip. For $\lambda = 1$ (cases A and D) the coefficients are converged to all five digits at $N_r = 12$, as expected from the regular corner flow. For the no-slip cases with $\lambda = 2$ and $5$ (B and C) they still drift in the fourth or fifth digit up to $N_r = 24$, the algebraic convergence caused by the corner singularity. The slowest convergence occurs for strong screening with $\alpha = 10$, $\lambda = 5$ and $\beta = 1$ (case F), where the porous rings must resolve a boundary layer of thickness $0.1$ and $f_p$ changes in the third digit between $N_r = 12$ and $16$. Over all cases the production discretisation differs from the result with $N_r = 24$ by at most \valConvMaxErr\% in the four diagonal coefficients, and the coupling coefficient by at most \valConvCoupErr\% of $K_p^t$. The two values of the coupling, from the force in the rotation problem and from the torque in the translation problem (columns $c$ and $c'$), agree to \valConvRecip\% of $K_p^t$, as the reciprocal theorem requires. In case F the coupling is two orders of magnitude smaller than in the other cases, so only its first digit is reliable there; it is so small that the parallel motion is practically uncoupled.+}
+
+{+\begin{table}[!htbp]+}
+{+\centering+}
+{+\caption{Convergence of the normalised coefficients \cref{eq:normalised} with the number of rings $N_r$ per hemisphere. Cases: A, $(\alpha, \lambda, \beta_s, \beta) = (1, 1, 0, \infty)$; B, $(2, 2, 0.5, \infty)$; C, $(2, 5, 0, \infty)$; D, $(10, 1, 0, \infty)$; E, $(2, 2, 0, 1)$; F, $(10, 5, 0, 1)$. The coupling is computed from the force in the rotation problem ($c$) and from the torque in the translation problem ($c'$).}+}
+{+\label{tab:convergence}+}
+{+\small+}
+{+\begin{tabular}{@{}clrrrrrr@{}}+}
+{+\toprule+}
+{+Case & $N_r$ & $f_n$ & $g_n$ & $f_p$ & $g_p$ & $c$ & $c'$ \\+}
+{+\midrule+}
+{+\multirow{4}{*}{A} & $12$ & $\valConvATwelvefn$ & $\valConvATwelvegn$ & $\valConvATwelvefp$ & $\valConvATwelvegp$ & $\valConvATwelvec$ & $\valConvATwelvecc$ \\+}
+{+ & $16$ & $\valConvASixteenfn$ & $\valConvASixteengn$ & $\valConvASixteenfp$ & $\valConvASixteengp$ & $\valConvASixteenc$ & $\valConvASixteencc$ \\+}
+{+ & $20$ & $\valConvATwentyfn$ & $\valConvATwentygn$ & $\valConvATwentyfp$ & $\valConvATwentygp$ & $\valConvATwentyc$ & $\valConvATwentycc$ \\+}
+{+ & $24$ & $\valConvATwentyfourfn$ & $\valConvATwentyfourgn$ & $\valConvATwentyfourfp$ & $\valConvATwentyfourgp$ & $\valConvATwentyfourc$ & $\valConvATwentyfourcc$ \\+}
+{+\midrule+}
+{+\multirow{4}{*}{B} & $12$ & $\valConvBTwelvefn$ & $\valConvBTwelvegn$ & $\valConvBTwelvefp$ & $\valConvBTwelvegp$ & $\valConvBTwelvec$ & $\valConvBTwelvecc$ \\+}
+{+ & $16$ & $\valConvBSixteenfn$ & $\valConvBSixteengn$ & $\valConvBSixteenfp$ & $\valConvBSixteengp$ & $\valConvBSixteenc$ & $\valConvBSixteencc$ \\+}
+{+ & $20$ & $\valConvBTwentyfn$ & $\valConvBTwentygn$ & $\valConvBTwentyfp$ & $\valConvBTwentygp$ & $\valConvBTwentyc$ & $\valConvBTwentycc$ \\+}
+{+ & $24$ & $\valConvBTwentyfourfn$ & $\valConvBTwentyfourgn$ & $\valConvBTwentyfourfp$ & $\valConvBTwentyfourgp$ & $\valConvBTwentyfourc$ & $\valConvBTwentyfourcc$ \\+}
+{+\midrule+}
+{+\multirow{4}{*}{C} & $12$ & $\valConvCTwelvefn$ & $\valConvCTwelvegn$ & $\valConvCTwelvefp$ & $\valConvCTwelvegp$ & $\valConvCTwelvec$ & $\valConvCTwelvecc$ \\+}
+{+ & $16$ & $\valConvCSixteenfn$ & $\valConvCSixteengn$ & $\valConvCSixteenfp$ & $\valConvCSixteengp$ & $\valConvCSixteenc$ & $\valConvCSixteencc$ \\+}
+{+ & $20$ & $\valConvCTwentyfn$ & $\valConvCTwentygn$ & $\valConvCTwentyfp$ & $\valConvCTwentygp$ & $\valConvCTwentyc$ & $\valConvCTwentycc$ \\+}
+{+ & $24$ & $\valConvCTwentyfourfn$ & $\valConvCTwentyfourgn$ & $\valConvCTwentyfourfp$ & $\valConvCTwentyfourgp$ & $\valConvCTwentyfourc$ & $\valConvCTwentyfourcc$ \\+}
+{+\midrule+}
+{+\multirow{4}{*}{D} & $12$ & $\valConvDTwelvefn$ & $\valConvDTwelvegn$ & $\valConvDTwelvefp$ & $\valConvDTwelvegp$ & $\valConvDTwelvec$ & $\valConvDTwelvecc$ \\+}
+{+ & $16$ & $\valConvDSixteenfn$ & $\valConvDSixteengn$ & $\valConvDSixteenfp$ & $\valConvDSixteengp$ & $\valConvDSixteenc$ & $\valConvDSixteencc$ \\+}
+{+ & $20$ & $\valConvDTwentyfn$ & $\valConvDTwentygn$ & $\valConvDTwentyfp$ & $\valConvDTwentygp$ & $\valConvDTwentyc$ & $\valConvDTwentycc$ \\+}
+{+ & $24$ & $\valConvDTwentyfourfn$ & $\valConvDTwentyfourgn$ & $\valConvDTwentyfourfp$ & $\valConvDTwentyfourgp$ & $\valConvDTwentyfourc$ & $\valConvDTwentyfourcc$ \\+}
+{+\midrule+}
+{+\multirow{4}{*}{E} & $12$ & $\valConvETwelvefn$ & $\valConvETwelvegn$ & $\valConvETwelvefp$ & $\valConvETwelvegp$ & $\valConvETwelvec$ & $\valConvETwelvecc$ \\+}
+{+ & $16$ & $\valConvESixteenfn$ & $\valConvESixteengn$ & $\valConvESixteenfp$ & $\valConvESixteengp$ & $\valConvESixteenc$ & $\valConvESixteencc$ \\+}
+{+ & $20$ & $\valConvETwentyfn$ & $\valConvETwentygn$ & $\valConvETwentyfp$ & $\valConvETwentygp$ & $\valConvETwentyc$ & $\valConvETwentycc$ \\+}
+{+ & $24$ & $\valConvETwentyfourfn$ & $\valConvETwentyfourgn$ & $\valConvETwentyfourfp$ & $\valConvETwentyfourgp$ & $\valConvETwentyfourc$ & $\valConvETwentyfourcc$ \\+}
+{+\midrule+}
+{+\multirow{4}{*}{F} & $12$ & $\valConvFTwelvefn$ & $\valConvFTwelvegn$ & $\valConvFTwelvefp$ & $\valConvFTwelvegp$ & $\valConvFTwelvec$ & $\valConvFTwelvecc$ \\+}
+{+ & $16$ & $\valConvFSixteenfn$ & $\valConvFSixteengn$ & $\valConvFSixteenfp$ & $\valConvFSixteengp$ & $\valConvFSixteenc$ & $\valConvFSixteencc$ \\+}
+{+ & $20$ & $\valConvFTwentyfn$ & $\valConvFTwentygn$ & $\valConvFTwentyfp$ & $\valConvFTwentygp$ & $\valConvFTwentyc$ & $\valConvFTwentycc$ \\+}
+{+ & $24$ & $\valConvFTwentyfourfn$ & $\valConvFTwentyfourgn$ & $\valConvFTwentyfourfp$ & $\valConvFTwentyfourgp$ & $\valConvFTwentyfourc$ & $\valConvFTwentyfourcc$ \\+}
+{+\bottomrule+}
+{+\end{tabular}+}
+{+\end{table}+}
+
+{+The validation rests on the exact limits of \cref{sec:limits} and the independent solver, collected in \cref{tab:limits}. With the same clear liquid on both sides, and with the same Brinkman medium on both sides, the computed coefficients reproduce the exact values with a largest relative error of \valValLimitErr, and the coupling vanishes to rounding error. At $\alpha = 0$ the duality \cref{eq:duality} between $\lambda = 2$ and $\lambda = 1/2$ holds with a relative defect of \valValDual{} for the diagonal coefficients and \valValDualC{} for the coupling. Because the duality maps the discrete problem onto itself, this checks the implementation of the interface conditions and of the two-medium Green's function rather than the discretisation error, which \cref{tab:convergence} measures. Finally, a sphere lying wholly in the clear liquid with its centre at height $3/2$ above a Brinkman half-space with $\alpha = 2$, $\lambda = 3/2$ and $\beta_s = 0.3$ was computed both by the present code and by the independent Lamb--Fourier solver, and the two agree to a relative difference of \valValAboveErr{} in every coefficient. Together with the convergence study, these tests show that the coefficients reported below are accurate to better than \valConvMaxErr\% over the whole parameter range.+}
+
+{+\begin{table}[!htbp]+}
+{+\centering+}
+{+\caption{Validation of the computed resistance coefficients (un-normalised) against exact limits, the duality \cref{eq:duality} (the $\lambda = 2$ values are twice those at $\lambda = 1/2$, the coupling with reversed sign) and an independent solver. For the exact limits the magnitude of the computed coupling is given.}+}
+{+\label{tab:limits}+}
+{+\small+}
+{+\begin{tabular}{@{}lrrrrr@{}}+}
+{+\toprule+}
+{+Test & $K_n^t$ & $K_p^t$ & $K_n^r$ & $K_p^r$ & $K^c$ \\+}
+{+\midrule+}
+{+Clear liquid, $\beta = \infty$: computed & $\valValBasNKnt$ & $\valValBasNKpt$ & $\valValBasNKnr$ & $\valValBasNKpr$ & $\valValBasNKc$ \\+}
+{+\quad exact (Basset) & $\valValBasNExT$ & $\valValBasNExT$ & $\valValBasNExR$ & $\valValBasNExR$ & $0$ \\+}
+{+Clear liquid, $\beta = 1$: computed & $\valValBasSKnt$ & $\valValBasSKpt$ & $\valValBasSKnr$ & $\valValBasSKpr$ & $\valValBasSKc$ \\+}
+{+\quad exact (Basset) & $\valValBasSExT$ & $\valValBasSExT$ & $\valValBasSExR$ & $\valValBasSExR$ & $0$ \\+}
+{+Brinkman, $\alpha = 2$, $\lambda = 1$, $\beta = \infty$: computed & $\valValBriNKnt$ & $\valValBriNKpt$ & $\valValBriNKnr$ & $\valValBriNKpr$ & $\valValBriNKc$ \\+}
+{+\quad exact~\cite{faltas2021mobilities} & $\valValBriNExT$ & $\valValBriNExT$ & $\valValBriNExR$ & $\valValBriNExR$ & $0$ \\+}
+{+Brinkman, $\alpha = 4$, $\lambda = 2$, $\beta = 5$: computed & $\valValBriSKnt$ & $\valValBriSKpt$ & $\valValBriSKnr$ & $\valValBriSKpr$ & $\valValBriSKc$ \\+}
+{+\quad exact~\cite{faltas2021mobilities} & $\valValBriSExT$ & $\valValBriSExT$ & $\valValBriSExR$ & $\valValBriSExR$ & $0$ \\+}
+{+\midrule+}
+{+Two clear liquids, $\lambda = 2$, $\beta = \infty$ & $\valValDuAKnt$ & $\valValDuAKpt$ & $\valValDuAKnr$ & $\valValDuAKpr$ & $\valValDuAKc$ \\+}
+{+\quad $\lambda = 1/2$ & $\valValDuBKnt$ & $\valValDuBKpt$ & $\valValDuBKnr$ & $\valValDuBKpr$ & $\valValDuBKc$ \\+}
+{+\midrule+}
+{+Sphere above the bed: present & $\valValAboveKnt$ & $\valValAboveKpt$ & & $\valValAboveKpr$ & $\valValAboveKc$ \\+}
+{+\quad Lamb--Fourier solver & $\valValAboveRefKnt$ & $\valValAboveRefKpt$ & & $\valValAboveRefKpr$ & $\valValAboveRefKc$ \\+}
+{+\bottomrule+}
+{+\end{tabular}+}
+{+\end{table}+}
+
+=================== sections/analysis.tex
+diff --git a/home/user/RP_agent/papers/sphere-bisected-by-clear-fluid-porous-interface/versions/v1/sections/analysis.tex b/home/user/RP_agent/papers/sphere-bisected-by-clear-fluid-porous-interface/sections/analysis.tex
+index 65547ae..2f6059f 100644
+--- a/home/user/RP_agent/papers/sphere-bisected-by-clear-fluid-porous-interface/versions/v1/sections/analysis.tex
++++ b/home/user/RP_agent/papers/sphere-bisected-by-clear-fluid-porous-interface/sections/analysis.tex
+@@ -2,67 +2,63 @@
+\label{sec:analysis}
+
+The [-difficulty identified in \cref{sec:resistance} lies entirely-]{+four canonical problems posed by \cref{eq:resistance} are the translation along $\bm{e}_z$, an axisymmetric flow with no swirl; the rotation about $\bm{e}_z$, a pure swirl; and the translation along $\bm{e}_x$ and the rotation about $\bm{e}_y$, both with azimuthal dependence $\cos\phi$ and $\sin\phi$. What makes them hard is that the two media obey different differential operators on either side of a plane, while the particle is a sphere. The separable solutions of the Stokes equations+} in {+spherical coordinates are built from powers of $r$, those of the Brinkman equation from decaying modified spherical Bessel functions of $\alpha r$, and no single term of either family satisfies \cref{eq:bc_interface} on+} the plane $z = [-0$: the sphere-]{+0$. This+} is [-easy-]{+why the free-surface method of O'Neill et al.~\cite{oneill1986slip}, which relies on the reflection symmetry of a stress-free plane, does not extend to a permeable interface. Matching the two families on the interface couples every term of one+} to [-describe-]{+every term of the other. Since the Brinkman layer of thickness $1/\alpha$ along the interface is not a separable structure+} in spherical coordinates, {+such expansions converge slowly when $\alpha$ is large, and+} the [-interface-]{+corner singularity at the contact circle limits,+} in [-cylindrical ones, and no single family-]{+addition, the convergence+} of [-separable solutions fits both.-]{+any representation that is smooth there.+} The method developed here [-moves-]{+removes+} the [-whole of-]{+first difficulty by moving+} the {+whole+} interface problem into the basis [-functions.-]{+functions, and it handles the second by grading the basis towards the contact circle.+} Each basis function is the exact flow produced by a ring of point forces placed inside the sphere, in the presence of the plane interface between the two media, so that it satisfies \cref{eq:stokes,eq:brinkman}, the interface conditions \cref{eq:bc_interface} and the decay at infinity identically. Only the conditions \cref{eq:bc_sphere} on the sphere remain, and they are imposed by least squares, as in the method of fundamental solutions surveyed by Fairweather and Karageorghis~\cite{fairweather1998method}.[-The question this section answers is how such a two-medium Green's function is constructed and evaluated accurately, and how the remaining surface problem is solved to a controlled accuracy despite the corner singularity at the contact circle.-]
+
+\subsection{Ring Green's function of the two-medium interface}
+\label{sec:green}
+
+A point force $\bm{F}$ applied at $\bm{x}_0$ to an unbounded medium [-of-]{+with+} viscosity ratio $\lambda_j$ and permeability parameter $\alpha_j$ produces the velocity $\bm{u} = [-\mathsf{G}_j(\bm{x} - \bm{x}_0)\cdot\bm{F}$-]{+\mathsf{G}_j(\bm{X})\cdot\bm{F}$+} and the pressure $p = [-\bm{F}\cdot(\bm{x} - \bm{x}_0)/(4\pi R^3)$,-]{+\bm{F}\cdot\bm{X}/(4\pi X^3)$,+} where [-$R-]{+$\bm{X}+} = [-|\bm{x}-]{+\bm{x}+} - [-\bm{x}_0|$.-]{+\bm{x}_0$ and $X = |\bm{X}|$.+} For the clear liquid $\mathsf{G}_C$ is the Stokeslet, $\mathsf{G}_C(\bm{X}) = [-(\mathsf{I}/R-]{+(\mathsf{I}/X+} + [-\bm{X}\bm{X}/R^3)/(8\pi)$,-]{+\bm{X}\bm{X}/X^3)/(8\pi)$,+} and for the porous medium it is the Brinkmanlet~\cite{happel1983low,faltas2021mobilities}
+\begin{equation}
+[-\begin{aligned}-]\mathsf{G}_P(\bm{X}) [-&=-]{+=+} \frac{\alpha}{4\pi\lambda}\left[\left(\varphi''(\varsigma) - [-\frac{\varphi'(\varsigma)}{\varsigma}\right)\frac{\bm{X}\bm{X}}{R^2}-]{+\frac{\varphi'(\varsigma)}{\varsigma}\right)\frac{\bm{X}\bm{X}}{X^2}+} - \left(\varphi''(\varsigma) + [-\frac{\varphi'(\varsigma)}{\varsigma}\right)\mathsf{I}\right],\\-]
+[-\varphi(\varsigma) &= \frac{1 - \e^{-\varsigma}}{\varsigma},-]{+\frac{\varphi'(\varsigma)}{\varsigma}\right)\mathsf{I}\right],+} \qquad \varsigma = \alpha [-R,-]
+[-\end{aligned}-]{+X,+}
+\label{eq:brinkmanlet}
+\end{equation}
+[-with-]{+where $\varphi(\varsigma) = (1 - \e^{-\varsigma})/\varsigma$ and+} primes [-denoting-]{+denote+} derivatives with respect to $\varsigma$. [-It-]{+The Brinkmanlet is divergence-free, satisfies \cref{eq:brinkman} away from $\bm{x}_0$ with the pressure given above,+} tends to the Stokeslet divided by $\lambda$ as $\alpha \to [-0$-]{+0$,+} and decays as [-$R^{-3}$-]{+$X^{-3}$+} far from the force, which is the dipolar far field of a Brinkman medium. [-The basis functions are built from rings-]{+Rings+} of such [-forces, which-]{+forces+} reduce the three-dimensional problem to one azimuthal Fourier mode at a time. A ring of radius $\rho_0$ in the plane $z = z_0$ carries the force density $\bm{f} = \delta(\rho - \rho_0)\delta(z - z_0)\bm{F}(\phi)/(2\pi\rho_0)$, where $\delta$ is the Dirac [-delta, with-]{+delta and the pattern $\bm{F}(\phi)$ is+} one of[-the patterns-]
+\begin{equation}
+[-\bm{F}(\phi) \in-]\{\bm{e}_\rho,\ \bm{e}_z\}\ (m = 0,\ \text{poloidal}), \qquad \{\bm{e}_\phi\}\ (m = 0,\ \text{swirl}), \qquad \{\cos\phi\,\bm{e}_\rho,\ -\sin\phi\,\bm{e}_\phi,\ \cos\phi\,\bm{e}_z\}\ (m = 1),
+\label{eq:ring_patterns}
+\end{equation}
+[-where-]{+with+} $\bm{e}_\rho$ and $\bm{e}_\phi$[-are-] the cylindrical unit [-vectors.-]{+vectors and $m$ the azimuthal order.+} The first family generates the normal translation, the second the rotation about the normal, and the third the parallel translation and rotation, so {+that+} each canonical problem[-of \cref{sec:resistance}-] is represented by the rings of its own mode.
+
+The field of a ring in the presence of the interface is the sum of its free-space field and a correction that restores the interface conditions. The free-space field of a ring[-placed-] in medium $j$ is the azimuthal average of [-$\mathsf{G}_j\cdot\bm{F}(\phi')$-]{+$\mathsf{G}_j\cdot\bm{F}(\phi')$, with $\mathsf{G}_j$ the tensor \cref{eq:brinkmanlet},+} over the source angle $\phi'$, evaluated[-in closed form-] at each point by the trapezoidal rule in $\phi'$. [-The rule converges geometrically for-]{+For+} this periodic [-integrand,-]{+integrand the rule converges geometrically,+} with an error of order $\exp(-N_\phi d/\rho_0)$ for $N_\phi$ nodes and a ring at distance $d$ from the evaluation [-point, and-]{+point. Since+} the [-number of nodes is chosen as $N_\phi = \max(128, 30\rho_0/d)$, where-]{+nearest evaluation points lie on the sphere,+} $d$ is {+taken as+} the distance from the ring to the sphere [-surface, so that-]{+surface and $N_\phi = \max(128, 30\rho_0/d)$, which keeps+} the error[-stays-] below $10^{-12}$. The correction is a superposition of solutions of \cref{eq:stokes,eq:brinkman} that are separable in cylindrical coordinates. In medium $j$, for each radial wavenumber $k > 0$, [-with $S-]{+let $\mathcal{S}+} = J_m(k\rho)\cos[-m\phi$, $S_s = J_m(k\rho)\sin-] m\phi$ and {+$\mathcal{S}_s = J_m(k\rho)\sin m\phi$, with+} $J_m$ the Bessel function of the first [-kind, a-]{+kind. A+} poloidal [-flow-]{+flow, which has a vertical component and a horizontal component along $\nabla_h\mathcal{S}$,+} and a toroidal [-flow-]{+flow, which is a horizontal swirl,+} are
+\begin{subequations}
+[-\label{eq:modes}-]
+\begin{align}
+\bm{u} &= [-W(z)\,S\,\bm{e}_z-]{+W(z)\,\mathcal{S}\,\bm{e}_z+} + [-A(z)\,\nabla_h S,-]{+A(z)\,\nabla_h\mathcal{S},+} \qquad W = [-f,-]{+\psi,+} \quad A = [-\frac{f'}{k^2},-]{+\frac{\psi'}{k^2},+} \qquad p = [-\frac{\lambda_j}{k^2}\left(f'''-]{+\frac{\lambda_j}{k^2}\left(\psi'''+} - [-s^2 f'\right) S,-]{+s^2\psi'\right)\mathcal{S},+} \label{eq:poloidal}\\
+\bm{u} &= [-B(z)\,\bm{e}_z\times\nabla_h S_s,-]{+B(z)\,\bm{e}_z\times\nabla_h\mathcal{S}_s,+} \label{eq:toroidal}
+\end{align}
+\end{subequations}
+where $\nabla_h$ is the gradient in the plane, {+$\psi(z)$ is a generating function,+} primes now denote $z$ derivatives, and $s = (k^2 + \alpha_j^2)^{1/2}$. [-Substituting \cref{eq:poloidal} into \cref{eq:stokes} or \cref{eq:brinkman} shows that-]{+Because $\nabla_h^2\mathcal{S} = -k^2\mathcal{S}$,+} the continuity equation holds [-identically, since $\nabla_h^2 S = -k^2 S$,-]{+identically for \cref{eq:poloidal},+} and[-that-] the momentum equation reduces to $(\partial_z^2 - k^2)(\partial_z^2 - [-s^2) f-]{+s^2)\psi+} = 0$; \cref{eq:toroidal} requires $(\partial_z^2 - s^2)B = [-0$.-]{+0$ (\cref{app:modes}).+} The solutions that decay away from the interface into the medium are spanned by
+\begin{equation}
+[-f_1-]{+\psi_1+} = \e^{-k|z|}, \qquad [-f_2-]{+\psi_2+} = \frac{\e^{-s|z|} - \e^{-k|z|}}{s - k}, \qquad B = \e^{-s|z|}.
+\label{eq:decaying}
+\end{equation}
+The divided difference [-$f_2$-]{+$\psi_2$+} is used instead of $\e^{-s|z|}$ so that the pair stays independent in the clear liquid and in the limit $\alpha \to 0$, where [-$f_2-]{+$\psi_2+} \to -|z|\e^{-k|z|}$, the second Stokes [-mode; it is evaluated by its Taylor series in $s - k$ when $(s - k)|z|$ is small.-]{+mode.+} On planes $z = $ constant the traction $\bm{\sigma}\cdot\bm{e}_z$ has the same structure, with {+the+} amplitudes
+\begin{equation}
+[-T_A-]{+\Sigma_A+} = [-\lambda_j\left(\frac{f''}{k^2}-]{+\lambda_j\left(\frac{\psi''}{k^2}+} + [-f\right),-]{+\psi\right),+} \qquad [-T_W-]{+\Sigma_W+} = [--\frac{\lambda_j}{k^2}\left(f'''-]{+-\frac{\lambda_j}{k^2}\left(\psi'''+} - [-s^2 f'\right)-]{+s^2\psi'\right)+} + [-2\lambda_j f',-]{+2\lambda_j\psi',+} \qquad [-T_B-]{+\Sigma_B+} = \lambda_j [-B',-]{+B'+}
+\label{eq:tractions}
+\end{equation}
+multiplying [-$\nabla_h S$, $S\,\bm{e}_z$-]{+$\nabla_h\mathcal{S}$, $\mathcal{S}\,\bm{e}_z$ and $\bm{e}_z\times\nabla_h\mathcal{S}_s$, as derived in \cref{eq:app_trac_pol}. Since each interface condition is linear and the Hankel transform is invertible, the functions $\nabla_h\mathcal{S}$, $\mathcal{S}\,\bm{e}_z$ and $\bm{e}_z\times\nabla_h\mathcal{S}_s$ for different $k$ are independent,+} and[-$\bm{e}_z\times\nabla_h S_s$. In terms of these amplitudes,-] the interface conditions \cref{eq:bc_interface} [-become,-]{+hold+} for every $k$ [-separately,-]{+separately:+}
+\begin{equation}
+[A] = [W] = [-[T_W]-]{+[\Sigma_W]+} = 0, \qquad [-T_A^P-]{+\Sigma_A^P+} - [-T_A^C-]{+\Sigma_A^C+} = \beta_s\alpha\sqrt{\lambda}\,A^C, \qquad [B] = 0, \qquad [-T_B^P-]{+\Sigma_B^P+} - [-T_B^C-]{+\Sigma_B^C+} = \beta_s\alpha\sqrt{\lambda}\,B^C,
+\label{eq:interface_modal}
+\end{equation}
+where $[\,\cdot\,]$ denotes the value on the porous side minus that on the clear [-side, because each condition is linear and the functions $\nabla_h S$, $S\,\bm{e}_z$ and $\bm{e}_z\times\nabla_h S_s$ for different $k$ are independent (the Hankel transform is invertible).-]{+side.+}
+
+[-For-]{+The free-space field of+} a ring in medium [-$X$-]{+$X$,+} with {+$Y$+} the other [-medium $Y$, the free-space field-]{+medium,+} is written in the same modal [-form by solving, for-]{+form. For+} each $k$, the[-problem in which the-] modes decaying upwards and downwards from the source plane $z = z_0$ are joined by continuity of $A$, $W$ and $B$ and by the traction jumps [-$[T_A]-]{+$[\Sigma_A]+} = [-\hat f_A$, $[T_W]-]{+-\hat F_A$, $[\Sigma_W]+} = [-\hat f_W$-]{+-\hat F_W$+} and [-$[T_B]-]{+$[\Sigma_B]+} = [-\hat f_B$-]{+-\hat F_B$+} across that plane, [-which express that the traction jumps by minus-]{+where $\hat F_A$, $\hat F_W$ and $\hat F_B$ are+} the[-force density. The-] Hankel amplitudes of the ring force density[-are-] derived in [-\cref{app:green}; for-]{+\cref{app:ringforce}. For+} the poloidal ring of [-mode-]{+order+} $0$, for example, $\hat [-f_A-]{+F_A+} = [-F_\rho-]{+-F_\rho+} J_1(k\rho_0)/(2\pi k)$ and $\hat [-f_W-]{+F_W+} = [--F_z-]{+F_z+} J_0(k\rho_0)/(2\pi)$. The free-space amplitudes at $z = 0$ then act as a given incident field, and the correction consists of {+the+} two poloidal modes \cref{eq:decaying} and [-one-]{+the+} toroidal mode in each medium, all decaying away from the interface. Their six amplitudes follow from the $4\times 4$ poloidal and $2\times 2$ toroidal systems [-\cref{eq:interface_modal}, whose-]{+\cref{eq:app_pol_system,eq:app_tor_system} obtained by substituting into \cref{eq:interface_modal}; the+} matrices depend only on $k$ and on the media and are inverted once for all rings. The field of the correction at a point $(\rho, \phi, z)$ is then [-the-]{+an+} inverse Hankel transform, for example
+\begin{equation}
+u_z(\rho, \phi, z) = \cos m\phi\int_0^\infty [-\left[c_1(k) f_1(z;-]{+\left[\chi_1(k)\,\psi_1(z;+} k) + [-c_2(k) f_2(z;-]{+\chi_2(k)\,\psi_2(z;+} k)\right] J_m(k\rho)\,k\,\dd k,
+\label{eq:hankel}
+\end{equation}
+where [-$c_1$-]{+$\chi_1$+} and [-$c_2$-]{+$\chi_2$+} are the poloidal [-amplitudes.-]{+amplitudes of the correction.+} The integrand decays as $\exp[-k(|z| + |z_0|)]$, so the integral is truncated at $k_{\max} = 30/\min|z_0|$, the minimum being taken over all [-rings, and-]{+rings. It is+} evaluated by Gauss--Legendre quadrature with ten nodes on each panel, using panels of width $2$ above $k = 1$ and geometrically graded panels between $10^{-3}\min(\alpha, 1)$ and [-$1$ that-]{+$1$, which+} resolve the screening scale $\alpha$ and the behaviour near $k = 0$. The derivatives that enter the stresses are computed by complex-step differentiation~\cite{squire1998complex}: every quantity is evaluated at $\rho + [-\ii h$-]{+\ii\eta$+} or $z + [-\ii h$-]{+\ii\eta$+} with [-$h-]{+$\eta+} = 10^{-30}$ and $\ii$ the imaginary unit, and the derivative is the imaginary part divided by [-$h$,-]{+$\eta$,+} which is exact to rounding error because no difference is formed. With identical media on both sides the correction [-vanishes,-]{+vanishes and+} the transmitted modal field reproduces the closed-form free-space [-field, and this identity-]{+field; the whole construction+} is [-verified to a relative error below $10^{-8}$ for every ring pattern (\cref{sec:validation}).-]{+checked in this limit in \cref{sec:limits}.+}
+
+\subsection{Collocation on the bisected sphere and evaluation of the loads}
+\label{sec:collocation}
+
+The flow outside the sphere is represented as a combination of [-ring-]{+the+} fields of {+$N$ rings of+} the mode of the problem,
+\begin{equation}
+\bm{u}(\bm{x}) = \sum_{i=1}^{N} [-c_i\,\bm{u}_i(\bm{x}),-]{+q_i\,\bm{u}_i(\bm{x}),+} \qquad p(\bm{x}) = \sum_{i=1}^{N} [-c_i\,p_i(\bm{x}),-]{+q_i\,p_i(\bm{x}),+}
+\label{eq:mfs}
+\end{equation}
+where $(\bm{u}_i, p_i)$ is the field of ring $i$, carrying one of the force patterns \cref{eq:ring_patterns}, and the [-$c_i$-]{+$q_i$+} are unknown strengths. Since every ring lies inside the sphere, \cref{eq:mfs} satisfies the field equations, the interface conditions and the decay conditions exactly for any choice of the [-$c_i$, and the completeness of such sets-]{+$q_i$. Sets+} of fundamental solutions {+are complete+} for smooth boundary [-data~\cite{fairweather1998method} makes-]{+data, as reviewed by Fairweather and Karageorghis~\cite{fairweather1998method}, so+} the remaining surface conditions {+are+} the only source of [-error.-]{+error, and the non-smooth part of the data near the contact circle is supplied by additional rings placed there.+} The rings are placed in three groups. On each side of the interface, $N_r$ rings lie on an interior hemisphere of radius $R_j$ at the Gauss--Legendre nodes in [-$\cos\theta$;-]{+$\cos\theta$,+} rings closer than $0.03$ to the plane $z = 0$ [-are omitted, since-]{+being omitted because+} they would add little and enlarge $k_{\max}$. The radius is $R_C = 0.6$ in the clear liquid and $R_P = \max(0.6, 1 - 3/\alpha)$ in the porous medium, so that the porous rings stay within about three screening lengths of the surface; deeper rings would reach the surface only through a factor $\e^{-\alpha(1 - R_P)}$ and make the least-squares problem ill-conditioned. Finally, $N_c$ rings on each side approach the contact circle along the bisector of each right-angled wedge, at distances $d_\ell = 0.25 \times 2^{-\ell}$, $\ell = 0, \dots, N_c - 1$, from [-it; they-]{+it, and+} supply the steep variation of the corner flow of \cref{app:corner}.
+
+The surface conditions \cref{eq:bc_sphere} are imposed at [-$M$-]{+$N_s$+} points on each [-hemisphere. In terms of the polar coordinate, the points are-]{+hemisphere, at+} $\cos\theta = \mp [-t_\ell^{\,g}$,-]{+t_\ell^{\,\gamma}$,+} with $t_\ell$ the Gauss--Legendre nodes on $(0, 1)$ and the grading exponent [-$g$-]{+$\gamma$+} clustering [-them-]{+the points+} towards the contact circle. The impermeability condition and the two tangential components of the slip condition, the latter divided by $1 + \beta$ so that the limits $\beta \to \infty$ and $\beta = 0$ are treated alike, are weighted by the square roots of the corresponding quadrature weights. [-This makes the-]{+The+} sum of squared residuals {+is then+} a quadrature of the integrated squared error on $S$, and the overdetermined system for the [-$c_i$-]{+$q_i$+} is solved in the least-squares sense after scaling each column to unit norm. Because the rings and the collocation points do not depend on $\beta$, the matrix of ring fields is computed once for each set $(\alpha, \lambda, \beta_s)$, and the solutions for all values of $\beta$ follow at the cost of a least-squares solve. The force and torque are integrals of the traction over each hemisphere, computed by[-graded-] Gauss--Legendre quadrature with [-$M_f$-]{+$N_f$+} nodes per hemisphere and the same [-grading as the collocation points,-]{+grading,+} which concentrates the nodes where the integrable corner singularity sits. Splitting the integrals at the contact circle gives the share of each load carried by each hemisphere,[-which is-] used in [-\cref{sec:insights}.-]{+\cref{sec:loadsharing}.+} The procedure is summarised in \cref{alg:mfs}.
+
+\begin{algorithm}[!htbp]
+@@ -70,24 +66,7 @@ The surface conditions \cref{eq:bc_sphere} are imposed at $M$ points on each hem
+\label{alg:mfs}
+\begin{algorithmic}[1]
+\State Build the $k$ quadrature and, for each $k$, invert the free-space source matrices and the interface matrices of \cref{eq:interface_modal} for sources in either medium. \For{each canonical problem (normal translation, normal rotation, parallel mode $m = 1$)} \For{each ring $i$ and each force pattern of the mode} \State Solve for the incident and correction amplitudes at every $k$ (\cref{app:green}). \State Evaluate the velocity and the traction at the collocation and quadrature points: free-space part in closed form, correction by \cref{eq:hankel}, derivatives by complex steps. \EndFor \For{each $\beta$ and each prescribed motion of the mode} \State Solve the weighted least-squares problem for the strengths [-$c_i$.-]{+$q_i$.+} \State Integrate the traction over $S_C$ and $S_P$ to obtain the force and the torque. \EndFor \EndFor \State Return $K_n^t$, $K_n^r$, $K_p^t$, $K_p^r$, $K^c$ from \cref{eq:resistance}, the reciprocal partner of $K^c$, the residuals and the hemisphere shares.
+\end{algorithmic}
+\end{algorithm}
+
+The cost is dominated by the inverse Hankel transforms. With $N$ rings, [-$M_t$-]{+$N_t$+} evaluation points (collocation and quadrature) and $N_k$ wavenumber nodes, evaluating all ring fields [-costs $O(N M_t N_k)$-]{+takes a number of+} operations {+proportional to $N N_t N_k$+} for each of the three complex-step evaluations, while the least-squares [-solve costs $O(M N^2)$ and-]{+solve, proportional to $N_s N^2$,+} is negligible. With the values of \cref{tab:parameters}, a full set of five coefficients for one $(\alpha, \lambda, \beta_s)$ takes about \valTimeTwelve~s on one processor core with $N_r = 12$ and about \valTimeSixteen~s with $N_r = 16$, and further values of $\beta$ add only a least-squares solve.[-\subsection{Accuracy, limits and checks}-]
+[-\label{sec:limits}-]
+
+[-Three properties make the accuracy of the method checkable. First, the method is exact apart from the surface conditions, so the maximum of the surface residual over a fine set of points independent of the collocation points bounds the error of the flow near the sphere, and through the reciprocal theorem the error of the loads is controlled by the same residual. Second, the reciprocal identity of \cref{sec:resistance}, which says that the torque per unit parallel translation equals the force per unit parallel rotation, is not built into the method: the two coupling coefficients come from different problems, and their difference measures the error of the coupled block. Third, the convergence with the number of rings can be compared with the local analysis. When the surface is no-slip and $\lambda \neq 1$, the true flow has the corner singularity of \cref{app:corner}, which a finite sum of fields that are smooth at the contact circle can only approximate; the error then decreases algebraically rather than geometrically with $N_r$, and the graded rings and nodes reduce its constant. For $\lambda = 1$ or a slipping surface the local flow is regular and the convergence is faster.-] The method [-also contains several exact limits, each of which tests a different part of it. When both media are clear liquids of the same viscosity ($\lambda = 1$, $\alpha = 0$), the interface is-]{+thus reduces+} a [-fictitious plane, and the coefficients reduce to those of the unbounded slip sphere, $K_n^t = K_p^t = 6\pi(\beta + 2)/(\beta + 3)$, $K_n^r = K_p^r = 8\pi\beta/(\beta + 3)$ and $K^c = 0$~\cite{happel1983low}. When both media are the same Brinkman medium (setting $\lambda_C = \lambda$ and $\alpha_C = \alpha$ in the solver), the coefficients reduce to those of a slip sphere in an unbounded Brinkman medium, derived by Faltas et al.~\cite{faltas2021mobilities} for each half of the sphere; for a no-slip sphere these are-]
+[-\begin{equation}-]
+[-K^t = 6\pi\lambda\left(1 + \alpha + \frac{\alpha^2}{9}\right), \qquad K^r = \frac{8\pi\lambda}{3}\,\frac{\alpha^2 + 3\alpha + 3}{1 + \alpha},-]
+[-\label{eq:brinkman_sphere}-]
+[-\end{equation}-]
+[-where the force is the integral of the surface traction; the familiar coefficient $\alpha^2/3$ in place of $\alpha^2/9$ includes in addition the Darcy force $6\pi\lambda\alpha^2/9 \times 2$ on the liquid that would occupy the volume of the sphere. When the two media are clear liquids of viscosities $1$ and $\lambda$ ($\alpha = 0$) and the surface is no-slip, exchanging the media and rescaling all stresses by $1/\lambda$ maps the problem for $\lambda$ onto the mirror image of the-]{+three-dimensional two-medium+} problem[-for $1/\lambda$, which gives the duality-]
+[-\begin{equation}-]
+[-K(\lambda) = \lambda\,K(1/\lambda) \quad \text{for } K \in \{K_n^t, K_n^r, K_p^t, K_p^r\}, \qquad K^c(\lambda) = -\lambda\,K^c(1/\lambda),-]
+[-\label{eq:duality}-]
+[-\end{equation}-]
+[-since the reflection $z \to -z$ reverses the sign of the coupling. Finally, when the sphere is moved wholly into the clear liquid, the same code describes a sphere above a Brinkman half-space with a stress jump, which has been solved by a completely different method (a Lamb expansion about the sphere coupled to a Fourier representation of the half-space); the two agree-] to[-the accuracy shown in \cref{sec:validation}. At the other end of the permeability range, $\alpha \to \infty$, the porous medium approaches-] a [-Darcy medium in which the disturbance is confined to layers of thickness $1/\alpha$ along the sphere-]{+few hundred unknowns,+} and [-the interface; the porous hemisphere then carries a force of order $\lambda\alpha^2$, the pressure force of potential Darcy flow, plus a Brinkman boundary-layer correction of order $\lambda\alpha$, while the clear hemisphere sees a liquid bounded by a nearly impermeable but stress-transmitting plane. This limit-]{+what remains+} is[-used in \cref{sec:insights}-] to [-interpret-]{+show that+} the [-large-$\alpha$ behaviour.-]{+coefficients it returns are accurate.+}
+
+=================== sections/appendix.tex
+diff --git a/home/user/RP_agent/papers/sphere-bisected-by-clear-fluid-porous-interface/versions/v1/sections/appendix.tex b/home/user/RP_agent/papers/sphere-bisected-by-clear-fluid-porous-interface/sections/appendix.tex
+index d7d88ff..771ffd1 100644
+--- a/home/user/RP_agent/papers/sphere-bisected-by-clear-fluid-porous-interface/versions/v1/sections/appendix.tex
++++ b/home/user/RP_agent/papers/sphere-bisected-by-clear-fluid-porous-interface/sections/appendix.tex
+@@ -2,91 +2,124 @@
+\label{app:green}
+
+This appendix gives the steps behind \cref{sec:green}: the modal flows of each medium, the Hankel amplitudes of the ring forces, the free-space [-solution-]{+field+} of a ring in modal form, and the interface systems that give the correction amplitudes. Throughout, $k > 0$ is the radial wavenumber, $s = (k^2 + \alpha_j^2)^{1/2}$ in medium $j$, and the azimuthal order $m$ is fixed by the problem ($m = 0$ or $1$).
+
+\subsection{Poloidal and toroidal flows of one wavenumber}
+\label{app:modes}
+
+With [-$S-]{+$\mathcal{S}+} = J_m(k\rho)\cos m\phi$, the poloidal velocity $\bm{u} = [-W(z) S\,\bm{e}_z-]{+W(z)\mathcal{S}\,\bm{e}_z+} + [-A(z)\nabla_h S$-]{+A(z)\nabla_h\mathcal{S}$+} has divergence
+\begin{equation}
+\nabla\cdot\bm{u} = \left(W' - k^2 [-A\right) S,-]{+A\right)\mathcal{S},+}
+\label{eq:app_div}
+\end{equation}
+because [-$\nabla_h^2 S-]{+$\nabla_h^2\mathcal{S}+} = [--k^2 S$-]{+-k^2\mathcal{S}$+} for the Bessel function of order $m$. Setting $W = [-f$-]{+\psi$+} and $A = [-f'/k^2$ removes it.-]{+\psi'/k^2$ makes \cref{eq:app_div} vanish identically.+} The horizontal components of the momentum equation $\nabla p = \lambda_j(\nabla^2 - \alpha_j^2)\bm{u}$ are satisfied by $p = [-P(z) S$-]{+P(z)\mathcal{S}$+} with $P = \lambda_j(A'' - s^2 A) = [-\lambda_j(f'''-]{+\lambda_j(\psi'''+} - [-s^2 f')/k^2$,-]{+s^2\psi')/k^2$,+} since $(\nabla^2 - [-\alpha_j^2)(A\nabla_h S)-]{+\alpha_j^2)(A\nabla_h\mathcal{S})+} = (A'' - s^2 [-A)\nabla_h S$.-]{+A)\nabla_h\mathcal{S}$.+} The vertical component then requires
+\begin{equation}
+P' = [-\lambda_j\left(f''-]{+\lambda_j\left(\psi''+} - [-s^2 f\right),-]{+s^2\psi\right),+}
+\label{eq:app_vert}
+\end{equation}
+[-which,-]{+\Cref{eq:app_vert},+} with the expression for $P$, is the fourth-order equation [-$f''''-]{+$\psi''''+} - (k^2 + [-s^2) f''-]{+s^2)\psi''+} + k^2 [-s^2 f-]{+s^2\psi+} = 0$, that is $(\partial_z^2 - k^2)(\partial_z^2 - [-s^2)f-]{+s^2)\psi+} = 0$. Its solutions are $\e^{\pm kz}$ and $\e^{\pm sz}$ when $\alpha_j > 0$, and $\e^{\pm kz}$ and $z\e^{\pm kz}$ when $\alpha_j = 0$. The pair
+\begin{equation}
+[-f_1-]{+\psi_1+} = [-\e^{-\varsigma-]{+\e^{-\varepsilon+} kz}, \qquad [-f_2-]{+\psi_2+} = [-\frac{\e^{-\varsigma-]{+\frac{\e^{-\varepsilon+} sz} - [-\e^{-\varsigma-]{+\e^{-\varepsilon+} kz}}{s - k},
+\label{eq:app_modes}
+\end{equation}
+with [-$\varsigma-]{+$\varepsilon+} = \pm 1$ the direction of decay, spans both cases continuously, since [-$f_2-]{+$\psi_2+} \to [--\varsigma z\e^{-\varsigma-]{+-\varepsilon z\e^{-\varepsilon+} kz}$ as $s \to [-k$. For-]{+k$; for $\varepsilon = \operatorname{sign} z$ it reduces to the decaying modes \cref{eq:decaying}. When+} $(s - k)(|z| + 4/k) < 10^{-3}$, [-$f_2$-]{+the difference quotient in $\psi_2$ would lose digits by cancellation, and $\psi_2$+} and its first three derivatives are {+instead+} evaluated from the first four terms of the Taylor series[-of $g(\kappa) = (-\varsigma\kappa)^{n}\e^{-\varsigma\kappa z}$-] about $\kappa = [-k$,-]{+k$ of $\chi_n(\kappa) = (-\varepsilon\kappa)^{n}\e^{-\varepsilon\kappa z}$,+} where $n = 0, \dots, 3$ is the order of the [-derivative, which avoids the cancellation in the difference quotient.-]{+derivative.+} The traction on a plane $z = $ constant is $\bm{\sigma}\cdot\bm{e}_z = (-p + 2\lambda_j\,\partial_z u_z)\bm{e}_z + \lambda_j(\partial_z\bm{u}_h + \nabla_h u_z)$, with $\bm{u}_h$ the horizontal velocity, which gives
+\begin{equation}
+\bm{\sigma}\cdot\bm{e}_z = [-T_W S\,\bm{e}_z-]{+\Sigma_W\mathcal{S}\,\bm{e}_z+} + [-T_A\nabla_h S,-]{+\Sigma_A\nabla_h\mathcal{S},+} \qquad [-T_W-]{+\Sigma_W+} = -P + [-2\lambda_j f',-]{+2\lambda_j\psi',+} \qquad [-T_A-]{+\Sigma_A+} = \lambda_j\left(A' + W\right) = [-\lambda_j\left(\frac{f''}{k^2}-]{+\lambda_j\left(\frac{\psi''}{k^2}+} + [-f\right).-]{+\psi\right),+}
+\label{eq:app_trac_pol}
+\end{equation}
+{+the amplitudes quoted in \cref{eq:tractions}.+} The toroidal velocity $\bm{u} = [-B(z)\,\bm{e}_z\times\nabla_h S_s$-]{+B(z)\,\bm{e}_z\times\nabla_h\mathcal{S}_s$+} is divergence-free and horizontal, carries no pressure, and satisfies the momentum equation when $B'' = s^2 B$; its traction is $\bm{\sigma}\cdot\bm{e}_z = \lambda_j [-B'\,\bm{e}_z\times\nabla_h S_s$,-]{+B'\,\bm{e}_z\times\nabla_h\mathcal{S}_s$,+} so [-$T_B-]{+that $\Sigma_B+} = \lambda_j B'$. In cylindrical [-components,-]{+components+} the velocity[-amplitudes-] used in the computations [-are-]{+is+}
+\begin{equation}
+{+\begin{aligned}+}
+u_\rho [-= k-]{+&= \left[k+} A [-J_m'(k\rho)\cos m\phi-]{+J_m'(k\rho)+} - [-\frac{mB}{\rho}J_m(k\rho)\cos m\phi, \qquad u_\phi = \left(-\frac{mA}{\rho}J_m(k\rho) + kBJ_m'(k\rho)\right)\sin-]{+\frac{mB}{\rho}J_m(k\rho)\right]\cos+} m\phi, \qquad u_z = W J_m(k\rho)\cos {+m\phi,\\+}
+{+u_\phi &= \left[-\frac{mA}{\rho}J_m(k\rho) + kBJ_m'(k\rho)\right]\sin+} m\phi,
+{+\end{aligned}+}
+\label{eq:app_components}
+\end{equation}
+where the toroidal terms of order $m = 0$ are taken with $\sin m\phi$ replaced by [-$1$ (the-]{+$1$, which gives the+} swirl [-problem).-]{+of the rotation about $\bm{e}_z$.+}
+
+\subsection{Hankel amplitudes of the ring forces}
+\label{app:ringforce}
+
+A ring {+of+} force density $\bm{f} = \delta(\rho - \rho_0)\delta(z - [-z_0)\bm{F}(\phi)/(2\pi\rho_0)$-]{+z_0)\bm{F}(\phi)/(2\pi\rho_0)$, with $\bm{F}(\phi)$ one of the patterns \cref{eq:ring_patterns},+} is written on the plane $z = z_0$ as
+[-$\delta(z-]{+\begin{equation}+}
+{+\bm{f} = \delta(z+} - [-z_0)\int_0^\infty[\hat f_W S\,\bm{e}_z-]{+z_0)\int_0^\infty\left[\hat F_W\mathcal{S}\,\bm{e}_z+} + [-a\,\nabla_h S-]{+\hat F_A\nabla_h\mathcal{S}+} + [-b\,\bm{e}_z\times\nabla_h S_s]\,k\,\dd k$,-]{+\hat F_B\,\bm{e}_z\times\nabla_h\mathcal{S}_s\right]k\,\dd k,+}
+{+\label{eq:app_ringforce}+}
+{+\end{equation}+}
+and the amplitudes follow from the Hankel inversion $\delta(\rho - \rho_0)/(2\pi\rho_0) = \int_0^\infty [J_n(k\rho_0)/(2\pi)] J_n(k\rho)\,k\,\dd k$, valid for any order $n$. For the vertical force, $\hat [-f_W-]{+F_W+} = F_z J_m(k\rho_0)/(2\pi)$ directly. For $m = 0$, the radial force [-gives-]{+is matched through+} $\nabla_h J_0(k\rho) = -kJ_1(k\rho)\bm{e}_\rho$, [-so $a-]{+which gives $\hat F_A+} = -F_\rho J_1(k\rho_0)/(2\pi k)$, and the azimuthal force [-gives-]{+through+} $\bm{e}_z\times\nabla_h J_0 = -kJ_1\bm{e}_\phi$, [-so $b-]{+which gives $\hat F_B+} = -F_\phi J_1(k\rho_0)/(2\pi k)$. For $m = 1$ the horizontal pattern $F_\rho\cos\phi\,\bm{e}_\rho - F_\phi\sin\phi\,\bm{e}_\phi$ is [-matched-]{+matched, under the integral of \cref{eq:app_ringforce},+} by
+\begin{subequations}
+\label{eq:app_m1}
+\begin{align}
+[-a\,kJ_1'-]{+\hat F_A\,kJ_1'+} - [-b\,\frac{J_1}{\rho}-]{+\hat F_B\,\frac{J_1}{\rho}+} &= F_\rho\,\frac{\delta(\rho - \rho_0)}{2\pi\rho_0}, \\
+[--a\,\frac{J_1}{\rho}-]{+-\hat F_A\,\frac{J_1}{\rho}+} + [-b\,kJ_1'-]{+\hat F_B\,kJ_1'+} &= -F_\phi\,\frac{\delta(\rho - \rho_0)}{2\pi\rho_0},
+\end{align}
+\end{subequations}
+[-under the integral,-]where the Bessel functions have the argument $k\rho$. Subtracting and adding the two rows and using $kJ_1' + J_1/\rho = kJ_0$ and $kJ_1' - J_1/\rho = -kJ_2$ [-separates them-]{+turns \cref{eq:app_m1}+} into Hankel transforms of orders $0$ and $2$, with the result
+\begin{equation}
+\begin{aligned}
+[-a &= \frac{\hat g}{2\pi}, \qquad b = -\frac{\hat h}{2\pi}, \qquad-]\hat [-g =-]{+F_A &=+} \frac{\hat [-Q-]{+F_++} + \hat [-R}{2},-]{+F_-}{4\pi},+} \qquad \hat [-h-]{+F_B+} = [-\frac{\hat Q-]{+-\frac{\hat F_++} - \hat [-R}{2},\\-]{+F_-}{4\pi},\\+}
+\hat [-Q-]{+F_++} &= \frac{(F_\rho + F_\phi)J_0(k\rho_0)}{k}, \qquad \hat [-R-]{+F_-+} = -\frac{(F_\rho - F_\phi)J_2(k\rho_0)}{k}.
+\end{aligned}
+\label{eq:app_gh}
+\end{equation}
+[-Since-]{+With the amplitudes \cref{eq:app_gh} for $m = 1$, or those given above for $m = 0$,+} the traction on the plane of the ring jumps by minus the force density, [-$[T_A]-]{+so that $[\Sigma_A]+} = [--a$, $[T_W]-]{+-\hat F_A$, $[\Sigma_W]+} = -\hat [-f_W$-]{+F_W$+} and [-$[T_B]-]{+$[\Sigma_B]+} = [--b$-]{+-\hat F_B$+} across $z = z_0$, [-which-]{+where here $[\,\cdot\,]$ denotes the value just above the plane minus that just below it; these+} are the jumps [-quoted-]{+used+} in [-\cref{sec:green} for $m = 0$ and give $[T_A] = -\hat g/(2\pi)$, $[T_W] = -F_z J_1(k\rho_0)/(2\pi)$ and $[T_B] = \hat h/(2\pi)$ for $m = 1$.-]{+\cref{sec:green}.+}
+
+\subsection{Free-space field in modal form and the interface systems}
+\label{app:systems}
+
+In an unbounded medium $X$, the field of the ring is, for each $k$, a combination {+with amplitudes $\zeta_1^{+}$ and $\zeta_2^{+}$+} of the two modes \cref{eq:app_modes} decaying upwards [-($\varsigma-]{+($\varepsilon+} = 1$, argument $z - z_0$) above the [-ring-]{+ring, and with amplitudes $\zeta_1^{-}$+} and {+$\zeta_2^{-}$+} of the two decaying downwards [-($\varsigma-]{+($\varepsilon+} = -1$) below it. [-The four amplitudes follow from continuity-]{+Let $\bm{v}_n^{\pm} = (A, W, \Sigma_A, \Sigma_W)^{\top}$ be the state vector of mode $n$ with $\varepsilon = \pm 1$ at zero argument. Continuity+} of $A$ and $W$ and[-from-] the {+traction+} jumps[-of $T_A$ and $T_W$-] at $z = [-z_0$, a-]{+z_0$ give the+} $4\times 4$[-linear-] system
+{+\begin{equation}+}
+{+\sum_{n=1}^{2}\left(\zeta_n^{+}\,\bm{v}_n^{+} - \zeta_n^{-}\,\bm{v}_n^{-}\right) = \left(0,\ 0,\ -\hat F_A,\ -\hat F_W\right)^{\top},+}
+{+\label{eq:app_free_system}+}
+{+\end{equation}+}
+whose [-matrix, made of the mode values at zero argument,-]{+matrix+} is the same for every ring in medium $X$ and is inverted once for each $k$. The toroidal part is $B = \hat [-a\,\e^{-s|z-]{+B\,\e^{-s|z+} - z_0|}$, [-and the-]{+whose traction+} jump [-$[T_B]-]{+$[\Sigma_B]+} = -2\lambda_X s\hat [-a$-]{+B$+} gives $\hat [-a-]{+B+} = [--[T_B]/(2\lambda_X-]{+\hat F_B/(2\lambda_X+} s)$.
+
+At the interface the free-space field supplies the incident amplitudes $(A^{i}, W^{i}, [-T_A^{i}, T_W^{i})$-]{+\Sigma_A^{i}, \Sigma_W^{i})$+} and $(B^{i}, [-T_B^{i})$,-]{+\Sigma_B^{i})$,+} evaluated at $z = 0$ from [-the modes that decay towards the interface.-]{+\cref{eq:app_free_system}.+} The correction consists of the reflected modes in $X$, which decay away from the interface into $X$, with amplitudes $(r_1, r_2)$ and $r_B$, and of the transmitted modes in the other medium $Y$, with amplitudes $(t_1, t_2)$ and $t_B$. Substituting the sum into \cref{eq:interface_modal} gives, for a ring in the clear liquid ($X = C$), {+the poloidal system+}
+\begin{equation}
+[-\begin{aligned}-]\sum_{n=1}^{2} [-r_n\,\bm{s}^{C}_n-]{+r_n\,\bm{w}^{C}_n+} - \sum_{n=1}^{2} [-t_n\,\bm{s}^{P}_n &= -\bm{s}^{i},\\-]
+[-\bm{s} &= \left(A,\ W,\ T_W,\ -T_A - \beta_s\alpha\sqrt{\lambda}\,A\right)^{\top}\ \text{on the clear side}, \qquad \bm{s}-]{+t_n\,\bm{w}^{P}_n+} = [-\left(A,\ W,\ T_W,\ -T_A\right)^{\top}\ \text{on the porous side},-]
+[-\end{aligned}-]{+-\bm{w}^{i},+}
+\label{eq:app_pol_system}
+\end{equation}
+[-where $\bm{s}^{C}_n$ and $\bm{s}^{P}_n$ are the state vectors of the reflected and transmitted modes at $z = 0$ and $\bm{s}^{i}$ that of the incident field; the last row is the stress-jump condition $T_A^P - T_A^C - \beta_s\alpha\sqrt{\lambda}A^C = 0$, and a ring in the porous medium gives the same system-]with the[-roles of the two-] state vectors[-exchanged. The $4\times 4$ matrix depends only on $k$ and on the media. The toroidal conditions reduce to-]
+\begin{equation}
+{+\bm{w} = \left(A,\ W,\ \Sigma_W,\ -\Sigma_A - \beta_s\alpha\sqrt{\lambda}\,A\right)^{\top}\ \text{on the clear side}, \qquad \bm{w} = \left(A,\ W,\ \Sigma_W,\ -\Sigma_A\right)^{\top}\ \text{on the porous side},+}
+{+\label{eq:app_state}+}
+{+\end{equation}+}
+{+where the vectors \cref{eq:app_state} $\bm{w}^{C}_n$ and $\bm{w}^{P}_n$ belong to the reflected and transmitted modes at $z = 0$ and $\bm{w}^{i}$ to the incident field. The last row of \cref{eq:app_pol_system} is the stress-jump condition $\Sigma_A^P - \Sigma_A^C - \beta_s\alpha\sqrt{\lambda}A^C = 0$, and a ring in the porous medium gives the same system with the roles of the two state vectors exchanged. The $4\times 4$ matrix depends only on $k$ and on the media. The decaying toroidal modes have the tractions $\Sigma_B^C(r_B) = s_C r_B$ and $\Sigma_B^P(t_B) = -\lambda s_P t_B$ at $z = 0$, with $s_C = k$ and $s_P = (k^2 + \alpha^2)^{1/2}$, and the toroidal conditions of \cref{eq:interface_modal} reduce, for a ring in the clear liquid, to the $2\times 2$ system+}
+{+\begin{equation}+}
+B^{i} + r_B = t_B, \qquad [-\lambda\,T^{P}_{B}(t_B)-]{+\Sigma_B^P(t_B)+} - [-\left[T_B^{i}-]{+\left[\Sigma_B^{i}+} + [-T^{C}_{B}(r_B)\right]-]{+\Sigma_B^C(r_B)\right]+} = \beta_s\alpha\sqrt{\lambda}\left(B^{i} + r_B\right),
+\label{eq:app_tor_system}
+\end{equation}
+[-for a ring in the clear liquid, where $T^{C}_{B}(r_B) = \lambda_C s_C r_B$ and $T^{P}_{B}(t_B) = -s_P t_B$ are the tractions of the decaying toroidal modes at $z = 0$, with $s_C = k$ and $s_P = (k^2 + \alpha^2)^{1/2}$; it-]{+which+} is solved by Cramer's rule. With the amplitudes known for every $k$, the field of the correction at any point follows from \cref{eq:app_components} by the inverse Hankel transform \cref{eq:hankel}.
+
+\section{Local flow at the contact circle}
+\label{app:corner}
+
+Near the contact circle, at distances [-$\varrho$-]{+$\xi$+} small compared with the radius of the sphere and with the screening length $1/\alpha$, the meridian plane contains a straight [-wall (the-]{+wall, the+} sphere [-surface)-]{+surface,+} and a ray normal to [-it (the interface).-]{+it, the interface.+} Polar coordinates [-$(\varrho,-]{+$(\xi,+} \omega)$ centred on the contact circle are chosen so that the clear liquid occupies $-\pi/2 < \omega < 0$, the porous medium $0 < \omega < \pi/2$, and the wall is $\omega = \pm\pi/2$. The curvature of the sphere, the azimuthal curvature of the circle, the Darcy term $\lambda\alpha^2\bm{u}$ and the stress jump $\beta_s\alpha\sqrt{\lambda}\,\bm{u}_h$ are all smaller than the viscous stresses by a factor of order [-$\varrho$, so at-]{+$\xi$. At+} leading order the flow is two-dimensional Stokes flow in two right-angled wedges of viscosities [-$1$-]{+$\lambda_w = 1$ (clear)+} and [-$\lambda$.-]{+$\lambda_w = \lambda$ (porous).+} Subtracting the rigid-body velocity of the wall, which is locally uniform, leaves a homogeneous problem. Following Moffatt~\cite{moffatt1964viscous}, the stream function in each wedge is [-$\psi-]{+$\Psi+} = [-\varrho^{p+1}F(\omega)$-]{+\xi^{\nu+1}F_w(\omega)$+} with
+\begin{equation}
+[-F(\omega)-]{+F_w(\omega)+} = [-a_1\cos(p+1)\omega-]{+b_1\cos(\nu+1)\omega+} + [-a_2\sin(p+1)\omega-]{+b_2\sin(\nu+1)\omega+} + [-a_3\cos(p-1)\omega-]{+b_3\cos(\nu-1)\omega+} + [-a_4\sin(p-1)\omega,-]{+b_4\sin(\nu-1)\omega,+}
+\label{eq:app_corner_f}
+\end{equation}
+which solves the biharmonic [-equation.-]{+equation, with one set of coefficients $b_1, \dots, b_4$ in each wedge.+} The velocity components [-$u_\varrho-]{+$u_\xi+} = [-\varrho^{p}F'$-]{+\xi^{\nu}F_w'$+} and $u_\omega = [--(p+1)\varrho^{p}F$-]{+-(\nu+1)\xi^{\nu}F_w$+} behave as [-$\varrho^{p}$,-]{+$\xi^{\nu}$,+} and the shear and normal stresses
+\begin{equation}
+[-\sigma_{\varrho\omega}-]{+\sigma_{\xi\omega}+} = [-\mu\varrho^{p-1}\left[F''-]{+\lambda_w\xi^{\nu-1}\left[F_w''+} + (1 - [-p^2)F\right],-]{+\nu^2)F_w\right],+} \qquad \sigma_{\omega\omega} = [--\varrho^{p-1}\left[\Pi(\omega)-]{+-\xi^{\nu-1}\left[\Pi(\omega)+} + [-2p\mu F'\right],-]{+2\nu\lambda_w F_w'\right],+}
+\label{eq:app_corner_stress}
+\end{equation}
+behave as [-$\varrho^{p-1}$,-]{+$\xi^{\nu-1}$,+} where [-$\mu$ is the viscosity of the wedge ($1$ or $\lambda$) and $\varrho^{p-1}\Pi$-]{+$\xi^{\nu-1}\Pi$+} is the pressure, with $\Pi = [-4p\mu\left[a_3\sin(p-1)\omega-]{+4\nu\lambda_w\left[b_3\sin(\nu-1)\omega+} - [-a_4\cos(p-1)\omega\right]$-]{+b_4\cos(\nu-1)\omega\right]$+} from the radial momentum equation. [-On the wall, impermeability requires $F = 0$, and no slip requires $F' = 0$. For a finite slip coefficient the-]{+The+} slip condition \cref{eq:bc_slip} reads $\beta [-u_\varrho-]{+u_\xi+} = [-\sigma_{\varrho\omega}$;-]{+\sigma_{\xi\omega}$ on the wall;+} its left side is of order [-$\varrho^{p}$-]{+$\xi^{\nu}$+} and its right side of order [-$\varrho^{p-1}$,-]{+$\xi^{\nu-1}$,+} so {+that+} at leading order[-it becomes $\sigma_{\varrho\omega} = 0$,-] a [-shear-free wall. On-]{+wall with finite $\beta$ is shear-free, whereas a no-slip wall has $u_\xi = 0$. With superscripts $C$ and $P$ for+} the [-interface $\omega-]{+two wedges, the conditions on the wall are+}
+{+\begin{equation}+}
+{+F_w^{C}(-\tfrac{\pi}{2}) = F_w^{P}(\tfrac{\pi}{2}) = 0, \qquad+}
+{+\begin{cases}+}
+{+F_w^{C\prime}(-\tfrac{\pi}{2}) = F_w^{P\prime}(\tfrac{\pi}{2}) = 0 & \text{no slip},\\+}
+{+F_w^{C\prime\prime}(-\tfrac{\pi}{2}) = F_w^{P\prime\prime}(\tfrac{\pi}{2}) = 0 & \text{finite } \beta,+}
+{+\end{cases}+}
+{+\label{eq:app_corner_wall}+}
+{+\end{equation}+}
+{+where the shear-free condition has been simplified with $F_w+} = 0$, [-$u_\varrho$,-]{+and continuity of+} $u_\omega$, [-$\sigma_{\varrho\omega}$-]{+$u_\xi$, $\sigma_{\xi\omega}$+} and $\sigma_{\omega\omega}$ [-are continuous. The-]{+on the interface $\omega = 0$ requires+}
+{+\begin{equation}+}
+{+F_w^{C} = F_w^{P}, \qquad F_w^{C\prime} = F_w^{P\prime}, \qquad F_w^{C\prime\prime} + (1 - \nu^2)F_w^{C} = \lambda\left[F_w^{P\prime\prime} + (1 - \nu^2)F_w^{P}\right], \qquad \Pi^{C} + 2\nu F_w^{C\prime} = \Pi^{P} + 2\nu\lambda F_w^{P\prime}.+}
+{+\label{eq:app_corner_if}+}
+{+\end{equation}+}
+{+With \cref{eq:app_corner_f,eq:app_corner_stress} inserted, the+} eight conditions {+\cref{eq:app_corner_wall,eq:app_corner_if}+} form a homogeneous linear system {+$\mathsf{M}(\nu;\lambda)\bm{b} = \bm{0}$+} for the eight coefficients {+$\bm{b}$+} of the two wedges, and nontrivial [-solutions-]{+corner flows+} exist when
+[-its determinant $\Delta(p; \lambda)$ vanishes.-]{+\begin{equation}+}
+{+\Delta(\nu; \lambda) = \det\mathsf{M}(\nu; \lambda) = 0.+}
+{+\label{eq:app_corner_det}+}
+{+\end{equation}+}
+
+The real roots {+of \cref{eq:app_corner_det}+} in $0 < [-p-]{+\nu+} < 2.5$ are found by locating the sign changes of $\Delta$ on a[-fine-] grid {+of $4000$ points+} and refining them by Brent's method. For the no-slip wall and $\lambda \neq [-1$,-]{+1$+} the smallest root lies below one, [-for example $p-]{+$\nu+} = \valCornerPtwo$ for $\lambda = 1/2$ and $2$, [-$p-]{+$\nu+} = \valCornerPfive$ for $\lambda = 1/5$ and $5$, and [-$p-]{+$\nu+} = \valCornerPtwenty$ for $\lambda = 20$, [-and $p$-]{+so that $\nu$+} decreases as the viscosity contrast [-grows.-]{+grows; the next root is $\nu = 1$, the uniform shear of the wall.+} The invariance under $\lambda \to 1/\lambda$ follows from exchanging the two wedges ($\omega \to -\omega$) and dividing all stresses by $\lambda$, which maps [-the system-]{+\cref{eq:app_corner_wall,eq:app_corner_if}+} onto [-itself. Since $p > 0$, the velocity is continuous and the stress, of order $\varrho^{p-1}$, is integrable over the surface, so the force and torque are finite; the singularity is weaker than the $\varrho^{-1}$ of a contact line on a free surface, whose integral diverges logarithmically~\cite{oneill1986slip}.-]{+themselves.+} For $\lambda = 1$ the interface conditions are identities, the wedges form a half-plane bounded by a no-slip wall, [-and the roots-]{+whose exponents+} are the integers, [-so-]{+and+} the [-local flow is regular.-]{+search finds no sign change below $2.5$.+} For the shear-free wall [-the determinant vanishes only at integer $p$-]{+it finds none+} for [-every-]{+any+} $\lambda$ [-tested, so a slipping sphere has-]{+tested ($0.2 \le \lambda \le 20$). Since+} a[-regular leading-order corner flow. The leading-] root[-controls the error-] of {+even multiplicity, such as+} the [-method-]{+integer exponents+} of[-\cref{sec:collocation}:-] a [-representation by fields-]{+regular flow, gives no sign change, the search shows only+} that [-are smooth-]{+no corner flow with a non-integer exponent of odd multiplicity exists below $2.5$, which we take as evidence that the leading flow+} at the contact circle [-approximates $\varrho^{p}$ with an error that decreases algebraically with the resolution, which-]{+of a slipping sphere+} is [-the slow convergence observed for no-slip spheres with $\lambda \neq 1$ in \cref{tab:convergence}.-]{+regular.+}
+
+=================== sections/conclusion.tex
+diff --git a/home/user/RP_agent/papers/sphere-bisected-by-clear-fluid-porous-interface/versions/v1/sections/conclusion.tex b/home/user/RP_agent/papers/sphere-bisected-by-clear-fluid-porous-interface/sections/conclusion.tex
+index 5baaa76..098a058 100644
+--- a/home/user/RP_agent/papers/sphere-bisected-by-clear-fluid-porous-interface/versions/v1/sections/conclusion.tex
++++ b/home/user/RP_agent/papers/sphere-bisected-by-clear-fluid-porous-interface/sections/conclusion.tex
+@@ -5,9 +5,10 @@
+\item Contribution: first solution for a slip sphere bisected by a permeable Stokes--Brinkman interface with a stress jump and an effective viscosity, giving all five resistance coefficients and the mobilities.
+\item Method: fundamental solutions that satisfy the interface conditions exactly (ring Green's function by Hankel transforms of the poloidal and toroidal modes), graded corner rings guided by the local analysis (leading exponent \valCornerPtwo{} for $\lambda = 2$); accuracy \valConvMaxErr\% or better, validated against exact limits and an independent solver.
+\item {+Translation and slip: two-liquid plateau at small $\alpha$, Darcy growth $\lambda\alpha^2$ at large $\alpha$; slip most effective near $\alpha \approx 3$ (normal drag ratio \valSlipNtThree{} at $\beta = 0.01$), where Brinkman-layer shear carries the largest share of the drag.+}
+{+\item+} Load [-sharing:-]{+sharing and flow:+} the porous half carries \valShareNtTenOne{} of the normal force at $\alpha = 10$ for $\lambda = 1$; Darcy friction dissipates \valDarcyShareTenN{} of the work [-there.-]{+there; a closed exchange eddy forms in the clear liquid, with reversal radius $\rho_*$ falling to \valCollarRTen{} at $\alpha = 10$.+}
+\item Interface interaction: deviations from the half-sum estimate up to \valHalfMaxDev\%, positive for normal and negative for parallel [-translation;-]{+translation, as for a sphere near a partially resisting wall;+} the estimate is exact for rotation about the normal at $\alpha \to 0$.
+\item [-Coupling:-]{+Coupling and diffusion:+} rolling along the more resistive [-medium,-]{+medium ($\Omega_y/U_x$ reaching \valRollFive{} for $\lambda = 5$),+} sign change {+at $\alpha = \valCrossHalf$+} for $\lambda [-<-]{+= 0.5$; $D_n/D_p$ down to \valAnisMin, reversed to \valAnisBsPlusMax{} for $\beta_s =+} 1$; [-a-]{+both+} possible experimental [-signature.-]{+signatures.+}
+\item Stress jump: \valJumpPtMax\% to \valJumpPtPlus\% on the parallel drag, little effect on the normal drag; the parallel block stays positive definite over $|\beta_s| \le 1$.
+\item Limitations: flat fixed interface, sphere held at the bisected position, Brinkman continuum [-($\sqrt{K}-]{+($K^{1/2}+} \ll a$), $\alpha \le 10$.
+\item Future work: other immersion depths and contact angles; the Darcy limit $\alpha \to \infty$ by matched asymptotics; deformable or curved interfaces; unsteady and thermophoretic motion~\cite{faltas2026thermophoresis}.
+\end{itemize}
+
+=================== sections/flow.tex
+diff --git a/home/user/RP_agent/papers/sphere-bisected-by-clear-fluid-porous-interface/sections/flow.tex b/home/user/RP_agent/papers/sphere-bisected-by-clear-fluid-porous-interface/sections/flow.tex
+new file mode 100644
+index 0000000..56f0fda
+--- /dev/null
++++ b/home/user/RP_agent/papers/sphere-bisected-by-clear-fluid-porous-interface/sections/flow.tex
+@@ -0,0 +1,60 @@
+{+\section{Coupling, mobility and flow structure}+}
+{+\label{sec:flow}+}
+
+{+The asymmetry between the two media has consequences that a sphere in either medium alone cannot show: a force along the interface makes the sphere rotate, the thermal motion of the sphere becomes anisotropic, and the liquid set in motion is exchanged between the two half-spaces. These effects are the quantities an experiment on a particle at the boundary of a porous bed would measure, and the flow and dissipation fields explain the coefficients of \cref{sec:results} in terms of where the work is spent.+}
+
+{+\subsection{Rolling and anisotropic diffusion}+}
+{+\label{sec:insights}+}
+
+{+\Cref{fig:p6} shows the coupling coefficient through the rotation it causes. A sphere pushed along the interface and free of torque rotates, by \cref{eq:res_parallel} with $T_y = 0$, at the rate $\Omega_y/U_x = -K^c/K_p^r$. For $\lambda = 1$ the ratio is negative, and the sphere turns in the sense in which it would roll along the porous medium, the side with the larger resistance, the magnitude reaching \valRollOne{} at $\alpha = \valRollOneAlpha$; for $\lambda = 5$ it reaches \valRollFive. For $\lambda = 0.5$ the coupling changes sign at $\alpha = \valCrossHalf$ (\valCrossHalfSlip{} for $\beta = 1$): at smaller $\alpha$ the clear liquid, now the more viscous medium, offers the larger resistance and the sphere rolls along it, whereas at larger $\alpha$ the Darcy resistance of the matrix wins. \finding{The bisected sphere thus behaves like a sphere translating next to a wall, which rotates in the sense of rolling along the wall, as shown by Goldman et al.~\cite{goldman1967slow}. Here the role of the wall is taken by whichever medium resists the motion more, and the sense of rotation reverses when the two resistances balance. The sign of the rolling therefore marks which medium holds the sphere more strongly, a quantity that could be measured by tracking the rotation of an optically anisotropic particle.} The stress jump (\cref{fig:p6}(b)) acts mainly through its negative values: at $\alpha = 10$ the rolling ratio is \valRollBsMinusTen{} for $\beta_s = -1$, against \valRollOne{} for $\beta_s = 0$ and \valRollBsPlusTen{} for $\beta_s = 1$. A negative $\beta_s$ lowers the resistance to the parallel motion (\cref{fig:p3}) more than the torque needed to stop the sphere from rolling, so that the free sphere rolls faster.+}
+
+{+\begin{figure}[!htbp]+}
+{+\centering+}
+{+\includegraphics[width=\linewidth]{figures/fig_p6_coupling.pdf}+}
+{+\caption{Rotation rate of a torque-free no-slip sphere pushed along the interface, $\Omega_y/U_x = -K^c/K_p^r$: (a) four viscosity ratios, $\beta_s = 0$; (b) five stress-jump coefficients, $\lambda = 1$. A negative value means rotation in the sense of rolling along the porous medium.}+}
+{+\label{fig:p6}+}
+{+\end{figure}+}
+
+{+The anisotropy of Brownian motion follows from the mobilities \cref{eq:mobility} through the Stokes--Einstein relation and is shown in \cref{fig:p7}. At small $\alpha$ the ratio $D_n/D_p$ of the normal to the parallel diffusivity is close to one for $\lambda = 1$, and is \valAnisZeroFive{} for $\lambda = 5$ and \valAnisZeroHalf{} for $\lambda = 0.5$. It falls to \valAnisTenOne{} at $\alpha = 10$ for $\lambda = 1$ (\valAnisTenOneSlip{} for $\beta = 0.1$), and the smallest value over all no-slip cases with $\beta_s = 0$ is \valAnisMin. \finding{A particle held at the boundary of a porous bed therefore diffuses markedly faster along the interface than across it. Near a rigid wall the same hindrance of normal relative to parallel motion was predicted by Brenner~\cite{brenner1961slow} and measured for Brownian particles by Faucheux and Libchaber~\cite{faucheux1994confined}; here it is produced by a permeable boundary that the particle straddles.} The stress jump changes the ratio appreciably at large $\alpha$, to \valAnisBsMinusTen{} for $\beta_s = -1$ and \valAnisBsPlusTen{} for $\beta_s = 1$ at $\alpha = 10$, because it acts on the parallel motion and hardly on the normal one. For $\beta_s = 1$ the anisotropy even reverses at moderate permeability, with $D_n/D_p$ up to \valAnisBsPlusMax{} at $\alpha \approx \valAnisBsPlusMaxAlpha$, the added interfacial friction making motion along the interface harder than motion across it. A measured anisotropy could thus constrain the value of $\beta_s$, which is otherwise difficult to determine.+}
+
+{+\begin{figure}[!htbp]+}
+{+\centering+}
+{+\includegraphics[width=\linewidth]{figures/fig_p7_anisotropy.pdf}+}
+{+\caption{Anisotropy of the translational diffusivity, $D_n/D_p = M_n/M_p$, of a no-slip sphere held at the interface: (a) five stress-jump coefficients, $\lambda = 1$; (b) four viscosity ratios, $\beta_s = 0$. Values below one mean faster diffusion along the interface.}+}
+{+\label{fig:p7}+}
+{+\end{figure}+}
+
+{+\subsection{Load sharing, exchange flow and dissipation}+}
+{+\label{sec:loadsharing}+}
+
+{+\Cref{fig:p8} shows the share of the force carried by the porous hemisphere. For $\lambda = 1$ and $\alpha \to 0$ it is one half, as it must be, since the two media are then identical, and for other viscosity ratios it is close to $\lambda/(1 + \lambda)$ at small $\alpha$, namely \valShareNtZeroHalf, \valShareNtZeroTwo{} and \valShareNtZeroFive{} for $\lambda = 0.5$, $2$ and $5$ in normal translation. At $\alpha = 10$ the porous hemisphere carries \valShareNtTenOne{} of the normal force and \valSharePtTenOne{} of the parallel force for $\lambda = 1$, and up to \valShareNtTenFive{} for $\lambda = 5$, so that the clear hemisphere is then a small correction to a sphere half embedded in a Darcy medium.+}
+
+{+\begin{figure}[!htbp]+}
+{+\centering+}
+{+\includegraphics[width=\linewidth]{figures/fig_p8_porous_share.pdf}+}
+{+\caption{Share of the force carried by the porous hemisphere, no slip, $\beta_s = 0$: (a) normal translation; (b) parallel translation. The share tends to one half for identical media and to one as the Darcy resistance dominates.}+}
+{+\label{fig:p8}+}
+{+\end{figure}+}
+
+{+The flow structure behind these shares is shown in \cref{fig:streamlines} for normal translation towards the porous medium. For $\alpha = 0.1$ the streamlines differ little from those of a sphere in an unbounded liquid and cross the interface freely. As $\alpha$ increases, the porous medium resists the flow and the liquid displaced by the sphere is diverted into the clear half-space, and for $\alpha = 3$ and $10$ a closed eddy appears in the clear liquid next to the interface. The liquid pushed out of the porous medium near the sphere returns into it farther out, so that the normal velocity on the interface changes sign at a finite radius $\rho_*$. Inside the porous medium the flow is confined to a layer of thickness of order $1/\alpha$ around the sphere. \finding{Beavers and Joseph~\cite{beavers1967boundary} identified the exchange of liquid across a permeable wall as the origin of the slip of a clear flow over it. Here this exchange closes into a circulation, because the liquid expelled near the sphere has nowhere to go but back into the matrix farther out, and it is the mechanism by which the porous hemisphere loads the clear one in normal translation, and so the cause of the excess over the half-sum estimate found in \cref{sec:halfsum}.}+}
+
+{+\begin{figure}[!htbp]+}
+{+\centering+}
+{+\includegraphics[width=0.75\linewidth]{figures/fig_streamlines.pdf}+}
+{+\caption{Streamlines, in the frame in which the liquid is at rest far away, for normal translation of the sphere towards the porous medium ($z > 0$), $\lambda = 1$, $\beta = 10$, $\beta_s = 0$, for four values of $\alpha$. The shaded half-space is the porous medium, the arrow shows the direction of motion, and the colour gives the speed. A closed eddy forms in the clear liquid for $\alpha \ge 3$.}+}
+{+\label{fig:streamlines}+}
+{+\end{figure}+}
+
+{+Where the work $-(\bm{F}\cdot\bm{U} + \bm{T}\cdot\bm{\Omega})$ done by the sphere is spent follows from the dissipation identity \cref{eq:dissipation}, whose terms are shown separately in \cref{fig:creative} for $\lambda = 1$ and $\beta_s = 0$, each integrated over $r < 8$. For $\alpha \ge 1$ the budget closes to within \valBudgetClose\% of the work, and the shortfall at $\alpha = 0.1$, up to \valBudgetFarTenth\%, is the dissipation of the slowly decaying Stokes flow beyond $r = 8$, which is shown as a separate curve. At small $\alpha$ the work is shared almost equally between viscous dissipation in the two media, whereas at $\alpha = 10$ Darcy friction takes \valDarcyShareTenN{} of the work in normal translation and \valDarcyShareTenP{} in parallel translation, and viscous dissipation in the clear liquid only \valViscCShareTenN. With $\beta = 1$ the slip at the surface dissipates \valSlipShareTenthN{} of the work at $\alpha = 0.1$ and \valSlipShareTenN{} at $\alpha = 10$, so that its share falls as the Darcy friction grows, in line with the decline of the slip effect at large $\alpha$ found in \cref{sec:coefficients}. \Cref{fig:creative}(c) quantifies the exchange flow by the flux $Q$ through the collar $1 < \rho < \rho_*$ of the interface next to the sphere and by the reversal radius $\rho_*$ itself. The reversal radius lies beyond $r = 8$ for $\alpha < \valCollarAlphaMin$ and moves in to \valCollarRTen{} at $\alpha = 10$, while the collar flux falls from $\valCollarQMin\pi$ to $\valCollarQTen\pi$. Slip moves the reversal closer to the sphere, to \valCollarRSlipFive{} at $\alpha = 5.6$ for $\beta = 1$, and reduces the collar flux, since a slipping sphere drags less liquid with it.+}
+
+{+\begin{figure}[!htbp]+}
+{+\centering+}
+{+\includegraphics[width=\linewidth]{figures/fig_creative.pdf}+}
+{+\caption{Dissipation budget and exchange flow, $\lambda = 1$, $\beta_s = 0$. (a, b) Share of the work dissipated by each mechanism of \cref{eq:dissipation} within $r < 8$, and the part dissipated beyond, for (a) no slip and (b) $\beta = 1$; solid lines, normal translation; dashed lines, parallel translation. (c) Collar flux $Q$ through $1 < \rho < \rho_*$ and reversal radius $\rho_*$ of the interface flow, normal translation. Markers show the computed values.}+}
+{+\label{fig:creative}+}
+{+\end{figure}+}
+
+{+\subsection{Range of validity}+}
+{+\label{sec:validity}+}
+
+{+The results rest on four assumptions whose limits should be kept in mind. The interface is flat and fixed and the sphere is held exactly at the bisected position, so the coefficients describe the instantaneous resistance and not the stability of that position, which also depends on contact-line or matrix forces not modelled here. The Brinkman equation with an effective viscosity is a continuum model that requires pores much smaller than the sphere, $K^{1/2} \ll a$, that is $\alpha\lambda^{1/2} \gg 1$ in the present scaling. Results at small $\alpha$ should be read as those of a highly permeable but still continuous medium, such as a sparse fibre network. The computations cover $\alpha \le 10$, a limit set by the convergence of the method (\cref{sec:validation}). Finally, $\beta_s$ is an empirical coefficient whose value is not known a priori for a given medium, so the results give the trends over $|\beta_s| \le 1$, a range in which the resistance matrix remains positive definite.+}
+
+=================== sections/introduction.tex
+diff --git a/home/user/RP_agent/papers/sphere-bisected-by-clear-fluid-porous-interface/versions/v1/sections/introduction.tex b/home/user/RP_agent/papers/sphere-bisected-by-clear-fluid-porous-interface/sections/introduction.tex
+index 1c040b2..9750968 100644
+--- a/home/user/RP_agent/papers/sphere-bisected-by-clear-fluid-porous-interface/versions/v1/sections/introduction.tex
++++ b/home/user/RP_agent/papers/sphere-bisected-by-clear-fluid-porous-interface/sections/introduction.tex
+@@ -23,4 +23,4 @@
+\item A local analysis of the contact circle showing an integrable stress singularity for a no-slip sphere when the two viscosities differ, so that, unlike a sphere at a free surface, no slip is needed for a finite force.
+\item Physical results: the translation--rotation coupling created by the interface, the share of each resistance carried by each medium, the anisotropy of diffusion across and along the interface, the accuracy of a half-sum estimate built from the two unbounded media, and a dissipation budget that shows where the drag comes from.
+\item Organisation of the [-paper (to be written by-]{+paper: \cref{sec:formulation} states+} the [-authors).-]{+problem, the resistance matrix and its dissipation identity; \cref{sec:analysis} builds the two-medium ring Green's function and the collocation method; \cref{sec:accuracy} establishes the accuracy through exact limits, convergence and independent validation; \cref{sec:results} presents the resistance coefficients and the interaction across the interface; \cref{sec:flow} discusses rolling, anisotropic diffusion, load sharing, exchange flow and dissipation; \cref{sec:conclusion} concludes. The modal construction and the corner analysis are given in \cref{app:green,app:corner}.+}
+\end{itemize}
+
+=================== sections/problem_formulation.tex
+diff --git a/home/user/RP_agent/papers/sphere-bisected-by-clear-fluid-porous-interface/versions/v1/sections/problem_formulation.tex b/home/user/RP_agent/papers/sphere-bisected-by-clear-fluid-porous-interface/sections/problem_formulation.tex
+index 4ff433c..678b38b 100644
+--- a/home/user/RP_agent/papers/sphere-bisected-by-clear-fluid-porous-interface/versions/v1/sections/problem_formulation.tex
++++ b/home/user/RP_agent/papers/sphere-bisected-by-clear-fluid-porous-interface/sections/problem_formulation.tex
+@@ -2,10 +2,10 @@
+\label{sec:formulation}
+
+A particle that sits across the boundary between a clear liquid and a porous medium [-feels-]{+meets+} two[-different-] kinds of resistance at once. Its [-upper-]{+clear-liquid+} half is opposed by viscous stresses alone, {+whereas+} its [-lower-]{+porous+} half {+is opposed+} also by the Darcy friction of the liquid that it drives through the pores, [-and-]{+that is, by the drag that the solid matrix exerts on+} the {+liquid moving through it. The+} two halves are linked by liquid that crosses the permeable [-boundary. Neither-]{+boundary, so that neither+} half can be treated on its [-own, because-]{+own:+} the flow on each side[-of the boundary-] is set by the stresses on the [-other side.-]{+other.+} The question [-this section makes-]{+made+} precise [-is how-]{+here concerns+} the five independent resistances of such a particle, to translation and rotation normal and parallel to the [-boundary,-]{+boundary. We ask how they+} depend on the permeability of the medium, on the viscosity of the liquid in its pores, on the slip at the particle surface and on the stress jump at the boundary. [-The formulation contains as-]{+Three classical problems are+} special cases {+of the formulation, namely+} the slip sphere in an unbounded liquid~\cite{happel1983low}, the slip sphere in an unbounded Brinkman medium studied by Faltas et al.~\cite{faltas2021mobilities}, and a sphere straddling the flat [-interface-]{+boundary+} between two[-immiscible-] liquids of different viscosities, here with a permeable rather than an impermeable [-interface.-]{+boundary.+}
+
+\subsection{Geometry, media and governing equations}
+\label{sec:geometry}
+
+A rigid sphere of radius $a$ is bisected by the plane boundary between a clear Newtonian liquid of viscosity $\mu$ and a porous medium saturated by the same liquid, as sketched in \cref{fig:schematic}. Cartesian coordinates $\bm{x} = (x, y, [-z)$-]{+z)$, with unit vectors $\bm{e}_x$, $\bm{e}_y$ and $\bm{e}_z$,+} have their origin at the centre of the sphere, and the boundary is the plane $z = [-0$, so that the-]{+0$. The+} clear liquid occupies the region [-$\Omega_C-]{+$\mathcal{D}_C+} = \{z < 0,\ |\bm{x}| > a\}$ and the porous medium the region [-$\Omega_P-]{+$\mathcal{D}_P+} = \{z > 0,\ |\bm{x}| > [-a\}$; the unit vectors along the axes are $\bm{e}_x$, $\bm{e}_y$ and $\bm{e}_z$,-]{+a\}$,+} so that $\bm{e}_z$ points into the porous medium. Spherical coordinates $(r, \theta, \phi)$ are centred at the origin with the polar axis along $\bm{e}_z$, and cylindrical coordinates $(\rho, \phi, z)$ share the same axis, with $\rho = r\sin\theta$ the distance from the $z$ axis. The sphere meets the boundary along the contact circle $\rho = a$, $z = [-0$. It translates with velocity $\bm{U}$ and rotates with angular velocity $\bm{\Omega}$, and-]{+0$, which divides+} its surface $S$[-is divided by the contact circle-] into the clear-liquid hemisphere $S_C$ ($\theta > \pi/2$) and the porous hemisphere $S_P$ ($\theta < \pi/2$). {+The sphere translates with velocity $\bm{U}$ and rotates with angular velocity $\bm{\Omega}$.+}
+
+\begin{figure}[!htbp]
+@@ -16,12 +16,12 @@ A rigid sphere of radius $a$ is bisected by the plane boundary between a clear N
+\end{figure}
+
+Lengths are made dimensionless with $a$, velocities with a characteristic speed $U$ of the sphere (or with $a|\bm{\Omega}|$ for a rotation), and pressures and stresses with $\mu U/a$; the same symbols denote dimensionless quantities from here on. The Reynolds number $Re = \varrho_f U a/\mu$, [-with-]{+where+} $\varrho_f$ {+is+} the density of the liquid, is [-assumed small,-]{+of order $10^{-6}$ for colloidal particles of micrometre size moving at micrometres per second,+} so that inertia is negligible in both media and the flow is [-quasi-steady; for colloidal particles of micrometre size moving at micrometres per second it is of order $10^{-6}$.-]{+quasi-steady.+} The velocity $\bm{u}$ and pressure $p$ of the clear liquid then satisfy the Stokes equations
+\begin{equation}
+\nabla\cdot\bm{u} = 0, \qquad \nabla p = \nabla^2\bm{u}, \qquad \bm{x} \in [-\Omega_C,-]{+\mathcal{D}_C,+}
+\label{eq:stokes}
+\end{equation}
+where $\nabla$ is the gradient operator and $\nabla^2$ the Laplacian. In the porous medium the Darcy friction of the matrix and the viscous stresses of the pore liquid are both retained through the Brinkman equation~\cite{brinkman1949calculation}. [-With the permeability $K$ of the-]{+The+} matrix {+has permeability $K$,+} and the[-effective viscosity $\mu_e$ of the-] liquid in [-the pores,-]{+its pores has an effective viscosity $\mu_e$;+} the seepage velocity, {+which is the velocity averaged over a volume containing many pores and is+} again denoted $\bm{u}$, and the pore pressure $p$ satisfy
+\begin{equation}
+\nabla\cdot\bm{u} = 0, \qquad \nabla p = \lambda\left(\nabla^2\bm{u} - \alpha^2\bm{u}\right), \qquad \bm{x} \in [-\Omega_P,-]{+\mathcal{D}_P,+}
+\label{eq:brinkman}
+\end{equation}
+@@ -31,17 +31,17 @@ in which the viscosity ratio and the permeability parameter are
+\label{eq:lambda_alpha}
+\end{equation}
+[-The-]{+With the definitions \cref{eq:lambda_alpha}, the+} product $\lambda\alpha^2 = a^2/K$ is the dimensionless Darcy friction coefficient, and $1/\alpha$ is the Brinkman screening length in units of $a$, over which a velocity disturbance decays inside the medium. [-Writing-]{+With+} $\lambda_C = 1$, $\alpha_C = 0$, $\lambda_P = \lambda$ and $\alpha_P = \alpha$, the stress tensor in medium $j \in \{C, P\}$ is
+\begin{equation}
+\bm{\sigma} = -p\,\mathsf{I} + \lambda_j\left[\nabla\bm{u} + (\nabla\bm{u})^{\top}\right],
+\label{eq:stress}
+\end{equation}
+where $\mathsf{I}$ is the identity tensor and the superscript $\top$ {+denotes+} the transpose, and \cref{eq:stokes,eq:brinkman} both read $\nabla\cdot\bm{\sigma} = \lambda_j\alpha_j^2\bm{u}$.
+
+Four assumptions on the media complete the model. First, the matrix is rigid, homogeneous and isotropic, and its boundary is a plane through the centre of the sphere. A rigid matrix [-does not deform-]{+keeps its position+} under the stresses of the [-flow, so that the boundary keeps its position; unlike-]{+flow. Unlike+} a fluid--fluid interface, [-it-]{+its boundary+} has no tension and needs no contact-angle condition, and the position of the sphere relative to it is set by how the particle was placed, {+as+} for[-example by-] a particle partly embedded in a gel, a biofilm or a sediment bed. Second, the Brinkman description[-of the medium-] averages over the pores and holds on length scales larger than the pore size, which is of order $\sqrt{K}$. Since $\sqrt{K}/a = 1/(\alpha\sqrt{\lambda})$,[-it requires $\alpha\sqrt{\lambda} \gg 1$ for-] the medium [-to look-]{+looks+} continuous on the scale of the [-particle;-]{+particle when $\alpha\sqrt{\lambda} \gg 1$;+} smaller values are kept as the formal limit that connects the problem to the clear-liquid case, as in the work of Faltas et al.~\cite{faltas2021mobilities}. Third, the sphere moves without obstruction by the matrix, [-so that the matrix-]{+which+} is either displaced locally or[-is-] much finer than the particle, [-and-]{+so that+} the liquid in contact with the porous hemisphere is the pore liquid described by \cref{eq:brinkman}. Fourth, the effective viscosity is kept independent of [-$\mu$. It-]{+$\mu$: it+} is often taken equal to $\mu$, but it depends on the porosity and the microstructure of the matrix and may be smaller or larger than $\mu$, so $\lambda$ is treated as a parameter of order one.
+
+\subsection{Conditions on the sphere and at the permeable interface}
+\label{sec:conditions}
+
+On the sphere surface $S$, $r = 1$,[-let $\bm{n} = \bm{e}_r$ be-] the unit normal pointing into the liquid {+is $\bm{n} = \bm{e}_r$+} and $\mathsf{P}_n = \mathsf{I} - \bm{n}\bm{n}$ {+is+} the projection onto the tangent plane. The surface is impermeable, and the liquid slips along it in proportion to the local tangential traction. Following the slip model used for straddling particles by O'Neill et al.~\cite{oneill1986slip} and Faltas et al.~\cite{faltas2021mobilities}, the conditions {+on both hemispheres+} are
+\begin{subequations}
+\label{eq:bc_sphere}
+@@ -51,7 +51,7 @@ On the sphere surface $S$, $r = 1$, let $\bm{n} = \bm{e}_r$ be the unit normal p
+\end{align}
+\end{subequations}
+[-on both hemispheres,-]where $\bm{V} = \bm{U} + \bm{\Omega}\times\bm{x}$ is the rigid-body velocity of the [-surface-]{+surface, so that \cref{eq:bc_kin} states impermeability and \cref{eq:bc_slip} the Basset slip condition,+} and $\beta = \hat{\beta}a/\mu$ is the dimensionless slip coefficient made from the dimensional coefficient $\hat{\beta}$, which has units of viscosity per length. The coefficient $\hat{\beta}$ is a property of the particle surface and is the same on both hemispheres, while the traction on the right of \cref{eq:bc_slip} [-contains-]{+contains, through \cref{eq:stress},+} the viscosity of the medium in [-contact through \cref{eq:stress}.-]{+contact.+} The[-ratio of the-] slip length [-to the radius-]{+in units of $a$+} is therefore $\lambda_j/\beta$ on hemisphere $S_j$, so that[-for-] the same surface[-the porous hemisphere-] slips $\lambda$ times [-more, in units of $a$,-]{+more on its porous side+} than [-the-]{+on its+} clear [-one.-]{+side.+} Faltas et al.~\cite{faltas2021mobilities} scale the slip coefficient with $\mu_e$ instead, so that their parameter equals $\beta/\lambda$. The limit $\beta \to \infty$ gives the no-slip condition and $\beta = 0$ a perfectly slipping surface.
+
+At the interface $z = 0$, $\rho > 1$, the velocity and the normal stress are continuous, and the tangential stress jumps in proportion to the tangential velocity, as derived by Ochoa-Tapia and Whitaker~\cite{ochoatapia1995momentum} from volume averaging. With $\bm{u}^C$, $\bm{\sigma}^C$ and $\bm{u}^P$, $\bm{\sigma}^P$ the limits on the two sides and the subscript $h \in \{x, y\}$ denoting [-the components-]{+a component+} parallel to the interface, {+the conditions are+}
+\begin{subequations}
+\label{eq:bc_interface}
+@@ -62,12 +62,12 @@ At the interface $z = 0$, $\rho > 1$, the velocity and the normal stress are con
+\end{align}
+\end{subequations}
+The coefficient on the right of \cref{eq:bc_if_jump} is the dimensional coefficient $\mu\beta_s/\sqrt{K}$ of Ochoa-Tapia and Whitaker made dimensionless with $\mu/a$, using $a/\sqrt{K} = \alpha\sqrt{\lambda}$. The stress-jump coefficient $\beta_s$ is of order one, may be positive or negative and depends on the microstructure near the boundary; $\beta_s = 0$ is continuity of the tangential stress. [-In \cref{eq:bc_if_jump} the-]{+The+} left side {+of \cref{eq:bc_if_jump}+} is the tangential traction exerted on a {+thin+} slab of the interface by the porous side minus that exerted by the clear side,[-both on planes of normal $\bm{e}_z$,-] so that a positive $\beta_s$ removes momentum from the interface in proportion to its velocity. Unlike the impermeable interfaces of O'Neill et al.~\cite{oneill1986slip}, Pozrikidis~\cite{pozrikidis2007particle} and D\"orr et al.~\cite{dorr2016drag}, the interface here carries liquid across in both directions, and {+the normal velocity+} $u_z$ is not zero on $z = 0$. Finally, the disturbance decays far from the sphere, $\bm{u} \to \bm{0}$ and $p \to 0$ as $|\bm{x}| \to \infty$ in both media, and the force and torque on the sphere are finite.
+
+The contact circle is the one place where the conditions[-of-] \cref{eq:bc_sphere,eq:bc_interface} meet. Close to it, the meridian plane looks like a [-corner of angle $\pi$ formed by-]{+straight wall,+} the sphere [-surface and-]{+surface,+} divided by the interface into two right-angled [-wedges, one-]{+wedges+} filled with [-liquid-]{+liquids+} of [-viscosity-]{+viscosities+} $1$ and[-the other with liquid of viscosity-] $\lambda$; the {+curvature, the+} Darcy term and the stress jump are of lower order there. [-\Cref{app:corner} solves this-]{+This+} local problem {+is solved in \cref{app:corner}+} in the manner of Moffatt~\cite{moffatt1964viscous}. With a no-slip surface and $\lambda \neq 1$ the velocity behaves as [-$\varrho^{p}$-]{+$\xi^{\nu}$+} and the stress as [-$\varrho^{p-1}$,-]{+$\xi^{\nu-1}$,+} where [-$\varrho$-]{+$\xi$+} is the distance from the contact circle and [-$p(\lambda)-]{+$\nu(\lambda)+} < 1$ is the smallest {+positive+} root of [-a transcendental equation,-]{+the determinant \cref{eq:app_corner_det},+} invariant under $\lambda \to 1/\lambda$; for example [-$p-]{+$\nu+} = \valCornerPtwo$ for $\lambda = 2$ and [-$p-]{+$\nu+} = \valCornerPfive$ for $\lambda = 5$. The stress is singular but integrable, so the force and torque are [-finite. With-]{+finite, and with+} a slipping surface ($\beta$ finite) or with $\lambda = 1$ the leading local flow is regular. [-This differs from a-]{+A+} sphere at a free [-surface, where-]{+surface behaves differently: there+} the contact line makes the force [-of-]{+on+} a no-slip sphere diverge [-logarithmically~\cite{oneill1986slip}: the-]{+logarithmically, as shown by O'Neill et al.~\cite{oneill1986slip}. The+} permeable interface carries shear stress and has no contact line, so no slip is needed to obtain a finite force.
+
+\subsection{Resistance matrix, symmetries and [-the four canonical problems}-]{+dissipation}+}
+\label{sec:resistance}
+
+[-\Cref{eq:stokes,eq:brinkman,eq:stress,eq:bc_sphere,eq:bc_interface}-]{+The field equations \cref{eq:stokes,eq:brinkman,eq:stress} and the conditions \cref{eq:bc_sphere,eq:bc_interface}+} are linear and homogeneous in $(\bm{u}, p)$ apart from the prescribed velocity $\bm{V}$, which is linear in $(\bm{U}, \bm{\Omega})$. The force $\bm{F} = \int_S \bm{\sigma}\cdot\bm{n}\,\dd S$ and the torque $\bm{T} = \int_S \bm{x}\times(\bm{\sigma}\cdot\bm{n})\,\dd S$ exerted by the liquid on the sphere, in units of $\mu U a$ and $\mu U a^2$, {+where $\dd S$ is the surface element,+} are therefore linear in $(\bm{U}, \bm{\Omega})$. The geometry and every condition are unchanged by rotations about the $z$ axis and by reflections in planes that contain it, so {+that+} the resistance tensors are transversely isotropic about $\bm{e}_z$. [-A-]{+The+} reflection $z \to -z$ is not a symmetry, because it exchanges the two [-media;-]{+media, and+} this is what allows a translation parallel to the interface to produce a torque. [-Taking-]{+With+} the parallel translation {+taken+} along $\bm{e}_x$ and the parallel rotation about [-$\bm{e}_y$-]{+$\bm{e}_y$, which+} restricts nothing,[-and-] the loads are
+\begin{subequations}
+\label{eq:resistance}
+@@ -77,5 +77,14 @@ F_x &= -K_p^t\,U_x - K^c\,\Omega_y, \qquad T_y = -K^c\,U_x - K_p^r\,\Omega_y, \l
+\end{align}
+\end{subequations}
+{+in which \cref{eq:res_normal} holds the two uncoupled normal motions and \cref{eq:res_parallel} the coupled parallel ones,+} with the normal and parallel translation coefficients $K_n^t$ and $K_p^t$, the normal and parallel rotation coefficients $K_n^r$ and $K_p^r$, and the coupling coefficient $K^c$. Only the $\cos\phi$ and $\sin\phi$ harmonics are forced by $U_x$ and $\Omega_y$, so the parallel block does not couple to the normal motions.
+
+The same coefficient $K^c$ appears in both relations of \cref{eq:res_parallel} by the Lorentz reciprocal [-theorem~\cite{happel1983low}: for-]{+theorem~\cite{happel1983low}, whose conditions the problem meets. For+} two flows $(\bm{u}', \bm{\sigma}')$ and $(\bm{u}'', \bm{\sigma}'')$ in the same geometry, $\nabla\cdot(\bm{\sigma}'\cdot\bm{u}'' - \bm{\sigma}''\cdot\bm{u}') = \lambda_j\alpha_j^2(\bm{u}'\cdot\bm{u}'' - \bm{u}''\cdot\bm{u}') = 0$ in each [-medium, and-]{+medium. On+} the interface {+the+} terms {+from \cref{eq:bc_if_u,eq:bc_if_n}+} cancel because [-\cref{eq:bc_if_u,eq:bc_if_n}-]{+they+} are continuity [-conditions-]{+conditions,+} and {+the stress jump+} \cref{eq:bc_if_jump} [-makes-]{+leaves+} the [-tangential interface work $\beta_s\alpha\sqrt{\lambda}\,\bm{u}'_h\cdot\bm{u}''_h$-]{+term $\beta_s\alpha\sqrt{\lambda}\,\bm{u}'_h\cdot\bm{u}''_h$, which is+} symmetric in the two flows; the slip condition \cref{eq:bc_slip} gives the symmetric surface term [-$\beta(\bm{u}'-]{+$\beta\,\mathsf{P}_n(\bm{u}'+} - [-\bm{V}')\cdot(\bm{u}''-]{+\bm{V}')\cdot\mathsf{P}_n(\bm{u}''+} - \bm{V}'')$ in the same way. The resistance matrix of the parallel block is thus [-symmetric,-]{+symmetric.+}
+
+{+Applying the divergence theorem to $\bm{\sigma}\cdot\bm{u}$ in each medium, with $\nabla\cdot\bm{\sigma} = \lambda_j\alpha_j^2\bm{u}$ and $\bm{\sigma}:\nabla\bm{u} = 2\lambda_j\,\mathsf{E}:\mathsf{E}$, where $\mathsf{E}$ is the rate-of-strain tensor, and using the interface conditions on $z = 0$ and the slip condition on $S$, the power supplied by the sphere is+}
+{+\begin{equation}+}
+{+-\left(\bm{F}\cdot\bm{U} + \bm{T}\cdot\bm{\Omega}\right) = \sum_{j \in \{C, P\}}\int_{\mathcal{D}_j}\left(2\lambda_j\,\mathsf{E}:\mathsf{E} + \lambda_j\alpha_j^2|\bm{u}|^2\right)\dd V + \beta\int_S\left|\mathsf{P}_n(\bm{u} - \bm{V})\right|^2\dd S + \beta_s\alpha\sqrt{\lambda}\int_{z = 0}|\bm{u}_h|^2\,\dd A,+}
+{+\label{eq:dissipation}+}
+{+\end{equation}+}
+{+with $\dd V$ and $\dd A$ the volume and area elements+} and {+$\bm{u}_h$+} the {+velocity parallel to the interface. The four terms are the viscous+} dissipation [-argument-]{+in the two media, the Darcy friction in the matrix, the slip friction on the sphere and the work+} of [-\cref{sec:insights} shows that it is positive definite when-]{+the stress jump. For+} $\beta_s \ge [-0$, since-]{+0$+} every term [-of-]{+is non-negative, so+} the [-dissipation-]{+resistance matrix+} is [-then non-negative; for-]{+positive definite, and a flow with $\bm{U} = \bm{\Omega} = \bm{0}$ has zero dissipation and must vanish, which gives uniqueness. For+} $\beta_s < 0$ the interface term can remove energy, and positive definiteness [-is-]{+becomes+} a property to be [-checked rather than guaranteed.-]{+checked; \cref{sec:stressjump} shows that it holds over the computed range. \Cref{eq:dissipation} is also the basis of the dissipation budget of \cref{sec:loadsharing}.+}
+
+In units of the unbounded Stokes values, the coefficients are written as
+@@ -89,5 +98,3 @@ M_p = \frac{K_p^r}{K_p^t K_p^r - (K^c)^2},
+\label{eq:mobility}
+\end{equation}
+while the normal mobility is $M_n = 1/K_n^t$. By the generalised Stokes--Einstein relation~\cite{happel1983low}, the translational diffusivities normal and parallel to the interface are $D_n = [-k_B T-]{+k_B\Theta+} M_n/(\mu a)$ and $D_p = [-k_B T-]{+k_B\Theta+} M_p/(\mu a)$, with $k_B$ the Boltzmann constant and [-$T$-]{+$\Theta$+} the {+absolute+} temperature, and the anisotropy $D_n/D_p = M_n/M_p$ measures how much harder it is for a Brownian particle to move across the interface than along it. This interpretation needs the particle to stay bisected, which a rigid matrix enforces only if the particle is held at the interface; the ratio then describes the short-time diffusion of a trapped particle, as for particles trapped at liquid [-interfaces~\cite{dorr2016drag}.-]
+
+[-The four canonical problems are the translation along $\bm{e}_z$ (an axisymmetric flow with no swirl), the rotation about $\bm{e}_z$ (a pure swirl), and the translation along $\bm{e}_x$ and the rotation about $\bm{e}_y$ (both with azimuthal dependence $\cos\phi$ and $\sin\phi$). What makes them hard is that the two media have different differential operators. The separable solutions of the Stokes equations in spherical coordinates are built from powers $r^{-n}$, those of the Brinkman equation from the modified spherical Bessel functions $k_n(\alpha r)$, and a single term of either family cannot satisfy \cref{eq:bc_interface} on the plane $z = 0$; this is why the free-surface method of O'Neill et al.~\cite{oneill1986slip}, which relies on the reflection symmetry of a stress-free plane, does not extend to a permeable interface. Matching the two families on the interface couples every term of one to every term of the other, and since the Brinkman layer of thickness $1/\alpha$ along the interface is not a separable structure in spherical coordinates, such expansions converge slowly when $\alpha$ is large. In addition, the corner singularity of \cref{app:corner} limits the convergence of any representation that is smooth at the contact circle. The method of \cref{sec:analysis} removes the first difficulty-]{+interfaces studied+} by [-building the interface conditions into the basis functions themselves, and it handles the second by grading the basis towards the contact circle.-]{+D\"orr et al.~\cite{dorr2016drag}.+}
+
+=================== sections/results.tex
+diff --git a/home/user/RP_agent/papers/sphere-bisected-by-clear-fluid-porous-interface/versions/v1/sections/results.tex b/home/user/RP_agent/papers/sphere-bisected-by-clear-fluid-porous-interface/sections/results.tex
+index c74637b..8e6c949 100644
+--- a/home/user/RP_agent/papers/sphere-bisected-by-clear-fluid-porous-interface/versions/v1/sections/results.tex
++++ b/home/user/RP_agent/papers/sphere-bisected-by-clear-fluid-porous-interface/sections/results.tex
+@@ -1,156 +1,46 @@
+[-\section{Results and discussion}-]{+\section{Resistance coefficients}+}
+\label{sec:results}
+
+The [-resistance-]{+five coefficients+} of [-a bisected sphere is governed by-]{+\cref{eq:resistance} depend on+} four parameters: the permeability parameter $\alpha$, which compares the radius with the screening length of the porous medium; the viscosity ratio $\lambda$; the slip parameter $\beta$; and the stress-jump coefficient $\beta_s$.[-Before the dependence of the five coefficients on these parameters is described, the accuracy of the computations is established, since the contact circle, where the sphere meets the interface, is the most demanding part of the problem.-] The [-computed flows-]{+questions+} are [-then used to explain-]{+which of them controls each resistance and in which range, and+} how {+far the result differs from what+} the two media [-share-]{+would give if each acted on its own half of+} the [-load and how-]{+sphere. The answer decides whether a bisected particle can be described by+} the [-interface couples them.-]{+known results for a sphere in one medium, the only approximation available so far.+}
+
+[-\subsection{Numerical setup, convergence and validation}-]
+[-\label{sec:validation}-]
+
+[-The parameters of the computations are listed in \cref{tab:parameters}. The coefficients were computed on $201$ values of $\alpha$, spaced geometrically between $0.01$ and $10$, for the-]{+\subsection{Translation: permeability,+} viscosity [-ratios $\lambda = 0.5$, $1$, $2$ and $5$, the slip parameters $\beta = \infty$ (no slip), $10$, $1$ and $0.1$, and the stress-jump coefficients $\beta_s = -1$, $-0.5$, $0$, $0.5$ and $1$; a second set covers $201$ values of $\beta$ between $0.01$ and $1000$ at four values of $\alpha$. The upper limit $\alpha = 10$ is set by the method: at larger $\alpha$ the porous flow is confined to layers of thickness $1/\alpha$ along the sphere and the interface, the porous rings must then lie within a fraction of a radius of the surface, and the convergence in $N_r$ slows down. The coefficients are reported in the normalised forms \cref{eq:normalised}, which equal one for a no-slip sphere in an unbounded clear liquid.-]
+
+[-\begin{table}[!htbp]-]
+[-\centering-]
+[-\caption{Discretisation parameters of the method of fundamental solutions used for all results.}-]
+[-\label{tab:parameters}-]
+[-\begin{tabular}{@{}llr@{}}-]
+[-\toprule Quantity & Symbol & Value \\-]
+[-\midrule Rings per hemisphere ($\alpha \le 3$ / $\alpha > 3$) & $N_r$ & $12$ / $16$ \\-]
+[-Corner rings per side, distances & $N_c$, $d_\ell$ & $2$; $0.25$, $0.125$ \\-]
+[-Radius of the interior ring hemisphere & $R_C$, $R_P$ & $0.6$, $\max(0.6, 1 - 3/\alpha)$ \\-]
+[-Collocation points per hemisphere, grading & $M$, $g$ & $3N_r$, $2$ \\-]
+[-Quadrature nodes for the loads per hemisphere & $M_f$ & $60$ \\-]
+[-Wavenumber cut-off & $k_{\max}$ & $30/\min|z_0|$ \\-]
+[-Gauss nodes per wavenumber panel, panel width & & $10$, $2$ \\-]
+[-Azimuthal nodes of the free-space ring fields & $N_\phi$ & $\max(128, 30\rho_0/d)$ \\-]
+[-\bottomrule-]
+[-\end{tabular}-]
+[-\end{table}-]
+
+[-\Cref{tab:convergence} shows the five coefficients for six cases as the number of rings grows from $12$ to $24$ per hemisphere. The cases cover equal and unequal viscosities, a stress jump, strong screening and slip. In the cases with $\alpha \le 2$ the coefficients settle to four or five significant digits already at $N_r = 12$. The slowest convergence occurs for strong screening, $\alpha = 10$, with $\lambda = 5$ and $\beta = 1$ (case F), where the porous rings must resolve a boundary layer of thickness $0.1$: there $f_p$ changes in the third digit between $N_r = 12$ and $16$. Over all cases the production discretisation differs from the result with $N_r = 24$ by at most \valConvMaxErr\% in the four diagonal coefficients, and the coupling coefficient by at most \valConvCoupErr\% of $K_p^t$. The coupling is computed twice, from the force in the rotation problem and from the torque in the translation problem, and the two values agree to \valConvRecip\% of $K_p^t$, as the reciprocal theorem requires (columns $c$ and $c'$ of the table). In case F the coupling is two orders of magnitude smaller than in the other cases and changes sign with the viscosity contrast, so only its first digit is reliable there; it is so small that the parallel motion is practically uncoupled.-]
+
+[-\begin{table}[!htbp]-]
+[-\centering-]
+[-\caption{Convergence of the normalised coefficients \cref{eq:normalised} with the number of rings $N_r$ per hemisphere. Cases: A, $(\alpha, \lambda, \beta_s, \beta) = (1, 1, 0, \infty)$; B, $(2, 2, 0.5, \infty)$; C, $(2, 5, 0, \infty)$; D, $(10, 1, 0, \infty)$; E, $(2, 2, 0, 1)$; F, $(10, 5, 0, 1)$. The coupling is computed from the force in the rotation problem ($c$) and from the torque in the translation problem ($c'$).}-]
+[-\label{tab:convergence} \small-]
+[-\begin{tabular}{@{}clrrrrrr@{}}-]
+[-\toprule Case & $N_r$ & $f_n$ & $g_n$ & $f_p$ & $g_p$ & $c$ & $c'$ \\-]
+[-\midrule \multirow{4}{*}{A} & $12$ & $\valConvATwelvefn$ & $\valConvATwelvegn$ & $\valConvATwelvefp$ & $\valConvATwelvegp$ & $\valConvATwelvec$ & $\valConvATwelvecc$ \\-]
+[- & $16$ & $\valConvASixteenfn$ & $\valConvASixteengn$ & $\valConvASixteenfp$ & $\valConvASixteengp$ & $\valConvASixteenc$ & $\valConvASixteencc$ \\-]
+[- & $20$ & $\valConvATwentyfn$ & $\valConvATwentygn$ & $\valConvATwentyfp$ & $\valConvATwentygp$ & $\valConvATwentyc$ & $\valConvATwentycc$ \\-]
+[- & $24$ & $\valConvATwentyfourfn$ & $\valConvATwentyfourgn$ & $\valConvATwentyfourfp$ & $\valConvATwentyfourgp$ & $\valConvATwentyfourc$ & $\valConvATwentyfourcc$ \\-]
+[-\midrule \multirow{4}{*}{B} & $12$ & $\valConvBTwelvefn$ & $\valConvBTwelvegn$ & $\valConvBTwelvefp$ & $\valConvBTwelvegp$ & $\valConvBTwelvec$ & $\valConvBTwelvecc$ \\-]
+[- & $16$ & $\valConvBSixteenfn$ & $\valConvBSixteengn$ & $\valConvBSixteenfp$ & $\valConvBSixteengp$ & $\valConvBSixteenc$ & $\valConvBSixteencc$ \\-]
+[- & $20$ & $\valConvBTwentyfn$ & $\valConvBTwentygn$ & $\valConvBTwentyfp$ & $\valConvBTwentygp$ & $\valConvBTwentyc$ & $\valConvBTwentycc$ \\-]
+[- & $24$ & $\valConvBTwentyfourfn$ & $\valConvBTwentyfourgn$ & $\valConvBTwentyfourfp$ & $\valConvBTwentyfourgp$ & $\valConvBTwentyfourc$ & $\valConvBTwentyfourcc$ \\-]
+[-\midrule \multirow{4}{*}{C} & $12$ & $\valConvCTwelvefn$ & $\valConvCTwelvegn$ & $\valConvCTwelvefp$ & $\valConvCTwelvegp$ & $\valConvCTwelvec$ & $\valConvCTwelvecc$ \\-]
+[- & $16$ & $\valConvCSixteenfn$ & $\valConvCSixteengn$ & $\valConvCSixteenfp$ & $\valConvCSixteengp$ & $\valConvCSixteenc$ & $\valConvCSixteencc$ \\-]
+[- & $20$ & $\valConvCTwentyfn$ & $\valConvCTwentygn$ & $\valConvCTwentyfp$ & $\valConvCTwentygp$ & $\valConvCTwentyc$ & $\valConvCTwentycc$ \\-]
+[- & $24$ & $\valConvCTwentyfourfn$ & $\valConvCTwentyfourgn$ & $\valConvCTwentyfourfp$ & $\valConvCTwentyfourgp$ & $\valConvCTwentyfourc$ & $\valConvCTwentyfourcc$ \\-]
+[-\midrule \multirow{4}{*}{D} & $12$ & $\valConvDTwelvefn$ & $\valConvDTwelvegn$ & $\valConvDTwelvefp$ & $\valConvDTwelvegp$ & $\valConvDTwelvec$ & $\valConvDTwelvecc$ \\-]
+[- & $16$ & $\valConvDSixteenfn$ & $\valConvDSixteengn$ & $\valConvDSixteenfp$ & $\valConvDSixteengp$ & $\valConvDSixteenc$ & $\valConvDSixteencc$ \\-]
+[- & $20$ & $\valConvDTwentyfn$ & $\valConvDTwentygn$ & $\valConvDTwentyfp$ & $\valConvDTwentygp$ & $\valConvDTwentyc$ & $\valConvDTwentycc$ \\-]
+[- & $24$ & $\valConvDTwentyfourfn$ & $\valConvDTwentyfourgn$ & $\valConvDTwentyfourfp$ & $\valConvDTwentyfourgp$ & $\valConvDTwentyfourc$ & $\valConvDTwentyfourcc$ \\-]
+[-\midrule \multirow{4}{*}{E} & $12$ & $\valConvETwelvefn$ & $\valConvETwelvegn$ & $\valConvETwelvefp$ & $\valConvETwelvegp$ & $\valConvETwelvec$ & $\valConvETwelvecc$ \\-]
+[- & $16$ & $\valConvESixteenfn$ & $\valConvESixteengn$ & $\valConvESixteenfp$ & $\valConvESixteengp$ & $\valConvESixteenc$ & $\valConvESixteencc$ \\-]
+[- & $20$ & $\valConvETwentyfn$ & $\valConvETwentygn$ & $\valConvETwentyfp$ & $\valConvETwentygp$ & $\valConvETwentyc$ & $\valConvETwentycc$ \\-]
+[- & $24$ & $\valConvETwentyfourfn$ & $\valConvETwentyfourgn$ & $\valConvETwentyfourfp$ & $\valConvETwentyfourgp$ & $\valConvETwentyfourc$ & $\valConvETwentyfourcc$ \\-]
+[-\midrule \multirow{4}{*}{F} & $12$ & $\valConvFTwelvefn$ & $\valConvFTwelvegn$ & $\valConvFTwelvefp$ & $\valConvFTwelvegp$ & $\valConvFTwelvec$ & $\valConvFTwelvecc$ \\-]
+[- & $16$ & $\valConvFSixteenfn$ & $\valConvFSixteengn$ & $\valConvFSixteenfp$ & $\valConvFSixteengp$ & $\valConvFSixteenc$ & $\valConvFSixteencc$ \\-]
+[- & $20$ & $\valConvFTwentyfn$ & $\valConvFTwentygn$ & $\valConvFTwentyfp$ & $\valConvFTwentygp$ & $\valConvFTwentyc$ & $\valConvFTwentycc$ \\-]
+[- & $24$ & $\valConvFTwentyfourfn$ & $\valConvFTwentyfourgn$ & $\valConvFTwentyfourfp$ & $\valConvFTwentyfourgp$ & $\valConvFTwentyfourc$ & $\valConvFTwentyfourcc$ \\-]
+[-\bottomrule-]
+[-\end{tabular}-]
+[-\end{table}-]
+
+[-The validation rests on three exact results and one independent solver, collected in \cref{tab:limits}. When both half-spaces hold the same clear liquid, the interface disappears and the coefficients must reduce to the results for a slip sphere in an unbounded liquid quoted in \cref{sec:limits}; when both hold the same Brinkman medium, they must reduce to the closed-form results of Faltas et al.~\cite{faltas2021mobilities} for a slip sphere in a Brinkman medium, and the coupling must vanish in both cases. The computed coefficients reproduce these limits with a largest relative error of \valValLimitErr. At $\alpha = 0$ the viscosity duality of \cref{sec:limits} relates the coefficients at $\lambda = 2$ and $\lambda = 1/2$; it holds with a relative defect of \valValDual{} for the diagonal coefficients and \valValDualC{} for the coupling. Because the duality maps the discrete problem onto itself, this checks the implementation of the interface conditions and of the two-medium Green's function rather than the discretisation error, which \cref{tab:convergence} measures. Finally, a sphere lying wholly in the clear liquid with its centre at height $3/2$ above a Brinkman half-space with $\alpha = 2$, $\lambda = 3/2$ and $\beta_s = 0.3$ was computed both by the present code and by an independent solver that expands the flow about the sphere in Lamb's solution and represents the half-space by Fourier integrals. The two agree to a relative difference of \valValAboveErr{} in every coefficient, which verifies the reflected and transmitted parts of the Green's function independently of the sphere geometry studied here.-]
+
+[-\begin{table}[!htbp]-]
+[-\centering-]
+[-\caption{Validation of the computed resistance coefficients (un-normalised) against exact limits, the duality \cref{eq:duality} (the $\lambda = 2$ values are twice those at $\lambda = 1/2$, the coupling with reversed sign)-]{+ratio+} and [-an independent solver. For the exact limits the magnitude of the computed coupling is given.}-]
+[-\label{tab:limits} \small-]
+[-\begin{tabular}{@{}lrrrrr@{}}-]
+[-\toprule Test & $K_n^t$ & $K_p^t$ & $K_n^r$ & $K_p^r$ & $K^c$ \\-]
+[-\midrule Clear liquid, $\beta = \infty$: computed & $\valValBasNKnt$ & $\valValBasNKpt$ & $\valValBasNKnr$ & $\valValBasNKpr$ & $\valValBasNKc$ \\-]
+[-\quad exact (Basset) & $\valValBasNExT$ & $\valValBasNExT$ & $\valValBasNExR$ & $\valValBasNExR$ & $0$ \\-]
+[-Clear liquid, $\beta = 1$: computed & $\valValBasSKnt$ & $\valValBasSKpt$ & $\valValBasSKnr$ & $\valValBasSKpr$ & $\valValBasSKc$ \\-]
+[-\quad exact (Basset) & $\valValBasSExT$ & $\valValBasSExT$ & $\valValBasSExR$ & $\valValBasSExR$ & $0$ \\-]
+[-Brinkman, $\alpha = 2$, $\lambda = 1$, $\beta = \infty$: computed & $\valValBriNKnt$ & $\valValBriNKpt$ & $\valValBriNKnr$ & $\valValBriNKpr$ & $\valValBriNKc$ \\-]
+[-\quad exact~\cite{faltas2021mobilities} & $\valValBriNExT$ & $\valValBriNExT$ & $\valValBriNExR$ & $\valValBriNExR$ & $0$ \\-]
+[-Brinkman, $\alpha = 4$, $\lambda = 2$, $\beta = 5$: computed & $\valValBriSKnt$ & $\valValBriSKpt$ & $\valValBriSKnr$ & $\valValBriSKpr$ & $\valValBriSKc$ \\-]
+[-\quad exact~\cite{faltas2021mobilities} & $\valValBriSExT$ & $\valValBriSExT$ & $\valValBriSExR$ & $\valValBriSExR$ & $0$ \\-]
+[-\midrule Two clear liquids, $\lambda = 2$, $\beta = \infty$ & $\valValDuAKnt$ & $\valValDuAKpt$ & $\valValDuAKnr$ & $\valValDuAKpr$ & $\valValDuAKc$ \\-]
+[-\quad $\lambda = 1/2$ & $\valValDuBKnt$ & $\valValDuBKpt$ & $\valValDuBKnr$ & $\valValDuBKpr$ & $\valValDuBKc$ \\-]
+[-\midrule Sphere above the bed: present & $\valValAboveKnt$ & $\valValAboveKpt$ & & $\valValAboveKpr$ & $\valValAboveKc$ \\-]
+[-\quad Lamb--Fourier solver & $\valValAboveRefKnt$ & $\valValAboveRefKpt$ & & $\valValAboveRefKpr$ & $\valValAboveRefKc$ \\-]
+[-\bottomrule-]
+[-\end{tabular}-]
+[-\end{table}-]
+
+[-\subsection{Resistance coefficients}-]{+slip}+}
+\label{sec:coefficients}
+
+[-\Cref{fig:p1} shows the-]{+The+} normal translation [-coefficient.-]{+coefficient is shown in \cref{fig:p1}.+} At small $\alpha$ the porous medium behaves as a second clear liquid of viscosity $\lambda$, and $f_n$ tends to a constant that lies between the unbounded values $1$ and [-$\lambda$:-]{+$\lambda$, namely+} \valFnZeroHalf, \valFnZeroOne, \valFnZeroTwo{} and \valFnZeroFive{} for $\lambda = 0.5$, $1$, $2$ and $5$ at $\alpha = 0.01$. As $\alpha$ increases, the Darcy resistance of the matrix takes over and $f_n$ [-grows towards-]{+approaches+} the quadratic growth $\lambda\alpha^2$ [-of a sphere pushed through a Darcy medium; at $\alpha = 10$ it reaches-]{+estimated in \cref{sec:limits}, reaching+} \valFnTenHalf, \valFnTenOne, \valFnTenTwo{} and [-\valFnTenFive.-]{+\valFnTenFive{} at $\alpha = 10$.+} The transition takes place for $\alpha$ of order one, that is, when the screening length [-$\sqrt{K\mu_e/\mu}$-]{+$(K\mu_e/\mu)^{1/2}$+} is comparable with the [-radius. Slip-]{+radius, and slip+} with $\beta = 1$ [-(panel b)-]{+(\cref{fig:p1}(b))+} lowers the drag at every $\alpha$ without changing this picture. The parallel coefficient $f_p$ behaves alike [-and-]{+but+} is smaller than $f_n$ once $\alpha \gtrsim [-1$,-]{+1$;+} at $\alpha = 10$ and $\lambda = 1$, for example, $f_p = \valFpTenOne$ against $f_n = \valFnTenOne$, [-because-]{+since+} normal translation forces liquid through the interface[-while parallel translation mostly shears it.-]
+
+[-The dependence on slip is shown in \cref{fig:p2} for $\lambda = 1$. Both translation coefficients fall monotonically from the no-slip value to a finite perfect-slip value as $\beta$ decreases, the change being concentrated in $0.1 \lesssim \beta \lesssim 100$ as for an unbounded sphere. The relative reduction by slip depends on $\alpha$, and not monotonically: the ratio of the normal drag at $\beta = 0.01$ to the no-slip drag is \valSlipNtPointOne{} at $\alpha = 0.1$, close to the unbounded value $2/3$, \valSlipNtOne{} at $\alpha = 1$, \valSlipNtThree{} at $\alpha = 3$ and \valSlipNtTen{} at $\alpha = 10$. Slip is thus most effective when the screening length is a fraction of the radius. A plausible reading is that the viscous shear in the Brinkman layer along the porous hemisphere, which grows like $\lambda\alpha$ and which slip relieves, then carries a large part of the drag,-] whereas[-at still larger $\alpha$ the Darcy pressure, of order $\lambda\alpha^2$ and insensitive to slip, takes over.-]
+
+[-\Cref{fig:p3} shows the effect of the stress-jump coefficient on the-] parallel translation[-coefficient, relative to its value for $\beta_s = 0$. The effect vanishes as $\alpha \to 0$, since the jump $\beta_s\alpha\sqrt{\lambda}\,u_h$ is proportional to $\alpha$, but only slowly: at $\alpha = 0.01$ the value $\beta_s = -1$ still changes $f_p$ by \valJumpPtMinusTenth\%, because the interface traction acts over the large area over which the parallel flow decays. The effect is largest at moderate $\alpha$: $\beta_s = 1$ raises $f_p$ by up to \valJumpPtPlus\% at $\alpha \approx \valJumpPtPlusAlpha$, whereas $\beta_s = -1$ lowers it by up to \valJumpPtMax\% at $\alpha \approx \valJumpPtAlpha$. A positive $\beta_s$ adds friction to the liquid sliding along the interface and resists the parallel motion; a negative one lets the interface supply momentum to the flow. The asymmetry between the two signs reflects the fact that the interfacial work is positive for $\beta_s > 0$ only. The normal coefficient is affected much less, by \valJumpNtMinusTen\% at $\alpha = 10$ for $\beta_s = -1$, because normal motion-] drives {+it+} mainly [-flow across the interface, on which the jump condition does not act. For all computed cases the diagonal coefficients stay positive (the smallest normalised value is \valDiagMin) and the parallel block stays positive definite, with $(K_p^t K_p^r - (K^c)^2)/(K_p^t K_p^r) \ge \valPosDefMin$; the range $|\beta_s| \le 1$ reported by Ochoa-Tapia and Whitaker~\cite{ochoatapia1995momentum} is therefore physically admissible for the bisected sphere even though $\beta_s < 0$ is not covered by the dissipation argument.-]
+
+[-The rotation coefficients are shown in \cref{fig:p4,fig:p5}. The in-plane coefficient $g_p$ follows the pattern of the translation coefficients but grows only linearly at large $\alpha$, since the torque on a rotating sphere comes from the viscous shear in a Brinkman layer of thickness $1/\alpha$ rather than from a pressure field. With $\beta = 1$ (\cref{fig:p4}b) the dependence on both $\alpha$ and $\lambda$ is much weaker, since the torque is then limited by the slip at the surface. \Cref{fig:p5} shows this limitation directly: as $\beta \to 0$ both rotation coefficients tend to $\beta/3$ for every $\alpha$, the torque of a slipping sphere being set by the slip friction $\beta(\bm{u} - \bm{V})$ with $\bm{u} \approx \bm{0}$, independently of the surrounding media. The curves for different $\alpha$ separate only for $\beta \gtrsim 1$, where the surrounding flow starts to matter.-]
+
+[-\subsection{How far the interface couples the two media}-]
+[-\label{sec:halfsum}-]
+
+[-A natural estimate of the coefficients treats the two hemispheres as independent, each loaded as half of a sphere in its own unbounded medium,-]
+[-\begin{equation}-]
+[-K_{\mathrm{half}} = \tfrac{1}{2}\left(K_{\mathrm{clear}} + K_{\mathrm{Brinkman}}(\lambda, \alpha, \beta)\right),-]
+[-\label{eq:halfsum}-]
+[-\end{equation}-]
+[-with $K_{\mathrm{clear}}$ the slip-sphere result in a clear liquid and $K_{\mathrm{Brinkman}}$ the result of Faltas et al.~\cite{faltas2021mobilities} with the same dimensional slip coefficient. For rotation about the normal and translation parallel to the plane, each half of an unbounded sphere sees a flow that is symmetric about $z = 0$ and carries exactly half the load, so \cref{eq:halfsum} would be exact if the interface did not transmit stress between the media. The deviation from it therefore measures the interaction across the interface. For $\alpha \to 0$ and no slip, the estimate is exact for rotation about the normal: the azimuthal flow $u_\phi = \Omega\rho/r^3$ of the unbounded rotating sphere satisfies the Stokes equations in both media, is continuous across $z = 0$, and has $\partial u_\phi/\partial z = 0$ there, so that the shear stress vanishes on both sides of the interface for any viscosity ratio. Each hemisphere then carries half the torque of a sphere in its own liquid, and $g_n = (1 + \lambda)/2$ exactly; the computed values at $\alpha = 0.01$ agree with this to a relative difference of \valGnZeroErr.-]
+
+[-\Cref{fig:halfsum} shows the ratio of each coefficient to \cref{eq:halfsum}. For $\lambda = 1$ and no slip, the normal translation coefficient exceeds the estimate by up to \valHalfNtDev\% at $\alpha \approx \valHalfNtAlpha$, while the parallel translation coefficient falls below it by \valHalfPtDev\% at $\alpha = \valHalfPtAlpha$, the end of the computed range, with the deviation still growing; the rotation coefficients exceed the estimate by \valHalfNrDev\% and \valHalfPrDev\% at $\alpha = 10$. Over all viscosity ratios and both slip values, the largest deviation is \valHalfMaxDev\%. The signs admit a simple interpretation. In normal translation the porous half pushes liquid into the clear half and the clear half pulls liquid out of the porous medium, so the interface makes each hemisphere work against the flow driven by the other, and the drag exceeds the sum of the parts. In parallel translation the clear liquid, which offers the smaller resistance, is entrained along the interface and carries part of the load that the porous hemisphere would bear alone, so the drag is below the sum. The estimate is thus a useful first guess within some tens of per cent, but the interface interaction is not a small correction at $\alpha$ of order one or larger.-]
+
+[-\subsection{Coupling, mobility and the share of each medium}-]
+[-\label{sec:insights}-]
+
+[-The coupling coefficient and the rotation it causes are shown in \cref{fig:p6}. A sphere that is pushed along the interface and free of torque rotates with $\Omega_y/U_x = -K^c/K_p^r$. For $\lambda = 1$ the ratio is negative: the sphere rolls as if on the porous medium, the side with the larger resistance, and its magnitude reaches \valRollOne{} at $\alpha = \valRollOneAlpha$; for $\lambda = 5$ it reaches \valRollFive. For $\lambda = 0.5$ the coupling changes sign at $\alpha = \valCrossHalf$ (\valCrossHalfSlip{} for $\beta = 1$): at smaller $\alpha$ the clear liquid, now the more viscous medium, is the side with the larger resistance and the sphere rolls along it, whereas at larger $\alpha$ the Darcy resistance of the matrix wins. The sign of the rolling thus marks which medium holds the sphere more strongly, a quantity that could be measured with an optically tracked particle. The stress jump (\cref{fig:p6}b) acts mainly through its negative values: at $\alpha = 10$ the rolling ratio is \valRollBsMinusTen{} for $\beta_s = -1$ against \valRollOne{} for $\beta_s = 0$ and \valRollBsPlusTen{} for $\beta_s = 1$. A negative $\beta_s$ lowers the resistance to the parallel motion (\cref{fig:p3}) while the torque needed to hold the sphere from rolling changes less, so that the free sphere rolls faster.-]
+
+[-The anisotropy of Brownian motion follows from the mobilities, \cref{fig:p7}. At small $\alpha$ the ratio $D_n/D_p$ is close to one for $\lambda = 1$ and is \valAnisZeroFive{} for $\lambda = 5$ and \valAnisZeroHalf{} for $\lambda = 0.5$; it falls to \valAnisTenOne{} at $\alpha = 10$ for $\lambda = 1$ (\valAnisTenOneSlip{} for $\beta = 0.1$), and the smallest value over all no-slip cases with $\beta_s = 0$ is \valAnisMin. A particle held at the boundary of a porous bed thus diffuses markedly faster along the interface than across it. The stress jump changes the ratio appreciably at large $\alpha$, to \valAnisBsMinusTen{} for $\beta_s = -1$ and \valAnisBsPlusTen{} for $\beta_s = 1$ at $\alpha = 10$, because it acts on the parallel motion and hardly on the normal one. For $\beta_s = 1$ the anisotropy even reverses at moderate permeability, with $D_n/D_p$ up to \valAnisBsPlusMax{} at $\alpha \approx \valAnisBsPlusMaxAlpha$: the added interfacial friction makes motion along the interface harder than motion across it.-]
+
+[-\Cref{fig:p8} shows the share of the force carried by the porous hemisphere. For $\lambda = 1$ and $\alpha \to 0$ it is one half, as it must be, and for other viscosity ratios it is close to $\lambda/(1 + \lambda)$ at small $\alpha$, \valShareNtZeroHalf, \valShareNtZeroTwo{} and \valShareNtZeroFive{} for $\lambda = 0.5$, $2$ and $5$ in normal translation. At $\alpha = 10$ the porous hemisphere carries \valShareNtTenOne{} of the normal force and \valSharePtTenOne{} of the parallel force for $\lambda = 1$, and up to \valShareNtTenFive{} for $\lambda = 5$. The clear hemisphere is then a small correction to a sphere half embedded in a Darcy medium.-]
+
+[-The flow structure is shown in \cref{fig:streamlines} for normal translation towards the porous medium. For $\alpha = 0.1$ the streamlines differ little from those of a sphere in an unbounded liquid and cross the interface freely. As $\alpha$ increases, the porous medium resists the flow, the liquid displaced by the sphere is diverted into the clear half-space, and for $\alpha = 3$ and $10$ a closed eddy appears in the clear liquid next to the interface: the liquid that is pushed out of the porous medium near the sphere returns into it farther out, so that the normal velocity on the interface changes sign at a finite radius $\rho_0$. Inside the porous medium the flow is confined to a layer of thickness of order $1/\alpha$ around the sphere.-]
+
+[-The work done by the sphere, $K U^2$ with the appropriate coefficient, is dissipated by viscous stresses in the two media, by Darcy friction in the matrix, by slip at the surface and by the stress jump at-]{+along+} the interface.[-\Cref{fig:creative} shows the shares of these mechanisms for $\lambda = 1$, $\beta_s = 0$, computed by integrating the dissipation densities over $r < 8$. For $\alpha \ge 1$ the budget closes to within \valBudgetClose\% of the work, and the shortfall at $\alpha = 0.1$, up to \valBudgetFarTenth\%, is the dissipation of the slowly decaying Stokes flow beyond $r = 8$, which is shown as a separate curve. At small $\alpha$ the work is shared almost equally between viscous dissipation in the two media; at $\alpha = 10$ Darcy friction takes \valDarcyShareTenN{} of the work in normal translation and \valDarcyShareTenP{} in parallel translation, and viscous dissipation in the clear liquid only \valViscCShareTenN. With $\beta = 1$ the slip at the surface dissipates \valSlipShareTenthN{} of the work at $\alpha = 0.1$ and \valSlipShareTenN{} at $\alpha = 10$. Panel (c) shows the flux through the collar $1 < \rho < \rho_0$ of the interface next to the sphere and the reversal radius $\rho_0$, for normal translation. The reversal radius lies beyond $r = 8$ for $\alpha < \valCollarAlphaMin$ and moves in to \valCollarRTen{} at $\alpha = 10$, while the collar flux falls from $\valCollarQMin\pi$ to $\valCollarQTen\pi$. Slip moves the reversal closer to the sphere (\valCollarRSlipFive{} at $\alpha = 5.6$ for $\beta = 1$) and reduces the collar flux, since a slipping sphere drags less liquid with it.-]
+
+[-\subsection{Range of validity}-]
+[-\label{sec:validity}-]
+
+[-The results rest on four assumptions whose limits should be kept in mind. The interface is flat and fixed, and the sphere is held exactly at the bisected position; the coefficients describe the instantaneous resistance, not the stability of that position, which also depends on contact-line or matrix forces not modelled here. The Brinkman equation with an effective viscosity is a continuum model that needs the pores to be much smaller than the sphere, $\sqrt{K} \ll a$, that is $\alpha\sqrt{\lambda} \gg 1$ in the present scaling; results at small $\alpha$ should therefore be read as those of a highly permeable but still continuous medium, such as a sparse fibre network. The computations cover $\alpha \le 10$, set by the convergence of the method. Finally, $\beta_s$ is an empirical coefficient whose value is not known a priori for a given medium; the results show the trends over $|\beta_s| \le 1$ and remain physically admissible in that range.-]
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_p1_normal_translation.pdf}
+\caption{Normal translation coefficient $f_n$ against the permeability parameter $\alpha$ for four viscosity [-ratios,-]{+ratios $\lambda$,+} $\beta_s = 0$: (a) no slip; (b) {+slip parameter+} $\beta = [-1$.}-]{+1$. The plateau at small $\alpha$ is the two-liquid limit, the steep rise the onset of Darcy resistance.}+}
+\label{fig:p1}
+\end{figure}
+
+{+The dependence on slip is shown in \cref{fig:p2} for $\lambda = 1$. Both translation coefficients fall monotonically from the no-slip value to a finite perfect-slip value as $\beta$ decreases, the change being concentrated in $0.1 \lesssim \beta \lesssim 100$ as for an unbounded sphere. The relative reduction by slip depends on $\alpha$, and not monotonically: the ratio of the normal drag at $\beta = 0.01$ to the no-slip drag is \valSlipNtPointOne{} at $\alpha = 0.1$, close to the unbounded value $2/3$, \valSlipNtOne{} at $\alpha = 1$, \valSlipNtThree{} at $\alpha = 3$ and \valSlipNtTen{} at $\alpha = 10$. \finding{Slip is thus most effective when the screening length is a fraction of the radius. The traction on a sphere in a Brinkman medium consists of a viscous part, which grows like $\lambda\alpha$ and comes from the shear in the Brinkman layer along the surface, and a pressure part, which grows like $\lambda\alpha^2$. Both appear in \cref{eq:brinkman_sphere} and in the classical result of Brinkman~\cite{brinkman1949calculation}. Slip relieves the shear but not the pressure, so its effect is largest where the Brinkman-layer shear carries the largest share of the drag, near $\alpha \approx 3$, and declines as the Darcy pressure takes over.} Since the slip sweep covers only four values of $\alpha$, the position of the maximum is approximate.+}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_p2_slip.pdf}
+\caption{Translation coefficients against the slip parameter $\beta$ for four values of $\alpha$, $\lambda = 1$, $\beta_s = 0$: (a) normal, $f_n$; (b) parallel, [-$f_p$.}-]{+$f_p$. The relative reduction by slip is largest for $\alpha = 3$.}+}
+\label{fig:p2}
+\end{figure}
+
+{+\subsection{Stress jump and rotation}+}
+{+\label{sec:stressjump}+}
+
+{+The stress jump acts on the liquid sliding along the interface and should therefore affect mainly the parallel motion. \Cref{fig:p3} shows the parallel translation coefficient relative to its value for $\beta_s = 0$. The effect vanishes as $\alpha \to 0$, since the jump $\beta_s\alpha\sqrt{\lambda}\,u_h$ in \cref{eq:bc_if_jump} is proportional to $\alpha$, but only slowly: at $\alpha = 0.01$ the value $\beta_s = -1$ still changes $f_p$ by \valJumpPtMinusTenth\%, presumably because the jump acts over the large area of interface on which the slowly decaying parallel flow is felt. The effect is largest at moderate $\alpha$, where $\beta_s = 1$ raises $f_p$ by up to \valJumpPtPlus\% at $\alpha \approx \valJumpPtPlusAlpha$ and $\beta_s = -1$ lowers it by up to \valJumpPtMax\% at $\alpha \approx \valJumpPtAlpha$. A positive $\beta_s$ adds friction to the liquid sliding along the interface, the last term of \cref{eq:dissipation}, and so resists the parallel motion, whereas a negative one lets the interface supply momentum to the flow. The normal coefficient changes much less, by \valJumpNtMinusTen\% at $\alpha = 10$ for $\beta_s = -1$, because normal motion drives mainly flow across the interface, on which the jump does not act. For all computed cases the diagonal coefficients stay positive, the smallest normalised value being \valDiagMin, and the parallel block stays positive definite, with $(K_p^t K_p^r - (K^c)^2)/(K_p^t K_p^r) \ge \valPosDefMin$. The range $|\beta_s| \le 1$ reported by Ochoa-Tapia and Whitaker~\cite{ochoatapia1995momentum} is therefore physically admissible for the bisected sphere, although \cref{eq:dissipation} guarantees it only for $\beta_s \ge 0$.+}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_p3_stress_jump.pdf}
+\caption{Parallel translation coefficient relative to its value for $\beta_s = 0$, for five stress-jump [-coefficients,-]{+coefficients $\beta_s$,+} $\lambda = 1$: (a) no slip; (b) $\beta = [-1$.}-]{+1$. A negative $\beta_s$ lowers the parallel drag by up to about a third near $\alpha = 1.5$.}+}
+\label{fig:p3}
+\end{figure}
+
+{+The rotation coefficients, shown in \cref{fig:p4,fig:p5}, respond to the media differently. The in-plane coefficient $g_p$ in \cref{fig:p4}(a) follows the pattern of the translation coefficients but grows only linearly at large $\alpha$. The torque on a rotating sphere comes from the viscous shear in a Brinkman layer of thickness $1/\alpha$ rather than from a pressure field, as the torque coefficient in \cref{eq:brinkman_sphere} shows. With $\beta = 1$ (\cref{fig:p4}(b)) the dependence on both $\alpha$ and $\lambda$ is much weaker, because the torque is then limited by the slip at the surface. \Cref{fig:p5} shows this limitation directly: as $\beta \to 0$ both rotation coefficients tend to $\beta/3$ for every $\alpha$. In this limit the liquid barely follows the rotating surface, so the slip condition \cref{eq:bc_slip} fixes the tangential traction at $\beta$ times the surface velocity, and the torque follows independently of the surrounding media. The curves for different $\alpha$ separate only for $\beta \gtrsim 1$, where the surrounding flow starts to matter.+}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_p4_inplane_rotation.pdf}
+\caption{In-plane rotation coefficient $g_p$ against $\alpha$ for four viscosity ratios, $\beta_s = 0$: (a) no slip; (b) $\beta = [-1$.}-]{+1$, where the torque is limited by slip and depends only weakly on the media.}+}
+\label{fig:p4}
+\end{figure}
+@@ -159,47 +49,24 @@ The results rest on four assumptions whose limits should be kept in mind. The in
+\centering
+\includegraphics[width=\linewidth]{figures/fig_p5_normal_rotation.pdf}
+\caption{Rotation coefficients against the slip parameter $\beta$ for four values of $\alpha$, $\lambda = 1$, $\beta_s = 0$: (a) about the normal, $g_n$; (b) in the plane, $g_p$. For $\beta \to 0$ all curves approach [-$\beta/3$.}-]{+$\beta/3$, independently of the media.}+}
+\label{fig:p5}
+\end{figure}
+
+[-\begin{figure}[!htbp]-]
+[-\centering-]
+[-\includegraphics[width=0.95\linewidth]{figures/fig_halfsum.pdf}-]
+[-\caption{Ratio of-]{+\subsection{Interaction across+} the [-computed coefficients to the half-sum estimate \cref{eq:halfsum}, no slip: (a) the four diagonal coefficients for $\lambda = 1$; (b) normal translation for four viscosity ratios.}-]
+[-\label{fig:halfsum}-]
+[-\end{figure}-]
+
+[-\begin{figure}[!htbp]-]
+[-\centering-]
+[-\includegraphics[width=\linewidth]{figures/fig_p6_coupling.pdf}-]
+[-\caption{Rotation rate of a torque-free no-slip sphere pushed along the interface, $\Omega_y/U_x = -K^c/K_p^r$: (a) four viscosity ratios, $\beta_s = 0$; (b) five stress-jump coefficients, $\lambda = 1$. A negative value means rolling along the porous medium.}-]
+[-\label{fig:p6}-]
+[-\end{figure}-]
+
+[-\begin{figure}[!htbp]-]
+[-\centering-]
+[-\includegraphics[width=\linewidth]{figures/fig_p7_anisotropy.pdf}-]
+[-\caption{Anisotropy of the translational diffusivity, $D_n/D_p = M_n/M_p$, of a no-slip sphere held at the interface: (a) five stress-jump coefficients, $\lambda = 1$; (b) four viscosity ratios, $\beta_s = 0$.}-]
+[-\label{fig:p7}-]
+[-\end{figure}-]{+interface}+}
+{+\label{sec:halfsum}+}
+
+[-\begin{figure}[!htbp]-]
+[-\centering-]
+[-\includegraphics[width=\linewidth]{figures/fig_p8_porous_share.pdf}-]
+[-\caption{Share-]{+A natural estimate+} of the [-force carried by-]{+coefficients treats+} the [-porous hemisphere, no slip, $\beta_s-]{+two hemispheres as independent, each loaded as half of a sphere in its own unbounded medium,+}
+{+\begin{equation}+}
+{+K_{\mathrm{half}}+} = [-0$: (a)-]{+\tfrac{1}{2}\left[K_{\mathrm{clear}}(\beta) + K_{\mathrm{Brinkman}}(\lambda, \alpha, \beta)\right],+}
+{+\label{eq:halfsum}+}
+{+\end{equation}+}
+{+with $K_{\mathrm{clear}}$ the slip-sphere coefficient in a clear liquid and $K_{\mathrm{Brinkman}}$ that of Faltas et al.~\cite{faltas2021mobilities} with the same dimensional slip coefficient. For rotation about the+} normal [-translation; (b)-]{+and translation+} parallel [-translation.}-]
+[-\label{fig:p8}-]
+[-\end{figure}-]{+to the plane, the flow around an unbounded sphere is symmetric under the reflection $z \to -z$, so each half carries exactly half the load, and \cref{eq:halfsum} would be exact if the interface transmitted no stress between the media. The deviation from it therefore measures the interaction across the interface. For $\alpha \to 0$ and no slip the estimate is exact for rotation about the normal. The azimuthal flow $u_\phi = \Omega_z\rho/r^3$ of the unbounded rotating sphere satisfies the Stokes equations in both media, is continuous across $z = 0$, and has $\partial u_\phi/\partial z = -3\Omega_z\rho z/r^5 = 0$ there, so that the shear stress vanishes on both sides of the interface for any viscosity ratio. Each hemisphere then carries half the torque of a sphere in its own liquid, and $g_n = (1 + \lambda)/2$. The computed values at $\alpha = 0.01$ agree with this to a relative difference of \valGnZeroErr.+}
+
+[-\begin{figure}[!htbp]-]
+[-\centering-]
+[-\includegraphics[width=0.75\linewidth]{figures/fig_streamlines.pdf}-]
+[-\caption{Streamlines, in the frame in which-]{+\Cref{fig:halfsum} shows the ratio of each coefficient to \cref{eq:halfsum}. For $\lambda = 1$ and no slip,+} the[-liquid is at rest far away, for-] normal translation [-of-]{+coefficient exceeds+} the [-sphere towards-]{+estimate by up to \valHalfNtDev\% at $\alpha \approx \valHalfNtAlpha$, while+} the [-porous medium ($z > 0$), $\lambda-]{+parallel translation coefficient falls below it by \valHalfPtDev\% at $\alpha+} = [-1$, $\beta-]{+\valHalfPtAlpha$, the end of the computed range, with the deviation still growing. The rotation coefficients exceed the estimate by \valHalfNrDev\% and \valHalfPrDev\% at $\alpha+} = [-10$, $\beta_s-]{+10$. Over all viscosity ratios and both slip values the largest deviation is \valHalfMaxDev\%, reached by $K_p^t$ at $\alpha+} = [-0$,-]{+10$. \finding{The interface therefore acts on each hemisphere like a partially resisting wall that hinders motion towards it more than motion along it, as a rigid wall does+} for [-four values-]{+a sphere approaching it, studied by Brenner~\cite{brenner1961slow}, compared with one moving parallel to it, studied by Goldman et al.~\cite{goldman1967slow}. In normal translation the liquid displaced by each hemisphere must cross into the other medium, so each hemisphere works against the flow driven by the other and the drag exceeds the sum+} of [-$\alpha$. The shaded half-space-]{+the parts. In parallel translation the clear liquid, which offers the smaller resistance,+} is {+entrained along the interface and relieves+} the porous [-medium,-]{+hemisphere, so+} the [-arrow shows-]{+drag falls below+} the [-direction-]{+sum.} The estimate is thus a useful first guess within some tens+} of [-motion, and-]{+per cent, but+} the [-colour gives-]{+interaction across+} the [-speed.}-]
+[-\label{fig:streamlines}-]
+[-\end{figure}-]{+interface is not a small correction once $\alpha$ is of order one or larger. The coupling between translation and rotation that this interaction produces is the subject of \cref{sec:flow}.+}
+
+\begin{figure}[!htbp]
+\centering
+[-\includegraphics[width=\linewidth]{figures/fig_creative.pdf}-]
+[-\caption{Dissipation budget and exchange flow, $\lambda = 1$, $\beta_s = 0$. (a, b) Share-]{+\includegraphics[width=0.95\linewidth]{figures/fig_halfsum.pdf}+}
+{+\caption{Ratio+} of the [-work dissipated by each mechanism within $r < 8$, and-]{+computed coefficients to+} the [-part dissipated beyond, for (a)-]{+half-sum estimate \cref{eq:halfsum},+} no [-slip and (b) $\beta-]{+slip, $\beta_s = 0$: (a) the four diagonal coefficients for $\lambda+} = 1$; [-solid lines,-]{+(b)+} normal [-translation; dashed lines, parallel translation. (c) Collar flux $Q$ through $1 < \rho < \rho_0$ and reversal radius $\rho_0$ of-]{+translation for four viscosity ratios. Values above one mean that+} the [-interface flow, normal translation. Markers show-]{+interaction across+} the [-computed values.}-]
+[-\label{fig:creative}-]{+interface adds resistance.}+}
+{+\label{fig:halfsum}+}
+\end{figure}

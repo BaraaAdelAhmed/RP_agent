@@ -1,0 +1,663 @@
+=================== main.tex
+diff --git a/home/user/rp_agent/papers/hemmed-above-a-porous-floor-sphere-toward-brinkman-bed-betwe/versions/v1/main.tex b/home/user/rp_agent/papers/hemmed-above-a-porous-floor-sphere-toward-brinkman-bed-betwe/main.tex
+index f1edeac..919b220 100644
+--- a/home/user/rp_agent/papers/hemmed-above-a-porous-floor-sphere-toward-brinkman-bed-betwe/versions/v1/main.tex
++++ b/home/user/rp_agent/papers/hemmed-above-a-porous-floor-sphere-toward-brinkman-bed-betwe/main.tex
+@@ -52,4 +52,8 @@
+\newcommand{\valConvNOne}{\ensuremath{4\times10^{-6}}}
+\newcommand{\valDipoleA}{\ensuremath{-0.571}}
+{+\newcommand{\valEllSpread}{3.6}+}
+{+\newcommand{\valEllUwClose}{0.731}+}
+{+\newcommand{\valEllUwOne}{1.157}+}
+{+\newcommand{\valEllUwThree}{1.262}+}
+\newcommand{\valImageFormulaFour}{\ensuremath{-1.83\times10^{-3}}}
+\newcommand{\valImageFormulaSix}{\ensuremath{-5.41\times10^{-4}}}
+@@ -153,4 +157,5 @@
+\input{sections/analysis}
+\input{sections/results}
+{+\input{sections/creep}+}
+\input{sections/conclusion}
+
+
+=================== references.bib
+diff --git a/home/user/rp_agent/papers/hemmed-above-a-porous-floor-sphere-toward-brinkman-bed-betwe/versions/v1/references.bib b/home/user/rp_agent/papers/hemmed-above-a-porous-floor-sphere-toward-brinkman-bed-betwe/references.bib
+index 2a6d4e7..9299834 100644
+--- a/home/user/rp_agent/papers/hemmed-above-a-porous-floor-sphere-toward-brinkman-bed-betwe/versions/v1/references.bib
++++ b/home/user/rp_agent/papers/hemmed-above-a-porous-floor-sphere-toward-brinkman-bed-betwe/references.bib
+@@ -288,2 +288,71 @@
+}
+
+{+@article{goren1979hydrodynamic,+}
+{+  title = {The hydrodynamic force resisting the approach of a sphere to a plane permeable wall},+}
+{+  volume = {69},+}
+{+  ISSN = {0021-9797},+}
+{+  url = {http://dx.doi.org/10.1016/0021-9797(79)90082-1},+}
+{+  DOI = {10.1016/0021-9797(79)90082-1},+}
+{+  number = {1},+}
+{+  journal = {Journal of Colloid and Interface Science},+}
+{+  publisher = {Elsevier BV},+}
+{+  author = {Goren, Simon L},+}
+{+  year = {1979},+}
+{+  month = Mar,+}
+{+  pages = {78--85}+}
+{+}+}
+
+{+@book{sone2007molecular,+}
+{+  title = {Molecular Gas Dynamics},+}
+{+  ISBN = {9780817643454},+}
+{+  url = {http://dx.doi.org/10.1007/978-0-8176-4573-1},+}
+{+  DOI = {10.1007/978-0-8176-4573-1},+}
+{+  journal = {Modeling and Simulation in Science, Engineering and Technology},+}
+{+  publisher = {Birkhäuser Boston},+}
+{+  year = {2007}+}
+{+}+}
+
+{+@article{sharipov1999nonisothermal,+}
+{+  title = {Non-isothermal gas flow through rectangular microchannels},+}
+{+  volume = {9},+}
+{+  ISSN = {1361-6439},+}
+{+  url = {http://dx.doi.org/10.1088/0960-1317/9/4/317},+}
+{+  DOI = {10.1088/0960-1317/9/4/317},+}
+{+  number = {4},+}
+{+  journal = {Journal of Micromechanics and Microengineering},+}
+{+  publisher = {IOP Publishing},+}
+{+  author = {Sharipov, Felix},+}
+{+  year = {1999},+}
+{+  month = Nov,+}
+{+  pages = {394--401}+}
+{+}+}
+
+{+@article{ochoatapia1995momentumII,+}
+{+  title = {Momentum transfer at the boundary between a porous medium and a homogeneous fluid---II. Comparison with experiment},+}
+{+  volume = {38},+}
+{+  ISSN = {0017-9310},+}
+{+  url = {http://dx.doi.org/10.1016/0017-9310(94)00347-x},+}
+{+  DOI = {10.1016/0017-9310(94)00347-x},+}
+{+  number = {14},+}
+{+  journal = {International Journal of Heat and Mass Transfer},+}
+{+  publisher = {Elsevier BV},+}
+{+  author = {Ochoa-Tapia, J.Alberto and Whitaker, Stephen},+}
+{+  year = {1995},+}
+{+  month = Sept,+}
+{+  pages = {2647--2655}+}
+{+}+}
+
+{+@article{valdesparada2007jump,+}
+{+  title = {Jump momentum boundary condition at a fluid--porous dividing surface: Derivation of the closure problem},+}
+{+  volume = {62},+}
+{+  ISSN = {0009-2509},+}
+{+  url = {http://dx.doi.org/10.1016/j.ces.2007.04.042},+}
+{+  DOI = {10.1016/j.ces.2007.04.042},+}
+{+  number = {15},+}
+{+  journal = {Chemical Engineering Science},+}
+{+  publisher = {Elsevier BV},+}
+{+  author = {Valdés-Parada, Francisco J. and Goyeau, Benoıˆt and Ochoa-Tapia, J. Alberto},+}
+{+  year = {2007},+}
+{+  month = Aug,+}
+{+  pages = {4025--4039}+}
+{+}+}
+
+=================== sections/abstract.tex
+diff --git a/home/user/rp_agent/papers/hemmed-above-a-porous-floor-sphere-toward-brinkman-bed-betwe/versions/v1/sections/abstract.tex b/home/user/rp_agent/papers/hemmed-above-a-porous-floor-sphere-toward-brinkman-bed-betwe/sections/abstract.tex
+index b439d62..df3ee3c 100644
+--- a/home/user/rp_agent/papers/hemmed-above-a-porous-floor-sphere-toward-brinkman-bed-betwe/versions/v1/sections/abstract.tex
++++ b/home/user/rp_agent/papers/hemmed-above-a-porous-floor-sphere-toward-brinkman-bed-betwe/sections/abstract.tex
+@@ -4,6 +4,6 @@
+  \item Gap: no analysis of a particle hemmed in by side walls while it approaches a permeable stress-jump bed, and no three-dimensional image system at such a bed.
+  \item What we do: exact Fourier images of every Stokes multipole, point force and thermal multipole at a conducting Brinkman bed with the stress jump and bed creep, combined with collocation on the sphere and the walls, give the deposition velocity of an aerosol sphere moving normal to the bed between two walls resting on it.
+  \item Key results: near contact ($\delta=0.05$) the bed permeability sets the slowdown ($U^*=\valPoneWallRigid$ above a nearly impermeable bed, $\valPoneWallTen$ for $\alpha=10$); a well-conducting bed keeps deposition fast ($U^*=\valPtwoUHigh$ for $k_b^*=10$ against $\valPtwoULow$ for $k_b^*=0.1$); narrow channels speed deposition near the bed because the isothermal walls screen the opposing bed creep; {+bed creep slows deposition but cannot arrest it;+} wall creep raises the velocity on the channel axis to $\valPeightTot$ times the unbounded value.
+  \item Implication: confinement corrections of the bed and the walls cannot be added near the bed; wall creep dominates transport away from it and arrests deposition near the walls of wider channels only for creep coefficients above $\valArrestThree$; {+fitted+} stress-jump coefficients must satisfy [-$\beta>-\sqrt{\gamma}$.-]{+$\beta>-\sqrt{\gamma}$ (with $\beta>0$ resisting slip).+}
+\end{itemize}
+\end{abstract}
+
+=================== sections/analysis.tex
+diff --git a/home/user/rp_agent/papers/hemmed-above-a-porous-floor-sphere-toward-brinkman-bed-betwe/versions/v1/sections/analysis.tex b/home/user/rp_agent/papers/hemmed-above-a-porous-floor-sphere-toward-brinkman-bed-betwe/sections/analysis.tex
+index b0592ea..bbc7ea4 100644
+--- a/home/user/rp_agent/papers/hemmed-above-a-porous-floor-sphere-toward-brinkman-bed-betwe/versions/v1/sections/analysis.tex
++++ b/home/user/rp_agent/papers/hemmed-above-a-porous-floor-sphere-toward-brinkman-bed-betwe/sections/analysis.tex
+@@ -1,29 +1,26 @@
+\section{Exact [-Brinkman-Interface-]{+Bed+} Images and the Hybrid Image--Collocation Solution}
+\label{sec:analysis}
+
+[-The difficulty identified at-]{+No single classical method solves+} the [-end-]{+problem+} of [-\cref{sec:formulation} is that-]{+\cref{sec:formulation}, because its+} three boundaries [-of different kinds meet-]{+share+} no[-common-] coordinate [-system.-]{+system: the sphere calls for spherical harmonics, the bed for a Fourier transform in the plane $z=0$, and the walls for a representation on the planes $x=\text{const}$. The side walls break the axial symmetry that reduces the sphere--bed problem to two dimensions. The stress jump couples the gas to a second medium with its own screening length, so that the image system of a point force is no longer the classical one found by \citet{blake1971note}. At the wall feet a no-slip solid meets a slipping, permeable surface, and the solution is singular there.+} The approach taken here removes [-one boundary-]{+the bed+} exactly and treats the [-other two numerically: every-]{+sphere and the walls numerically. Every+} singular solution placed in the gas is given its exact reflection by the stress-jump Brinkman bed, so that the bed conditions \cref{eq:Tbed,eq:bed} hold identically, while the sphere[-conditions-] and[-the-] wall conditions are imposed by collocation. The accuracy[-of the method-] then rests on two [-things-]{+properties+} that can be checked [-separately,-]{+separately:+} the exactness of the bed images and the convergence of the [-collocation, and this-]{+collocation. This separation+} is what makes the solution trustworthy where no other solution exists for comparison.
+
+\subsection{Thermal[-problem: mirror images-] and [-wall heat sources}-]
+[-\label{sec:thermal}-]{+hydrodynamic images at the stress-jump Brinkman bed}+}
+{+\label{sec:images}+}
+
+The decaying solid harmonics about the sphere centre are generated by the operators $D=\partial_x+\ii\partial_y$ and [-$\partial_z$-]{+$\partial_z$, where $\ii$ is the imaginary unit,+} acting on the fundamental solution [-$1/r$-]{+$1/|\bm{x}|$+} of Laplace's [-equation, where $\ii$ is-]{+equation. By Hobson's theorem for+} the [-imaginary unit,-]{+derivatives of $1/|\bm{x}|$,+}
+\begin{equation}
+H_{mj}(\bm{x})=D^m\partial_z^j\,\frac{1}{|\bm{x}|}=(-1)^{n}\,j!\,\tilde{P}_n^m(\cos\theta)\,\frac{\mathrm{e}^{\ii m\phi}}{|\bm{x}|^{n+1}},\qquad n=m+j,
+\label{eq:hobson}
+\end{equation}
+where $(|\bm{x}|,\theta,\phi)$ are spherical coordinates and $\tilde{P}_n^m$ {+is+} the associated Legendre function without the Condon--Shortley [-phase; \cref{eq:hobson} is Hobson's theorem for the derivatives-]{+phase. The functions $\tilde P_n^m(\cos\theta)\mathrm{e}^{\pm\ii m\phi}/|\bm{x}|^{n+1}$ with $0\le m\le n$ form a basis+} of[-$1/r$, and-] the [-set $\{H_{mj}\}$ with $m\ge0$, $j\ge0$-]{+decaying harmonics of degree $n$,+} and [-their-]{+\cref{eq:hobson} gives each of them up to a non-zero factor. The+} real and imaginary parts [-spans-]{+of $H_{mj}$ with $m,j\ge0$ therefore span+} the decaying harmonics of every [-degree $n$.-]{+degree.+} A harmonic $H(x,y,z-h)$ placed at the sphere centre has an exact reflection at the [-bed: the-]{+bed. The+} gas field $H(x,y,z-h)+R\,H(x,y,-z-h)$ and the bed field $(1+R)\,H(x,y,z-h)$ satisfy both conditions \cref{eq:Tbed} at $z=0$ when
+\begin{equation}
+R=\frac{1-k_b^*}{1+k_b^*},
+\label{eq:RT}
+\end{equation}
+because the two gas terms coincide on $z=0$ while their normal derivatives there are [-opposite, so that continuity-]{+opposite. Continuity+} of temperature fixes the bed amplitude to [-$1+R$-]{+$1+R$,+} and continuity of flux [-gives $(1-R)=k_b^*(1+R)$.-]{+requires $1-R=k_b^*(1+R)$.+} An insulating bed has $R=1$ and a {+perfectly conducting+} bed[-at the far-field temperature-] $R=-1$. The [-same mirror rule applies to the-]{+walls are represented by+} point heat sources [-$q_k/|\bm{x}-\bm{x}_k|$ that represent the walls: they are-]{+$Q_k/|\bm{x}-\bm{x}_k|$+} placed inside the wall solids at {+the+} points [-$\bm{x}_k$-]{+$\bm{x}_k$,+} and each [-one-]{+source+} carries its image [-$R\,q_k/|\bm{x}-\bar{\bm{x}}_k|$ about the bed,-]{+$R\,Q_k/|\bm{x}-\bar{\bm{x}}_k|$, where+} $\bar{\bm{x}}_k$ [-being-]{+is+} the reflection of $\bm{x}_k$ in $z=0$. The temperature disturbance in the gas is therefore
+\begin{equation}
+[-T'=\mathrm{Re}\sum_{m=0}^{M}\sum_{j=0}^{N-m}A_{mj}\big[H_{mj}(x,y,z-h)+R\,H_{mj}(x,y,-z-h)\big]+\sum_{k}q_k\Big(\frac{1}{|\bm{x}-\bm{x}_k|}+\frac{R}{|\bm{x}-\bar{\bm{x}}_k|}\Big),-]{+T'=\mathrm{Re}\sum_{m=0}^{M}\sum_{j=0}^{N-m}A_{mj}\big[H_{mj}(x,y,z-h)+R\,H_{mj}(x,y,-z-h)\big]+\sum_{k}Q_k\Big(\frac{1}{|\bm{x}-\bm{x}_k|}+\frac{R}{|\bm{x}-\bar{\bm{x}}_k|}\Big),+}
+\label{eq:Trep}
+\end{equation}
+[-with-]{+where $\mathrm{Re}$ denotes the real part and $N$ and $M$ are the truncation orders in degree and in azimuthal order. The+} complex coefficients $A_{mj}$ {+are+} restricted to the combinations that are even in [-$y$ (the-]{+$y$, as the+} temperature [-is even under $y\to-y$),-]{+is, and the+} real source strengths [-$q_k$-]{+$Q_k$ are+} placed in pairs at $(x_k,\pm [-y_k,z_k)$, and the truncation orders $N$ in degree and $M$ in azimuthal order.-]{+y_k,z_k)$.+} Inside the particle $T_p$ is a sum of regular solid harmonics $|\bm{x}_p|^n\tilde{P}_n^m(\cos\theta)\mathrm{e}^{\ii m\phi}$ with $n\le N$ and $m\le M$. The {+sphere+} conditions [-\cref{eq:Tsphere} on-]{+\cref{eq:Tsphere},+} the [-sphere,-]{+conditions+} $T'=0$ on the wall faces and {+on+} the sealed strips, and $T'=0$ on the far boundary of the truncated wall patch are imposed at collocation [-points, and the-]{+points. The+} coefficients follow from the least-squares problem [-described in-]{+of+} \cref{sec:collocation}.[-\subsection{Hydrodynamic images at the stress-jump Brinkman bed}-]
+[-\label{sec:images}-]
+
+The flow disturbance of the sphere is represented by three families of decaying Stokes solutions placed at the centre,
+@@ -32,41 +29,41 @@ The flow disturbance of the sphere is represented by three families of decaying
+\label{eq:generators}
+\end{equation}
+where $\bm{\mathcal{S}}(\bm{x};\bm{f})=\bm{f}/|\bm{x}|+(\bm{f}\cdot\bm{x})\bm{x}/|\bm{x}|^3$ is the Stokeslet of strength [-$\bm{f}$ (the-]{+$\bm{f}$, the+} velocity of the point force $8\pi\bm{f}$ in unit [-viscosity),-]{+viscosity,+} with pressure [-$2\bm{f}\cdot\bm{x}/|\bm{x}|^3$, and-]{+$2\bm{f}\cdot\bm{x}/|\bm{x}|^3$. The vectors+} $\bm{e}_x$ [-is-]{+and $\bm{e}_y$ are+} the unit [-vector-]{+vectors+} along [-$x$. The potential multipoles $\bm{G}^\phi$-]{+$x$+} and [-the Stokeslet multipoles $\bm{G}^z$-]{+$y$,+} and[-$\bm{G}^d$ of all orders span-] the [-decaying solutions of-]{+superscript $d$ marks+} the [-Stokes equations outside a sphere:-]{+horizontal force direction $\bm{e}_x+\ii\bm{e}_y$.+} Lamb's general solution of each degree $n$ [-is-]{+outside+} a [-linear combination-]{+sphere consists+} of [-the members-]{+a pressure harmonic, a potential harmonic and a toroidal harmonic \citep{happel1983low}. The Stokeslet multipoles $\bm{G}^z$ and $\bm{G}^d$+} of degree $n$[-of the three families \citep{happel1983low}, since the Stokeslet multipoles-] supply the pressure harmonics [-$p_{-n-1}$ and the toroidal harmonics (whose generating rotlets are the-]{+and, through their+} antisymmetric first derivatives [-of the Stokeslet), and-]{+(the rotlets),+} the {+toroidal ones. The+} potential multipoles {+$\bm{G}^\phi$+} supply the potential [-harmonics.-]{+harmonics, so that the three families together span the decaying Stokes solutions outside the sphere.+} The real parts of the generators [-are even in $y$ in-]{+have+} $v_x$ and $v_z$ {+even+} and {+$v_y$+} odd in [-$v_y$,-]{+$y$,+} the symmetry of the problem.
+
+The reflection of each generator by the bed is found [-in the-]{+by a+} two-dimensional Fourier transform in the plane of the bed. [-With-]{+A field $f$ and its transform+} $\hat [-f(\bm{k},z)$ defined-]{+f$ are related+} by $f(\bm{x})=\int\hat f(\bm{k},z)\,\mathrm{e}^{\ii\bm{k}\cdot\bm{x}_h}\,\dd^2\bm{k}$, where $\bm{x}_h=(x,y)$ {+is the horizontal position+} and $\bm{k}=\kappa(\cos\phi_k,\sin\phi_k)$[-is-] the wave [-vector-]{+vector,+} of modulus [-$\kappa$, the-]{+$\kappa$ and direction $\phi_k$. The+} representation $1/|\bm{x}|=(2\pi)^{-1}\int\kappa^{-1}\mathrm{e}^{-\kappa|z|}\mathrm{e}^{\ii\bm{k}\cdot\bm{x}_h}\,\dd^2\bm{k}$ turns the operators of \cref{eq:hobson} into multiplications below the source ($z<h$), $D\to\ii\kappa\mathrm{e}^{\ii\phi_k}$ and $\partial_z\to\kappa$, so that
+\begin{equation}
+\hat H_{mj}(\bm{k},z)=\frac{\ii^m}{2\pi}\,\kappa^{m+j-1}\,\mathrm{e}^{\ii m\phi_k}\,\mathrm{e}^{\kappa(z-h)},\qquad z<h.
+\label{eq:Hhat}
+\end{equation}
+The spectra of the Stokeslet multipoles follow in the same way and are polynomials of degree one in $z-h$ times [-\cref{eq:Hhat}; they are listed in \cref{app:fourier}.-]{+\cref{eq:Hhat}, and \cref{eq:app-spectra} lists them.+} The reflected field {+$(\bm{v}^{\mathrm{ref}},p^{\mathrm{ref}})$+} in the gas and the transmitted field {+$(\bm{v}^{\mathrm{tr}},p^{\mathrm{tr}})$+} in the bed are written in forms that satisfy \cref{eq:stokes,eq:brinkman} [-identically: the gas field is the Papkovich--Neuber form and the bed field the sum of a Darcy potential flow, which is the only irrotational solution of \cref{eq:brinkman}, and two screened fields,-]{+identically,+}
+\begin{align}
+[-\bm{v}_R&=\nabla(z\psi+\varphi)-2\psi\,\bm{e}_z+\nabla\times(\omega\,\bm{e}_z),\qquad p_R=2\,\partial_z\psi,-]{+\bm{v}^{\mathrm{ref}}&=\nabla(z\psi+\varphi)-2\psi\,\bm{e}_z+\nabla\times(\omega\,\bm{e}_z),\qquad p^{\mathrm{ref}}=2\,\partial_z\psi,+} \label{eq:refl}\\
+[-\bm{v}_T&=\nabla\Pi+\nabla\times\nabla\times(g\,\bm{e}_z)+\nabla\times(q\,\bm{e}_z),\qquad p_T=-\alpha^2\Pi,-]{+\bm{v}^{\mathrm{tr}}&=\nabla\Pi+\nabla\times\nabla\times(g\,\bm{e}_z)+\nabla\times(q\,\bm{e}_z),\qquad p^{\mathrm{tr}}=-\alpha^2\Pi,+} \label{eq:trans}
+\end{align}
+{+where $\psi$, $\varphi$, $\omega$ and $\Pi$ are harmonic,+} with $\hat\psi,\hat\varphi,\hat\omega\propto\mathrm{e}^{-\kappa z}$ [-(decaying upward),-]{+decaying upward and+} $\hat\Pi\propto\mathrm{e}^{\kappa z}$ {+decaying downward, and $g$+} and {+$q$ satisfy $(\nabla^2-\alpha^2/\gamma)g=(\nabla^2-\alpha^2/\gamma)q=0$, with+} $\hat g,\hat q\propto\mathrm{e}^{\lambda z}$ [-(decaying downward), where-]{+and+}
+\begin{equation}
+\lambda=\sqrt{\kappa^2+\alpha^2/\gamma}.
+\label{eq:lambda}
+\end{equation}
+[-Splitting-]{+The gas field \cref{eq:refl} is the Papkovich--Neuber form with the harmonic vector along $\bm{e}_z$, completed by a toroidal field; it solves \cref{eq:stokes} because $\nabla^2(z\psi)=2\partial_z\psi$. In the bed, the divergence of \cref{eq:brinkman} makes $p_b$ harmonic, so that $\bm{v}_b+\nabla p_b/\alpha^2$ is divergence-free and satisfies the screened equation $(\nabla^2-\alpha^2/\gamma)\bm{u}=\bm{0}$. A solenoidal field of this kind is+} the {+sum of a poloidal part $\nabla\times\nabla\times(g\bm{e}_z)$ and a toroidal part $\nabla\times(q\bm{e}_z)$, which proves that \cref{eq:trans} is complete. The+} horizontal velocity {+is split+} into its poloidal part, along $\bm{k}$, and its toroidal part, along [-$\bm{e}_z\times\bm{k}$,-]{+$\bm{e}_z\times\bm{k}$. This decouples+} the six conditions \cref{eq:bed}[-decouple-] into a $4\times4$ linear system {+\cref{eq:app-poloidal}+} for the poloidal amplitudes {+of+} $(\hat\psi,\hat\varphi,\hat\Pi,\hat g)$ at $z=0$ and a $2\times2$ system for the toroidal amplitudes {+of+} $(\hat\omega,\hat [-q)$; both are-]{+q)$,+} solved in closed form[-for every $\kappa$-] in [-\cref{app:fourier}, where the-]{+\cref{eq:app-toroidal}. The+} bed creep appears {+in \cref{eq:app-poloidal}+} as a forcing of the tangential-stress row by the poloidal amplitude $\ii\kappa\,C_s^b\hat T(\bm{k},0)$ of the creep [-velocity.-]{+velocity, where $\hat T(\bm{k},0)$ is the spectrum of the gas temperature on the bed surface obtained from \cref{eq:Trep}.+} Because the reflection coefficients depend on $\kappa$ [-only,-]{+only+} and the incident spectra carry the factor $\mathrm{e}^{\ii m\phi_k}$, the angular integral [-is done with-]{+follows from+} the Jacobi--Anger identity $\int_0^{2\pi}\mathrm{e}^{\ii m\phi_k}\mathrm{e}^{\ii\kappa\rho\cos(\phi_k-\phi)}\,\dd\phi_k=2\pi\ii^m\mathrm{e}^{\ii m\phi}J_m(\kappa\rho)$, with $(\rho,\phi)$ the polar coordinates in the plane and $J_m$ the Bessel function of the first kind. Every component of every reflected field then becomes a sum of one-dimensional Hankel [-integrals-]{+integrals,+}
+\begin{equation}
+[-\mathcal{I}=2\pi\ii^{\nu}\mathrm{e}^{\ii\nu\phi}\int_0^\infty\big[a(\kappa)+b(\kappa)\,z\big]\,\mathrm{e}^{-\kappa(z+h)}\,J_{\nu}(\kappa\rho)\,\kappa\,\dd\kappa,\qquad \nu\in\{m-1,m,m+1\},-]{+\mathcal{I}=2\pi\ii^{m'}\mathrm{e}^{\ii m'\phi}\int_0^\infty\big[c_0(\kappa)+c_1(\kappa)\,z\big]\,\mathrm{e}^{-\kappa(z+h)}\,J_{m'}(\kappa\rho)\,\kappa\,\dd\kappa,\qquad m'\in\{m-1,m,m+1\},+}
+\label{eq:hankel}
+\end{equation}
+[-which-]{+where $c_0$ and $c_1$ are the reflected amplitudes divided by $\mathrm{e}^{-\kappa h}$ and the order $m'$ depends on the component. The factor $\mathrm{e}^{-\kappa(z+h)}$ makes the integrals \cref{eq:hankel}+} converge exponentially [-through $\mathrm{e}^{-\kappa(z+h)}$ for-]{+at+} every point [-in-]{+of+} the gas. They are evaluated by Gauss--Legendre quadrature on panels [-resolving-]{+that resolve+} both the exponential decay and the Bessel oscillation, with the Bessel functions generated by downward [-recurrence;-]{+recurrence, and+} the quadrature error is below $10^{-12}$ in the tests of \cref{sec:validation}.
+
+The point forces that represent the walls need the same reflection. For a Stokeslet at height $s$ above the [-bed-]{+bed,+} the reflected field is split [-as-]{+into+} the image system of a rigid no-slip plane, known in closed form \citep{blake1971note}, [-plus-]{+and+} a remainder,[-which is-] the Fourier reflection by the Brinkman bed minus that by the rigid [-plane.-]{+plane, which is smooth.+} The [-remainder-]{+incident spectrum of the Stokeslet below it+} is [-smooth,-]{+$(e_0+e_1(z-s))\,\mathrm{e}^{\kappa(z-s)}$, so that its values at $z=0$ are linear in $s$. The reflection coefficients do not depend on $s$,+} and[-by-] the [-structure of the incident-]{+reflected+} spectra [-it-]{+therefore have the form $(d_0+d_1z)\,\mathrm{e}^{-\kappa(z+s)}$ with $d_0$ and $d_1$ linear in $s$. The remainder consequently+} has the form [-$\sum_{a,b\in\{0,1\}}s^az^b\,K_{ab}(\rho,z+s)\,\mathrm{e}^{\ii\nu\phi}$-]{+$\sum_{a,b\in\{0,1\}}s^az^b\,\mathcal{K}_{ab}(\rho,z+s)\,\mathrm{e}^{\ii m'\phi}$+} for each output [-component; the-]{+component, with+} kernels [-$K_{ab}$-]{+$\mathcal{K}_{ab}$ that depend on two variables only. They+} are tabulated once for each bed on a grid in $\log [-R$-]{+r_s$+} and in the angle $\arctan(\rho/(z+s))$, [-with $R=\sqrt{\rho^2+(z+s)^2}$, and-]{+where $r_s=\sqrt{\rho^2+(z+s)^2}$ is the distance from the image point. They are+} interpolated with four-point Lagrange formulas in both [-variables. The-]{+variables, and the+} interpolation error[-of the table-] is below $3\times10^{-6}$ in velocity and $10^{-5}$ in velocity gradient relative to direct quadrature. A point heat source on the bed surface drives bed [-creep,-]{+creep through \cref{eq:app-poloidal},+} and the flow it induces is tabulated in the same way.
+
+[-\subsection{Hybrid-]{+\subsection{Wall singularities,+} collocation and the force-free system}
+\label{sec:collocation}
+
+The {+walls are represented by the method of fundamental solutions \citep{fairweather1998method}, with point forces and heat sources placed inside the wall solids, and the+} disturbance velocity in the gas is
+\begin{equation}
+[-\bm{v}-\bm{v}^w=\mathrm{Re}\sum_{\text{gen.}}c_\ell\big(\bm{G}_\ell+\bm{G}_\ell^R\big)+\sum_k\sum_{i=1}^{3}f_{k,i}\big(\bm{\mathcal{S}}(\bm{x}-\bm{x}_k;\bm{e}_i)+\bm{\mathcal{S}}^R_i(\bm{x};\bm{x}_k)\big)+\bm{v}^c,-]{+\bm{v}-\bm{v}^w=\mathrm{Re}\sum_{\bm{G}}c_{\bm{G}}\big(\bm{G}+\bm{G}^{\mathrm{ref}}\big)+\sum_k\sum_{i=1}^{3}f_{k,i}\big(\bm{\mathcal{S}}(\bm{x}-\bm{x}_k;\bm{e}_i)+\bm{\mathcal{S}}^{\mathrm{ref}}(\bm{x};\bm{x}_k,\bm{e}_i)\big)+\bm{v}^c.+}
+\label{eq:vrep}
+\end{equation}
+[-where the-]{+The+} first sum runs over the generators \cref{eq:generators} with $n=m+j\le N$ and $m\le M$, {+with complex coefficients $c_{\bm{G}}$, and+} the superscript [-$R$-]{+$\mathrm{ref}$+} denotes the exact bed [-reflection, $\bm{x}_k$ are-]{+reflection. The+} force points {+$\bm{x}_k$ lie+} inside the wall [-solids, placed-]{+solids+} in pairs at $\pm [-y_k$-]{+y_k$,+} with the $y$ component {+$f_{k,2}$+} of the force reversed, [-$\bm{e}_i$-]{+and $\bm{e}_1,\bm{e}_2,\bm{e}_3$+} are the Cartesian unit [-vectors, and-]{+vectors. The last term+} $\bm{v}^c$ is the flow driven by bed creep, which is linear in the temperature coefficients $A_{mj}$ and [-$q_k$ already found.-]{+$Q_k$ found before.+} Every term {+of \cref{eq:vrep}+} satisfies the Stokes equations in the gas, the Brinkman equations in the bed and the bed conditions \cref{eq:bed}. The force points lie on surfaces inside the solids, at a distance equal to the local collocation spacing from the wall faces and from the sealed [-strips; the-]{+strips. The+} spacing is smallest where the field varies [-fastest, near-]{+fastest. These places are+} the footprint of the sphere on each [-wall (where it-]{+wall, where the spacing+} is $0.4$ times the sphere--wall [-gap), near-]{+gap,+} the wall [-feet (where-]{+feet, where+} the slipping, permeable bed meets the sealed base and the flow is [-singular)-]{+singular,+} and[-near-] the[-sphere's-] footprint {+of the sphere+} on the [-strips, and it-]{+strips. The spacing+} grows linearly with {+the+} distance from these places. The collocation conditions are the sphere conditions \cref{eq:vsphere} at points on the [-half sphere $y\ge0$,-]{+half-sphere $y\ge0$ and+} zero disturbance velocity on the wall faces and on the sealed [-strips, and zero-]{+strips. Zero+} disturbance velocity {+is also imposed+} on the far boundary of the {+truncated+} patch, $|y|=Y$ and $z=Z$, which fixes the state at infinity that a [-truncated-]{+finite+} set of wall forces cannot fix by itself. The patch [-is-]{+extends to+} $Y=5W$ and $Z=h+5W$, [-with-]{+and+} the collocation points {+are+} $1.5$ times denser than the force points.
+
+The resulting linear system [-$\mathsf{A}\bm{c}=\bm{b}$-]{+$\mathsf{A}\bm{c}=\bm{r}$ for the vector $\bm{c}$ of unknown coefficients and the right-hand side $\bm{r}$+} is overdetermined. Its columns are scaled to unit norm, columns of zero norm (the $y$ forces of pairs on $y=0$) are dropped, and it is solved {+in the least-squares sense+} by the singular value decomposition truncated at a relative singular value of $10^{-8}$. One factorization serves every right-hand side: the thermal-slip problem with $C_s^b=0$, its counterpart with bed creep, the background-flow [-forcing-]{+forcing,+} and the unit translation and rotation. The[-force and torque on the sphere come from the singularities inside it only, because the-] reflected fields and the wall forces are regular [-there:-]{+inside the sphere, and the divergence theorem applied to the stress of a regular Stokes flow gives no net force or torque on the sphere. The force and torque therefore come from+} the {+singular terms at the centre only. The+} Stokeslet coefficients give the force, [-$F_z=-8\pi\,c^z_{00}$,-]{+$F_z=-8\pi\,c_{\bm{G}^z_{00}}$,+} and the torque is evaluated by quadrature of the surface traction of the direct fields. With $F_z$ and [-$T_y$-]{+$L_y$+} of the thermal-slip solution and the $2\times2$ resistance matrix of the translation and rotation solutions, \cref{eq:forcefree} [-is-]{+becomes+} a $2\times2$ {+linear+} system for $(U,\Omega_y)$. \Cref{alg:solver} summarises the procedure. {+One solve is dominated by the assembly of $\mathsf{A}$, about $6000\times2700$ for the default channel, and by its factorization, and takes one to two minutes on one processor core. A table of reflection kernels takes about eight minutes and is computed once per bed.+}
+
+\begin{algorithm}[!htbp]
+@@ -74,22 +71,38 @@ The resulting linear system $\mathsf{A}\bm{c}=\bm{b}$ is overdetermined. Its col
+\label{alg:solver}
+\begin{algorithmic}[1]
+\Require geometry $(\delta,h_1,h_2)$, bed $(\alpha,\gamma,\beta,k_b^*)$, particle $(k^*,C_t\Kn,C_m\Kn,C_s)$, creep $(C_s^b,C_s^w)$ \State Tabulate the Brinkman-minus-rigid reflection kernels [-$K_{ab}$-]{+$\mathcal{K}_{ab}$+} of point forces and of bed heat sources (once per bed). \State Place force and heat-source points inside the wall solids and collocation points on the sphere, the wall faces, the sealed strips and the patch boundary. \State Solve the thermal least-squares problem for $A_{mj}$, the interior coefficients and [-$q_k$;-]{+$Q_k$;+} form $\nabla_sT$ on the sphere and the bed-creep flow $\bm{v}^c$. \State Assemble the flow matrix $\mathsf{A}$ from the generators \cref{eq:generators}, the wall forces and their exact bed reflections; factorize it once. \State Solve for the right-hand sides of the thermal-slip problem (with and without bed creep), of the background flow and of unit translation and rotation. \State Form $F_z$ and [-$T_y$-]{+$L_y$+} of each solution and solve \cref{eq:forcefree} for $(U,\Omega_y)$. \State \Return $U^*=-U/U_0$ and its parts $U_a^*$, $U_b^*$ and $U_w^*$ of \cref{eq:budget}.
+\end{algorithmic}
+\end{algorithm}
+
+[-\subsection{The-]{+The+} background flow {+$\bm{v}^w$ is two-dimensional and is computed separately, once per channel width and bed, with the same method. It is represented by two-dimensional Stokeslets $\bm{\mathcal{S}}_2(\bm{x};\bm{f})=[-\bm{f}\ln|\bm{x}|+(\bm{f}\cdot\bm{x})\bm{x}/|\bm{x}|^2]/(4\pi)$ placed inside the wall solids and above a lid $z=Z_w=6W$, each with its exact bed reflection, which follows from the poloidal system \cref{eq:app-poloidal} with a one-dimensional transform in $x$. The transform of the logarithm is not integrable at $\kappa=0$, and the reflection is therefore written as a mirror Stokeslet in closed form plus the transform+} of {+a difference that is regular there (\cref{app:fourier}). The conditions are \cref{eq:wall} on the+} wall [-creep}-]
+[-\label{sec:background}-]{+faces, zero velocity on the sealed strips and the fully developed zero-flux profile $v^w_z=C_s^w[1-6\xi(1-\xi)]$ on the lid, with $\xi=(x+h_1)/W$. One further row imposes \cref{eq:flux}. The flux row is needed because the sealed strips are finite in the computation, and without it the bed could carry gas from under the channel to beyond their ends. The particle sees $\bm{v}^w$ as a forcing in \cref{eq:vsphere}, and its contribution $U_w^*$ follows from the same factorized matrix.+}
+
+[-The background flow $\bm{v}^w$ is two-dimensional and is computed separately, once per channel width and bed. It-]{+Convergence+} is [-represented-]{+examined in \cref{sec:validation}+} by [-two-dimensional Stokeslets $\bm{\mathcal{S}}_2(\bm{x};\bm{f})=[-\bm{f}\ln|\bm{x}|+(\bm{f}\cdot\bm{x})\bm{x}/|\bm{x}|^2]/(4\pi)$ placed inside-]{+raising $N$, by refining+} the [-wall solids-]{+force+} and [-above a lid $z=Z_w=6W$, each with its exact bed reflection, which follows from the poloidal system of \cref{app:fourier} with the one-dimensional transform in $x$. Since the reflection of a two-dimensional Stokeslet contains the logarithm of-]{+collocation spacing, by enlarging+} the [-mirror Stokeslet, whose transform is not integrable at $\kappa=0$,-]{+patch, and by checking that+} the [-reflection-]{+computed resistance matrix+} is [-written-]{+symmetric,+} as the [-mirror Stokeslet in closed form plus the transform-]{+reciprocal theorem requires+} of the [-difference between the bed reflection and the mirror field, which is regular at $\kappa=0$ (\cref{app:fourier}). The conditions are \cref{eq:wall} on the wall faces, zero velocity on the sealed strips and the fully developed zero-flux profile $v^w_z=C_s^w[1-6\xi(1-\xi)]$, $\xi=(x+h_1)/W$, on the lid, together with one row imposing \cref{eq:flux}. The flux row is needed because the sealed strips are finite in the computation, and without it the bed could carry gas from under the channel to beyond their ends.-]{+exact one.+} The[-particle then sees $\bm{v}^w$ as a forcing in \cref{eq:vsphere}, and its contribution $U_w^*$ follows from the-] same [-factorized matrix. The sensitivity of-]{+section shows that+} the results [-to-]{+change little with+} the smoothing length $\ell$ [-is examined in \cref{sec:validation}.-]{+of \cref{eq:wall}.+}
+
+\subsection{A reciprocal identity [-and-]{+for+} the [-cost of a solution}-]{+bed-creep forcing}+}
+\label{sec:reciprocal}
+
+The [-budget \cref{eq:budget} also follows from-]{+bed creep enters only through+} the {+forcing row of \cref{eq:app-poloidal}, and no published result can test it. The+} reciprocal theorem[-for the Stokes--Brinkman pair, which-] gives an independent [-check of-]{+route to its effect, because it expresses+} the force-free [-solution.-]{+velocity through a different problem, the drag on a translating sphere, and the temperature alone.+} For the [-bed-only problem-]{+bed alone+} (no walls), let [-$(\hat{\bm{v}},\hat{\bm{\sigma}})$-]{+$(\tilde{\bm{v}},\tilde p)$ in the gas and $(\tilde{\bm{v}}_b,\tilde p_b)$ in the bed+} be the flow of the {+same+} sphere translating with unit velocity $\bm{e}_z$ {+without any creep,+} with the same frictional [-slip,-]{+slip and the same bed. Let $\tilde{\bm{\sigma}}$ and $\tilde{\bm{\sigma}}_b$ be its stresses+} and [-$\hat-]{+$\tilde+} F_z$ the force on[-it. Applying-] the [-reciprocal theorem in-]{+sphere. The force-free thermophoretic flow $(\bm{v},p,\bm{v}_b,p_b)$ and this drag flow both satisfy+} the [-gas-]{+Stokes equations in $V_g$+} and {+the Brinkman equations+} in {+$V_b$. Since $\nabla\bm{v}:\tilde{\bm{\sigma}}=\nabla\tilde{\bm{v}}:\bm{\sigma}$ for incompressible flows of+} the [-bed-]{+same viscosity,+} and [-adding-]{+the Darcy terms are symmetric in+} the two [-identities,-]{+flows,+}
+{+\begin{equation}+}
+{+\nabla\cdot(\bm{v}\cdot\tilde{\bm{\sigma}}-\tilde{\bm{v}}\cdot\bm{\sigma})=0\quad\text{in}\ V_g,\qquad \nabla\cdot(\bm{v}_b\cdot\tilde{\bm{\sigma}}_b-\tilde{\bm{v}}_b\cdot\bm{\sigma}_b)=\alpha^2(\bm{v}_b\cdot\tilde{\bm{v}}_b-\tilde{\bm{v}}_b\cdot\bm{v}_b)=0\quad\text{in}\ V_b.+}
+{+\label{eq:recip-div}+}
+{+\end{equation}+}
+{+Both identities \cref{eq:recip-div} are integrated over their regions and added. The contributions at infinity vanish because both disturbances decay, and+} the [-terms-]{+normal velocity and the normal stress are continuous on the bed surface, so that only the tangential stresses remain there. With the horizontal velocity $\bm{v}_h$+} on the bed surface [-reduce, through \cref{eq:bed},-]{+and the horizontal gradient $\nabla_h$, the stress jump \cref{eq:bed3} reduces them+} to the work of the[-stress-] jump against the bed creep,[-and the frictional slip terms on the sphere cancel because they are symmetric in the two flows. The result, derived in \cref{app:reciprocal}, is-]
+\begin{equation}
+[-U\,\hat F_z=-C_s\int_{S_p}\nabla_sT\cdot(\hat{\bm{\sigma}}\cdot\bm{n})\,\dd S-\beta\alpha\,C_s^b\int_{z=0}\hat{\bm{v}}_h\cdot\nabla_hT'\,\dd-]{+\begin{split}+}
+{+&\int_{z=0}\Big[\bm{v}_h\cdot(\tilde{\bm{\sigma}}_b-\tilde{\bm{\sigma}})\cdot\bm{e}_z-\tilde{\bm{v}}_h\cdot(\bm{\sigma}_b-\bm{\sigma})\cdot\bm{e}_z\Big]\dd A\\+}
+{+&=\int_{z=0}\Big[-\beta\alpha\,\bm{v}_h\cdot\tilde{\bm{v}}_h+\beta\alpha\,\tilde{\bm{v}}_h\cdot(\bm{v}_h-C_s^b\nabla_hT')\Big]\dd A\\+}
+{+&=-\beta\alpha\,C_s^b\int_{z=0}\tilde{\bm{v}}_h\cdot\nabla_hT'\,\dd+} A,
+{+\end{split}+}
+{+\label{eq:recip-bed}+}
+{+\end{equation}+}
+{+where $\dd A$ is the area element and $\nabla_hT=\nabla_hT'$ because $T_\infty=z$. The bed-only problem is axisymmetric, so that $\bm{\Omega}=\bm{0}$, and on the sphere the slip law \cref{eq:vsphere} gives $\bm{v}=U\bm{e}_z+C_m\Kn\,\bm{\tau}_t+C_s\nabla_sT$ and $\tilde{\bm{v}}=\bm{e}_z+C_m\Kn\,\tilde{\bm{\tau}}_t$, where $\bm{\tau}_t=(\bm{I}-\bm{n}\bm{n})\cdot\bm{\tau}\cdot\bm{n}$ is the tangential traction, so that+}
+{+\begin{equation}+}
+{+\int_{S_p}(\bm{v}\cdot\tilde{\bm{\sigma}}-\tilde{\bm{v}}\cdot\bm{\sigma})\cdot\bm{n}\,\dd S=U\tilde F_z-F_z+C_m\Kn\int_{S_p}(\bm{\tau}_t\cdot\tilde{\bm{\tau}}_t-\tilde{\bm{\tau}}_t\cdot\bm{\tau}_t)\,\dd S+C_s\int_{S_p}\nabla_sT\cdot\tilde{\bm{\sigma}}\cdot\bm{n}\,\dd S,+}
+{+\label{eq:recip-sphere}+}
+{+\end{equation}+}
+{+with $\dd S$ the surface element. The frictional slip terms cancel because they are symmetric in the two flows. The outward normal of $V_g$ on $S_p$ is $-\bm{n}$, so that the sum of \cref{eq:recip-bed} and of \cref{eq:recip-sphere} with its sign reversed vanishes, and setting $F_z=0$ gives+}
+{+\begin{equation}+}
+{+U\,\tilde F_z=-C_s\int_{S_p}\nabla_sT\cdot(\tilde{\bm{\sigma}}\cdot\bm{n})\,\dd S-\beta\alpha\,C_s^b\int_{z=0}\tilde{\bm{v}}_h\cdot\nabla_hT'\,\dd A.+}
+\label{eq:reciprocal}
+\end{equation}
+[-where $\hat{\bm{\sigma}}=-\hat p\,\bm{I}+\hat{\bm{\tau}}$ is the stress of the translation problem, $\hat{\bm{v}}_h$ its horizontal velocity on the bed surface and $\nabla_h$ the horizontal gradient.-]The first term is the particle's own thermophoresis weighted by the traction of the drag problem, and the second {+is+} the push of the bed creep weighted by the slip velocity [-of-]{+that+} the drag problem [-at-]{+produces on+} the bed [-surface; \cref{eq:reciprocal}-]{+surface. \Cref{eq:reciprocal}+} requires only the drag problem and the temperature, not the coupled force-free [-solution.-]
+
+[-The cost of one solve is dominated by the assembly of $\mathsf{A}$, whose size is about $6000\times2700$ for the default channel,-]{+solution,+} and[-by-] its [-factorization; it takes one to two minutes on one processor core, and a Green-function table takes about eight minutes once per bed. Convergence is examined in \cref{sec:validation} by increasing $N$, by refining-]{+comparison with+} the [-force and collocation spacing, and by checking that the computed resistance matrix is symmetric, as-]{+force-free velocity in \cref{tab:validation} therefore tests+} the [-reciprocal theorem requires-]{+bed-creep forcing+} of the [-exact one.-]{+image system independently.+}
+
+=================== sections/appendix.tex
+diff --git a/home/user/rp_agent/papers/hemmed-above-a-porous-floor-sphere-toward-brinkman-bed-betwe/versions/v1/sections/appendix.tex b/home/user/rp_agent/papers/hemmed-above-a-porous-floor-sphere-toward-brinkman-bed-betwe/sections/appendix.tex
+index 0987e02..0fdb13b 100644
+--- a/home/user/rp_agent/papers/hemmed-above-a-porous-floor-sphere-toward-brinkman-bed-betwe/versions/v1/sections/appendix.tex
++++ b/home/user/rp_agent/papers/hemmed-above-a-porous-floor-sphere-toward-brinkman-bed-betwe/sections/appendix.tex
+@@ -2,28 +2,27 @@
+\label{app:fourier}
+
+[-\paragraph{Incident spectra.}-]{+This appendix gives the incident spectra of the generators \cref{eq:generators} and the reflected and transmitted spectra of the representations \cref{eq:refl,eq:trans}. It then gives the linear systems that the bed conditions \cref{eq:bed} impose on their amplitudes and the regularization of the two-dimensional reflection used for the background flow.+} Every spectral {+velocity+} field is [-written as-]{+split into+} a poloidal [-part,-]{+part along $\hat{\bm{k}}=\bm{k}/\kappa$,+} a toroidal[-part, a vertical-] part {+along $\bm{e}_z\times\hat{\bm{k}}$+} and a [-pressure,-]{+vertical part,+}
+\begin{equation}
+\hat{\bm{v}}=\hat l\,\hat{\bm{k}}+\hat t\,\bm{e}_z\times\hat{\bm{k}}+\hat [-w\,\bm{e}_z,\qquad \hat p,-]{+w\,\bm{e}_z,+}
+\label{eq:app-split}
+\end{equation}
+[-with $\hat{\bm{k}}=\bm{k}/\kappa$.-]{+and the spectrum of the pressure is written $\hat p$.+} Below the source, $z<h$, the generators[-\cref{eq:generators}-] have spectra of the form [-$(a+b\,(z-h))\,\hat-]{+$(e_0+e_1\,(z-h))\,\hat+} H_{mj}$, with $\hat H_{mj}$ given by [-\cref{eq:Hhat} and-]{+\cref{eq:Hhat}, so that in+} the [-coefficients-]
+[-\begin{center}-]
+[-\begin{tabular}{lcccc}-]
+[-\toprule-]
+[- &-]{+split \cref{eq:app-split} the factors multiplying+} $\hat [-l$-]{+H_{mj}$ are+}
+{+\begin{equation}+}
+{+\begin{array}{lcccc}+}
+ & [-$\hat t$-]{+\hat l+} & [-$\hat w$-]{+\hat t+} & [-$\hat p$\\-]
+[-\midrule $\bm{G}^\phi_{mj}$-]{+\hat w+} & [-$\ii\kappa$-]{+\hat p\\[2pt]+}
+{+\bm{G}^\phi_{mj}+} & [-$0$-]{+\ii\kappa+} & [-$\kappa$-]{+0+} & [-$0$\\-]
+[-$\bm{G}^z_{mj}$-]{+\kappa+} & [-$-\ii j-\ii\kappa(z-h)$-]{+0\\+}
+{+\bm{G}^z_{mj}+} & [-$0$-]{+-\ii j-\ii\kappa(z-h)+} & [-$1-j-\kappa(z-h)$-]{+0+} & [-$-2\kappa$\\-]
+[-$\bm{G}^d_{mj}$-]{+1-j-\kappa(z-h)+} & [-$-\ii(j+1)/\kappa-\ii(z-h)$-]{+-2\kappa\\+}
+{+\bm{G}^d_{mj}+} & [-$2/\kappa$-]{+-\ii(j+1)/\kappa-\ii(z-h)+} & [-$-j/\kappa-(z-h)$-]{+2/\kappa+} & [-$-2$\\-]
+[-\bottomrule-]
+[-\end{tabular}-]
+[-\end{center}-]{+-j/\kappa-(z-h) & -2+}
+{+\end{array}+}
+{+\label{eq:app-spectra}+}
+{+\end{equation}+}
+These follow from \cref{eq:Hhat}, from {+the forms+} $\bm{\mathcal{S}}(\bm{x};\bm{e}_z)=\bm{e}_z/|\bm{x}|-z\nabla|\bm{x}|^{-1}$ and $\bm{\mathcal{S}}(\bm{x};\bm{e}_x+\ii\bm{e}_y)=(\bm{e}_x+\ii\bm{e}_y)/|\bm{x}|-(x+\ii [-y)\nabla|\bm{x}|^{-1}$,-]{+y)\nabla|\bm{x}|^{-1}$ of the Stokeslet,+} and from [-the fact that-]{+$D(x+\ii y)=0$, which lets+} $D$ [-commutes-]{+commute+} with {+multiplication by+} $x+\ii [-y$; the-]{+y$. The corresponding+} pressures are $-2H_{m,j+1}$ and $-2H_{mj}$. The incident values at $z=0$ are written $\hat l_0,\hat t_0,\hat w_0,\hat p_0$, and their $z$ derivatives $\hat l_0',\hat t_0',\hat w_0'$.
+
+[-\paragraph{Reflected and transmitted fields.}-]In the [-notation-]{+gas the reflected potentials+} of [-\cref{eq:refl,eq:trans}, with amplitudes $\Psi,F,W$ for $\hat\psi,\hat\varphi,\hat\omega$ in-]{+\cref{eq:refl} have+} the [-gas-]{+amplitudes $\psi_0$, $\varphi_0$ and $\omega_0$, so that $\hat\psi=\psi_0\mathrm{e}^{-\kappa z}$+} and [-$P,G,Q$-]{+similarly+} for[-$\hat\Pi,\hat g,\hat q$ in-] the [-bed,-]{+others. In the bed the potentials of \cref{eq:trans} have the amplitudes $\Pi_0$, $g_0$ and $q_0$. Substituting these into \cref{eq:refl,eq:trans} gives+}
+\begin{align}
+\text{gas:}&\quad \hat [-l=\ii\kappa(z\Psi+F)\,\mathrm{e}^{-\kappa-]{+l=\ii\kappa(z\psi_0+\varphi_0)\,\mathrm{e}^{-\kappa+} z},\quad \hat [-t=-\ii\kappa W\mathrm{e}^{-\kappa-]{+t=-\ii\kappa\omega_0\mathrm{e}^{-\kappa+} z},\quad \hat [-w=-(\Psi+\kappa F+\kappa z\Psi)\,\mathrm{e}^{-\kappa-]{+w=-(\psi_0+\kappa\varphi_0+\kappa z\psi_0)\,\mathrm{e}^{-\kappa+} z},\quad \hat [-p=-2\kappa\Psi\mathrm{e}^{-\kappa z},\\-]{+p=-2\kappa\psi_0\mathrm{e}^{-\kappa z}, \label{eq:app-gas}\\+}
+\text{bed:}&\quad \hat [-l=\ii\kappa P\mathrm{e}^{\kappa-]{+l=\ii\kappa\Pi_0\mathrm{e}^{\kappa+} z}+\ii\kappa\lambda [-G\mathrm{e}^{\lambda-]{+g_0\mathrm{e}^{\lambda+} z},\quad \hat t=-\ii\kappa [-Q\mathrm{e}^{\lambda-]{+q_0\mathrm{e}^{\lambda+} z},\quad \hat [-w=\kappa P\mathrm{e}^{\kappa z}+\kappa^2G\mathrm{e}^{\lambda-]{+w=\kappa\Pi_0\mathrm{e}^{\kappa z}+\kappa^2g_0\mathrm{e}^{\lambda+} z},\quad \hat [-p=-\alpha^2P\mathrm{e}^{\kappa-]{+p=-\alpha^2\Pi_0\mathrm{e}^{\kappa+} z}. {+\label{eq:app-bed}+}
+\end{align}
+[-The-]{+Applied to \cref{eq:app-gas,eq:app-bed}, the+} poloidal conditions of \cref{eq:bed}, namely continuity of $\hat l$ and $\hat w$, continuity of {+the+} normal stress and the stress jump in the poloidal direction, give with $S=\beta\alpha$
+\begin{equation}
+\begin{pmatrix}
+@@ -33,5 +32,5 @@ The poloidal conditions of \cref{eq:bed}, namely continuity of $\hat l$ and $\ha
+0 & -2\ii\kappa^2 & -2\ii\gamma\kappa^2-\ii S\kappa & -\ii\gamma\kappa(\lambda^2+\kappa^2)-\ii S\kappa\lambda
+\end{pmatrix}
+[-\begin{pmatrix}\Psi\\F\\P\\G\end{pmatrix}-]{+\begin{pmatrix}\psi_0\\ \varphi_0\\ \Pi_0\\ g_0\end{pmatrix}+}
+=-\begin{pmatrix}\hat l_0\\ \hat w_0\\ 2\hat w_0'-\hat p_0\\ \hat l_0'+\ii\kappa\hat w_0+\ii\kappa SC_s^b\hat T_0\end{pmatrix},
+\label{eq:app-poloidal}
+@@ -39,26 +38,13 @@ The poloidal conditions of \cref{eq:bed}, namely continuity of $\hat l$ and $\ha
+where $\hat T_0$ is the spectrum of the gas temperature on the bed surface, so that $\ii\kappa C_s^b\hat T_0$ is the poloidal amplitude of the creep velocity. The toroidal conditions, continuity of $\hat t$ and the stress jump in the toroidal direction, give in closed form
+\begin{equation}
+[-Q=-\frac{\kappa\hat-]{+q_0=-\frac{\kappa\hat+} t_0+\hat t_0'}{\ii\kappa(\kappa+\gamma\lambda+S)},\qquad [-W=Q+\frac{\hat-]{+\omega_0=q_0+\frac{\hat+} t_0}{\ii\kappa}.
+\label{eq:app-toroidal}
+\end{equation}
+The $4\times4$ system is solved numerically at each quadrature [-node; it is regular-]{+node. For $\beta>-\sqrt{\gamma}$ neither its determinant nor the toroidal denominator $\kappa+\gamma\lambda+S$ vanishes+} for [-every $\kappa>0$.-]{+$\kappa>0$, as a scan over $10^{-6}\le\kappa\le10^4$, $1\le\alpha\le1000$ and $0.5\le\gamma\le2$ confirms. The toroidal denominator tends to $\alpha(\sqrt{\gamma}+\beta)$ as $\kappa\to0$.+} As $\alpha\to\infty$ the bed amplitudes vanish and the reflection tends to that of a rigid no-slip plane,[-$F=-\hat l_0/(\ii\kappa)$, $\Psi=\hat w_0-\kappa F$, $W=\hat t_0/(\ii\kappa)$, which is the check used in \cref{sec:validation}.-]
+
+[-\paragraph{Two-dimensional reflection.} For the background flow the same poloidal system is used, now with a one-dimensional transform in $x$, real $\kappa$ and $\hat t\equiv0$. A two-dimensional Stokeslet at height $s$ has a spectrum that behaves like $|\kappa|^{-1}$ as $\kappa\to0$, and so has its reflection; the reflection integral therefore diverges at $\kappa=0$. Since the difference between the bed reflection and the mirror Stokeslet at $z=-s$ is regular at $\kappa=0$ (both carry the same total force and the bed conditions involve only derivatives of the velocity and the velocity itself), the reflected field is written as the mirror Stokeslet in closed form plus the transform of the difference, which converges absolutely. The difference integrals are evaluated on two Gauss--Legendre grids, a fine one resolving $\kappa\lesssim1/s$ and a coarse one for the exponentially decaying tail.-]
+
+[-\section{Derivation of the reciprocal identity}-]
+[-\label{app:reciprocal}-]
+
+[-Let $(\bm{v},p)$ be the force-free thermophoretic solution of the bed-only problem and $(\hat{\bm{v}},\hat p)$ the flow of the same sphere translating with velocity $\bm{e}_z$ in the absence of every creep, with the same frictional slip $C_m$ and the same bed. Both satisfy the Stokes equations in the gas $V_g$ and the Brinkman equations in the bed $V_b$, where the stress is $\bm{\sigma}_b=-p_b\bm{I}+\gamma\bm{\tau}_b$ and $\nabla\cdot\bm{\sigma}_b=\alpha^2\bm{v}_b$. Hence-]
+[-\begin{equation}-]
+[-\nabla\cdot(\bm{v}\cdot\hat{\bm{\sigma}}-\hat{\bm{v}}\cdot\bm{\sigma})=0\quad\text{in}\ V_g,\qquad \nabla\cdot(\bm{v}_b\cdot\hat{\bm{\sigma}}_b-\hat{\bm{v}}_b\cdot\bm{\sigma}_b)=\alpha^2(\bm{v}_b\cdot\hat{\bm{v}}_b-\hat{\bm{v}}_b\cdot\bm{v}_b)=0\quad\text{in}\ V_b,-]
+[-\end{equation}-]
+[-since $\nabla\bm{v}:\hat{\bm{\sigma}}=\nabla\hat{\bm{v}}:\bm{\sigma}$ for incompressible flows with the same viscosity. Integrating both identities and adding them, the contributions at infinity vanish, and on the bed surface the velocity is continuous and so is the normal stress; only the tangential stresses remain, and by \cref{eq:bed3}-]
+\begin{equation}
+[-\begin{split}&\int_{z=0}\Big[\bm{v}_h\cdot(\hat{\bm{\sigma}}_b-\hat{\bm{\sigma}})\cdot\bm{e}_z-\hat{\bm{v}}_h\cdot(\bm{\sigma}_b-\bm{\sigma})\cdot\bm{e}_z\Big]\dd A\\ &=\int_{z=0}\Big[-\beta\alpha\,\bm{v}_h\cdot\hat{\bm{v}}_h+\beta\alpha\,\hat{\bm{v}}_h\cdot(\bm{v}_h-C_s^b\nabla_hT')\Big]\dd A\\ &=-\beta\alpha\,C_s^b\int_{z=0}\hat{\bm{v}}_h\cdot\nabla_hT'\,\dd A,-]
+[-\end{split}-]{+\varphi_0=-\frac{\hat l_0}{\ii\kappa},\qquad \psi_0=\hat w_0-\kappa\varphi_0,\qquad \omega_0=\frac{\hat t_0}{\ii\kappa},+}
+{+\label{eq:app-rigid}+}
+\end{equation}
+[-where $\nabla_hT=\nabla_hT'$ because $T_\infty=z$. On-]{+which is+} the [-sphere, with $\bm{n}$ pointing into-]{+reflection checked against+} the [-gas, write $\bm{t}=(\bm{I}-\bm{n}\bm{n})\cdot\bm{\tau}\cdot\bm{n}$ for-]{+rigid-plane results of \cref{tab:validation}.+}
+
+{+For+} the [-tangential traction. By \cref{eq:vsphere} with $\bm{\Omega}=\bm{0}$ (the bed-only problem-]{+background flow the same poloidal system \cref{eq:app-poloidal}+} is [-axisymmetric), $\bm{v}=U\bm{e}_z+C_m\Kn\,\bm{t}+C_s\nabla_sT$-]{+used with a one-dimensional transform in $x$, real $\kappa$ and $\hat t\equiv0$. The spectrum of a two-dimensional Stokeslet at height $s$ behaves like $|\kappa|^{-1}$ as $\kappa\to0$,+} and[-$\hat{\bm{v}}=\bm{e}_z+C_m\Kn\,\hat{\bm{t}}$,-] so {+does+} that [-\begin{equation}-]
+[-\int_{S_p}(\bm{v}\cdot\hat{\bm{\sigma}}-\hat{\bm{v}}\cdot\bm{\sigma})\cdot\bm{n}\,\dd S =U\hat F_z-F_z+C_m\Kn\int_{S_p}(\bm{t}\cdot\hat{\bm{t}}-\hat{\bm{t}}\cdot\bm{t})\,\dd S+C_s\int_{S_p}\nabla_sT\cdot\hat{\bm{\sigma}}\cdot\bm{n}\,\dd S,-]
+[-\end{equation}-]
+[-in which-]{+of its reflection, so that the reflection integral diverges at $\kappa=0$. For $\kappa\to0$, however,+} the [-slip terms cancel.-]{+Darcy resistance $\alpha^2$ dominates the bed rows of \cref{eq:app-poloidal}.+} The [-outward normal-]{+reflection coefficients+} of [-$V_g$ on $S_p$-]{+the bed then approach those of the rigid plane \cref{eq:app-rigid} with a relative difference of order $\kappa$, which a direct evaluation of \cref{eq:app-poloidal} confirms for $\kappa$ down to $10^{-5}$. The leading $|\kappa|^{-1}$ term of the rigid-plane reflection+} is[-$-\bm{n}$; equating-] the [-sum-]{+spectrum of the mirror Stokeslet,+} of {+force $-\bm{f}$ at $(x,-s)$, as in the image system of \citet{blake1971note}. The reflected field is therefore written as that mirror Stokeslet in closed form plus+} the [-boundary-]{+transform of the difference between the bed reflection and the mirror field, which is bounded at $\kappa=0$ and converges absolutely. The difference+} integrals [-to zero-]{+are evaluated on two Gauss--Legendre grids, a fine one resolving $\kappa\lesssim1/s$+} and [-setting $F_z=0$ gives \cref{eq:reciprocal}.-]{+a coarse one for the exponentially decaying tail.+}
+
+=================== sections/conclusion.tex
+diff --git a/home/user/rp_agent/papers/hemmed-above-a-porous-floor-sphere-toward-brinkman-bed-betwe/versions/v1/sections/conclusion.tex b/home/user/rp_agent/papers/hemmed-above-a-porous-floor-sphere-toward-brinkman-bed-betwe/sections/conclusion.tex
+index 459fe81..047a88f 100644
+--- a/home/user/rp_agent/papers/hemmed-above-a-porous-floor-sphere-toward-brinkman-bed-betwe/versions/v1/sections/conclusion.tex
++++ b/home/user/rp_agent/papers/hemmed-above-a-porous-floor-sphere-toward-brinkman-bed-betwe/sections/conclusion.tex
+@@ -3,5 +3,6 @@
+\begin{itemize}
+  \item Summary: exact Fourier images at a conducting stress-jump Brinkman bed (thermal multipoles, Stokes multipoles, point forces, bed creep) and a hybrid image--collocation solution for an aerosol sphere moving toward the bed between two side walls.
+  \item Key numbers [-(\cref{sec:results}):-]{+(\cref{sec:results,sec:creep}):+} $U^*=\valPoneWallRigid$, $\valPoneWallTen$ and $\valPoneWallOne$ at $\delta=0.05$ for $\alpha=1000$, $10$ and $1$; $U^*=\valPtwoULow$ to $\valPtwoUHigh$ for $k_b^*=0.1$ to $10$, explained by the image factor [-$AR/(4h^3)$-]{+$\mathcal{A}R/(4h^3)$+} (exact far field) and by the $(1+R)$ amplification of bed creep; walls screen bed creep ($C_s^bU_b^*$ from $\valPthreeCreepNone$ to $\valPthreeCreepNarrow$); interaction term $\valInteractClose$ at $\delta=0.2$ against $\valInteractThree$ at $\delta=3$; wall creep $U_w^*=\valPeightUw$ per unit $C_s^w$ on the axis, arrest near the walls of $W=6$ for $C_s^w>\valArrestThree$; {+strong effect of $\beta$ as it approaches the+} admissibility [-$\beta>-\sqrt{\gamma}$.-]{+bound $\beta>-\sqrt{\gamma}$ ($U^*=\valPfiveUMinusOne$ at $\beta=-1$); bed creep would arrest deposition only for $C_s^b=\valPsevenArrest$; additive confinement corrections miss the coupling near the bed.+}
+{+  \item Validation: unbounded, rigid-plane, Brinkman-bed and wall limits to at least four significant figures, the reciprocal identity to $\valValRecipErr$, resistance-matrix symmetry, convergence in $N$, layout, patch size and smoothing length (\cref{sec:validation}).+}
+  \item Limitations: the sphere is held on its vertical path (no lateral drift), the bed is flat, semi-infinite and homogeneous, the wall temperature is the undisturbed one, the continuum creep laws are used down to gaps of $0.05a$, and the wall creep is smoothed at the wall feet over $\ell=0.1a$.
+  \item Future work: lateral drift of a free particle, collectors of finite thickness, non-spherical and deposited particles, the walls' own thermal disturbance, and asymptotic formulas in the far field and near contact.
+
+=================== sections/creep.tex
+diff --git a/home/user/rp_agent/papers/hemmed-above-a-porous-floor-sphere-toward-brinkman-bed-betwe/sections/creep.tex b/home/user/rp_agent/papers/hemmed-above-a-porous-floor-sphere-toward-brinkman-bed-betwe/sections/creep.tex
+new file mode 100644
+index 0000000..7fc7b8c
+--- /dev/null
++++ b/home/user/rp_agent/papers/hemmed-above-a-porous-floor-sphere-toward-brinkman-bed-betwe/sections/creep.tex
+@@ -0,0 +1,51 @@
+{+\section{Thermal Creep and the Arrest of Deposition}+}
+{+\label{sec:creep}+}
+
+{+Thermal creep along the bed and along the walls moves the gas without any help from the particle. The question is whether these flows only correct the thermophoretic velocity or can overturn it. The two creeps differ in kind. The bed creep is driven by the temperature disturbance of the particle itself and acts only near the bed, whereas the wall creep is driven by the undisturbed gradient and moves the gas of the whole channel. Because $U^*$ is affine in both creep coefficients \cref{eq:budget}, each effect is fully described by its share per unit coefficient. The coefficient at which deposition would stop follows exactly.+}
+
+{+\subsection{Bed creep}+}
+{+\label{sec:bedcreep}+}
+
+{+Bed creep opposes deposition (\cref{fig:p7}). The default particle, more conducting than the gas, draws the isotherms toward itself, so that the bed surface beneath it is warmer than its surroundings. The creep along the bed fibres, from cold to hot, converges under the particle and pushes gas up against it. The effect is confined to gaps of the order of the radius and grows as the gap closes: at $\delta=0.05$ the creep-free value $\valPsevenUa$ falls to $\valPsevenU$ for $C_s^b=1.17$ and to $\valPsevenUtwo$ for $C_s^b=2$. Since $U^*$ is affine in $C_s^b$, these values extrapolate exactly. \finding{The bed creep would stop the particle at $\delta=0.05$ only for $C_s^b=\valPsevenArrest$, several times the coefficients that kinetic theory gives for accommodation near unity \citep{talbot1980thermophoresis}, so that bed creep slows deposition but cannot arrest it}.+}
+
+{+\begin{figure}[!htbp]+}
+{+\centering+}
+{+\includegraphics[width=0.6\linewidth]{figures/p7_bed_creep.pdf}+}
+{+\caption{Effect of the bed creep coefficient $C_s^b$ on $U^*$ on the axis of the channel $h_1=h_2=2$; other parameters as in \cref{tab:params}, without wall creep.}+}
+{+\label{fig:p7}+}
+{+\end{figure}+}
+
+{+\subsection{The wall-creep flow and the transport it causes}+}
+{+\label{sec:wallcreep}+}
+
+{+Wall creep acts differently, because it moves the gas of the whole channel (\cref{fig:background}). The gas rises along both walls, from the cold bed toward the hot gas above. Since the channel carries no net flux, it descends in the core, where from about one channel width above the bed it follows the fully developed profile $v^w_z=C_s^w[1-6\xi(1-\xi)]$, which is $-0.5\,C_s^w$ on the axis. This is the thermal-creep circulation of a closed channel with a temperature gradient along its walls \citep{sharipov1999nonisothermal,sone2007molecular}, here driven by walls held at the undisturbed temperature of the gas. Near the bed the core stream does not turn sideways as it would above an impermeable floor. It enters the bed over most of the channel width and returns through the bed to rise along the wall feet, which is why the downflow at $z=0.25$ is a nearly uniform $\valBgCore\,C_s^w$ across the core.+}
+
+{+\begin{figure}[!htbp]+}
+{+\centering+}
+{+\includegraphics[width=0.85\linewidth]{figures/background_flow.pdf}+}
+{+\caption{Flow driven by wall creep in the channel $W=4$ above the default bed, per unit $C_s^w$: (a) streamlines and speed; (b) vertical velocity across the channel at several heights, with the fully developed profile of zero net flux.}+}
+{+\label{fig:background}+}
+{+\end{figure}+}
+
+{+The particle is carried by this flow (\cref{fig:p8}), and its velocity is measured against Brock's velocity $U_0$, which is only $\valValBrockPresent$ in the units $\nu E/T_0$ of the creep velocities for the default particle. On the axis of the channel $W=4$ far from the bed the wall-creep share is $U_w^*=\valPeightUw$ per unit $C_s^w$. This is somewhat less than the ratio of the axial downflow to $U_0$, because the sphere averages the flow over its surface. Hence \finding{wall creep with $C_s^w=1.17$, the kinetic-theory value for accommodation near unity \citep{talbot1980thermophoresis}, raises the deposition velocity $U^*_{\mathrm{tot}}=U^*+C_s^wU^*_w$ to $\valPeightTot$ times the unbounded thermophoretic velocity and dominates the transport wherever the particle is more than about one radius from the bed}. Close to the bed the share falls ($\valPeightUwClose$ per unit $C_s^w$ at $\delta=0.05$), because the downflow decays toward the surface. Across the channel (\cref{fig:p8}b) the share follows the downflow profile, largest on the axis and still positive at the smallest wall gap. It is smaller at $\delta=0.2$ than at $\delta=1$ and $3$.+}
+
+{+\begin{figure}[!htbp]+}
+{+\centering+}
+{+\includegraphics[width=0.85\linewidth]{figures/p8_wall_creep.pdf}+}
+{+\caption{Total deposition velocity $U^*_{\mathrm{tot}}=U^*+C_s^wU_w^*$ with wall creep: (a) on the axis of the channel $W=4$ as a function of the gap for three wall-creep coefficients; (b) across the channel $W=4$ at three gaps with $C_s^w=1.17$, and without wall creep at $\delta=1$ for reference. Other parameters as in \cref{tab:params}.}+}
+{+\label{fig:p8}+}
+{+\end{figure}+}
+
+{+\subsection{Arrest of deposition and the limits of the model}+}
+{+\label{sec:arrest}+}
+
+{+Where the wall-creep share changes sign, deposition can be arrested (\cref{fig:arrest}). In the channel $W=4$ the whole accessible range of $x_c$ lies in the descending core, and the share is positive everywhere (\cref{fig:arrest}a). In the wider channel $W=6$ the share changes sign for $\delta\geq1$. A sphere whose centre is closer to a wall than $\valReverseWallOne a$ at $\delta=1$, or $\valReverseWallThree a$ at $\delta=3$, sits in the rising wall layer and is carried away from the bed. The particle then stops when the wall-creep coefficient reaches $C_s^{w*}=U^*/(-U_w^*)$, \finding{whose smallest value over the computed positions is $\valArrestThree$ at $\delta=3$ and $\valArrestOne$ at $\delta=1$}. \Cref{fig:arrest}(b) shows the reversal near the walls for $C_s^w$ above these values. Near the bed, at $\delta=0.2$, the share stays positive across the whole channel, so that a particle that has come that close always deposits. Kinetic theory gives creep coefficients near $1.17$ \citep{talbot1980thermophoresis}. Arrest therefore requires either strongly creeping walls or particles close to them, while particles in the core of a wide channel always deposit, and deposit faster than without wall creep.+}
+
+{+\begin{figure}[!htbp]+}
+{+\centering+}
+{+\includegraphics[width=0.85\linewidth]{figures/arrest_map.pdf}+}
+{+\caption{(a) Wall-creep share $U_w^*$ per unit $C_s^w$ across channels of width $W=4$ and $6$ at several gaps. (b) Total deposition velocity $U^*_{\mathrm{tot}}=U^*+C_s^wU_w^*$ across the channel $W=6$ for increasing wall creep; where it is negative, the particle is carried away from the bed. Other parameters as in \cref{tab:params}.}+}
+{+\label{fig:arrest}+}
+{+\end{figure}+}
+
+{+These results rest on assumptions that limit them. The sphere is held on its vertical path, whereas a free particle off the axis would also drift sideways, since the force-free condition is imposed on $F_z$ only. Near the walls of a wide channel such a drift would move the particle between the rising and descending streams and change the arrest condition. The bed is flat, homogeneous and semi-infinite, so that fibre-scale roughness and the finite thickness of a filter mat are not represented. The walls are held at the far-field temperature, and their own thermal disturbance, which would arise for walls of finite conductivity, is neglected. The continuum slip and creep laws are used down to gaps of $0.05a$, comparable to the mean free path for the smallest particles of \cref{tab:params}. The wall creep is smoothed over $\ell=0.1$ at the wall feet. Within these assumptions the main conclusions are insensitive to the numerical parameters, as \cref{tab:validation} and the convergence checks of \cref{sec:validation} show. These conclusions are the strong effect of permeability and conductivity near contact, the screening of bed creep by the walls and the dominance of wall creep away from the bed.+}
+
+=================== sections/introduction.tex
+diff --git a/home/user/rp_agent/papers/hemmed-above-a-porous-floor-sphere-toward-brinkman-bed-betwe/versions/v1/sections/introduction.tex b/home/user/rp_agent/papers/hemmed-above-a-porous-floor-sphere-toward-brinkman-bed-betwe/sections/introduction.tex
+index 8092a90..70f64e4 100644
+--- a/home/user/rp_agent/papers/hemmed-above-a-porous-floor-sphere-toward-brinkman-bed-betwe/versions/v1/sections/introduction.tex
++++ b/home/user/rp_agent/papers/hemmed-above-a-porous-floor-sphere-toward-brinkman-bed-betwe/sections/introduction.tex
+@@ -12,7 +12,7 @@
+\subsection{Related work and the gap}
+\begin{itemize}
+  \item Unbounded thermophoresis in the slip-flow regime: Brock's formula and the slip coefficients [-\citep{brock1962thermophoresis,talbot1980thermophoresis,maxwell1879stresses}.-]{+\citep{brock1962thermophoresis,talbot1980thermophoresis,maxwell1879stresses}; thermal-creep flows in channels \citep{sharipov1999nonisothermal,sone2007molecular}.+}
+  \item Thermophoresis near one plane and between two planes: \citet{chen1999thermophoretic}, \citet{keh2003thermophoresis} (sphere parallel to and between plane walls), \citet{keh2006thermophoresis} (normal to a plane), \citet{faltas2023thermophoresis}; the classical reference is \citet{brenner1961slow} for the drag near a plane.
+  \item Particles near a clear-fluid/porous interface: the {+Brinkman equation and the+} stress-jump condition [-\citep{ochoatapia1995momentum,brinkman1949calculation},-]{+with its measured and computed coefficients \citep{brinkman1949calculation,ochoatapia1995momentum,ochoatapia1995momentumII,valdesparada2007jump}, the finite resistance of a permeable wall at contact \citep{goren1979hydrodynamic},+} axisymmetric motion toward a Brinkman medium \citep{faltas2021axisymmetric}, and recent extensions \citep{ragab2025modeling,ahmed2025dynamics}.
+  \item Particles in three-dimensional confinement: corners and channels \citep{romano2020forces}, wall-bounded spheres by boundary methods \citep{khabthani2012motion,bhattacharya2005many}; image systems for rigid planes \citep{blake1971note,blake1974fundamental}; the method of fundamental solutions \citep{fairweather1998method}.
+  \item Gap: no study combines lateral confinement with a permeable, heat-conducting bed; no three-dimensional image system exists at a stress-jump Brinkman interface; the role of creep along the walls and the bed in confined deposition has not been quantified.
+@@ -24,5 +24,5 @@
+  \item The analogous thermal images for a conducting bed and a hybrid image--collocation method for a sphere moving normal to the bed between two side walls resting on it, with the sphere off-centre.
+  \item Quantification of how lateral confinement, bed permeability, bed conductivity and the stress-jump coefficient combine in the deposition velocity, validated against the unbounded, one-plane, two-plane and Brinkman limits (\cref{tab:validation}).
+  \item A budget, from [-linearity and a reciprocal identity,-]{+linearity,+} of the shares of the particle's own creep, the bed creep and the wall [-creep,-]{+creep; a reciprocal identity that tests the bed-creep forcing independently; the admissibility bound $\beta>-\sqrt{\gamma}$ on the stress-jump coefficient;+} and the conditions under which wall creep arrests deposition (\cref{sec:creep}).
+  \item Organisation: \cref{sec:formulation} formulates the problem, \cref{sec:analysis} develops the [-images-]{+bed images, the collocation method+} and the [-solution method,-]{+reciprocal identity,+} \cref{sec:results} [-presents-]{+validates+} the [-validation-]{+solver+} and {+examines+} the [-results,-]{+effects of the bed and of the walls, \cref{sec:creep} treats bed and wall creep+} and {+the arrest of deposition,+} \cref{sec:conclusion} [-concludes.-]{+concludes, and \cref{app:fourier} gives the Fourier reflection at the bed.+}
+\end{itemize}
+
+=================== sections/problem_formulation.tex
+diff --git a/home/user/rp_agent/papers/hemmed-above-a-porous-floor-sphere-toward-brinkman-bed-betwe/versions/v1/sections/problem_formulation.tex b/home/user/rp_agent/papers/hemmed-above-a-porous-floor-sphere-toward-brinkman-bed-betwe/sections/problem_formulation.tex
+index ece3f56..e5ab663 100644
+--- a/home/user/rp_agent/papers/hemmed-above-a-porous-floor-sphere-toward-brinkman-bed-betwe/versions/v1/sections/problem_formulation.tex
++++ b/home/user/rp_agent/papers/hemmed-above-a-porous-floor-sphere-toward-brinkman-bed-betwe/sections/problem_formulation.tex
+@@ -1,104 +1,102 @@
+\section{Thermophoresis of [-a Confined-]{+an+} Aerosol Sphere {+between Side Walls+} above a Brinkman [-Bed: Problem Formulation}-]{+Bed}+}
+\label{sec:formulation}
+
+A thermophoretic collector [-works by keeping-]{+keeps+} the particle-laden gas warmer than the surface that captures the particles, so that every particle drifts down the temperature gradient toward that surface. When the collecting surface is a fibrous[-or packed-] porous bed [-and the gas flows in-]{+reached through+} a narrow channel, the drifting particle [-feels-]{+interacts with+} three bodies at once: the permeable, heat-conducting bed it [-is moving toward,-]{+approaches+} and two side walls that confine it laterally and [-carry-]{+drive+} their own thermal [-slip. The question this section makes precise is how-]{+creep. How+} fast [-a single-]{+the+} particle [-approaches-]{+reaches+} the bed [-under-]{+then depends on how+} these [-combined influences, which demands a-]{+bodies reshape both the temperature field around it and the resistance it meets. The+} model [-in which-]{+must therefore couple+} the temperature and the flow[-are coupled-] through the slip conditions on the particle,[-on-] the bed surface and[-on-] the [-walls, and in which no-]{+walls without any+} symmetry [-reduces-]{+that would reduce+} the [-three-dimensional problem.-]{+problem to two dimensions.+}
+
+\subsection{Geometry, assumptions and governing equations}
+\label{sec:geometry}
+
+An aerosol sphere of radius $a$ and thermal conductivity $k_p$ is suspended in a gas of {+dynamic+} viscosity $\mu$, {+density $\rho_g$,+} kinematic viscosity [-$\nu=\mu/\rho$ (with $\rho$ the gas density)-]{+$\nu=\mu/\rho_g$+} and thermal conductivity [-$k$,-]{+$k_g$,+} as sketched in \cref{fig:schematic}. Cartesian coordinates $(x,y,z)$ have their origin $O$ on the plane surface of a porous [-bed,-]{+bed+} directly below the centre of the sphere, with $z$ pointing into the [-gas. The-]{+gas, so that the+} sphere centre is at $(0,0,z_0)$ and the gap between the sphere and the bed is $z_0-a$. The bed occupies $z<0$ and is a homogeneous porous medium of permeability [-$K$,-]{+$K$ (in m$^2$),+} porosity $\epsilon$, effective viscosity $\mu_e$ and effective thermal conductivity $k_b$. Two rigid side walls with plane faces {+at+} $x=-d_1$ and $x=d_2$ bound the gas [-laterally; each-]{+laterally. Each+} wall is a solid block that fills $x<-d_1$ or $x>d_2$ above the bed and rests on it, so that the bed continues beneath the walls and its surface is sealed there. The distances $d_1$ and $d_2$ from the axis of the sphere to the two walls [-are in general unequal, and-]{+may differ,+} the channel width [-is-]{+being+} $d_1+d_2$. The channel and the bed extend to infinity in the $y$ [-direction-]{+direction,+} and the channel is open to infinity in the $+z$ direction. Far from the particle the temperature [-varies-]{+increases+} linearly with height,[-with-] the gas {+being+} hotter [-above-]{+than+} the bed: the undisturbed gradient in the gas is $E\,\bm{e}_z$, where $E>0$ is its magnitude {+(in K/m)+} and $\bm{e}_z$ {+is+} the unit vector along $z$. The particle therefore drifts toward the [-bed (the-]{+bed, the+} cold [-side)-]{+side,+} with an unknown velocity $\bm{U}$ and rotates with an unknown angular velocity $\bm{\Omega}$.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.4\linewidth]{figures/schematic}
+\caption{An aerosol sphere of radius $a$ and conductivity $k_p$ between two rigid side walls at distances $d_1$ and $d_2$ from its axis, at height $z_0$ above a Brinkman bed of permeability $K$, effective viscosity $\mu_e$ and conductivity $k_b$ on which the walls rest. The gas (viscosity $\mu$, conductivity [-$k$)-]{+$k_g$)+} carries the temperature gradient $\nabla T_\infty$ normal to the bed, hot above and cold below, and the sphere drifts toward the bed with velocity $U$.}
+\label{fig:schematic}
+\end{figure}
+
+The model rests on [-the following-]{+six+} assumptions, each[-stated-] with its range of validity. [-The-]{+First, the+} gas is in the slip-flow regime: the Knudsen number $\Kn=\ell_g/a$, with $\ell_g$ the mean free path of the gas molecules, is [-small (below-]{+below+} about [-$0.1$), so that the-]{+$0.1$. The+} gas {+then+} obeys the continuum equations with velocity slip and temperature jump at solid [-surfaces, and the-]{+surfaces. The+} Knudsen [-layers-]{+layers, in which these jumps are established,+} are thin compared with $a$ and with the[-gaps considered here (the-] smallest gap [-used is-]{+considered,+} $0.05a$, [-larger than-]{+which exceeds+} $\ell_g$ for [-$\Kn\le0.05$). The Reynolds number $Ua/\nu$ and-]{+$\Kn\le0.05$. Second,+} the [-P\'eclet number $Ua/\kappa_g$, with $\kappa_g$ the thermal diffusivity of-]{+motion is creeping and+} the [-gas, are both far below unity for micrometre-]{+temperature quasi-steady. Micrometre+} particles [-drifting-]{+drift+} at thermophoretic speeds of order $\nu E/T_0$, where $T_0$ is the mean absolute [-temperature; the flow is therefore creeping-]{+temperature. The Reynolds number $Ua/\nu$+} and the [-temperature quasi-steady-]{+P\'eclet number $Ua\rho_gc_p/k_g$, with $c_p$ the specific heat of the gas at constant pressure, are then both far below unity,+} and [-governed-]{+heat is carried+} by conduction alone. [-The-]{+Third, the+} temperature differences across the particle are small compared with $T_0$, so that $\mu$, [-$k$,-]{+$k_g$,+} $k_p$ and $k_b$ are constants. [-The-]{+Fourth, the+} bed [-is modelled by-]{+obeys+} the Brinkman equation \citep{brinkman1949calculation}, which {+retains the viscous stress of the seepage flow and+} is appropriate for high-porosity fibrous media [-($\epsilon\gtrsim0.8$) where the viscous term matters close to the bed surface,-]{+($\epsilon\gtrsim0.8$),+} and its surface is the plane [-$z=0$ with-]{+$z=0$, across which+} the [-stress-jump condition of-]{+tangential stress jumps as described by+} \citet{ochoatapia1995momentum}. [-The-]{+Fifth, the+} walls are good conductors held at the undisturbed temperature of the gas, as assumed by \citet{keh2003thermophoresis} for conducting walls, so that they do not distort the far-field gradient. {+Sixth, the particle moves along its vertical path without lateral drift; the consequences of this restriction are discussed in \cref{sec:arrest}.+}
+
+The lengths are scaled by $a$, the velocities by $\nu E/T_0$, the pressures and stresses by $\mu\nu [-E/(aT_0)$-]{+E/(aT_0)$,+} and the [-temperatures-]{+temperature, measured from its value $T_0$ at the bed surface far from the particle,+} by $Ea$; the same symbols [-are kept for-]{+denote+} the dimensionless quantities from here on. The sphere then has unit radius and its centre is at height [-$h=z_0/a$; its distance from the bed is measured by-]{+$h=z_0/a$, so that+} the dimensionless gap [-$\delta=h-1$, and the-]{+is $\delta=h-1$. The+} walls are at $x=-h_1$ and [-$x=h_2$-]{+$x=h_2$,+} with $h_1=d_1/a$ and $h_2=d_2/a$. The channel width is [-$W=h_1+h_2$-]{+$W=h_1+h_2$,+} and the offset of the sphere from the mid-plane of the channel is $x_c=(h_1-h_2)/2$, positive when the sphere is nearer the wall at $x=h_2$. [-In-]{+The temperatures $T$ in+} the gas [-$\Omega_1$-]{+region $V_g$+} (outside the sphere, $z>0$, $-h_1<x<h_2$), [-inside-]{+$T_p$ in+} the particle [-$\Omega_p$-]{+$V_p$+} and {+$T_b$+} in the bed [-$\Omega_2$ ($z<0$), the temperatures $T$, $T_p$ and $T_b$-]{+$V_b$ ($z<0$)+} satisfy Laplace's equation,
+\begin{equation}
+\nabla^2T=0\ \text{in}\ [-\Omega_1,\qquad-]{+V_g,\qquad+} \nabla^2T_p=0\ \text{in}\ [-\Omega_p,\qquad-]{+V_p,\qquad+} \nabla^2T_b=0\ \text{in}\ [-\Omega_2,-]{+V_b,+}
+\label{eq:laplace}
+\end{equation}
+where $\nabla$ is the gradient operator and $\nabla^2$ the Laplacian. The gas velocity $\bm{v}$ and pressure $p$ obey the Stokes equations, and the seepage (Darcy) velocity $\bm{v}_b$ and pressure $p_b$ in the bed obey the Brinkman equations,
+\begin{align}
+\nabla^2\bm{v}&=\nabla p,\qquad \nabla\cdot\bm{v}=0\quad\text{in}\ [-\Omega_1,-]{+V_g,+} \label{eq:stokes}\\
+\gamma\nabla^2\bm{v}_b-\alpha^2\bm{v}_b&=\nabla p_b,\qquad \nabla\cdot\bm{v}_b=0\quad\text{in}\ [-\Omega_2,-]{+V_b,+} \label{eq:brinkman}
+\end{align}
+with the viscosity ratio $\gamma=\mu_e/\mu$ and the dimensionless inverse screening length {+$\alpha=a/\sqrt{K}$+} of the [-bed $\alpha=a/\sqrt{K}$. Disturbances-]{+bed. The Darcy drag $\alpha^2\bm{v}_b$ screens disturbances+} in the bed[-are screened-] over the [-length $\sqrt{\gamma}/\alpha$ by-]{+distance $\sqrt{\gamma}/\alpha$;+} the [-Darcy drag $\alpha^2\bm{v}_b$;-]{+limit+} $\alpha\to\infty$ is an impermeable bed and $\alpha\to0$ a bed that offers no resistance. {+The stresses are $\bm{\sigma}=-p\bm{I}+\bm{\tau}$ in the gas and $\bm{\sigma}_b=-p_b\bm{I}+\gamma\bm{\tau}_b$ in the bed, where $\bm{I}$ is the identity tensor and $\bm{\tau}=\nabla\bm{v}+(\nabla\bm{v})^{\mathsf{T}}$ and $\bm{\tau}_b=\nabla\bm{v}_b+(\nabla\bm{v}_b)^{\mathsf{T}}$ are the viscous stresses, $\mathsf{T}$ denoting the transpose.+}
+
+\subsection{Thermal and hydrodynamic boundary conditions}
+\label{sec:bcs}
+
+The temperature far from the particle is the undisturbed linear [-field. In-]{+field, $T_\infty=z$ in+} the gas [-it is $T_\infty=z$, and-]{+and, by+} continuity of temperature and of normal heat flux at the bed [-surface give-]{+surface,+} $T_{b,\infty}=z/k_b^*$ in the bed, [-with-]{+where $k_b^*=k_b/k_g$ is+} the conductivity ratio [-$k_b^*=k_b/k$.-]{+of the bed.+} The disturbance $T'=T-T_\infty$ vanishes far away and on the faces of the walls, which are held at the undisturbed [-temperature:-]{+temperature,+}
+\begin{equation}
+T'\to0\ \text{as}\ |\bm{x}|\to\infty,\qquad T'=0\ \text{at}\ x=-h_1\ \text{and}\ x=h_2,
+\label{eq:Tfar}
+\end{equation}
+where $\bm{x}=(x,y,z)$ is the position vector. On the bed surface {+between the walls+} the temperature and the normal heat flux are continuous,
+\begin{equation}
+T=T_b,\qquad \frac{\partial T}{\partial z}=k_b^*\frac{\partial T_b}{\partial z}\qquad\text{at}\ z=0,\ [--h_1<x<h_2.-]{+-h_1<x<h_2,+}
+\label{eq:Tbed}
+\end{equation}
+[-Beneath-]{+whereas beneath+} the walls the bed [-is in contact with-]{+touches+} the wall solids, which are at the undisturbed temperature, so that $T_b'=T_b-T_{b,\infty}$ vanishes on the sealed strips $z=0$, $x<-h_1$ and $x>h_2$. [-On the-]{+The+} surface $S_p$ of the [-particle, $r=|\bm{x}-h\bm{e}_z|=1$-]{+particle is the sphere $r=|\bm{x}-h\bm{e}_z|=1$,+} with[-outward-] unit normal [-$\bm{n}$,-]{+$\bm{n}$ pointing into+} the [-gas temperature jumps over the Knudsen layer and-]{+gas. On it+} the normal heat flux is continuous {+and the gas temperature differs from that of the particle by a jump across the Knudsen layer, proportional to the normal temperature gradient+} \citep{brock1962thermophoresis},
+\begin{equation}
+T-T_p=C_t\Kn\,\frac{\partial T}{\partial r},\qquad \frac{\partial T}{\partial r}=k^*\frac{\partial T_p}{\partial r}\qquad\text{on}\ S_p,
+\label{eq:Tsphere}
+\end{equation}
+where $\partial/\partial r=\bm{n}\cdot\nabla$, $C_t$ is the temperature-jump coefficient and [-$k^*=k_p/k$-]{+$k^*=k_p/k_g$+} the conductivity [-ratio.-]{+ratio of the particle.+}
+
+[-The-]{+A+} tangential temperature gradient {+along a solid surface+} drives thermal [-creep-]{+creep, a slip+} of the gas[-along every solid surface,-] from cold to [-hot,-]{+hot+} with the velocity $C\,\nabla_sT$ in the present units \citep{maxwell1879stresses}, where $\nabla_s=(\bm{I}-\bm{n}\bm{n})\cdot\nabla$ is the surface [-gradient, $\bm{I}$ the identity tensor-]{+gradient+} and $C$ the creep coefficient of the surface. On the [-particle, which-]{+particle the gas+} also slips {+in proportion to the tangential shear stress,+} with the frictional[-(velocity)-] slip coefficient $C_m$, {+and+} the gas velocity satisfies
+\begin{equation}
+\bm{v}\cdot\bm{n}=(\bm{U}+\bm{\Omega}\times\bm{x}_p)\cdot\bm{n},\qquad (\bm{I}-\bm{n}\bm{n})\cdot\big(\bm{v}-C_m\Kn\,\bm{\tau}\cdot\bm{n}\big)=(\bm{I}-\bm{n}\bm{n})\cdot\big(\bm{U}+\bm{\Omega}\times\bm{x}_p\big)+C_s\nabla_sT\quad\text{on}\ S_p,
+\label{eq:vsphere}
+\end{equation}
+where $\bm{x}_p=\bm{x}-h\bm{e}_z$ is the position relative to the [-centre, $\bm{\tau}=\nabla\bm{v}+(\nabla\bm{v})^{\mathsf{T}}$ the viscous stress (with $\mathsf{T}$ the transpose)-]{+centre+} and $C_s$ the creep coefficient of the particle. The thermal-stress slip, [-which-]{+a slip driven by second derivatives of the temperature,+} is of second order in $\Kn$ for the [-near-linear-]{+nearly linear+} temperature fields considered [-here,-]{+here and+} is not included. Accommodation coefficients near unity give $C_s\approx1.17$, $C_t\approx2.18$ and $C_m\approx1.14$ \citep{talbot1980thermophoresis}.
+
+On the bed surface {+between the walls+} the velocity [-is continuous,-]{+and+} the normal stress [-is continuous-]{+are continuous,+} and the tangential stress jumps in proportion to the slip of the gas relative to the thermal creep along the bed fibres, following \citet{ochoatapia1995momentum} [-and-]{+in+} the form used by \citet{faltas2021axisymmetric}:
+\begin{subequations}
+\label{eq:bed}
+\begin{align}
+[-\bm{v}&=\bm{v}_b, \label{eq:bed1}\\-]{+\bm{v}&=\bm{v}_b,\\+}
+-p+2\frac{\partial v_z}{\partial z}&=-p_b+2\gamma\frac{\partial v_{b,z}}{\partial [-z}, \label{eq:bed2}\\-]{+z},\\+}
+\tau_{zt}-\gamma\tau_{b,zt}&=\beta\alpha\,\big(v_t-C_s^b\,\partial_tT\big),\qquad t=x,y, \label{eq:bed3}
+\end{align}
+\end{subequations}
+at [-$z=0$ in-]{+$z=0$, $-h_1<x<h_2$. Here $v_z$ and $v_{b,z}$ are+} the [-channel, $-h_1<x<h_2$, where-]{+vertical velocities, $v_t$ is a tangential velocity component,+} $\tau_{zt}=\partial_zv_t+\partial_tv_z$ and $\tau_{b,zt}$ are the shear stresses on the gas and bed sides, $\beta$ is the dimensionless stress-jump coefficient[-of \citet{ochoatapia1995momentum}-] and $C_s^b$ the creep coefficient of the bed surface. [-Thermal creep enters \cref{eq:bed3} as a prescribed-]{+The jump is the+} tangential [-velocity-]{+force per unit area that the fibres+} of the [-solid phase at-]{+transition layer exert on+} the [-interface:-]{+fluid. With+} the [-stress jump-]{+sign of \cref{eq:bed3}, the convention used by \citet{faltas2021axisymmetric}, a positive $\beta$+} resists the slip of the gas [-relative to-]{+over+} the [-fibres, and-]{+bed. Values of $\beta$ quoted with the opposite sign convention must change sign before they are used here. Thermal creep enters \cref{eq:bed3} as a prescribed tangential velocity of the solid phase, because it is+} the fibres [-themselves-]{+that+} induce the creep, so {+that+} the jump [-acts on $v_t-C_s^b\partial_tT$.-]{+resists only the part $v_t-C_s^b\partial_tT$ of the slip that exceeds it.+} On the sealed strips beneath the walls the bed meets the wall solid, and $\bm{v}_b=\bm{0}$ at $z=0$, $x<-h_1$ and $x>h_2$.
+
+The wall faces are [-impermeable, with-]{+impermeable and carry+} thermal [-creep along them. The-]{+creep. Because the+} temperature on the faces is the undisturbed field $T_\infty=z$,[-so-] the creep velocity is uniform and [-vertical:-]{+vertical,+}
+\begin{equation}
+\bm{v}=C_s^w\,\chi(z)\,\bm{e}_z\qquad\text{at}\ x=-h_1\ \text{and}\ x=h_2,\ z>0,
+\label{eq:wall}
+\end{equation}
+with $C_s^w$ the creep coefficient of the walls. The factor $\chi(z)=1-\mathrm{e}^{-z/\ell}$ lets the creep vanish at the foot of each wall, where the slipping face meets the base sealed on the bed; without it the wall velocity would jump from $C_s^w$ to zero at the corner, as at the corners of a lid-driven cavity. The length $\ell=0.1$ is of the order of the Knudsen layer, within which the continuum creep law does not hold, and [-\cref{sec:background} shows that-]{+halving or doubling it changes+} the results [-are insensitive to it.-]{+by a few per cent at most (\cref{sec:validation}).+} The wall creep drives a flow $\bm{v}^w$ in the whole channel, which exists without the particle and does not depend on $y$, because {+neither+} the [-walls, the bed and-]{+geometry nor+} the creep velocity \cref{eq:wall} [-are all independent of $y$.-]{+does.+} Far above the bed [-it-]{+this flow+} becomes fully developed, and the channel carries no net volume flux of gas,
+\begin{equation}
+\int_{-h_1}^{h_2}v^w_z\,\dd x=0\qquad\text{for every}\ z>0,
+\label{eq:flux}
+\end{equation}
+[-which-]{+where $v^w_z$ is the vertical component of $\bm{v}^w$ and $\dd$ denotes a differential. This condition+} models a channel closed at its upper end, or a sampler run without[-a-] net through-flow; a net leakage into the [-bed, which is unbounded,-]{+unbounded bed+} would require an unbounded pressure difference between the channel and the far bed. The flow caused by the particle vanishes far from it.
+
+\subsection{Decomposition and the force-free condition}
+\label{sec:decomposition}
+
+The governing equations \cref{eq:laplace,eq:stokes,eq:brinkman} and every boundary and interface condition \cref{eq:Tfar,eq:Tbed,eq:Tsphere,eq:vsphere,eq:bed,eq:wall,eq:flux} are linear in {+the temperatures+} $(T,T_p,T_b)$ and in {+the flow variables+} $(\bm{v},p,\bm{v}_b,p_b,\bm{U},\bm{\Omega})$, and the temperature problem does not [-depend on-]{+involve+} the flow. The temperature is therefore [-solved-]{+found+} first. The flow is then the sum of the background flow [-$\bm{v}^{w}$-]{+$\bm{v}^w$+} of the channel without the particle and a disturbance caused by the [-particle, which-]{+particle. The disturbance+} vanishes far away and satisfies homogeneous conditions on the [-walls,-]{+walls and on+} the sealed [-strips and-]{+strips. On+} the bed [-(with bed-]{+it satisfies \cref{eq:bed} with the+} creep driven by the temperature disturbance [-only,-]{+alone,+} since $\partial_tT_\infty=0$ on [-the bed). On-]{+$z=0$, and on+} the particle [-the disturbance-]{+it+} satisfies \cref{eq:vsphere} with $\bm{v}$ replaced by $\bm{v}-\bm{v}^w$. [-The-]{+Because these conditions are again linear, the+} disturbance {+is+} in turn[-is-] the sum of a thermal-slip problem, [-with-]{+in which+} the particle {+is+} held fixed [-and driven by the particle-]{+while its own+} creep, the bed creep and the background [-flow,-]{+flow drive the gas,+} and {+of+} translation and rotation problems with unit velocities. The hydrodynamic force and torque on the particle are {+therefore+} linear in $\bm{U}$, $\bm{\Omega}$ and the three slip forcings. [-In the absence of-]{+With no+} external [-forces-]{+force,+} the particle is force-free along $z$ and [-torque-free; it-]{+torque-free. It+} is held on its vertical path ($U_x=U_y=0$), so that the lateral [-force, which the-]{+force induced by an+} off-centre position[-induces,-] is not [-imposed-]{+required+} to vanish. The two unknowns $U=U_z$ and $\Omega_y$ follow from
+\begin{equation}
+F_z=0,\qquad [-T_y=0,-]{+L_y=0,+}
+\label{eq:forcefree}
+\end{equation}
+where $F_z$ is the $z$ component of the hydrodynamic force and [-$T_y$-]{+$L_y$+} the $y$ component of the hydrodynamic torque. The[-rotation about $y$ is the only one allowed by the reflection symmetry $y\to-y$ of the-] geometry and [-of-]{+every forcing are symmetric under+} the [-forcing,-]{+reflection $y\to-y$,+} which maps $(v_x,v_y,v_z)$ to $(v_x,-v_y,v_z)$ and leaves the equations and {+the+} conditions [-unchanged;-]{+unchanged. The solution has the same symmetry, so that+} $\Omega_x=\Omega_z=0$ and [-$F_y=0$ follow.-]{+$F_y=0$, and the rotation about $y$ is the only one that can arise.+}
+
+The particle velocity is reported as $U^*=-U/U_0$, positive toward the bed, [-with-]{+where $U_0$ is+} the velocity of the same particle in[-an-] unbounded gas \citep{brock1962thermophoresis},
+\begin{equation}
+U_0=\frac{2C_s\,(1+C_t\Kn\,k^*)}{(1+2C_m\Kn)(2+k^*+2C_t\Kn\,k^*)}.
+\label{eq:brock}
+\end{equation}
+The [-superposition above makes $U^*$ affine in-]{+factor $1+2C_m\Kn$ belongs to+} the [-creep coefficients of-]{+frictional slip law \cref{eq:vsphere}, written with+} the {+full viscous stress, and agrees with \citet{keh2003thermophoresis}. The+} bed {+creep+} and[-of-] the [-walls,-]{+wall creep enter the problem only through their coefficients, which multiply prescribed forcings. The velocity $U^*$ is therefore affine in these coefficients,+}
+\begin{equation}
+U^*=U^*_a+C_s^b\,U^*_b+C_s^w\,U^*_w,
+\label{eq:budget}
+\end{equation}
+where $U^*_a$ is the velocity driven by the particle's own creep in the bounded domain, $U^*_b$ the contribution per unit bed creep and $U^*_w$ that per unit wall creep. The three coefficients depend on the geometry $(\delta,h_1,h_2)$, on the bed $(\alpha,\gamma,\beta,k_b^*)$ and on the particle [-$(k^*,C_t\Kn,C_m\Kn)$; \cref{eq:budget} is-]{+$(k^*,C_t\Kn,C_m\Kn)$, and+} the budget [-that-]{+\cref{eq:budget}+} identifies where the motion comes from.[-The problem is hard for reasons that no single classical method resolves. There is no common coordinate system: the sphere calls for spherical harmonics, the bed for a Fourier transform in the plane $z=0$, and the walls for a representation in the planes $x=\text{const}$; the side walls break the axial symmetry that reduces the sphere--bed problem to a two-dimensional one, so the full three-dimensional problem must be solved. The bed couples the gas to a second medium with its own screening length, through the stress jump, so the image system of a point force at the bed surface is not the classical one of \citet{blake1971note}. The wall feet are junctions of a no-slip solid with a slipping, permeable surface, where the solution is singular. Finally, the temperature and the flow are coupled through three creep laws, on the particle, on the bed and on the walls, and the wall creep drives a flow in the whole channel that the particle sees even when it is far from the walls.-]
+
+=================== sections/results.tex
+diff --git a/home/user/rp_agent/papers/hemmed-above-a-porous-floor-sphere-toward-brinkman-bed-betwe/versions/v1/sections/results.tex b/home/user/rp_agent/papers/hemmed-above-a-porous-floor-sphere-toward-brinkman-bed-betwe/sections/results.tex
+index 03677ca..fdd1f1c 100644
+--- a/home/user/rp_agent/papers/hemmed-above-a-porous-floor-sphere-toward-brinkman-bed-betwe/versions/v1/sections/results.tex
++++ b/home/user/rp_agent/papers/hemmed-above-a-porous-floor-sphere-toward-brinkman-bed-betwe/sections/results.tex
+@@ -1,9 +1,11 @@
+[-\section{Thermophoretic-]{+\section{Deposition+} Velocity [-under Lateral Confinement: Results and Discussion}-]{+above a Permeable, Conducting Bed in a Channel}+}
+\label{sec:results}
+
+{+The deposition velocity of a particle close to a collector decides how efficiently the collector works. It is exactly where the particle is close to the bed that the bed's permeability and conductivity and the side walls act together. This section first establishes that the solution is accurate in that region. It then asks which property of the bed controls the final approach, how the walls of a narrow channel change it, and whether the effects of the bed and of the walls can be estimated separately. The thermal creep of the walls is left out here and treated in \cref{sec:creep}, because it changes the transport throughout the channel rather than near the bed alone.+}
+
+\subsection{Parameters, validation and convergence}
+\label{sec:validation}
+
+\Cref{tab:params} lists the parameters [-and-]{+with+} the default values used in every figure unless the figure varies them. They describe a particle of radius $a\approx1.5\,\mu$m in air at atmospheric [-pressure, for which the-]{+pressure. The+} mean free path $0.068\,\mu$m {+then+} gives $\Kn\approx0.045$, so that $C_t\Kn\approx0.1$ and $C_m\Kn\approx0.05$ with the coefficients [-of-]{+given by+} \citet{talbot1980thermophoresis}. The default bed, $\alpha=10$, corresponds to a permeability $K\approx2\times10^{-14}\,$m$^2$,[-which is-] that of a nanofibre mat with fibres of $0.2\,\mu$m diameter and a solid fraction of [-$0.1$; conventional-]{+$0.1$. Conventional+} glass-fibre filters, with fibres of $5$--$10\,\mu$m, are far more permeable, $\alpha\lesssim1$, and the range $\alpha=1$--$1000$[-of \cref{fig:p1}-] covers both. The conductivity ratio $k_b^*=2$ is that of a polymer or glass mat of solid fraction $0.1$ in air, {+which lies+} between the series and parallel bounds, and $k^*=10$ {+is+} that of a weakly conducting particle such as soot or an organic droplet with inclusions.
+
+\begin{table}[!htbp]
+@@ -18,21 +20,21 @@ $\alpha$ & $a/\sqrt{K}$ & $10$ & $1$--$1000$\\
+$\gamma$ & $\mu_e/\mu$ & $1$ & --\\
+$\beta$ & stress-jump coefficient & $0.5$ & $-1$--$1$\\
+$k^*$ & [-$k_p/k$-]{+$k_p/k_g$+} & $10$ & $0.1$--$100$\\
+$k_b^*$ & [-$k_b/k$-]{+$k_b/k_g$+} & $2$ & $0.1$--$10$\\
+$C_t\Kn$ & temperature jump & $0.1$ & --\\
+$C_m\Kn$ & frictional slip & $0.05$ & --\\
+$C_s$ & particle creep & $1.17$ & --\\
+$C_s^b$ & bed creep & $1.17$ & $0$--$2$\\
+$C_s^w$ & wall creep & $1.17$ & [-$0$--$1.17$\\-]{+$0$--$4$\\+}
+$\ell$ & wall-foot smoothing length $/a$ & $0.1$ & [---\\-]{+$0.05$--$0.2$\\+}
+\bottomrule
+\end{tabular}
+\end{table}
+
+The solver is checked in \cref{tab:validation} against every limit for which an exact or independent result exists. The first six rows test the sphere generators, the thermal problem and the bed [-images:-]{+images. They compare+} the drag of a slip sphere in unbounded fluid \citep{happel1983low}, Brock's velocity [-\cref{eq:brock},-]{+\cref{eq:brock} and+} the exact bispherical drag of a no-slip sphere approaching a rigid plane [-\citep{brenner1961slow},-]{+\citep{brenner1961slow}. They also compare+} the drag of a slip sphere approaching a stress-jump bed[-computed-] with an independent axisymmetric code written for an earlier [-study,-]{+study+} and {+with+} the[-corresponding-] value tabulated by \citet{faltas2021axisymmetric}. The {+next+} two rows[-after them-] test the thermal images with the gradient parallel to a plane, insulated or isothermal, against [-\citet{keh2003thermophoresis}, and the-]{+\citet{keh2003thermophoresis}. The+} slit row tests the wall collocation alone, the walls being represented by point forces and heat [-sources, not-]{+sources rather than+} by images. The last row compares the force-free velocity with the velocity [-recovered from \cref{eq:reciprocal}, which uses only the drag problem and-]{+given by+} the [-temperature; its-]{+reciprocal identity \cref{eq:reciprocal}; their+} agreement to $\valValRecipErr$ confirms the bed-creep forcing of the image system, which no published result can test. Every row agrees to at least four significant figures [-but one. The exception is-]{+except+} the drag tabulated by \citet{faltas2021axisymmetric}, which differs by [-$\valValFaltasErr$, whereas-]{+$\valValFaltasErr$. Since+} the independent code agrees with the present images to $\valValIndepErr$ for the same [-bed;-]{+bed,+} the difference [-therefore-]{+most likely+} lies in the truncation of the tabulated reference.
+
+\begin{table}[!htbp]
+\centering
+\caption{Validation of the solver. $U^*$ is normalised by Brock's velocity of the same particle, {+and+} the drag factors by the unbounded Stokes drag of the same sphere.}
+\label{tab:validation}
+\begin{tabular}{p{0.52\linewidth}ccc}
+@@ -40,11 +42,11 @@ The solver is checked in \cref{tab:validation} against every limit for which an
+\midrule Slip sphere, unbounded, slip length $0.2a$ (drag factor) & \valValBassetPresent & \valValBassetRef & \valValBassetErr\\
+Unbounded thermophoresis, defaults ($U$) & \valValBrockPresent & \valValBrockRef & \valValBrockErr\\
+No-slip sphere toward a rigid plane, [-$a/z_0=0.6$-]{+$\delta=2/3$+} \citep{brenner1961slow} & \valValBrennerAPresent & \valValBrennerARef & \valValBrennerAErr\\
+No-slip sphere toward a rigid plane, [-$a/z_0=0.9$-]{+$\delta=1/9$+} \citep{brenner1961slow} & \valValBrennerBPresent & \valValBrennerBRef & \valValBrennerBErr\\
+Slip sphere toward a stress-jump bed, [-$a/z_0=0.3$-]{+$\delta=7/3$+} (independent code) & \valValIndepPresent & \valValIndepRef & \valValIndepErr\\
+Slip sphere toward a stress-jump bed, [-$a/z_0=0.2$-]{+$\delta=4$+} \citep{faltas2021axisymmetric} & \valValFaltasPresent & \valValFaltasRef & \valValFaltasErr\\
+One insulated [-wall, $a/b=0.8$,-]{+wall at $1.25a$,+} $k^*=10$ \citep{keh2003thermophoresis} & \valValKehInsPresent & \valValKehInsRef & \valValKehInsErr\\
+One isothermal [-wall, $a/b=0.8$,-]{+wall at $1.25a$,+} $k^*=10$ \citep{keh2003thermophoresis} & \valValKehIsoPresent & \valValKehIsoRef & \valValKehIsoErr\\
+Insulated slit, [-$a/b=0.4$,-]{+$h_1=h_2=2.5$,+} $k^*=0$ \citep{keh2003thermophoresis} & \valValKehSlitPresent & \valValKehSlitRef & \valValKehSlitErr\\
+Reciprocal identity \cref{eq:reciprocal}, default bed, $\delta=0.5$ & \valValRecipPresent & \valValRecipRef & \valValRecipErr\\
+\bottomrule
+@@ -52,44 +54,28 @@ Reciprocal identity \cref{eq:reciprocal}, default bed, $\delta=0.5$ & \valValRec
+\end{table}
+
+The channel computations are checked in [-three-]{+four+} further ways. First, the resistance matrix of the sphere between the walls must be symmetric. On the default bed the cross-coefficients $F_x$ for $U_z$ and $F_z$ for $U_x$ are $\valSymBedFxUz$ and $\valSymBedFzUx$ (relative difference $\valSymBedErr$), and [-$T_y$-]{+$L_y$+} for $U_z$ and $F_z$ for $\Omega_y$ are $\valSymBedTyUz$ and $\valSymBedFzOy$ [-($\valSymBedErrRot$); the-]{+($\valSymBedErrRot$). The+} refinement of the force points along the wall feet is essential [-here, because-]{+here:+} without it the[-bed's-] slip and seepage {+of the bed+} at the junction [-of-]{+with+} the [-wall and the bed-]{+walls+} are not [-resolved-]{+resolved,+} and the first pair differs by several per cent. Second,[-the coefficient-] $U^*$ does not change when the truncation order is [-raised: the-]{+raised, its+} spread over $N=8$--$14$ [-is-]{+being+} $\valConvNClose$ at $\delta=0.2$ and $\valConvNOne$ at [-$\delta=1$, and refining-]{+$\delta=1$. Refining+} the wall layout (finer spacing everywhere, [-smaller-]{+narrower+} foot band) changes [-$U^*$-]{+it+} by $\valConvLayClose$ and $\valConvLayOne$. Third, the size of the truncated wall patch matters only far from the [-bed:-]{+bed, where the walls below the sphere are resolved only coarsely. In the default channel $h_1=h_2=2$,+} doubling the patch and refining the layout together changes the creep-free velocity $U_a^*$ by $\valAccDiffOne$ at $\delta=1$, $\valAccDiffThree$ at $\delta=3$ and $\valAccDiffTen$ at [-$\delta=10$ in the narrowest default channel $h_1=h_2=2$, where the walls far below the sphere are resolved only coarsely.-]{+$\delta=10$.+} Differences between curves smaller than [-the last of these-]{+this+} at $\delta\geq5$ are therefore not significant, and none is [-interpreted in what follows.-]{+interpreted. Fourth, halving or doubling the smoothing length $\ell$ of the wall creep \cref{eq:wall} changes the wall-creep share $U_w^*$ on the axis of the channel $W=4$ by at most $\valEllSpread$ per cent for $\delta=0.2$--$3$. The smoothed region is a small fraction of the wall height that drives the flow, and the largest change occurs at the smallest gap.+}
+
+{+\subsection{Permeability, conductivity and stress jump of the bed}+}
+{+\label{sec:bed}+}
+
+[-\subsection{Effects-]{+The permeability+} of the bed [-and-]{+controls how strongly the particle is slowed as it comes close (\cref{fig:p1}). Far from the bed every curve approaches the value set by+} the[-side-] walls {+alone, the slit value $\valSlitDefault$ in (a) and unity in (b). Closer to the bed the particle slows down, and \finding{the slowdown depends strongly on $\alpha$: at $\delta=0.05$ in the channel, $U^*$ falls to $\valPoneWallRigid$ above a nearly impermeable bed ($\alpha=1000$) but only to $\valPoneWallTen$ for $\alpha=10$ and to $\valPoneWallOne$ for $\alpha=1$}. The thermal slip on the sphere drives the particle with a force that depends only weakly+} on the [-thermophoretic velocity}-]
+[-\label{sec:effects}-]{+bed. The resistance, by contrast, grows as the gap closes, because the gas must be squeezed out of the gap. A permeable bed lets part of this gas escape downward and slip along the surface, so that the resistance remains finite even at contact, as found for a sphere approaching a permeable wall by \citet{goren1979hydrodynamic}. A fine fibrous mat with $\alpha$ of order $10$ therefore lets the particle cover the last tenth of a radius about twice as fast as a nearly impermeable surface at the same temperature. The walls change these near-bed values only by a few hundredths ($\valPoneBedTen$ without walls for $\alpha=10$), for the reason given with \cref{fig:p3}.+}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=1\linewidth]{figures/p1_permeability.pdf}
+\caption{Effect of the bed permeability on the normalised deposition velocity $U^*$ as the sphere approaches the bed: (a) on the axis of the channel [-$h_1=h_2=2$,-]{+$h_1=h_2=2$;+} (b) above the bed alone. Symbols are computed [-values;-]{+values and+} lines[-are-] monotone interpolants through [-them. The-]{+them, here and in the following figures; the+} dotted line in (a) is the slit [-value,-]{+value+} without the bed. [-Defaults of \cref{tab:params}.}-]{+Other parameters as in \cref{tab:params}, without wall creep.}+}
+\label{fig:p1}
+\end{figure}
+
+[-\Cref{fig:p1} shows how the permeability-]{+The conductivity+} of the bed [-controls-]{+has an even stronger effect near contact (\cref{fig:p2}): at $\delta=0.05$, \finding{$U^*=\valPtwoULow$ for a poorly conducting bed, $k_b^*=0.1$, but $\valPtwoUHigh$ for a well-conducting one, $k_b^*=10$}. Two mechanisms act in+} the [-slowdown as-]{+same direction. The first is+} the [-sphere comes close to it.-]{+thermal image.+} Far from the [-bed every curve approaches the value set by the walls alone, the slit value $\valSlitDefault$ in (a) and unity in (b). Approaching-]{+conducting sphere its temperature disturbance is+} the [-bed,-]{+dipole $\mathcal{A}\cos\theta/r^2$, where $\mathcal{A}=(1/k^*-1+C_t\Kn)/(1+2C_t\Kn+2/k^*)=\valDipoleA$ for+} the [-particle slows down, and-]{+default particle. \Cref{eq:Trep} reflects it with+} the [-slowdown depends strongly on $\alpha$: at $\delta=0.05$ in-]{+factor $R$ of \cref{eq:RT}, which extends+} the [-channel, \finding{$U^*$ falls to $\valPoneWallRigid$ above-]{+reflection analysis of+} a [-nearly impermeable bed ($\alpha=1000$) but only-]{+sphere moving normal+} to [-$\valPoneWallTen$ for $\alpha=10$ and-]{+an impermeable plane by \citet{chen1999thermophoretic}+} to [-$\valPoneWallOne$ for $\alpha=1$}. The reason is hydrodynamic.-]{+a conducting, permeable bed.+} The [-thermal slip on-]{+image changes the gradient at the centre of+} the sphere [-drives-]{+by $\mathcal{A}R/(4h^3)$, which for+} the {+default+} particle [-with a force-]{+($\mathcal{A}<0$) slows it when $R>0$,+} that [-depends only weakly on-]{+is, when $k_b^*<1$. Above+} the [-bed, while-]{+bed alone this far-field estimate is exact to leading order. At $h=4$ the computed difference $U^*(k_b^*=0.1)-U^*(k_b^*=1)$ is $\valImageNumFour$ against $\valImageFormulaFour$ from+} the [-resistance-]{+formula, and at $h=6$+} it [-meets grows-]{+is $\valImageNumSix$ against $\valImageFormulaSix$. The relative error falls roughly as $h^{-2}$,+} as the [-gap closes because-]{+next (quadrupole) image term requires. Between the walls, which are held at+} the {+far-field temperature, this image interaction is partly screened. The second mechanism is bed creep. The+} gas [-must be squeezed out of-]{+temperature on+} the[-gap; a permeable-] bed [-lets part of it escape downward and slip along-]{+surface is $(1+R)$ times+} the [-surface, and-]{+temperature+} the [-resistance stays finite even at contact. The-]{+sphere would produce in unbounded gas. A poorly conducting+} bed [-thereby turns-]{+therefore doubles+} the [-steep near-contact slowdown of an impermeable collector into a moderate one, which is why-]{+tangential gradient along its surface and the creep it drives, whereas+} a [-fine fibrous mat, with $\alpha$ of order $10$, collects markedly faster than an impermeable plate-]{+well-conducting bed suppresses it. The creep share+} of {+$U^*$ at $\delta=0.05$ is $\valPtwoCreepLow$ for $k_b^*=0.1$ and $\valPtwoCreepHigh$ for $k_b^*=10$, while+} the [-same temperature. Comparing (a)-]{+creep-free part rises from $\valPtwoUaLow$ to $\valPtwoUaHigh$. A metallic or carbon-fibre collector,+} with [-(b) shows-]{+$k_b^*\gg1$, therefore keeps deposition fast close to its surface, whereas a collector+} that {+conducts heat less well than+} the [-walls change these near-bed values only by-]{+gas, such as+} a [-few hundredths ($\valPoneBedTen$ without walls for $\alpha=10$); the reason is the bed creep, discussed with \cref{fig:p3}.-]{+highly porous foam in a light gas, slows it markedly.+}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.55\linewidth]{figures/p2_bed_conductivity.pdf}
+\caption{Effect of the thermal conductivity {+ratio $k_b^*$+} of the bed on $U^*$ [-in-]{+on the axis of+} the channel $h_1=h_2=2$ ($\alpha=10$, bed creep [-$C_s^b=1.17$).}-]{+$C_s^b=1.17$, no wall creep).}+}
+\label{fig:p2}
+\end{figure}
+
+The [-conductivity of the bed (\cref{fig:p2}) has an even stronger effect near contact: at $\delta=0.05$, \finding{$U^*=\valPtwoULow$ for a poorly conducting bed, $k_b^*=0.1$, but $\valPtwoUHigh$ for a well-conducting one, $k_b^*=10$}. Two mechanisms act in the same direction. The first is-]{+stress-jump coefficient acts through+} the [-thermal image. The temperature disturbance of the conducting sphere is, far from it, the dipole $A\cos\theta/r^2$ with $A=(1/k^*-1+C_t\Kn)/(1+2C_t\Kn+2/k^*)=\valDipoleA$, and \cref{eq:Trep} reflects it with the factor $R$ of \cref{eq:RT}; the image changes the uniform gradient at the centre of the sphere by $AR/(4h^3)$, which slows the particle when $R>0$,-]{+friction+} that[-is, when $k_b^*<1$. Above-] the bed [-alone this far-field estimate is exact-]{+surface opposes+} to[-leading order: at $h=4$ the computed difference $U^*(k_b^*=0.1)-U^*(1)$ is $\valImageNumFour$ against $\valImageFormulaFour$ from the formula, and at $h=6$ it is $\valImageNumSix$ against $\valImageFormulaSix$. Between the walls, which are held at-] the[-far-field temperature, the image interaction is partly screened. The second mechanism is bed creep. The-] gas [-temperature on the bed surface is $(1+R)$ times the temperature the sphere would produce in unbounded gas, so a poorly conducting bed doubles the tangential gradient along-]{+sliding over it (\cref{fig:p5p6}a). For $\beta\geq0$+} its [-surface-]{+effect is moderate+} and [-the creep it drives, while a well-conducting bed suppresses it; the creep share of-]{+monotone,+} $U^*$ at $\delta=0.05$ [-is $\valPtwoCreepLow$ for $k_b^*=0.1$ and $\valPtwoCreepHigh$ for $k_b^*=10$, and the creep-free part changes-]{+rising+} from [-$\valPtwoUaLow$ to $\valPtwoUaHigh$. A metallic or carbon-fibre collector, with $k_b^*\gg1$, therefore keeps deposition fast close to its surface, whereas a collector that conducts heat less well than the gas, such as a highly porous foam in a light gas, slows it markedly.-]
+
+[-\begin{figure}[!htbp]-]
+[-\centering-]
+[-\includegraphics[width=0.85\linewidth]{figures/p3_channel_width.pdf}-]
+[-\caption{Effect of the channel width-]{+$\valPfiveUOne$+} for [-the sphere on the channel axis: (a) $U^*$ for the two narrowest channels and without walls, with the slit values without the bed as triangles on the right edge; (b) the wall factor $U^*/U^*_{\mathrm{bed}}$, the ratio-]{+$\beta=1$+} to [-the value above the bed alone at the same gap.}-]
+[-\label{fig:p3}-]
+[-\end{figure}-]
+
+[-The width of the channel (\cref{fig:p3}) sets $U^*$ far from the bed, where the slit values $\valSlitNarrow$, $\valSlitDefault$ and $\valSlitWide$-]{+$\valPfiveUZero$+} for [-$h_1=h_2=1.5$, $2$ and $5$ are reached, and narrower channels slow the particle down to $\delta\approx0.3$,-]{+$\beta=0$. However, \finding{it becomes strong+} as [-wall drag requires: at $\delta=1$ the creep-free part $U_a^*$ is $\valPthreeUaOneNarrow$-]{+$\beta$ becomes negative, with $U^*=\valPfiveUMinusHalf$+} for [-$h_1=h_2=1.5$ against $\valPthreeUaOneNone$ without walls. Closer to the bed \finding{the order reverses,-]{+$\beta=-0.5$+} and [-the narrowest channel gives the fastest deposition: at $\delta=0.05$, $U^*=\valPthreeUNarrow$-]{+$\valPfiveUMinusOne$+} for [-$h_1=h_2=1.5$ against $\valPthreeUNone$ without walls}.-]{+$\beta=-1$}.+} The [-wall factor in (b) makes the crossover explicit: it exceeds unity near the bed for every width and crosses it at $\delta\approx\valPthreeCross$ for $h_1=h_2=1.5$ and at larger gaps for wider channels, beyond which the walls slow the particle, the more so the narrower the channel.-]{+toroidal reflection \cref{eq:app-toroidal} explains this. Its denominator $\kappa+\gamma\lambda+S$, with $\lambda$ from \cref{eq:lambda}, tends to $\alpha(\sqrt{\gamma}+\beta)$ as $\kappa\to0$.+} The [-split-]{+interface thus resists a long-wave tangential motion+} of[-$U^*$ shows why. The creep-free part changes little, but-] the [-opposing bed creep falls from $\valPthreeCreepNone$ without walls-]{+gas with a friction proportional+} to [-$\valPthreeCreepNarrow$ for $h_1=h_2=1.5$: the walls, held-]{+$\sqrt{\gamma}+\beta$, which vanishes+} at [-the far-field temperature, absorb the temperature disturbance-]{+$\beta=-\sqrt{\gamma}$,+} that {+is, $-1$ for+} the [-sphere spreads along the bed surface, and with it the tangential gradient that drives the creep. Near contact the bed dominates the drag, so-]{+present $\gamma=1$. As $\beta$ approaches+} this [-screening outweighs-]{+bound,+} the [-extra wall drag. For a collector in a narrow slot the walls therefore protect deposition against bed creep exactly where it matters.-]
+
+[-\begin{figure}[!htbp]-]
+[-\centering-]
+[-\includegraphics[width=0.95\linewidth]{figures/p4_offcentre.pdf}-]
+[-\caption{Effect of-]{+gas slides almost freely over+} the [-off-centre position $x_c$ of-]{+bed,+} the [-sphere's path on $U^*$ in channels-]{+resistance+} of[-width (a) $W=h_1+h_2=4$ and (b) $W=6$;-] the[-largest $|x_c|$ leaves a-] gap [-of $0.2a$ to the nearer wall. Wall creep is not included (see \cref{fig:p8}).}-]
+[-\label{fig:p4}-]
+[-\end{figure}-]
+
+[-Moving the path off the channel axis (\cref{fig:p4}) changes-]{+collapses and+} $U^*$ [-by-]{+exceeds unity. The value+} at [-most $\valPfourMaxDev$ per cent even when-]{+$\beta=-1$ is+} the [-gap to-]{+continuous limit of+} the [-nearer wall is $0.2a$, and-]{+admissible range, unchanged when+} the [-change-]{+quadrature+} is [-mostly an increase. A sphere next to a wall held at-]{+refined. For $\beta<-\sqrt{\gamma}$+} the [-far-field temperature moves faster parallel-]{+interface would supply energy+} to [-it than in unbounded gas, because the wall pins the temperature-]{+long-wave motions,+} and[-so steepens-] the [-gradient on the facing side of the particle \citep{keh2003thermophoresis}; this thermal enhancement nearly compensates the extra drag-]{+problem is no longer well posed. Fitted stress-jump coefficients take values+} of [-the nearer wall,-]{+order one+} and[-the screening-] of [-the bed creep adds to it. Without wall creep the deposition velocity is-]{+either sign \citep{ochoatapia1995momentumII,valdesparada2007jump}. \finding{Such coefficients should+} therefore [-nearly uniform across-]{+be checked against $\beta>-\sqrt{\gamma}$, in+} the [-channel, which justifies characterising a collector by its axial value. With wall creep this conclusion changes completely (\cref{sec:creep}).-]{+sign convention of \cref{eq:bed3}, before they are used in confined geometries.}+}
+
+\begin{figure}[!htbp]
+@@ -103,52 +89,30 @@ Moving the path off the channel axis (\cref{fig:p4}) changes $U^*$ by at most $\
+\includegraphics[width=\linewidth]{figures/p6_particle_conductivity.pdf}
+\end{minipage}
+[-\caption{Left: effect-]{+\caption{(a) Effect+} of the stress-jump coefficient $\beta$ on $U^*$ [-($h_1=h_2=2$;-]{+on the axis of the channel $h_1=h_2=2$;+} the default $\beta=0.5$ is the $\alpha=10$ curve of [-\cref{fig:p1}a). Right: effect-]{+\cref{fig:p1}(a), and $\beta=-1=-\sqrt{\gamma}$ is the limit of the admissible range. (b) Effect+} of the particle conductivity {+ratio+} $k^*$ {+on $U^*$+} at three [-gaps.}-]{+gaps in the same channel. Bed creep $C_s^b=1.17$, no wall creep.}+}
+\label{fig:p5p6}
+\end{figure}
+
+The [-stress-jump coefficient (\cref{fig:p5p6}, left) has-]{+conductivity of the particle changes $U^*$ by+} a [-weak effect for $\beta\geq0$, \finding{but-]{+few per cent far from the bed (\cref{fig:p5p6}b), where only the reflections of the dipole by the walls and the bed depend on $k^*$. Near the bed the dependence is non-monotonic, with+} a [-strong one as $\beta$ becomes negative: at $\delta=0.05$, $U^*=\valPfiveUOne$ for $\beta=1$, $\valPfiveUZero$ for $\beta=0$, $\valPfiveUMinusHalf$ for $\beta=-0.5$-]{+maximum near $k^*=\valPsixKmax$ on the computed grid,+} and [-$\valPfiveUMinusOne$ for $\beta=-1$}. The toroidal reflection \cref{eq:app-toroidal}-]{+the split of $U^*$+} explains [-this. Its denominator contains $\kappa+\gamma\lambda+S$, which tends to $\alpha(\sqrt{\gamma}+\beta)$ as $\kappa\to0$:-]{+it. At $\delta=0.2$+} the [-interface resists-]{+creep-free part rises steadily, from $\valPsixUaLow$ at $k^*=0.1$ to $\valPsixUaHigh$ at $k^*=100$. In+} a [-long-wave tangential motion of-]{+bed more conducting than+} the gas {+($R<0$) the image of the dipole steepens the gradient on the sphere, the more so the larger $|\mathcal{A}|$ on the conducting side. The bed creep, however, changes sign+} with [-a friction proportional to $\sqrt{\gamma}+\beta$, and this friction-]{+$\mathcal{A}$, which+} vanishes at [-$\beta=-\sqrt{\gamma}$, which is $-1$ for the present $\gamma=1$. For $\beta<-\sqrt{\gamma}$ the interface would supply energy to-]{+$k^*=1/(1-C_t\Kn)\approx1.1$. A weakly conducting particle cools+} the [-flow,-]{+bed surface beneath it, so that the creep, from cold to hot, diverges from that point+} and {+draws gas down behind+} the [-problem is no longer well posed. As $\beta$ approaches-]{+particle ($C_s^bU_b^*=\valPsixCreepLow$ at $k^*=0.1$). A strongly conducting particle, by contrast, warms+} the [-bound,-]{+surface and+} the [-gas slides almost freely over-]{+converging creep pushes+} the [-bed,-]{+particle back ($\valPsixCreepHigh$ at $k^*=100$). The maximum lies where+} the [-resistance-]{+growth+} of the [-gap collapses and $U^*$ exceeds unity; values-]{+opposing creep overtakes the rise+} of [-$\beta$ fitted to experiments should therefore be checked against $\beta>-\sqrt{\gamma}$ before they are used in confined geometries.-]{+the creep-free part.+}
+
+[-The particle conductivity (\cref{fig:p5p6}, right) changes $U^*$ by a few per cent far from the bed, where only the reflections of the dipole $A$ by the walls-]{+\subsection{Channel width, off-centre paths+} and the [-bed depend on $k^*$. Near the bed the dependence is non-monotonic, with a maximum near $k^*=\valPsixKmax$ on the computed grid, and the split of $U^*$ explains it. At $\delta=0.2$ the creep-free part rises steadily, from $\valPsixUaLow$ at $k^*=0.1$ to $\valPsixUaHigh$ at $k^*=100$, because the image-]{+coupling+} of[-the dipole in a bed more conducting than the gas ($R<0$) steepens the gradient on the sphere more as $|A|$ grows on the conducting side. The-] bed[-creep, however, changes sign with $A$, which vanishes at $k^*=1/(1-C_t\Kn)\approx1.1$: a weakly conducting particle cools the bed surface beneath it, the creep diverges from that point and draws gas down behind the particle ($C_s^bU_b^*=\valPsixCreepLow$ at $k^*=0.1$), whereas a strongly conducting particle warms it-] and [-the converging creep pushes the particle back ($\valPsixCreepHigh$ at $k^*=100$). The maximum lies where the rise of the first is overtaken by the growth of the opposing creep.-]{+walls}+}
+{+\label{sec:channel}+}
+
+[-\subsection{Thermal creep, flow topology-]{+The width of the channel sets $U^*$ far from the bed (\cref{fig:p3}), where the slit values $\valSlitNarrow$, $\valSlitDefault$+} and {+$\valSlitWide$ for $h_1=h_2=1.5$, $2$ and $5$ are reached. Down to $\delta\approx0.3$ narrower channels slow the particle down, as the wall drag requires: at $\delta=1$ the creep-free part $U_a^*$ is $\valPthreeUaOneNarrow$ for $h_1=h_2=1.5$ against $\valPthreeUaOneNone$ without walls. Closer to the bed \finding{the order reverses, and the narrowest channel gives the fastest deposition: at $\delta=0.05$, $U^*=\valPthreeUNarrow$ for $h_1=h_2=1.5$ against $\valPthreeUNone$ without walls}. The wall factor in \cref{fig:p3}(b), the ratio of $U^*$ to its value $U^*_{\mathrm{bed}}$ above the bed alone at the same gap, makes the crossover explicit. It exceeds unity near the bed for every width and crosses it at $\delta\approx\valPthreeCross$ for $h_1=h_2=1.5$ and at larger gaps for wider channels. Beyond the crossing the walls slow the particle, the more so the narrower the channel. The split of $U^*$ shows why. The creep-free part changes little near the bed, but the opposing bed creep falls from $\valPthreeCreepNone$ without walls to $\valPthreeCreepNarrow$ for $h_1=h_2=1.5$. \finding{The walls, held at the far-field temperature, absorb the temperature disturbance that the sphere spreads along the bed surface, and with it the tangential gradient that drives the creep}, much as an isothermal wall pins the temperature next to a particle moving parallel to it \citep{keh2003thermophoresis}. Near contact the bed dominates the drag, so that this screening outweighs the extra wall drag. For a collector in a narrow slot the walls protect+} deposition [-regimes}-]
+[-\label{sec:creep}-]{+against bed creep exactly where it matters.+}
+
+\begin{figure}[!htbp]
+\centering
+[-\includegraphics[width=0.6\linewidth]{figures/p7_bed_creep.pdf}-]{+\includegraphics[width=0.85\linewidth]{figures/p3_channel_width.pdf}+}
+\caption{Effect of the [-bed creep coefficient $C_s^b$ on $U^*$ ($h_1=h_2=2$, no wall creep).}-]
+[-\label{fig:p7}-]
+[-\end{figure}-]
+
+[-Bed creep opposes deposition (\cref{fig:p7}). The conducting particle draws the isotherms toward itself, so the bed surface beneath it is warmer than its surroundings, and creep along the bed fibres, from cold to hot, converges under the particle and pushes gas up against it. The effect is confined to gaps of order the radius and grows as the gap closes: at $\delta=0.05$ the creep-free value $\valPsevenUa$ falls to $\valPsevenU$ for $C_s^b=1.17$ and to $\valPsevenUtwo$ for $C_s^b=2$. Because $U^*$ is affine in $C_s^b$, these values extrapolate exactly: the bed creep would stop the particle at $\delta=0.05$ only-]{+channel width+} for[-$C_s^b=\valPsevenArrest$, several times-] the [-value kinetic theory gives, so bed creep slows deposition but does not arrest it.-]
+
+[-\begin{figure}[!htbp]-]
+[-\centering-]
+[-\includegraphics[width=0.85\linewidth]{figures/background_flow.pdf}-]
+[-\caption{Flow driven by wall creep in-]{+sphere on+} the channel [-$W=4$ above the default bed, per unit $C_s^w$:-]{+axis:+} (a) [-streamlines and speed; (b) vertical velocity across the channel at several heights, with the fully developed profile of zero net flux.}-]
+[-\label{fig:background}-]
+[-\end{figure}-]
+
+[-Wall creep acts differently, because it moves the gas of the whole channel. \Cref{fig:background} shows the flow it drives. The gas rises along both walls and, since the channel carries no net flux, descends in-]{+$U^*$ for+} the [-core-]{+two narrowest channels and without walls,+} with the [-fully developed profile $v^w_z=C_s^w[1-6\xi(1-\xi)]$, $-0.5\,C_s^w$ on the axis, from about one channel width above the bed. Near-]{+slit values without+} the bed[-the core stream does not turn sideways-] as [-it would above an impermeable floor: it enters-]{+triangles on+} the [-bed over most of-]{+right edge; (b)+} the [-channel width and returns through-]{+wall factor $U^*/U^*_{\mathrm{bed}}$,+} the [-bed-]{+ratio+} to[-rise along-] the [-wall feet, which is why-]{+value above+} the [-downflow-]{+bed alone+} at[-$z=0.25a$ is a nearly uniform $\valBgCore\,C_s^w$ across the core.-]
+
+[-\begin{figure}[!htbp]-]
+[-\centering-]
+[-\includegraphics[width=0.85\linewidth]{figures/p8_wall_creep.pdf}-]
+[-\caption{Total deposition velocity $U^*_{\mathrm{tot}}=U^*+C_s^wU_w^*$ with wall creep: (a) on the axis of-] the [-channel $W=4$-]{+same gap. Other parameters+} as [-a function of the gap; (b) across the channel $W=4$ at three gaps with $C_s^w=1.17$, and-]{+in \cref{tab:params},+} without wall [-creep at $\delta=1$ for reference.}-]
+[-\label{fig:p8}-]{+creep.}+}
+{+\label{fig:p3}+}
+\end{figure}
+
+[-The particle is carried by this flow (\cref{fig:p8}). On-]{+Moving+} the [-axis of-]{+path off+} the channel [-$W=4$ far from the bed the wall-creep share is $U_w^*=\valPeightUw$-]{+axis changes $U^*$ by at most $\valPfourMaxDev$+} per [-unit $C_s^w$, so that \finding{wall creep with $C_s^w=1.17$ raises-]{+cent even when+} the [-deposition velocity-]{+gap+} to[-$\valPeightTot$ times-] the [-unbounded thermophoretic velocity}; it-]{+nearer wall+} is {+$0.2a$ (\cref{fig:p4}), and+} the [-dominant transport mechanism wherever the particle-]{+change+} is [-more than about one radius from the bed. Close-]{+mostly an increase. A sphere next+} to [-the bed the share falls ($\valPeightUwClose$ per unit $C_s^w$-]{+a wall held+} at [-$\delta=0.05$),-]{+the far-field temperature moves faster parallel to it than in unbounded gas,+} because the [-downflow decays toward-]{+wall pins+} the [-surface. Across-]{+temperature and so steepens+} the [-channel (b)-]{+gradient on+} the [-share follows-]{+facing side of+} the [-downflow profile, largest on-]{+particle \citep{keh2003thermophoresis}. This thermal enhancement nearly compensates the extra drag of+} the [-axis-]{+nearer wall,+} and[-still positive at-] the [-smallest-]{+stronger screening of the bed creep adds to it. Without+} wall [-gap, and it-]{+creep the deposition velocity+} is [-smaller at $\delta=0.2$ than at $\delta=1$ and $3$.-]{+therefore nearly uniform across the channel, which justifies characterising a collector by its axial value. With wall creep this conclusion fails, as \cref{sec:creep} shows.+}
+
+\begin{figure}[!htbp]
+\centering
+[-\includegraphics[width=0.85\linewidth]{figures/arrest_map.pdf}-]
+[-\caption{(a) Wall-creep share $U_w^*$ per unit $C_s^w$ across-]{+\includegraphics[width=0.95\linewidth]{figures/p4_offcentre.pdf}+}
+{+\caption{Effect of the off-centre position $x_c$ of the sphere's path on $U^*$ in+} channels of width [-$W=4$-]{+(a) $W=h_1+h_2=4$+} and[-$6$.-] (b)[-Total deposition velocity $U^*_{\mathrm{tot}}=U^*+C_s^wU_w^*$ across the channel-] $W=6$ [-for increasing wall creep; where it is negative,-]{+at four gaps;+} the [-particle is carried away from-]{+largest $|x_c|$ leaves a gap of $0.2a$ to+} the [-bed.}-]
+[-\label{fig:arrest}-]{+nearer wall. Other parameters as in \cref{tab:params}, without wall creep.}+}
+{+\label{fig:p4}+}
+\end{figure}
+
+[-Where-]{+Whether+} the [-wall-creep share changes sign, deposition can be arrested (\cref{fig:arrest}). In the channel $W=4$ the whole accessible range-]{+effects+} of[-$x_c$ lies in-] the [-descending core-]{+bed+} and {+of+} the [-share-]{+walls can be estimated separately+} is [-positive everywhere (a). In the wider channel $W=6$-]{+measured by+} the [-share changes sign for $\delta\geq1$: a sphere whose centre-]{+interaction term $U^*_{\mathrm{full}}-U^*_{\mathrm{bed}}-U^*_{\mathrm{slit}}+1$. Here $U^*_{\mathrm{full}}$+} is[-closer to a wall than $\valReverseWallOne a$ at $\delta=1$, or $\valReverseWallThree a$ at $\delta=3$, sits in-] the [-rising wall layer and is carried away from-]{+velocity in+} the [-bed. The particle then stops when-]{+channel above+} the [-wall creep coefficient reaches $C_s^{w*}=U^*/(-U_w^*)$, \finding{whose smallest value over-]{+bed, $U^*_{\mathrm{bed}}$ that above+} the [-computed positions is $\valArrestThree$ at $\delta=3$ and $\valArrestOne$ at $\delta=1$},-]{+bed alone+} and [-(b) shows the reversal near-]{+$U^*_{\mathrm{slit}}$ that between+} the walls [-for $C_s^w$ above these values. Near-]{+without+} the bed, {+all+} at[-$\delta=0.2$, the share stays positive across-] the [-whole channel, so a particle that has come that close always deposits. Since kinetic theory gives creep coefficients near $1.17$, arrest requires either strongly creeping walls or particles close to them; particles in the core of a wide channel always deposit, and they deposit faster than without wall creep.-]{+same position.+} The[-three contributions can also be compared through the interaction-] term[-$U^*_{\mathrm{full}}-U^*_{\mathrm{bed}}-U^*_{\mathrm{slit}}+1$, which-] vanishes if the bed and the walls [-act independently.-]{+each multiply the unbounded velocity by an independent correction to first order.+} For the channel $h_1=h_2=2$ it is $\valInteractThree$ at $\delta=3$, $\valInteractOne$ at $\delta=1$ and $\valInteractClose$ at [-$\delta=0.2$: the-]{+$\delta=0.2$. The+} corrections of the bed and of the walls {+thus+} add up when the sphere is more than a few radii from the bed, [-but-]{+as a method of reflections would predict for distant boundaries \citep{happel1983low}. They do+} not {+add up+} near [-it,-]{+the bed,+} where the walls modify the bed's own contribution through the creep screening described above. Simple additive[-corrections, often used to estimate-] confinement [-effects,-]{+corrections+} therefore [-fail precisely-]{+miss a coupling term of $\valInteractClose$ in $U^*$+} in the deposition zone.[-The results rest on assumptions that limit them. The sphere is held on its vertical path; a free particle off the axis would also drift sideways, which is excluded by the force-free condition being imposed only on $F_z$. The bed is flat, homogeneous and semi-infinite, so that fibre-scale roughness and the finite thickness of a filter mat are not represented. The walls are held at the far-field temperature, and their own thermal disturbance, which would arise for walls of finite conductivity, is neglected. The continuum slip and creep laws are used down to gaps of $0.05a$, where the gap is comparable to the mean free path for the smallest particles of \cref{tab:params}, and the wall creep is smoothed over $\ell=0.1a$ at the wall feet. Within these assumptions the main conclusions, the strong effect of permeability and conductivity near contact, the screening of bed creep by the walls and the dominance of wall creep away from the bed, are insensitive to the numerical parameters, as \cref{tab:validation} and the convergence checks show.-]

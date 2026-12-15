@@ -1,0 +1,30 @@
+\section{Introduction}
+\label{sec:intro}
+
+\subsection{Thermophoretic deposition on porous collectors in confined channels}
+\begin{itemize}
+  \item Thermophoresis drives aerosol particles down a temperature gradient; it governs collection in thermophoretic precipitators and samplers, deposition in heat exchangers and exhaust after-treatment, particle contamination in microelectronics processing and particle capture in fibrous filters \citep{talbot1980thermophoresis,brock1962thermophoresis}.
+  \item In many of these devices the cold collecting surface is porous (a fibrous mat or filter medium) and the gas reaches it through a narrow channel or slot, so the particle is hemmed in laterally by side walls while it approaches a permeable floor.
+  \item Why it matters: the deposition velocity sets the collection efficiency; walls and a porous, heat-conducting collector change both the local temperature gradient around the particle and the hydrodynamic resistance it meets.
+  \item Thermal creep along the walls and the bed fibres sets up its own flow in the channel, which carries the particle even without thermophoresis; its share of the motion is not known.
+\end{itemize}
+
+\subsection{Related work and the gap}
+\begin{itemize}
+  \item Unbounded thermophoresis in the slip-flow regime: Brock's formula and the slip coefficients \citep{brock1962thermophoresis,talbot1980thermophoresis,maxwell1879stresses}, extended recently to suspensions with thermal stress slip \citep{chen2026thermophoresis}; thermal-creep flows in channels \citep{sharipov1999nonisothermal,sone2007molecular}.
+  \item Thermophoresis near one plane and between two planes: \citet{chen1999thermophoretic}, \citet{keh2003thermophoresis} (sphere parallel to and between plane walls), \citet{keh2006thermophoresis} (normal to a plane), \citet{faltas2023thermophoresis}; the classical reference is \citet{brenner1961slow} for the drag near a plane.
+  \item Particles near a clear-fluid/porous interface: the Brinkman equation and the stress-jump condition with its measured and computed coefficients \citep{brinkman1949calculation,ochoatapia1995momentum,ochoatapia1995momentumII,valdesparada2007jump}, the finite resistance of a permeable wall at contact \citep{goren1979hydrodynamic}, axisymmetric motion toward a Brinkman medium \citep{faltas2021axisymmetric}, and recent extensions \citep{ragab2025modeling,ahmed2025dynamics}.
+  \item Particles in three-dimensional confinement: corners and channels \citep{romano2020forces}, wall-bounded spheres by boundary methods \citep{khabthani2012motion,bhattacharya2005many}; image systems for rigid planes \citep{blake1971note,blake1974fundamental}; the method of fundamental solutions \citep{fairweather1998method}.
+  \item Gap: no study combines lateral confinement with a permeable, heat-conducting bed; no three-dimensional image system exists at a stress-jump Brinkman interface; the role of creep along the walls and the bed in confined deposition has not been quantified.
+\end{itemize}
+
+\subsection{Contributions and organisation}
+\begin{itemize}
+  \item An exact Fourier image system for every Stokes multipole and for a point force at a planar clear-fluid/Brinkman interface with the stress jump and bed creep, reduced to one-dimensional Hankel integrals; it generalises the axisymmetric solution of \citet{faltas2021axisymmetric} to three dimensions.
+  \item The analogous thermal images for a conducting bed and a hybrid image--collocation method for a sphere moving normal to the bed between two side walls resting on it, with the sphere off-centre.
+  \item The finding that isothermal side walls speed the final approach to the bed by screening the bed creep that opposes it, so that the confinement corrections of the bed and the walls do not add near the bed (\cref{sec:channel}).
+  \item Quantification of how bed permeability and bed conductivity set the near-contact deposition velocity, with the far-field thermal image in closed form and its error law (\cref{sec:bed}).
+  \item A budget, from linearity, of the shares of the particle's own creep, the bed creep and the wall creep, and the conditions under which wall creep arrests deposition while bed creep cannot (\cref{sec:creep}).
+  \item The admissibility bound $\beta>-\sqrt{\gamma}$ on the stress-jump coefficient, and a reciprocal identity and an independent solver that validate the bed-creep forcing and the frictional slip near a plane (\cref{tab:validation}).
+  \item Organisation: \cref{sec:formulation} formulates the problem, \cref{sec:analysis} develops the bed images, the collocation method and the reciprocal identity, \cref{sec:results} validates the solver and examines the effects of the bed and of the walls, \cref{sec:creep} treats bed and wall creep and the arrest of deposition, \cref{sec:conclusion} concludes, and \cref{app:fourier} gives the Fourier reflection at the bed.
+\end{itemize}

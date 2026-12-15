@@ -88,7 +88,7 @@ where the last step is the generating function of the Legendre polynomials, vali
 \frac{\sqrt{2}\,c}{(1-\zeta)\left[\varrho^2 + (z - z_*)^2\right]^{1/2}} = \frac{\sqrt{2}\,c}{1-\zeta}\int_0^\infty \e^{-\tau z_*}J_0(\tau\varrho)\e^{\tau z}\,\dd \tau = \sum_{n=0}^\infty \zeta^n\,\sqrt{2}\,c\int_0^\infty \e^{-\tau c}L_n(2\tau c)J_0(\tau\varrho)\e^{\tau z}\,\dd \tau,
 \label{eq:app_laguerre}
 \end{equation}
-because $\e^{-\tau c}\e^{-2\tau c\zeta/(1-\zeta)} = \e^{-\tau z_*}$. Equating the coefficients of $\zeta^n$ in \cref{eq:app_genfun,eq:app_laguerre} gives \cref{eq:laguerre} for $m = 0$; both sides are harmonic in $z < c$, so the identity holds wherever the integral converges. The identity for $m = 1$, with the factor $-2\sqrt{2}c^2$ and the polynomial $L_{n-1}^{(2)}(2\tau c)\tau$, was checked numerically at points with $z$ of both signs to a relative accuracy of $10^{-9}$ by Gauss--Legendre quadrature of the integral (the test is part of the reproducibility suite).
+because $\e^{-\tau c}\e^{-2\tau c\zeta/(1-\zeta)} = \e^{-\tau z_*}$. Equating the coefficients of $\zeta^n$ in \cref{eq:app_genfun,eq:app_laguerre} gives \cref{eq:laguerre} for $m = 0$; both sides are harmonic in $z < c$, so the identity holds wherever the integral converges. The identity for $m = 1$, with the factor $-2\sqrt{2}c^2$ and the polynomial $L_{n-1}^{(2)}(2\tau c)\tau$, was checked numerically at points with $z$ of both signs to a relative accuracy of $10^{-9}$ by Gauss--Legendre quadrature of the integral.
 
 \subsection{Stream-function solution for a slip sphere at a rigid wall}
 \label{app:streamfunction}
@@ -161,7 +161,7 @@ D_{\mathrm{ext}},\ D_{\mathrm{int}},\ D_{\mathrm{slip}},\ D_{\mathrm{bed}} & pow
 f_n,\ f_t & normal and tangential resistance coefficients of the free drop & \cref{eq:resistance}, \cref{sec:modes} \\
 f_{tt},\ f_{tr},\ g_{rt},\ g_{rr} & translational, coupling and rotational resistance coefficients & \cref{eq:resistance} \\
 f_\infty & drag coefficient of the unbounded slip drop & \cref{eq:finf} \\
-f^{(1)} & first-reflection estimate of a resistance coefficient & \cref{sec:val_convergence} \\
+f^{(1)} & first-reflection estimate of a resistance coefficient & \cref{sec:val_exact,sec:val_convergence} \\
 \bm{F},\ \bm{L} & hydrodynamic force and torque on the drop & \cref{eq:resistance} \\
 \bm{F}_e,\ F_e & external driving force and its magnitude & \cref{sec:modes} \\
 h & height of the centre of the drop above the bed surface & \cref{sec:configuration} \\
@@ -170,8 +170,11 @@ K & permeability of the bed & \cref{sec:configuration} \\
 m & azimuthal mode number & \cref{sec:modes} \\
 N & truncation of the singularity series & \cref{sec:representation} \\
 \bm{n} & unit normal to the drop surface, into the outer liquid & \cref{sec:conditions} \\
+I_s & surface integral of the squared tangential traction without slip & \cref{sec:creative} \\
 p,\ p_i,\ q & pressure outside the drop, inside it and in the bed & \crefrange{eq:stokes_out}{eq:brinkman} \\
+Re & Reynolds number & \cref{sec:configuration} \\
 S & drop surface & \cref{sec:conditions} \\
+\mathcal{S}_p & logarithmic sensitivity of an output to the parameter $p$ & \cref{sec:descent_delay} \\
 t,\ T_c & time and contact time & \cref{eq:trajectory,eq:contact_time} \\
 t_C & toroidal reflection factor of the bed & \cref{eq:toroidal} \\
 \mathsf{T},\ \mathsf{T}_i & stress tensors of the outer and inner liquids & \cref{sec:conditions} \\
@@ -179,6 +182,7 @@ t_C & toroidal reflection factor of the bed & \cref{eq:toroidal} \\
 \bm{U},\ U_x,\ U_z & translational velocity of the drop and its components & \cref{sec:configuration} \\
 U,\ U_0 & velocity scale and speed of the drop far from the bed & \cref{sec:configuration,sec:modes} \\
 W_t & wall-correction factor $f_n/f_\infty$ & \cref{sec:val_faltas} \\
+x_L & lateral position of the landing point & \cref{sec:descent_paths} \\
 x,\ y,\ z & Cartesian coordinates, $z = 0$ on the bed surface & \cref{sec:configuration} \\
 z_s & height of the singularities of the two solutions & \cref{sec:representation} \\
 \bottomrule
@@ -199,6 +203,7 @@ z_s & height of the singularities of the two solutions & \cref{sec:representatio
 \Delta T & delay caused by the bed, $T_c\cos\theta - (\varepsilon_0 - \varepsilon_c)$ & \cref{sec:descent_delay} \\
 \Delta x & lateral drift during the descent & \cref{eq:contact_time} \\
 \varepsilon,\ \varepsilon_0,\ \varepsilon_c & clearance $h/a - 1$, starting clearance and cut-off clearance & \cref{sec:configuration,sec:modes} \\
+\varepsilon_{\min} & smallest clearance at which the Brinkman continuum holds, $\eta/\alpha$ & \cref{sec:configuration} \\
 \varepsilon_{\mathrm{eff}} & clearance at which a wall gives the same resistance as the bed & \cref{sec:creative} \\
 \eta & viscosity-ratio parameter $(\mu/\tilde{\mu})^{1/2}$ & \cref{eq:brinkman} \\
 \theta & angle of the driving force to the normal of the bed & \cref{sec:modes} \\
@@ -206,7 +211,7 @@ z_s & height of the singularities of the two solutions & \cref{sec:representatio
 \Lambda_d,\ \Lambda_b & drop and bed factors of the delay & \cref{sec:descent_delay} \\
 \mu,\ \mu_i,\ \tilde{\mu} & viscosity of the outer liquid, of the drop and effective viscosity of the bed & \cref{sec:configuration} \\
 \sigma & stress-jump coefficient & \cref{eq:bc_plane_jump} \\
-\tau,\ \lambda & horizontal wavenumber and screened wavenumber $(\tau^2 + \alpha^2)^{1/2}$ & \cref{sec:collocation} \\
+\tau,\ \lambda & horizontal wavenumber and screened wavenumber $(\tau^2 + \alpha^2)^{1/2}$ & \cref{sec:representation} \\
 \varphi,\ \varphi_0 & local approach angle and landing angle & \cref{eq:approach_angle}, \cref{sec:descent_paths} \\
 \chi & rolling ratio $\Omega_y/U_x$ & \cref{sec:modes} \\
 \bm{\Omega},\ \Omega_y & angular velocity of the drop and its $y$ component & \cref{sec:configuration}, \cref{eq:mean_rotation} \\

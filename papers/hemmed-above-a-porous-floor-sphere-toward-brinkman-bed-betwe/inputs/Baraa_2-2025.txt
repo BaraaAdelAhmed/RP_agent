@@ -1,0 +1,1074 @@
+                                                       Chinese Journal of Physics 94 (2025) 690–704
+
+
+                                                         Contents lists available at ScienceDirect
+
+
+                                                      Chinese Journal of Physics
+                                                 journal homepage: www.elsevier.com/locate/cjph
+
+
+Research paper
+
+Dynamics of an oscillating aerosol spherical particle within a
+permeable medium bounded by two rigid plates
+                                                                                                                                   ∗
+Baraa A. Ahmed , Mohamed F. Zaky, Mohamed F. Abbas, Samar A. Mahrous
+Institute of Basic and Applied Science, College of Engineering and Technology, Arab Academy for Science, Technology and Maritime
+Transport, Alexandria, Egypt
+
+
+
+ARTICLE               INFO                             ABSTRACT
+
+Keywords:                                              The flow field of a Brinkman model surrounding a linearly oscillating spherical solid particle
+Oscillations                                           confined between two rigid plates is analyzed under a low Reynolds number condition. The
+Brinkman model                                         differential equations governing this system are resolved through a semi-analytical method
+Collocation scheme
+                                                       coupled with a boundary collocation scheme. The in-phase and out-of-phase hydrodynamic
+Normalized in-phase and out-of-phase drag
+                                                       drag exerted on the spherical particle are explored across various geometrical and physical
+coefficients
+                                                       parameter values, with the results illustrated through graphs and tables. A comparative analysis
+                                                       with existing literature is performed, particularly focusing on the scenario where the top plate
+                                                       is absent. The results show that the presence of the upper plate exerts a significant effect
+                                                       on the drag coefficients, as well as the porosity, frequency, and separation parameters. The
+                                                       investigation reveals a strong dependence of the drag force coefficients on the separation
+                                                       parameters of both the upper and lower plates. Furthermore, the study indicates that the
+                                                       oscillating parameter and the permeability parameter exert a less significant influence on the
+                                                       drag force coefficients. This research is driven by the need to advance the understanding of the
+                                                       fluid tapping mode utilized in atomic force microscopy devices, providing novel insights into
+                                                       the interplay between probe dynamics and the porous medium.
+
+
+
+
+1. Introduction
+
+   Oscillatory flows are produced by immersing a particle that oscillates at predetermined frequencies and amplitudes, facilitating
+a diverse range of applications. Extensive research has been devoted to oscillating flows due to their critical role in various chemical
+processes, including absorption and extraction and biomechanics [1]. Additionally, the oscillatory movement of microscopic particles
+plays a crucial role in several biological processes, such as the microorganisms swim and the Brownian movement of particles within
+biological fluids [2,3]. Real-world scenarios rarely involve isolated oscillating particles. Therefore, understanding the influence of
+neighboring particles and boundaries on their motion is essential to accurately model their behavior in practical applications.
+   The seminal work of Stokes [4] on the unsteady hydrodynamic drag experienced by longitudinally oscillating bodies – a cylinder,
+sphere, and flat wall – has served as a cornerstone for subsequent investigations into this complex phenomenon. Researchers have
+expanded upon Stokes’ foundational work by exploring the intricacies of unsteady drag acting upon a wider array of particle
+geometries, extending beyond the simple shapes initially studied [5–8]. This broadened scope encompasses ellipsoids, spheroids,
+and even irregularly shaped particles [9], reflecting the need to understand the hydrodynamic forces acting on particles of varying
+complexity. The study of unsteady drag in these scenarios is paramount for gaining insight into diverse physical phenomena,
+from the intricate dynamics of microfluidic devices to the intricate movements of biological cells within fluid environments [10].
+
+
+  ∗ Corresponding author.
+     E-mail address: samar.mahrous@aast.edu (S.A. Mahrous).
+
+https://doi.org/10.1016/j.cjph.2025.02.003
+Received 16 October 2024; Received in revised form 17 January 2025; Accepted 3 February 2025
+Available online 11 February 2025
+0577-9073/© 2025 The Physical Society of the Republic of China (Taiwan). Published by Elsevier B.V. All rights are reserved, including those for
+text and data mining, AI training, and similar technologies.
+B.A. Ahmed et al.                                                                                  Chinese Journal of Physics 94 (2025) 690–704
+
+The movement of a particle within an unsteady, two-dimensional peristaltic flow was considered by Lozano et al. [11] using a
+perturbation method. Abbas and colleagues [12] investigated the characteristics of fluctuating mixed convection of hybrid nanofluids
+flowing over a vertical Riga wedge, taking into account the influence of thermal and velocity slip conditions, in both transient
+and steady-state flow regimes. Subsequently, they explored the effects of incorporating hybrid nanofluids on fluid motion over a
+stretching surface characterized by its non-linear, permeable, and curved geometry [13]. Clarke and colleagues [14] implemented
+numerical techniques to quantify the drag force experienced by cylindrical bodies with circular or rectangular shapes that oscillated
+with small amplitudes in close proximity to a flat surface. Their work identified specific combinations of oscillation frequency and
+particle separation from the walls that greatly influence the drag force. Chadwick and Liaot [15] investigated the dynamics of a
+rigid sphere executing rapid oscillations within a viscous fluid adjacent to a planar boundary. Their study emphasized the limiting
+case of near-field interactions, where the particle–wall distance is minimal. Felderhof [16] examined the influence of slip conditions
+on the oscillations of a spherical particle within a viscous fluid in proximity to a flat surface. These studies collectively provide
+valuable insights into the complex interplay between particle motion, fluid properties, and boundary geometries, enhancing our
+comprehension of the hydrodynamic forces governing these systems. Sherief et al. [17] introduced a collocation method to analyze
+the Stokes flow induced by an oscillating spherical particle in proximity to a flat wall. This innovative approach yielded results
+that are valid across a broad spectrum of oscillation frequencies and particle–wall spacing parameters, significantly expanding
+the applicability of their findings in characterizing this complex hydrodynamic interaction. Faltas and El-Sapa [18] the linear
+oscillations of two spheres of different sizes and amplitudes immersed in a symmetric, incompressible and viscous fluid flow
+under conditions of low Reynolds number. Faltas et al. [19] further explored the dynamics of a spherical particle executing
+linear oscillations within a micropolar fluid confined by a rigid wall. Zhang and colleagues [20] recently performed a thorough
+examination of the hydrodynamic drag experienced by an oscillating sphere positioned close to a flat surface, employing a combined
+theoretical, experimental and numerical approach. Notably, their research revealed a transition from a positive to a negative drag
+shift as the Womersley number increases. The quasisteady thermophoretic movement of a spherical particle bounded by naturally
+permeable plane is investigated semi-analytically [21]. These studies collectively demonstrate the complex interplay between particle
+oscillations, fluid properties, and boundary geometries, offering a deeper understanding of the hydrodynamic forces involved.
+    The study of Newtonian fluid flow through porous media is a well-established field with numerous practical applications. The
+Brinkman equation, widely used to model viscous flow in such media [22], provides a comprehensive framework for understanding
+the interplay between pressure gradients, viscous forces, and the damping effects of the porous matrix. This equation captures the
+balance of forces arising from the fluid’s viscosity and the resistance offered by the porous structure. Khan et al. [23] highlighted the
+Brinkman model as the canonical model for characterizing fluid flow within porous media with high porosity and incompressible
+surfaces. Furthermore, significant researches have been dedicated to exploring the dynamics of particles moving within porous
+media, reflecting the importance of understanding such phenomena in various scientific and engineering domains [24–30].
+    Alotaibi et al. [31] investigated the flow of a couple stress fluid through a porous medium confined between concentric spheres,
+employing Brinkman’s equation to model the flow within the permeable region. The authors analyzed the effects of slip, spin slip,
+couple stress, separation distance, and permeability on fluid flow, drag force, and streamline patterns, providing insight into the
+behavior of couple stress fluids in porous media. Sakthivel et al. [32] conducted an analysis of the hydrodynamic interactions
+between a solid spherical particle and a porous medium. The system consisted of a Newtonian liquid sphere encapsulating the
+particle and immersed within a surrounding couple stress fluid. Utilizing a coupled Brinkman and Stokes equation approach to
+model the flow fields in both the outer couple stress fluid and inner liquid sphere, the study derived an analytical solution for
+the stream function. The authors then systematically investigated the influence of key parameters, including permeability, viscosity
+ratio, and couple stress parameter, on the drag force exerted on the particle. This comprehensive study offers valuable insights into
+the complex fluid dynamics governing such systems, providing a deeper understanding of the interplay between particle motion and
+porous media within a couple stress fluid environment. Nazar et al. [33] employed the Keller–Box method to investigate the flow of
+a Brinkman-viscoelastic fluid past a sphere embedded in a porous medium, incorporating the effects of combined convection. Their
+study revealed significant discrepancies between the Brinkman model’s predictions and those derived from Darcy’s law. Furthermore,
+their findings indicated that increasing the Darcy–Brinkman parameter led to a reduction in both heat transfer and shear stress
+coefficients. El-Sapa [34] conducted a rigorous analysis of the thermophoretic motion of a spherical particle within a spherical
+cavity filled with a porous medium. Employing a continuum model and incorporating boundary conditions such as temperature
+jump and thermal creep, the study derived an analytical expression for the particle’s velocity. This expression accounts for the
+influence of key parameters including permeability, thermal properties of the medium and particle, and the ratio of particle to cavity
+radius. Furthermore, the analysis considered limiting cases corresponding to Stokes and Darcy flows, providing a comprehensive
+understanding of thermophoretic behavior across a range of permeability conditions.
+    The present research is driven by its potential to illuminate the dynamics of atomic force microscopy (AFM). Atomic force
+microscopy, also known as scanning force microscopy, represents a high-resolution variant of scanning probe microscopy. This
+widely-used instrument employs a small cantilever that oscillates in close proximity to a solid surface. The cantilever, featuring a
+sharp tip at its end, scans the specimen surface. Typically, the cantilever oscillates at high frequencies, driven by external forces
+(in tapping mode) [14]. In certain applications, attaching a microsphere to the AFM cantilever is advantageous [35]. In other
+applications, the carbon nanotube tip is employed [36]. One distinct benefit of AFM compared to other imaging techniques lies in
+its capability to analyze biological samples within a liquid environment. In such settings, hydrodynamic forces are likely to exert a
+significant influence. To our knowledge, the linear oscillations of a solid spherical particle immersed in a Brinkman fluid confined
+between two rigid plates remains unexplored. This investigation builds upon the work of Sherief et al. [17] by incorporating the
+influence of the upper wall and the effects of porosity. It is noteworthy that an exact solution to the present problem is unattainable.
+A boundary collocation scheme has been employed to ensure that the boundary conditions at the surface of the oscillating particle
+are fulfilled.
+
+                                                                  691
+B.A. Ahmed et al.                                                                                                 Chinese Journal of Physics 94 (2025) 690–704
+
+
+
+
+                Fig. 1. Schematic representation of an oscillating spherical particle confined between two parallel plates in a porous medium.
+
+
+
+
+2. Mathematical modeling
+
+   Our investigation initiates with an analysis of the governing differential equations describing the motion of a spherical rigid
+particle of radius 𝑎, oscillating between two rigid, planar(surfaces
+                                                                  ) immersed within a porous medium as shown in Fig. 1. The particle
+exhibits linear oscillations governed by the expression 𝑈 𝑒𝑖 𝜔 𝑡 , where 𝜔 represents the angular frequency of the oscillations. The
+equations of motion of the unsteady Brinkmann flow with the inertia term neglected are [37]:
+        ∇ ⋅ 𝐮 =0,                                                                                                                       (2.1)
+        𝜌 𝜕𝐮                           𝜇
+              = − ∇𝑝 − 𝜇∇
+                        ̃ × ∇ × 𝐮 − 𝐮.                                                                                                  (2.2)
+        𝛷 𝜕𝑡                           𝐾
+Here, 𝐮 represents the fluid velocity vector, 𝑝 denotes the pressure field, 𝜌 represents the fluid density, 𝛷 is the porosity, 𝜇 represents
+the viscosity of the fluid, 𝜇̃ represents the effective viscosity of the fluid and 𝐾 represents the permeability of the porous medium.
+It is worth noting that when 𝜇̃ = 0, the present model reduces to Darcy’s equation. We apply a non-dimensionalization scheme to
+the governing equations, ( employing
+                               )       the characteristic length (𝑎), the reference pressure (𝜇̃ 𝑈 ∕𝑎), the characteristic velocity (𝑈 ), and
+the characteristic time 𝜔−1 as scaling parameters. This transformation renders the field Eq. (2.2) dimensionless, yielding:
+            𝜕𝐮
+       𝑅 𝑆𝑡     = −∇𝑝 − ∇ × ∇ × 𝐮 − 𝛼12 𝐮,                                                                                              (2.3)
+             𝜕𝑡
+where 𝑅 = 𝑈 𝑎𝜌∕𝜇̃ is the Reynolds number, 𝑆𝑡 = 𝑎𝜔∕𝑈 is the Strouhal number, 𝛼12 = 𝑎2 𝜇∕𝜇̃ 𝐾 is the permeability parameter. The
+applicability of the Stokes approximation, neglecting inertial terms while retaining unsteady effects, necessitates that the Reynolds
+number (𝑅) be significantly less than unity, and the Strouhal number (𝑆𝑡 ) be considerably greater than unity. This is equivalent to
+the condition 𝑅 𝑆𝑡 = 𝛼 2 = 𝑎2 𝜔∕𝜈, where 𝛼 is the Womersley number (a measure of frequency effects) ≫ 𝑅, or 𝑎 ≫ 𝑈 ∕𝜔, whereas 𝜈
+is the kinematic viscosity. This implies that the oscillation amplitude is much smaller than the particle’s characteristic length. Under
+this condition, Eq. (2.3) simplifies to Eq. (2.4). Loewenberg [38] justifies this assumption, citing electroacoustic applications [39,40]
+where 𝑈 ≈ 10−3 m/s and 𝜔 ≈ 1 MHz yield 𝑆𝑡 ≈ 10 for a 1 μm particle, indicating dominance of ultrasonic frequencies and negligible
+displacement relative to particle size (𝑅 ≪ 1). For this analysis, we assume the Reynolds number is significantly small, ensuring
+interface planarity. This necessitates consideration of molecular-scale particles (0.001 − 0.1 μm)[9].
+             𝜕𝐮
+        𝛼2       = −∇𝑝 − ∇ × ∇ × 𝐮 − 𝛼12 𝐮.                                                                                         (2.4)
+             𝜕𝑡
+The fluid flow induced by the particle’s oscillations possesses axial symmetry. Consequently, all dynamic variables become functions
+of (𝜌, 𝑧, 𝑡), and independent of (𝜙).
+    We introduce the time-dependent components through the following expression:
+                        (             )                     (            )
+        𝐮 (𝜌, 𝑧, 𝑡) = Re 𝐮 (𝜌, 𝑧) 𝑒𝑖𝑡   and 𝑝 (𝜌, 𝑧, 𝑡) = Re 𝑝 (𝜌, 𝑧) 𝑒𝑖𝑡 .                                                         (2.5)
+Substituting Eq. (2.5) into Eq. (2.4) yields the following time-independent equation:
+       ( 2      )
+        𝑖𝛼 + 𝛼12 𝐮 (𝜌, 𝑧) = −∇𝑝 (𝜌, 𝑧) − ∇ × ∇ × 𝐮 (𝜌, 𝑧) .                                                                                             (2.6)
+The incompressibility constraint allows for the introduction of a stream function, 𝜓, defined as:
+           1 𝜕𝜓           1 𝜕𝜓
+      𝑢𝜌 =      , 𝑢𝑧 = −       .                                                                                                                        (2.7)
+           𝜌 𝜕𝑧           𝜌 𝜕𝜌
+Applying the curl operator to Eq. (2.6) and utilizing Eq. (2.7), we arrive at the following differential equation satisfied by the stream
+function:
+          (         )
+       𝐸 2 𝐸 2 − 𝛽 2 𝜓 = 0,                                                                                                          (2.8)
+
+                                                                             692
+B.A. Ahmed et al.                                                                                            Chinese Journal of Physics 94 (2025) 690–704
+            (         )                                                                            2        2 𝜕2
+where 𝛽 2 = 𝑖𝛼 2 + 𝛼12 , and 𝐸 2 is the Stokes operator given in spherical coordinates as, 𝐸 2 = 𝜕𝜕𝑟2 + 1−𝜁
+                                                                                                         𝑟2 𝜕 𝜁 2
+                                                                                                                  , 𝜁 = cos 𝜃, and in
+                                                 2                   2
+cylindrical coordinates as, 𝐸 2 = 𝜕𝜕𝜌2 − 𝜌1 𝜕𝜕𝜌 + 𝜕𝜕𝑧2 .
+   To solve the differential Eq. (2.8) within the framework of this model, appropriate boundary conditions must be defined at both
+the planar walls and the particle surface. Here, we consider the effect of the no slip, and no penetration conditions along the plates:
+        𝑢𝜌 = 𝑢𝑧 = 0              at        𝑧 = −𝑧1             ς   𝑧 = 𝑧2 .                                                                        (2.9)
+
+The kinematic and dynamic boundary conditions governing the fluid velocity at the surface of the spherical particle (𝑟 = 𝑎) are as
+follows:
+        𝑢𝑟 = 𝑈 cos 𝜃 ,                                                                                                                           (2.10)
+        𝑢𝜃 = −𝑈 sin 𝜃 .                                                                                                                          (2.11)
+
+The coordinate transformation relations for velocity components between spherical and cylindrical coordinate systems are given by:
+        𝑢𝑟 = 𝑢𝑧 cos 𝜃 + 𝑢𝜌 sin 𝜃 ,               𝑢𝜃 = −𝑢𝑧 sin 𝜃 + 𝑢𝜌 cos 𝜃 .                                                                     (2.12)
+
+Consequently, (Eqs. (2.10) and (2.11)) is equivalent to:
+        𝑢𝜌 = 0,        𝑢𝑧 = 1         at    𝑟 = 𝑎.                                                                                               (2.13)
+
+The condition requiring no movement at a significant distance from the particle is imposed in the form: 𝑢𝜌 , 𝑢𝑧 → 0 as 𝑟 → ∞.
+
+3. Analysis
+
+   The linearity of the problem, coupled with its geometric symmetry, permits the decomposition of the stream function into two
+components; 𝜓𝑠 and 𝜓𝑤
+        𝜓 = 𝜓𝑠 + 𝜓𝑤 ,                                                                                                                              (3.1)
+
+where each of 𝜓𝑠 and 𝜓𝑤 satisfies the differential Eq. (2.8). The term 𝜓𝑠 signifies the perturbation emanating from the rigid spherical
+particle that is best described in spherical coordinates (𝑟, 𝜃) as
+             ∑∞ (                               )
+                                   1              −1
+       𝜓𝑆 =        𝐴𝑛 𝑟−𝑛+1 + 𝐵𝑛 𝑟 2 𝐾𝑛− 1 (𝛽 𝑟) 𝐺𝑛 2 (𝜁) ,   𝜁 = cos 𝜃 .                                                         (3.2)
+                                                           2
+               𝑛=2
+
+                                                                                                                                        −1
+    In this context, 𝐴𝑛 and 𝐵𝑛 , where 𝑛 ≥ 2, represent unknown coefficients that need to be determined. The function 𝐺𝑛 2 (⋅) denotes
+the Gegenbauer polynomial of the first kind, characterized by an order 𝑛 and a degree of [−1∕2]. Furthermore, 𝐾𝑛 (⋅) represents the
+modified Bessel function of the second kind, with an order 𝑛.
+    The component 𝜓𝑤 is the solution of Eq. (2.8) in its cylindrical form and is expressed using a Fourier–Bessel integral
+representation. This component quantifies the perturbation induced by the presence of the bounding planar wall, revealing the
+influence of the wall on the surrounding medium
+                ∞
+                      (                                                   )                      √
+        𝜓𝑤 =           𝐴 (𝜏) 𝑒𝜏 𝑧 + 𝐵 (𝜏) 𝑒𝜉 𝑧 + 𝐶 (𝜏) 𝑒−𝜏 𝑧 + 𝐷 (𝜏) 𝑒−𝜉 𝑧 𝜌𝐽1 (𝜌𝜏) 𝑑 𝜏 ,   𝜉=    𝜏2 + 𝛽2.                                         (3.3)
+               ∫
+                  0
+
+   The functions 𝐴 (𝜏), 𝐵 (𝜏), 𝐶 (𝜏) and 𝐷 (𝜏) which are dependent on the separation variable 𝜏, remain unknown. The function 𝐽1 (⋅)
+represents the Bessel function of the first kind, of order 1. Combining Eqs. (2.7), (3.1), (3.2), and (3.3) yields expressions for the
+velocity components of the oscillating Brinkman flow in spherical and cylindrical coordinates
+                                                     ∞
+               ∑
+               ∞
+                 (               )
+        𝑢𝜌 =      𝐴𝑛 𝐴1𝑛 + 𝐵𝑛 𝐵1𝑛 +                      𝐿 (𝜏 , 𝑧) 𝜏 𝐽1 (𝜌𝜏) 𝑑 𝜏 ,                                                                 (3.4)
+                                                 ∫
+               𝑛=2
+                                                     0
+                                                     ∞
+               ∑
+               ∞
+                 (               )
+        𝑢𝑧 =      𝐴𝑛 𝐴2𝑛 + 𝐵𝑛 𝐵2𝑛 +                      𝑀 (𝜏 , 𝑧) 𝜏 𝐽0 (𝜏 𝜌) 𝑑 𝜏 ,                                                                (3.5)
+                                                 ∫
+               𝑛=2
+                                                     0
+
+    where the functions 𝐴𝑖𝑛 , 𝐵𝑖𝑛 (𝑖 = 1, 2), are defined in Appendix.
+    Applying the boundary condition (2.9) along the two solid plates, the resulting system of equations is as follows:
+    At 𝑧 = −𝑧1 :
+                                            ∞
+        ∑
+        ∞
+          (               )                       (       )
+           𝐴𝑛 𝐴1𝑛 + 𝐵𝑛 𝐵1𝑛 = −                   𝐿 𝜏 , −𝑧1 𝜏 𝐽1 (𝜏 𝜌) 𝑑 𝜏 ,                                                                        (3.6)
+                                            ∫
+        𝑛=2
+                                            0
+                                            ∞
+        ∑
+        ∞
+          (               )                       (       )
+           𝐴𝑛 𝐴2𝑛 + 𝐵𝑛 𝐵2𝑛 = −                   𝑀 𝜏 , −𝑧1 𝜏 𝐽0 (𝜏 𝜌) 𝑑 𝜏 .                                                                        (3.7)
+                                            ∫
+        𝑛=2
+                                             0
+
+                                                                                      693
+B.A. Ahmed et al.                                                                                 Chinese Journal of Physics 94 (2025) 690–704
+
+
+
+    At 𝑧 = 𝑧2 :
+                                         ∞
+        ∑
+        ∞
+          (               )                    (      )
+           𝐴𝑛 𝐴1𝑛 + 𝐵𝑛 𝐵1𝑛 = −                𝐿 𝜏 , 𝑧2 𝜏 𝐽1 (𝜏 𝜌) 𝑑 𝜏 ,                                                                 (3.8)
+                                         ∫
+        𝑛=2
+                                         0
+                                         ∞
+        ∑
+        ∞
+          (               )                    (      )
+           𝐴𝑛 𝐴2𝑛 + 𝐵𝑛 𝐵2𝑛 = −                𝑀 𝜏 , 𝑧2 𝜏 𝐽0 (𝜏 𝜌) 𝑑 𝜏 .                                                                 (3.9)
+                                         ∫
+        𝑛=2
+                                          0
+
+    Utilizing the inverse Hankel transform on the aforementioned equations results in:
+          (      ) ∑ ∞
+                        (               )
+       𝐿 𝜏 , −𝑧1 =       𝐴𝑛 𝑒1𝑛 + 𝐵𝑛 𝑓1𝑛 |𝑧 =−𝑧1 ,                                                                                    (3.10)
+                          𝑛=2
+         (       )         ∑∞
+                                 (               )
+        𝑀 𝜏 , −𝑧1 =               𝐴𝑛 𝑒2𝑛 + 𝐵𝑛 𝑓2𝑛 |𝑧 =−𝑧1 ,                                                                           (3.11)
+                           𝑛=2
+         (      ) ∑∞
+                     (               )
+        𝐿 𝜏 , 𝑧2 =    𝐴𝑛 𝑒1𝑛 + 𝐵𝑛 𝑓1𝑛 |𝑧 = 𝑧2 ,                                                                                       (3.12)
+                         𝑛=2
+         (      )         ∑∞
+                               (               )
+        𝑀 𝜏 , 𝑧2 =              𝐴𝑛 𝑒2𝑛 + 𝐵𝑛 𝑓2𝑛 |𝑧 = 𝑧2 ,                                                                             (3.13)
+                         𝑛=2
+
+where the values of the integrals 𝑒𝑖𝑛 , 𝑓𝑖𝑛 , 𝑖 = 1, 2 are listed in Appendix.
+    Substituting the expressions for 𝐿 and 𝑀 as defined by Eqs. (A.5) and (A.6), evaluated at 𝑧 = −𝑧1 and 𝑧 = 𝑧2 , into Eqs. (3.10)
+through (3.13) results in a system of four algebraic equations in the unknown functions 𝐴 (𝜏) , 𝐵 (𝜏) , 𝐶 (𝜏) and 𝐷 (𝜏) written in terms
+of the spherical coefficients 𝐴𝑛 and 𝐵𝑛 , 𝑛 ≥ 2.
+               1( (          (   )             (     )          ( )        ( ))
+       𝐴 (𝜏) =     𝐴𝑛 𝛿1 𝑒1𝑛 −𝑧1 + 𝛿2 𝑒2𝑛 −𝑧1 + 𝛿3 𝑒1𝑛 𝑧2 + 𝛿4 𝑒2𝑛 𝑧2
+               𝛥
+                      (       (   )             (     )          ( )         ( )))
+                  +𝐵𝑛 𝛿1 𝑓1𝑛 −𝑧1 + 𝛿2 𝑓2𝑛 −𝑧1 + 𝛿3 𝑓1𝑛 𝑧2 + 𝛿4 𝑓2𝑛 𝑧2              ,                                              (3.14)
+
+
+                      1( (        (   )        (   )        ( )         ( ))
+        𝐵 (𝜏) =          𝐴𝑛 𝛿5 𝑒1𝑛 −𝑧1 + 𝛿6 𝑒2𝑛 −𝑧1 + 𝛿7 𝑒1𝑛 𝑧2 + 𝛿8 𝑒2𝑛 𝑧2
+                      𝛥
+                            (      (   )        (   )        ( )         ( )))
+                        +𝐵𝑛 𝛿5 𝑓1𝑛 −𝑧1 + 𝛿6 𝑓2𝑛 −𝑧1 + 𝛿7 𝑓1𝑛 𝑧2 + 𝛿8 𝑓2𝑛 𝑧2    ,                                                      (3.15)
+
+
+                      1( (        (   )         (   )         ( )          ( ))
+        𝐶 (𝜏) =          𝐴𝑛 𝛿9 𝑒1𝑛 −𝑧1 + 𝛿10 𝑒2𝑛 −𝑧1 + 𝛿11 𝑒1𝑛 𝑧2 + 𝛿12 𝑒2𝑛 𝑧2
+                      𝛥
+                            (      (   )         (   )         ( )          ( )))
+                        +𝐵𝑛 𝛿9 𝑓1𝑛 −𝑧1 + 𝛿10 𝑓2𝑛 −𝑧1 + 𝛿11 𝑓1𝑛 𝑧2 + 𝛿12 𝑓2𝑛 𝑧2    ,                                                   (3.16)
+
+
+                      1( (         (   )         (   )         ( )          ( ))
+        𝐷 (𝜏) =          𝐴𝑛 𝛿13 𝑒1𝑛 −𝑧1 + 𝛿14 𝑒2𝑛 −𝑧1 + 𝛿15 𝑒1𝑛 𝑧2 + 𝛿16 𝑒2𝑛 𝑧2
+                      𝛥
+                            (       (   )         (   )         ( )          ( )))
+                        +𝐵𝑛 𝛿13 𝑓1𝑛 −𝑧1 + 𝛿14 𝑓2𝑛 −𝑧1 + 𝛿15 𝑓1𝑛 𝑧2 + 𝛿16 𝑓2𝑛 𝑧2    ,                                                  (3.17)
+
+where 𝛿𝑖 , 𝑖 = 1 − 16 and 𝛥 are listed in Appendix.
+   Now back substituting Eqs. (3.14)−(3.17) into 𝐿 and 𝑀 yields expressions for the velocity components in terms of the spherical
+coefficients only in the form:
+             ∑
+             ∞
+                 ( (           )      (        ))
+       𝑢𝜌 =       𝐴𝑛 𝐴1𝑛 + 𝑎1𝑛 + 𝐵𝑛 𝐵1𝑛 + 𝑏1𝑛 ,                                                                            (3.18)
+              𝑛=2
+             ∑
+             ∞
+               ( (          )    (         ))
+        𝑢𝑧 =    𝐴𝑛 𝐴2𝑛 + 𝑎2𝑛 + 𝐵𝑛 𝐵2𝑛 + 𝑏2𝑛 ,                                                                                         (3.19)
+              𝑛=2
+
+where
+                  ∞                                 ∞                  ⎫
+         𝑎1𝑛 = ∫ 𝛾1𝑛 𝜏 𝐽1 (𝜌𝜏) 𝑑 𝜏 ,                   ′ 𝜏 𝐽 (𝜌𝜏) 𝑑 𝜏 ,⎪
+                                              𝑏1𝑛 = ∫ 𝛾1𝑛   1
+                  0                                 0                  ⎪
+                  ∞                                 ∞                  ⎬                                                              (3.20)
+         𝑎2𝑛 = ∫ 𝛾2𝑛 𝜏 𝐽0 (𝜌𝜏) 𝑑 𝜏 ,                   ′ 𝜏 𝐽 (𝜌𝜏) 𝑑 𝜏 .⎪
+                                              𝑏1𝑛 = ∫ 𝛾2𝑛   0
+                  0                                 0                  ⎪
+                                                                       ⎭
+                        ′ , 𝛾 , 𝛾 ′ are defined in Appendix. Imposing the boundary conditions at the surface of the spherical particle,
+   The functions 𝛾1𝑛 , 𝛾1𝑛   2𝑛  2𝑛
+𝑟 = 𝑎, yields the following result:
+       ∑( (
+        ∞
+                          )      (         ))|
+            𝐴𝑛 𝐴1𝑛 + 𝑎1𝑛 + 𝐵𝑛 𝐵1𝑛 + 𝑏1𝑛 |         = 0,                                                                          (3.21)
+                                             |𝑟=𝑎
+        𝑛=2
+
+                                                                           694
+B.A. Ahmed et al.                                                                                    Chinese Journal of Physics 94 (2025) 690–704
+
+
+        ∑
+        ∞
+          ( (          )    (         ))|
+           𝐴𝑛 𝐴2𝑛 + 𝑎2𝑛 + 𝐵𝑛 𝐵2𝑛 + 𝑏2𝑛 |     = 1.                                                                                        (3.22)
+                                        |𝑟=𝑎
+        𝑛=2
+
+    To solve the system of Eqs. (3.21) and (3.22) and determine the spherical coefficients 𝐴𝑛 and 𝐵𝑛 for 𝑛 = 2, 3, 4, …, the integrals
+in Eq. (3.20) will be calculated numerically.
+    To ensure the consistency and accuracy of the stream functions and velocity components within the fluid flow, it is essential to
+enforce the system of Eqs. (3.21) and (3.22) precisely at the surface of the spherical particle. This constraint gives rise to an infinite
+system of linear algebraic equations involving an overwhelming number of unknown coefficients 𝐴𝑛 and 𝐵𝑛 where 𝑛 extends from 2
+to infinity. Resolving such an infinite system presents a formidable challenge. To circumvent this difficulty, a multipole collocation
+method, as described in [41,42], is implemented. This method provides a practical and efficient solution for handling the complexity
+of the problem. The initial stage of this method entails the truncation of the infinite series representations in Eqs. (3.21) and (3.22)
+to a finite number of terms, denoted by N. This truncation effectively reduces the dimensionality of the unknown coefficient space
+to a finite set. Subsequently, a discrete set of points on the particle’s surface are designated as collocation points. At these points, the
+imposition of boundary conditions, which are constraints on the solution at the particle’s surface, generates an equivalent number
+of equations to the unknown coefficients, i.e., 2N. Ultimately, solving this system of 2N equations leads to the determination of the
+values of the unknown coefficients, thereby determines the hydrodynamical flow field.
+    The drag force acting on an oscillating solid particle embedded in a Brinkman fluid in non-dimensional form is expressed as:
+                (           )
+                  4
+        𝐹 = 𝛽2      𝜋 + 2𝜋A2 .                                                                                                       (3.23)
+                  3
+It is crucial to highlight that the hydrodynamic drag force acting on the spherical particle is solely determined by the coefficient
+𝐴2 , representing the lowest order term in the series expansion. It is noteworthy that 𝐴2 exhibits the highest accuracy and most
+rapid convergence among all coefficients [41]. To facilitate comparative analysis and demonstrate the precision of the collocation
+method employed in this study, a calculation of the non-dimensional hydrodynamic drag force, 𝑓 , is essential. This force acts upon
+an oscillating spherical particle embedded within an unbounded medium:
+                  (            )
+                    1 2
+        𝑓 = −6𝜋       𝛽 +𝛽+1 .                                                                                                       (3.24)
+                    9
+To enable the analysis of the drag force experienced by the particle, it is advantageous to normalize it with respect to 𝑓 .
+        𝐹
+           = K + 𝑖 K′ ,                                                                                                              (3.25)
+        𝑓
+here K and K′ represent the real force coefficients which are the in-phase and out-of-phase components of the force oscillations,
+respectively. The real part corresponds to the inertial effects of the fluid, represented by the hydrodynamic added mass, which
+reflects the additional inertia the particle experiences due to the surrounding fluid’s acceleration. This component is in-phase with the
+particle’s acceleration. The imaginary part corresponds to the energy dissipation due to viscous forces within the fluid, manifesting
+as a resistance to the particle’s motion. This dissipative component is out-of-phase with the particle’s acceleration. The relative
+magnitudes of these two components dictate the overall hydrodynamic behavior of the system and are influenced by factors such
+as fluid properties, particle geometry, and oscillation frequency. Understanding this decomposition is crucial for accurate modeling
+and prediction of particle motion in fluids, particularly under oscillatory conditions.
+
+4. Results and discussions
+
+    This section presents a comprehensive analysis of the application of the boundary collocation method to analyze the linear
+oscillations of a rigid spherical particle confined between two plates and immersed in a porous medium. The solution procedure
+involves solving for the unknown constant 𝐴2 , as defined in Eq. (3.23), using the system of Eqs. (3.21) and (3.22). Upon determining
+this constant, Eq. (3.23) can be employed to calculate the drag force exerted by the fluid on the particle. This analysis provides a
+detailed understanding of the complex interplay of force acting on the sphere within the porous medium, revealing the intricate
+relationships between the fluid properties, particle motion, and boundary constraints.
+    Tables 1 and 2, in tandem with Figs. 2–5, provide a comprehensive representation of the collocation solutions for the normalized
+drag force coefficients K and K′ . These data showcase the influence of various parameter values on the normalized drag force
+coefficients. These parameters include: (a) the dimensionless porosity parameter. (b) the oscillation parameter, highlighting the
+impact of oscillations on the drag force.
+    Table 1 presents a set of precise collocation solutions for the normalized drag force coefficients K and K′ , obtained for a range
+of frequency parameter (𝛼) and spacing parameter of the lower plate (𝑧1 ) values, while considering distinct porosity parameter
+values (𝛼1 ) for the specific scenario where the upper plate is unbounded (𝑧2 → ∞), effectively representing an infinite domain
+above the sphere. The results obtained for the unbounded case demonstrate complete concordance with the solution previously
+derived by Sherief et al. [17], confirming the accuracy and consistency of our findings These solutions serve as accurate numerical
+representations of the drag force behavior under a variety of flow conditions, offering valuable insights into the influence of these
+parameters on the force experienced by an oscillating sphere within a porous medium. To elucidate the influence of the upper
+plate on the system’s dynamics, Table 2 presents a comprehensive set of exact collocation solutions for the normalized drag force
+coefficients K and K′ . These solutions were generated for a range of frequency parameter (𝛼) and spacing parameter values of the
+lower plate (𝑧1 ), considering distinct porosity values. This thorough analysis provides valuable insights into the impact of the upper
+
+                                                                    695
+B.A. Ahmed et al.                                                                                                    Chinese Journal of Physics 94 (2025) 690–704
+
+               Table 1
+               Collocation solutions for drag force coefficients (K and K′ ) at varying frequencies and spacing of the lower plate for different
+               porosity values (𝛼1 = 0, 3 and 10) while 𝑧2 → ∞.
+                    𝛼1 = 0
+                    𝑧1        K                                                      K′
+                              𝛼=1                 𝛼 = 10           𝛼 = 30            𝛼=1                    𝛼 = 10                  𝛼 = 30
+                    10        1.000556            1.000318         1.000346          −0.000752              0.0000082               0.0000156
+                    9         1.000779            1.000435         1.000462          −0.001067              0.0000164               0.0000242
+                    8         1.001130            1.000653         1.000686          −0.001532              0.0000167               0.0000333
+                    7         1.001699            1.000970         1.001047          −0.002361              0.0000223               0.0000467
+                    6         1.002823            1.001512         1.001637          −0.004083              0.0000363               0.0000726
+                    5         1.005813            1.002600         1.002834          −0.008420              0.0000620               0.0001245
+                    4         1.016998            1.005285         1.005571          −0.021134              0.0001223               0.0002403
+                    3         1.068795            1.012762         1.013325          −0.061091              0.0002871               0.0005721
+                    2         1.088165            1.117017         1.115732          −0.283650              0.0007738               0.001986
+                    1.5       1.450532            1.045305         1.046312          −0.331562              −0.000174               0.0043351
+                    1.01      2.367230            2.149848         1.565680          −1.904171              −1.189452               −0.038379
+                    𝛼1 = 3
+                    𝑧1        K                                                      K′
+                              𝛼=1                 𝛼 = 10           𝛼 = 30            𝛼=1                    𝛼 = 10                  𝛼 = 30
+                    10        1.000450277         1.000328         1.000352          −1.32017E−05           −1.53372E−07            1.26E−05
+                    9         1.000625002         1.000452         1.000484          −1.8735E−05            −1.24416E−06            1.69E−05
+                    8         1.000903104         1.000645         1.000690          −2.78197E−05           −3.62968E−06            2.35E−05
+                    7         1.001373919         1.000967         1.001032          −4.38042E−05           −9.02924E−06            3.38E−05
+                    6         1.00223815          1.001544         1.001642          −7.46275E−05           −2.21135E−05            5.09E−05
+                    5         1.004010631         1.002690         1.002846          −0.00014212            −5.74862E−05            8.14E−05
+                    4         1.008286181         1.005318         1.005585          −0.000320413           −0.000171019            0.000139
+                    3         1.021691188         1.012883         1.013364          −0.000953492           −0.000656028            0.000249
+                    2         1.091093656         1.045883         1.046382          −0.00458476            −0.004328081            0.000216
+                    1.5       1.283149746         1.117664         1.115907          −0.014469948           −0.019321484            −0.00168
+                    1.01      4.93767841          3.656986         1.404839          −1.092474735           −4.184580165            −1.09364
+                    𝛼1 = 10
+                    𝑧1        K                                                      K′
+                              𝛼=1                 𝛼 = 10           𝛼 = 30            𝛼=1                    𝛼 = 10                  𝛼 = 30
+                    10        1.000343213         1.000339         1.000352          −4.9788E−08            5.16337E−07             1.16E−05
+                    9         1.000472557         1.000466         1.000484          −7.66244E−08           1.99868E−07             1.56E−05
+                    8         1.000675914         1.000667         1.000690          −1.24097E−07           −6.29851E−07            2.16E−05
+                    7         1.001014803         1.000999         1.001032          −2.14469E−07           −2.71847E−06            3.11E−05
+                    6         1.001623942         1.001597         1.001642          −4.03764E−07           −8.14901E−06            4.69E−05
+                    5         1.002836983         1.002783         1.002846          −8.55339E−07           −2.35921E−05            7.47E−05
+                    4         1.005635458         1.005508         1.005586          −2.15578E−06           −7.51167E−05            0.000127
+                    3         1.01377027          1.013370         1.013370          −7.21808E−06           −0.0003024              0.000225
+                    2         1.050159311         1.047935         1.046431          −4.30655E−05           −0.002083081            0.000167
+                    1.5       1.134855445         1.125455         1.116142          −0.000187328           −0.00955387             −0.00169
+                    1.01      5.785792578         4.35512          2.030487          −0.030202429           −1.888474179            −0.95429
+
+
+
+
+plate’s presence (𝑧2 = 1.2) on the normalized drag forces experienced by the oscillating sphere, revealing the intricate interplay
+between geometric constraints and fluid flow properties within the system.
+    It is important to note that Figs. labeled with ‘‘(a)’’ depict the in-phase component of the normalized drag force coefficient,
+while those designated with ‘‘(b)’’ represent the out-of-phase component of the drag force coefficient. Fig. 2 presents the variation
+of the normalized drag force coefficients with the gap between the lower plate and the sphere, across a range of porosity values,
+for a configuration where the upper plate is positioned at a moderate distance from the sphere, i.e. at a distance that is neither too
+close nor too far from the sphere. The plots demonstrate a directly proportional relationship between the magnitudes of the drag
+force coefficients, K and K′ , and the spacing parameter across the full spectrum of porosity values. This observation suggests that
+as the separation distance between the lower plate and the sphere decreases, the normalized drag forces acting on the sphere also
+increase. Maintaining a constant spacing parameter demonstrates an inverse relationship between the magnitudes of the normalized
+drag force coefficients, K and K′ , and the porosity parameter, with increasing porosity resulting in a decrease in the normalized
+drag force coefficients. However, the non-normalized drag force coefficients exhibit a physically expected increase with increasing
+porosity.
+    Fig. 3 presents the normalized drag force coefficients, K and K′ , as functions of the spacing parameter for the specific case of
+an unbounded upper plate (𝑧2 → ∞). This observation reveals that, for a given porosity value, the normalized drag force on the
+sphere increases with increasing separation parameter between the lower plate and the sphere. However, a notable observation
+arises when the spacing parameter falls within the range of 0 to 0.2. In this regime, the hydrodynamic forces remain constant,
+effectively mirroring the behavior observed in an unbounded medium, irrespective of the medium’s permeability. It is noteworthy
+
+                                                                              696
+B.A. Ahmed et al.                                                                                                  Chinese Journal of Physics 94 (2025) 690–704
+
+               Table 2
+               Collocation solutions for drag force coefficients (K and K′ ) at varying frequencies and spacing of the lower plate for different
+               porosity values (𝛼1 = 0, 3 and 10) when 𝑧2 = 1.2.
+                    𝛼1 = 0
+                    𝑧1        K                                                        K′
+                              𝛼=1                  𝛼 = 10            𝛼 = 30            𝛼=1                    𝛼 = 10                𝛼 = 30
+                    10        3.183349291          1.267033          1.254076          −1.224970455           −1.08E−01             −0.01386
+                    9         3.183365388          1.267056          1.254100          −1.225014202           −0.10773908           −0.01386
+                    8         3.183377606          1.267097          1.254145          −1.225108352           −0.10773809           −0.01386
+                    7         3.183355322          1.267177          1.254233          −1.225357033           −0.10773688           −0.01385
+                    6         3.183246589          1.267351          1.254421          −1.226168988           −0.10773633           −0.01385
+                    5         3.183341270          1.267774          1.254874          −1.229093352           −0.10774092           −0.01383
+                    4         3.186857663          1.268983          1.256153          −1.239167089           −0.10778152           −0.01380
+                    3         3.212681083          1.273403          1.260743          −1.270780465           −0.10807157           −0.01373
+                    2         3.379332023          1.298175          1.285678          −1.382986854           −0.11120071           −0.01384
+                    1.5       3.824356253          1.360194          1.346562          −1.613427335           −0.12569030           −0.01580
+                    1.01      5.27273462           3.626879          1.577009          −21.20107223           −4.48995703           −1.21889
+                    𝛼1 = 3
+                    𝑧1        K                                                        K′
+                              𝛼=1                  𝛼 = 10            𝛼 = 30            𝛼=1                    𝛼 = 10                𝛼 = 30
+                    10        1.910094049          1.275942          1.254191          −0.046766881           −0.10480657           −0.01384
+                    9         1.910122060          1.275964          1.254215          −0.046767568           −0.10480594           −0.01384
+                    8         1.910175094          1.276005          1.254260          −0.046768983           −0.10480510           −0.01384
+                    7         1.910283587          1.276086          1.254348          −0.046772166           −0.10480414           −0.01383
+                    6         1.910528703          1.276261          1.254536          −0.046780177           −0.10480406           −0.01383
+                    5         1.911161343          1.276686          1.254989          −0.046803605           −0.10480964           −0.01381
+                    4         1.913126671          1.277903          1.256268          −0.046888011           −0.10485168           −0.01378
+                    3         1.921258121          1.282361          1.260858          −0.047298690           −0.10514184           −0.01371
+                    2         1.976969361          1.307414          1.285797          −0.050369477           −0.10822543           −0.01382
+                    1.5       2.154677807          1.370684          1.346699          −0.059705936           −0.12257053           −0.01578
+                    1.01      5.78543140           3.895502          1.618155          −1.138594368           −4.28677459           −1.11560
+                    𝛼1 = 10
+                    𝑧1        K                                                        K′
+                              𝛼=1                  𝛼 = 10            𝛼 = 30            𝛼=1                    𝛼 = 10                𝛼 = 30
+                    10        1.353508979          1.308891          1.255329          −0.000900508           −0.04927730           −0.01351
+                    9         1.353532078          1.308914          1.255354          −0.000900506           −0.04927695           −0.01351
+                    8         1.353574684          1.308956          1.255398          −0.000900506           −0.04927646           −0.01351
+                    7         1.353659079          1.309040          1.255486          −0.000900511           −0.04927586           −0.01351
+                    6         1.353842144          1.309221          1.255674          −0.000900538           −0.04927552           −0.01350
+                    5         1.354291434          1.309690          1.256127          −0.000900727           −0.04931487           −0.01349
+                    4         1.355584697          1.310952          1.257406          −0.000901257           −0.04933370           −0.01346
+                    3         1.360388492          1.315591          1.261999          −0.000904328           −0.04947058           −0.01340
+                    2         1.388229082          1.341910          1.286976          −0.000934426           −0.05097666           −0.01352
+                    1.5       1.463809650          1.410606          1.348055          −0.001072817           −0.05819819           −0.01544
+                    1.01      8.122692012          4.626852          2.252939          −0.031519264           −1.93795541           −0.98162
+
+
+
+
+that, this behavior is distinct from the one shown in Fig. 2 at infinite upper half space. This observation underscores the dominant
+influence of porosity when the lower plate approaches the sphere, while the effect of porosity becomes negligible as the separation
+distance increases.
+    Fig. 4 depicts the normalized drag force coefficients, K and K′ , as functions of the spacing parameter for a range of frequency
+parameters, with the upper plate removed (𝑧2 → ∞). This figure highlights the effect of the lower plate on the hydrodynamic
+forces in the presence of oscillations experienced by the sphere. The plots exhibit a linear increase in the magnitudes of K and
+K′ with increasing spacing parameter, independent of the frequency parameter. Consistent with theoretical expectations, the out-
+of-phase coefficient K′ approaches zero in the steady-state limit (𝛼 = 0). Maintaining a constant spacing parameter highlights an
+inverse relationship between the magnitudes of K and K′ and the frequency parameter. Notably, for the steady-state case (𝛼 = 0), a
+significant increase in K is observed, particularly for larger values of K.
+    Fig. 5 illustrates the relationship between the normalized drag force coefficients and the porosity parameter, while considering
+varying spacing of the lower plate. The upper plate is positioned at a distance that ensures neither close proximity nor significant
+separation from the sphere. The graphical representation reveals that the in-phase drag force component, denoted by K, exhibits
+a monotonic decrease with increasing porosity parameter. Notably, the out-of-phase drag force component, denoted by K′ ,
+demonstrates an initial increase to a maximum value at low porosity parameter values, followed by a subsequent decrease as the
+porosity parameter increases until approaches zero. For a fixed porosity parameter value, the magnitudes of both K and K′ decrease
+with the increasing of the spacing within the range 𝑧1 > 1.1. As anticipated, when 𝑧1 approaches infinity, the oscillating particle is
+situated far from the lower plate, resulting in K approaching unity and K′ approaching zero. This asymptotic behavior is consistent
+
+                                                                              697
+B.A. Ahmed et al.                                                                                                    Chinese Journal of Physics 94 (2025) 690–704
+
+
+
+
+   Fig. 2. Normalized drag coefficients versus the spacing parameter 𝑎∕𝑧1 for different values of the porosity parameter 𝛼1 = {0, 2, 5, 10} with 𝑧2 = 2, 𝛼 = 1.
+
+
+
+
+  Fig. 3. Normalized drag coefficients versus the spacing parameter 𝑎∕𝑧1 for different values of the porosity parameter 𝛼1 = {0, 2, 5, 10} with 𝑧2 → ∞, 𝛼 = 1.
+
+
+
+
+with the expected behavior of an isolated oscillating particle in an unbounded fluid.
+    To elucidate the influence of the upper plate on the hydrodynamic force experienced by the oscillating sphere, Fig. 6 presents
+a graphical representation of the normalized drag components, K and K′ , as functions of the spacing parameter of the upper plate.
+This analysis is conducted for a range of spacing parameter values for the lower plate. The observations reveal that as the plates
+approach proximity to the sphere, the drag coefficients reach a maximum value. Conversely, as the plates are moved further away
+from the sphere, a corresponding decrease in the drag force is observed. These findings highlight the significant role of the relative
+positioning of the plates in modulating the hydrodynamic forces acting upon the oscillating sphere.
+    The study of oscillating particles immersed in fluids is a fundamental area of research with broad implications across fields
+such as biomechanics, chemical engineering, and materials science. Recent advancements have focused on elucidating the complex
+behavior of these systems. This research holds significant value for enhancing the performance and interpretation of Atomic Force
+Microscopy (AFM), a powerful tool for high-resolution imaging, especially in liquid environments. AFM, frequently employed for
+studying delicate biological samples and soft materials, relies on a sharp tip attached to a cantilever that oscillates at a specific
+frequency. Atomic force microscopy (AFM) provides high-resolution structural and mechanical characterization of diverse tissues,
+including skin, bone, and cartilage, revealing details of their nanoscale architecture and mechanical properties [43,44]. This capacity
+for detailed, quantitative analysis is crucial for dissecting disease mechanisms, particularly those affecting tissue integrity such
+as osteoarthritis (cartilage degradation), osteoporosis (bone weakening), and various dermatological conditions (skin damage).
+The ability to image hydrated tissues in their native, physiological state is a key advantage of AFM, providing a more realistic
+
+                                                                               698
+B.A. Ahmed et al.                                                                                                     Chinese Journal of Physics 94 (2025) 690–704
+
+
+
+
+  Fig. 4. Normalized drag coefficients versus the spacing parameter 𝑎∕𝑧1 for different values of the porosity parameter 𝛼 = {0, 3, 5, 10} with 𝑧2 → ∞, 𝛼1 = 1.
+
+
+
+
+       Fig. 5. Normalized drag coefficients versus the porosity parameter 𝛼1 for different values of the spacing 𝑧1 = {1.1, 1.5, 2, ∞} with 𝑧2 = 2, 𝛼 = 0.5.
+
+
+
+
+representation of tissue structure compared to techniques requiring dehydration or fixation. AFM’s sensitivity to subtle variations in
+surface topography, stiffness, and cell adhesion enables the differentiation of healthy from diseased cells, holding significant potential
+for early disease diagnostics. In oncology, for instance, AFM has shown promise in identifying cancerous cells based on their altered
+mechanical properties and surface markers, paving the way for minimally invasive diagnostic tools [45–48]. Furthermore, AFM
+uniquely enables quantitative analysis of drug-biomolecule interactions by directly measuring the forces involved—a capability not
+readily available with other methodologies. By quantifying binding forces between a drug molecule and its target, researchers gain
+valuable insights into drug efficacy and can optimize drug design to enhance binding affinity and mitigate toxicity [49–51]. The
+ability to measure these interactions with high precision allows for a detailed understanding of structure–activity relationships and
+could significantly accelerate the drug development process. In wound healing research, AFM facilitates real-time, non-invasive
+monitoring of dynamic tissue remodeling. By continuously assessing changes in surface topography, cell adhesion, and mechanical
+properties of the healing tissue [52], AFM provides quantitative data on the kinetics of tissue repair and regeneration. This
+continuous monitoring offers crucial insights into the complex processes involved in wound healing and could lead to improved
+therapeutic strategies and more effective management of wound care. In each of these applications, AFM’s capacity to provide
+high-resolution images and simultaneous quantitative force measurements makes it a uniquely powerful tool for advancing medical
+research and potentially improving healthcare. In certain AFM applications, it proves advantageous to attach a microsphere to the
+cantilever tip [35]. While attaching a microsphere offers these advantages, it also introduces additional complexity to the system. The
+hydrodynamic interactions between the microsphere and the surrounding fluid become more significant, influencing the cantilever’s
+oscillations and requiring careful consideration during analysis. The hydrodynamic interactions between the cantilever and the
+
+                                                                               699
+B.A. Ahmed et al.                                                                                                     Chinese Journal of Physics 94 (2025) 690–704
+
+
+
+
+Fig. 6. Normalized drag coefficients as a function of upper plate spacing 𝑎∕𝑧2 for varying lower plate parameter 𝑎∕𝑧1 = {0.8, 0.9, 0.95, 0.99} with 𝛼1 = 5, 𝛼 = 0.5.
+
+
+
+
+Fig. 7. The streamlines of the oscillating spherical particle in a porous medium with porosity 𝛼1 = 5 and the two plates confining the medium are at distances
+𝑧1 = 𝑧2 = 4 plots (a) with 𝛼 = 5 and (b) with 𝛼 = 30, and at distances 𝑧1 = 4, 𝑧2 → ∞ plots (c) with 𝛼 = 5 and (d) with 𝛼 = 30.
+
+
+                                                                                700
+B.A. Ahmed et al.                                                                                   Chinese Journal of Physics 94 (2025) 690–704
+
+sample become paramount in liquid environments, impacting cantilever oscillations and ultimately influencing image quality and
+measurement accuracy [14,15]. These interactions become even more complex when the cantilever incorporates a microsphere,
+commonly used in certain AFM applications for improved control and sensitivity. Many AFM applications involve investigating
+porous materials, such as biological samples, geological formations, or nanostructured materials. Comprehending fluid flow dynamics
+within these porous environments is essential for optimizing AFM measurements and ensuring accurate data interpretation. This
+study leverages the inherent similarities between the oscillating probe tip attached to a microsphere in an AFM and an idealized
+oscillating particle within a porous medium. In a recent publication, Wei and colleagues [53] published a comprehensive review
+that aims to illuminate and provide a novel perspective on the application of AFM technology within the context of future research
+endeavors focused on membrane fouling. Faltas et al. [19] significantly advanced our understanding by developing a semi-analytical
+model to analyze the rectilinear oscillations of a spherical particle in a micropolar fluid confined by a plane wall. Their findings
+demonstrate that the presence of the wall, micropolarity, and slip parameters significantly influence the drag force coefficients. These
+insights are directly relevant to AFM studies in biological media, suggesting that neglecting these factors could lead to inaccuracies
+in imaging and data interpretation. Fig. 7 presents a simplified model for analyzing the intricate fluid flow dynamics encountered by
+AFM probes within porous environments. By examining the streamline patterns, this study seeks to understand how: the oscillation
+frequency of the AFM probe affects its interaction with the porous material and the resulting fluid flow, and how the presence
+of confining surfaces, such as the substrate holding the sample, influences the fluid flow dynamics surrounding the microsphere.
+Fig. 7(a) and (b) illustrate the streamline patterns within a porous medium confined between two parallel plates located at distances
+𝑧1 = 𝑧2 = 4 from the particle center. The impact of varying the oscillation frequency is investigated by comparing (a) (𝛼 = 5) and
+(b) (𝛼 = 30). The streamlines tend to align with the plates, highlighting the influence of these boundaries. This confinement leads
+to increased fluid resistance and a decrease in overall flow velocity compared to an unconfined system. While in Fig. 7(c) and (d),
+these plots illustrate the streamline behavior when one confining plate is positioned at 𝑧1 = 4 which is the lower plate while the
+upper plate is removed (𝑧2 → ∞). Similarly, the influence of oscillation frequency is investigated by comparing (c) (𝛼 = 5) and
+(d) (𝛼 = 30). The streamlines exhibit a wider spread and a greater overall velocity, indicating a less resistive environment for the
+particle’s motion. However, even in this case, the presence of the lower plate still influences the flow pattern. Notably, all simulations
+are conducted within a porous medium characterized by a porosity of 𝛼1 = 5, and its influence on the streamline patterns is inherent
+in the presented figure. These streamline patterns will reveal insights into the coupling between the particle’s oscillatory motion, the
+porous medium’s structure, and the imposed boundary conditions. This information is crucial for understanding fluid transport and
+particle dynamics in porous media, which are fundamental to various applications in fields ranging from geophysics to biomedical
+engineering.
+
+
+5. Conclusion
+
+
+    This article explores the oscillatory behavior of a spherical particle embedded within a porous medium, drawing inspiration
+from the operation of atomic force microscopes (AFM). The study focuses on understanding the fluid flow dynamics generated
+by the particle’s oscillation and its interplay with the porous structure and surrounding boundaries. The study employs a semi-
+analytical approach, incorporating the collocation method. To assess the influence of the bounding plates on the oscillating particle,
+the study calculates the normalized in-phase and out-of-phase drag force coefficients acting on the particle within the porous
+medium. This analysis quantifies the interaction between the particle’s oscillation, the porosity of the medium and the confining
+plates. This investigation demonstrates that the oscillatory motion of a particle within a porous fluid exerts a unique and significant
+influence, departing from the behavior observed in traditional viscous fluids. The investigation reveals a strong correlation between
+the normalized in-phase and out-of-phase coefficients and the separation distances of the upper and lower plates. Conversely, the
+study indicates that the oscillating parameter and porosity exert minimal influence on the drag force coefficients. By bridging the
+gap between fundamental fluid dynamics and the practical application of AFM, this research provides a valuable contribution for
+improving the efficacy and interpretation of Atomic Force Microscopy (AFM), especially within porous medium.
+
+
+CRediT authorship contribution statement
+
+
+   Baraa A. Ahmed: Software, Methodology, Investigation, Formal analysis, Conceptualization. Mohamed F. Zaky: Investigation,
+Conceptualization. Mohamed F. Abbas: Investigation, Conceptualization. Samar A. Mahrous: Writing – review & editing, Writing
+– original draft, Investigation, Conceptualization.
+
+
+Declaration of competing interest
+
+
+    The authors declare that they have no known competing financial interests or personal relationships that could have appeared
+to influence the work reported in this paper.
+
+                                                                   701
+B.A. Ahmed et al.                                                                                 Chinese Journal of Physics 94 (2025) 690–704
+
+Appendix
+
+
+
+        𝐴1𝑛 = − (𝑛 + 1) 𝑟−𝑛−1 𝐺𝑛+1 (𝜁) csc 𝜃 ,                                                                                         (A.1)
+
+        𝐴2𝑛 = −𝑟−𝑛−1 𝑃𝑛 (𝜁) ,                                                                                                          (A.2)
+                            (                                                          )
+                 1
+        𝐵1𝑛 = − √               𝛽 𝑟 𝐾𝑛− 3 (𝛽 𝑟) 𝜁 𝐺𝑛 (𝜁) + (𝑛 + 1) 𝐾𝑛− 1 (𝛽 𝑟) 𝐺𝑛+1 (𝜁) csc 𝜃 ,                                        (A.3)
+               𝑟 𝑟         2                           2
+                   (                                     )
+               1          ( )                 ( )
+        𝐵2𝑛 = √ 𝛽1 𝑟𝐾𝑛− 3 𝛽1 𝑟 𝐺𝑛 (𝜁) − 𝐾𝑛− 1 𝛽1 𝑟 𝑃𝑛 (𝜁) ,                                                                            (A.4)
+              𝑟 𝑟       2                   2
+
+
+        𝐿 (𝜏 , 𝑧) = 𝐴 (𝜏) 𝑒𝜏 𝑧 + 𝜉 𝜏 −1 𝐵 (𝜏) 𝑒𝜉 𝑧 − 𝐶 (𝜏) 𝑒−𝜏 𝑧 − 𝜉 𝜏 −1 𝐷 (𝜏) 𝑒−𝜉 𝑧 ,                                                (A.5)
+
+        𝑀 (𝜏 , 𝑧) = −𝐴 (𝜏) 𝑒𝜏 𝑧 − 𝐵 (𝜏) 𝑒𝜉 𝑧 − 𝐶 (𝜏) 𝑒−𝜏 𝑧 − 𝐷 (𝜏) 𝑒−𝜉 𝑧 ,                                                             (A.6)
+                (         )𝑛+1
+                    |𝑧|          𝜏 𝑛−1 −|𝑧| 𝜏
+        𝑒1n =                         𝑒       ,                                                                                        (A.7)
+                     𝑧             𝑛!
+                (         )𝑛
+                |𝑧| 𝜏 𝑛−1 −|𝑧| 𝜏
+        𝑒2n =            𝑒       ,                                                                                                     (A.8)
+                 𝑧    𝑛!
+                ( )𝑛+1 √                 ( )
+                  |𝑧|      𝜋 𝛽 −|𝑧| 𝜉      𝜉
+        𝑓1n = −                   𝑒   𝐺𝑛       ,                                                                                       (A.9)
+                   𝑧       2𝜏 2            𝛽
+                ( )𝑛 √                 ( )
+                  |𝑧|    𝜋 𝛽 −|𝑧| 𝜉      𝜉
+        𝑓2n = −               𝑒     𝐺𝑛       ,                                                                                        (A.10)
+                   𝑧     2𝜉 2            𝛽
+
+             ((          )(           ) 2    (                                        )
+        𝛥=     −1 + 𝑒2𝑧𝜉
+                      ̃
+                            −1 + 𝑒2𝑧𝜏
+                                   ̃
+                                       𝜉 − 2 1 + 𝑒2𝑧𝜉
+                                                   ̃
+                                                      + 𝑒2𝑧𝜏
+                                                          ̃
+                                                             − 4𝑒𝑧(𝜉+𝜏)
+                                                                 ̃
+                                                                        + 𝑒2𝑧(𝜉+𝜏)
+                                                                            ̃
+                                                                                   𝜉𝜏
+                 (           )(          ) 2)
+                + −1 + 𝑒2𝑧𝜉
+                          ̃
+                               −1 + 𝑒2𝑧𝜏
+                                       ̃
+                                          𝜏 ,                                                                                         (A.11)
+
+
+    where, 𝑧̃ = 𝑧1 + 𝑧2 .
+                  (                                  )
+      𝛿1 = 𝑒𝑧1 𝜏 𝜏 −𝜉 + 2𝑒𝑧(𝜉+𝜏)
+                          ̃
+                                 𝜉 + 𝜏 − 𝑒2𝑧𝜉
+                                           ̃
+                                              (𝜉 + 𝜏) ,                                                                               (A.12)
+                       ((          )    (                    ) )
+        𝛿2 = 𝑒𝑧1 𝜏 𝜉     −1 + 𝑒2𝑧𝜉
+                                ̃
+                                     𝜉 + 1 + 𝑒2𝑧𝜉
+                                               ̃
+                                                  − 2𝑒𝑧(𝜉+𝜏)
+                                                      ̃
+                                                              𝜏 ,                                                                     (A.13)
+                     (                                        )
+        𝛿3 = −𝑒𝑧1 𝜏 𝜏 −2𝑒𝑧𝜉
+                         ̃
+                            𝜉 + 𝑒𝑧(2𝜉+𝜏)
+                                 ̃
+                                         (𝜉 − 𝜏) + 𝑒𝑧𝜏
+                                                    ̃
+                                                       (𝜉 + 𝜏) ,                                                                      (A.14)
+                    (                                               )
+        𝛿4 = 𝑒𝑧1 𝜏 𝜉 −2𝑒𝑧̃ 𝜉 𝜏 + 𝑒𝑧̃ (2𝜉+𝜏) (−𝜉 + 𝜏) + 𝑒𝑧̃ 𝜏 (𝜉 + 𝜏) ,                                                                (A.15)
+                          ((           )   (                       ) )
+        𝛿5 = −𝑒𝑧1 𝜉 𝜏       −1 + 𝑒2𝑧̃ 𝜏 𝜉 + 1 + 𝑒2𝑧̃ 𝜏 − 2𝑒𝑧̃ (𝜉+𝜏) 𝜏 ,                                                               (A.16)
+                     (                                      )
+        𝛿6 = −𝑒𝑧1 𝜉 𝜏 −𝜉 + 2𝑒𝑧̃ (𝜉+𝜏) 𝜉 + 𝜏 − 𝑒2𝑧̃ 𝜏 (𝜉 + 𝜏) ,                                                                        (A.17)
+                     (                                         )
+        𝛿7 = −𝑒𝑧1 𝜉 𝜏 −2𝑒𝑧𝜏
+                         ̃
+                            𝜏 + 𝑒𝑧(𝜉+2𝜏)
+                                 ̃
+                                         (−𝜉 + 𝜏) + 𝑒𝑧𝜉
+                                                     ̃
+                                                        (𝜉 + 𝜏) ,                                                                     (A.18)
+                    (                                        )
+        𝛿8 = 𝑒𝑧1 𝜉 𝜏 −2𝑒𝑧𝜏
+                        ̃
+                           𝜉 + 𝑒𝑧(𝜉+2𝜏)
+                                ̃
+                                        (𝜉 − 𝜏) + 𝑒𝑧𝜉
+                                                   ̃
+                                                      (𝜉 + 𝜏) ,                                                                       (A.19)
+                    (                                        )
+        𝛿9 = 𝑒𝑧2 𝜏 𝜏 −2𝑒𝑧𝜉
+                        ̃
+                           𝜉 + 𝑒𝑧(2𝜉+𝜏)
+                                ̃
+                                        (𝜉 − 𝜏) + 𝑒𝑧𝜏
+                                                   ̃
+                                                      (𝜉 + 𝜏) ,                                                                       (A.20)
+                     (                                         )
+        𝛿10 = 𝑒𝑧2 𝜏 𝜉 −2𝑒𝑧𝜉
+                         ̃
+                            𝜏 + 𝑒𝑧(2𝜉+𝜏)
+                                 ̃
+                                         (−𝜉 + 𝜏) + 𝑒𝑧𝜏
+                                                     ̃
+                                                        (𝜉 + 𝜏) ,                                                                     (A.21)
+                          ((                    )    (          ) )
+        𝛿11 = 𝑒𝑧2 𝜏 𝜏       1 + 𝑒2𝑧𝜉
+                                  ̃
+                                     − 2𝑒𝑧(𝜉+𝜏)
+                                         ̃
+                                                  𝜉 + −1 + 𝑒2𝑧𝜉
+                                                             ̃
+                                                                 𝜏 ,                                                                  (A.22)
+                          ((          )    (                    ) )
+        𝛿12 = 𝑒𝑧2 𝜏 𝜉       −1 + 𝑒2𝑧𝜉
+                                   ̃
+                                        𝜉 + 1 + 𝑒2𝑧𝜉
+                                                  ̃
+                                                     − 2𝑒𝑧(𝜉+𝜏)
+                                                         ̃
+                                                                 𝜏 ,                                                                  (A.23)
+                     (                                         )
+        𝛿13 = 𝑒𝑧2 𝜉 𝜏 −2𝑒𝑧𝜏
+                         ̃
+                            𝜏 + 𝑒𝑧(𝜉+2𝜏)
+                                 ̃
+                                         (−𝜉 + 𝜏) + 𝑒𝑧𝜉
+                                                     ̃
+                                                        (𝜉 + 𝜏) ,                                                                     (A.24)
+                     (                                        )
+        𝛿14 = 𝑒𝑧2 𝜉 𝜏 −2𝑒𝑧𝜏
+                         ̃
+                            𝜉 + 𝑒𝑧(𝜉+2𝜏)
+                                 ̃
+                                         (𝜉 − 𝜏) + 𝑒𝑧𝜉
+                                                    ̃
+                                                       (𝜉 + 𝜏) ,                                                                      (A.25)
+
+                                                                               702
+B.A. Ahmed et al.                                                                                                  Chinese Journal of Physics 94 (2025) 690–704
+
+                        ((          )    (                    ) )
+        𝛿15 = 𝑒𝑧2 𝜉 𝜏     −1 + 𝑒2𝑧𝜏
+                                 ̃
+                                      𝜉 + 1 + 𝑒2𝑧𝜏
+                                                ̃
+                                                   − 2𝑒𝑧(𝜉+𝜏)
+                                                       ̃
+                                                               𝜏 ,                                                                                     (A.26)
+
+                        ((                    )    (           ) )
+        𝛿16 = 𝑒𝑧2 𝜉 𝜏     1 + 𝑒2𝑧𝜏
+                                ̃
+                                   − 2𝑒𝑧(𝜉+𝜏)
+                                       ̃
+                                                𝜉 + −1 + 𝑒2𝑧̃ 𝜏 𝜏 ,                                                                                    (A.27)
+
+                     ((                                                            )
+        𝛾1𝑛 = 𝛥−1       𝛿1 𝑒1𝑛 (−𝑧1 ) + 𝛿2 𝑒2𝑛 (−𝑧1 ) + 𝛿3 𝑒1𝑛 (𝑧2 ) + 𝛿4 𝑒2𝑛 (𝑧2 ) 𝑒𝜏 𝑧
+                      (                                                           )
+                    + 𝛿5 𝑒1𝑛 (−𝑧1 ) + 𝛿6 𝑒2𝑛 (−𝑧1 ) + 𝛿7 𝑒1𝑛 (𝑧2 ) + 𝛿8 𝑒2𝑛 (𝑧2 ) 𝜉 𝜏 −1 𝑒𝜉 𝑧
+                      (                                                              )
+                    − 𝛿9 𝑒1𝑛 (−𝑧1 ) + 𝛿10 𝑒2𝑛 (−𝑧1 ) + 𝛿11 𝑒1𝑛 (𝑧2 ) + 𝛿12 𝑒2𝑛 (𝑧2 ) 𝑒−𝜏 𝑧
+                      (                                                               )           )
+                    − 𝛿13 𝑒1𝑛 (−𝑧1 ) + 𝛿14 𝑒2𝑛 (−𝑧1 ) + 𝛿15 𝑒1𝑛 (𝑧2 ) + 𝛿16 𝑒2𝑛 (𝑧2 ) 𝜉 𝜏 −1 𝑒−𝜉 𝑧 ,                                                   (A.28)
+
+                     ((                                                            )
+         ′
+        𝛾1𝑛 = 𝛥−1       𝛿1 𝑓1𝑛 (−𝑧1 ) + 𝛿2 𝑓2𝑛 (−𝑧1 ) + 𝛿3 𝑓1𝑛 (𝑧2 ) + 𝛿4 𝑓2𝑛 (𝑧2 ) 𝑒𝜏 𝑧
+                      (                                                           ) −1 𝜉 𝑧
+                    + 𝛿5 𝑓1𝑛 (−𝑧1 ) + 𝛿6 𝑓2𝑛 (−𝑧1 ) + 𝛿7 𝑓1𝑛 (𝑧2 ) + 𝛿8 𝑓2𝑛 (𝑧2 ) 𝜉 𝜏 𝑒
+                      (                                                              )
+                    − 𝛿9 𝑓1𝑛 (−𝑧1 ) + 𝛿10 𝑓2𝑛 (−𝑧1 ) + 𝛿11 𝑓1𝑛 (𝑧2 ) + 𝛿12 𝑓2𝑛 (𝑧2 ) 𝑒−𝜏 𝑧
+                      (                                                               )           )
+                    − 𝛿13 𝑓1𝑛 (−𝑧1 ) + 𝛿14 𝑓2𝑛 (−𝑧1 ) + 𝛿15 𝑓1𝑛 (𝑧2 ) + 𝛿16 𝑓2𝑛 (𝑧2 ) 𝜉 𝜏 −1 𝑒−𝜉 𝑧 ,                                                   (A.29)
+
+                 ( (                                                            )
+        𝛾2𝑛 = 𝛥−1 − 𝛿1 𝑒1𝑛 (−𝑧1 ) + 𝛿2 𝑒2𝑛 (−𝑧1 ) + 𝛿3 𝑒1𝑛 (𝑧2 ) + 𝛿4 𝑒2𝑛 (𝑧2 ) 𝑒𝜏 𝑧
+                  (                                                          )
+                − 𝛿5 𝑒1𝑛 (−𝑧1 ) + 𝛿6 𝑒2𝑛 (−𝑧1 ) + 𝛿7 𝑒1𝑛 (𝑧2 ) + 𝛿8 𝑒2𝑛 (𝑧2 ) 𝑒𝜉 𝑧
+                  (                                                             )
+                − 𝛿9 𝑒1𝑛 (−𝑧1 ) + 𝛿10 𝑒2𝑛 (−𝑧1 ) + 𝛿11 𝑒1𝑛 (𝑧2 ) + 𝛿12 𝑒2𝑛 (𝑧2 ) 𝑒−𝜏 𝑧
+                  (                                                              )     )
+                − 𝛿13 𝑒1𝑛 (−𝑧1 ) + 𝛿14 𝑒2𝑛 (−𝑧1 ) + 𝛿15 𝑒1𝑛 (𝑧2 ) + 𝛿16 𝑒2𝑛 (𝑧2 ) 𝑒−𝜉 𝑧 ,                                                              (A.30)
+
+                 ( (                                                            )
+         ′
+        𝛾2𝑛 = 𝛥−1 − 𝛿1 𝑓1𝑛 (−𝑧1 ) + 𝛿2 𝑓2𝑛 (−𝑧1 ) + 𝛿3 𝑓1𝑛 (𝑧2 ) + 𝛿4 𝑓2𝑛 (𝑧2 ) 𝑒𝜏 𝑧
+                  (                                                          )
+                − 𝛿5 𝑓1𝑛 (−𝑧1 ) + 𝛿6 𝑓2𝑛 (−𝑧1 ) + 𝛿7 𝑓1𝑛 (𝑧2 ) + 𝛿8 𝑓2𝑛 (𝑧2 ) 𝑒𝜉 𝑧
+                  (                                                             )
+                − 𝛿9 𝑓1𝑛 (−𝑧1 ) + 𝛿10 𝑓2𝑛 (−𝑧1 ) + 𝛿11 𝑓1𝑛 (𝑧2 ) + 𝛿12 𝑓2𝑛 (𝑧2 ) 𝑒−𝜏 𝑧
+                  (                                                              )     )
+                − 𝛿13 𝑓1𝑛 (−𝑧1 ) + 𝛿14 𝑓2𝑛 (−𝑧1 ) + 𝛿15 𝑓1𝑛 (𝑧2 ) + 𝛿16 𝑓2𝑛 (𝑧2 ) 𝑒−𝜉 𝑧 .                                                              (A.31)
+
+
+
+
+References
+
+ [1] J. Happel, H. Brenner, Low Reynolds Number Hydrodynamics, Nijhoff, Dordrecht, The Netherlands, 1983.
+ [2] R. Hocquart, E. Hinch, The long-time tail of the angular-velocity autocorrelation function for a rigid Brownian particle of arbitrary centrally symmetric
+     shape, J. Fluid Mech. 137 (1983) 217–220.
+ [3] A.J. Hurd, N.A. Clark, R.C. Mockler, W.J. O’Sullivan, Friction factors for a lattice of Brownian particles, J. Fluid Mech. 153 (1985) 401–416.
+ [4] G. Stokes, On the Effect of Fluids on the Motion of Pendulums. Trans. Camb. Phil., Soc. 9, 8. Reprinted in Mathematical and Physical Papers III, Cambridge
+     University Press, 1851.
+ [5] R. Kanwal, Rotarory and longitudinal oscillations of axi-symmetric bodies in a viscous fluid, Quart. J. Mech. Appl. Math. 8 (2) (1955) 146–163.
+ [6] C. Lawrence, S. Weinbaum, The unsteady force on a body at low Reynolds number; the axisymmetric motion of a spheroid, J. Fluid Mech. 189 (1988)
+     463–489.
+ [7] W. Zhang, H. Stone, Oscillatory motions of circular disks and nearly spherical particles in viscous flows, J. Fluid Mech. 367 (1998) 329–358.
+ [8] P.M. Lovalenti, J.F. Brady, The force on a sphere in a uniform flow with small-amplitude oscillations at finite Reynolds number, J. Fluid Mech. 256 (1993)
+     607–614.
+ [9] S. Kim, S.J. Karrila, Microhydrodynamics Principles and Selected Applications, Butterworth Heinemann, Boston, MA, USA, 1991.
+[10] E. Lauga, T.R. Powers, The hydrodynamics of swimming microorganisms, Rep. Progr. Phys. 72 (9) (2009) 096601.
+[11] J. Jiménez-Lozano, M. Sen, P.F. Dunn, Particle motion in unsteady two-dimensional peristaltic flow with application to the ureter, Phys. Rev. E 79 (2009)
+     041901.
+[12] N. Abbas, S. Nadeem, A. Saleem, Computational analysis of water based Cu - Al2O3/H2O flow over a vertical wedge, Adv. Mech. Eng. 12 (11) (2020)
+     1687814020968322.
+[13] N. Abbas, K.U. Rehman, W. Shatanawi, M. Malik, Numerical study of heat transfer in hybrid nanofluid flow over permeable nonlinear stretching curved
+     surface with thermal slip, Int. Commun. Heat Mass Transfer 135 (2022) 106107.
+[14] R. Clarke, S. Cox, P. Williams, O. Jensen, The drag on a microcantilever oscillating near a wall, J. Fluid Mech. 545 (2005) 397—-426.
+[15] R.S. Chadwick, Z. Liao, High-frequency oscillations of a sphere in a viscous fluid near a rigid plane, SIAM Rev. 50 (2) (2008) 313–322.
+[16] B. Felderhof, Hydrodynamic force on a particle oscillating in a viscous fluid near a wall with dynamic partial-slip boundary condition, Phys. Rev. E 85
+     (2012) 046303.
+[17] H. Sherief, M. Faltas, S. El-Sapa, Force on a spherical particle oscillating in a viscous fluid perpendicular to an impermeable planar wall, J. Braz. Soc.
+     Mech. Sci. Eng. 41 (2019) 244.
+[18] M. Faltas, S. El-Sapa, Rectilinear oscillations of two spherical particles embedded in an unbounded viscous fluid, Microsyst. Technol. 25 (2019).
+
+
+                                                                                   703
+B.A. Ahmed et al.                                                                                                    Chinese Journal of Physics 94 (2025) 690–704
+
+[19] M. Faltas, H. Sherief, N.M. El-Maghraby, E. Wanas, Hydrodynamic force on a spherical particle oscillating in a micropolar fluid near a plan wall, Chinese
+     J. Phys. 81 (2023) 285–302.
+[20] Z. Zhang, V. Bertin, M.H. Essink, H. Zhang, N. Fares, Z. Shen, T. Bickel, T. Salez, A. Maali, Unsteady drag force on an immersed sphere oscillating near
+     a wall, J. Fluid Mech. 977 (2023) A21.
+[21] M. Faltas, H. Sherief, A.A. Allam, M. Nashwan, M. El-Sayed, Thermophoresis of a spherical particle in a permeable microchannel with thermal stress slip,
+     Phys. Rev. Fluids 8 (2023) 054102.
+[22] H. Brinkman, A calculation of the viscous force exerted by a flowing fluid on a dense swarm of particles, Flow, Turbul. Combust. 1 (1949) 27–34.
+[23] A. Khan, D. Khan, I. Khan, F. Ali, F. ul Karim, K.S. Nisar, MHD flow of Brinkman type H2 O-Cu, Ag, TiO2 and Al2 O nanofluids with chemical reaction and
+     heat generation effects in a porous medium, J. Magn. 24 (2) (2019) 262–270.
+[24] S. Kim, W.B. Russel, The hydrodynamic interactions between two spheres in a Brinkman medium, J. Fluid Mech. 154 (1985) 253–268.
+[25] M. O’Neill, B. Bhatt, Slow motion of a solid sphere in the presence of a naturally permeable surface, Quart. J. Mech. Appl. Math. 44 (1) (1991) 91–104.
+[26] R.H. Davis, H.A. Stone, Flow through beds of porous particles, Chem. Eng. Sci. 48 (23) (1993) 3993–4005.
+[27] Y.E. Solomentsev, J.L. Anderson, Rotation of a sphere in Brinkman fluids, Phys. Fluids 8 (4) (1996) 1119–1121.
+[28] J. Feng, P. Ganatos, S. Weinbaum, Motion of a sphere near planar confining boundaries in a Brinkman medium, J. Fluid Mech. 375 (1998) 265–296.
+[29] S. El-Sapa, E. Saad, M. Faltas, Axisymmetric motion of two spherical particles in a Brinkman medium with slip surfaces, Eur. J. Mech. B Fluids 67 (2018)
+     306–313.
+[30] E. Damiano, D. Long, F. El-Khatib, T. Stace, On the motion of a sphere in a Stokes flow parallel to a Brinkman half-space, J. Fluid Mech. 500 (2004)
+     75–101.
+[31] M.A. Alotaibi, S. El-Sapa, Hydrophobic effects on a solid sphere translating in a Brinkman couple stress fluid covered by a concentric spherical cavity,
+     Phys. Fluids 36 (3) (2024) 033113.
+[32] S. Sakthivel, P. Shukla, Motion through a viscous liquid sphere enclosed by a solid core embedded into a Brinkman medium, ZAMM - J. Appl. Math.
+     Mech. / Z. Angew. Math. Mech. 103 (10) (2023) e202200601.
+[33] R. Nazar, N. Amin, D. Filip, I. Pop, The Brinkman model for the mixed convection boundary layer flow past a horizontal circular cylinder in a porous
+     medium, Int. J. Heat Mass Transfer 46 (17) (2003) 3167–3178.
+[34] S. El-Sapa, Effect of permeability of Brinkman flow on thermophoresis of a particle in a spherical cavity, Eur. J. Mech. B Fluids 79 (2020) 315–323.
+[35] E.K. Dimitriadis, F. Horkay, J. Maresca, B. Kachar, R.S. Chadwick, Determination of elastic moduli of thin layers of soft material using the atomic force
+     microscope, Biophys. J. 82 (5) (2002) 2798–2810.
+[36] B. Cheng, S. Yang, H. Liu, L. Zhang, F. Wang, Investigation of the interaction between carbon nanotube tip and silicon sample through molecular dynamic
+     simulation, Chinese J. Phys. 60 (2019) 407–415.
+[37] D.A. Nield, A. Bejan, Convection in Porous Media, third ed., Springer, New York, 2006.
+[38] M. Loewenberg, Axisymmetric unsteady Stokes flow past an oscillating finite-length cylinder, J. Fluid Mech. 265 (1994) 265–288.
+[39] R. O’Brien, The electroacoustic equations for a colloidal suspension, J. Fluid Mech. 212 (1990) 81–93.
+[40] M. Loewenberg, R. O’Brien, The dynamic mobility of nonspherical particles, J. Colloid Interface Sci. 150 (1) (1992) 158–168.
+[41] P. Ganatos, S. Weinbaum, R. Pfeffer, A strong interaction theory for the creeping motion of a sphere between plane parallel boundaries. Part 1. Perpendicular
+     motion, J. Fluid Mech. 99 (4) (1980) 739–753.
+[42] M. Faltas, E. Ashmawy, H. Hossam, Axisymmetric motion of a solid particle embedded in a Brinkman micropolar fluid in the presence of a plane wall,
+     Phys. Fluids 35 (12) (2023) 123102.
+[43] A. Calò, Y. Romin, R. Srouji, C.P. Zambirinis, N. Fan, A. Santella, E. Feng, S. Fujisawa, M. Turkekul, S. Huang, A.L. Simpson, M. D’Angelica, W.R. Jarnagin,
+     K. Manova-Todorova, Spatial mapping of the collagen distribution in human and mouse tissues by force volume atomic force microscopy, Sci. Rep. 10 (1)
+     (2020) 15664.
+[44] C.A. Wong, N.S. Fraticelli Guzmán, A.T. Read, A. Hedberg-Buenz, M.G. Anderson, A.J. Feola, T. Sulchek, C.R. Ethier, A method for analyzing AFM force
+     mapping data obtained from soft tissue cryosections, J. Biomech. 168 (2024) 112113.
+[45] A. Stylianou, M. Lekka, T. Stylianopoulos, AFM assessing of nanomechanical fingerprints for cancer early diagnosis and classification: from single cell to
+     tissue level, Nanoscale 10 (2018) 20930–20945.
+[46] E. Minelli, G. Ciasca, T.E. Sassun, M. Antonelli, V. Palmieri, M. Papi, G. Maulucci, A. Santoro, F. Giangaspero, R. Delfini, G. Campi, M. De Spirito, A
+     fully-automated neural network analysis of AFM force-distance curves for cancer tissue diagnosis, Appl. Phys. Lett. 111 (14) (2017) 143701.
+[47] C. Rianna, M. Radmacher, Cell mechanics as a marker for diseases: Biomedical applications of AFM, AIP Conf. Proc. 1760 (1) (2016) 020057.
+[48] D.T. She, M.H. Nai, C.T. Lim, Atomic force microscopy in the characterization and clinical evaluation of neurological disorders: current and emerging
+     technologies, Med- X 2 (1) (2024) 8.
+[49] Z.M. Kadam, S.S. Flieh, AFM and fe-SEM imaging applications of functionalized carbon nanotubes in drug delivery systems of folic acid, in: Fifth
+     International Conference Applied Sciences: ICAS2023, 2024.
+[50] J.M. Edwardson, R.M. Henderson, Atomic force microscopy and drug discovery, Drug Discov. Today 9 (2) (2004) 64–71.
+[51] P. Parot, Y.F. Dufrêne, P. Hinterdorfer, C. Le Grimellec, D. Navajas, J.-L. Pellequer, S. Scheuring, Past, present and future of atomic force microscopy in
+     life sciences and medicine, J. Mol. Recognit.: JMR 20 (6) (2007) 418–431.
+[52] T. Doneva, H. Yin, P. Stephens, W. Bowen, D. Thomas, Development and AFM study of porous scaffolds for wound healing applications, J. Spectrosc. 18
+     (4) (2004) 251698.
+[53] M. Wei, Y. Zhang, Y. Wang, X. Liu, X. Li, X. Zheng, Employing atomic force microscopy (AFM) for microscale investigation of interfaces and interactions
+     in membrane fouling processes: New perspectives and prospects, Membranes 14 (2) (2024).
+
+
+
+
+                                                                              704
+
