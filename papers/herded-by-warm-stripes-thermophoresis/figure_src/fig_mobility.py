@@ -54,7 +54,8 @@ curves = {}
 for kap in KAPPA_SET:
     H, v = table_vs_H("B", ka=0.3, kappa=kap, Kn=0.03)
     y = spline_log(H - 1, v[:, 2], Hf - 1)
-    ax.plot(Hf - 1, y, **style(KAPPA_STYLE[kap]), label=fr"$\kappa={KAPPA_NAME[kap]}$")
+    extra = dict(marker="D", ms=2.5, markevery=25, mfc="white") if kap == 1000.0 else {}   # silica and alumina nearly coincide
+    ax.plot(Hf - 1, y, **style(KAPPA_STYLE[kap]), **extra, label=kappa_label(kap))
     curves[f"kappa={kap:g}"] = y
 ax.axhline(0, color="0.6", lw=0.5)
 ax.set_xscale("log"); ax.set_xlim(Hf[0] - 1, Hf[-1] - 1)
@@ -103,7 +104,7 @@ for p, (ax, j, lab) in enumerate(zip(axs, (0, 1), (r"$f_x$", r"$f_z$"))):
             y = spline_log(par[o, 3], val[o, j], Knf)
             st = style(KAPPA_STYLE[kap])
             st["ls"] = "-" if Ch == 3.0 else "--"
-            lbl = fr"$\kappa={KAPPA_NAME[kap]}$, $C_h={Ch:g}$"
+            lbl = kappa_label(kap) + fr", $C_h={Ch:g}$"
             ax.plot(Knf, y, **st, label=lbl)
             curves[f"kappa={kap:g} Ch={Ch:g}"] = y
     ax.set_xscale("log"); ax.set_xlim(Knf[0], Knf[-1])

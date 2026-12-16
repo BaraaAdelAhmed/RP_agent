@@ -2,6 +2,7 @@
 import pathlib, sys
 import numpy as np
 import matplotlib
+import matplotlib.ticker
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
@@ -20,6 +21,12 @@ MARKERS = ["o", "s", "^", "D", "v", "P", "X"]
 # the same conductivity keeps the same colour in every figure
 KAPPA_STYLE = {0.5: 0, 5.7: 1, 53.0: 2, 1000.0: 3}
 KAPPA_NAME = {0.5: "0.5", 5.7: "5.7 (PSL)", 53.0: "53 (silica)", 1000.0: "1000 (alumina)"}
+
+
+def kappa_label(kap):
+    """Legend text: the value in mathematics, the material name in roman type."""
+    num, _, name = KAPPA_NAME[kap].partition(" ")
+    return fr"$\kappa={num}$" + (f" {name}" if name else "")
 
 plt.rcParams.update({
     "font.size": 8.5, "axes.labelsize": 9, "legend.fontsize": 7.5, "xtick.labelsize": 8, "ytick.labelsize": 8,

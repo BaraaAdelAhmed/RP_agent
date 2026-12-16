@@ -50,7 +50,7 @@ the velocity is
 \end{equation}
 which, with $\bm{G}=a\nabla T_\infty(\bx_c)/A$ and the velocity scale $V_a$, is \cref{eq:brock}. The thermal stress term changes sign at $\kappa=(1+\kappa\tilde C_t)$, that is for $\kappa(1-\tilde C_t)=1$: for more conducting particles it opposes the thermal creep, and with $C_h=3$ it can reverse the motion, as \cref{tab:range} shows for alumina.
 
-\section{The flow problem: Blake rings, collocation and traction}
+\section{The flow problem by Blake rings}
 \label{app:flow}
 
 This appendix gives the representation used for the three auxiliary resistance problems of \cref{sec:flow}: the Blake point force, the ring basis, the collocation system, and the evaluation of force, torque and traction. Lengths are scaled by $a$, the viscosity is 1, and the sphere centre is at $(0,0,H)$ above the wall $z=0$.
@@ -79,7 +79,7 @@ The auxiliary velocity of azimuthal order $m$ is represented by $N_r$ rings of r
 \end{equation}
 where $\be_\rho$ and $\be_\phi$ are the cylindrical unit vectors and $c_j^\rho$, $c_j^\phi$, $c_j^z$ the unknown amplitudes. With this choice the velocity on the sphere has the azimuthal dependence $\cos m\phi$ in its $r$ and $\theta$ components and $\sin m\phi$ in its $\phi$ component, so the orders $m=0$ (problem $(z)$) and $m=1$ (problems $(x)$ and $(\Omega)$) decouple, and the surface condition needs to be imposed only on one meridian. For $m=0$ the amplitudes $c_j^\phi$ produce a swirl that no auxiliary problem has, and they are omitted. The surface condition $\hat\bu=\hat\bU+\hat{\bm{\Omega}}\times\bm{r}+\lambda(\bI-\bn\bn)\cdot\hat{\bm{t}}$ is imposed at $3N_r$ polar angles $\theta_i=\pi(i-\tfrac12)/(3N_r)$ on the meridian $\phi=\pi/4$ (for $m=1$, where both $\cos\phi$ and $\sin\phi$ are nonzero) or $\phi=0$ (for $m=0$), component by component after division by the azimuthal factor. The velocity gradient in the traction $\hat{\bm{t}}=(-\hat p\bI+\nabla\hat\bu+\nabla\hat\bu^{\mathsf T})\cdot\bn$ is evaluated by central differences with step $10^{-5}$; the pressure does not enter the tangential slip term. The resulting overdetermined system, with $3N_r$ or $2N_r$ unknowns and $3\times3N_r$ or $2\times3N_r$ equations, is solved by least squares after scaling each column to unit norm. The largest collocation residual over all heights used is \valAuxResMax{}. It is largest at gaps just above 0.1, the smallest gaps of the rule $(48,64,0.8)$; there, refining to 64 rings of 96 points reduces the residual to $10^{-7}$ and changes the force and torque by less than $10^{-6}$ (relative), and \cref{tab:convergence} shows the effect on the mobility functions.
 
-\subsection{Force, torque and traction}
+\subsection{Force and torque from the traction}
 \label{app:traction}
 
 A point force $\bm{f}$ is the force exerted on the gas, so the force of the gas on the particle is $\hat{\bm{F}}=-\sum_{j,q}\bm{f}_{jq}$, and the torque about the centre is $\hat{\bm{L}}=-\sum_{j,q}(\bm{y}_{jq}-H\be_z)\times\bm{f}_{jq}$, where $\bm{y}_{jq}$ is the position of the point force. The traction, with the pressure \cref{eq:blake_pressure}, is computed at the $N_q$ Gauss--Legendre nodes in $\cos\theta$ and divided by its azimuthal factor; the integrals in \cref{eq:uz,eq:ux_omega} are then

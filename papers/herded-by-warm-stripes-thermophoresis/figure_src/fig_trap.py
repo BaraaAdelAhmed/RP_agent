@@ -42,7 +42,7 @@ curves = {}
 for kap in KAPPA_SET:
     y = dense(data[(kap, 0.03)][:, 0])
     F = solver.brock_factor(kap, 0.03)
-    ax.plot(kaf, y, **style(KAPPA_STYLE[kap]), label=fr"$\kappa={KAPPA_NAME[kap]}$")
+    ax.plot(kaf, y, **style(KAPPA_STYLE[kap]), label=kappa_label(kap))
     ax.axhline(point_trap(F, 1.0)["Zc"], color=COLORS[KAPPA_STYLE[kap]], lw=0.6, ls=(0, (1, 1.5)))
     curves[f"kappa={kap:g}"] = y
 ax.plot(kaf, kaf, color="0.5", lw=0.6)                     # contact: h = a
@@ -57,7 +57,8 @@ fig, ax = plt.subplots(figsize=(COL, 2.5))
 curves = {}
 for kap in KAPPA_SET:
     y = dense(data[(kap, 0.03)][:, 3])
-    ax.plot(kaf, y, **style(KAPPA_STYLE[kap]), label=fr"$\kappa={KAPPA_NAME[kap]}$")
+    extra = dict(marker="D", ms=2.5, markevery=12, mfc="white") if kap == 1000.0 else {}   # silica and alumina nearly coincide
+    ax.plot(kaf, y, **style(KAPPA_STYLE[kap]), **extra, label=kappa_label(kap))
     curves[f"kappa={kap:g}"] = y
 ax.axhline(0, color="0.6", lw=0.5)
 ax.set_xscale("log"); ax.set_xlim(kaf[0], kaf[-1])
@@ -72,7 +73,7 @@ ca, cb = {}, {}
 for kap in KAPPA_SET:
     st = style(KAPPA_STYLE[kap])
     y = dense(data[(kap, 0.03)][:, 1])
-    axs[0].plot(kaf, y, **st, label=fr"$\kappa={KAPPA_NAME[kap]}$")
+    axs[0].plot(kaf, y, **st, label=kappa_label(kap))
     axs[0].axhline(point_trap(solver.brock_factor(kap, 0.03), 1.0)["Gc"], color=st["color"], lw=0.6,
                    ls=(0, (1, 1.5)))
     ca[f"kappa={kap:g}"] = y
@@ -83,6 +84,9 @@ for ax, lab, p in ((axs[0], r"critical settling ratio $G_c$", "a"), (axs[1], r"l
     ax.set_xscale("log"); ax.set_xlim(kaf[0], kaf[-1]); ax.set_xlabel(r"$ka$"); ax.set_ylabel(lab)
     panel_label(ax, p)
 axs[1].set_yscale("log")
+axs[1].yaxis.set_major_locator(matplotlib.ticker.FixedLocator([0.3, 0.5, 1, 2, 3, 5]))
+axs[1].yaxis.set_major_formatter(matplotlib.ticker.FormatStrFormatter("%g"))
+axs[1].yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
 h, l = axs[0].get_legend_handles_labels()
 fig.legend(h, l, loc="upper center", ncol=4, bbox_to_anchor=(0.5, 1.08))
 fig.subplots_adjust(wspace=0.3)
@@ -106,6 +110,15 @@ for kap, name in [(5.7, "PSL"), (53.0, "Silica"), (0.5, "Low"), (1000.0, "Alumin
     record(f"TrapShiftMax{name}", 100 * rel[np.argmax(abs(rel))], fmt="{:.0f}",
            desc=f"largest relative shift (%) of kh* from 1 - F, kappa = {kap}, ka <= 1")
     record(f"TrapKaMax{name}", KA_TRAP[ok].max(), fmt="{:.2f}", desc=f"largest tabulated ka with a centre, kappa={kap}")
+    yd = dense(d[:, 0]); okd = np.isfinite(yd)
+    big = np.abs(yd[okd] - Zc) / Zc > 0.10
+    record(f"TrapKaTen{name}", kaf[okd][np.argmax(big)] if big.any() else np.nan, fmt="{:.2f}",
+           desc=f"smallest ka at which kh* departs from 1 - F/beta by 10 %, kappa = {kap}")
+    fr = dense(d[:, 3])
+    j = int(np.argmin(abs(kaf - KA_DESIGN)))
+    record(f"FocusDesign{name}", fr[j], fmt="{:.3f}", desc=f"tr J/sqrt(det J) at G = 0.2, ka = 0.157, kappa = {kap}")
+    record(f"OrbitsEfold{name}", 1.0 / (np.pi * abs(fr[j])), fmt="{:.0f}",
+           desc=f"orbits per e-fold of contraction toward the focus, G = 0.2, ka = 0.157, kappa = {kap}")
 i = int(np.argmin(abs(KA_TRAP - KA_DESIGN)))
 record("GcDesignPSL", data[(5.7, 0.03)][i, 1], fmt="{:.3f}", desc="exact G_c, PSL, ka = 0.157")
 record("FPSL", solver.brock_factor(5.7, 0.03), fmt="{:.2f}", desc="Brock factor with C_h = 3, PSL, Kn = 0.03")
@@ -194,3 +207,34 @@ for ax in axs[::2]:
 fig.subplots_adjust(hspace=0.12, wspace=0.06)
 savefig(fig, "t1_trajectories")
 record("GcDesignRatio", Gc / point_trap(F, 1.0)["Gc"], fmt="{:.3f}", desc="exact/point G_c, PSL, ka = 0.157")
+
+# ---------------------------------------------------------------- Brownian spread of a particle held in the focus
+# Design particle: PSL, a = 2.5 um (ka = 0.157 on a 100 um array), A = 1 K, air at 300 K. The mobility tables at
+# Kn = 0.03 are used (the mean free path 0.068 um gives Kn = 0.027). For an attracting focus the amplitude decays at
+# |tr J|/2 in units of k U_ref, so a particle diffusing with coefficient D spreads to a stationary rms distance of
+# about sqrt(2 k D / (|tr J| U_ref)) / k from the focus.
+T0, mu, nu, kB, g = 300.0, 1.85e-5, 1.85e-5 / 1.177, 1.380649e-23, 9.81
+a_d, L_d, A_d, rho_p = 2.5e-6, 100e-6, 1.0, 1050.0
+k_d = 2 * np.pi / L_d
+lam = solver.COEF["Cm"] * 0.03
+mob = (1 + 3 * lam) / (1 + 2 * lam)
+D = kB * T0 * mob / (6 * np.pi * mu * a_d)
+Uref = solver.COEF["Cs"] * nu * A_d * k_d / T0
+vs = 2 * (rho_p - 1.177) * g * a_d**2 * mob / (9 * mu)
+G_d = vs / Uref
+M = mobility(k_d * a_d, 5.7, 0.03, tag="T")
+tr_d, _ = M.focus_rate(G_d)
+record("GDesignOneK", G_d, fmt="{:.2f}", desc="settling ratio of the design PSL particle (a = 2.5 um) at A = 1 K, 100 um array")
+record("PeDesign", Uref / (k_d * D), fmt="{:.0f}", desc="Brownian Peclet number U_ref/(kD), design particle, A = 1 K")
+record("BrownRmsDesign", np.sqrt(2 * k_d * D / (abs(tr_d) * Uref)) / k_d * 1e6, fmt="{:.1f}",
+       desc="rms Brownian distance (um) from the focus, design PSL particle, A = 1 K")
+record("ZsDesignMicron", data[(5.7, 0.03)][int(np.argmin(abs(KA_TRAP - KA_DESIGN))), 0] / k_d * 1e6, fmt="{:.1f}",
+       desc="trap height (um) of the design PSL particle above a 100 um array")
+record("ZcPointLow", point_trap(solver.brock_factor(0.5, 0.03), 1.0)["Zc"], fmt="{:.2f}", desc="point kh*, kappa = 0.5")
+gl, gc = dense(data[(53.0, 0.03)][:, 4]), dense(data[(53.0, 0.03)][:, 1])
+opened = np.isfinite(gl) & (gl > 1.01 * gc)
+record("LevOpenSilica", kaf[np.argmax(opened)], fmt="{:.2f}", desc="smallest ka with G_l > 1.01 G_c, silica")
+record("LevOpenSilicaMicron", kaf[np.argmax(opened)] / k_d * 1e6, fmt="{:.1f}", desc="radius (um) at which the silica levitation band opens, 100 um array")
+Mp = mobility(KA_DESIGN, 5.7, 0.03, tag="T")
+Gl, Zl = Mp.Glev(gap_min=0.03)
+record("GlevGapPSL", Zl / KA_DESIGN - 1, fmt="{:.2f}", desc="gap/a at which f_z/m is largest below the trap, design PSL")

@@ -29,5 +29,38 @@ Expected: thermal stress slip term proportional to lambda C_h (1 + kappa Ct - ka
 Shown: PSL changes by a few per cent; silica changes sign of the Kn trend; differences grow with Kn.
 Verdict: consistent.
 
-## P4, P5, P6, P7, T1, D1, S1
-To be reviewed after the extended trap tables (they need the C0 table and the trap tables down to contact).
+## P4 (p4_conductivity)
+Expected: point value at H = 3, ka = 0.2 (Z = 0.6): f_x = e^{-0.6}(0.4 beta - F). beta = 0 gives -F e^{-Z}: negative while F > 0, crossing zero where F changes sign (kappa of order 100 with C_h = 3). Each beta shifts the curve up by 0.4 beta e^{-0.6} = 0.22 beta. For beta = 1 the zero is at F = 0.4, i.e. kappa between 0.5 (F = 0.79) and 5.7 (F = 0.22).
+Shown: beta = 0 crosses zero near kappa = 60; the shifts are 0.11 per 0.5 in beta; beta = 1 crosses at kappa = 2.4. Exact and point curves differ by at most 0.015 (largest for beta = 1.5, where the creep part, enhanced near the wall, is largest).
+Verdict: consistent.
+
+## P5 (p5_trap_height)
+Expected: ka -> 0 gives 1 - F (0.21, 0.78, 0.99, 1.03). Because f_x exceeds its point value near the wall (P1), the zero of f_x should move up with ka. A trap below contact cannot exist: kappa = 0.5 must lose its centre when kh* meets kh = ka.
+Shown: all four start on their dotted lines and rise; 10 % shift at ka = 0.47 (PSL), 0.56 (silica), 0.57 (alumina), 0.12 (kappa = 0.5); the kappa = 0.5 curve ends at ka = 0.61 on the contact line.
+Verdict: consistent.
+
+## P6 (p6_focus_rate)
+Expected: trace = G m d ln(f_z/m)/dZ at Z*. The point trap sits exactly at the maximum of f_z^pt (f_z^pt' = f_x^pt = 0), so the leading finite-size change is m' > 0 (hindrance decreasing with height), which makes the trace negative (attracting). The effect should vanish as ka -> 0 (point limit) and be largest when the trap is close to the wall relative to a (kappa = 0.5).
+Shown: all negative; tend to 0 as ka -> 0; kappa = 0.5 largest in magnitude (-0.38 near ka = 0.12), then smaller as its trap approaches contact where f_z also drops. Silica and alumina nearly coincide (both F near 0): marked by diamonds; physics, not a visibility defect.
+Verdict: consistent.
+
+## P7 (p7_critical_settling)
+Expected (a): G_c = f_z/m at Z*; ka -> 0 gives beta e^{F - 1} (0.80, 0.46, 0.37, 0.36); m < 1 near the wall raises G_c with ka. Insensitive to Kn (enters only through F and lambda). Expected (b): G_l >= G_c by definition; equal when f_z/m is largest at Z* itself (no levitation band). PSL: f_z/m monotone decreasing with height (force-free phoresis hindered less than settling, Keh & Chang vs Brenner) so G_l is reached at the smallest gap and is several times G_c.
+Shown: (a) all start at dotted point values and rise; PSL at design ka 1.26 x point; Kn spread 2.4 % for silica. (b) PSL 2.4 at design ka (G_c 0.58), kappa = 0.5 about 4-5; silica and alumina G_l = G_c below ka = 0.11, then rise.
+Verdict: consistent. Caveat written in text: G_l of PSL depends on the smallest admitted gap (0.03a).
+
+## T1 (t1_trajectories)
+Expected: (a) level curves of Psi, centres at kx = 0, pi and kz = 0.78, arches landing on cold halves (-pi < kx < 0). (b) closed orbits of I; integrated orbits must lie on contours (first-integral drift at integration tolerance). (c) G = 0.5 G_c: foci at Z*, sin X* = 0.5, i.e. X* = pi/6 and 5 pi/6, attracting (P6). (d) G = 1.2 G_c: no foci; hot-line node at f_z/m = G below the trap; cold-side particles deposit.
+Shown: as expected; I drift 3e-7; foci at the predicted phases; node at kh = 0.38 (H = 2.41) with paths converging from both sides.
+Verdict: consistent.
+
+## D1 (d1_deposition)
+Expected: F > 0: landing only on the cold halves at any G below the point where settling dominates the lift; F < 0 (alumina with C_h = 3): thermophoresis toward the hot halves near the wall, so heavy particles land there. Held-aloft fraction: zero at G = 0 for particles outside the separatrix (first integral), nonzero once gravity breaks reversibility; above G_c only hot-line levitation can hold particles, so PSL (G_l >> G_c) keeps some aloft, alumina (G_l ~ G_c at this size) none.
+Shown: PSL and kappa = 0.5 land on cold halves at G = 0.1; alumina 73 % on hot halves at G = 0.5; PSL aloft about half for G >= 0.2 including above G_c; alumina aloft 0 above G = 0.45; kappa = 0.5 aloft only above G = 0.6 (its trap is small and near the wall). At G = 0 alumina is 85 % aloft because its separatrix extends above the release height kh = 2.5 (orbits closed, not captured).
+Curves checker: hot fraction of kappa = 0.5 and PSL both near zero (indistinguishable): this is the result (insulators never land on hot halves), markers differ. Panel (b) has 21 G values (simulation points, shown with markers).
+Verdict: consistent.
+
+## S1 (s1_design)
+Expected: A_c = v_s/(G_c U_ref per kelvin), A_l = same with G_l; v_s ~ a^2 times slip factor; G_c increases with ka, so A_c grows slower than a^2. Silica needs larger A (F ~ 0). Silica levitation band opens only where G_l > G_c (ka > 0.11, a > 1.8 um on a 100 um array).
+Shown: PSL A_c 0.07, 0.36, 1.06 K at a = 1, 2.5, 5 um; silica 0.18, 0.98, 3.15 K; ratio 2.6-3.0; silica band opens at 1.8-2 um. Interpolation crossings of A_l and A_c (spline artefacts) removed by enforcing G_l >= G_c.
+Verdict: consistent.

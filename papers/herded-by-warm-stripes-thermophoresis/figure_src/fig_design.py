@@ -7,8 +7,8 @@ from rp_agent.numbers import record
 
 D1_KAPPA = (0.5, 5.7, 1000.0)
 Z0 = 2.5
-X0 = np.linspace(-np.pi, np.pi, 121)[:-1]
-GSET = np.array([0.0, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.8, 1.0])
+X0 = np.linspace(-np.pi, np.pi, 241)[:-1]
+GSET = np.round(np.linspace(0.0, 1.0, 21), 10)
 
 
 def land(args):
@@ -30,21 +30,22 @@ if __name__ == "__main__":
     curves_a, curves_b = {}, {}
     for i, kap in enumerate(D1_KAPPA):
         st = style(KAPPA_STYLE[kap])
-        axs[0].plot(X0, Xl[i, ig], marker=MARKERS[KAPPA_STYLE[kap]], ms=2.2, lw=0, color=st["color"],
-                    label=fr"$\kappa={KAPPA_NAME[kap]}$")
+        axs[0].plot(X0, Xl[i, ig], marker=MARKERS[KAPPA_STYLE[kap]], ms=1.6, lw=0, color=st["color"],
+                    label=kappa_label(kap))
         curves_a[f"kappa={kap:g}"] = Xl[i, ig]
         hot = np.mean(np.sin(Xl[i]) > 0, axis=1)
         cold = np.mean(np.sin(Xl[i]) < 0, axis=1)
-        axs[1].plot(GSET, hot, **st, marker=MARKERS[KAPPA_STYLE[kap]], ms=3, label=fr"$\kappa={KAPPA_NAME[kap]}$")
+        aloft = np.mean(np.isnan(Xl[i]), axis=1)            # still aloft at the end: held in a focus or at a hot-line node
+        mk = MARKERS[KAPPA_STYLE[kap]]
+        axs[1].plot(GSET, hot, color=st["color"], lw=1.1, marker=mk, ms=2.5, markevery=2, label=kappa_label(kap))
+        axs[1].plot(GSET, aloft, color=st["color"], lw=0.9, ls="--", marker=mk, ms=2.5, markevery=2, mfc="white")
         curves_b[f"hot kappa={kap:g}"] = hot
-        curves_b[f"trapped kappa={kap:g}"] = 1 - hot - cold
-        if kap == 5.7:
-            record("HotFractionPSL", 100 * hot[ig], fmt="{:.0f}", desc="% of PSL landing on hot halves, G = 0.1")
-            record("TrappedFractionPSL", 100 * (1 - hot[ig] - cold[ig]), fmt="{:.0f}", desc="% PSL trapped, G=0.1")
-        if kap == 1000.0:
-            record("HotFractionAlumina", 100 * hot[ig], fmt="{:.0f}", desc="% alumina landing on hot halves, G=0.1")
-        if kap == 0.5:
-            record("HotFractionLow", 100 * hot[ig], fmt="{:.0f}", desc="% kappa=0.5 landing on hot halves, G=0.1")
+        curves_b[f"aloft kappa={kap:g}"] = aloft
+        name = {0.5: "Low", 5.7: "PSL", 1000.0: "Alumina"}[kap]
+        for G, tag in ((0.3, "Three"), (0.8, "Eight"), (0.5, "Five")):
+            j = int(np.argmin(abs(GSET - G)))
+            record(f"Hot{name}{tag}", 100 * hot[j], fmt="{:.0f}", desc=f"% of {name} released at kh = 2.5 landing on hot halves, G = {G}")
+            record(f"Aloft{name}{tag}", 100 * aloft[j], fmt="{:.0f}", desc=f"% of {name} released at kh = 2.5 held aloft, G = {G}")
     axs[0].set_xlim(-np.pi, np.pi); axs[0].set_ylim(-np.pi, np.pi)
     for ax in axs[:1]:
         ax.set_xticks([-np.pi, -np.pi / 2, 0, np.pi / 2, np.pi])
@@ -53,11 +54,14 @@ if __name__ == "__main__":
         ax.set_yticklabels([r"$-\pi$", r"$-\pi/2$", "0", r"$\pi/2$", r"$\pi$"])
     axs[0].axhspan(0, np.pi, color="#D55E00", alpha=0.07, lw=0)
     axs[0].set_xlabel(r"release phase $kx_0$"); axs[0].set_ylabel(r"landing phase $kx_\ell$")
-    axs[1].set_xlabel(r"settling ratio $G$"); axs[1].set_ylabel("fraction landing on hot halves")
+    axs[1].set_xlabel(r"settling ratio $G$"); axs[1].set_ylabel("fraction of released particles")
     axs[1].set_xlim(0, 1); axs[1].set_ylim(-0.02, 1.02)
     panel_label(axs[0], "a"); panel_label(axs[1], "b")
     h, l = axs[1].get_legend_handles_labels()
-    fig.legend(h, l, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 1.08))
+    from matplotlib.lines import Line2D
+    h += [Line2D([], [], color="0.3", lw=1.1), Line2D([], [], color="0.3", lw=0.9, ls="--")]
+    l += ["landed on hot halves", "held aloft"]
+    fig.legend(h, l, loc="upper center", ncol=5, bbox_to_anchor=(0.5, 1.08))
     save_csv("d1_deposition", "a", X0, curves_a, xscale="linear", xname="kx0")
     save_csv("d1_deposition", "b", GSET, curves_b, xscale="linear", xname="G")
     savefig(fig, "d1_deposition")
@@ -97,6 +101,7 @@ if __name__ == "__main__":
         lam = C["Cm"] * Kn_a
         vs = 2 * (rp - rho_g) * g * a**2 * (1 + 3 * lam) / (9 * mu * (1 + 2 * lam))
         A1 = vs * T0 / (C["Cs"] * nu * k)                  # A at which G = 1
+        Gl_a = np.maximum(Gl_a, Gc_a)                       # G_l >= G_c by definition; removes interpolation crossings
         Ac, Al = A1 / Gc_a, A1 / Gl_a
         ax = axs[j]
         top, bot = 30.0, 1e-3
@@ -107,6 +112,9 @@ if __name__ == "__main__":
         ax.plot(a * 1e6, Al, color="k", lw=1.0, ls="--")
         ax.set_xscale("log"); ax.set_yscale("log")
         ax.set_xlim(a[0] * 1e6, a[-1] * 1e6); ax.set_ylim(bot, top)
+        ax.xaxis.set_major_locator(matplotlib.ticker.FixedLocator([1, 2, 5]))
+        ax.xaxis.set_major_formatter(matplotlib.ticker.FormatStrFormatter("%g"))
+        ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
         ax.set_xlabel(r"radius $a$ ($\mu$m)")
         panel_label(ax, "ab"[j])
         ax.text(0.04, 0.9, name, transform=ax.transAxes, fontsize=8.5)
