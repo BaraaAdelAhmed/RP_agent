@@ -43,3 +43,8 @@ The correction to "follow the local gradient" is of order (a/h)^3 in the thermal
 2. Target scale: micro-heater arrays (period 50 to 500 um) as the application, which justifies neglecting buoyancy and gives ka up to about 0.6?
 3. Thermal stress slip on the particle: include it (as in the side-by-side paper) or leave it out?
 4. Venue: Physics of Fluids (default), or J. Aerosol Sci.?
+
+## Author's decisions (2026-12-16)
+"include wall creep, micro-heater arrays, add thermal stress slip, generic journal. do the Realistic range, i want a top tier article with excellent application"
+
+The realistic range is computed by `code/realistic_range.py` and written to `notes/realistic_range_tables.md`.
