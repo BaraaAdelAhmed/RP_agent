@@ -123,6 +123,8 @@ i = int(np.argmin(abs(KA_TRAP - KA_DESIGN)))
 record("GcDesignPSL", data[(5.7, 0.03)][i, 1], fmt="{:.3f}", desc="exact G_c, PSL, ka = 0.157")
 record("FPSL", solver.brock_factor(5.7, 0.03), fmt="{:.2f}", desc="Brock factor with C_h = 3, PSL, Kn = 0.03")
 record("FSilica", solver.brock_factor(53.0, 0.03), fmt="{:.3f}", desc="Brock factor with C_h = 3, silica, Kn = 0.03")
+record("FLow", solver.brock_factor(0.5, 0.03), fmt="{:.2f}", desc="Brock factor with C_h = 3, kappa = 0.5, Kn = 0.03")
+record("FAlumina", solver.brock_factor(1000.0, 0.03), fmt="{:.3f}", desc="Brock factor with C_h = 3, kappa = 1000, Kn = 0.03")
 record("GcPointPSL", point_trap(solver.brock_factor(5.7, 0.03), 1.0)["Gc"], fmt="{:.3f}", desc="point G_c, PSL")
 record("ZsDesignPSL", data[(5.7, 0.03)][i, 0], fmt="{:.3f}", desc="exact kh*, PSL, ka = 0.157")
 record("ZcPointPSL", point_trap(solver.brock_factor(5.7, 0.03), 1.0)["Zc"], fmt="{:.3f}", desc="point kh*, PSL")
@@ -224,9 +226,10 @@ vs = 2 * (rho_p - 1.177) * g * a_d**2 * mob / (9 * mu)
 G_d = vs / Uref
 M = mobility(k_d * a_d, 5.7, 0.03, tag="T")
 tr_d, _ = M.focus_rate(G_d)
+record("PeriodDesign", L_d * 1e6, fmt="{:.0f}", desc="heater period (um) of the design array")
 record("GDesignOneK", G_d, fmt="{:.2f}", desc="settling ratio of the design PSL particle (a = 2.5 um) at A = 1 K, 100 um array")
 record("PeDesign", Uref / (k_d * D), fmt="{:.0f}", desc="Brownian Peclet number U_ref/(kD), design particle, A = 1 K")
-record("BrownRmsDesign", np.sqrt(2 * k_d * D / (abs(tr_d) * Uref)) / k_d * 1e6, fmt="{:.1f}",
+record("BrownRmsDesign", np.sqrt(2 * k_d * D / (abs(tr_d) * Uref)) / k_d * 1e6, fmt="{:.2f}",
        desc="rms Brownian distance (um) from the focus, design PSL particle, A = 1 K")
 record("ZsDesignMicron", data[(5.7, 0.03)][int(np.argmin(abs(KA_TRAP - KA_DESIGN))), 0] / k_d * 1e6, fmt="{:.1f}",
        desc="trap height (um) of the design PSL particle above a 100 um array")

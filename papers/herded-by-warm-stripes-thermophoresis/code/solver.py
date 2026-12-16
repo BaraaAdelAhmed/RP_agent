@@ -75,9 +75,10 @@ def auxiliary(H, lam, Nr=None, rho=None, K=None, cache=True):
     if default and key in _MEM:
         return _MEM[key]
     path = os.path.join(AUX_DIR, f"H{key[0]:.10f}_lam{key[1]:.10f}.npz")
-    if default and cache and os.path.exists(path):
-        out = _load_aux(path)
-    else:
+    out = _load_aux(path) if default and cache and os.path.exists(path) else None
+    if out is not None and len(out["theta"]) != quadrature_N(H):
+        out = None                                   # stale file from another discretisation: recompute it
+    if out is None:
         out = _auxiliary(float(H), float(lam), Nr, rho, K or ring_rule(H)[1])
         if default and cache:
             os.makedirs(AUX_DIR, exist_ok=True)

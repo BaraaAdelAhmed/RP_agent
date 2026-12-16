@@ -42,10 +42,11 @@ if __name__ == "__main__":
         base = res[(H, "base")]
         for v, nm in (("rings", "Ring"), ("quad", "Quad")):
             rel = np.max(np.abs(res[(H, v)] - base) / np.abs(base))
-            record(f"Conv{nm}{tag}", rel, fmt="{:.0e}", desc=f"relative change, {v} refinement, H = {H}")
+            record(f"Conv{nm}{tag}", rel, fmt="{:.1e}", desc=f"relative change, {v} refinement, H = {H}")
             print(tag, H, v, rel, base)
         Nr, K, rho = solver.ring_rule(H)
         record(f"ConvNr{tag}", Nr, fmt="{:.0f}", desc=f"source rings at H = {H}")
         record(f"ConvK{tag}", K, fmt="{:.0f}", desc=f"points per ring at H = {H}")
         record(f"ConvNt{tag}", solver.thermal_N(H, KA), fmt="{:.0f}", desc=f"thermal multipoles at H = {H}")
         record(f"ConvNq{tag}", solver.quadrature_N(H), fmt="{:.0f}", desc=f"Gauss nodes at H = {H}")
+    record("NqLow", solver.quadrature_N(1e6), fmt="{:.0f}", desc="smallest number of Gauss nodes (far from the wall)")

@@ -84,8 +84,8 @@ for name in ["PSL latex", "silica"]:
               f"{torb*1e3:.2f} | {G:.3f} | {Gc:.3f} | {Amin:.2f} | {Pe:.0f} | {Uref*a/nu:.1e} |")
 
 # numbers quoted in the paper (Table 3 rows with periods 50-200 um)
-for key, nm, fmt in (("Pe", "Pe", "{:.0f}"), ("Amin", "Amin", "{:.2f}"), ("torb", "Torb", "{:.0f}"), ("Hc", "Hc", "{:.1f}"),
-                     ("ka", "Ka", "{:.2f}")):
+for key, nm, fmt in (("Pe", "Pe", "{:.0f}"), ("Amin", "Amin", "{:.3f}"), ("torb", "Torb", "{:.0f}"), ("Hc", "Hc", "{:.2f}"),
+                     ("ka", "Ka", "{:.3f}")):
     vals = [r[key] * (1e3 if key == "torb" else 1) for r in rows3]
     record(f"{nm}RangeMin", min(vals), fmt=fmt, desc=f"smallest {key} in Table 3, periods 50-200 um, A = 1 K")
     record(f"{nm}RangeMax", max(vals), fmt=fmt, desc=f"largest {key} in Table 3, periods 50-200 um, A = 1 K")

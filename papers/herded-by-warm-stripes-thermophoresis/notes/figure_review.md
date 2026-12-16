@@ -64,3 +64,9 @@ Verdict: consistent.
 Expected: A_c = v_s/(G_c U_ref per kelvin), A_l = same with G_l; v_s ~ a^2 times slip factor; G_c increases with ka, so A_c grows slower than a^2. Silica needs larger A (F ~ 0). Silica levitation band opens only where G_l > G_c (ka > 0.11, a > 1.8 um on a 100 um array).
 Shown: PSL A_c 0.07, 0.36, 1.06 K at a = 1, 2.5, 5 um; silica 0.18, 0.98, 3.15 K; ratio 2.6-3.0; silica band opens at 1.8-2 um. Interpolation crossings of A_l and A_c (spline artefacts) removed by enforcing G_l >= G_c.
 Verdict: consistent.
+
+## Remaining visibility warnings of `rp.py curves` and why they stay
+- P1, P2: ka = 0.05 and 0.2 lie on the point curve over most of the kh range. That is the point limit, which the figure is meant to show; the curves separate near their own contact heights, where the log axis spreads them.
+- P3, P5, P6, P7(a): silica (kappa = 53) and alumina (kappa = 1000) nearly coincide because both have F near zero (0.006 and -0.026) and the creep, which does not depend on kappa, sets their motion. The alumina curve carries open diamonds in P3 and P6.
+- P4: each exact curve lies on its point-particle curve (largest difference 0.015). That agreement is the result: at H = 3 the conductivity acts through F alone.
+- D1(b): the hot-landing fractions of kappa = 0.5 and PSL are both near zero, which is the finding that particles with F > 0 never land on the hot halves. The 21 points per curve are separate trajectory ensembles and are drawn with markers.
