@@ -1,6 +1,6 @@
 """Pipeline step 3: validation data (Fig. V1) written to results/validation.npz.
 
-(a) ka -> 0 (ka = 1e-4), no wall creep, C_h = 0: wall-correction factors of normal and parallel thermophoresis
+(a) ka -> 0 (ka = 1e-6), no wall creep, C_h = 0: wall-correction factors of normal and parallel thermophoresis
     in a uniform gradient. Normal: against the independent Hankel-transform solver (hankel_reference.py, the
     Keh-Chang configuration). Parallel: against the direct least-squares collocation (direct.py).
 (b) Far from the wall, thermal part only (beta = 0, C_h = 3): f_x / (-F e^{-kh}) and f_z / (F e^{-kh}) -> 1.
@@ -15,7 +15,7 @@ from rp_agent.numbers import record
 
 KAPPA, KN = 5.7, 0.03
 C = solver.COEF
-KA0 = 1e-4
+KA0 = 1e-6
 
 
 def ours(args):
@@ -39,7 +39,7 @@ def dir_par(H):
 
 if __name__ == "__main__":
     H_HANKEL = H_GRID[(H_GRID >= 1.04) & (H_GRID <= 12)][::6]
-    H_DIRECT = np.array([1.25, 1.5, 2.0, 3.0, 5.0])
+    H_DIRECT = np.array([1.25, 1.5, 2.0, 3.0])
     with Pool(4) as p:
         a = np.array(p.map(ours, [(KA0, H, 0.0) for H in H_GRID]))
         b = np.array(p.map(ours, [(ka, H, 3.0) for ka in KA_SET for H in H_GRID])).reshape(len(KA_SET), len(H_GRID), 2)

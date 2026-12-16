@@ -85,6 +85,30 @@ class Mobility:
         det = -self.dZ("fx", Zs) * np.cos(Xs) * self("fz", Zs) * np.cos(Xs)
         return tr, tr / np.sqrt(abs(det)) if det != 0 else np.nan
 
+    def hotline(self, G, gap_min=0.03):
+        """Equilibria above the hot line X = pi/2 for the settling ratio G (Sec. 3.3): heights Z_e with
+        f_z/m = G. The Jacobian there is diagonal, with eigenvalues -f_x(Z_e) and m (f_z/m)'(Z_e); the point is a
+        stable node when both are negative. Returns a list of (Z_e, stable) on gaps >= gap_min."""
+        Zg = self.ka * np.geomspace(max(self.Hmin, 1 + gap_min) * 1.0001, self.Hmax * 0.999, 3000)
+        r = self("fz", Zg) / self("m", Zg) - G
+        out = []
+        for i in np.where(np.sign(r[:-1]) * np.sign(r[1:]) < 0)[0]:
+            Ze = brentq(lambda Z: self("fz", Z) / self("m", Z) - G, Zg[i], Zg[i + 1], xtol=1e-13)
+            slope = self.dZ("fz", Ze) / self("fz", Ze) - self.dZ("m", Ze) / self("m", Ze)
+            out.append((Ze, bool(self("fx", Ze) > 0 and slope < 0)))
+        return out
+
+    def Glev(self, gap_min=0.03):
+        """Largest settling ratio with a stable hot-line equilibrium at a gap >= gap_min: the maximum of f_z/m
+        between the smallest admissible height and the trap height Z* (it equals G_c when f_z/m only grows with
+        height below the trap)."""
+        Zs = self.centre()
+        Zlo = self.ka * max(self.Hmin, 1 + gap_min)
+        Zg = np.linspace(Zlo, Zs, 2000) if np.isfinite(Zs) else self.ka * np.geomspace(max(self.Hmin, 1 + gap_min),
+                                                                                     self.Hmax * 0.999, 2000)
+        q = self("fz", Zg) / self("m", Zg)
+        return float(q.max()), float(Zg[np.argmax(q)])
+
     def rhs(self, G=0.0):
         def f(t, y):
             X, Z = y

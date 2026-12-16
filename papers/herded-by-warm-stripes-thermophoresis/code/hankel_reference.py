@@ -10,7 +10,6 @@ velocities by U_s = C_s nu E / T0.  Main entry point: ``velocity(ab, **params)``
 Parameters (Table 1): ks = k_p/k, Ct = C_t l/a, Cm = C_m l/a, kc = k_c/k, d = d/a, Ctw = C_tw l/a,
 Cmw = C_mw l/a, sigma = C_sw/C_s.  d = 0 gives the uncoated wall.
 """
-from __future__ import annotations
 
 import os
 

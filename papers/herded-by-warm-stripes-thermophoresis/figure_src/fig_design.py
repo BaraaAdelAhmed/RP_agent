@@ -68,24 +68,24 @@ if __name__ == "__main__":
     C = solver.COEF
     mats = {"PSL": (5.7, 1050.0), "silica": (53.0, 2200.0)}
     a = np.geomspace(ell / 0.1, ell / 0.01, 300)         # Kn from 0.1 to 0.01
-    fig, ax = plt.subplots(figsize=(COL, 2.8))
+    fig, axs = plt.subplots(1, 2, figsize=(FULL, 2.7), sharey=True)
     curves = {}
     for j, (name, (kap, rp)) in enumerate(mats.items()):
-        Gc_tab, s_tab = [], []
+        tabs = {"Gc": [], "Gl": [], "s": []}
         for Kn in KN_SET:
-            gc, sg = [], []
+            gc, gl, sg = [], [], []
             for ka in KA_TRAP:
                 M = mobility(ka, kap, Kn, tag="T")
                 Zs = M.centre()
                 gc.append(M.Gc() if np.isfinite(Zs) else np.nan)
+                gl.append(M.Glev(gap_min=max(0.03, Kn))[0])
                 sg.append(M.dZ("fz", Zs) / M("fz", Zs) - M.dZ("m", Zs) / M("m", Zs) if np.isfinite(Zs) else np.nan)
-            Gc_tab.append(gc); s_tab.append(sg)
-        Gc_tab, s_tab = np.array(Gc_tab), np.array(s_tab)
+            tabs["Gc"].append(gc); tabs["Gl"].append(gl); tabs["s"].append(sg)
         ka_a, Kn_a = k * a, ell / a
 
         def interp(tab):
             # cubic spline in ln ka at each Kn, then the quadratic through the three Kn values in ln Kn
-            vals = np.array([spline_log(KA_TRAP, t, ka_a) for t in tab])
+            vals = np.array([spline_log(KA_TRAP, np.array(t), ka_a) for t in tab])
             L, Lg = np.log(Kn_a), np.log(np.array(KN_SET))
             out = np.zeros_like(L)
             for i in range(3):
@@ -93,26 +93,39 @@ if __name__ == "__main__":
                 out += li * vals[i]
             return out
 
-        Gc_a, s_a = interp(Gc_tab), interp(s_tab)
+        Gc_a, Gl_a, s_a = interp(tabs["Gc"]), interp(tabs["Gl"]), interp(tabs["s"])
         lam = C["Cm"] * Kn_a
         vs = 2 * (rp - rho_g) * g * a**2 * (1 + 3 * lam) / (9 * mu * (1 + 2 * lam))
-        Acrit = vs * T0 / (Gc_a * C["Cs"] * nu * k)
-        st = style(j)
-        ax.plot(a * 1e6, Acrit, **st, label=name)
-        att = np.where(s_a < 0, Acrit, np.nan)              # attracting focus: particles accumulate
-        ax.plot(a * 1e6, att, color=st["color"], lw=3.0, alpha=0.35)
-        curves[f"A_crit {name}"] = Acrit
+        A1 = vs * T0 / (C["Cs"] * nu * k)                  # A at which G = 1
+        Ac, Al = A1 / Gc_a, A1 / Gl_a
+        ax = axs[j]
+        top, bot = 30.0, 1e-3
+        ax.fill_between(a * 1e6, Ac, top, color="#E69F00", alpha=0.25, lw=0)
+        ax.fill_between(a * 1e6, Al, Ac, color="#56B4E9", alpha=0.3, lw=0)
+        ax.fill_between(a * 1e6, bot, Al, color="0.85", lw=0)
+        ax.plot(a * 1e6, Ac, color="k", lw=1.0)
+        ax.plot(a * 1e6, Al, color="k", lw=1.0, ls="--")
+        ax.set_xscale("log"); ax.set_yscale("log")
+        ax.set_xlim(a[0] * 1e6, a[-1] * 1e6); ax.set_ylim(bot, top)
+        ax.set_xlabel(r"radius $a$ ($\mu$m)")
+        panel_label(ax, "ab"[j])
+        ax.text(0.04, 0.9, name, transform=ax.transAxes, fontsize=8.5)
+        im = int(0.35 * len(a))
+        if Al[im] < Ac[im] / 1.5:
+            ax.text(a[im] * 1e6, np.sqrt(Ac[im] * Al[im]), "levitated", fontsize=8, va="center")
+        curves[f"A_c {name}"] = Ac
+        curves[f"A_l {name}"] = Al
         curves[f"trace sign {name}"] = np.sign(s_a)
         for ar, tag in ((1.0, "One"), (2.5, "TwoHalf"), (5.0, "Five")):
-            record(f"Acrit{name.capitalize()}{tag}", np.interp(ar * 1e-6, a, Acrit), fmt="{:.2f}",
-                   desc=f"A_crit (K), {name}, a = {ar} um, 100 um array")
-        chg = np.where(np.diff(np.sign(s_a)) != 0)[0]
-        record(f"FocusSwitch{name.capitalize()}", a[chg[0]] * 1e6 if len(chg) else np.nan, fmt="{:.1f}",
-               desc=f"radius (um) where the focus changes from repelling to attracting, {name}")
-    ax.set_xscale("log"); ax.set_yscale("log")
-    ax.set_xlim(a[0] * 1e6, a[-1] * 1e6); ax.set_ylim(1e-3, 30)
-    ax.set_xlabel(r"radius $a$ ($\mu$m)"); ax.set_ylabel(r"heater amplitude $A$ (K)")
-    ax.text(0.95, 12, "trapped", fontsize=8); ax.text(3.0, 2e-3, "deposited", fontsize=8)
-    ax.legend(loc="upper left")
-    save_csv("s1_design", "a", a * 1e6, curves, yscale="log", xname="a_um")
+            record(f"Acrit{name.capitalize()}{tag}", np.interp(ar * 1e-6, a, Ac), fmt="{:.2f}",
+                   desc=f"A_c (K), {name}, a = {ar} um, 100 um array")
+            record(f"Alev{name.capitalize()}{tag}", np.interp(ar * 1e-6, a, Al), fmt="{:.2f}",
+                   desc=f"A_l (K), {name}, a = {ar} um, 100 um array")
+        record(f"TraceMax{name.capitalize()}", np.nanmax(s_a), fmt="{:.2f}",
+               desc=f"largest d ln(f_z/m)/dZ at the trap over the map, {name} (negative: attracting focus)")
+    axs[0].set_ylabel(r"heater amplitude $A$ (K)")
+    for ax in axs:
+        ax.text(0.55, 0.8, "trapped", transform=ax.transAxes, fontsize=8)
+        ax.text(0.55, 0.08, "deposited", transform=ax.transAxes, fontsize=8)
+    save_csv("s1_design", "ab", a * 1e6, curves, yscale="log", xname="a_um")
     savefig(fig, "s1_design")

@@ -1,0 +1,127 @@
+\section{Problem formulation}
+\label{sec:formulation}
+
+The question this paper answers is how an aerosol sphere moves and turns above a wall whose temperature varies periodically along one direction, as it does above an array of parallel micro-heater lines, once the thermal creep of the gas along the wall is kept. The wall cannot be treated as a passive boundary here. Far from any wall, the temperature field induced by a sinusoidal wall temperature is harmonic, and a sphere in a harmonic field moves as if the field were uniform and equal to its gradient at the sphere's centre, whatever the sphere's size (the argument is given after \cref{eq:brock}). Every effect of size, and every coupling between sideways motion, normal motion and rotation, therefore comes from the presence of the wall: from the reflection of the particle's thermal disturbance in the isothermal wall, from the hydrodynamic hindrance of the wall, and from the creep flow that the wall drives in the gas. The formulation below keeps all three at full strength.
+
+\subsection{Configuration, scales and assumptions}
+\label{sec:configuration}
+
+A rigid sphere of radius $a$ and thermal conductivity $k_p$ is suspended in a gas of thermal conductivity $k_f$, dynamic viscosity $\mu$, density $\rho$, kinematic viscosity $\nu=\mu/\rho$ and mean free path $\ell$, above a plane wall (\cref{fig:schematic}). Cartesian coordinates $(x,y,z)$ have their origin on the wall and the $z$ axis normal to it, so that the gas fills $z>0$. The wall is held at the temperature
+\begin{equation}
+T_w(x)=T_0+A\sin kx,
+\label{eq:wall_temperature}
+\end{equation}
+where $T_0$ is the mean absolute temperature, $A$ the amplitude of the temperature variation and $k$ the wavenumber, so that the heater period is $2\pi/k$. A real micro-heater array has a temperature profile that is periodic but not sinusoidal. Its Fourier harmonic of order $n$ decays into the gas as $\exp(-nkz)$, so the fundamental mode \cref{eq:wall_temperature} dominates at the heights $kz=O(1)$ where the particles of interest move; and since the problem stated below is linear in the wall temperature, the higher harmonics add their own contributions, each with its own wavenumber, when they are needed. The sphere's centre is at $\bx_c=(x_c,0,h)$, with $h>a$ its height above the wall, and the sphere translates with velocity $\bU$ and rotates with angular velocity $\bm{\Omega}$. The configuration is unchanged by the reflection $y\to-y$ (the wall temperature does not depend on $y$ and the plane $y=0$ contains the centre), and the governing equations and boundary conditions below are invariant under this reflection; therefore $\bU=(U_x,0,U_z)$ and $\bm{\Omega}=(0,\Omega_y,0)$.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{fig1_schematic}
+\caption{A sphere of radius $a$ at height $h$ above a wall held at $T_w=T_0+A\sin kx$, with period $2\pi/k$. The wall is shaded by its temperature (hot stripes darker), the thin closed curves are streamlines of the creep cell that the wall drives in the gas, and the short arrows on the wall give the direction of the creep. The sphere translates with velocity $\bU$ and rotates with angular velocity $\Omega$; gravity $\bm{g}$ acts along $-z$.}
+\label{fig:schematic}
+\end{figure}
+
+Lengths are scaled by $a$, temperature differences by $A$, velocities by $V_a=\nu A/(T_0a)$ and stresses by $\mu V_a/a$. The motion is reported in units of the reference velocity
+\begin{equation}
+U_{\mathrm{ref}}=\frac{C_s\nu Ak}{T_0}=C_s\,ka\,V_a,
+\label{eq:uref}
+\end{equation}
+which is the thermophoretic velocity of a small, nonconducting sphere in the wall's gradient $Ak$ (with $C_s$ the thermal creep coefficient introduced in \cref{eq:slip}). The problem then depends on the dimensionless groups $ka$ (the sphere radius relative to the heater period, the parameter that measures how much the temperature field varies across the particle), $H=h/a$ (the height of the centre in radii), $\varphi_c=kx_c$ (the lateral phase of the centre), $\kappa=k_p/k_f$ (the conductivity ratio), the Knudsen number $\Kn=\ell/a$, the slip coefficients $C_t$, $C_m$, $C_s$ and $C_h$ of the particle surface, the ratio $\beta=C_{sw}/C_s$ of the creep coefficients of the wall and of the particle, and the settling ratio $G$ defined in \cref{eq:phase}. We use the combinations $\tilde C_t=C_t\Kn$ and $\lambda=C_m\Kn$; $\lambda$ is the slip length of the particle surface in units of $a$.
+
+The problem is posed under the following assumptions; \cref{tab:range} collects the values on which their justification rests, for air at $T_0=300$~K and atmospheric pressure, heater periods of 50 to 200~$\mu$m, amplitudes up to 10~K and particle radii of 0.5 to 5~$\mu$m. The amplitude is small compared with the absolute temperature, $A\ll T_0$, so that the gas properties are constant and the thermal and flow problems are linear in $A$. The particle Reynolds number $U_{\mathrm{ref}}a/\nu$ does not exceed \valRepMax{}, so inertia is negligible and the gas obeys the Stokes equations. The thermal P\'eclet number $U_{\mathrm{ref}}/(k\alpha_f)$, with $\alpha_f$ the thermal diffusivity of the gas, does not exceed \valPeThMax{}; heat is therefore carried by conduction, and the temperature field can be found before, and independently of, the flow. Free convection is negligible: the Rayleigh number $g\,(A/T_0)/(\nu\alpha_fk^3)$ of a heater period, with $g$ the gravitational acceleration, is below \valRaMax{}, and the velocity scale of buoyancy-driven flow, $g(A/T_0)/(\nu k^2)$, is at most \valBuoyCreepMax{} times the creep velocity $U_{\mathrm{ref}}$. The gas is in the slip-flow regime around the particle, $\Kn\lesssim0.1$, so that the continuum equations hold with slip and jump conditions on the particle surface; the same regime requires the gap $h-a$ to be large compared with $\ell$, a restriction we return to when the results approach contact. On the scale of the heater period the wall Knudsen number $k\ell$ is at most \valKnWallMax{}, so the temperature jump and the frictional slip at the wall change the creep flow by less than one per cent and are neglected. The wall is isothermal: a silicon or metal substrate conducts heat thousands of times better than air ($k\approx150$~W/(m~K) for silicon against 0.026~W/(m~K) for air), so the particle does not perturb the wall temperature. The motion is quasi-steady, because the viscous and thermal diffusion times over the particle, $a^2/\nu$ and $a^2/\alpha_f$, are below a microsecond, while a particle needs between \valTorbRangeMin{} and \valTorbRangeMax{} ms to circulate once in the trap described in \cref{sec:trap} (Table~\ref{tab:range}, for $A=1$~K). Finally, the Brownian P\'eclet number $U_{\mathrm{ref}}/(kD)$, with $D$ the Brownian diffusivity of the particle, lies between \valPeRangeMin{} and \valPeRangeMax{} at $A=1$~K, so the trajectories are deterministic on the scale of a period; Brownian motion is discussed only where it limits the trap.
+
+\begin{table}[!htbp]
+\centering
+\caption{Physical parameters of a micro-heater array in air at 300~K and 1~atm ($\mu=1.85\times10^{-5}$~Pa~s, $\nu=1.57\times10^{-5}$~m$^2$/s, $k_f=0.0263$~W/(m~K), $\ell=0.068$~$\mu$m), for heater periods $2\pi/k$ of 50 to 200~$\mu$m, particle radii $a$ of 0.5 to 5~$\mu$m and amplitudes $A$ up to 10~K. Polystyrene latex (PSL), silica and alumina particles span the range of $\kappa$. The values are computed by \texttt{code/realistic\_range.py}.}
+\label{tab:range}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Quantity & Definition & Range \\
+\midrule
+radius to period & $ka$ & \valKaRangeMin{} to \valKaRangeMax{} \\
+Knudsen number & $\Kn=\ell/a$ & 0.014 to 0.14 \\
+conductivity ratio & $\kappa=k_p/k_f$ & 5.7 (PSL), 53 (silica), 1140 (alumina) \\
+Brock factor & $F$, \cref{eq:brock} & \valFminRange{} to \valFmaxRange{} \\
+reference velocity & $U_{\mathrm{ref}}$ at $2\pi/k=100$~$\mu$m, $A=1$~K & \valUrefHundred{} mm/s \\
+particle Reynolds number & $U_{\mathrm{ref}}a/\nu$ & $\le$ \valRepMax{} \\
+thermal P\'eclet number & $U_{\mathrm{ref}}/(k\alpha_f)$ & $\le$ \valPeThMax{} \\
+Rayleigh number & $g(A/T_0)/(\nu\alpha_fk^3)$ & $\le$ \valRaMax{} \\
+wall Knudsen number & $k\ell$ & $\le$ \valKnWallMax{} \\
+Brownian P\'eclet number & $U_{\mathrm{ref}}/(kD)$, $A=1$~K & \valPeRangeMin{} to \valPeRangeMax{} \\
+circulation time in the trap & $2\pi\mathrm{e}^{1-F}/(kU_{\mathrm{ref}})$, $A=1$~K & \valTorbRangeMin{} to \valTorbRangeMax{} ms \\
+trap height in radii & $(1-F)/(ka)$ & \valHcRangeMin{} to \valHcRangeMax{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Temperature field}
+\label{sec:thermal_problem}
+
+With the assumptions above, the temperature $T$ of the gas and the temperature $T_p$ of the particle are harmonic,
+\begin{equation}
+\nabla^2T=0\quad\text{in the gas},\qquad \nabla^2T_p=0\quad\text{in the particle},
+\label{eq:laplace}
+\end{equation}
+where $\nabla$ is the gradient operator. The gas temperature equals the wall temperature \cref{eq:wall_temperature} on $z=0$ and tends to the undisturbed field far from the particle. On the particle surface $r=|\bx-\bx_c|=a$, with $\bx$ the position vector and $r$ the distance from the centre, the gas temperature jumps by an amount proportional to its normal gradient and the normal heat flux is continuous \citep{talbot1980thermophoresis},
+\begin{equation}
+T-T_p=C_t\ell\,\frac{\partial T}{\partial r},\qquad k_f\frac{\partial T}{\partial r}=k_p\frac{\partial T_p}{\partial r}\qquad\text{at }r=a,
+\label{eq:thermal_bc}
+\end{equation}
+where $C_t$ is the temperature jump coefficient. The undisturbed field
+\begin{equation}
+T_\infty=T_0+A\sin(kx)\,\mathrm{e}^{-kz}
+\label{eq:tinf}
+\end{equation}
+is harmonic, takes the wall value on $z=0$ and decays away from the wall, so it is the exact temperature in the absence of the particle. Its gradient, $\nabla T_\infty=Ak\,\mathrm{e}^{-kz}(\cos kx,0,-\sin kx)$, has a magnitude that depends only on height and a direction that turns through a full circle in one heater period: it points along $+x$ above the lines $kx=0$ where the wall is at $T_0$ and warms toward $+x$, and straight down, toward the wall, above the hot lines $kx=\pi/2$. We write $T=T_\infty+T'$, where the disturbance $T'$ vanishes on the wall and far from the particle.
+
+For an isolated sphere the thermophoretic velocity in the field \cref{eq:tinf} is
+\begin{equation}
+\bU^{\mathrm{iso}}=-F\,\frac{C_s\nu}{T_0}\nabla T_\infty(\bx_c),\qquad F=\frac{2\big[(1+\tilde C_t\kappa)+(\tilde C_mC_h/C_s)(1+\tilde C_t\kappa-\kappa)\big]}{(1+2\tilde C_m)(2+\kappa+2\tilde C_t\kappa)},
+\label{eq:brock}
+\end{equation}
+with $\tilde C_m=\lambda=C_m\Kn$; $F$ is the factor of Brock \citep{brock1962theory} extended by the thermal stress slip of Chang and Keh \citep{chang2012effects}, and it reduces to Brock's factor when $C_h=0$. The result holds for any $ka$, not only for small particles. A force-free and torque-free sphere responds to the temperature on its surface only through the degree-one spherical harmonic of the surface fields: the slip velocities generated by a harmonic of degree $l$ are themselves of degree $l$, and the force and torque on a sphere in Stokes flow are carried by the degree-one part of the surface velocity alone. The degree-one part of a harmonic field about the centre is its gradient at the centre, so the curvature of $T_\infty$ does not move an isolated sphere. The derivation, which also gives the thermal stress term in \cref{eq:brock}, is in \cref{app:isolated}. Near the wall this exactness is lost, because the wall image of each higher multipole of the particle's disturbance has a degree-one part about the centre; that coupling is what the exact solution of \cref{sec:analysis} computes. The values of $F$ in \cref{tab:range} span both signs: with $C_h=3$, the thermal stress slip makes $F$ small or negative for good conductors, so that silica and alumina particles drift weakly toward hotter gas.
+
+\subsection{Gas flow, slip conditions and equations of motion}
+\label{sec:flow_problem}
+
+The gas velocity $\bu$ and pressure $p$ obey the Stokes equations,
+\begin{equation}
+\mu\nabla^2\bu=\nabla p,\qquad \nabla\cdot\bu=0\qquad\text{in the gas}.
+\label{eq:stokes}
+\end{equation}
+Along the wall the temperature gradient drives a thermal creep of the gas from cold to hot \citep{sone1972flow},
+\begin{equation}
+\bu=u_w(x)\,\be_x,\qquad u_w=C_{sw}\frac{\nu}{T_0}\frac{\dd T_w}{\dd x}=\beta\,U_{\mathrm{ref}}\cos kx\qquad\text{on }z=0,
+\label{eq:wall_creep}
+\end{equation}
+where $\be_x$ is the unit vector along $x$ and $C_{sw}$ the creep coefficient of the wall. Far from the particle and the wall the gas is at rest. On the particle surface, with $\bn$ the unit normal pointing into the gas and $\bm{r}=\bx-\bx_c$, the gas velocity satisfies the slip condition of the slip-flow regime \citep{talbot1980thermophoresis,chang2012effects},
+\begin{equation}
+\bu=\bU+\bm{\Omega}\times\bm{r}+\frac{C_s\nu}{T_0}(\bI-\bn\bn)\cdot\nabla T+\frac{C_m\ell}{\mu}(\bI-\bn\bn)\cdot(\bm{\sigma}\cdot\bn)-\frac{C_mC_h\ell\nu}{T_0}(\bI-\bn\bn)\cdot(\bn\cdot\nabla\nabla T)\quad\text{at }r=a,
+\label{eq:slip}
+\end{equation}
+where $\bI$ is the identity tensor, $\bm{\sigma}=-p\bI+\mu(\nabla\bu+\nabla\bu^{\mathsf T})$ the stress tensor (with $^{\mathsf T}$ the transpose), $C_s$ the thermal creep coefficient, $C_m$ the frictional slip coefficient and $C_h$ the thermal stress slip coefficient. The first two terms are the rigid motion; the third is the thermal creep along the particle surface, the fourth the frictional (Navier) slip and the fifth the thermal stress slip. The normal component of \cref{eq:slip} states that the gas does not cross the surface. We use $C_t=2.18$, $C_m=1.14$ and $C_s=1.17$ \citep{talbot1980thermophoresis}, $C_h=3$ \citep{chang2012effects,li2017thermophoresis} and $\beta=1$ (a wall and a particle with the same accommodation); because \cref{eq:stokes,eq:wall_creep,eq:slip} are linear in $\bu$, $p$, $\bU$, $\bm{\Omega}$ and in the creep velocity, the motion depends linearly on $\beta$, and other values follow from the two parts computed with $\beta=0$ and $\beta=1$.
+
+The hydrodynamic force and torque on the particle are $\bm{F}=\oint\bm{\sigma}\cdot\bn\,\dd S$ and $\bm{L}=\oint\bm{r}\times(\bm{\sigma}\cdot\bn)\,\dd S$, the integrals being over the particle surface with area element $\dd S$. The particle has no inertia, so the hydrodynamic force balances its weight and the torque vanishes,
+\begin{equation}
+\bm{F}=\tfrac43\pi a^3(\rho_p-\rho)\,g\,\be_z,\qquad \bm{L}=\bm{0},
+\label{eq:balance}
+\end{equation}
+where $\rho_p$ is the particle density and $\be_z$ the unit vector along $z$. \Cref{eq:laplace,eq:thermal_bc,eq:stokes,eq:wall_creep,eq:slip,eq:balance} determine $\bU$ and $\bm{\Omega}$ at each position of the particle.
+
+Two exact properties of this problem fix the form of the answer. First, the problem is linear and its forcing is the sum of the thermal and creep forcing, proportional to $A$, and the weight, so the motion is the sum of a thermally driven part and the settling part. Second, the wall and the governing equations are invariant under translations along $x$, and moving the centre to $x_c$ only changes the phase of the forcing: with $x'=x-x_c$, $\sin kx=\cos\varphi_c\sin kx'+\sin\varphi_c\cos kx'$. The first forcing is odd and the second even under the reflection $x'\to-x'$ in the plane through the centre. This reflection leaves the wall, the sphere and every equation unchanged, keeps $U_z$ and reverses $U_x$ and $\Omega_y$. For the odd forcing the reflected solution therefore solves the problem with the opposite forcing, which by linearity and the uniqueness of Stokes flows is minus the original solution; its $U_z$ must then vanish. For the even forcing the same argument removes $U_x$ and $\Omega_y$. Hence
+\begin{equation}
+U_x=U_{\mathrm{ref}}f_x\cos\varphi_c,\qquad U_z=U_{\mathrm{ref}}\big[f_z\sin\varphi_c-G\,m\big],\qquad \Omega_y=\frac{U_{\mathrm{ref}}}{a}f_\Omega\cos\varphi_c,
+\label{eq:phase}
+\end{equation}
+where the mobility functions $f_x$, $f_z$ and $f_\Omega$ depend on $H$, $ka$, $\kappa$, $\Kn$ and $\beta$ (and on the slip coefficients) but not on $\varphi_c$. The settling ratio is $G=U_s/U_{\mathrm{ref}}$, with
+\begin{equation}
+U_s=\frac{2(\rho_p-\rho)ga^2}{9\mu}\,\frac{1+3\lambda}{1+2\lambda}
+\label{eq:settling}
+\end{equation}
+the settling velocity of the slip sphere far from walls, and $m(H;\lambda)$ is the wall correction to the settling velocity, which tends to 1 far from the wall and equals the inverse of Brenner's drag correction \citep{brenner1961slow} for $\lambda=0$. In the phase \cref{eq:phase} the thermal motion of a particle above a line $\varphi_c=0$ is purely lateral, and above a hot line $\varphi_c=\pi/2$ purely normal.
+
+The particle path follows from $\dd x_c/\dd t=U_x$ and $\dd h/\dd t=U_z$, with $t$ the time. In terms of the phase $X=kx_c$, the scaled height $Z=kh=ka\,H$ and the time $\tau=kU_{\mathrm{ref}}t$, \cref{eq:phase} gives the autonomous system
+\begin{equation}
+\frac{\dd X}{\dd\tau}=f_x(Z)\cos X,\qquad \frac{\dd Z}{\dd\tau}=f_z(Z)\sin X-G\,m(Z),
+\label{eq:dynamics}
+\end{equation}
+where the mobility functions are written as functions of $Z$ at fixed $ka$. The problem is thus to compute $f_x$, $f_z$, $f_\Omega$ and $m$ over the realistic range of \cref{tab:range}, accurately down to small gaps because the paths end on the wall, and to read from \cref{eq:dynamics} where particles are held, where they land and how both depend on their size. Three features make this hard. The temperature field varies over the particle, $ka$ reaches \valKaRangeMax{}, so a uniform-gradient theory is not enough and the wall reflections of all multipoles must be kept. The particle comes close to the wall, where the thermal and hydrodynamic reflections converge slowly. And the creep flow is not uniform on the particle's scale, so it is not described by the wall corrections for a uniform or a linear shear flow.

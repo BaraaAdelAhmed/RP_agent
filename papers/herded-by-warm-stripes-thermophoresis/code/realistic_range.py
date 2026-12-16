@@ -62,6 +62,7 @@ w("Trap centre height z_c = (1 - F)/k, H_c = z_c/a; small-orbit period t_orb = 2
   "particle Reynolds number Re_p = U_ref a/nu.\n")
 w("| Material | Period (um) | a (um) | ka | Kn | F | z_c (um) | H_c | t_orb (ms) | G | G_c | A_min for trap (K) | Pe | Re_p |")
 w("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
+rows3 = []
 for name in ["PSL latex", "silica"]:
     kp, rp = materials[name]
     for L in [50e-6, 100e-6, 200e-6, 500e-6]:
@@ -77,10 +78,17 @@ for name in ["PSL latex", "silica"]:
             Amin = G / Gc            # trap needs A > A_min (U_ref scales with A, here A = 1 K)
             D = kB * T0 * cunningham(Kn) / (6 * math.pi * mu * a)
             Pe = Uref / (k * D); torb = 2 * math.pi * math.exp(1 - F) / (k * Uref)
+            if L <= 200e-6:
+                rows3.append(dict(ka=k * a, Hc=Hc, torb=torb, Amin=Amin, Pe=Pe))
             w(f"| {name} | {L*1e6:.0f} | {a*1e6:.1f} | {k*a:.3f} | {Kn:.3f} | {F:.3f} | {zc*1e6:.1f} | {Hc:.1f} | "
               f"{torb*1e3:.2f} | {G:.3f} | {Gc:.3f} | {Amin:.2f} | {Pe:.0f} | {Uref*a/nu:.1e} |")
 
-# numbers quoted in the paper
+# numbers quoted in the paper (Table 3 rows with periods 50-200 um)
+for key, nm, fmt in (("Pe", "Pe", "{:.0f}"), ("Amin", "Amin", "{:.2f}"), ("torb", "Torb", "{:.0f}"), ("Hc", "Hc", "{:.1f}"),
+                     ("ka", "Ka", "{:.2f}")):
+    vals = [r[key] * (1e3 if key == "torb" else 1) for r in rows3]
+    record(f"{nm}RangeMin", min(vals), fmt=fmt, desc=f"smallest {key} in Table 3, periods 50-200 um, A = 1 K")
+    record(f"{nm}RangeMax", max(vals), fmt=fmt, desc=f"largest {key} in Table 3, periods 50-200 um, A = 1 K")
 Fs_all = [brock(kp / kf, ell / a) for kp, _ in materials.values() for a in [0.5e-6, 1e-6, 2.5e-6, 5e-6]]
 record("FminRange", min(Fs_all), fmt="{:.3f}", desc="smallest Brock factor, Table 1 materials, a = 0.5-5 um")
 record("FmaxRange", max(Fs_all), fmt="{:.2f}", desc="largest Brock factor, Table 1 materials, a = 0.5-5 um")

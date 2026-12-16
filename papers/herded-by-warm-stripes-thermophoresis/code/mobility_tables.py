@@ -3,10 +3,9 @@
 Tables (all with beta = 1 and the slip coefficients of solver.COEF unless stated):
   A  f_x, f_z, f_O against H for ka in KA_SET; PSL (kappa = 5.7), Kn = 0.03               (Figs. P1, P2)
   B  the same for kappa in KAPPA_SET at ka = 0.3                                           (Fig. P3)
-  C  H = 3, ka = 0.2: against kappa (0.1 to 1e4) for Kn in KN_SET                          (Fig. P4)
+  C  H = 3, ka = 0.2: against kappa (0.1 to 1e4) for Kn in KN_SET; C0 the same with beta = 0  (Fig. P4)
   D  ka = 0.2, H in H_KNSWEEP: against Kn for kappa = 5.7, 53 and C_h = 0, 3                (Fig. P8)
-  T  trap tables: for ka on KA_TRAP and (kappa, Kn) in TRAP_CASES, the heights with
-     0.3 <= ka H <= 2.6 (all heights down to contact for ka = KA_DESIGN)                 (Figs. P5-P7, T1, D1, S1)
+  T  trap tables: for ka on KA_TRAP and (kappa, Kn) in TRAP_CASES, all heights with ka H <= 2.6                 (Figs. P5-P7, T1, D1, S1)
   M  settling mobility m(H) for Kn in KN_SET                                               (all trap figures)
 """
 import os, sys, time
@@ -21,14 +20,15 @@ KAPPA_SWEEP = np.round(np.logspace(-1, 4, 41), 10)
 
 def job(t):
     tag, ka, H, kappa, Kn, Ch = t
-    r = solver.mobility(ka, H, kappa, Kn, coef=dict(Ch=Ch))
+    beta = 0.0 if tag == "C0" else 1.0                           # C0: thermal part alone (no wall creep)
+    r = solver.mobility(ka, H, kappa, Kn, beta=beta, coef=dict(Ch=Ch))
     return t, (r["fx"], r["fz"], r["fO"], r["sym"])
 
 
-def trap_heights(ka, full):
-    Z = ka * H_GRID
-    sel = (Z <= 2.6) & ((Z >= 0.3) | full)
-    return H_GRID[sel]
+def trap_heights(ka):
+    """All tabulated heights up to Z = ka H = 2.6, down to contact: the trap, the hot-line equilibria and the
+    landing all need the mobility functions from the wall to above the trap."""
+    return H_GRID[ka * H_GRID <= 2.6]
 
 
 if __name__ == "__main__":
@@ -36,12 +36,12 @@ if __name__ == "__main__":
     tasks += [("A", ka, H, 5.7, 0.03, 3.0) for ka in KA_SET for H in H_GRID]
     tasks += [("B", 0.3, H, kap, 0.03, 3.0) for kap in KAPPA_SET for H in H_GRID]
     tasks += [("C", 0.2, 3.0, kap, Kn, 3.0) for Kn in KN_SET for kap in KAPPA_SWEEP]
+    tasks += [("C0", 0.2, 3.0, kap, 0.03, 3.0) for kap in KAPPA_SWEEP]
     tasks += [("D", 0.2, H, kap, Kn, Ch) for H in H_KNSWEEP for kap in (5.7, 53.0) for Ch in (0.0, 3.0)
               for Kn in KN_SWEEP]
     for kap, Kn in TRAP_CASES:
         for ka in KA_TRAP:
-            full = abs(ka - KA_DESIGN) < 1e-12
-            tasks += [("T", ka, H, kap, Kn, 3.0) for H in trap_heights(ka, full)]
+            tasks += [("T", ka, H, kap, Kn, 3.0) for H in trap_heights(ka)]
     tasks = list(dict.fromkeys(tasks))
     tasks.sort(key=lambda t: t[2])
     t0 = time.time()
@@ -57,4 +57,9 @@ if __name__ == "__main__":
     m = {f"m_{Kn}": np.array([solver.settling_mobility(H, Kn) for H in H_GRID]) for Kn in KN_SET}
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "results", "mobility.npz")
     np.savez(out, tag=keys, par=num, val=val, H_GRID=H_GRID, KN_SET=np.array(KN_SET), **m)
+    resmax = max(max(solver.auxiliary(float(H), float(solver.COEF["Cm"] * Kn))[q]["residual"] for q in "zxo")
+                 for H in H_GRID for Kn in KN_SET)
+    from rp_agent.numbers import record
+    record("AuxResMax", resmax, fmt="{:.0e}", desc="largest collocation residual of the auxiliary problems on H_GRID")
+    record("SymMax", val[:, 3].max(), fmt="{:.0e}", desc="largest symmetry defect (parts that must vanish) in all tables")
     print(f"{len(tasks)} mobilities in {time.time() - t0:.0f}s; largest symmetry defect {val[:, 3].max():.1e}")
