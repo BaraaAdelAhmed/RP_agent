@@ -1,13 +1,18 @@
 {
-  "stage": "structure",
+  "stage": "drafting",
   "novelty_approved": true,
-  "structure_approved": false,
-  "working_title": "Herded by warm stripes: thermophoretic drift of an aerosol sphere above a sinusoidally heated wall",
+  "structure_approved": true,
+  "working_title": "Thermophoretic trapping of a spherical aerosol above a micro-heater array",
   "novelty_verdict": "Novel (high confidence for aerosol thermophoresis)",
   "approvals": [
     {
       "gate": "novelty",
       "quote": "I agree with the novelty verdict and strong point, go ahead",
+      "verified_by_hook": false
+    },
+    {
+      "gate": "structure",
+      "quote": "title \"Thermophoretic trapping of a spherical aerosol above a micro-heater array\" and the structure, go ahead",
       "verified_by_hook": false
     }
   ],
