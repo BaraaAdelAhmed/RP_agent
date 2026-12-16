@@ -97,7 +97,7 @@ record("UrefHundred", Cs * nu * k100 / T0 * 1e3, fmt="{:.1f}", desc="U_ref in mm
 record("RaMax", g * (10 / T0) / (nu * alpha_g * (2 * math.pi / 200e-6) ** 3), fmt="{:.0e}", desc="Ra at 200 um, A=10K")
 record("BuoyCreepMax", g / (Cs * nu**2 * (2 * math.pi / 200e-6) ** 3), fmt="{:.0e}", desc="buoyancy/creep at 200 um")
 record("KnWallMax", (2 * math.pi / 50e-6) * ell, fmt="{:.3f}", desc="k l at 50 um period")
-record("PeThMax", Cs * nu * (2 * math.pi / 50e-6) * 10 / T0 / ((2 * math.pi / 50e-6) * alpha_g), fmt="{:.2f}",
+record("PeThMax", Cs * nu * (2 * math.pi / 50e-6) * 10 / T0 / ((2 * math.pi / 50e-6) * alpha_g), fmt="{:.3f}",
        desc="thermal Peclet number U_ref/(k alpha), A = 10 K (any period)")
 record("RepMax", Cs * nu * (2 * math.pi / 50e-6) * 10 / T0 * 5e-6 / nu, fmt="{:.3f}", desc="Re_p at 50 um, A=10K, a=5um")
 path = pathlib.Path(__file__).resolve().parents[1] / "notes" / "realistic_range_tables.md"
