@@ -42,7 +42,7 @@
   "desc": "points per ring at H = 1.05",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797458072.2268918
+  "recorded_at": 1797458604.2159348
  },
  "ConvKB": {
   "value": 64.0,
@@ -51,7 +51,7 @@
   "desc": "points per ring at H = 1.2",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797458072.2322755
+  "recorded_at": 1797458604.226231
  },
  "ConvKC": {
   "value": 64.0,
@@ -60,7 +60,7 @@
   "desc": "points per ring at H = 2.0",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797458072.2379036
+  "recorded_at": 1797458604.2362692
  },
  "ConvKD": {
   "value": 64.0,
@@ -69,7 +69,7 @@
   "desc": "points per ring at H = 5.0",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797458072.2430272
+  "recorded_at": 1797458604.2428527
  },
  "ConvNqA": {
   "value": 238.0,
@@ -78,7 +78,7 @@
   "desc": "Gauss nodes at H = 1.05",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797458072.2287545
+  "recorded_at": 1797458604.2209613
  },
  "ConvNqB": {
   "value": 149.0,
@@ -87,7 +87,7 @@
   "desc": "Gauss nodes at H = 1.2",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797458072.2341115
+  "recorded_at": 1797458604.231159
  },
  "ConvNqC": {
   "value": 100.0,
@@ -96,7 +96,7 @@
   "desc": "Gauss nodes at H = 2.0",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797458072.239514
+  "recorded_at": 1797458604.238286
  },
  "ConvNqD": {
   "value": 100.0,
@@ -105,7 +105,7 @@
   "desc": "Gauss nodes at H = 5.0",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797458072.2446437
+  "recorded_at": 1797458604.2451785
  },
  "ConvNrA": {
   "value": 80.0,
@@ -114,7 +114,7 @@
   "desc": "source rings at H = 1.05",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797458072.226011
+  "recorded_at": 1797458604.2147408
  },
  "ConvNrB": {
   "value": 48.0,
@@ -123,7 +123,7 @@
   "desc": "source rings at H = 1.2",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797458072.2314174
+  "recorded_at": 1797458604.2251463
  },
  "ConvNrC": {
   "value": 36.0,
@@ -132,7 +132,7 @@
   "desc": "source rings at H = 2.0",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797458072.2371118
+  "recorded_at": 1797458604.2350714
  },
  "ConvNrD": {
   "value": 28.0,
@@ -141,7 +141,7 @@
   "desc": "source rings at H = 5.0",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797458072.2422106
+  "recorded_at": 1797458604.241788
  },
  "ConvNtA": {
   "value": 244.0,
@@ -150,7 +150,7 @@
   "desc": "thermal multipoles at H = 1.05",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797458072.2278333
+  "recorded_at": 1797458604.218977
  },
  "ConvNtB": {
   "value": 71.0,
@@ -159,7 +159,7 @@
   "desc": "thermal multipoles at H = 1.2",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797458072.2331493
+  "recorded_at": 1797458604.2284036
  },
  "ConvNtC": {
   "value": 30.0,
@@ -168,7 +168,7 @@
   "desc": "thermal multipoles at H = 2.0",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797458072.2387283
+  "recorded_at": 1797458604.2373369
  },
  "ConvNtD": {
   "value": 30.0,
@@ -177,7 +177,7 @@
   "desc": "thermal multipoles at H = 5.0",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797458072.2438424
+  "recorded_at": 1797458604.244105
  },
  "ConvQuadA": {
   "value": 9.700327380084017e-13,
@@ -186,7 +186,7 @@
   "desc": "relative change, quad refinement, H = 1.05",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797458072.224788
+  "recorded_at": 1797458604.2133608
  },
  "ConvQuadB": {
   "value": 2.608171384532354e-13,
@@ -195,7 +195,7 @@
   "desc": "relative change, quad refinement, H = 1.2",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797458072.2305496
+  "recorded_at": 1797458604.2235885
  },
  "ConvQuadC": {
   "value": 4.4438952486437733e-13,
@@ -204,7 +204,7 @@
   "desc": "relative change, quad refinement, H = 2.0",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797458072.2361052
+  "recorded_at": 1797458604.2337263
  },
  "ConvQuadD": {
   "value": 0.0,
@@ -213,7 +213,7 @@
   "desc": "relative change, quad refinement, H = 5.0",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797458072.2412665
+  "recorded_at": 1797458604.240648
  },
  "ConvRingA": {
   "value": 1.305152136262728e-08,
@@ -222,7 +222,7 @@
   "desc": "relative change, rings refinement, H = 1.05",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797458072.2231112
+  "recorded_at": 1797458604.2109237
  },
  "ConvRingB": {
   "value": 4.358269109484999e-06,
@@ -231,25 +231,25 @@
   "desc": "relative change, rings refinement, H = 1.2",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797458072.2295887
+  "recorded_at": 1797458604.2222664
  },
  "ConvRingC": {
-  "value": 6.293887438093714e-06,
+  "value": 6.293888352551732e-06,
   "fmt": "{:.0e}",
   "text": "\\ensuremath{6\\times10^{-6}}",
   "desc": "relative change, rings refinement, H = 2.0",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797458072.2349753
+  "recorded_at": 1797458604.2322755
  },
  "ConvRingD": {
-  "value": 5.835281717337973e-06,
+  "value": 5.835281418743231e-06,
   "fmt": "{:.0e}",
   "text": "\\ensuremath{6\\times10^{-6}}",
   "desc": "relative change, rings refinement, H = 5.0",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797458072.2402751
+  "recorded_at": 1797458604.239355
  },
  "FarDevXOne": {
   "value": 4.291312558305704,
@@ -258,7 +258,7 @@
   "desc": "% departure of f_x from -F e^-Z at H=3, ka=1.0",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797458170.8977528
+  "recorded_at": 1797458399.8028033
  },
  "FarDevXSmall": {
   "value": 0.01165829010525421,
@@ -267,7 +267,7 @@
   "desc": "% departure of f_x from -F e^-Z at H=3, ka=0.05",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797458170.895925
+  "recorded_at": 1797458399.8007507
  },
  "FarDevZOne": {
   "value": 5.122481347582708,
@@ -276,7 +276,7 @@
   "desc": "% departure of f_z from F e^-Z at H=3, ka=1.0",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797458170.8987622
+  "recorded_at": 1797458399.8043134
  },
  "FarDevZSmall": {
   "value": -1.0369003853738623,
@@ -285,7 +285,7 @@
   "desc": "% departure of f_z from F e^-Z at H=3, ka=0.05",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797458170.89672
+  "recorded_at": 1797458399.8017902
  },
  "FirstIntegralDrift": {
   "value": 3.4469684438696033e-07,
@@ -582,25 +582,25 @@
   "desc": "smallest H compared with the Hankel solver",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797458170.8949122
+  "recorded_at": 1797458399.79954
  },
  "ValNormalErr": {
-  "value": 3.7225877279500885e-05,
+  "value": 5.964206060138366e-07,
   "fmt": "{:.0e}",
-  "text": "\\ensuremath{4\\times10^{-5}}",
+  "text": "\\ensuremath{6\\times10^{-7}}",
   "desc": "max |ours - Hankel solver|, normal wall correction, ka -> 0",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797458170.8925517
+  "recorded_at": 1797458399.7969632
  },
  "ValParallelErr": {
-  "value": 0.000191966334974647,
+  "value": 4.770726908287504e-05,
   "fmt": "{:.0e}",
-  "text": "\\ensuremath{2\\times10^{-4}}",
+  "text": "\\ensuremath{5\\times10^{-5}}",
   "desc": "max |reciprocal - direct| wall corrections",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797458170.8938503
+  "recorded_at": 1797458399.7983682
  },
  "ZcPointPSL": {
   "value": 0.7798315241135034,

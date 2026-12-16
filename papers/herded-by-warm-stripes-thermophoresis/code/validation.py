@@ -58,6 +58,9 @@ if __name__ == "__main__":
         k = list(KA_SET).index(ka)
         record(f"FarDevX{nm}", 100 * (b[k, i3, 0] - 1), fmt="{:.1f}", desc=f"% departure of f_x from -F e^-Z at H=3, ka={ka}")
         record(f"FarDevZ{nm}", 100 * (b[k, i3, 1] - 1), fmt="{:.1f}", desc=f"% departure of f_z from F e^-Z at H=3, ka={ka}")
+    k1 = list(KA_SET).index(1.0)
+    record("LatEnhanceOne", 100 * (b[k1, :, 0].max() - 1), fmt="{:.0f}",
+           desc="largest % excess of the thermal lateral motion over -F e^-Z, ka = 1")
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "results", "validation.npz")
     np.savez(out, H=H_GRID, a=a, b=b, H_HANKEL=H_HANKEL, hk=hk, H_DIRECT=H_DIRECT, dr=dr, KA_SET=np.array(KA_SET))
     print("normal error", errn, "parallel error", errp, errpn)

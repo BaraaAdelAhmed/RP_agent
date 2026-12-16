@@ -34,8 +34,8 @@ def run(args):
 
 if __name__ == "__main__":
     jobs = [(H, v) for H in HEIGHTS.values() for v in ("base", "rings", "quad")]
-    with Pool(4) as p:
-        res = dict(zip(jobs, p.map(run, jobs)))
+    with Pool(4, maxtasksperchild=1) as p:          # a fresh worker per job, so no patch carries over
+        res = dict(zip(jobs, p.map(run, jobs, chunksize=1)))
     for tag, H in HEIGHTS.items():
         base = res[(H, "base")]
         for v, nm in (("rings", "Ring"), ("quad", "Quad")):

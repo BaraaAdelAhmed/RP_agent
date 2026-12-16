@@ -61,5 +61,6 @@ if __name__ == "__main__":
                  for H in H_GRID for Kn in KN_SET)
     from rp_agent.numbers import record
     record("AuxResMax", resmax, fmt="{:.0e}", desc="largest collocation residual of the auxiliary problems on H_GRID")
+    record("NMob", len(tasks), fmt="{:.0f}", desc="number of mobility sets computed")
     record("SymMax", val[:, 3].max(), fmt="{:.0e}", desc="largest symmetry defect (parts that must vanish) in all tables")
     print(f"{len(tasks)} mobilities in {time.time() - t0:.0f}s; largest symmetry defect {val[:, 3].max():.1e}")

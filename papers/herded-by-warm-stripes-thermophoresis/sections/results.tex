@@ -1,0 +1,88 @@
+\section{Results and discussion}
+\label{sec:results}
+
+The results answer three questions in turn. Can the computed mobility functions be trusted down to the gaps where particles land? Where, in height and in size, do the finite particle and the wall change the motion predicted for a point? And what do these changes do to the trap of \cref{sec:trap}: its height, whether it collects particles, how heavy a particle it can hold, and where the particles it does not hold come down? Unless stated otherwise the gas is air at 300~K and 1~atm, the slip coefficients are those of \cref{sec:flow_problem} with $C_h=3$ and $\beta=1$, and $\Kn=0.03$, which corresponds to $a\approx2.3$~$\mu$m.
+
+\subsection{Parameters, validation and convergence}
+\label{sec:validation}
+
+\Cref{tab:parameters} lists the parameter values of the computations; they cover the realistic range of \cref{tab:range}. Four conductivity ratios represent the materials: $\kappa=0.5$, a poorly conducting agglomerate; $\kappa=5.7$, polystyrene latex or an oil droplet; $\kappa=53$, silica; and $\kappa=1000$, alumina or a metal. With $C_h=3$ their Brock factors at $\Kn=0.03$ are 0.79, \valFPSL{}, \valFSilica{} and $-0.026$, so the set spans strong, moderate, vanishing and reversed thermophoresis. The heights run from a gap of $0.03a$, which is the gap $\Kn\,a$ at which the slip-flow model ceases to hold for $\Kn=0.03$, to $H=81$.
+
+\begin{table}[!htbp]
+\centering
+\caption{Parameters of the computations.}
+\label{tab:parameters}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Parameter & Symbol & Values \\
+\midrule
+radius to period & $ka$ & 0.05, 0.2, 0.5, 1 (mobility functions); 0.02 to 1 (trap) \\
+height of the centre & $H$ & $1.03$ to $81$ (114 values, $H-1$ spaced logarithmically) \\
+conductivity ratio & $\kappa$ & 0.5, 5.7, 53, 1000; 0.1 to $10^4$ (\cref{fig:p4}) \\
+Knudsen number & $\Kn$ & 0.01, 0.03, 0.1; 0.005 to 0.14 (\cref{fig:p8}) \\
+slip coefficients & $C_t$, $C_m$, $C_s$, $C_h$ & 2.18, 1.14, 1.17, 3 (and $C_h=0$ in \cref{fig:p8}) \\
+wall to particle creep & $\beta$ & 1 (0 to 1.5 in \cref{fig:p4}) \\
+settling ratio & $G$ & 0 to $1.2\,G_c$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{fig:validation} compares the solution with the two limits that have independent answers. In panel (a) the particle is small compared with the heater period, $ka=10^{-6}$, and the wall creep is switched off, so the problem reduces to thermophoresis near an isothermal wall in a uniform gradient. The wall correction of the normal motion agrees with the independent Hankel-transform solver at every height compared, down to $H=\valValHankelHmin$, to \valValNormalErr{}, and the wall correction of the parallel motion agrees with the direct least-squares collocation, which does not use the reciprocal theorem, to \valValParallelErr{}, which is the accuracy of the direct method at these gaps. The normal motion is hindered far more than the parallel motion: at a gap of $0.1a$ the particle keeps about two thirds of its unbounded speed toward the wall but almost all of it along the wall. Motion toward the wall must push gas out of the gap, which motion along the wall does not, and the isothermal wall, held at the local undisturbed temperature, also weakens the part of the particle's thermal disturbance that drives the normal motion. Panel (b) shows the thermal part of the motion at finite size, divided by the isolated value $\mp F\mathrm{e}^{-kh}$ of \cref{eq:brock}. Far from the wall the ratio tends to 1 for every $ka$, as the argument after \cref{eq:brock} requires. Near the wall, small particles follow the uniform-gradient trend of panel (a), with the normal motion hindered and the lateral motion nearly unchanged; larger particles move sideways faster than an isolated sphere, by up to \valLatEnhanceOne{} per cent for $ka=1$. This excess is the coupling described in \cref{sec:thermal_problem}: the wall image of the particle's higher multipoles, which an isolated sphere would ignore, has a degree-one part about the centre and so feeds the curvature of the field into the motion. At $H=3$ the lateral motion still differs from the isolated value by \valFarDevXOne{} per cent for $ka=1$, so the wall matters well outside the lubrication region, over the height range in which the trap of \cref{sec:trap} sits.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{v1_validation}
+\caption{Validation. (a) Wall corrections of normal and parallel thermophoresis for $ka\to0$ (PSL, $\Kn=0.03$, $C_h=0$, no wall creep): present solution (lines), the independent Hankel-transform solver (circles) and the direct least-squares collocation (squares). (b) Thermal part of the motion ($\beta=0$, $C_h=3$, PSL, $\Kn=0.03$) divided by the isolated-sphere value $\mp F\mathrm{e}^{-kh}$, for $f_x$ (solid) and $f_z$ (dashed).}
+\label{fig:validation}
+\end{figure}
+
+The convergence data of \cref{tab:convergence} and the tests listed in \cref{sec:algorithm} complete the error budget. The parts of the motion that the phase structure \cref{eq:phase} forbids are below \valSymMax{} in all \valNMob{} computed mobility sets, and the mobility functions change by less than $10^{-5}$ under refinement. The error of every curve shown below is therefore far smaller than the line width.
+
+\subsection{Mobility functions: where size and wall matter}
+\label{sec:mobility}
+
+\Cref{fig:p1,fig:p2} show the lateral and normal mobility functions of a PSL particle against the scaled height $kh$, the natural variable of the point model: in it the point-particle result \cref{eq:point_mobility} is a single curve for all sizes, and each exact curve starts at the contact height $kh=ka$ of its own particle. Above $kh\approx2$ all curves join the point curve, up to the Faxén corrections of order $(ka)^2$, which raise $f_x$ and lower $f_z$ by $(ka)^2/3$ times $\mathrm{e}^{-kh}$ in the creep cell. Below, the two components depart from the point curve in opposite directions. The lateral drift grows toward the wall (\cref{fig:p1}): at the smallest gap it is \valFxContactRatio{} times the point value for $ka=0.2$. Two effects add here. The particle is carried along by the wall creep, which near contact drags it at nearly the wall speed $\beta U_{\mathrm{ref}}\cos kx$, because the lubrication film couples the particle to the moving gas at the wall; and its thermophoretic drift toward the cold side, which opposes the creep, is weakened by the isothermal wall, as in \cref{fig:validation}(a). The normal mobility instead falls toward the wall (\cref{fig:p2}), to \valFzContactRatio{} of the point value at the smallest gap for $ka=0.2$, because the gas must be squeezed out of the gap for the particle to move toward or away from the wall. As $ka$ grows, the region in which the wall acts reaches the height of the trap, and the lateral zero crossing, which is the trap height, moves up.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.5\linewidth]{p1_lateral}
+\caption{Lateral mobility $f_x$ of a PSL particle ($\kappa=5.7$, $\Kn=0.03$) against the scaled height $kh$ for four sizes, with the point-particle result \cref{eq:point_mobility} (dotted). The zero of $f_x$ is the trap height.}
+\label{fig:p1}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.5\linewidth]{p2_normal}
+\caption{Normal mobility $f_z$ of a PSL particle, as in \cref{fig:p1}.}
+\label{fig:p2}
+\end{figure}
+
+The rotation (\cref{fig:p3}) is negative at almost all heights, with the sense of the creep vorticity. Far from the wall it is half the vorticity of the creep cell, $\Omega_y=-\beta U_{\mathrm{ref}}k\,\mathrm{e}^{-kh}\cos\varphi_c$, that is $f_\Omega=-\beta\,ka\,\mathrm{e}^{-kh}$, the rotation of a free sphere in a slowly varying flow; it does not depend on $\kappa$, because an isolated sphere does not rotate in a temperature gradient. Near the wall the thermal reflections add a rotation of their own, which depends on the conductivity: for $\kappa=0.5$ it reverses the sense of rotation at gaps below about $0.05a$, while for conducting particles it adds to the creep rotation. \Cref{fig:p4} shows how the lateral drift at $H=3$ changes with the conductivity and with the wall accommodation $\beta$. At $\beta=0$, without creep, the drift is toward the cold side for all $\kappa$ below the conductivity at which $F$ changes sign; the creep shifts every curve up by an amount close to its point value $\beta\mathrm{e}^{-kh}(1-kh)$, and for $\beta=1$ the drift reverses, toward the hot side, above $\kappa=\valKappaReversal$. This reversal conductivity is the one at which the particle sits exactly at the trap height for this $H$ and $ka$; a wall that accommodates more ($\beta$ larger) traps poorly conducting particles higher.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.5\linewidth]{p3_rotation}
+\caption{Rotation mobility $f_\Omega$ against the gap for four conductivity ratios ($ka=0.3$, $\Kn=0.03$).}
+\label{fig:p3}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.7\linewidth]{p4_conductivity}
+\caption{Lateral mobility at $H=3$ ($ka=0.2$, $\Kn=0.03$) against the conductivity ratio, for four values of the wall to particle creep ratio $\beta$; dotted lines, point-particle values.}
+\label{fig:p4}
+\end{figure}
+
+\Cref{fig:p8} isolates the thermal stress slip. For PSL the term changes the mobility functions by a few per cent over the whole slip-flow range. For silica it changes the trend with Knudsen number: without it ($C_h=0$) the lateral mobility falls with $\Kn$ because the thermophoretic drift toward the cold side grows, while with $C_h=3$ the thermophoresis of silica nearly vanishes and the lateral mobility is set by the creep alone; at $\Kn=0.1$ the difference is \valStressSlipSilicaX{} per cent in $f_x$ and \valStressSlipSilicaZ{} per cent in $f_z$ at $H=1.5$. Whether conducting particles are trapped high or low above a heater array therefore depends on the thermal stress slip coefficient, which is known only approximately \citep{chang2012effects}; measured trap heights of silica particles would give a direct estimate of $C_h$.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{p8_stress_slip}
+\caption{Effect of the thermal stress slip: (a) $f_x$ and (b) $f_z$ at $H=1.5$ ($ka=0.2$) against the Knudsen number, for PSL and silica, with $C_h=0$ (dashed) and $C_h=3$ (solid).}
+\label{fig:p8}
+\end{figure}
+
+\subsection{Trapping, levitation and landing over a heater array}
+\label{sec:trapping}
+
+\TODO{written after the extended trap tables}

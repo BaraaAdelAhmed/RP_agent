@@ -22,14 +22,17 @@ panel_label(ax, "a")
 ax = axs[1]
 curves = {}
 for i, ka in enumerate(d["KA_SET"]):
-    for j, (nm, lw) in enumerate([("x", 1.2), ("z", 0.7)]):
-        y = np.abs(spline_log(H - 1, b[i, :, j], Hf - 1) - 1)
+    if ka == 0.2:
+        continue
+    for nm, j in (("x", 0), ("z", 1)):
+        y = spline_log(H - 1, b[i, :, j], Hf - 1)
         st = style(i); st["ls"] = "-" if nm == "x" else "--"
-        ax.plot(Hf - 1, y, **st, lw=lw, label=fr"$ka={ka:g}$, $f_{nm}$")
+        ax.plot(Hf - 1, y, **st, label=f"$ka={ka:g}$, $f_{nm}$")
         curves[f"ka={ka:g} f_{nm}"] = y
-ax.set_xscale("log"); ax.set_yscale("log"); ax.set_xlim(Hf[0] - 1, Hf[-1] - 1)
-ax.set_xlabel(r"gap $H-1$"); ax.set_ylabel(r"$|f/f^{\rm iso}-1|$")
-ax.legend(loc="center left", bbox_to_anchor=(1.01, 0.5))
-save_csv("v1_validation", "b", Hf - 1, curves, yscale="log", xname="H-1")
+ax.axhline(1, color="0.6", lw=0.5)
+ax.set_xscale("log"); ax.set_xlim(Hf[0] - 1, Hf[-1] - 1)
+ax.set_xlabel(r"gap $H-1$"); ax.set_ylabel(r"$f/f^{\rm iso}$")
+ax.legend(loc="lower right", ncol=1)
+save_csv("v1_validation", "b", Hf - 1, curves, xname="H-1")
 panel_label(ax, "b")
 savefig(fig, "v1_validation")
