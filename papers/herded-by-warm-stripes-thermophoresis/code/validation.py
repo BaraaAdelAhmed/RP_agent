@@ -5,6 +5,8 @@
     Keh-Chang configuration). Parallel: against the direct least-squares collocation (direct.py).
 (b) Far from the wall, thermal part only (beta = 0, C_h = 3): f_x / (-F e^{-kh}) and f_z / (F e^{-kh}) -> 1.
 """
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+    __import__("os").environ.setdefault(_v, "1")
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from multiprocessing import Pool

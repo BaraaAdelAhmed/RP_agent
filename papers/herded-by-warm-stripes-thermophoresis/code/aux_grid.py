@@ -1,4 +1,6 @@
 """Pipeline step 1: solve and cache the auxiliary resistance problems on the height and Knudsen-number grids."""
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+    __import__("os").environ.setdefault(_v, "1")
 import os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from multiprocessing import Pool

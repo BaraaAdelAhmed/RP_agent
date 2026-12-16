@@ -5,6 +5,8 @@ compared with (i) more source rings and more azimuthal points per ring (N_r x 1.
 the Gauss nodes on the sphere and 1.5 times the thermal multipoles. The largest relative change of f_x, f_z and
 f_Omega is recorded for each.
 """
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+    __import__("os").environ.setdefault(_v, "1")
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from multiprocessing import Pool

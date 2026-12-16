@@ -9,6 +9,8 @@ Tables (all with beta = 1 and the slip coefficients of solver.COEF unless stated
   M  settling mobility m(H) for Kn in KN_SET                                               (all trap figures)
 """
 import os, sys, time
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):  # one thread per solve; parallelism is across solves
+    os.environ.setdefault(_v, "1")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from multiprocessing import Pool
 import numpy as np
@@ -45,12 +47,19 @@ if __name__ == "__main__":
     tasks = list(dict.fromkeys(tasks))
     tasks.sort(key=lambda t: t[2])
     t0 = time.time()
-    res = {}
+    # checkpoint: results survive an interrupted run and are reused (keyed by the task tuple)
+    import pickle
+    ckpt = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "results", "mobility_checkpoint.pkl")
+    res = pickle.load(open(ckpt, "rb")) if os.path.exists(ckpt) else {}
+    todo = [t for t in tasks if t not in res]
+    print(f"{len(tasks) - len(todo)} from checkpoint, {len(todo)} to compute", flush=True)
     with Pool(int(os.environ.get("NPROC", "4"))) as p:
-        for i, (t, r) in enumerate(p.imap_unordered(job, tasks, chunksize=4)):
+        for i, (t, r) in enumerate(p.imap_unordered(job, todo, chunksize=4)):
             res[t] = r
-            if i % 500 == 0:
-                print(f"[{i}/{len(tasks)}] {time.time() - t0:.0f}s", flush=True)
+            if i % 500 == 499:
+                pickle.dump(res, open(ckpt + ".tmp", "wb")); os.replace(ckpt + ".tmp", ckpt)
+                print(f"[{i + 1}/{len(todo)}] {time.time() - t0:.0f}s", flush=True)
+    pickle.dump(res, open(ckpt + ".tmp", "wb")); os.replace(ckpt + ".tmp", ckpt)
     keys = np.array([t[0] for t in tasks])
     num = np.array([t[1:] for t in tasks], dtype=float)          # ka, H, kappa, Kn, Ch
     val = np.array([res[t] for t in tasks], dtype=float)         # fx, fz, fO, sym
