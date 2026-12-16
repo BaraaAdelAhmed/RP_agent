@@ -1,10 +1,16 @@
 {
-  "stage": "novelty",
-  "novelty_approved": false,
+  "stage": "structure",
+  "novelty_approved": true,
   "structure_approved": false,
   "working_title": "Herded by warm stripes: thermophoretic drift of an aerosol sphere above a sinusoidally heated wall",
   "novelty_verdict": "Novel (high confidence for aerosol thermophoresis)",
-  "approvals": [],
+  "approvals": [
+    {
+      "gate": "novelty",
+      "quote": "I agree with the novelty verdict and strong point, go ahead",
+      "verified_by_hook": false
+    }
+  ],
   "draft1_status": "",
   "revision_round": 0,
   "revision_status": ""
