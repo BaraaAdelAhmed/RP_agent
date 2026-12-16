@@ -6,7 +6,7 @@
   "desc": "A_c (K), PSL, a = 5.0 um, 100 um array",
   "unit": "",
   "source": "figure_src/fig_design.py",
-  "recorded_at": 1797464765.0202215
+  "recorded_at": 1797465522.16406
  },
  "AcritPslOne": {
   "value": 0.06969007193611557,
@@ -15,7 +15,7 @@
   "desc": "A_c (K), PSL, a = 1.0 um, 100 um array",
   "unit": "",
   "source": "figure_src/fig_design.py",
-  "recorded_at": 1797464765.0117235
+  "recorded_at": 1797465522.1535811
  },
  "AcritPslTwoHalf": {
   "value": 0.3555260103881214,
@@ -24,7 +24,7 @@
   "desc": "A_c (K), PSL, a = 2.5 um, 100 um array",
   "unit": "",
   "source": "figure_src/fig_design.py",
-  "recorded_at": 1797464765.017529
+  "recorded_at": 1797465522.1611283
  },
  "AcritSilicaFive": {
   "value": 3.1461413243206082,
@@ -33,7 +33,7 @@
   "desc": "A_c (K), silica, a = 5.0 um, 100 um array",
   "unit": "",
   "source": "figure_src/fig_design.py",
-  "recorded_at": 1797464765.1328437
+  "recorded_at": 1797465522.276388
  },
  "AcritSilicaOne": {
   "value": 0.1806596775675451,
@@ -42,7 +42,7 @@
   "desc": "A_c (K), silica, a = 1.0 um, 100 um array",
   "unit": "",
   "source": "figure_src/fig_design.py",
-  "recorded_at": 1797464765.126322
+  "recorded_at": 1797465522.2705193
  },
  "AcritSilicaTwoHalf": {
   "value": 0.9770986993587251,
@@ -51,61 +51,61 @@
   "desc": "A_c (K), silica, a = 2.5 um, 100 um array",
   "unit": "",
   "source": "figure_src/fig_design.py",
-  "recorded_at": 1797464765.129811
+  "recorded_at": 1797465522.2736297
  },
  "AlevPslFive": {
   "value": 0.22490425123401744,
-  "fmt": "{:.3f}",
-  "text": "0.225",
+  "fmt": "{:.4f}",
+  "text": "0.2249",
   "desc": "A_l (K), PSL, a = 5.0 um, 100 um array",
   "unit": "",
   "source": "figure_src/fig_design.py",
-  "recorded_at": 1797464765.0215468
+  "recorded_at": 1797465522.1653824
  },
  "AlevPslOne": {
   "value": 0.025685700881456344,
-  "fmt": "{:.3f}",
-  "text": "0.026",
+  "fmt": "{:.4f}",
+  "text": "0.0257",
   "desc": "A_l (K), PSL, a = 1.0 um, 100 um array",
   "unit": "",
   "source": "figure_src/fig_design.py",
-  "recorded_at": 1797464765.0159216
+  "recorded_at": 1797465522.15984
  },
  "AlevPslTwoHalf": {
   "value": 0.08314931753488881,
-  "fmt": "{:.3f}",
-  "text": "0.083",
+  "fmt": "{:.4f}",
+  "text": "0.0831",
   "desc": "A_l (K), PSL, a = 2.5 um, 100 um array",
   "unit": "",
   "source": "figure_src/fig_design.py",
-  "recorded_at": 1797464765.0189157
+  "recorded_at": 1797465522.1625295
  },
  "AlevSilicaFive": {
   "value": 1.367303507342077,
-  "fmt": "{:.3f}",
-  "text": "1.367",
+  "fmt": "{:.4f}",
+  "text": "1.3673",
   "desc": "A_l (K), silica, a = 5.0 um, 100 um array",
   "unit": "",
   "source": "figure_src/fig_design.py",
-  "recorded_at": 1797464765.1343362
+  "recorded_at": 1797465522.2780159
  },
  "AlevSilicaOne": {
   "value": 0.1806596775675451,
-  "fmt": "{:.3f}",
-  "text": "0.181",
+  "fmt": "{:.4f}",
+  "text": "0.1807",
   "desc": "A_l (K), silica, a = 1.0 um, 100 um array",
   "unit": "",
   "source": "figure_src/fig_design.py",
-  "recorded_at": 1797464765.1281228
+  "recorded_at": 1797465522.272223
  },
  "AlevSilicaTwoHalf": {
   "value": 0.7835102350358827,
-  "fmt": "{:.3f}",
-  "text": "0.784",
+  "fmt": "{:.4f}",
+  "text": "0.7835",
   "desc": "A_l (K), silica, a = 2.5 um, 100 um array",
   "unit": "",
   "source": "figure_src/fig_design.py",
-  "recorded_at": 1797464765.1313977
+  "recorded_at": 1797465522.275014
  },
  "AloftAluminaEight": {
   "value": 0.0,
@@ -114,7 +114,7 @@
   "desc": "% of Alumina released at kh = 2.5 held aloft, G = 0.8",
   "unit": "",
   "source": "figure_src/fig_design.py",
-  "recorded_at": 1797464764.5021574
+  "recorded_at": 1797465521.6617486
  },
  "AloftAluminaFive": {
   "value": 0.0,
@@ -123,7 +123,7 @@
   "desc": "% of Alumina released at kh = 2.5 held aloft, G = 0.5",
   "unit": "",
   "source": "figure_src/fig_design.py",
-  "recorded_at": 1797464764.5044408
+  "recorded_at": 1797465521.6643884
  },
  "AloftAluminaThree": {
   "value": 67.91666666666667,
@@ -132,7 +132,7 @@
   "desc": "% of Alumina released at kh = 2.5 held aloft, G = 0.3",
   "unit": "",
   "source": "figure_src/fig_design.py",
-  "recorded_at": 1797464764.499664
+  "recorded_at": 1797465521.6595583
  },
  "AloftLowEight": {
   "value": 17.916666666666668,
@@ -141,7 +141,7 @@
   "desc": "% of Low released at kh = 2.5 held aloft, G = 0.8",
   "unit": "",
   "source": "figure_src/fig_design.py",
-  "recorded_at": 1797464764.4843087
+  "recorded_at": 1797465521.643489
  },
  "AloftLowFive": {
   "value": 0.4166666666666667,
@@ -150,7 +150,7 @@
   "desc": "% of Low released at kh = 2.5 held aloft, G = 0.5",
   "unit": "",
   "source": "figure_src/fig_design.py",
-  "recorded_at": 1797464764.4864402
+  "recorded_at": 1797465521.6459758
  },
  "AloftLowThree": {
   "value": 0.4166666666666667,
@@ -159,7 +159,7 @@
   "desc": "% of Low released at kh = 2.5 held aloft, G = 0.3",
   "unit": "",
   "source": "figure_src/fig_design.py",
-  "recorded_at": 1797464764.481645
+  "recorded_at": 1797465521.6404626
  },
  "AloftPSLEight": {
   "value": 50.416666666666664,
@@ -168,7 +168,7 @@
   "desc": "% of PSL released at kh = 2.5 held aloft, G = 0.8",
   "unit": "",
   "source": "figure_src/fig_design.py",
-  "recorded_at": 1797464764.493405
+  "recorded_at": 1797465521.6523206
  },
  "AloftPSLFive": {
   "value": 53.75,
@@ -177,7 +177,7 @@
   "desc": "% of PSL released at kh = 2.5 held aloft, G = 0.5",
   "unit": "",
   "source": "figure_src/fig_design.py",
-  "recorded_at": 1797464764.495576
+  "recorded_at": 1797465521.654499
  },
  "AloftPSLThree": {
   "value": 53.75,
@@ -186,7 +186,7 @@
   "desc": "% of PSL released at kh = 2.5 held aloft, G = 0.3",
   "unit": "",
   "source": "figure_src/fig_design.py",
-  "recorded_at": 1797464764.4913757
+  "recorded_at": 1797465521.6499474
  },
  "AminRangeMax": {
   "value": 9.108280579751694,
@@ -195,7 +195,7 @@
   "desc": "largest Amin in Table 3, periods 50-200 um, A = 1 K",
   "unit": "",
   "source": "code/realistic_range.py",
-  "recorded_at": 1797464806.1091976
+  "recorded_at": 1797465559.689083
  },
  "AminRangeMin": {
   "value": 0.009926802298321252,
@@ -204,7 +204,7 @@
   "desc": "smallest Amin in Table 3, periods 50-200 um, A = 1 K",
   "unit": "",
   "source": "code/realistic_range.py",
-  "recorded_at": 1797464806.1077785
+  "recorded_at": 1797465559.687915
  },
  "AuxResMax": {
   "value": 5.461672938245066e-05,
@@ -213,7 +213,7 @@
   "desc": "largest collocation residual of the auxiliary problems on H_GRID",
   "unit": "",
   "source": "code/mobility_tables.py",
-  "recorded_at": 1797464806.954887
+  "recorded_at": 1797465560.6354213
  },
  "BrownRmsDesign": {
   "value": 0.8701735711282144,
@@ -222,7 +222,7 @@
   "desc": "rms Brownian distance (um) from the focus, design PSL particle, A = 1 K",
   "unit": "",
   "source": "figure_src/fig_trap.py",
-  "recorded_at": 1797464289.6675503
+  "recorded_at": 1797465050.4588242
  },
  "BuoyCreepMax": {
   "value": 0.0010945686279674716,
@@ -231,7 +231,7 @@
   "desc": "buoyancy/creep at 200 um",
   "unit": "",
   "source": "code/realistic_range.py",
-  "recorded_at": 1797464806.1219676
+  "recorded_at": 1797465559.7037559
  },
  "ConvKA": {
   "value": 96.0,
@@ -240,7 +240,7 @@
   "desc": "points per ring at H = 1.05",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797464274.1470623
+  "recorded_at": 1797465035.1627395
  },
  "ConvKB": {
   "value": 64.0,
@@ -249,7 +249,7 @@
   "desc": "points per ring at H = 1.2",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797464274.156459
+  "recorded_at": 1797465035.1701841
  },
  "ConvKC": {
   "value": 64.0,
@@ -258,7 +258,7 @@
   "desc": "points per ring at H = 2.0",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797464274.1635869
+  "recorded_at": 1797465035.1795657
  },
  "ConvKD": {
   "value": 64.0,
@@ -267,7 +267,7 @@
   "desc": "points per ring at H = 5.0",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797464274.170347
+  "recorded_at": 1797465035.1886277
  },
  "ConvNqA": {
   "value": 238.0,
@@ -276,7 +276,7 @@
   "desc": "Gauss nodes at H = 1.05",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797464274.1501665
+  "recorded_at": 1797465035.1652288
  },
  "ConvNqB": {
   "value": 149.0,
@@ -285,7 +285,7 @@
   "desc": "Gauss nodes at H = 1.2",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797464274.1587183
+  "recorded_at": 1797465035.1724536
  },
  "ConvNqC": {
   "value": 100.0,
@@ -294,7 +294,7 @@
   "desc": "Gauss nodes at H = 2.0",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797464274.1657252
+  "recorded_at": 1797465035.182234
  },
  "ConvNqD": {
   "value": 100.0,
@@ -303,7 +303,7 @@
   "desc": "Gauss nodes at H = 5.0",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797464274.1726525
+  "recorded_at": 1797465035.191383
  },
  "ConvNrA": {
   "value": 80.0,
@@ -312,7 +312,7 @@
   "desc": "source rings at H = 1.05",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797464274.1455052
+  "recorded_at": 1797465035.1614044
  },
  "ConvNrB": {
   "value": 48.0,
@@ -321,7 +321,7 @@
   "desc": "source rings at H = 1.2",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797464274.1553464
+  "recorded_at": 1797465035.168993
  },
  "ConvNrC": {
   "value": 36.0,
@@ -330,7 +330,7 @@
   "desc": "source rings at H = 2.0",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797464274.1626213
+  "recorded_at": 1797465035.178051
  },
  "ConvNrD": {
   "value": 28.0,
@@ -339,7 +339,7 @@
   "desc": "source rings at H = 5.0",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797464274.1693506
+  "recorded_at": 1797465035.1874664
  },
  "ConvNtA": {
   "value": 244.0,
@@ -348,7 +348,7 @@
   "desc": "thermal multipoles at H = 1.05",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797464274.1483567
+  "recorded_at": 1797465035.1640065
  },
  "ConvNtB": {
   "value": 71.0,
@@ -357,7 +357,7 @@
   "desc": "thermal multipoles at H = 1.2",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797464274.1576176
+  "recorded_at": 1797465035.1713548
  },
  "ConvNtC": {
   "value": 30.0,
@@ -366,7 +366,7 @@
   "desc": "thermal multipoles at H = 2.0",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797464274.1647308
+  "recorded_at": 1797465035.1809092
  },
  "ConvNtD": {
   "value": 30.0,
@@ -375,7 +375,7 @@
   "desc": "thermal multipoles at H = 5.0",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797464274.171439
+  "recorded_at": 1797465035.1900136
  },
  "ConvQuadA": {
   "value": 9.696481858823328e-13,
@@ -384,7 +384,7 @@
   "desc": "relative change, quad refinement, H = 1.05",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797464274.1440423
+  "recorded_at": 1797465035.1596763
  },
  "ConvQuadB": {
   "value": 2.608171384532354e-13,
@@ -393,7 +393,7 @@
   "desc": "relative change, quad refinement, H = 1.2",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797464274.1540685
+  "recorded_at": 1797465035.1677701
  },
  "ConvQuadC": {
   "value": 4.4438952486437733e-13,
@@ -402,7 +402,7 @@
   "desc": "relative change, quad refinement, H = 2.0",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797464274.1612718
+  "recorded_at": 1797465035.1747375
  },
  "ConvQuadD": {
   "value": 1.0166353762614318e-12,
@@ -411,7 +411,7 @@
   "desc": "relative change, quad refinement, H = 5.0",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797464274.1681058
+  "recorded_at": 1797465035.1854188
  },
  "ConvRingA": {
   "value": 1.305151644642414e-08,
@@ -420,7 +420,7 @@
   "desc": "relative change, rings refinement, H = 1.05",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797464274.141536
+  "recorded_at": 1797465035.1573098
  },
  "ConvRingB": {
   "value": 4.358269109945222e-06,
@@ -429,7 +429,7 @@
   "desc": "relative change, rings refinement, H = 1.2",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797464274.1514199
+  "recorded_at": 1797465035.1663544
  },
  "ConvRingC": {
   "value": 6.2938883529590625e-06,
@@ -438,7 +438,7 @@
   "desc": "relative change, rings refinement, H = 2.0",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797464274.159852
+  "recorded_at": 1797465035.173534
  },
  "ConvRingD": {
   "value": 5.835282435372675e-06,
@@ -447,7 +447,7 @@
   "desc": "relative change, rings refinement, H = 5.0",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797464274.1667428
+  "recorded_at": 1797465035.1836698
  },
  "FAlumina": {
   "value": -0.025563495174318242,
@@ -456,7 +456,7 @@
   "desc": "Brock factor with C_h = 3, kappa = 1000, Kn = 0.03",
   "unit": "",
   "source": "figure_src/fig_trap.py",
-  "recorded_at": 1797464279.7021415
+  "recorded_at": 1797465040.8919306
  },
  "FLow": {
   "value": 0.7876421494407843,
@@ -465,7 +465,7 @@
   "desc": "Brock factor with C_h = 3, kappa = 0.5, Kn = 0.03",
   "unit": "",
   "source": "figure_src/fig_trap.py",
-  "recorded_at": 1797464279.7007048
+  "recorded_at": 1797465040.8909726
  },
  "FPSL": {
   "value": 0.2201684758864966,
@@ -474,7 +474,7 @@
   "desc": "Brock factor with C_h = 3, PSL, Kn = 0.03",
   "unit": "",
   "source": "figure_src/fig_trap.py",
-  "recorded_at": 1797464279.698112
+  "recorded_at": 1797465040.8887312
  },
  "FSilica": {
   "value": 0.006352232105309323,
@@ -483,7 +483,7 @@
   "desc": "Brock factor with C_h = 3, silica, Kn = 0.03",
   "unit": "",
   "source": "figure_src/fig_trap.py",
-  "recorded_at": 1797464279.699502
+  "recorded_at": 1797465040.8899393
  },
  "FarDevXOne": {
   "value": 4.291312558305704,
@@ -492,7 +492,7 @@
   "desc": "% departure of f_x from -F e^-Z at H=3, ka=1.0",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797464068.713662
+  "recorded_at": 1797464831.5555732
  },
  "FarDevXSmall": {
   "value": 0.01165829010525421,
@@ -501,7 +501,7 @@
   "desc": "% departure of f_x from -F e^-Z at H=3, ka=0.05",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797464068.7114415
+  "recorded_at": 1797464831.5525274
  },
  "FarDevZOne": {
   "value": 5.122481347582708,
@@ -510,7 +510,7 @@
   "desc": "% departure of f_z from F e^-Z at H=3, ka=1.0",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797464068.7148452
+  "recorded_at": 1797464831.5573752
  },
  "FarDevZSmall": {
   "value": -1.0369003853738623,
@@ -519,7 +519,7 @@
   "desc": "% departure of f_z from F e^-Z at H=3, ka=0.05",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797464068.7126274
+  "recorded_at": 1797464831.5542603
  },
  "FirstIntegralDrift": {
   "value": 3.4469684438696033e-07,
@@ -528,7 +528,7 @@
   "desc": "largest relative drift of I along integrated orbits",
   "unit": "",
   "source": "figure_src/fig_trap.py",
-  "recorded_at": 1797464283.4796631
+  "recorded_at": 1797465044.3362498
  },
  "FmaxRange": {
   "value": 0.23853386017504288,
@@ -537,7 +537,7 @@
   "desc": "largest Brock factor, Table 1 materials, a = 0.5-5 um",
   "unit": "",
   "source": "code/realistic_range.py",
-  "recorded_at": 1797464806.1184351
+  "recorded_at": 1797465559.7000659
  },
  "FminRange": {
   "value": -0.028023940182978595,
@@ -546,7 +546,7 @@
   "desc": "smallest Brock factor, Table 1 materials, a = 0.5-5 um",
   "unit": "",
   "source": "code/realistic_range.py",
-  "recorded_at": 1797464806.1174433
+  "recorded_at": 1797465559.6989985
  },
  "FocusDesignAlumina": {
   "value": -0.09856765784940758,
@@ -555,7 +555,7 @@
   "desc": "tr J/sqrt(det J) at G = 0.2, ka = 0.157, kappa = 1000.0",
   "unit": "",
   "source": "figure_src/fig_trap.py",
-  "recorded_at": 1797464279.6940677
+  "recorded_at": 1797465040.8856823
  },
  "FocusDesignLow": {
   "value": -0.35797884404941915,
@@ -564,7 +564,7 @@
   "desc": "tr J/sqrt(det J) at G = 0.2, ka = 0.157, kappa = 0.5",
   "unit": "",
   "source": "figure_src/fig_trap.py",
-  "recorded_at": 1797464279.6863623
+  "recorded_at": 1797465040.8790658
  },
  "FocusDesignPSL": {
   "value": -0.12155528495953981,
@@ -573,7 +573,7 @@
   "desc": "tr J/sqrt(det J) at G = 0.2, ka = 0.157, kappa = 5.7",
   "unit": "",
   "source": "figure_src/fig_trap.py",
-  "recorded_at": 1797464279.6706579
+  "recorded_at": 1797465040.8631864
  },
  "FocusDesignSilica": {
   "value": -0.10037577068862465,
@@ -582,7 +582,7 @@
   "desc": "tr J/sqrt(det J) at G = 0.2, ka = 0.157, kappa = 53.0",
   "unit": "",
   "source": "figure_src/fig_trap.py",
-  "recorded_at": 1797464279.6790066
+  "recorded_at": 1797465040.8712556
  },
  "FxContactRatio": {
   "value": 1.245963573977386,
@@ -591,7 +591,7 @@
   "desc": "f_x/f_x^point at H-1 = 0.03, ka = 0.2, PSL",
   "unit": "",
   "source": "figure_src/fig_mobility.py",
-  "recorded_at": 1797464277.25357
+  "recorded_at": 1797465038.4978917
  },
  "FxThreeRatio": {
   "value": 1.0903000928677722,
@@ -600,7 +600,7 @@
   "desc": "f_x/f_x^point at H = 3, ka = 0.2, PSL",
   "unit": "",
   "source": "figure_src/fig_mobility.py",
-  "recorded_at": 1797464277.2566652
+  "recorded_at": 1797465038.5012646
  },
  "FzContactRatio": {
   "value": 0.3287758654038264,
@@ -609,7 +609,7 @@
   "desc": "f_z/f_z^point at H-1 = 0.03, ka = 0.2, PSL",
   "unit": "",
   "source": "figure_src/fig_mobility.py",
-  "recorded_at": 1797464277.2552388
+  "recorded_at": 1797465038.4999557
  },
  "FzThreeRatio": {
   "value": 0.9752113792451906,
@@ -618,7 +618,7 @@
   "desc": "f_z/f_z^point at H = 3, ka = 0.2, PSL",
   "unit": "",
   "source": "figure_src/fig_mobility.py",
-  "recorded_at": 1797464277.2582254
+  "recorded_at": 1797465038.50244
  },
  "GDesignOneK": {
   "value": 0.20697188402115144,
@@ -627,7 +627,7 @@
   "desc": "settling ratio of the design PSL particle (a = 2.5 um) at A = 1 K, 100 um array",
   "unit": "",
   "source": "figure_src/fig_trap.py",
-  "recorded_at": 1797464289.6645672
+  "recorded_at": 1797465050.4556923
  },
  "GcDesignPSL": {
   "value": 0.5786040926692486,
@@ -636,7 +636,7 @@
   "desc": "exact G_c, PSL, ka = 0.157",
   "unit": "",
   "source": "figure_src/fig_trap.py",
-  "recorded_at": 1797464279.6967604
+  "recorded_at": 1797465040.8877604
  },
  "GcDesignRatio": {
   "value": 1.261996147030757,
@@ -645,7 +645,7 @@
   "desc": "exact/point G_c, PSL, ka = 0.157",
   "unit": "",
   "source": "figure_src/fig_trap.py",
-  "recorded_at": 1797464289.659128
+  "recorded_at": 1797465050.4504578
  },
  "GcDesignSilica": {
   "value": 0.44234732130169657,
@@ -654,7 +654,7 @@
   "desc": "exact G_c, silica, ka = 0.157",
   "unit": "",
   "source": "figure_src/fig_trap.py",
-  "recorded_at": 1797464279.6640368
+  "recorded_at": 1797465040.8571672
  },
  "GcKnSpread": {
   "value": 2.3740968143747683,
@@ -663,7 +663,7 @@
   "desc": "% spread of G_c over Kn = 0.01-0.1, silica, ka = 0.157",
   "unit": "",
   "source": "figure_src/fig_trap.py",
-  "recorded_at": 1797464279.6592228
+  "recorded_at": 1797465040.8522804
  },
  "GcPointPSL": {
   "value": 0.4584832481704455,
@@ -672,7 +672,7 @@
   "desc": "point G_c, PSL",
   "unit": "",
   "source": "figure_src/fig_trap.py",
-  "recorded_at": 1797464279.7035828
+  "recorded_at": 1797465040.8929217
  },
  "GlevDesignPSL": {
   "value": 2.384005071926877,
@@ -681,7 +681,7 @@
   "desc": "levitation limit G_l, PSL, ka = 0.157",
   "unit": "",
   "source": "figure_src/fig_trap.py",
-  "recorded_at": 1797464279.6610694
+  "recorded_at": 1797465040.8538048
  },
  "GlevDesignSilica": {
   "value": 0.5402907075107243,
@@ -690,7 +690,7 @@
   "desc": "levitation limit G_l, silica, ka = 0.157",
   "unit": "",
   "source": "figure_src/fig_trap.py",
-  "recorded_at": 1797464279.6624727
+  "recorded_at": 1797465040.855509
  },
  "HcRangeMax": {
   "value": 61.0955323893523,
@@ -699,7 +699,7 @@
   "desc": "largest Hc in Table 3, periods 50-200 um, A = 1 K",
   "unit": "",
   "source": "code/realistic_range.py",
-  "recorded_at": 1797464806.1140735
+  "recorded_at": 1797465559.6952345
  },
  "HcRangeMin": {
   "value": 1.2119110015024628,
@@ -708,7 +708,7 @@
   "desc": "smallest Hc in Table 3, periods 50-200 um, A = 1 K",
   "unit": "",
   "source": "code/realistic_range.py",
-  "recorded_at": 1797464806.1128404
+  "recorded_at": 1797465559.694098
  },
  "HeDesignPSL": {
   "value": 2.4072242063334515,
@@ -717,7 +717,7 @@
   "desc": "H of the hot-line node, PSL, ka = 0.157, G = 1.2 G_c",
   "unit": "",
   "source": "figure_src/fig_trap.py",
-  "recorded_at": 1797464289.478473
+  "recorded_at": 1797465050.275708
  },
  "HotAluminaEight": {
   "value": 67.08333333333333,
@@ -726,7 +726,7 @@
   "desc": "% of Alumina released at kh = 2.5 landing on hot halves, G = 0.8",
   "unit": "",
   "source": "figure_src/fig_design.py",
-  "recorded_at": 1797464764.5008714
+  "recorded_at": 1797465521.6606925
  },
  "HotAluminaFive": {
   "value": 72.91666666666666,
@@ -735,7 +735,7 @@
   "desc": "% of Alumina released at kh = 2.5 landing on hot halves, G = 0.5",
   "unit": "",
   "source": "figure_src/fig_design.py",
-  "recorded_at": 1797464764.5033364
+  "recorded_at": 1797465521.6629806
  },
  "HotAluminaThree": {
   "value": 10.833333333333334,
@@ -744,7 +744,7 @@
   "desc": "% of Alumina released at kh = 2.5 landing on hot halves, G = 0.3",
   "unit": "",
   "source": "figure_src/fig_design.py",
-  "recorded_at": 1797464764.4983141
+  "recorded_at": 1797465521.658234
  },
  "HotLowEight": {
   "value": 5.0,
@@ -753,7 +753,7 @@
   "desc": "% of Low released at kh = 2.5 landing on hot halves, G = 0.8",
   "unit": "",
   "source": "figure_src/fig_design.py",
-  "recorded_at": 1797464764.4831054
+  "recorded_at": 1797465521.641947
  },
  "HotLowFive": {
   "value": 0.0,
@@ -762,7 +762,7 @@
   "desc": "% of Low released at kh = 2.5 landing on hot halves, G = 0.5",
   "unit": "",
   "source": "figure_src/fig_design.py",
-  "recorded_at": 1797464764.4854221
+  "recorded_at": 1797465521.6448333
  },
  "HotLowThree": {
   "value": 0.0,
@@ -771,7 +771,7 @@
   "desc": "% of Low released at kh = 2.5 landing on hot halves, G = 0.3",
   "unit": "",
   "source": "figure_src/fig_design.py",
-  "recorded_at": 1797464764.4799578
+  "recorded_at": 1797465521.6387389
  },
  "HotPSLEight": {
   "value": 4.166666666666666,
@@ -780,7 +780,7 @@
   "desc": "% of PSL released at kh = 2.5 landing on hot halves, G = 0.8",
   "unit": "",
   "source": "figure_src/fig_design.py",
-  "recorded_at": 1797464764.4923716
+  "recorded_at": 1797465521.6511705
  },
  "HotPSLFive": {
   "value": 1.6666666666666667,
@@ -789,7 +789,7 @@
   "desc": "% of PSL released at kh = 2.5 landing on hot halves, G = 0.5",
   "unit": "",
   "source": "figure_src/fig_design.py",
-  "recorded_at": 1797464764.4944015
+  "recorded_at": 1797465521.6534433
  },
  "HotPSLThree": {
   "value": 0.8333333333333334,
@@ -798,7 +798,7 @@
   "desc": "% of PSL released at kh = 2.5 landing on hot halves, G = 0.3",
   "unit": "",
   "source": "figure_src/fig_design.py",
-  "recorded_at": 1797464764.4887404
+  "recorded_at": 1797465521.6485975
  },
  "KaRangeMax": {
   "value": 0.6283185307179586,
@@ -807,7 +807,7 @@
   "desc": "largest ka in Table 3, periods 50-200 um, A = 1 K",
   "unit": "",
   "source": "code/realistic_range.py",
-  "recorded_at": 1797464806.116488
+  "recorded_at": 1797465559.6976435
  },
  "KaRangeMin": {
   "value": 0.015707963267948963,
@@ -816,7 +816,7 @@
   "desc": "smallest ka in Table 3, periods 50-200 um, A = 1 K",
   "unit": "",
   "source": "code/realistic_range.py",
-  "recorded_at": 1797464806.1151652
+  "recorded_at": 1797465559.6965237
  },
  "KappaReversal": {
   "value": 2.390265346842392,
@@ -825,7 +825,7 @@
   "desc": "kappa where f_x(H=3, ka=0.2, Kn=0.03, beta=1) = 0",
   "unit": "",
   "source": "figure_src/fig_mobility.py",
-  "recorded_at": 1797464277.4685094
+  "recorded_at": 1797465038.7287831
  },
  "KnWallMax": {
   "value": 0.008545132017764237,
@@ -834,7 +834,7 @@
   "desc": "k l at 50 um period",
   "unit": "",
   "source": "code/realistic_range.py",
-  "recorded_at": 1797464806.1231577
+  "recorded_at": 1797465559.7048986
  },
  "LatEnhanceOne": {
   "value": 39.39718110075505,
@@ -843,7 +843,7 @@
   "desc": "largest % excess of the thermal lateral motion over -F e^-Z, ka = 1",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797464068.71596
+  "recorded_at": 1797464831.5589945
  },
  "LevOpenSilica": {
   "value": 0.111018353013952,
@@ -852,7 +852,7 @@
   "desc": "smallest ka with G_l > 1.01 G_c, silica",
   "unit": "",
   "source": "figure_src/fig_trap.py",
-  "recorded_at": 1797464289.6728284
+  "recorded_at": 1797465050.465907
  },
  "LevOpenSilicaMicron": {
   "value": 1.766911965609148,
@@ -861,7 +861,7 @@
   "desc": "radius (um) at which the silica levitation band opens, 100 um array",
   "unit": "",
   "source": "figure_src/fig_trap.py",
-  "recorded_at": 1797464289.6745093
+  "recorded_at": 1797465050.4679263
  },
  "NMob": {
   "value": 14644.0,
@@ -870,7 +870,7 @@
   "desc": "number of mobility sets computed",
   "unit": "",
   "source": "code/mobility_tables.py",
-  "recorded_at": 1797464806.9563837
+  "recorded_at": 1797465560.6370993
  },
  "NqLow": {
   "value": 100.0,
@@ -879,7 +879,7 @@
   "desc": "smallest number of Gauss nodes (far from the wall)",
   "unit": "",
   "source": "code/convergence.py",
-  "recorded_at": 1797464274.1737275
+  "recorded_at": 1797465035.1927059
  },
  "OrbitsEfoldAlumina": {
   "value": 3.229354264155358,
@@ -888,7 +888,7 @@
   "desc": "orbits per e-fold of contraction toward the focus, G = 0.2, ka = 0.157, kappa = 1000.0",
   "unit": "",
   "source": "figure_src/fig_trap.py",
-  "recorded_at": 1797464279.6953566
+  "recorded_at": 1797465040.8867471
  },
  "OrbitsEfoldLow": {
   "value": 0.889186306607124,
@@ -897,7 +897,7 @@
   "desc": "orbits per e-fold of contraction toward the focus, G = 0.2, ka = 0.157, kappa = 0.5",
   "unit": "",
   "source": "figure_src/fig_trap.py",
-  "recorded_at": 1797464279.6877353
+  "recorded_at": 1797465040.8802826
  },
  "OrbitsEfoldPSL": {
   "value": 2.6186429186500733,
@@ -906,7 +906,7 @@
   "desc": "orbits per e-fold of contraction toward the focus, G = 0.2, ka = 0.157, kappa = 5.7",
   "unit": "",
   "source": "figure_src/fig_trap.py",
-  "recorded_at": 1797464279.6720388
+  "recorded_at": 1797465040.8646064
  },
  "OrbitsEfoldSilica": {
   "value": 3.1711824875668326,
@@ -915,7 +915,7 @@
   "desc": "orbits per e-fold of contraction toward the focus, G = 0.2, ka = 0.157, kappa = 53.0",
   "unit": "",
   "source": "figure_src/fig_trap.py",
-  "recorded_at": 1797464279.6803455
+  "recorded_at": 1797465040.8723285
  },
  "PeDesign": {
   "value": 12502.132189663364,
@@ -924,7 +924,7 @@
   "desc": "Brownian Peclet number U_ref/(kD), design particle, A = 1 K",
   "unit": "",
   "source": "figure_src/fig_trap.py",
-  "recorded_at": 1797464289.6660385
+  "recorded_at": 1797465050.45733
  },
  "PeRangeMax": {
   "value": 25422.368732808573,
@@ -933,7 +933,7 @@
   "desc": "largest Pe in Table 3, periods 50-200 um, A = 1 K",
   "unit": "",
   "source": "code/realistic_range.py",
-  "recorded_at": 1797464806.106587
+  "recorded_at": 1797465559.6862836
  },
  "PeRangeMin": {
   "value": 2307.399588320897,
@@ -942,16 +942,16 @@
   "desc": "smallest Pe in Table 3, periods 50-200 um, A = 1 K",
   "unit": "",
   "source": "code/realistic_range.py",
-  "recorded_at": 1797464806.1047094
+  "recorded_at": 1797465559.6844227
  },
  "PeThMax": {
   "value": 0.027625494296577936,
-  "fmt": "{:.2f}",
-  "text": "0.03",
+  "fmt": "{:.3f}",
+  "text": "0.028",
   "desc": "thermal Peclet number U_ref/(k alpha), A = 10 K (any period)",
   "unit": "",
   "source": "code/realistic_range.py",
-  "recorded_at": 1797464806.1241527
+  "recorded_at": 1797465559.7061954
  },
  "PeriodDesign": {
   "value": 100.0,
@@ -960,7 +960,7 @@
   "desc": "heater period (um) of the design array",
   "unit": "",
   "source": "figure_src/fig_trap.py",
-  "recorded_at": 1797464289.663116
+  "recorded_at": 1797465050.4541254
  },
  "RaMax": {
   "value": 3.0237999389128526e-05,
@@ -969,7 +969,7 @@
   "desc": "Ra at 200 um, A=10K",
   "unit": "",
   "source": "code/realistic_range.py",
-  "recorded_at": 1797464806.1209815
+  "recorded_at": 1797465559.702681
  },
  "RepMax": {
   "value": 0.024504422698000378,
@@ -978,7 +978,7 @@
   "desc": "Re_p at 50 um, A=10K, a=5um",
   "unit": "",
   "source": "code/realistic_range.py",
-  "recorded_at": 1797464806.1251335
+  "recorded_at": 1797465559.7074423
  },
  "StressSlipSilicaX": {
   "value": 54.64574801411028,
@@ -987,7 +987,7 @@
   "desc": "% change of f_x from C_h=0 to 3, silica, Kn=0.1, H=1.5, ka=0.2",
   "unit": "",
   "source": "figure_src/fig_mobility.py",
-  "recorded_at": 1797464277.8444114
+  "recorded_at": 1797465039.1110775
  },
  "StressSlipSilicaZ": {
   "value": -47.81995502143107,
@@ -996,7 +996,7 @@
   "desc": "% change of f_z from C_h=0 to 3, silica, Kn=0.1, H=1.5, ka=0.2",
   "unit": "",
   "source": "figure_src/fig_mobility.py",
-  "recorded_at": 1797464277.849569
+  "recorded_at": 1797465039.1142263
  },
  "SymMax": {
   "value": 2.2165631682621193e-17,
@@ -1005,7 +1005,7 @@
   "desc": "largest symmetry defect (parts that must vanish) in all tables",
   "unit": "",
   "source": "code/mobility_tables.py",
-  "recorded_at": 1797464806.957715
+  "recorded_at": 1797465560.6383824
  },
  "TorbRangeMax": {
   "value": 281.7694859392286,
@@ -1014,7 +1014,7 @@
   "desc": "largest torb in Table 3, periods 50-200 um, A = 1 K",
   "unit": "",
   "source": "code/realistic_range.py",
-  "recorded_at": 1797464806.1116102
+  "recorded_at": 1797465559.6912649
  },
  "TorbRangeMin": {
   "value": 13.899552249201594,
@@ -1023,7 +1023,7 @@
   "desc": "smallest torb in Table 3, periods 50-200 um, A = 1 K",
   "unit": "",
   "source": "code/realistic_range.py",
-  "recorded_at": 1797464806.1103706
+  "recorded_at": 1797465559.6902099
  },
  "TraceMaxPsl": {
   "value": -0.07169993308679568,
@@ -1032,7 +1032,7 @@
   "desc": "largest d ln(f_z/m)/dZ at the trap over the map, PSL (negative: attracting focus)",
   "unit": "",
   "source": "figure_src/fig_design.py",
-  "recorded_at": 1797464765.0228953
+  "recorded_at": 1797465522.166705
  },
  "TraceMaxSilica": {
   "value": -0.047270178581007204,
@@ -1041,7 +1041,7 @@
   "desc": "largest d ln(f_z/m)/dZ at the trap over the map, silica (negative: attracting focus)",
   "unit": "",
   "source": "figure_src/fig_design.py",
-  "recorded_at": 1797464765.1357589
+  "recorded_at": 1797465522.2794619
  },
  "TrapKaMaxAlumina": {
   "value": 1.0,
@@ -1050,7 +1050,7 @@
   "desc": "largest tabulated ka with a centre, kappa=1000.0",
   "unit": "",
   "source": "figure_src/fig_trap.py",
-  "recorded_at": 1797464279.6905756
+  "recorded_at": 1797465040.8824744
  },
  "TrapKaMaxLow": {
   "value": 0.6132375635,
@@ -1059,7 +1059,7 @@
   "desc": "largest tabulated ka with a centre, kappa=0.5",
   "unit": "",
   "source": "figure_src/fig_trap.py",
-  "recorded_at": 1797464279.6829143
+  "recorded_at": 1797465040.874686
  },
  "TrapKaMaxPSL": {
   "value": 1.0,
@@ -1068,7 +1068,7 @@
   "desc": "largest tabulated ka with a centre, kappa=5.7",
   "unit": "",
   "source": "figure_src/fig_trap.py",
-  "recorded_at": 1797464279.666899
+  "recorded_at": 1797465040.8597581
  },
  "TrapKaMaxSilica": {
   "value": 1.0,
@@ -1077,7 +1077,7 @@
   "desc": "largest tabulated ka with a centre, kappa=53.0",
   "unit": "",
   "source": "figure_src/fig_trap.py",
-  "recorded_at": 1797464279.6753075
+  "recorded_at": 1797465040.8676813
  },
  "TrapKaTenAlumina": {
   "value": 0.569726631987921,
@@ -1086,7 +1086,7 @@
   "desc": "smallest ka at which kh* departs from 1 - F/beta by 10 %, kappa = 1000.0",
   "unit": "",
   "source": "figure_src/fig_trap.py",
-  "recorded_at": 1797464279.6923146
+  "recorded_at": 1797465040.8842096
  },
  "TrapKaTenLow": {
   "value": 0.12008474045279743,
@@ -1095,7 +1095,7 @@
   "desc": "smallest ka at which kh* departs from 1 - F/beta by 10 %, kappa = 0.5",
   "unit": "",
   "source": "figure_src/fig_trap.py",
-  "recorded_at": 1797464279.6846654
+  "recorded_at": 1797465040.8762171
  },
  "TrapKaTenPSL": {
   "value": 0.4743687662290071,
@@ -1104,7 +1104,7 @@
   "desc": "smallest ka at which kh* departs from 1 - F/beta by 10 %, kappa = 5.7",
   "unit": "",
   "source": "figure_src/fig_trap.py",
-  "recorded_at": 1797464279.6687357
+  "recorded_at": 1797465040.861402
  },
  "TrapKaTenSilica": {
   "value": 0.5623210576880407,
@@ -1113,7 +1113,7 @@
   "desc": "smallest ka at which kh* departs from 1 - F/beta by 10 %, kappa = 53.0",
   "unit": "",
   "source": "figure_src/fig_trap.py",
-  "recorded_at": 1797464279.6771371
+  "recorded_at": 1797465040.8696475
  },
  "TrapShiftMaxAlumina": {
   "value": 30.77364630646277,
@@ -1122,7 +1122,7 @@
   "desc": "largest relative shift (%) of kh* from 1 - F, kappa = 1000.0, ka <= 1",
   "unit": "",
   "source": "figure_src/fig_trap.py",
-  "recorded_at": 1797464279.6892166
+  "recorded_at": 1797465040.8814068
  },
  "TrapShiftMaxLow": {
   "value": 197.96066071788877,
@@ -1131,7 +1131,7 @@
   "desc": "largest relative shift (%) of kh* from 1 - F, kappa = 0.5, ka <= 1",
   "unit": "",
   "source": "figure_src/fig_trap.py",
-  "recorded_at": 1797464279.6815526
+  "recorded_at": 1797465040.873531
  },
  "TrapShiftMaxPSL": {
   "value": 47.15162134062819,
@@ -1140,7 +1140,7 @@
   "desc": "largest relative shift (%) of kh* from 1 - F, kappa = 5.7, ka <= 1",
   "unit": "",
   "source": "figure_src/fig_trap.py",
-  "recorded_at": 1797464279.6654644
+  "recorded_at": 1797465040.8584566
  },
  "TrapShiftMaxSilica": {
   "value": 32.192313667119514,
@@ -1149,7 +1149,7 @@
   "desc": "largest relative shift (%) of kh* from 1 - F, kappa = 53.0, ka <= 1",
   "unit": "",
   "source": "figure_src/fig_trap.py",
-  "recorded_at": 1797464279.6735675
+  "recorded_at": 1797465040.8658013
  },
  "UrefHundred": {
   "value": 3.851587254995811,
@@ -1158,7 +1158,7 @@
   "desc": "U_ref in mm/s, 100 um period, A = 1 K",
   "unit": "",
   "source": "code/realistic_range.py",
-  "recorded_at": 1797464806.119703
+  "recorded_at": 1797465559.7016299
  },
  "ValHankelHmin": {
   "value": 1.0400723561,
@@ -1167,7 +1167,7 @@
   "desc": "smallest H compared with the Hankel solver",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797464068.7100408
+  "recorded_at": 1797464831.551278
  },
  "ValNormalErr": {
   "value": 5.964206060138366e-07,
@@ -1176,7 +1176,7 @@
   "desc": "max |ours - Hankel solver|, normal wall correction, ka -> 0",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797464068.705697
+  "recorded_at": 1797464831.547072
  },
  "ValParallelErr": {
   "value": 4.7707269006047603e-05,
@@ -1185,7 +1185,7 @@
   "desc": "max |reciprocal - direct| wall corrections",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1797464068.708509
+  "recorded_at": 1797464831.549582
  },
  "ZcPointLow": {
   "value": 0.21235785055921574,
@@ -1194,7 +1194,7 @@
   "desc": "point kh*, kappa = 0.5",
   "unit": "",
   "source": "figure_src/fig_trap.py",
-  "recorded_at": 1797464289.6706
+  "recorded_at": 1797465050.4634936
  },
  "ZcPointPSL": {
   "value": 0.7798315241135034,
@@ -1203,7 +1203,7 @@
   "desc": "point kh*, PSL",
   "unit": "",
   "source": "figure_src/fig_trap.py",
-  "recorded_at": 1797464279.7063878
+  "recorded_at": 1797465040.8953712
  },
  "ZeDesignPSL": {
   "value": 0.37812589415740755,
@@ -1212,7 +1212,7 @@
   "desc": "height kh of the hot-line node, PSL, ka = 0.157, G = 1.2 G_c",
   "unit": "",
   "source": "figure_src/fig_trap.py",
-  "recorded_at": 1797464289.4764996
+  "recorded_at": 1797465050.2739232
  },
  "ZsDesignMicron": {
   "value": 12.53952911646675,
@@ -1221,7 +1221,7 @@
   "desc": "trap height (um) of the design PSL particle above a 100 um array",
   "unit": "",
   "source": "figure_src/fig_trap.py",
-  "recorded_at": 1797464289.6690896
+  "recorded_at": 1797465050.4620607
  },
  "ZsDesignPSL": {
   "value": 0.787881851035345,
@@ -1230,6 +1230,6 @@
   "desc": "exact kh*, PSL, ka = 0.157",
   "unit": "",
   "source": "figure_src/fig_trap.py",
-  "recorded_at": 1797464279.7050416
+  "recorded_at": 1797465040.8941758
  }
 }

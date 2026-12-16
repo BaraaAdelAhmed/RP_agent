@@ -1,6 +1,6 @@
 # Build report — herded-by-warm-stripes-thermophoresis
 
-Run at 2026-12-16 23:27
+Run at 2026-12-16 23:46
 
 ## 1. Solver tests
 
@@ -18,7 +18,7 @@ PASS  test_solver.py::test_keh_chang_2006_and_coated_wall_solver  (0.5s)
 PASS  test_solver.py::test_linearity_in_beta  (0.0s)
 PASS  test_solver.py::test_parallel_far_field_and_reciprocity  (0.0s)
 PASS  test_solver.py::test_phase_structure  (0.0s)
-PASS  test_solver.py::test_thermal_boundary_conditions  (0.6s)
+PASS  test_solver.py::test_thermal_boundary_conditions  (0.5s)
 PASS  test_solver.py::test_traction_integrates_to_force  (0.0s)
 ```
 
@@ -28,14 +28,14 @@ PASS  test_solver.py::test_traction_integrates_to_force  (0.0s)
 |---|---|---|
 | code/aux_grid.py | 0 | 0.5 |
 | code/realistic_range.py | 0 | 0.3 |
-| code/mobility_tables.py | 0 | 361.1 |
-| code/validation.py | 0 | 22.9 |
-| code/convergence.py | 0 | 205.4 |
-| figure_src/fig_schematic.py | 0 | 0.8 |
-| figure_src/fig_validation.py | 0 | 1.2 |
-| figure_src/fig_mobility.py | 0 | 1.8 |
-| figure_src/fig_trap.py | 0 | 11.8 |
-| figure_src/fig_design.py | 0 | 475.8 |
+| code/mobility_tables.py | 0 | 0.8 |
+| code/validation.py | 0 | 24.6 |
+| code/convergence.py | 0 | 203.6 |
+| figure_src/fig_schematic.py | 0 | 0.9 |
+| figure_src/fig_validation.py | 0 | 1.3 |
+| figure_src/fig_mobility.py | 0 | 1.9 |
+| figure_src/fig_trap.py | 0 | 11.4 |
+| figure_src/fig_design.py | 0 | 472.1 |
 
 ## 3. Figures
 
