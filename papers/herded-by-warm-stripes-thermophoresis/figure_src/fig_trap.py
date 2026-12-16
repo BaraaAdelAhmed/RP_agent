@@ -42,7 +42,8 @@ curves = {}
 for kap in KAPPA_SET:
     y = dense(data[(kap, 0.03)][:, 0])
     F = solver.brock_factor(kap, 0.03)
-    ax.plot(kaf, y, **style(KAPPA_STYLE[kap]), label=kappa_label(kap))
+    extra = dict(marker="D", ms=2.5, markevery=12, mfc="white") if kap == 1000.0 else {}   # silica and alumina nearly coincide
+    ax.plot(kaf, y, **style(KAPPA_STYLE[kap]), **extra, label=kappa_label(kap))
     ax.axhline(point_trap(F, 1.0)["Zc"], color=COLORS[KAPPA_STYLE[kap]], lw=0.6, ls=(0, (1, 1.5)))
     curves[f"kappa={kap:g}"] = y
 ax.plot(kaf, kaf, color="0.5", lw=0.6)                     # contact: h = a
@@ -73,7 +74,8 @@ ca, cb = {}, {}
 for kap in KAPPA_SET:
     st = style(KAPPA_STYLE[kap])
     y = dense(data[(kap, 0.03)][:, 1])
-    axs[0].plot(kaf, y, **st, label=kappa_label(kap))
+    extra = dict(marker="D", ms=2.5, markevery=12, mfc="white") if kap == 1000.0 else {}
+    axs[0].plot(kaf, y, **st, **extra, label=kappa_label(kap))
     axs[0].axhline(point_trap(solver.brock_factor(kap, 0.03), 1.0)["Gc"], color=st["color"], lw=0.6,
                    ls=(0, (1, 1.5)))
     ca[f"kappa={kap:g}"] = y
@@ -240,4 +242,3 @@ record("LevOpenSilica", kaf[np.argmax(opened)], fmt="{:.2f}", desc="smallest ka 
 record("LevOpenSilicaMicron", kaf[np.argmax(opened)] / k_d * 1e6, fmt="{:.1f}", desc="radius (um) at which the silica levitation band opens, 100 um array")
 Mp = mobility(KA_DESIGN, 5.7, 0.03, tag="T")
 Gl, Zl = Mp.Glev(gap_min=0.03)
-record("GlevGapPSL", Zl / KA_DESIGN - 1, fmt="{:.2f}", desc="gap/a at which f_z/m is largest below the trap, design PSL")

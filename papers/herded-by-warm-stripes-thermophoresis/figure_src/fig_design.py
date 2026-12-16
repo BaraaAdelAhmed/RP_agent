@@ -127,7 +127,7 @@ if __name__ == "__main__":
         for ar, tag in ((1.0, "One"), (2.5, "TwoHalf"), (5.0, "Five")):
             record(f"Acrit{name.capitalize()}{tag}", np.interp(ar * 1e-6, a, Ac), fmt="{:.2f}",
                    desc=f"A_c (K), {name}, a = {ar} um, 100 um array")
-            record(f"Alev{name.capitalize()}{tag}", np.interp(ar * 1e-6, a, Al), fmt="{:.3f}",
+            record(f"Alev{name.capitalize()}{tag}", np.interp(ar * 1e-6, a, Al), fmt="{:.4f}",
                    desc=f"A_l (K), {name}, a = {ar} um, 100 um array")
         record(f"TraceMax{name.capitalize()}", np.nanmax(s_a), fmt="{:.2f}",
                desc=f"largest d ln(f_z/m)/dZ at the trap over the map, {name} (negative: attracting focus)")
