@@ -82,3 +82,20 @@ Verdict: consistent.
 **P1(b), P2(b), P4(b) deviation panels.** The departures vanish far from the wall and are confined to gaps below a few radii, as they must be. The beta dependence in P4(b) is the Faxen term of the creep cell, (ka)^2/3 e^{-kh}, which raises the creep drift to 104 per cent of its point value at H = 3, ka = 0.2; this was checked by hand. Verdict: valid.
 
 **P3, P5, P6, P7 with the kappa = 2 family.** Alumina is replaced by kappa = 2, so all four curves are separate; kappa = 2 lies between kappa = 0.5 and PSL in every panel, as F (0.463) does. `rp.py curves` reports no visibility warnings for these figures. Verdict: valid.
+
+## Draft 2 additions
+
+### C1 convergence (figure_src/fig_convergence.py)
+Expected before looking: exponential (spectral) convergence of the method of fundamental solutions and of the multipole truncation, slower as the gap closes; the thermal rate should follow the decay of the multipoles of a sphere and its image, ρ^l with ρ = e^{-arccosh H}, squared for the coupled pair; a round-off or collocation floor.
+Seen: (a) the drag error against Brenner falls exponentially (0.16, 0.26, 0.30 decades per ring at H = 1.1, 1.5, 3), slower near the wall, to a floor near 1e-8; at H = 1.1 the decay is irregular between 24 and 40 rings, with a plateau near 1e-5, before it resumes. (b) the thermal change decays at 0.33, 0.55, 1.18 decades per multipole against 0.27, 0.54, 1.14 predicted, to round-off.
+Verdict: correct. The production rule lies beyond the exponential range at every height (Table 2). The H = 1.1 plateau is below the 1e-6 drag target of the ring rule (48 rings there).
+
+### N1(c) far field (figure_src/fig_equilibria.py)
+Expected: H(1 - M) → (9/8)(1+2λ)/(1+3λ) as H → ∞, approached from below with an O(H^{-2}) correction (the (a/h)^3 term of the reflection series).
+Seen: the three curves approach their limits from below and reach them to 6e-5 at H = 81.
+Verdict: correct.
+
+### L1 streamlines (figure_src/fig_streamlines.py)
+Expected: in the particle frame at the trap centre the particle is at rest, so the field is the creep cell perturbed by the sphere. The cell centre is at kz = 1, kx = 0, i.e. z = 3.33a for ka = 0.3. A κ = 2 particle (F = 0.46) sits below the centre (point kh = 0.54; exact H = 1.92, kh = 0.58). Silica (F ≈ 0) sits at the centre. Above the hot line the wall creep converges and rises; a particle with F > 0 rises faster than the gas, and silica rises with the gas.
+Seen: (a) the eddy of the cell centre above the κ = 2 particle at z ≈ 3.4a; wall creep in +x below (toward the hot side), return flow above. (b) Silica at H = 3.41 in the middle of the circulation. (c) In the frame of the κ = 2 particle the gas streams downward past it. (d) Weak relative flow at silica, with eddies of the neighbouring cells on either side. Impermeability on the surface holds to 2e-6 to 2e-4 of U_ref with orders m = 0 to 8 (recorded as Stream*Imp).
+Verdict: correct. Quality: equal aspect, one colour scale, the particle drawn. Panels (a) and (b) have different heights because the windows follow H.

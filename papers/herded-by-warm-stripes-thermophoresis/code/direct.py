@@ -59,11 +59,12 @@ def _grad_fd(fun, X, h=1e-5):
 def solve_mode(m, ka, H, kappa, Kn, Ct, Cm, Cs, Ch, beta, thermal_on=True, creep_on=True, rigid=None,
                force_z=0.0, Nr=None, Nth=None, K=64, return_all=False):
     """Least-squares collocation for azimuthal mode m (0 or 1).  Returns the complex motion unknowns:
-    m = 0: [U_z];  m = 1: [U_x, Omega_y].  `rigid` prescribes the motion (resistance problems) instead."""
+    m = 0: [U_z];  m = 1: [U_x, Omega_y];  m >= 2: no motion (the force and torque of these modes vanish), only the
+    ring amplitudes, which are needed for the flow field.  `rigid` prescribes the motion (resistance problems)."""
     Ctt, Cmm = Ct * Kn, Cm * Kn
     theta_s, rho, theta_c = discretisation(H, Nr)
     mfs = RingMFS(m, H, theta_s, rho, K)
-    phi0 = np.pi / 4 if m == 1 else 0.0
+    phi0 = np.pi / (4 * m) if m >= 1 else 0.0              # cos(m phi0) and sin(m phi0) both nonzero
     vp = np.full_like(theta_c, phi0)
     er, et, ep = sphere_frame(theta_c, vp)
     Xrel = er                                                   # collocation points relative to centre (r = 1)
@@ -73,7 +74,7 @@ def solve_mode(m, ka, H, kappa, Kn, Ct, Cm, Cs, Ch, beta, thermal_on=True, creep
     S = G + np.swapaxes(G, 1, 2)                                # strain-rate (stress with mu = 1, minus pressure)
     trac = np.einsum("pijq,pj->piq", S, er)                     # tau . n (tangential part used only)
     cm, sm = np.cos(m * phi0), np.sin(m * phi0)
-    comps = [("r", er, cm), ("t", et, cm)] + ([("p", ep, sm)] if m == 1 else [])
+    comps = [("r", er, cm), ("t", et, cm)] + ([("p", ep, sm)] if m >= 1 else [])
 
     # data: background creep cell and its traction, projected on mode m (FFT over varphi)
     Kf = 64
@@ -103,7 +104,7 @@ def solve_mode(m, ka, H, kappa, Kn, Ct, Cm, Cs, Ch, beta, thermal_on=True, creep
     keep = np.ones(Q, bool)
     if m == 0:
         keep[1::3] = False                                      # c_phi has no effect for m = 0
-    nm = 1 if m == 0 else 2
+    nm = 1 if m == 0 else (2 if m == 1 else 0)
     rows, rhs = [], []
     for name, e, fac in comps:
         Arow = np.einsum("piq,pi->pq", A, e)
@@ -120,7 +121,7 @@ def solve_mode(m, ka, H, kappa, Kn, Ct, Cm, Cs, Ch, beta, thermal_on=True, creep
         rig = np.zeros((len(theta_c), nm))
         if m == 0:
             rig[:, 0] = e[:, 2]                                 # U_z e_z . e
-        else:
+        elif m == 1:
             rig[:, 0] = e[:, 0]                                 # U_x e_x . e
             om = np.cross(np.array([0.0, 1.0, 0.0]), Xrel)      # Omega_y e_y x r
             rig[:, 1] = np.einsum("pi,pi->p", om, e)
@@ -132,6 +133,8 @@ def solve_mode(m, ka, H, kappa, Kn, Ct, Cm, Cs, Ch, beta, thermal_on=True, creep
     if m == 0:
         crow = np.concatenate([F[2, keep], np.zeros(nm)]); cr = [force_z]
         cons = [crow]
+    elif m >= 2:
+        cons, cr = [], []
     else:
         cons = [np.concatenate([F[0, keep], np.zeros(nm)]), np.concatenate([L[1, keep], np.zeros(nm)])]
         cr = [0.0, 0.0]
@@ -140,16 +143,20 @@ def solve_mode(m, ka, H, kappa, Kn, Ct, Cm, Cs, Ch, beta, thermal_on=True, creep
         for k, val in enumerate(rigid):
             c = np.zeros(Mat.shape[1]); c[Q - (~keep).sum() + k] = 1.0
             cons.append(c); cr.append(val)
-    Mat = np.vstack([Mat] + [wgt * c for c in cons]); R = np.concatenate([R, wgt * np.array(cr, dtype=complex)])
+    if cons:
+        Mat = np.vstack([Mat] + [wgt * c for c in cons]); R = np.concatenate([R, wgt * np.array(cr, dtype=complex)])
     scale = np.linalg.norm(Mat, axis=0); scale[scale == 0] = 1
     sol, *_ = np.linalg.lstsq(Mat / scale, R, rcond=None)
     sol = sol / scale
-    motion = sol[-nm:]
+    motion = sol[len(sol) - nm:]
     if return_all:
-        Fh = F[:, keep] @ sol[:-nm]; Lh = L[:, keep] @ sol[:-nm]
-        res = np.abs(Mat[:-len(cons)] @ sol - R[:-len(cons)]).max() if cons else None
-        resvec = (Mat[:-len(cons)] @ sol - R[:-len(cons)]) if cons else None
-        return dict(motion=motion, F=Fh, L=Lh, residual=res, amps=sol[:-nm], resvec=resvec, theta_c=theta_c)
+        amps = sol[:len(sol) - nm]
+        Fh = F[:, keep] @ amps; Lh = L[:, keep] @ amps
+        nc = len(cons)
+        resvec = (Mat[:len(Mat) - nc] @ sol - R[:len(R) - nc])
+        full = np.zeros(Q, dtype=complex); full[keep] = amps
+        return dict(motion=motion, F=Fh, L=Lh, residual=np.abs(resvec).max(), amps=amps, amps_full=full,
+                    resvec=resvec, theta_c=theta_c, theta_s=theta_s, rho=rho, K=K)
     return motion
 
 

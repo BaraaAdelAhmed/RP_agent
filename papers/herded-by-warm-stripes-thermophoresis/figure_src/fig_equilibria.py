@@ -11,7 +11,7 @@ Hg = d["H_GRID"]
 Hf = 1.0 + np.geomspace(Hg[0] - 1, Hg[-1] - 1, 400)
 
 # ---------------------------------------------------------------- N1
-fig, (ax, bx) = plt.subplots(1, 2, figsize=(FULL, 2.5))
+fig, (ax, bx, cx) = plt.subplots(1, 3, figsize=(FULL, 2.45), gridspec_kw=dict(width_ratios=[1.15, 1.15, 0.8]))
 ca, cb = {}, {}
 for i, Kn in enumerate(KN_SET):
     y = spline_log(Hg - 1, d[f"m_{Kn}"], Hf - 1)
@@ -20,12 +20,37 @@ for i, Kn in enumerate(KN_SET):
 yb = np.array([1.0 / brenner(H) for H in Hf])
 ax.plot(Hf - 1, yb, color="k", lw=0.7, ls=(0, (1, 1.5)), label="no slip (Brenner)")
 ca["Brenner"] = yb
+# asymptotes: Lorentz's reflection far from the wall, 1 - M ~ (9/8)(1 + 2 lam)/[(1 + 3 lam) H] (Kn = 0.03), and the
+# lubrication limit M ~ (h - a)/a of a no-slip sphere near contact (Brenner 1961)
+lam3 = solver.COEF["Cm"] * 0.03
+far = Hf > 2.5
+yl = 1 - 9 / 8 * (1 + 2 * lam3) / (1 + 3 * lam3) / Hf[far]
+cc = {}
+for i, Kn in enumerate(KN_SET):
+    lk = solver.COEF["Cm"] * Kn
+    yk = spline_log(Hg - 1, d[f"m_{Kn}"], Hf - 1)
+    cx.plot(Hf[far], Hf[far] * (1 - yk[far]), color=COLORS[4 + i], ls=("-", "--", "-.")[i])
+    cx.axhline(9 / 8 * (1 + 2 * lk) / (1 + 3 * lk), color=COLORS[4 + i], lw=0.7, ls=":")
+    cc[f"Kn={Kn:g}"] = np.where(far, Hf * (1 - yk), np.nan)
+cx.set_xscale("log"); cx.set_xlim(2.5, Hf[-1])
+cx.xaxis.set_major_locator(matplotlib.ticker.FixedLocator([3, 10, 30]))
+cx.xaxis.set_major_formatter(matplotlib.ticker.FormatStrFormatter("%g"))
+cx.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+cx.set_xlabel(r"height $H$"); cx.set_ylabel(r"$H(1-M)$")
+panel_label(cx, "c")
+near = Hf - 1 < 0.3
+ax.plot(Hf[near] - 1, Hf[near] - 1, color="0.45", lw=1.0, ls=(0, (1, 2.5)), label="lubrication")
+ca["Lorentz"] = np.where(far, 1 - 9 / 8 * (1 + 2 * lam3) / (1 + 3 * lam3) / Hf, np.nan)
+mt = d["m_0.03"]
+record("LorentzErr", abs((1 - mt[-1]) / (9 / 8 * (1 + 2 * lam3) / (1 + 3 * lam3) / Hg[-1]) - 1), fmt="{:.0e}",
+       desc="relative departure of 1 - M from Lorentz's value at the largest height, Kn = 0.03")
+record("LorentzH", Hg[-1], fmt="{:.0f}", desc="largest height of the tables")
 ax.set_xscale("log"); ax.set_yscale("log"); ax.set_xlim(Hf[0] - 1, Hf[-1] - 1); ax.set_ylim(0.02, 1.3)
 ax.yaxis.set_major_locator(matplotlib.ticker.FixedLocator([0.02, 0.05, 0.1, 0.2, 0.5, 1]))
 ax.yaxis.set_major_formatter(matplotlib.ticker.FormatStrFormatter("%g"))
 ax.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
 ax.set_xlabel(r"gap $(h-a)/a$"); ax.set_ylabel(r"settling mobility $M$")
-ax.legend(loc="lower right", handlelength=2.2)
+ax.legend(loc="lower right", handlelength=2.2, fontsize=6.5)
 panel_label(ax, "a")
 for kap in KAPPA_SET:
     M = mobility(KA_DESIGN, kap, 0.03, tag="T")
@@ -39,9 +64,10 @@ bx.set_xscale("log"); bx.set_xlim(Hf[0] - 1, KA_DESIGN ** -1 * 2.6 - 1)
 bx.set_xlabel(r"gap $(h-a)/a$"); bx.set_ylabel(r"$f_z/M$ at $ka=0.157$")
 bx.legend(loc="upper right")
 panel_label(bx, "b")
-fig.subplots_adjust(wspace=0.28)
+fig.subplots_adjust(wspace=0.42)
 save_csv("n1_settling", "a", Hf - 1, ca, yscale="log", xname="H-1")
 save_csv("n1_settling", "b", Hf - 1, cb, xname="H-1")
+save_csv("n1_settling", "c", Hf, cc, xname="H")
 savefig(fig, "n1_settling")
 for Kn, nm in zip(KN_SET, ("Lo", "Mid", "Hi")):
     record(f"MContact{nm}", d[f"m_{Kn}"][0], fmt="{:.3f}", desc=f"settling mobility M at gap {Hg[0] - 1:.2f}, Kn = {Kn}")

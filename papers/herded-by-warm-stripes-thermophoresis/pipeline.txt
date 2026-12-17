@@ -14,3 +14,5 @@ figure_src/fig_equilibria.py
 figure_src/fig_isotherms.py
 code/sensitivity.py
 figure_src/fig_convergence.py
+code/behaviour.py
+figure_src/fig_streamlines.py
