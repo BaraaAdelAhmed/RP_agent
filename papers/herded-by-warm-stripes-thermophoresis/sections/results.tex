@@ -13,10 +13,8 @@ The results answer three questions in turn. Can the computed mobility functions 
 \caption{Parameters of the computations.}
 \label{tab:parameters}
 \begin{tabular}{@{}lll@{}}
-\toprule
-Parameter & Symbol & Values \\
-\midrule
-radius to period & $ka$ & 0.05, 0.2, 0.5, 1 (mobility functions); 0.02 to 1 (trap) \\
+\toprule Parameter & Symbol & Values \\
+\midrule radius to period & $ka$ & 0.05, 0.2, 0.5, 1 (mobility functions); 0.02 to 1 (trap) \\
 height of the centre & $H$ & $1.03$ to $81$ (114 values, $H-1$ spaced logarithmically) \\
 conductivity ratio & $\kappa$ & 0.5, 5.7, 53, 1000; 0.1 to $10^4$ (\cref{fig:p4}) \\
 Knudsen number & $\Kn$ & 0.01, 0.03, 0.1; 0.005 to 0.14 (\cref{fig:p8}) \\
@@ -31,7 +29,7 @@ settling ratio & $G$ & 0 to $1.2\,G_c$ \\
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\linewidth]{figures/v1_validation}
+\includegraphics[width=0.85\linewidth]{figures/v1_validation}
 \caption{Validation. (a) Wall corrections of normal and parallel thermophoresis for $ka\to0$ (PSL, $\Kn=0.03$, $C_h=0$, no wall creep): present solution (lines), the independent Hankel-transform solver (circles) and the direct least-squares collocation (squares). (b) Thermal part of the motion ($\beta=0$, $C_h=3$, PSL, $\Kn=0.03$) divided by the isolated-sphere value $\mp F\mathrm{e}^{-kh}$, for $f_x$ (solid) and $f_z$ (dashed).}
 \label{fig:validation}
 \end{figure}
@@ -43,14 +41,14 @@ settling ratio & $G$ & 0 to $1.2\,G_c$ \\
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.5\linewidth]{figures/p1_lateral}
+\includegraphics[width=0.45\linewidth]{figures/p1_lateral}
 \caption{Lateral mobility $f_x$ of a PSL particle ($\kappa=5.7$, $\Kn=0.03$) against the scaled height $kh$ for four sizes, with the point-particle result \cref{eq:point_mobility} (dotted). The zero of $f_x$ is the trap height.}
 \label{fig:p1}
 \end{figure}
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.5\linewidth]{figures/p2_normal}
+\includegraphics[width=0.45\linewidth]{figures/p2_normal}
 \caption{Normal mobility $f_z$ of a PSL particle, as in \cref{fig:p1}.}
 \label{fig:p2}
 \end{figure}
@@ -61,14 +59,14 @@ The rotation (\cref{fig:p3}) is negative at almost all heights, with the sense o
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.5\linewidth]{figures/p3_rotation}
+\includegraphics[width=0.45\linewidth]{figures/p3_rotation}
 \caption{Rotation mobility $f_\Omega$ against the gap for four conductivity ratios ($ka=0.3$, $\Kn=0.03$).}
 \label{fig:p3}
 \end{figure}
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.7\linewidth]{figures/p4_conductivity}
+\includegraphics[width=0.55\linewidth]{figures/p4_conductivity}
 \caption{Lateral mobility at $H=3$ ($ka=0.2$, $\Kn=0.03$) against the conductivity ratio, for four values of the wall to particle creep ratio $\beta$; dotted lines, point-particle values.}
 \label{fig:p4}
 \end{figure}
@@ -77,7 +75,7 @@ The rotation (\cref{fig:p3}) is negative at almost all heights, with the sense o
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\linewidth]{figures/p8_stress_slip}
+\includegraphics[width=0.9\linewidth]{figures/p8_stress_slip}
 \caption{Effect of the thermal stress slip: (a) $f_x$ and (b) $f_z$ at $H=1.5$ ($ka=0.2$) against the Knudsen number, for PSL and silica, with $C_h=0$ (dashed) and $C_h=3$ (solid).}
 \label{fig:p8}
 \end{figure}
@@ -89,7 +87,7 @@ The trap height is the first quantity a designer needs, and \cref{fig:p5} gives 
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.5\linewidth]{figures/p5_trap_height}
+\includegraphics[width=0.45\linewidth]{figures/p5_trap_height}
 \caption{Height of the trap centre against $ka$ for four conductivity ratios ($\Kn=0.03$, $\beta=1$). Dotted lines: point-particle heights \cref{eq:point_height}; thin grey line: contact, $kh=ka$. Alumina is marked by diamonds.}
 \label{fig:p5}
 \end{figure}
@@ -107,7 +105,7 @@ How heavy a particle can be held is shown in \cref{fig:p7}. Panel (a) gives the 
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\linewidth]{figures/p7_critical_settling}
+\includegraphics[width=0.85\linewidth]{figures/p7_critical_settling}
 \caption{(a) Critical settling ratio $G_c$ \cref{eq:gc_exact} and (b) levitation limit $G_\ell$ \cref{eq:levitation_limit} against $ka$ for four conductivity ratios ($\Kn=0.03$). Dotted lines in (a): point-particle values \cref{eq:point_gc}; alumina is marked by diamonds in (a).}
 \label{fig:p7}
 \end{figure}
@@ -116,7 +114,7 @@ How heavy a particle can be held is shown in \cref{fig:p7}. Panel (a) gives the 
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\linewidth]{figures/t1_trajectories}
+\includegraphics[width=0.85\linewidth]{figures/t1_trajectories}
 \caption{Particle paths of the design PSL particle ($ka=0.157$, $\Kn=0.03$) over one heater period, with the hot line at $kx=\pi/2$. (a) Point particle, $G=0$: level curves of $\Psi$. (b) Exact mobilities, $G=0$: level curves of the first integral (blue), the separatrix (black) and integrated orbits (orange). (c) $G=0.5\,G_c$ and (d) $G=1.2\,G_c$: integrated paths from the release points (dots), landing points (triangles), foci and the hot-line node ($+$).}
 \label{fig:t1}
 \end{figure}
@@ -125,7 +123,7 @@ Where the particles that are not held come down is shown in \cref{fig:d1}, for p
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\linewidth]{figures/d1_deposition}
+\includegraphics[width=0.9\linewidth]{figures/d1_deposition}
 \caption{Landing of particles released at $kh=2.5$ ($ka=0.157$, $\Kn=0.03$). (a) Landing phase against release phase at $G=0.1$; the shaded band is the hot half. (b) Fraction of the released particles that land on the hot halves (solid) and that are held aloft, in a focus or at a hot-line node (dashed), against $G$.}
 \label{fig:d1}
 \end{figure}
@@ -134,7 +132,7 @@ Where the particles that are not held come down is shown in \cref{fig:d1}, for p
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\linewidth]{figures/s1_design}
+\includegraphics[width=0.85\linewidth]{figures/s1_design}
 \caption{Design map for a \valPeriodDesign{}~$\mu$m heater array in air at 300~K: heater amplitude against particle radius for (a) PSL and (b) silica. Above the solid line ($A_c$) the particle is trapped; between the dashed line ($A_\ell$) and the solid line it is levitated above the hot lines; below the dashed line it is deposited.}
 \label{fig:s1}
 \end{figure}

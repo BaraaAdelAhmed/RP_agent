@@ -1,0 +1,30 @@
+\section{Introduction}
+\label{sec:introduction}
+
+% Guide points for the authors to write as prose.
+
+\subsection{Background and motivation}
+\begin{itemize}
+\item Thermophoresis moves aerosol particles from hot to cold gas; near walls it is used to keep particles off surfaces, for example the thermophoretic protection of extreme ultraviolet lithography masks \citep{klebanoff2015protection,yook2007experimental} and the suppression of deposition on heated wafers \citep{stratmann1988suppression}. The slip-flow theory of Brock \citep{brock1962theory}, with the coefficients of Talbot et al. \citep{talbot1980thermophoresis} and the reassessment of Young \citep{young2011thermophoresis}, is the standard model for $\Kn\lesssim0.1$.
+\item Micro-heater arrays (parallel heater lines on silicon, periods of tens to hundreds of micrometres) are used in microfluidic and micro-electro-mechanical systems (MEMS) particle separation \citep{poenar2019microfluidic}. They create a temperature field that turns with position, $T_0+A\sin(kx)\mathrm{e}^{-kz}$, unlike the uniform or one-directional gradients of the classical wall problems.
+\item The wall along which the temperature varies also drives a thermal creep of the gas \citep{sone1972flow,taguchi2020motion}, with a speed comparable to, and usually larger than, the thermophoretic speed of the particles (ratio $\beta/F$, between 4 and more than 30 for the materials of \cref{tab:range}). Thermophoretic levitation of particles has been observed at atmospheric pressure \citep{roy2022thermophoretic} and thermophoretic forces have been measured directly near walls \citep{helden2015direct}.
+\item Motivating question: where does a particle go above such a heater array, can it be held in the gas, and how does the answer depend on its size and conductivity?
+\end{itemize}
+
+\subsection{Related work and the gap}
+\begin{itemize}
+\item Thermophoresis near a plane wall in a uniform gradient: parallel motion \citep{keh2003thermophoresis}, normal motion \citep{chen1999thermophoretic,keh2006thermophoresis}; a sphere near a wall with coupled thermophoretic and thermocapillary effects \citep{faltas2026coupled}; a thermally active micromotor near an isothermal wall \citep{poddar2021steering}; oscillating aerosol particles \citep{faltas2025thermo}. All of these assume a uniform imposed gradient and a wall without creep.
+\item Thermal stress slip: Sone \citep{sone1972flow}; its effect on thermophoresis and photophoresis \citep{chang2012effects}, in a cavity \citep{li2017thermophoresis} and in suspensions \citep{chen2026thermophoresis}. With $C_h=3$ it reduces or reverses the thermophoresis of conducting particles, which matters here because silica and alumina particles then have $F$ near zero or negative.
+\item Thermophoresis in rarefied and non-uniform settings: direct simulation Monte Carlo (DSMC) of thermophoresis in rarefied gas \citep{gallis2002thermophoresis}; thermo-osmotic slip around a thermophoretic particle \citep{tsuji2023thermo}; gas motion induced by a discontinuous wall temperature \citep{taguchi2020motion}.
+\item Particles in cellular flows and above patterned surfaces: settling in cellular flows \citep{maxey1986gravitational}; phoresis in cellular flows \citep{volk2022phoresis,raynal2025experimental}; active particles guided by chemically patterned surfaces \citep{uspal2016guiding}. These show trapping and blockage in prescribed cells, but the cell and the phoretic field there are independent, while above a heater both come from the same wall temperature.
+\item Gap: no study has treated a particle above a wall with periodic temperature, nor kept the thermal creep along the wall together with finite size and wall reflections. As a result it is not known that the creep and thermophoresis together form a trap, nor what finite size does to it.
+\end{itemize}
+
+\subsection{Contributions and organisation}
+\begin{itemize}
+\item The creep cell of a sinusoidally heated wall and the point-particle trap: closed forms for the trap height $Z_c=1-F/\beta$, the circulation time and the largest settling ratio $G_c=\beta\mathrm{e}^{F/\beta-1}$ (\cref{sec:trap}).
+\item Exact structure valid at any size: the phase dependence \cref{eq:phase}, the first integral \cref{eq:first_integral}, which keeps the trapped orbits closed without gravity, and the focus criterion \cref{eq:trace}, which decides from the mobility functions alone whether a trap collects or loses particles once gravity acts.
+\item An exact solution for any $ka$ and gap, with temperature jump, frictional slip, thermal creep and thermal stress slip on the particle: multipoles with exact wall images for the temperature, and the reciprocal theorem with Blake-ring resistance problems for the motion (\cref{sec:analysis}), validated against Brenner, Keh and Chang, and an independent Hankel-transform solver.
+\item Results for realistic heater arrays: mobility functions, trap heights, focus rates and critical settling ratios against size and conductivity; trajectories, deposition maps on the hot and cold halves, and a design and sorting map for a \valPeriodDesign{}~$\mu$m array (\cref{sec:results}).
+\item Organisation: \cref{sec:formulation} formulation; \cref{sec:trap} creep cells and the trap; \cref{sec:analysis} exact solution; \cref{sec:results} results; \cref{sec:conclusion} conclusions; appendices with the mathematics.
+\end{itemize}

@@ -87,17 +87,7 @@ The auxiliary problems depend only on $H$ and $\lambda$, not on the thermal para
 \caption{Mobility functions and trajectories of a sphere above a heater array.}
 \label{alg:mobility}
 \begin{algorithmic}[1]
-\Require heights $H_j$ (with $H_j-1$ from 0.03 to 80), $\lambda=C_m\Kn$; $ka$, $\kappa$, $\tilde C_t$, $C_s$, $C_h$, $\beta$, $G$
-\For{each $H_j$} \Comment{independent of $ka$, $\kappa$, $\beta$}
-\State solve the auxiliary problems $(z)$, $(x)$, $(\Omega)$ by Blake rings; store $\hat{\bm{F}}$, $\hat{\bm{L}}$ and $\hat{\bm{t}}$ at the Gauss nodes
-\EndFor
-\For{each $H_j$ and each parameter set}
-\State solve \cref{eq:thermal_system} for $m=0,1$; evaluate \cref{eq:surface_gradient,eq:surface_curvature} at the Gauss nodes
-\State form $\bm{w}$ of \cref{eq:disturbance_bc} and project it on $\cos m\phi$, $\sin m\phi$ for $m=0,1$
-\State compute $U_z$, $U_x$, $\Omega_y$ from \cref{eq:uz,eq:ux_omega}; set $f_x$, $f_z$, $f_\Omega$ and $m$
-\EndFor
-\State spline $f_x$, $f_z$, $f_\Omega$, $m$ in $\ln(H-1)$; find $Z^*$, $G_c$ and $\operatorname{tr}J$ from \cref{eq:gc_exact,eq:trace}
-\State integrate \cref{eq:dynamics} until $H-1=\Kn$ (landing) or the end time (trapped)
+\Require heights $H_j$ (with $H_j-1$ from 0.03 to 80), $\lambda=C_m\Kn$; $ka$, $\kappa$, $\tilde C_t$, $C_s$, $C_h$, $\beta$, $G$ \For{each $H_j$} \Comment{independent of $ka$, $\kappa$, $\beta$} \State solve the auxiliary problems $(z)$, $(x)$, $(\Omega)$ by Blake rings; store $\hat{\bm{F}}$, $\hat{\bm{L}}$ and $\hat{\bm{t}}$ at the Gauss nodes \EndFor \For{each $H_j$ and each parameter set} \State solve \cref{eq:thermal_system} for $m=0,1$; evaluate \cref{eq:surface_gradient,eq:surface_curvature} at the Gauss nodes \State form $\bm{w}$ of \cref{eq:disturbance_bc} and project it on $\cos m\phi$, $\sin m\phi$ for $m=0,1$ \State compute $U_z$, $U_x$, $\Omega_y$ from \cref{eq:uz,eq:ux_omega}; set $f_x$, $f_z$, $f_\Omega$ and $m$ \EndFor \State spline $f_x$, $f_z$, $f_\Omega$, $m$ in $\ln(H-1)$; find $Z^*$, $G_c$ and $\operatorname{tr}J$ from \cref{eq:gc_exact,eq:trace} \State integrate \cref{eq:dynamics} until $H-1=\Kn$ (landing) or the end time (trapped)
 \end{algorithmic}
 \end{algorithm}
 
@@ -110,8 +100,7 @@ The truncations were checked in two ways at four heights, for PSL with $ka=0.2$ 
 \begin{tabular}{@{}lcccc@{}}
 \toprule
  & $H=1.05$ & $H=1.2$ & $H=2$ & $H=5$ \\
-\midrule
-$N_r\times1.3$, $K\times1.5$ & \valConvRingA & \valConvRingB & \valConvRingC & \valConvRingD \\
+\midrule $N_r\times1.3$, $K\times1.5$ & \valConvRingA & \valConvRingB & \valConvRingC & \valConvRingD \\
 $N_q\times1.5$, $N\times1.5$ & \valConvQuadA & \valConvQuadB & \valConvQuadC & \valConvQuadD \\
 $(N_r,K)$ & (\valConvNrA, \valConvKA) & (\valConvNrB, \valConvKB) & (\valConvNrC, \valConvKC) & (\valConvNrD, \valConvKD) \\
 $(N,N_q)$ & (\valConvNtA, \valConvNqA) & (\valConvNtB, \valConvNqB) & (\valConvNtC, \valConvNqC) & (\valConvNtD, \valConvNqD) \\

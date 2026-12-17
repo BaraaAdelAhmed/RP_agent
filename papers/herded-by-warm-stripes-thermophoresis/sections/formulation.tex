@@ -15,7 +15,7 @@ where $T_0$ is the mean absolute temperature, $A$ the amplitude of the temperatu
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\linewidth]{figures/fig1_schematic}
+\includegraphics[width=0.8\linewidth]{figures/fig1_schematic}
 \caption{A sphere of radius $a$ at height $h$ above a wall held at $T_w=T_0+A\sin kx$, with period $2\pi/k$. The wall is shaded by its temperature (hot stripes darker), the thin closed curves are streamlines of the creep cell that the wall drives in the gas, and the short arrows on the wall give the direction of the creep. The sphere translates with velocity $\bU$ and rotates with angular velocity $\Omega$; gravity $\bm{g}$ acts along $-z$.}
 \label{fig:schematic}
 \end{figure}
@@ -34,10 +34,8 @@ The problem is posed under the following assumptions; \cref{tab:range} collects 
 \caption{Physical parameters of a micro-heater array in air at 300~K and 1~atm ($\mu=1.85\times10^{-5}$~Pa~s, $\nu=1.57\times10^{-5}$~m$^2$/s, $k_f=0.0263$~W/(m~K), $\ell=0.068$~$\mu$m), for heater periods $2\pi/k$ of 50 to 200~$\mu$m, particle radii $a$ of 0.5 to 5~$\mu$m and amplitudes $A$ up to 10~K. Polystyrene latex (PSL), silica and alumina particles span the range of $\kappa$. The values are computed by \texttt{code/realistic\_range.py}.}
 \label{tab:range}
 \begin{tabular}{@{}lll@{}}
-\toprule
-Quantity & Definition & Range \\
-\midrule
-radius to period & $ka$ & \valKaRangeMin{} to \valKaRangeMax{} \\
+\toprule Quantity & Definition & Range \\
+\midrule radius to period & $ka$ & \valKaRangeMin{} to \valKaRangeMax{} \\
 Knudsen number & $\Kn=\ell/a$ & 0.014 to 0.14 \\
 conductivity ratio & $\kappa=k_p/k_f$ & 5.7 (PSL), 53 (silica), 1140 (alumina) \\
 Brock factor & $F$, \cref{eq:brock} & \valFminRange{} to \valFmaxRange{} \\

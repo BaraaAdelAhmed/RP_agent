@@ -1,9 +1,10 @@
 \documentclass[11pt]{article}
+\DeclareUnicodeCharacter{2009}{\,}
 \usepackage[T1]{fontenc}
 \usepackage[margin=2cm]{geometry}
 \usepackage{amsmath,amssymb,bm,mathtools}
 \usepackage{graphicx}
-\usepackage{booktabs,multirow}
+\usepackage{booktabs}
 \usepackage{algorithm}
 \usepackage{algpseudocode}
 \usepackage{xcolor}
@@ -29,7 +30,6 @@
 \setlength{\emergencystretch}{2em}
 
 \newcommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}
-\newcommand{\figplaceholder}[1]{\fbox{\parbox[c][0.28\textwidth][c]{0.9\linewidth}{\centering\small #1}}}
 \newif\ifshowfindings \showfindingstrue
 \newcommand{\finding}[1]{\ifshowfindings\textcolor{blue}{#1}\else#1\fi}
 
@@ -156,7 +156,7 @@
 \newcommand{\valPeDesign}{12502}
 \newcommand{\valPeRangeMax}{25422}
 \newcommand{\valPeRangeMin}{2307}
-\newcommand{\valPeThMax}{0.03}
+\newcommand{\valPeThMax}{0.028}
 \newcommand{\valPeriodDesign}{100}
 \newcommand{\valRaMax}{\ensuremath{3\times10^{-5}}}
 \newcommand{\valRepMax}{0.025}
@@ -191,13 +191,6 @@
 % rp-numbers:end
 \begin{document}
 
-% Candidate titles (notes/title_options.md); the title chosen by the author is active below.
-% 0. Thermophoretic trapping of a spherical aerosol above a micro-heater array   [CHOSEN by the author]
-% 1. Thermophoresis of an aerosol sphere above a sinusoidally heated wall with thermal creep along the wall
-% 2. An exact multipole theory of thermophoresis and wall thermal creep for a sphere above a periodically heated plane
-% 3. Thermal creep along a striped heater traps aerosol particles above it
-% 4. Where do aerosol particles land on a striped heater? Thermophoresis, wall thermal creep and finite-size trapping
-% 5. Herded by warm stripes: thermophoretic trapping of aerosol spheres above a micro-heater array
 \title{Thermophoretic trapping of a spherical aerosol above a micro-heater array}
 \author{Baraa A. Ahmed\\[2pt]
 \small Institute of Basic and Applied Science, College of Engineering and Technology,\\
@@ -216,9 +209,7 @@
 \input{sections/results}
 \input{sections/conclusion}
 
-\appendix
-\crefalias{section}{appendix}
-\crefalias{subsection}{subappendix}
+\appendix \crefalias{section}{appendix} \crefalias{subsection}{subappendix}
 \input{sections/appendix}
 
 \bibliographystyle{unsrtnat}
