@@ -135,5 +135,5 @@ sentence) was rewritten. The re-run is clean. No prior papers were placed in `in
 - The blue findings switch to black with `\showfindingsfalse` in `main.tex`.
 - To see the changes: the word diff `notes/draft2_word_diff.txt`, or `latexdiff versions/v3/main.tex main.tex` on a
   machine with LaTeX (`diff.tex` is written when latexdiff is available).
-- Open question for you: the value of C_h. Silica's landing side depends on it. If you have a preferred value from
-  experiment, the tables can be recomputed with it.
+- C_h: the author chose to keep C_h = 3 (the value of Chang and Keh 2012) for all results. The sensitivity paragraph
+  in Sec. 5.3 stays, so readers can see how the landing side of good conductors would change with C_h.
