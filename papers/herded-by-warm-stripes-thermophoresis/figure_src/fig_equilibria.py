@@ -46,7 +46,6 @@ savefig(fig, "n1_settling")
 for Kn, nm in zip(KN_SET, ("Lo", "Mid", "Hi")):
     record(f"MContact{nm}", d[f"m_{Kn}"][0], fmt="{:.3f}", desc=f"settling mobility M at gap {Hg[0] - 1:.2f}, Kn = {Kn}")
 record("MContactNoSlip", 1.0 / brenner(Hg[0]), fmt="{:.3f}", desc=f"Brenner settling mobility at gap {Hg[0] - 1:.2f}")
-record("GapMin", Hg[0] - 1, fmt="{:.2f}", desc="smallest tabulated gap (h - a)/a")
 
 # ---------------------------------------------------------------- N2: equilibrium heights against G/G_c
 fig, axs = plt.subplots(1, 2, figsize=(FULL, 2.6), sharey=True)

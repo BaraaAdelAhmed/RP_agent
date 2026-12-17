@@ -102,7 +102,7 @@ record("GlevDesignSilica", data[(53.0, 0.03)][i, 4], fmt="{:.2f}", desc="levitat
 record("GcDesignSilica", data[(53.0, 0.03)][i, 1], fmt="{:.3f}", desc="exact G_c, silica, ka = 0.157")
 
 # numbers: largest shift of the trap from the point-particle height, and G_c at the design size
-for kap, name in [(5.7, "PSL"), (53.0, "Silica"), (0.5, "Low"), (1000.0, "Alumina")]:
+for kap, name in [(5.7, "PSL"), (53.0, "Silica"), (0.5, "Low"), (2.0, "Two"), (1000.0, "Alumina")]:
     d = data[(kap, 0.03)]
     Zc = point_trap(solver.brock_factor(kap, 0.03), 1.0)["Zc"]
     ok = np.isfinite(d[:, 0])

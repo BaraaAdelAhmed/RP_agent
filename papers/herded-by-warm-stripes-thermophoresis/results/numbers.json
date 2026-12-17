@@ -402,7 +402,7 @@
   "desc": "rms Brownian distance (um) from the focus, design PSL particle, A = 1 K",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.798101
+  "recorded_at": 1797482843.1090794
  },
  "BuoyCreepMax": {
   "value": 0.0010945686279674716,
@@ -737,6 +737,15 @@
   "source": "code/convergence.py",
   "recorded_at": 1797465785.4296172
  },
+ "CreepRatioThree": {
+  "value": 104.41118316959961,
+  "fmt": "{:.0f}",
+  "text": "104",
+  "desc": "creep part of f_x of the sphere as % of the point value, H = 3, ka = 0.2 (Faxen curvature term)",
+  "unit": "",
+  "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_mobility.py",
+  "recorded_at": 1797482982.2982438
+ },
  "FAlumina": {
   "value": -0.025563495174318242,
   "fmt": "{:.3f}",
@@ -744,7 +753,7 @@
   "desc": "Brock factor with C_h = 3, kappa = 1000, Kn = 0.03",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482578.0223415
+  "recorded_at": 1797482833.6559944
  },
  "FLow": {
   "value": 0.7876421494407843,
@@ -753,7 +762,7 @@
   "desc": "Brock factor with C_h = 3, kappa = 0.5, Kn = 0.03",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482578.0206273
+  "recorded_at": 1797482833.6543462
  },
  "FPSL": {
   "value": 0.2201684758864966,
@@ -762,7 +771,7 @@
   "desc": "Brock factor with C_h = 3, PSL, Kn = 0.03",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482578.0164504
+  "recorded_at": 1797482833.6509154
  },
  "FSilica": {
   "value": 0.006352232105309323,
@@ -771,7 +780,7 @@
   "desc": "Brock factor with C_h = 3, silica, Kn = 0.03",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482578.0187547
+  "recorded_at": 1797482833.6527321
  },
  "FarDevXOne": {
   "value": 4.291312558305704,
@@ -816,7 +825,7 @@
   "desc": "largest relative drift of I along integrated orbits",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482581.3233285
+  "recorded_at": 1797482837.1650476
  },
  "FmaxRange": {
   "value": 0.23853386017504288,
@@ -843,7 +852,7 @@
   "desc": "tr J/sqrt(det J) at G = 0.2, ka = 0.157, kappa = 1000.0",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482578.0108962
+  "recorded_at": 1797482833.645417
  },
  "FocusDesignLow": {
   "value": -0.35797884404941915,
@@ -852,7 +861,7 @@
   "desc": "tr J/sqrt(det J) at G = 0.2, ka = 0.157, kappa = 0.5",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482577.9999695
+  "recorded_at": 1797482833.6247652
  },
  "FocusDesignPSL": {
   "value": -0.12155528495953981,
@@ -861,7 +870,7 @@
   "desc": "tr J/sqrt(det J) at G = 0.2, ka = 0.157, kappa = 5.7",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482577.979403
+  "recorded_at": 1797482833.606674
  },
  "FocusDesignSilica": {
   "value": -0.10037577068862465,
@@ -870,7 +879,16 @@
   "desc": "tr J/sqrt(det J) at G = 0.2, ka = 0.157, kappa = 53.0",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482577.9899397
+  "recorded_at": 1797482833.6158502
+ },
+ "FocusDesignTwo": {
+  "value": -0.17944521163955746,
+  "fmt": "{:.3f}",
+  "text": "\\ensuremath{-0.179}",
+  "desc": "tr J/sqrt(det J) at G = 0.2, ka = 0.157, kappa = 2.0",
+  "unit": "",
+  "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
+  "recorded_at": 1797482833.634981
  },
  "FoldSilicaG": {
   "value": 1.2213138574597984,
@@ -888,7 +906,7 @@
   "desc": "f_x/f_x^point at H-1 = 0.03, ka = 0.2, PSL",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_mobility.py",
-  "recorded_at": 1797481996.2668943
+  "recorded_at": 1797482981.8230507
  },
  "FxThreeRatio": {
   "value": 1.0903000928677722,
@@ -897,7 +915,7 @@
   "desc": "f_x/f_x^point at H = 3, ka = 0.2, PSL",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_mobility.py",
-  "recorded_at": 1797481996.270784
+  "recorded_at": 1797482981.8277283
  },
  "FzContactRatio": {
   "value": 0.3287758654038264,
@@ -906,7 +924,7 @@
   "desc": "f_z/f_z^point at H-1 = 0.03, ka = 0.2, PSL",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_mobility.py",
-  "recorded_at": 1797481996.2691708
+  "recorded_at": 1797482981.825641
  },
  "FzThreeRatio": {
   "value": 0.9752113792451906,
@@ -915,7 +933,7 @@
   "desc": "f_z/f_z^point at H = 3, ka = 0.2, PSL",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_mobility.py",
-  "recorded_at": 1797481996.272747
+  "recorded_at": 1797482981.8343425
  },
  "GDesignOneK": {
   "value": 0.20697188402115144,
@@ -924,16 +942,7 @@
   "desc": "settling ratio of the design PSL particle (a = 2.5 um) at A = 1 K, 100 um array",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.7943754
- },
- "GapMin": {
-  "value": 0.030000000000000027,
-  "fmt": "{:.2f}",
-  "text": "0.03",
-  "desc": "smallest tabulated gap (h - a)/a",
-  "unit": "",
-  "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_equilibria.py",
-  "recorded_at": 1797482597.3909435
+  "recorded_at": 1797482843.1048832
  },
  "GcDesignPSL": {
   "value": 0.5786040926692486,
@@ -942,7 +951,7 @@
   "desc": "exact G_c, PSL, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482578.0144656
+  "recorded_at": 1797482833.6491005
  },
  "GcDesignRatio": {
   "value": 1.261996147030757,
@@ -951,7 +960,7 @@
   "desc": "exact/point G_c, PSL, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.787991
+  "recorded_at": 1797482843.0979483
  },
  "GcDesignSilica": {
   "value": 0.44234732130169657,
@@ -960,7 +969,7 @@
   "desc": "exact G_c, silica, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482577.9712312
+  "recorded_at": 1797482833.597409
  },
  "GcKnSpread": {
   "value": 2.3740968143747683,
@@ -969,7 +978,7 @@
   "desc": "% spread of G_c over Kn = 0.01-0.1, silica, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482577.9651654
+  "recorded_at": 1797482833.591644
  },
  "GcPointPSL": {
   "value": 0.4584832481704455,
@@ -978,7 +987,7 @@
   "desc": "point G_c, PSL",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482578.0239475
+  "recorded_at": 1797482833.6577182
  },
  "GlevDesignPSL": {
   "value": 2.384005071926877,
@@ -987,7 +996,7 @@
   "desc": "levitation limit G_l, PSL, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482577.9671628
+  "recorded_at": 1797482833.5937405
  },
  "GlevDesignSilica": {
   "value": 0.5402907075107243,
@@ -996,7 +1005,7 @@
   "desc": "levitation limit G_l, silica, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482577.969121
+  "recorded_at": 1797482833.595726
  },
  "HcRangeMax": {
   "value": 61.0955323893523,
@@ -1023,7 +1032,7 @@
   "desc": "H of the hot-line node, PSL, ka = 0.157, G = 1.2 G_c",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.6298892
+  "recorded_at": 1797482842.910465
  },
  "HotAluminaEight": {
   "value": 67.08333333333333,
@@ -1131,7 +1140,7 @@
   "desc": "kappa where f_x(H=3, ka=0.2, Kn=0.03, beta=1) = 0",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_mobility.py",
-  "recorded_at": 1797481996.4260716
+  "recorded_at": 1797482982.0049598
  },
  "KnWallMax": {
   "value": 0.008545132017764237,
@@ -1158,7 +1167,7 @@
   "desc": "smallest ka with G_l > 1.01 G_c, silica",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.804235
+  "recorded_at": 1797482843.1178715
  },
  "LevOpenSilicaMicron": {
   "value": 1.766911965609148,
@@ -1167,7 +1176,7 @@
   "desc": "radius (um) at which the silica levitation band opens, 100 um array",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.8059855
+  "recorded_at": 1797482843.1198652
  },
  "MContactHi": {
   "value": 0.05857878507371007,
@@ -1230,7 +1239,7 @@
   "desc": "orbits per e-fold of contraction toward the focus, G = 0.2, ka = 0.157, kappa = 1000.0",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482578.012664
+  "recorded_at": 1797482833.6474118
  },
  "OrbitsEfoldLow": {
   "value": 0.889186306607124,
@@ -1239,7 +1248,7 @@
   "desc": "orbits per e-fold of contraction toward the focus, G = 0.2, ka = 0.157, kappa = 0.5",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482578.0016897
+  "recorded_at": 1797482833.6263897
  },
  "OrbitsEfoldPSL": {
   "value": 2.6186429186500733,
@@ -1248,7 +1257,7 @@
   "desc": "orbits per e-fold of contraction toward the focus, G = 0.2, ka = 0.157, kappa = 5.7",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482577.981315
+  "recorded_at": 1797482833.6085253
  },
  "OrbitsEfoldSilica": {
   "value": 3.1711824875668326,
@@ -1257,7 +1266,16 @@
   "desc": "orbits per e-fold of contraction toward the focus, G = 0.2, ka = 0.157, kappa = 53.0",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482577.9917068
+  "recorded_at": 1797482833.617496
+ },
+ "OrbitsEfoldTwo": {
+  "value": 1.7738555588942864,
+  "fmt": "{:.0f}",
+  "text": "2",
+  "desc": "orbits per e-fold of contraction toward the focus, G = 0.2, ka = 0.157, kappa = 2.0",
+  "unit": "",
+  "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
+  "recorded_at": 1797482833.636764
  },
  "PeDesign": {
   "value": 12502.132189663364,
@@ -1266,7 +1284,7 @@
   "desc": "Brownian Peclet number U_ref/(kD), design particle, A = 1 K",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.7962372
+  "recorded_at": 1797482843.107064
  },
  "PeRangeMax": {
   "value": 25422.368732808573,
@@ -1302,7 +1320,7 @@
   "desc": "heater period (um) of the design array",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.7916596
+  "recorded_at": 1797482843.10262
  },
  "RaMax": {
   "value": 3.0237999389128526e-05,
@@ -1329,7 +1347,7 @@
   "desc": "% change of f_x from C_h=0 to 3, silica, Kn=0.1, H=1.5, ka=0.2",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_mobility.py",
-  "recorded_at": 1797481996.908681
+  "recorded_at": 1797482982.4993923
  },
  "StressSlipSilicaZ": {
   "value": -47.81995502143107,
@@ -1338,7 +1356,7 @@
   "desc": "% change of f_z from C_h=0 to 3, silica, Kn=0.1, H=1.5, ka=0.2",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_mobility.py",
-  "recorded_at": 1797481996.9118216
+  "recorded_at": 1797482982.5028884
  },
  "SymMax": {
   "value": 2.2165631682621193e-17,
@@ -1680,7 +1698,7 @@
   "desc": "Table 4 F, kappa = 1000.0, Kn = 0.03, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.8864973
+  "recorded_at": 1797482843.2028623
  },
  "TfourFLow": {
   "value": 0.7876421494407843,
@@ -1689,7 +1707,7 @@
   "desc": "Table 4 F, kappa = 0.5, Kn = 0.03, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.811344
+  "recorded_at": 1797482843.126637
  },
  "TfourFPSL": {
   "value": 0.2201684758864966,
@@ -1698,7 +1716,7 @@
   "desc": "Table 4 F, kappa = 5.7, Kn = 0.03, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.8503509
+  "recorded_at": 1797482843.16457
  },
  "TfourFPSLKnHi": {
   "value": 0.1969990346559223,
@@ -1707,7 +1725,7 @@
   "desc": "Table 4 F, kappa = 5.7, Kn = 0.1, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.9217372
+  "recorded_at": 1797482843.2450285
  },
  "TfourFPSLKnLo": {
   "value": 0.2436749115678673,
@@ -1716,7 +1734,7 @@
   "desc": "Table 4 F, kappa = 5.7, Kn = 0.01, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.9026842
+  "recorded_at": 1797482843.2229857
  },
  "TfourFSilica": {
   "value": 0.006352232105309323,
@@ -1725,7 +1743,7 @@
   "desc": "Table 4 F, kappa = 53.0, Kn = 0.03, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.86832
+  "recorded_at": 1797482843.1837375
  },
  "TfourFSilicaKnHi": {
   "value": 0.015249141315129673,
@@ -1734,7 +1752,7 @@
   "desc": "Table 4 F, kappa = 53.0, Kn = 0.1, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.954656
+  "recorded_at": 1797482843.284511
  },
  "TfourFSilicaKnLo": {
   "value": 0.022831863789907585,
@@ -1743,7 +1761,7 @@
   "desc": "Table 4 F, kappa = 53.0, Kn = 0.01, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.9379025
+  "recorded_at": 1797482843.2649214
  },
  "TfourFTwo": {
   "value": 0.4632357583040713,
@@ -1752,7 +1770,7 @@
   "desc": "Table 4 F, kappa = 2.0, Kn = 0.03, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.828753
+  "recorded_at": 1797482843.1460547
  },
  "TfourFocAlumina": {
   "value": -0.09804232824463167,
@@ -1761,7 +1779,7 @@
   "desc": "Table 4 Foc, kappa = 1000.0, Kn = 0.03, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.8970826
+  "recorded_at": 1797482843.216252
  },
  "TfourFocLow": {
   "value": -0.35889670071278107,
@@ -1770,7 +1788,7 @@
   "desc": "Table 4 Foc, kappa = 0.5, Kn = 0.03, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.8228803
+  "recorded_at": 1797482843.139673
  },
  "TfourFocPSL": {
   "value": -0.1209353247138718,
@@ -1779,7 +1797,7 @@
   "desc": "Table 4 Foc, kappa = 5.7, Kn = 0.03, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.8624382
+  "recorded_at": 1797482843.176943
  },
  "TfourFocPSLKnHi": {
   "value": -0.1120375539007943,
@@ -1788,7 +1806,7 @@
   "desc": "Table 4 Foc, kappa = 5.7, Kn = 0.1, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.9323268
+  "recorded_at": 1797482843.25833
  },
  "TfourFocPSLKnLo": {
   "value": -0.12682532800350818,
@@ -1797,7 +1815,7 @@
   "desc": "Table 4 Foc, kappa = 5.7, Kn = 0.01, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.9159384
+  "recorded_at": 1797482843.2380939
  },
  "TfourFocSilica": {
   "value": -0.09984218152740423,
@@ -1806,7 +1824,7 @@
   "desc": "Table 4 Foc, kappa = 53.0, Kn = 0.03, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.880715
+  "recorded_at": 1797482843.1962297
  },
  "TfourFocSilicaKnHi": {
   "value": -0.09562620379231201,
@@ -1815,7 +1833,7 @@
   "desc": "Table 4 Foc, kappa = 53.0, Kn = 0.1, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.965362
+  "recorded_at": 1797482843.296733
  },
  "TfourFocSilicaKnLo": {
   "value": -0.10271695193792021,
@@ -1824,7 +1842,7 @@
   "desc": "Table 4 Foc, kappa = 53.0, Kn = 0.01, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.948582
+  "recorded_at": 1797482843.2779326
  },
  "TfourFocTwo": {
   "value": -0.1786659034598742,
@@ -1833,7 +1851,7 @@
   "desc": "Table 4 Foc, kappa = 2.0, Kn = 0.03, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.843712
+  "recorded_at": 1797482843.1582072
  },
  "TfourFreqAlumina": {
   "value": 0.9933649778591711,
@@ -1842,7 +1860,7 @@
   "desc": "Table 4 Freq, kappa = 1000.0, Kn = 0.03, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.8988173
+  "recorded_at": 1797482843.2183936
  },
  "TfourFreqLow": {
   "value": 1.1064187681091562,
@@ -1851,7 +1869,7 @@
   "desc": "Table 4 Freq, kappa = 0.5, Kn = 0.03, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.8247094
+  "recorded_at": 1797482843.1416218
  },
  "TfourFreqPSL": {
   "value": 0.9939096291412719,
@@ -1860,7 +1878,7 @@
   "desc": "Table 4 Freq, kappa = 5.7, Kn = 0.03, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.8643093
+  "recorded_at": 1797482843.1790137
  },
  "TfourFreqPSLKnHi": {
   "value": 0.9946119457227248,
@@ -1869,7 +1887,7 @@
   "desc": "Table 4 Freq, kappa = 5.7, Kn = 0.1, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.9340596
+  "recorded_at": 1797482843.260397
  },
  "TfourFreqPSLKnLo": {
   "value": 0.9937603780205712,
@@ -1878,7 +1896,7 @@
   "desc": "Table 4 Freq, kappa = 5.7, Kn = 0.01, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.917871
+  "recorded_at": 1797482843.2404287
  },
  "TfourFreqSilica": {
   "value": 0.9934113101657999,
@@ -1887,7 +1905,7 @@
   "desc": "Table 4 Freq, kappa = 53.0, Kn = 0.03, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.882575
+  "recorded_at": 1797482843.1982672
  },
  "TfourFreqSilicaKnHi": {
   "value": 0.9942693861627256,
@@ -1896,7 +1914,7 @@
   "desc": "Table 4 Freq, kappa = 53.0, Kn = 0.1, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.967446
+  "recorded_at": 1797482843.2988224
  },
  "TfourFreqSilicaKnLo": {
   "value": 0.993170332178745,
@@ -1905,7 +1923,7 @@
   "desc": "Table 4 Freq, kappa = 53.0, Kn = 0.01, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.9504564
+  "recorded_at": 1797482843.2800524
  },
  "TfourFreqTwo": {
   "value": 0.9961702951316795,
@@ -1914,7 +1932,7 @@
   "desc": "Table 4 Freq, kappa = 2.0, Kn = 0.03, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.845829
+  "recorded_at": 1797482843.160113
  },
  "TfourGcAlumina": {
   "value": 0.4258376193658974,
@@ -1923,7 +1941,7 @@
   "desc": "Table 4 Gc, kappa = 1000.0, Kn = 0.03, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.8937316
+  "recorded_at": 1797482843.2114103
  },
  "TfourGcLow": {
   "value": 1.9183950479123486,
@@ -1932,7 +1950,7 @@
   "desc": "Table 4 Gc, kappa = 0.5, Kn = 0.03, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.8191116
+  "recorded_at": 1797482843.135563
  },
  "TfourGcPSL": {
   "value": 0.5786040926692486,
@@ -1941,7 +1959,7 @@
   "desc": "Table 4 Gc, kappa = 5.7, Kn = 0.03, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.8585792
+  "recorded_at": 1797482843.172816
  },
  "TfourGcPSLKnHi": {
   "value": 0.5539806002154565,
@@ -1950,7 +1968,7 @@
   "desc": "Table 4 Gc, kappa = 5.7, Kn = 0.1, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.9288564
+  "recorded_at": 1797482843.253302
  },
  "TfourGcPSLKnLo": {
   "value": 0.6003360356543178,
@@ -1959,7 +1977,7 @@
   "desc": "Table 4 Gc, kappa = 5.7, Kn = 0.01, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.909955
+  "recorded_at": 1797482843.2327044
  },
  "TfourGcSilica": {
   "value": 0.44234732130169657,
@@ -1968,7 +1986,7 @@
   "desc": "Table 4 Gc, kappa = 53.0, Kn = 0.03, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.876832
+  "recorded_at": 1797482843.1922336
  },
  "TfourGcSilicaKnHi": {
   "value": 0.4426608495315371,
@@ -1977,7 +1995,7 @@
   "desc": "Table 4 Gc, kappa = 53.0, Kn = 0.1, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.961632
+  "recorded_at": 1797482843.2927277
  },
  "TfourGcSilicaKnLo": {
   "value": 0.45293534610629493,
@@ -1986,7 +2004,7 @@
   "desc": "Table 4 Gc, kappa = 53.0, Kn = 0.01, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.944744
+  "recorded_at": 1797482843.2736747
  },
  "TfourGcTwo": {
   "value": 0.8307285307724217,
@@ -1995,7 +2013,7 @@
   "desc": "Table 4 Gc, kappa = 2.0, Kn = 0.03, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.8395548
+  "recorded_at": 1797482843.1540358
  },
  "TfourGlAlumina": {
   "value": 0.43616474292443985,
@@ -2004,7 +2022,7 @@
   "desc": "Table 4 Gl, kappa = 1000.0, Kn = 0.03, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.8954706
+  "recorded_at": 1797482843.21414
  },
  "TfourGlLow": {
   "value": 4.444765870100412,
@@ -2013,7 +2031,7 @@
   "desc": "Table 4 Gl, kappa = 0.5, Kn = 0.03, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.8209834
+  "recorded_at": 1797482843.1376095
  },
  "TfourGlPSL": {
   "value": 2.384005071926877,
@@ -2022,7 +2040,7 @@
   "desc": "Table 4 Gl, kappa = 5.7, Kn = 0.03, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.8604774
+  "recorded_at": 1797482843.1748304
  },
  "TfourGlPSLKnHi": {
   "value": 1.2463736474441625,
@@ -2031,7 +2049,7 @@
   "desc": "Table 4 Gl, kappa = 5.7, Kn = 0.1, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.930563
+  "recorded_at": 1797482843.2562115
  },
  "TfourGlPSLKnLo": {
   "value": 3.5369056529804195,
@@ -2040,7 +2058,7 @@
   "desc": "Table 4 Gl, kappa = 5.7, Kn = 0.01, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.913952
+  "recorded_at": 1797482843.2351532
  },
  "TfourGlSilica": {
   "value": 0.5402907075107243,
@@ -2049,7 +2067,7 @@
   "desc": "Table 4 Gl, kappa = 53.0, Kn = 0.03, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.878836
+  "recorded_at": 1797482843.1942387
  },
  "TfourGlSilicaKnHi": {
   "value": 0.5658988737032214,
@@ -2058,7 +2076,7 @@
   "desc": "Table 4 Gl, kappa = 53.0, Kn = 0.1, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.9634368
+  "recorded_at": 1797482843.294731
  },
  "TfourGlSilicaKnLo": {
   "value": 0.7962519509285262,
@@ -2067,7 +2085,7 @@
   "desc": "Table 4 Gl, kappa = 53.0, Kn = 0.01, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.9465718
+  "recorded_at": 1797482843.275755
  },
  "TfourGlTwo": {
   "value": 3.6589910501646834,
@@ -2076,7 +2094,7 @@
   "desc": "Table 4 Gl, kappa = 2.0, Kn = 0.03, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.841677
+  "recorded_at": 1797482843.1562073
  },
  "TfourGptAlumina": {
   "value": 0.3585943422821836,
@@ -2085,7 +2103,7 @@
   "desc": "Table 4 Gpt, kappa = 1000.0, Kn = 0.03, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.892013
+  "recorded_at": 1797482843.2094135
  },
  "TfourGptLow": {
   "value": 0.8086752608877172,
@@ -2094,7 +2112,7 @@
   "desc": "Table 4 Gpt, kappa = 0.5, Kn = 0.03, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.8172526
+  "recorded_at": 1797482843.133595
  },
  "TfourGptPSL": {
   "value": 0.4584832481704455,
@@ -2103,7 +2121,7 @@
   "desc": "Table 4 Gpt, kappa = 5.7, Kn = 0.03, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.8565652
+  "recorded_at": 1797482843.1707819
  },
  "TfourGptPSLKnHi": {
   "value": 0.44798256472721915,
@@ -2112,7 +2130,7 @@
   "desc": "Table 4 Gpt, kappa = 5.7, Kn = 0.1, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.927029
+  "recorded_at": 1797482843.2513456
  },
  "TfourGptPSLKnLo": {
   "value": 0.4693882215560464,
@@ -2121,7 +2139,7 @@
   "desc": "Table 4 Gpt, kappa = 5.7, Kn = 0.01, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.908282
+  "recorded_at": 1797482843.2290297
  },
  "TfourGptSilica": {
   "value": 0.37022373463378466,
@@ -2130,7 +2148,7 @@
   "desc": "Table 4 Gpt, kappa = 53.0, Kn = 0.03, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.874798
+  "recorded_at": 1797482843.1902366
  },
  "TfourGptSilicaKnHi": {
   "value": 0.37353227766769037,
@@ -2139,7 +2157,7 @@
   "desc": "Table 4 Gpt, kappa = 53.0, Kn = 0.1, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.9599469
+  "recorded_at": 1797482843.2906435
  },
  "TfourGptSilicaKnLo": {
   "value": 0.37637543507851545,
@@ -2148,7 +2166,7 @@
   "desc": "Table 4 Gpt, kappa = 53.0, Kn = 0.01, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.9430697
+  "recorded_at": 1797482843.2710125
  },
  "TfourGptTwo": {
   "value": 0.5846369388894305,
@@ -2157,7 +2175,7 @@
   "desc": "Table 4 Gpt, kappa = 2.0, Kn = 0.03, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.8351114
+  "recorded_at": 1797482843.1520655
  },
  "TfourZptAlumina": {
   "value": 1.0255634951743182,
@@ -2166,7 +2184,7 @@
   "desc": "Table 4 Zpt, kappa = 1000.0, Kn = 0.03, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.88838
+  "recorded_at": 1797482843.2052255
  },
  "TfourZptLow": {
   "value": 0.21235785055921574,
@@ -2175,7 +2193,7 @@
   "desc": "Table 4 Zpt, kappa = 0.5, Kn = 0.03, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.8134806
+  "recorded_at": 1797482843.1293135
  },
  "TfourZptPSL": {
   "value": 0.7798315241135034,
@@ -2184,7 +2202,7 @@
   "desc": "Table 4 Zpt, kappa = 5.7, Kn = 0.03, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.8524315
+  "recorded_at": 1797482843.1667209
  },
  "TfourZptPSLKnHi": {
   "value": 0.8030009653440777,
@@ -2193,7 +2211,7 @@
   "desc": "Table 4 Zpt, kappa = 5.7, Kn = 0.1, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.923553
+  "recorded_at": 1797482843.2472498
  },
  "TfourZptPSLKnLo": {
   "value": 0.7563250884321326,
@@ -2202,7 +2220,7 @@
   "desc": "Table 4 Zpt, kappa = 5.7, Kn = 0.01, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.9046009
+  "recorded_at": 1797482843.224994
  },
  "TfourZptSilica": {
   "value": 0.9936477678946907,
@@ -2211,7 +2229,7 @@
   "desc": "Table 4 Zpt, kappa = 53.0, Kn = 0.03, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.8705456
+  "recorded_at": 1797482843.1861777
  },
  "TfourZptSilicaKnHi": {
   "value": 0.9847508586848703,
@@ -2220,7 +2238,7 @@
   "desc": "Table 4 Zpt, kappa = 53.0, Kn = 0.1, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.9565527
+  "recorded_at": 1797482843.2865622
  },
  "TfourZptSilicaKnLo": {
   "value": 0.9771681362100925,
@@ -2229,7 +2247,7 @@
   "desc": "Table 4 Zpt, kappa = 53.0, Kn = 0.01, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.9397092
+  "recorded_at": 1797482843.267017
  },
  "TfourZptTwo": {
   "value": 0.5367642416959286,
@@ -2238,7 +2256,7 @@
   "desc": "Table 4 Zpt, kappa = 2.0, Kn = 0.03, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.8311007
+  "recorded_at": 1797482843.1481047
  },
  "TfourZsAlumina": {
   "value": 1.033286477550536,
@@ -2247,7 +2265,7 @@
   "desc": "Table 4 Zs, kappa = 1000.0, Kn = 0.03, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.890183
+  "recorded_at": 1797482843.2073271
  },
  "TfourZsLow": {
   "value": 0.2521308904870734,
@@ -2256,7 +2274,7 @@
   "desc": "Table 4 Zs, kappa = 0.5, Kn = 0.03, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.8153858
+  "recorded_at": 1797482843.1314013
  },
  "TfourZsPSL": {
   "value": 0.787881851035345,
@@ -2265,7 +2283,7 @@
   "desc": "Table 4 Zs, kappa = 5.7, Kn = 0.03, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.8544989
+  "recorded_at": 1797482843.1687415
  },
  "TfourZsPSLKnHi": {
   "value": 0.810011535136867,
@@ -2274,7 +2292,7 @@
   "desc": "Table 4 Zs, kappa = 5.7, Kn = 0.1, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.925277
+  "recorded_at": 1797482843.2492957
  },
  "TfourZsPSLKnLo": {
   "value": 0.7647184685304865,
@@ -2283,7 +2301,7 @@
   "desc": "Table 4 Zs, kappa = 5.7, Kn = 0.01, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.9064436
+  "recorded_at": 1797482843.2270267
  },
  "TfourZsSilica": {
   "value": 1.001394544495768,
@@ -2292,7 +2310,7 @@
   "desc": "Table 4 Zs, kappa = 53.0, Kn = 0.03, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.8726938
+  "recorded_at": 1797482843.1882803
  },
  "TfourZsSilicaKnHi": {
   "value": 0.9914794656951995,
@@ -2301,7 +2319,7 @@
   "desc": "Table 4 Zs, kappa = 53.0, Kn = 0.1, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.9583066
+  "recorded_at": 1797482843.2885363
  },
  "TfourZsSilicaKnLo": {
   "value": 0.9852495714025383,
@@ -2310,7 +2328,7 @@
   "desc": "Table 4 Zs, kappa = 53.0, Kn = 0.01, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.9413972
+  "recorded_at": 1797482843.269077
  },
  "TfourZsTwo": {
   "value": 0.5462417692578254,
@@ -2319,7 +2337,7 @@
   "desc": "Table 4 Zs, kappa = 2.0, Kn = 0.03, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.8329484
+  "recorded_at": 1797482843.1501064
  },
  "TorbRangeMax": {
   "value": 281.7694859392286,
@@ -2364,7 +2382,7 @@
   "desc": "largest tabulated ka with a centre, kappa=1000.0",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482578.0050433
+  "recorded_at": 1797482833.6401975
  },
  "TrapKaMaxLow": {
   "value": 0.6132375635,
@@ -2373,7 +2391,7 @@
   "desc": "largest tabulated ka with a centre, kappa=0.5",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482577.9956949
+  "recorded_at": 1797482833.6206975
  },
  "TrapKaMaxPSL": {
   "value": 1.0,
@@ -2382,7 +2400,7 @@
   "desc": "largest tabulated ka with a centre, kappa=5.7",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482577.974929
+  "recorded_at": 1797482833.6010346
  },
  "TrapKaMaxSilica": {
   "value": 1.0,
@@ -2391,7 +2409,16 @@
   "desc": "largest tabulated ka with a centre, kappa=53.0",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482577.985285
+  "recorded_at": 1797482833.6119225
+ },
+ "TrapKaMaxTwo": {
+  "value": 1.0,
+  "fmt": "{:.2f}",
+  "text": "1.00",
+  "desc": "largest tabulated ka with a centre, kappa=2.0",
+  "unit": "",
+  "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
+  "recorded_at": 1797482833.6305597
  },
  "TrapKaTenAlumina": {
   "value": 0.569726631987921,
@@ -2400,7 +2427,7 @@
   "desc": "smallest ka at which kh* departs from 1 - F/beta by 10 %, kappa = 1000.0",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482578.007212
+  "recorded_at": 1797482833.642267
  },
  "TrapKaTenLow": {
   "value": 0.12008474045279743,
@@ -2409,7 +2436,7 @@
   "desc": "smallest ka at which kh* departs from 1 - F/beta by 10 %, kappa = 0.5",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482577.9978604
+  "recorded_at": 1797482833.6227167
  },
  "TrapKaTenPSL": {
   "value": 0.4743687662290071,
@@ -2418,7 +2445,7 @@
   "desc": "smallest ka at which kh* departs from 1 - F/beta by 10 %, kappa = 5.7",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482577.9770892
+  "recorded_at": 1797482833.6032617
  },
  "TrapKaTenSilica": {
   "value": 0.5623210576880407,
@@ -2427,7 +2454,16 @@
   "desc": "smallest ka at which kh* departs from 1 - F/beta by 10 %, kappa = 53.0",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482577.9877284
+  "recorded_at": 1797482833.6138775
+ },
+ "TrapKaTenTwo": {
+  "value": 0.34653245223614687,
+  "fmt": "{:.2f}",
+  "text": "0.35",
+  "desc": "smallest ka at which kh* departs from 1 - F/beta by 10 %, kappa = 2.0",
+  "unit": "",
+  "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
+  "recorded_at": 1797482833.6326854
  },
  "TrapShiftMaxAlumina": {
   "value": 30.77364630646277,
@@ -2436,7 +2472,7 @@
   "desc": "largest relative shift (%) of kh* from 1 - F, kappa = 1000.0, ka <= 1",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482578.0034153
+  "recorded_at": 1797482833.638526
  },
  "TrapShiftMaxLow": {
   "value": 197.96066071788877,
@@ -2445,7 +2481,7 @@
   "desc": "largest relative shift (%) of kh* from 1 - F, kappa = 0.5, ka <= 1",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482577.993698
+  "recorded_at": 1797482833.6191137
  },
  "TrapShiftMaxPSL": {
   "value": 47.15162134062819,
@@ -2454,7 +2490,7 @@
   "desc": "largest relative shift (%) of kh* from 1 - F, kappa = 5.7, ka <= 1",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482577.9730954
+  "recorded_at": 1797482833.5991466
  },
  "TrapShiftMaxSilica": {
   "value": 32.192313667119514,
@@ -2463,7 +2499,16 @@
   "desc": "largest relative shift (%) of kh* from 1 - F, kappa = 53.0, ka <= 1",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482577.9833505
+  "recorded_at": 1797482833.6103323
+ },
+ "TrapShiftMaxTwo": {
+  "value": 93.62111382157673,
+  "fmt": "{:.0f}",
+  "text": "94",
+  "desc": "largest relative shift (%) of kh* from 1 - F, kappa = 2.0, ka <= 1",
+  "unit": "",
+  "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
+  "recorded_at": 1797482833.6284778
  },
  "UrefHundred": {
   "value": 3.851587254995811,
@@ -2508,7 +2553,7 @@
   "desc": "point kh*, kappa = 0.5",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.8017664
+  "recorded_at": 1797482843.1131504
  },
  "ZcPointPSL": {
   "value": 0.7798315241135034,
@@ -2517,7 +2562,7 @@
   "desc": "point kh*, PSL",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482578.0273988
+  "recorded_at": 1797482833.6611912
  },
  "ZeDesignPSL": {
   "value": 0.37812589415740755,
@@ -2526,7 +2571,7 @@
   "desc": "height kh of the hot-line node, PSL, ka = 0.157, G = 1.2 G_c",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.6275792
+  "recorded_at": 1797482842.908105
  },
  "ZsDesignMicron": {
   "value": 12.53952911646675,
@@ -2535,7 +2580,7 @@
   "desc": "trap height (um) of the design PSL particle above a 100 um array",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482586.7999237
+  "recorded_at": 1797482843.1110988
  },
  "ZsDesignPSL": {
   "value": 0.787881851035345,
@@ -2544,6 +2589,6 @@
   "desc": "exact kh*, PSL, ka = 0.157",
   "unit": "",
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_trap.py",
-  "recorded_at": 1797482578.0256197
+  "recorded_at": 1797482833.6594288
  }
 }

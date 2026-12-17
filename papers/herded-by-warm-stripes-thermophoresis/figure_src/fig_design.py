@@ -53,7 +53,7 @@ if __name__ == "__main__":
         ax.set_yticks([-np.pi, -np.pi / 2, 0, np.pi / 2, np.pi])
         ax.set_yticklabels([r"$-\pi$", r"$-\pi/2$", "0", r"$\pi/2$", r"$\pi$"])
     axs[0].axhspan(0, np.pi, color="#D55E00", alpha=0.07, lw=0)
-    axs[0].set_xlabel(r"release phase $kx_0$"); axs[0].set_ylabel(r"landing phase $kx_\ell$")
+    axs[0].set_xlabel(r"release phase $kx_0$"); axs[0].set_ylabel(r"landing phase $kx_d$")
     axs[1].set_xlabel(r"settling ratio $G$"); axs[1].set_ylabel("fraction of released particles")
     axs[1].set_xlim(0, 1); axs[1].set_ylim(-0.02, 1.02)
     panel_label(axs[0], "a"); panel_label(axs[1], "b")
