@@ -2,7 +2,7 @@
 from common import *
 import solver
 from dynamics import point_trap, point_streamfunction
-from params import KA_TRAP, KA_DESIGN, KAPPA_SET, KN_SET
+from params import KA_TRAP, KA_DESIGN, KAPPA_SET, KAPPA_HIGH, KN_SET
 from rp_agent.numbers import record
 
 kaf = np.geomspace(KA_TRAP[0], KA_TRAP[-1], 300)
@@ -32,9 +32,10 @@ def dense(y):
     return yf
 
 
-data = {(kap, 0.03): trap_curve(kap, 0.03) for kap in KAPPA_SET}
+data = {(kap, 0.03): trap_curve(kap, 0.03) for kap in KAPPA_SET + (KAPPA_HIGH,)}
 for Kn in (0.01, 0.1):
-    data[(53.0, Kn)] = trap_curve(53.0, Kn)
+    for kap in (5.7, 53.0):
+        data[(kap, Kn)] = trap_curve(kap, Kn)
 
 # ---------------------------------------------------------------- P5: trap height
 fig, ax = plt.subplots(figsize=(COL, 2.5))
@@ -42,14 +43,13 @@ curves = {}
 for kap in KAPPA_SET:
     y = dense(data[(kap, 0.03)][:, 0])
     F = solver.brock_factor(kap, 0.03)
-    extra = dict(marker="D", ms=2.5, markevery=12, mfc="white") if kap == 1000.0 else {}   # silica and alumina nearly coincide
-    ax.plot(kaf, y, **style(KAPPA_STYLE[kap]), **extra, label=kappa_label(kap))
+    ax.plot(kaf, y, **style(KAPPA_STYLE[kap]), label=kappa_label(kap))
     ax.axhline(point_trap(F, 1.0)["Zc"], color=COLORS[KAPPA_STYLE[kap]], lw=0.6, ls=(0, (1, 1.5)))
     curves[f"kappa={kap:g}"] = y
 ax.plot(kaf, kaf, color="0.5", lw=0.6)                     # contact: h = a
 ax.set_xscale("log"); ax.set_xlim(kaf[0], kaf[-1])
 ax.set_xlabel(r"$ka$"); ax.set_ylabel(r"trap height $kh^*$")
-ax.legend(loc="best")
+ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.01), ncol=2)
 save_csv("p5_trap_height", "a", kaf, curves, xname="ka")
 savefig(fig, "p5_trap_height")
 
@@ -58,13 +58,12 @@ fig, ax = plt.subplots(figsize=(COL, 2.5))
 curves = {}
 for kap in KAPPA_SET:
     y = dense(data[(kap, 0.03)][:, 3])
-    extra = dict(marker="D", ms=2.5, markevery=12, mfc="white") if kap == 1000.0 else {}   # silica and alumina nearly coincide
-    ax.plot(kaf, y, **style(KAPPA_STYLE[kap]), **extra, label=kappa_label(kap))
+    ax.plot(kaf, y, **style(KAPPA_STYLE[kap]), label=kappa_label(kap))
     curves[f"kappa={kap:g}"] = y
 ax.axhline(0, color="0.6", lw=0.5)
 ax.set_xscale("log"); ax.set_xlim(kaf[0], kaf[-1])
 ax.set_xlabel(r"$ka$"); ax.set_ylabel(r"$\mathrm{tr}\,J/\sqrt{\det J}$ at $G=0.2$")
-ax.legend(loc="best")
+ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.01), ncol=2)
 save_csv("p6_focus_rate", "a", kaf, curves, xname="ka")
 savefig(fig, "p6_focus_rate")
 
@@ -74,8 +73,7 @@ ca, cb = {}, {}
 for kap in KAPPA_SET:
     st = style(KAPPA_STYLE[kap])
     y = dense(data[(kap, 0.03)][:, 1])
-    extra = dict(marker="D", ms=2.5, markevery=12, mfc="white") if kap == 1000.0 else {}
-    axs[0].plot(kaf, y, **st, **extra, label=kappa_label(kap))
+    axs[0].plot(kaf, y, **st, label=kappa_label(kap))
     axs[0].axhline(point_trap(solver.brock_factor(kap, 0.03), 1.0)["Gc"], color=st["color"], lw=0.6,
                    ls=(0, (1, 1.5)))
     ca[f"kappa={kap:g}"] = y
@@ -208,7 +206,7 @@ for ax in axs[2:]:
     ax.set_xlabel(r"phase $kx$")
 for ax in axs[::2]:
     ax.set_ylabel(r"height $kh$")
-fig.subplots_adjust(hspace=0.12, wspace=0.06)
+fig.subplots_adjust(hspace=0.2, wspace=0.06)
 savefig(fig, "t1_trajectories")
 record("GcDesignRatio", Gc / point_trap(F, 1.0)["Gc"], fmt="{:.3f}", desc="exact/point G_c, PSL, ka = 0.157")
 
@@ -242,3 +240,22 @@ record("LevOpenSilica", kaf[np.argmax(opened)], fmt="{:.2f}", desc="smallest ka 
 record("LevOpenSilicaMicron", kaf[np.argmax(opened)] / k_d * 1e6, fmt="{:.1f}", desc="radius (um) at which the silica levitation band opens, 100 um array")
 Mp = mobility(KA_DESIGN, 5.7, 0.03, tag="T")
 Gl, Zl = Mp.Glev(gap_min=0.03)
+
+
+# ---------------------------------------------------------------- Table 4: trap properties at the design size ka = 0.157
+# columns: F, point kh*, exact kh*, point G_c, exact G_c, G_l, tr J/sqrt(det J) at G = 0.2, and the orbit frequency
+# sqrt(det J) at G = 0 divided by the point value beta exp(-Z_c)
+T4_ROWS = [((0.5, 0.03), "Low"), ((2.0, 0.03), "Two"), ((5.7, 0.03), "PSL"), ((53.0, 0.03), "Silica"),
+           ((1000.0, 0.03), "Alumina"), ((5.7, 0.01), "PSLKnLo"), ((5.7, 0.1), "PSLKnHi"),
+           ((53.0, 0.01), "SilicaKnLo"), ((53.0, 0.1), "SilicaKnHi")]
+for (kap, Kn), nm in T4_ROWS:
+    F = solver.brock_factor(kap, Kn)
+    pt = point_trap(F, 1.0)
+    M = mobility(KA_DESIGN, kap, Kn, tag="T")
+    Zs = M.centre()
+    det0 = -M.dZ("fx", Zs) * M("fz", Zs)
+    vals = dict(F=(F, "{:.3f}"), Zpt=(pt["Zc"], "{:.3f}"), Zs=(Zs, "{:.3f}"), Gpt=(pt["Gc"], "{:.3f}"),
+                Gc=(M.Gc(), "{:.3f}"), Gl=(M.Glev(gap_min=max(0.03, Kn))[0], "{:.3f}"),
+                Foc=(M.focus_rate(GFOCUS)[1], "{:.4f}"), Freq=(np.sqrt(det0) / np.exp(-pt["Zc"]), "{:.3f}"))
+    for col, (v, fmt) in vals.items():
+        record(f"Tfour{col}{nm}", v, fmt=fmt, desc=f"Table 4 {col}, kappa = {kap}, Kn = {Kn}, ka = 0.157")

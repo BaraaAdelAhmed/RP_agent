@@ -19,8 +19,8 @@ COLORS = ["#0072B2", "#D55E00", "#009E73", "#CC79A7", "#E69F00", "#56B4E9", "#00
 STYLES = ["-", "--", "-.", ":", (0, (5, 1, 1, 1, 1, 1)), (0, (1, 1)), "-"]
 MARKERS = ["o", "s", "^", "D", "v", "P", "X"]
 # the same conductivity keeps the same colour in every figure
-KAPPA_STYLE = {0.5: 0, 5.7: 1, 53.0: 2, 1000.0: 3}
-KAPPA_NAME = {0.5: "0.5", 5.7: "5.7 (PSL)", 53.0: "53 (silica)", 1000.0: "1000 (alumina)"}
+KAPPA_STYLE = {0.5: 0, 2.0: 3, 5.7: 1, 53.0: 2, 1000.0: 6}
+KAPPA_NAME = {0.5: "0.5", 2.0: "2", 5.7: "5.7 (PSL)", 53.0: "53 (silica)", 1000.0: "1000 (alumina)"}
 
 
 def kappa_label(kap):

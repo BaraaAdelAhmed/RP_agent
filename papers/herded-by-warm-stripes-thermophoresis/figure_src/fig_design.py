@@ -87,7 +87,7 @@ if __name__ == "__main__":
             tabs["Gc"].append(gc); tabs["Gl"].append(gl); tabs["s"].append(sg)
         ka_a, Kn_a = k * a, ell / a
 
-        def interp(tab):
+        def interp(tab, ka_a=ka_a, Kn_a=Kn_a):
             # cubic spline in ln ka at each Kn, then the quadratic through the three Kn values in ln Kn
             vals = np.array([spline_log(KA_TRAP, np.array(t), ka_a) for t in tab])
             L, Lg = np.log(Kn_a), np.log(np.array(KN_SET))
@@ -129,6 +129,19 @@ if __name__ == "__main__":
                    desc=f"A_c (K), {name}, a = {ar} um, 100 um array")
             record(f"Alev{name.capitalize()}{tag}", np.interp(ar * 1e-6, a, Al), fmt="{:.4f}",
                    desc=f"A_l (K), {name}, a = {ar} um, 100 um array")
+        # Table 5: A_c and A_l for three heater periods and three radii (Kn = l/a)
+        for Lp, ltag in ((50e-6, "Fifty"), (100e-6, "Hundred"), (200e-6, "TwoHundred")):
+            for ar, atag in ((1.0, "One"), (2.5, "TwoHalf"), (5.0, "Five")):
+                aa = np.array([ar * 1e-6]); kk = 2 * np.pi / Lp
+                kaa, Kna = kk * aa, ell / aa
+                gc_t, gl_t = interp(tabs["Gc"], kaa, Kna)[0], interp(tabs["Gl"], kaa, Kna)[0]
+                lam_t = C["Cm"] * Kna[0]
+                vs_t = 2 * (rp - rho_g) * g * aa[0]**2 * (1 + 3 * lam_t) / (9 * mu * (1 + 2 * lam_t))
+                A1_t = vs_t * T0 / (C["Cs"] * nu * kk)
+                record(f"Tac{name.capitalize()}{ltag}{atag}", A1_t / gc_t, fmt="{:.3g}",
+                       desc=f"A_c (K), {name}, a = {ar} um, period {Lp * 1e6:g} um")
+                record(f"Tal{name.capitalize()}{ltag}{atag}", A1_t / max(gl_t, gc_t), fmt="{:.3g}",
+                       desc=f"A_l (K), {name}, a = {ar} um, period {Lp * 1e6:g} um")
         record(f"TraceMax{name.capitalize()}", np.nanmax(s_a), fmt="{:.2f}",
                desc=f"largest d ln(f_z/m)/dZ at the trap over the map, {name} (negative: attracting focus)")
     axs[0].set_ylabel(r"heater amplitude $A$ (K)")

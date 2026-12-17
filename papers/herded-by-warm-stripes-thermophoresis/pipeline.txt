@@ -8,3 +8,6 @@ figure_src/fig_validation.py
 figure_src/fig_mobility.py
 figure_src/fig_trap.py
 figure_src/fig_design.py
+code/solver_checks.py
+code/benchmark.py
+figure_src/fig_equilibria.py

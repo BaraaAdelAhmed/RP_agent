@@ -14,9 +14,14 @@
       "gate": "structure",
       "quote": "title \"Thermophoretic trapping of a spherical aerosol above a micro-heater array\" and the structure, go ahead",
       "verified_by_hook": false
+    },
+    {
+      "gate": "draftplan",
+      "quote": "I approve the audit and plan, go ahead",
+      "verified_by_hook": false
     }
   ],
-  "draft1_status": "audit",
+  "draft1_status": "editing",
   "revision_round": 0,
   "revision_status": ""
 }
