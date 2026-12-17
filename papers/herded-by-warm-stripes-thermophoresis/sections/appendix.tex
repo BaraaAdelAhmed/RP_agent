@@ -11,7 +11,7 @@ Near the particle, one harmonic of the gas temperature \cref{eq:theta_expansion}
 \Theta_{lm}=\big(\alpha_{lm}r^l+b_{lm}r^{-(l+1)}\big)P_l^m(\cos\theta)\cos m\phi,\qquad \Theta_{p,lm}=d_{lm}r^lP_l^m(\cos\theta)\cos m\phi.
 \label{eq:app_harmonic}
 \end{equation}
-In scaled form the conditions \cref{eq:thermal_bc} at $r=1$ read $\Theta-\Theta_p=\tilde C_t\,\partial\Theta/\partial r$ and $\partial\Theta/\partial r=\kappa\,\partial\Theta_p/\partial r$. Because the surface harmonics $P_l^m(\cos\theta)\cos m\phi$ are orthogonal on the unit sphere, each harmonic satisfies them separately:
+For the harmonics \cref{eq:app_harmonic}, the scaled conditions \cref{eq:thermal_bc} at $r=1$ read $\Theta-\Theta_p=\tilde C_t\,\partial\Theta/\partial r$ and $\partial\Theta/\partial r=\kappa\,\partial\Theta_p/\partial r$. Because the surface harmonics $P_l^m(\cos\theta)\cos m\phi$ are orthogonal on the unit sphere, each harmonic satisfies them separately:
 \begin{align}
 \alpha_{lm}+b_{lm}-d_{lm}&=\tilde C_t\big[l\,\alpha_{lm}-(l+1)\,b_{lm}\big],\label{eq:app_jump}\\
 l\,\alpha_{lm}-(l+1)\,b_{lm}&=\kappa\,l\,d_{lm}.\label{eq:app_flux}
@@ -21,7 +21,7 @@ For $l\geq1$, \cref{eq:app_flux} gives $d_{lm}=[l\alpha_{lm}-(l+1)b_{lm}]/(\kapp
 \kappa l\,\alpha_{lm}+\kappa l\,b_{lm}-l\,\alpha_{lm}+(l+1)\,b_{lm}=\kappa l\tilde C_t\big[l\,\alpha_{lm}-(l+1)\,b_{lm}\big],
 \label{eq:app_combined}
 \end{equation}
-and collecting the terms in $b_{lm}$ and in $\alpha_{lm}$ gives $b_{lm}=R_l\alpha_{lm}$ with $R_l$ of \cref{eq:reflection_ratio}. For $l=0$ the flux condition gives $b_{0m}=0$, so $R_0=0$. The ratio does not depend on $m$, which is why the wall interaction enters \cref{eq:thermal_system} only through the image matrix $M^{(m)}_{ln}$.
+and collecting the terms of \cref{eq:app_combined} in $b_{lm}$ and in $\alpha_{lm}$ gives $b_{lm}=R_l\alpha_{lm}$ with $R_l$ of \cref{eq:reflection_ratio}. For $l=0$ the flux condition gives $b_{0m}=0$, so $R_0=0$. The ratio does not depend on $m$, which is why the wall interaction enters \cref{eq:thermal_system} only through the image matrix $Q^{(m)}_{ln}$.
 
 \subsection{Velocity of an isolated sphere in a harmonic field}
 \label{app:brock}
@@ -36,19 +36,19 @@ is a sum of surface gradients of the surface harmonics $Y_{lm}=P_l^m(\cos\theta)
 \oint\bm{w}\cdot\hat{\bm{t}}\,\dd S=c_1\hat\bU\cdot\sum_{l,m}w_{lm}\oint\nabla_sY_{lm}\,\dd S=2c_1\hat\bU\cdot\sum_{l,m}w_{lm}\oint\bn\,Y_{lm}\,\dd S,
 \label{eq:app_integral}
 \end{equation}
-with $w_{lm}$ the constants in \cref{eq:app_slip}; the second equality is the surface divergence theorem on the unit sphere, $\oint\nabla_sf\,\dd S=\oint2\bn f\,\dd S$, in which 2 is twice the mean curvature. The components of $\bn$ are surface harmonics of degree one, so by orthogonality only $l=1$ survives. The isolated sphere therefore responds to the degree-one harmonic alone, which is the gradient of the imposed field at the centre, and the curvature of the field (degrees $l\geq2$) does not move it.
+with $w_{lm}$ the constants in \cref{eq:app_slip}; the second equality in \cref{eq:app_integral} is the surface divergence theorem on the unit sphere, $\oint\nabla_sf\,\dd S=\oint2\bn f\,\dd S$, in which 2 is twice the mean curvature. The components of $\bn$ are surface harmonics of degree one, so by orthogonality only $l=1$ survives. The isolated sphere therefore responds to the degree-one harmonic alone, which is the gradient of the imposed field at the centre, and the curvature of the field (degrees $l\geq2$) does not move it.
 
-For $l=1$, \cref{eq:app_slip} gives $\bm{w}=[C_s(1+R_1)+3\lambda C_hR_1]\,(\bI-\bn\bn)\cdot\bm{G}$, where $\bm{G}$ is the scaled gradient of the imposed field at the centre. A sphere with the tangential slip $(\bI-\bn\bn)\cdot\bm{B}$, for a constant vector $\bm{B}$, and Navier slip length $\lambda$ moves force-free with the velocity $-\tfrac23\bm{B}/(1+2\lambda)$; for $\lambda=0$ this is the classical average $-(4\pi)^{-1}\oint(\bI-\bn\bn)\cdot\bm{B}\,\dd S$. With
+For $l=1$, \cref{eq:app_slip} gives $\bm{w}=[C_s(1+R_1)+3\lambda C_hR_1]\,(\bI-\bn\bn)\cdot\bm{\Gamma}$, where $\bm{\Gamma}$ is the scaled gradient of the imposed field at the centre. A sphere with the tangential slip $(\bI-\bn\bn)\cdot\bm{B}$, for a constant vector $\bm{B}$, and Navier slip length $\lambda$ moves force-free with the velocity $-\tfrac23\bm{B}/(1+2\lambda)$; for $\lambda=0$ this is the classical average $-(4\pi)^{-1}\oint(\bI-\bn\bn)\cdot\bm{B}\,\dd S$. With
 \begin{equation}
 1+R_1=\frac{3(1+\kappa\tilde C_t)}{2+\kappa+2\kappa\tilde C_t},\qquad R_1=\frac{1-\kappa+\kappa\tilde C_t}{2+\kappa+2\kappa\tilde C_t},
 \label{eq:app_r1}
 \end{equation}
-the velocity is
+and $\bm{B}=[C_s(1+R_1)+3\lambda C_hR_1]\bm{\Gamma}$, the velocity is
 \begin{equation}
-\bU^{\mathrm{iso}}=-\frac{2\big[C_s(1+\kappa\tilde C_t)+\lambda C_h(1+\kappa\tilde C_t-\kappa)\big]}{(1+2\lambda)(2+\kappa+2\kappa\tilde C_t)}\,\bm{G},
+\bU^{\mathrm{iso}}=-\frac{2\big[C_s(1+\kappa\tilde C_t)+\lambda C_h(1+\kappa\tilde C_t-\kappa)\big]}{(1+2\lambda)(2+\kappa+2\kappa\tilde C_t)}\,\bm{\Gamma},
 \label{eq:app_uiso}
 \end{equation}
-which, with $\bm{G}=a\nabla T_\infty(\bx_c)/A$ and the velocity scale $V_a$, is \cref{eq:brock}. The thermal stress term changes sign at $\kappa=(1+\kappa\tilde C_t)$, that is for $\kappa(1-\tilde C_t)=1$: for more conducting particles it opposes the thermal creep, and with $C_h=3$ it can reverse the motion, as \cref{tab:range} shows for alumina.
+With $\bm{\Gamma}=a\nabla T_\infty(\bx_c)/A$ and the velocity scale $V_a$, \cref{eq:app_uiso} is \cref{eq:brock}. The thermal stress term changes sign at $\kappa=(1+\kappa\tilde C_t)$, that is for $\kappa(1-\tilde C_t)=1$: for more conducting particles it opposes the thermal creep, and with $C_h=3$ it can reverse the motion, as \cref{tab:range} shows for alumina.
 
 \section{The flow problem by Blake rings}
 \label{app:flow}
@@ -63,7 +63,7 @@ A point force $\bm{f}$ at $\bm{y}=(y_1,y_2,y_3)$, $y_3>0$, in the half-space abo
 \mathcal{G}_{ij}=\frac{1}{8\pi}\left[\mathcal{S}_{ij}(\bm{r})-\mathcal{S}_{ij}(\bm{R})+2y_3\,\mathcal{D}_{jk}\frac{\partial}{\partial R_k}\left(\frac{y_3R_i}{R^3}-\frac{\delta_{i3}}{R}-\frac{R_iR_3}{R^3}\right)\right],
 \label{eq:blake}
 \end{equation}
-where $\mathcal{S}_{ij}(\bm{r})=\delta_{ij}/r+r_ir_j/r^3$ is the Stokeslet, $\bm{r}=\bx-\bm{y}$, $\bm{R}=\bx-\bm{y}^*$ with $\bm{y}^*=(y_1,y_2,-y_3)$ the mirror point, $r=|\bm{r}|$, $R=|\bm{R}|$ and $\mathcal{D}=\operatorname{diag}(1,1,-1)$. The three terms are the Stokeslet, its mirror image of opposite sign, and a Stokes doublet with a source dipole at the mirror point; together they vanish on $z=0$. The corresponding pressure is
+where $\mathcal{S}_{ij}(\bm{r})=\delta_{ij}/r+r_ir_j/r^3$ is the Stokeslet, $\bm{r}=\bx-\bm{y}$, $\bm{R}=\bx-\bm{y}^*$ with $\bm{y}^*=(y_1,y_2,-y_3)$ the mirror point, $r=|\bm{r}|$, $R=|\bm{R}|$ and $\mathcal{D}=\operatorname{diag}(1,1,-1)$. The three terms of \cref{eq:blake} are the Stokeslet, its mirror image of opposite sign, and a Stokes doublet with a source dipole at the mirror point; together they vanish on $z=0$. The corresponding pressure is
 \begin{equation}
 p=\frac{1}{4\pi}\left[\frac{r_j}{r^3}-\frac{R_j}{R^3}-2y_3\,\mathcal{D}_{jk}\frac{\partial}{\partial R_k}\left(\frac{R_3}{R^3}\right)\right]f_j.
 \label{eq:blake_pressure}
@@ -77,7 +77,7 @@ The auxiliary velocity of azimuthal order $m$ is represented by $N_r$ rings of r
 \bm{f}_{jq}=c_{j}^{\rho}\cos m\phi_q\,\be_\rho(\phi_q)+c_{j}^{\phi}\sin m\phi_q\,\be_\phi(\phi_q)+c_{j}^{z}\cos m\phi_q\,\be_z,
 \label{eq:ring_force}
 \end{equation}
-where $\be_\rho$ and $\be_\phi$ are the cylindrical unit vectors and $c_j^\rho$, $c_j^\phi$, $c_j^z$ the unknown amplitudes. With this choice the velocity on the sphere has the azimuthal dependence $\cos m\phi$ in its $r$ and $\theta$ components and $\sin m\phi$ in its $\phi$ component, so the orders $m=0$ (problem $(z)$) and $m=1$ (problems $(x)$ and $(\Omega)$) decouple, and the surface condition needs to be imposed only on one meridian. For $m=0$ the amplitudes $c_j^\phi$ produce a swirl that no auxiliary problem has, and they are omitted. The surface condition $\hat\bu=\hat\bU+\hat{\bm{\Omega}}\times\bm{r}+\lambda(\bI-\bn\bn)\cdot\hat{\bm{t}}$ is imposed at $3N_r$ polar angles $\theta_i=\pi(i-\tfrac12)/(3N_r)$ on the meridian $\phi=\pi/4$ (for $m=1$, where both $\cos\phi$ and $\sin\phi$ are nonzero) or $\phi=0$ (for $m=0$), component by component after division by the azimuthal factor. The velocity gradient in the traction $\hat{\bm{t}}=(-\hat p\bI+\nabla\hat\bu+\nabla\hat\bu^{\mathsf T})\cdot\bn$ is evaluated by central differences with step $10^{-5}$; the pressure does not enter the tangential slip term. The resulting overdetermined system, with $3N_r$ or $2N_r$ unknowns and $3\times3N_r$ or $2\times3N_r$ equations, is solved by least squares after scaling each column to unit norm. The largest collocation residual over all heights used is \valAuxResMax{}. It is largest at gaps just above 0.1, the smallest gaps of the rule $(48,64,0.8)$; there, refining to 64 rings of 96 points reduces the residual to \valChkRefineRes{} and changes the force and torque by \valChkRefineForce{} (relative), and \cref{tab:convergence} shows the effect on the mobility functions.
+where $\be_\rho$ and $\be_\phi$ are the cylindrical unit vectors and $c_j^\rho$, $c_j^\phi$, $c_j^z$ the unknown amplitudes. With the forces \cref{eq:ring_force} the velocity on the sphere has the azimuthal dependence $\cos m\phi$ in its $r$ and $\theta$ components and $\sin m\phi$ in its $\phi$ component, so the orders $m=0$ (problem $(z)$) and $m=1$ (problems $(x)$ and $(\Omega)$) decouple, and the surface condition needs to be imposed only on one meridian. For $m=0$ the amplitudes $c_j^\phi$ produce a swirl that no auxiliary problem has, and they are omitted. The surface condition $\hat\bu=\hat\bU+\hat{\bm{\Omega}}\times\bm{r}+\lambda(\bI-\bn\bn)\cdot\hat{\bm{t}}$ is imposed at $3N_r$ polar angles $\theta_i=\pi(i-\tfrac12)/(3N_r)$ on the meridian $\phi=\pi/4$ (for $m=1$, where both $\cos\phi$ and $\sin\phi$ are nonzero) or $\phi=0$ (for $m=0$), component by component after division by the azimuthal factor. The velocity gradient in the traction $\hat{\bm{t}}=(-\hat p\bI+\nabla\hat\bu+\nabla\hat\bu^{\mathsf T})\cdot\bn$ is evaluated by central differences with step $10^{-5}$; the pressure does not enter the tangential slip term. The resulting overdetermined system, with $3N_r$ or $2N_r$ unknowns and $3\times3N_r$ or $2\times3N_r$ equations, is solved by least squares after scaling each column to unit norm. The largest collocation residual over all heights used is \valAuxResMax{}. It is largest at gaps just above 0.1, the smallest gaps of the rule $(48,64,0.8)$; there, refining to 64 rings of 96 points reduces the residual to \valChkRefineRes{} and changes the force and torque by \valChkRefineForce{} (relative), and \cref{tab:convergence} shows the effect on the mobility functions.
 
 \subsection{Force and torque from the traction}
 \label{app:traction}
@@ -87,4 +87,4 @@ A point force $\bm{f}$ is the force exerted on the gas, so the force of the gas 
 \oint\bm{w}\cdot\hat{\bm{t}}\,\dd S=\gamma_m\sum_{i=1}^{N_q}\varpi_i\Big[w_r(\theta_i)\hat t_r(\theta_i)+w_\theta(\theta_i)\hat t_\theta(\theta_i)+w_\phi(\theta_i)\hat t_\phi(\theta_i)\Big],
 \label{eq:quadrature}
 \end{equation}
-with $\varpi_i$ the Gauss weights, $\gamma_0=2\pi$ and $\gamma_1=\pi$ the integrals of $\cos^2m\phi$ (or $\sin^2m\phi$) over a period, and $w_r$, $w_\theta$, $w_\phi$ the amplitudes of order $m$ of the components of $\bm{w}$, obtained by a discrete Fourier projection on 64 azimuths. The source radius $\rho_s$ is a compromise. Sources closer to the surface represent the near-contact flow with fewer rings, but they make the traction vary on a shorter scale than the quadrature resolves. With $\rho_s=0.8$ the drag on a sphere moving normal to the wall agrees with Brenner's series \citep{brenner1961slow} to \valChkBrennerEleven{} at $H=1.11$ and the traction integrates to the force to \valChkTraction{}, while with $\rho_s\geq0.9$ the traction integral loses accuracy; $\rho_s=0.85$ is used only for gaps below 0.04, where the rings must follow the narrow gap.
+with $\varpi_i$ the Gauss weights, $\gamma_0=2\pi$ and $\gamma_1=\pi$ the integrals of $\cos^2m\phi$ (or $\sin^2m\phi$) over a period, and $w_r$, $w_\theta$, $w_\phi$ the amplitudes of order $m$ of the components of $\bm{w}$, obtained by a discrete Fourier projection on 64 azimuths. The source radius $\rho_s$ is a compromise. Sources closer to the surface represent the near-contact flow with fewer rings, but they make the traction vary on a shorter scale than the quadrature resolves. With $\rho_s=0.8$ the drag on a sphere moving normal to the wall agrees with Brenner's series \citep{brenner1961slow} to \valChkBrennerEleven{} at $H=1.11$ and the traction integrates to the force to \valChkTraction{}. With $\rho_s\geq0.9$, by contrast, the quadrature \cref{eq:quadrature} loses accuracy, and $\rho_s=0.85$ is used only for gaps below 0.04, where the rings must follow the narrow gap.

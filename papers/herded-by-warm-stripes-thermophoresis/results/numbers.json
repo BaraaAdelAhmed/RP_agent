@@ -1115,6 +1115,24 @@
   "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_design.py",
   "recorded_at": 1797482557.1144674
  },
+ "IsoSpreadLow": {
+  "value": 0.587279989671992,
+  "fmt": "{:.3f}",
+  "text": "0.587",
+  "desc": "range of the particle temperature (in A), kappa = 0.5, ka = 0.5, H = 1.5",
+  "unit": "",
+  "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_isotherms.py",
+  "recorded_at": 1797483261.015305
+ },
+ "IsoSpreadSilica": {
+  "value": 0.024811357576127752,
+  "fmt": "{:.3f}",
+  "text": "0.025",
+  "desc": "range of the particle temperature (in A), kappa = 53.0, ka = 0.5, H = 1.5",
+  "unit": "",
+  "source": "/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/figure_src/fig_isotherms.py",
+  "recorded_at": 1797483263.9999762
+ },
  "KaRangeMax": {
   "value": 0.6283185307179586,
   "fmt": "{:.3f}",
