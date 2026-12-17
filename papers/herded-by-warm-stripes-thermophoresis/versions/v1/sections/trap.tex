@@ -1,0 +1,85 @@
+\section{Wall creep cells and the point-particle trap}
+\label{sec:trap}
+
+Before any wall interaction is computed, the creep along the wall already changes the problem qualitatively. Thermophoresis alone pushes a particle away from the hot lines and toward the cold ones, and down onto the wall above the cold lines. The creep along the wall drives the gas from cold to hot near the wall and back from hot to cold higher up, so near the wall it opposes the lateral thermophoretic drift and above a certain height it adds to it. This section shows that the two effects balance at a height of order $1/k$, that the balance forms a trap in which particles circulate indefinitely, and that the trap height, its period and the largest particle it can hold follow in closed form when the particle is treated as a point. It also shows which properties of the trap are exact and which belong to the point model, and identifies a second equilibrium, above the hot lines, that only a finite particle near the wall can occupy. These closed forms are the reference against which the exact results of \cref{sec:results} are measured, and the exact structure derived in \cref{sec:exact_structure} tells which of their properties survive at finite size.
+
+\subsection{The creep cell}
+\label{sec:creep_cell}
+
+The flow driven by the creep \cref{eq:wall_creep} in the absence of the particle is two-dimensional and is given by the stream function
+\begin{equation}
+\psi_w=\beta U_{\mathrm{ref}}\,z\,\mathrm{e}^{-kz}\cos kx,
+\label{eq:creep_psi}
+\end{equation}
+with velocity components $u=\partial\psi_w/\partial z$ and $w=-\partial\psi_w/\partial x$,
+\begin{equation}
+\bu_w=\beta U_{\mathrm{ref}}\,\mathrm{e}^{-kz}\big[(1-kz)\cos kx,\;0,\;kz\sin kx\big].
+\label{eq:creep_cell}
+\end{equation}
+The function $z\,\mathrm{e}^{-kz}\cos kx$ satisfies $\nabla^4\psi_w=0$, because $\mathrm{e}^{-kz}\cos kx$ is harmonic and $z$ times a harmonic function of this kind is biharmonic; \cref{eq:creep_cell} therefore satisfies the Stokes equations \cref{eq:stokes}, gives $u=u_w$ and $w=0$ on the wall and decays away from it. It is the unique such flow: the difference of two solutions is a Stokes flow in the half-space with zero velocity on the wall and at infinity. The flow consists of counter-rotating cells of width $\pi/k$ and height of order $1/k$ (\cref{fig:schematic}). The gas rises above the hot lines, where $\sin kx=1$, moves toward the cold lines above the height $kz=1$, descends above the cold lines and returns along the wall. The cell centres are on the lines $kx=0$ and $kx=\pi$ at $kz=1$, where both components of \cref{eq:creep_cell} vanish.
+
+\subsection{The point-particle trap}
+\label{sec:point_trap}
+
+A particle small compared with its distance from the wall, $a\ll h$, moves with the creep velocity at its centre plus its isolated thermophoretic velocity \cref{eq:brock}, minus its settling velocity. With $\nabla T_\infty$ from \cref{eq:tinf}, this gives $f_x$ and $f_z$ of \cref{eq:phase} as
+\begin{equation}
+f_x^{\mathrm{pt}}=\mathrm{e}^{-Z}\big[\beta(1-Z)-F\big],\qquad f_z^{\mathrm{pt}}=\mathrm{e}^{-Z}\big(\beta Z+F\big),
+\label{eq:point_mobility}
+\end{equation}
+with $m=1$. The point-particle drift is divergence-free in the $(X,Z)$ plane: $\partial(f_x^{\mathrm{pt}}\cos X)/\partial X+\partial(f_z^{\mathrm{pt}}\sin X)/\partial Z=\sin X\,(\dd f_z^{\mathrm{pt}}/\dd Z-f_x^{\mathrm{pt}})=0$, since $\dd f_z^{\mathrm{pt}}/\dd Z=\mathrm{e}^{-Z}(\beta-\beta Z-F)=f_x^{\mathrm{pt}}$. \Cref{eq:dynamics} is then a Hamiltonian system, $\dd X/\dd\tau=\partial\Psi/\partial Z$ and $\dd Z/\dd\tau=-\partial\Psi/\partial X$, with
+\begin{equation}
+\Psi(X,Z)=\mathrm{e}^{-Z}\cos X\,(\beta Z+F)+G\,X,
+\label{eq:point_psi}
+\end{equation}
+and the particle paths are the level curves of $\Psi$.
+
+The lateral drift $f_x^{\mathrm{pt}}$ vanishes at the height
+\begin{equation}
+Z_c=1-\frac{F}{\beta},
+\label{eq:point_height}
+\end{equation}
+below which the creep wins and above which creep and thermophoresis both carry the particle toward the cold side. Without gravity the fixed points of \cref{eq:dynamics} with $\cos X\neq0$ are $(X,Z)=(0,Z_c)$ and $(\pi,Z_c)$, above the lines where the wall is at $T_0$, provided $F<\beta$. The Jacobian of \cref{eq:dynamics} at these points has zero trace and determinant $-f_z^{\mathrm{pt}}(Z_c)\,\dd f_x^{\mathrm{pt}}/\dd Z(Z_c)=\beta^2\mathrm{e}^{-2Z_c}$, so each is a centre, around which the particles circulate with the angular frequency $\omega=\beta\,\mathrm{e}^{-Z_c}$ in $\tau$. In dimensional terms the trap sits at the height $z_c=(1-F/\beta)/k$ and a particle near its centre returns after the time
+\begin{equation}
+t_{\mathrm{orb}}=\frac{2\pi\,\mathrm{e}^{1-F/\beta}}{\beta\,kU_{\mathrm{ref}}},
+\label{eq:orbit_time}
+\end{equation}
+which is the circulation time listed in \cref{tab:range}. For PSL particles ($\kappa=5.7$, $\Kn=0.03$, $F=\valFPSL$) the trap is at $Z_c=\valZcPointPSL$, below the centre of the creep cell, because the thermophoretic drift toward the cold side is balanced only where the creep is stronger than at the cell centre.
+
+Gravity adds the term $GX$ to $\Psi$ and moves the fixed point to $\sin X=G/f_z^{\mathrm{pt}}(Z_c)$, which exists as long as
+\begin{equation}
+G<G_c^{\mathrm{pt}}=f_z^{\mathrm{pt}}(Z_c)=\beta\,\mathrm{e}^{F/\beta-1}.
+\label{eq:point_gc}
+\end{equation}
+For PSL, $G_c^{\mathrm{pt}}=\valGcPointPSL$: a particle is held as long as its settling velocity is below about half the reference velocity. Because the point-particle system is Hamiltonian for every $G$, its fixed points are centres or saddles and never attract or repel: the trap holds the particles that start on its closed orbits, but it neither collects new ones nor loses those it holds. The closed orbits around $(0,Z_c)$ are the level curves $\Psi>F$ (for $F>0$ and $G=0$); the curves with $\Psi<F$ reach the wall. On the wall $\Psi=F\cos X$, so a particle released at $(X_0,Z_0)$ outside the trap lands at the phase $X_\ell$ given by $F\cos X_\ell=\Psi(X_0,Z_0)$, on the side where the drift points into the wall. For $F>0$ that is the cold half, $\sin X_\ell<0$; for $F<0$, as for silica or alumina with thermal stress slip at some radii (\cref{tab:range}), the particles land on the hot half.
+
+\subsection{Exact structure: closed orbits and the focus criterion}
+\label{sec:exact_structure}
+
+Finite size changes the mobility functions, but two properties of \cref{eq:dynamics} hold exactly, for any $ka$ and any distance from the wall, because they follow from the phase structure \cref{eq:phase} alone. Without gravity \cref{eq:dynamics} is reversible: it is unchanged by the transformation $X\to-X$, $\tau\to-\tau$, because $\cos X$ is even and $\sin X$ is odd. Dividing the two equations gives $f_x\,\dd Z/f_z=\tan X\,\dd X$, and integrating,
+\begin{equation}
+I(X,Z)=\cos X\,\exp\!\left(\int_{Z^*}^{Z}\frac{f_x(s)}{f_z(s)}\,\dd s\right)
+\label{eq:first_integral}
+\end{equation}
+is constant along every path, wherever $f_z\neq0$; here $Z^*$ is the height at which $f_x(Z^*)=0$. The trapped orbits are closed level curves of $I$, so without gravity no wall interaction, however strong, can make the trap collect or lose particles. With the point mobilities \cref{eq:point_mobility}, $I$ is a function of $\Psi$, and \cref{eq:first_integral} reduces to the point-particle result.
+
+Gravity breaks the reversibility. The fixed point is at $Z=Z^*$, where $f_x=0$, and at $\sin X^*=G\,m(Z^*)/f_z(Z^*)$; it exists for
+\begin{equation}
+G<G_c=\frac{f_z(Z^*)}{m(Z^*)}.
+\label{eq:gc_exact}
+\end{equation}
+The Jacobian of \cref{eq:dynamics} at the fixed point has the determinant $-\cos^2X^*\,f_z(Z^*)\,f_x'(Z^*)$, where the prime is $\dd/\dd Z$, and the trace
+\begin{equation}
+\operatorname{tr}J=f_z'\sin X^*-G\,m'=G\,m(Z^*)\,\frac{\dd}{\dd Z}\ln\frac{f_z}{m}\bigg|_{Z^*}.
+\label{eq:trace}
+\end{equation}
+For $0<G<G_c$ and a positive determinant the fixed point is a focus. If the trace is negative it attracts, and particles that enter its basin spiral in and accumulate; if the trace is positive it repels, and particles spiral out of the trap toward the wall. The sign is set by whether the normal mobility $f_z$ falls off with height faster or slower than the settling mobility $m$ at the trap height, and it does not depend on $G$. For the point particle $f_z'=f_x=0$ at $Z^*$ and $m'=0$, so the trace vanishes, which is the Hamiltonian case. The trace is therefore made entirely of finite-size and wall effects: the reflection of the particle's thermal and flow disturbances in the wall, which make $f_z$ differ from $f_z^{\mathrm{pt}}$, and the hydrodynamic hindrance, which makes $m$ differ from 1. The second kind of fixed point lies above the hot lines, where $\cos X=0$. On the line $X=\pi/2$ the lateral drift vanishes, and the particle is in equilibrium at the heights $Z_e$ where the upward thermal motion balances settling,
+\begin{equation}
+\frac{f_z(Z_e)}{m(Z_e)}=G.
+\label{eq:hot_line}
+\end{equation}
+There the Jacobian of \cref{eq:dynamics} is diagonal, with the eigenvalues $-f_x(Z_e)$, for lateral displacements, and $m(Z_e)\,\dd(f_z/m)/\dd Z$ at $Z_e$, for vertical ones. For the point particle $\dd(f_z^{\mathrm{pt}}/m)/\dd Z=f_x^{\mathrm{pt}}$, so the eigenvalues are equal and opposite and the equilibrium is a saddle, as it must be in a Hamiltonian system; it lies above the trap ($f_x^{\mathrm{pt}}<0$) for $G<G_c^{\mathrm{pt}}$ and does not exist for $G>G_c^{\mathrm{pt}}$, when the point particle is deposited. For a finite particle the two eigenvalues are independent. Below the trap, where $f_x>0$, the equilibrium is a stable node whenever $f_z/m$ decreases with height, that is when the settling mobility $m$ falls toward the wall faster than the normal thermal mobility $f_z$. Hydrodynamic hindrance does exactly this: a force-free phoretic particle is slowed by the wall much less than a particle driven by an external force, so $f_z/m$ grows as the gap closes. At $H=1.11$, for example, normal thermophoresis toward an isothermal wall keeps 39 per cent of its unbounded speed \citep{keh2006thermophoresis}, while a sphere pushed toward the wall by a force keeps less than 10 per cent \citep{brenner1961slow}. A particle too heavy to be trapped, $G>G_c$, can then still be held, levitated above a hot line at the height given by \cref{eq:hot_line}, up to the levitation limit
+\begin{equation}
+G_\ell=\max_{Z_{\min}\leq Z\leq Z^*}\frac{f_z(Z)}{m(Z)},
+\label{eq:levitation_limit}
+\end{equation}
+where $Z_{\min}$ is the lowest height at which the slip-flow model holds (we take a gap of $\max(0.03,\Kn)\,a$). As $G$ increases through $G_c$, the two foci of each period, at $X^*$ and $\pi-X^*$, move to the hot line and merge there with the saddle; what remains is the node \cref{eq:hot_line}, which descends toward the wall as $G$ grows and reaches $Z_{\min}$ at $G=G_\ell$. \Cref{eq:gc_exact,eq:trace,eq:levitation_limit} are evaluated with the exact mobility functions in \cref{sec:trapping}, and they are checked there against integrated trajectories.
