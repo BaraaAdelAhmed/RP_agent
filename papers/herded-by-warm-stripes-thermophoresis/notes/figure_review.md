@@ -70,3 +70,15 @@ Verdict: consistent.
 - P3, P5, P6, P7(a): silica (kappa = 53) and alumina (kappa = 1000) nearly coincide because both have F near zero (0.006 and -0.026) and the creep, which does not depend on kappa, sets their motion. The alumina curve carries open diamonds in P3 and P6.
 - P4: each exact curve lies on its point-particle curve (largest difference 0.015). That agreement is the result: at H = 3 the conductivity acts through F alone.
 - D1(b): the hot-landing fractions of kappa = 0.5 and PSL are both near zero, which is the finding that particles with F > 0 never land on the hot halves. The 21 points per curve are separate trajectory ensembles and are drawn with markers.
+
+## Draft 1 additions and changes
+
+**F1 thermal lines (isotherms and heat-flux lines).** Physics expected: far from the particle the isotherms follow the undisturbed field sin(kx) e^{-kz}; an insulator (kappa < 1) diverts the heat flux and has a steeper internal gradient; a conductor (kappa >> 1) is nearly isothermal and attracts the flux lines; the field is pinned at the wall. Shown: all of these. The internal temperature range is 0.587 A for kappa = 0.5 and 0.025 A for silica. Verdict: valid.
+
+**N1 settling mobility and f_z/M.** Expected: M tends to 1 far away, to the Brenner curve as Kn tends to 0, and decays more slowly near contact with slip; f_z/M falls with height below the trap for strong thermophoresis. Shown: yes; Kn = 0.01 lies just above Brenner. The curves for the three Kn overlap above a gap of about 0.5 (physics: slip matters only in the lubrication region); the log axis separates them near contact. Visibility warning justified. Verdict: valid.
+
+**N2 bifurcation diagram.** Expected: the focus at constant kh* for G < G_c (only X* moves); at G = G_c the foci merge with the hot-line equilibrium at kh*; hot-line saddles where f_x < 0 (above the trap); nodes below where f_z/M falls with height; a fold for silica, whose f_z/M is not monotone. Shown: yes. The silica branch is S-shaped, with the lower fold at G/G_c = 1.22 = G_l/G_c (Table T4), consistent. Verdict: valid.
+
+**P1(b), P2(b), P4(b) deviation panels.** The departures vanish far from the wall and are confined to gaps below a few radii, as they must be. The beta dependence in P4(b) is the Faxen term of the creep cell, (ka)^2/3 e^{-kh}, which raises the creep drift to 104 per cent of its point value at H = 3, ka = 0.2; this was checked by hand. Verdict: valid.
+
+**P3, P5, P6, P7 with the kappa = 2 family.** Alumina is replaced by kappa = 2, so all four curves are separate; kappa = 2 lies between kappa = 0.5 and PSL in every panel, as F (0.463) does. `rp.py curves` reports no visibility warnings for these figures. Verdict: valid.

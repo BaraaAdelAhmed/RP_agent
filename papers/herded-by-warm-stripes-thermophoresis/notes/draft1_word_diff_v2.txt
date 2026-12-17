@@ -1,0 +1,67 @@
+=================== sections/analysis.tex
+diff --git a/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/versions/v2/sections/analysis.tex b/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/sections/analysis.tex
+index 08be9af..653e545 100644
+--- a/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/versions/v2/sections/analysis.tex
++++ b/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/sections/analysis.tex
+@@ -118,6 +118,5 @@ The solver is tested against every limit the problem allows; the tests are in \t
+\label{tab:benchmark}
+\begin{tabular}{@{}lcccc@{}}
+\toprule $H$ & $f_x$ & $f_z$ & $f_\Omega$ & $M$ \\
+\midrule 1.1 & \valBenchFxA & \valBenchFzA & \valBenchFOA & \valBenchMA \\
+1.5 & \valBenchFxB & \valBenchFzB & \valBenchFOB & \valBenchMB \\
+
+=================== sections/results.tex
+diff --git a/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/versions/v2/sections/results.tex b/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/sections/results.tex
+index 2385d4a..c71396f 100644
+--- a/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/versions/v2/sections/results.tex
++++ b/home/user/rp_agent/papers/herded-by-warm-stripes-thermophoresis/sections/results.tex
+@@ -42,5 +42,5 @@ The temperature field that drives the motion is shown in \cref{fig:f1} for a sph
+\begin{figure}[!htbp]
+\centering
+[-\includegraphics[width=0.95\linewidth]{figures/f1_isotherms}-]{+\includegraphics[width=0.85\linewidth]{figures/f1_isotherms}+}
+\caption{Thermal lines in the plane $y=0$ through the centre of a sphere with $ka=0.5$ at $H=1.5$ above the line $kx=0$ ($\Kn=0.03$), over one heater period, with the hot line at $kx=\pi/2$: (a) $\kappa=0.5$, (b) $\kappa=53$. Blue: isotherms of the exact temperature at intervals of $0.1A$ (black inside the particle, at intervals of $0.05A$); dashed grey: isotherms of the undisturbed field \cref{eq:tinf}; orange: heat-flux lines, along $-\nabla T$. The shading gives $(T-T_0)/A$, red for warm and blue for cool.}
+\label{fig:f1}
+@@ -51,5 +51,5 @@ The temperature field that drives the motion is shown in \cref{fig:f1} for a sph
+\begin{figure}[!htbp]
+\centering
+[-\includegraphics[width=0.9\linewidth]{figures/p1_lateral}-]{+\includegraphics[width=0.85\linewidth]{figures/p1_lateral}+}
+\caption{Lateral mobility of a PSL particle ($\kappa=5.7$, $\Kn=0.03$) for four sizes. (a) $f_x$ against the scaled height $kh$, with the point-particle result \cref{eq:point_mobility} (dotted); the zero of $f_x$ is the trap height. (b) Departure $f_x-f_x^{\mathrm{pt}}$ from the point value at the same $kh$, against the gap $(h-a)/a$.}
+\label{fig:p1}
+@@ -58,5 +58,5 @@ The temperature field that drives the motion is shown in \cref{fig:f1} for a sph
+\begin{figure}[!htbp]
+\centering
+[-\includegraphics[width=0.9\linewidth]{figures/p2_normal}-]{+\includegraphics[width=0.85\linewidth]{figures/p2_normal}+}
+\caption{Normal mobility of a PSL particle, as in \cref{fig:p1}: (a) $f_z$ against $kh$ and (b) the departure $f_z-f_z^{\mathrm{pt}}$ against the gap.}
+\label{fig:p2}
+@@ -94,5 +94,5 @@ The trap criteria of \cref{sec:exact_structure} contain the settling mobility as
+\begin{figure}[!htbp]
+\centering
+[-\includegraphics[width=0.9\linewidth]{figures/n1_settling}-]{+\includegraphics[width=0.85\linewidth]{figures/n1_settling}+}
+\caption{(a) Settling mobility $M$ against the gap for three Knudsen numbers, with Brenner's no-slip result (dotted). (b) Ratio $f_z/M$ against the gap at $ka=0.157$ for four conductivity ratios ($\Kn=0.03$); circles mark the trap height $kh^*$, where $f_z/M=G_c$.}
+\label{fig:n1}
+@@ -133,5 +133,5 @@ The two shapes of $f_z/M$ give two kinds of transition from trapping to levitati
+\begin{figure}[!htbp]
+\centering
+[-\includegraphics[width=0.9\linewidth]{figures/n2_equilibria}-]{+\includegraphics[width=0.85\linewidth]{figures/n2_equilibria}+}
+\caption{Equilibrium heights of a particle with $ka=0.157$ ($\Kn=0.03$) against the settling ratio $G/G_c$: (a) PSL, (b) silica (note the different horizontal scale). Thick black line: the focus height $kh^*$, which exists for $G<G_c$; coloured lines: equilibria on the hot line \cref{eq:hot_line}, stable nodes solid and saddles dashed. The grey band is the excluded gap below $\max(0.03,\Kn)\,a$.}
+\label{fig:n2}
+@@ -143,12 +143,9 @@ The two shapes of $f_z/M$ give two kinds of transition from trapping to levitati
+\centering
+\caption{Trap properties at the design size $ka=0.157$ ($\beta=1$, $C_h=3$): Brock factor, point and exact trap heights, point and exact critical settling ratios, levitation limit, focus rate at $G=0.2$, and the orbit frequency $\sqrt{\det J}$ at $G=0$ divided by its point value $\mathrm{e}^{-Z_c}$. Computed by \texttt{figure\_src/fig\_trap.py}.}
+\label{tab:trap} \small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule $\kappa$ & $\Kn$ & $F$ & $Z_c$ & $kh^*$ & $G_c^{\mathrm{pt}}$ & $G_c$ & $G_\ell$ & $\operatorname{tr}J/\sqrt{\det J}$ & $\sqrt{\det J}\,\mathrm{e}^{Z_c}$ \\
+\midrule 0.5 & 0.03 & \valTfourFLow & \valTfourZptLow & \valTfourZsLow & \valTfourGptLow & \valTfourGcLow & \valTfourGlLow & \valTfourFocLow & \valTfourFreqLow \\
+2 & 0.03 & \valTfourFTwo & \valTfourZptTwo & \valTfourZsTwo & \valTfourGptTwo & \valTfourGcTwo & \valTfourGlTwo & \valTfourFocTwo & \valTfourFreqTwo \\
+5.7 & 0.03 & \valTfourFPSL & \valTfourZptPSL & \valTfourZsPSL & \valTfourGptPSL & \valTfourGcPSL & \valTfourGlPSL & \valTfourFocPSL & \valTfourFreqPSL \\
+@@ -199,12 +196,9 @@ Where the particles that are not held come down is shown in \cref{fig:d1}, for p
+\toprule
+ & & \multicolumn{3}{c}{$A_c$ (K)} & \multicolumn{3}{c}{$A_\ell$ (K)} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8} Material & Period & $a=1$~$\mu$m & 2.5~$\mu$m & 5~$\mu$m & $a=1$~$\mu$m & 2.5~$\mu$m & 5~$\mu$m \\
+\midrule PSL & 50~$\mu$m & \valTacPslFiftyOne & \valTacPslFiftyTwoHalf & \valTacPslFiftyFive & \valTalPslFiftyOne & \valTalPslFiftyTwoHalf & \valTalPslFiftyFive \\
+ & \valPeriodDesign{}~$\mu$m & \valTacPslHundredOne & \valTacPslHundredTwoHalf & \valTacPslHundredFive & \valTalPslHundredOne & \valTalPslHundredTwoHalf & \valTalPslHundredFive \\
+ & 200~$\mu$m & \valTacPslTwoHundredOne & \valTacPslTwoHundredTwoHalf & \valTacPslTwoHundredFive & \valTalPslTwoHundredOne & \valTalPslTwoHundredTwoHalf & \valTalPslTwoHundredFive \\
+\addlinespace silica & 50~$\mu$m & \valTacSilicaFiftyOne & \valTacSilicaFiftyTwoHalf & \valTacSilicaFiftyFive & \valTalSilicaFiftyOne & \valTalSilicaFiftyTwoHalf & \valTalSilicaFiftyFive \\
+ & \valPeriodDesign{}~$\mu$m & \valTacSilicaHundredOne & \valTacSilicaHundredTwoHalf & \valTacSilicaHundredFive & \valTalSilicaHundredOne & \valTalSilicaHundredTwoHalf & \valTalSilicaHundredFive \\
+ & 200~$\mu$m & \valTacSilicaTwoHundredOne & \valTacSilicaTwoHundredTwoHalf & \valTacSilicaTwoHundredFive & \valTalSilicaTwoHundredOne & \valTalSilicaTwoHundredTwoHalf & \valTalSilicaTwoHundredFive \\

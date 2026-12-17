@@ -1,0 +1,11 @@
+# Key findings (draft 1)
+
+Each finding is wrapped in `\finding{...}` (blue) in the text. Switch the colour off with `\showfindingsfalse` in `main.tex`.
+
+| # | Statement | Where | Evidence | Check that it is not an artefact | Supporting reference |
+|---|---|---|---|---|---|
+| 1 | Without gravity the trapped orbits stay closed at any size and gap. | trap.tex, Sec. 3.3 | eq:first_integral; Fig. T1(b): first-integral drift along integrated orbits `\valFirstIntegralDrift` | exact consequence of the phase structure; the drift is at integration tolerance | Roberts and Quispel (1992), Phys. Rep. 216: fixed points of reversible systems on the symmetry line are surrounded by closed orbits |
+| 2 | The focus attracts for every material and size, because the point trap sits at the maximum of f_z and the wall hinders settling (M grows with height). | results.tex, P6 paragraph | eq:trace, Fig. P6, Fig. N1(a), Table T4 (focus rates all negative) | sign holds on all 18 ka values, four kappa, three Kn; the tables are converged to 1e-5 (Table 3) | Brenner (1961): the hindered settling M(H) |
+| 3 | A force-free phoretic particle is hindered by the wall far less than a forced one, so f_z/M grows toward the wall and hot-line levitation exists. | trap.tex, Sec. 3.3 | Fig. N1(b), N2, P7(b), T1(d), D1(b) | f_z/M from converged tables; the levitated heights at moderate G lie at gaps of order the radius | Keh and Anderson (1985): wall corrections of electrophoresis decay as the inverse cube of the distance, against the inverse first power for forced motion; Keh and Chang (2006) for thermophoresis |
+| 4 | The trap rises with size because the wall weakens the thermophoretic drift more than the creep advection. | results.tex, P5 paragraph | Fig. P1(b), P5, Table T4 | the rise appears for every kappa; departures confined to gaps below a few radii | Keh and Chang (2006): weakening of thermophoresis near an isothermal wall |
+| 5 | The landing side follows the sign of F: conductors (F < 0 with thermal stress slip) land on the hot stripes, insulators on the cold ones. | results.tex, D1 paragraph | Fig. D1; HotAluminaFive | follows from Psi on the wall for the point model and holds with the exact mobilities | Chang and Keh (2012): F < 0 for conductors with thermal stress slip |
