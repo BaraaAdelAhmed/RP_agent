@@ -31,17 +31,14 @@ for name, kap in (("Low", 0.5), ("PSL", 5.7), ("Silica", 53.0)):
     for tag, D in DS.items():
         Z = z_trap(F, D)
         assert abs(series_check(F, D, Z)) < 1e-10           # closed form against the harmonic sum
-        record(f"Sq{name}{tag}", Z, fmt="{:.2f}", desc=f"square-wave trap height kh, kappa={kap}, k delta={D}")
+        record(f"Sq{name}{tag}", Z, fmt="{:.3f}", desc=f"square-wave trap height kh, kappa={kap}, k delta={D}")
         record(f"SqRatio{name}{tag}", Z / (1 - F), fmt="{:.2f}", desc=f"square-wave / sine trap height, kappa={kap}, k delta={D}")
     record(f"SqSine{name}", 1 - F, fmt="{:.2f}", desc=f"sinusoidal point trap height, kappa={kap}")
-for tag, D in DS.items():
-    record(f"SqD{tag}", D, fmt="{:.1f}", desc="k delta of the buried square wave")
 
 # ---------------------------------------------------------------- sensitivity of F to the thermal stress coefficient
 from scipy.optimize import brentq as _bq
-for tag, Ch in (("Zero", 0.0), ("Half", 1.5), ("High", 4.5)):
+for tag, Ch in (("Zero", 0.0), ("High", 4.5)):
     record(f"FPSLCh{tag}", solver.brock_factor(5.7, KN, Ch=Ch), fmt="{:.2f}", desc=f"F, PSL, Kn = 0.03, C_h = {Ch}")
     record(f"FSilicaCh{tag}", solver.brock_factor(53.0, KN, Ch=Ch), fmt="{:.3f}", desc=f"F, silica, Kn = 0.03, C_h = {Ch}")
-    record(f"ChVal{tag}", Ch, fmt="{:.1f}", desc="thermal stress coefficient of the sensitivity check")
 record("KappaFzero", _bq(lambda k: solver.brock_factor(k, KN), 1.0, 1e5), fmt="{:.0f}", desc="kappa with F = 0, C_h = 3, Kn = 0.03")
 record("KappaFzeroChHigh", _bq(lambda k: solver.brock_factor(k, KN, Ch=4.5), 1.0, 1e5), fmt="{:.0f}", desc="kappa with F = 0, C_h = 4.5, Kn = 0.03")

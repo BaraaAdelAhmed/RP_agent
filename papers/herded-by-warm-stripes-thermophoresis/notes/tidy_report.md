@@ -10,12 +10,11 @@
 
 ## Dead code
 
-- nothing to do
+- main.tex: 7 comment line(s) removed
 
 ## Line breaks
 
-- sections/analysis.tex: 1 line break(s) inside paragraphs/rows removed
-- sections/results.tex: 6 line break(s) inside paragraphs/rows removed
+- nothing to do
 
 ## Float placement
 
@@ -24,7 +23,7 @@
 ## Margins and figure widths
 
 - main.tex: page margins set to 2cm (letterpaper)
-- sections/results.tex: 5 figure width(s) set from the figure's natural size
+- sections/results.tex: 1 figure width(s) set from the figure's natural size
 
 ## Equation alignment
 

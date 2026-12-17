@@ -32,7 +32,7 @@ for i, H in enumerate(HS):
 ax.set_xlabel(r"source rings $N_r$")
 ax.set_ylabel(r"relative drag error")
 ax.legend(frameon=False, fontsize=7.5, loc="upper right")
-panel_label(ax, "a")
+panel_label(ax, "a", x=-0.16, y=1.0)
 save_csv("fig_convergence", "a", NRS, curves, xscale="linear", yscale="log", xname="Nr")
 for tag, H in zip(("Near", "Mid", "Far"), HS):
     record(f"FloorRing{tag}", np.min(curves[f"H={H}"][-3:]), fmt="{:.0e}", desc=f"plateau of the drag error, H = {H}")
@@ -62,17 +62,17 @@ for i, H in enumerate(HT):
     # (bispherical geometry), and the truncation error of the coupled pair as rho^{2N}
     pred = err[0] * np.exp(-2 * np.arccosh(H) * (NS - NS[0]))
     keep = pred > 1e-15
-    ax.semilogy(NS[keep], pred[keep], color="0.35", lw=0.8, ls=":", label=r"$\propto\rho^{2N}$" if i == 0 else None)
+    ax.semilogy(NS[keep], pred[keep], color="0.35", lw=0.8, ls=":", label=r"$\propto\chi^{2N}$" if i == 0 else None)
 solver.thermal_N = _tN
 ax.set_xlim(0, 60)
 ax.set_xlabel(r"thermal truncation $N$")
 ax.set_ylabel(r"relative change of $f_x,f_z,f_\Omega$")
 ax.set_ylim(1e-16, 1)
 ax.legend(frameon=False, fontsize=7.5, loc="upper right")
-panel_label(ax, "b")
+panel_label(ax, "b", x=-0.16, y=1.0)
 save_csv("fig_convergence", "b", NS, curves, xscale="linear", yscale="log", xname="N")
 for tag, H in zip(("Near", "Mid", "Far"), HT):
     record(f"RateTherm{tag}", trate[H], fmt="{:.2f}", desc=f"decades of thermal error per added multipole, H = {H}")
-    record(f"RateThermPred{tag}", 2 * np.arccosh(H) / np.log(10), fmt="{:.2f}", desc=f"2 arccosh(H)/ln 10, H = {H}")
+    record(f"RateThermPred{tag}", 2 * np.arccosh(H) / np.log(10), fmt="{:.3f}", desc=f"2 arccosh(H)/ln 10, H = {H}")
 fig.tight_layout()
 savefig(fig, "c1_convergence")

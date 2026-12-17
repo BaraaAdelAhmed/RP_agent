@@ -68,7 +68,7 @@ if __name__ == "__main__":
     fig, axs = plt.subplots(2, 2, figsize=(FULL, 5.6))
     store, vmax = {}, 0.0
     for j, (kap, H, ph) in enumerate(cases):
-        zg = np.linspace(0.0, max(H + 3.0, 4.5), 161)
+        zg = np.linspace(0.0, 6.4, 221)                     # one window for all panels
         XX, ZZ = np.meshgrid(xg, zg)
         tag = ["TrapTwo", "TrapSilica", "HotTwo", "HotSilica"][j]
         cache = DATA / f"fig_streamlines_{tag}.npz"

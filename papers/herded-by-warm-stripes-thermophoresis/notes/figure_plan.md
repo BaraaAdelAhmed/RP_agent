@@ -34,7 +34,7 @@ their main parameters: P1, P2, P4, P5, P6, P7 and P8. That meets the minimum of 
   two contrasts: an insulator against a conductor (κ = 2 and 53), and a particle at rest at the trap centre against
   one pushed off the wall above the hot line.
 - Error analysis: C1, on log axes with the observed rates. The thermal rate is compared with the bispherical
-  prediction ρ^{2N}.
+  prediction χ^{2N}.
 - Regime map: S1 already divides the (radius, amplitude) plane into trapped, levitated and deposited regions for
   both materials. A second map in (ka, G) would repeat P7, which shows the same boundaries G_c and G_ℓ against ka.
   No new figure.

@@ -1,6 +1,6 @@
 # Build report — herded-by-warm-stripes-thermophoresis
 
-Run at 2026-12-17 04:55
+Run at 2026-12-17 07:42
 
 ## 1. Solver tests
 
@@ -11,10 +11,10 @@ PASS  test_solver.py::test_axial_translation_theorem  (0.1s)
 PASS  test_solver.py::test_blake_tensor  (0.0s)
 PASS  test_solver.py::test_brenner_normal_drag_and_settling  (0.0s)
 PASS  test_solver.py::test_creep_cell_faxen  (0.0s)
-PASS  test_solver.py::test_direct_collocation_agrees  (2.9s)
+PASS  test_solver.py::test_direct_collocation_agrees  (2.5s)
 PASS  test_solver.py::test_imposed_field_expansion  (0.0s)
 PASS  test_solver.py::test_isolated_sphere_brock_with_thermal_stress_slip  (0.0s)
-PASS  test_solver.py::test_keh_chang_2006_and_coated_wall_solver  (1.0s)
+PASS  test_solver.py::test_keh_chang_2006_and_coated_wall_solver  (0.5s)
 PASS  test_solver.py::test_linearity_in_beta  (0.0s)
 PASS  test_solver.py::test_parallel_far_field_and_reciprocity  (0.0s)
 PASS  test_solver.py::test_phase_structure  (0.0s)
@@ -28,18 +28,22 @@ PASS  test_solver.py::test_traction_integrates_to_force  (0.0s)
 |---|---|---|
 | code/aux_grid.py | 0 | 0.5 |
 | code/realistic_range.py | 0 | 0.3 |
-| code/mobility_tables.py | 0 | 427.9 |
-| code/validation.py | 0 | 23.8 |
-| code/convergence.py | 0 | 195.4 |
+| code/mobility_tables.py | 0 | 388.4 |
+| code/validation.py | 0 | 21.7 |
+| code/convergence.py | 0 | 181.4 |
 | figure_src/fig_schematic.py | 0 | 0.8 |
-| figure_src/fig_validation.py | 0 | 1.2 |
-| figure_src/fig_mobility.py | 0 | 2.3 |
-| figure_src/fig_trap.py | 0 | 12.2 |
-| figure_src/fig_design.py | 0 | 478.6 |
-| code/solver_checks.py | 0 | 69.4 |
-| code/benchmark.py | 0 | 0.4 |
-| figure_src/fig_equilibria.py | 0 | 1.5 |
-| figure_src/fig_isotherms.py | 0 | 6.0 |
+| figure_src/fig_validation.py | 0 | 1.1 |
+| figure_src/fig_mobility.py | 0 | 2.1 |
+| figure_src/fig_trap.py | 0 | 11.7 |
+| figure_src/fig_design.py | 0 | 480.7 |
+| code/solver_checks.py | 0 | 77.3 |
+| code/benchmark.py | 0 | 0.6 |
+| figure_src/fig_equilibria.py | 0 | 1.9 |
+| figure_src/fig_isotherms.py | 0 | 7.9 |
+| code/sensitivity.py | 0 | 0.5 |
+| figure_src/fig_convergence.py | 0 | 278.1 |
+| code/behaviour.py | 0 | 1.0 |
+| figure_src/fig_streamlines.py | 0 | 342.6 |
 
 ## 3. Figures
 
@@ -51,13 +55,12 @@ clean
 
 ## 5. Figure data
 
-21 visibility warnings (`rp.py curves`)
+31 visibility warnings (`rp.py curves`)
 
 ## 6. LaTeX checks
 
 ```
-Checked 9 .tex files, 32 cited keys, 33 .bib entries, 97 labels, 0 \TODO items.
-Unused .bib entries (fine if the Introduction will cite them): goldman1967slow
+Checked 9 .tex files, 35 cited keys, 35 .bib entries, 100 labels, 0 \TODO items.
 No problems found.
 ```
 

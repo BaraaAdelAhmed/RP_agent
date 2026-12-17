@@ -1,0 +1,135 @@
+\section{Exact solution by wall images and the reciprocal theorem}
+\label{sec:analysis}
+
+The closed forms of \cref{sec:trap} treat the particle as a point that samples the creep flow and the temperature gradient at its centre. A particle of radius $a$ at height $h$ differs from a point in three ways: the temperature varies over its surface on the scale $1/k$, its thermal disturbance is reflected by the isothermal wall, and its velocity disturbance is reflected by the no-slip wall. The question of this section is how to compute $f_x$, $f_z$, $f_\Omega$ and $M$ exactly, with all three effects, at gaps small enough to follow a particle to the wall. The temperature is solved exactly in each azimuthal mode by spherical multipoles and their images; the motion then follows from the Lorentz reciprocal theorem, with three auxiliary resistance problems that depend only on $H$ and $\lambda$ and are computed once by distributions of Blake's wall-bounded point forces. The method never needs the disturbance flow of the thermal problem itself.
+
+\subsection{Temperature: multipoles and their wall images}
+\label{sec:temperature}
+
+Lengths are now scaled by $a$ and measured from the particle centre, so the wall is the plane $z=-H$, and $(r,\theta,\phi)$ are spherical coordinates about the centre with polar axis along $z$ and azimuth $\phi$ measured from the $x$ axis. The scaled temperature is written as $(T-T_0)/A=\Imag[\mathrm{e}^{\ii\varphi_c}\Theta]$, where $\ii$ is the imaginary unit, $\Imag$ the imaginary part and $\Theta$ a complex field; the same convention is used for $T_p$ with $\Theta_p$. From \cref{eq:tinf}, the undisturbed field is $\Theta_\infty=\exp[ka(\ii x-z-H)]$. Its expansion about the centre is exact and convergent for all $r$. Since $\ii x-z=r(\ii\sin\theta\cos\phi-\cos\theta)$, the exponential is a power series in $r$, and each power is written in Legendre functions by Laplace's integral (checked to round-off in the tests of \cref{sec:algorithm}),
+\begin{equation}
+(\cos\theta-\ii\sin\theta\cos\phi)^n=P_n(\cos\theta)+2\sum_{m=1}^{n}(-\ii)^m\frac{n!}{(n+m)!}P_n^m(\cos\theta)\cos m\phi,
+\label{eq:laplace_integral}
+\end{equation}
+where $P_n$ is the Legendre polynomial of degree $n$. With \cref{eq:laplace_integral} the series becomes
+\begin{equation}
+\Theta_\infty=\sum_{m=0}^{\infty}\cos m\phi\sum_{l=m}^{\infty}E_{lm}\,r^lP_l^m(\cos\theta),\qquad E_{lm}=\frac{(-ka)^l\,\mathrm{e}^{-kaH}}{l!}\times\begin{cases}1,&m=0,\\ 2(-\ii)^m\,l!/(l+m)!,&m\geq1,\end{cases}
+\label{eq:imposed}
+\end{equation}
+where $P_l^m$ are the associated Legendre functions, defined here without the Condon--Shortley phase, $P_l^m(\xi)=(1-\xi^2)^{m/2}\,\dd^mP_l/\dd\xi^m$. The field \cref{eq:imposed} has every degree $l$ and the azimuthal orders $m\leq l$; the degree-one terms are the gradient at the centre, and the higher degrees carry the curvature of the field across the particle, with weights $(ka)^l/l!$.
+
+The disturbance of the particle is a sum of exterior solid harmonics $b_{lm}r^{-(l+1)}P_l^m(\cos\theta)\cos m\phi$. Each is reflected by the isothermal wall into an image of opposite sign at the mirror point of the centre, $(0,0,-2H)$: the reflection $z\to-z-2H$ maps $P_n^m(\xi)$ to $P_n^m(-\xi)=(-1)^{n+m}P_n^m(\xi)$, and the opposite sign makes the sum vanish on $z=-H$. Re-expanded about the particle centre by the axial translation theorem for solid harmonics \citep{caola1978solid}, which keeps the azimuthal order, the image of the multipole $(n,m)$ is
+\begin{equation}
+-(-1)^{n+m}\frac{P_n^m(\cos\theta')}{r'^{\,n+1}}=\sum_{l=m}^{\infty}Q^{(m)}_{ln}\,r^lP_l^m(\cos\theta),\qquad Q^{(m)}_{ln}=-(-1)^{l+n}\frac{(l+n)!}{(n-m)!\,(l+m)!\,(2H)^{l+n+1}},
+\label{eq:image}
+\end{equation}
+where $(r',\theta')$ are spherical coordinates about the mirror point; the expansion converges for $r<2H$, so on and outside the particle surface up to the wall. The gas temperature near the particle is therefore
+\begin{equation}
+\Theta=\sum_{m}\cos m\phi\sum_{l\geq m}\Big[\alpha_{lm}r^l+b_{lm}r^{-(l+1)}\Big]P_l^m(\cos\theta),\qquad \alpha_{lm}=E_{lm}+\sum_{n\geq m}Q^{(m)}_{ln}b_{nm},
+\label{eq:theta_expansion}
+\end{equation}
+and the particle temperature is $\Theta_p=\sum_m\cos m\phi\sum_l d_{lm}r^lP_l^m(\cos\theta)$. The jump and flux conditions \cref{eq:thermal_bc} at $r=1$ hold harmonic by harmonic, because the functions $P_l^m(\cos\theta)\cos m\phi$ are orthogonal on the sphere; eliminating $a_{lm}$ from them gives $b_{lm}=R_l\,\alpha_{lm}$, with the reflection ratio of an isolated sphere
+\begin{equation}
+R_l=\frac{l\,(1-\kappa+\kappa\tilde C_tl)}{\kappa l+l+1+\kappa\tilde C_tl(l+1)},
+\label{eq:reflection_ratio}
+\end{equation}
+derived in \cref{app:isolated}. With \cref{eq:theta_expansion}, the coefficients of each azimuthal order solve the linear system
+\begin{equation}
+\sum_{n=m}^{N}\Big(\delta_{ln}-R_lQ^{(m)}_{ln}\Big)b_{nm}=R_lE_{lm},\qquad l=m,\dots,N,
+\label{eq:thermal_system}
+\end{equation}
+where $\delta_{ln}$ is the Kronecker delta and $N$ the truncation degree. The system is exact apart from the truncation, because the images are expanded in the same basis as the unknowns. The image coefficients in \cref{eq:image} decrease as $(2H-1)^{-l}$ for large $l$, and we take $N=\lceil23/\ln(2H-1)\rceil+10ka$ (between 30 and 600), which makes the truncation error below $10^{-10}$. Only the orders $m=0$ and $m=1$ are needed for the motion, as shown below, although the temperature has every order.
+
+The quantities that enter the slip \cref{eq:slip} at $r=1$ are the tangential gradient of $\Theta$ and the tangential part of $\bn\cdot\nabla\nabla\Theta$, which on the sphere equals the radial derivative of the tangential gradient, $\partial_r(r^{-1}\partial_\theta\Theta)$ and $\partial_r[(r\sin\theta)^{-1}\partial_\phi\Theta]$. For the order $m$ they are
+\begin{align}
+\nabla_s\Theta&=\sum_l\big(\alpha_{lm}+b_{lm}\big)\left[\frac{\dd P_l^m}{\dd\theta}\cos m\phi\,\be_\theta-\frac{mP_l^m}{\sin\theta}\sin m\phi\,\be_\phi\right],\label{eq:surface_gradient}\\
+(\bI-\bn\bn)\cdot(\bn\cdot\nabla\nabla\Theta)&=\sum_l\big[(l-1)\alpha_{lm}-(l+2)b_{lm}\big]\left[\frac{\dd P_l^m}{\dd\theta}\cos m\phi\,\be_\theta-\frac{mP_l^m}{\sin\theta}\sin m\phi\,\be_\phi\right],\label{eq:surface_curvature}
+\end{align}
+where $\be_\theta$ and $\be_\phi$ are the unit vectors of the spherical coordinates.
+
+\subsection{Flow: the reciprocal theorem with Blake-image resistance problems}
+\label{sec:flow}
+
+The velocity is split as $\bu=\bu_w+\bu_d$, where $\bu_w$ is the creep cell \cref{eq:creep_cell}, which already satisfies the wall condition \cref{eq:wall_creep}, and $\bu_d$ is a disturbance flow that vanishes on the wall and far away. With $\bm{t}=\bm{\sigma}\cdot\bn$ the traction, the slip condition \cref{eq:slip} becomes a condition on the disturbance alone,
+\begin{equation}
+\bu_d=\bU+\bm{\Omega}\times\bm{r}+\bm{w}+\lambda(\bI-\bn\bn)\cdot\bm{t}_d,\qquad \bm{w}=C_s\nabla_s\Theta-\lambda C_h(\bI-\bn\bn)\cdot(\bn\cdot\nabla\nabla\Theta)+\lambda(\bI-\bn\bn)\cdot\bm{t}_w-\bu_w,
+\label{eq:disturbance_bc}
+\end{equation}
+in the scaled variables, where $\bm{t}_d$ and $\bm{t}_w$ are the tractions of the disturbance and of the creep cell. The effective surface velocity $\bm{w}$ is known once the temperature is solved: it collects the thermal creep and thermal stress slip on the particle, and the part of the creep cell that a stationary particle would have to cancel.
+
+Consider now an auxiliary problem: the same sphere, with the same Navier slip length $\lambda$, translating with velocity $\hat\bU$ and rotating with angular velocity $\hat{\bm{\Omega}}$ near the no-slip wall in a gas at rest, with velocity $\hat\bu$, traction $\hat{\bm{t}}$, force $\hat{\bm{F}}$ and torque $\hat{\bm{L}}$. The Lorentz reciprocal theorem \citep{masoud2019reciprocal} applies to the two Stokes flows $\bu_d$ and $\hat\bu$ in the gas: $\oint\bu_d\cdot\hat{\bm{t}}\,\dd S=\oint\hat\bu\cdot\bm{t}_d\,\dd S$, the surface integrals being over the particle only, because both velocities vanish on the wall and the integrals over a large hemisphere vanish as the flows decay. On the particle $\hat\bu=\hat\bU+\hat{\bm{\Omega}}\times\bm{r}+\lambda(\bI-\bn\bn)\cdot\hat{\bm{t}}$. Substituting this and \cref{eq:disturbance_bc}, the two slip terms are both equal to $\lambda\oint(\bI-\bn\bn)\cdot\bm{t}_d\cdot\hat{\bm{t}}\,\dd S$ and cancel, which is the reason for giving the auxiliary sphere the same slip length. What remains is
+\begin{equation}
+\bU\cdot\hat{\bm{F}}+\bm{\Omega}\cdot\hat{\bm{L}}+\oint\bm{w}\cdot\hat{\bm{t}}\,\dd S=\hat\bU\cdot\bm{F}+\hat{\bm{\Omega}}\cdot\bm{L},
+\label{eq:reciprocal}
+\end{equation}
+where $\bm{F}$ and $\bm{L}$ are the force and torque of the disturbance flow. They are also the total force and torque on the particle, because the creep cell is a regular Stokes flow inside the particle, so the integral of $\bm{t}_w$ over the closed surface equals the volume integral of $\nabla\cdot\bm{\sigma}_w=\bm{0}$, and its moment vanishes because $\bm{\sigma}_w$ is symmetric.
+
+Three auxiliary problems are enough: translation normal to the wall ($\hat\bU=\be_z$), translation parallel to it ($\hat\bU=\be_x$) and rotation about $y$ ($\hat{\bm{\Omega}}=\be_y$). The first has the azimuthal order $m=0$ and the other two $m=1$, so the integral in \cref{eq:reciprocal} picks out only the orders $m=0$ and $m=1$ of $\bm{w}$. This is why the temperature is needed only for these two orders. With the balance \cref{eq:balance}, \cref{eq:reciprocal} gives
+\begin{equation}
+U_z=\frac{W-\oint\bm{w}\cdot\hat{\bm{t}}^{(z)}\,\dd S}{\hat F_z^{(z)}},
+\label{eq:uz}
+\end{equation}
+where $W$ is the scaled weight of \cref{eq:balance} and the superscript names the auxiliary problem, and
+\begin{equation}
+\begin{pmatrix}\hat F_x^{(x)}&\hat L_y^{(x)}\\ \hat F_x^{(\Omega)}&\hat L_y^{(\Omega)}\end{pmatrix}\begin{pmatrix}U_x\\ \Omega_y\end{pmatrix}=-\begin{pmatrix}\oint\bm{w}\cdot\hat{\bm{t}}^{(x)}\,\dd S\\ \oint\bm{w}\cdot\hat{\bm{t}}^{(\Omega)}\,\dd S\end{pmatrix}.
+\label{eq:ux_omega}
+\end{equation}
+The matrix in \cref{eq:ux_omega} is the resistance matrix of the slip sphere near the wall, and it is symmetric, $\hat L_y^{(x)}=\hat F_x^{(\Omega)}$, by the same reciprocal theorem applied to two auxiliary problems. The settling mobility is $M(H;\lambda)=-\hat F_z^{(z)}(\infty)/\hat F_z^{(z)}(H)$, with $\hat F_z^{(z)}(\infty)=-6\pi(1+2\lambda)/(1+3\lambda)$ the drag on the slip sphere far from walls. In the complex-amplitude form used for the temperature, $\bm{w}$ and the velocities in \cref{eq:uz,eq:ux_omega} are complex, and the mobility functions of \cref{eq:phase} are $f_x=\Imag U_x/(C_ska)$, $f_z=\Real U_z/(C_ska)$ and $f_\Omega=\Imag\Omega_y/(C_ska)$ at $G=0$, with $\Real$ the real part. The parts that the phase structure requires to vanish ($\Real U_x$, $\Imag U_z$ and $\Real\Omega_y$) are computed as a check.
+
+The auxiliary problems depend only on $H$ and $\lambda$, not on the thermal parameters, $ka$ or $\beta$. Each is solved once by a method of fundamental solutions. The velocity is a superposition of the point-force solutions of Blake \citep{blake1971note}, which vanish on the no-slip wall exactly; they are placed on $N_r$ rings on a sphere of radius $\rho_s<1$ about the centre, inside the particle, with $K$ point forces per ring whose strengths vary as $\cos m\phi$ or $\sin m\phi$. The ring strengths are fitted to the surface condition $\hat\bu=\hat\bU+\hat{\bm{\Omega}}\times\bm{r}+\lambda(\bI-\bn\bn)\cdot\hat{\bm{t}}$ at $3N_r$ polar angles by least squares. The force and torque are minus the sums of the point forces and of their moments. The traction $\hat{\bm{t}}$, including Blake's pressure, is evaluated at $N_q$ Gauss--Legendre nodes in $\cos\theta$, where the integrals of \cref{eq:uz,eq:ux_omega} are computed; the $\phi$ integrals are done exactly and give $2\pi$ for $m=0$ and $\pi$ for $m=1$. The Blake tensor and pressure, the ring basis and the collocation system are written out in \cref{app:flow}. The number of rings and of points per ring is chosen by gap so that the drag on a sphere moving normal to the wall agrees with Brenner's exact series \citep{brenner1961slow} to better than $10^{-6}$. The rule is $(N_r,K,\rho_s)=(28,64,0.8)$ for $H-1>1$, $(36,64,0.8)$ for $0.3<H-1\leq1$, $(48,64,0.8)$ for $0.1<H-1\leq0.3$, $(80,96,0.8)$ for $0.04<H-1\leq0.1$ and $(96,128,0.85)$ below, and $N_q=\min[600,\max(\valNqLow,60+40(H-1)^{-1/2})]$.
+
+\subsection{Algorithm and convergence}
+\label{sec:algorithm}
+
+\Cref{alg:mobility} lists the steps from the parameters to the trajectories. The cost is dominated by the auxiliary problems, which take from 2 to about 250 s each on one processor core (the larger values near contact) and are stored on disk; a set of mobility functions at one height then takes less than a second, and a trajectory a fraction of a second, because \cref{eq:dynamics} is integrated with cubic splines of the tabulated mobility functions in $\ln(H-1)$.
+
+\begin{algorithm}[!htbp]
+\caption{Mobility functions and trajectories of a sphere above a heater array.}
+\label{alg:mobility}
+\begin{algorithmic}[1]
+\Require heights $H_j$ (with $H_j-1$ from 0.03 to 80), $\lambda=C_m\Kn$; $ka$, $\kappa$, $\tilde C_t$, $C_s$, $C_h$, $\beta$, $G$ \For{each $H_j$} \Comment{independent of $ka$, $\kappa$, $\beta$} \State solve the auxiliary problems $(z)$, $(x)$, $(\Omega)$ by Blake rings; store $\hat{\bm{F}}$, $\hat{\bm{L}}$ and $\hat{\bm{t}}$ at the Gauss nodes \EndFor \For{each $H_j$ and each parameter set} \State solve \cref{eq:thermal_system} for $m=0,1$; evaluate \cref{eq:surface_gradient,eq:surface_curvature} at the Gauss nodes \State form $\bm{w}$ of \cref{eq:disturbance_bc} and project it on $\cos m\phi$, $\sin m\phi$ for $m=0,1$ \State compute $U_z$, $U_x$, $\Omega_y$ from \cref{eq:uz,eq:ux_omega}; set $f_x$, $f_z$, $f_\Omega$ and $M$ \EndFor \State spline $f_x$, $f_z$, $f_\Omega$, $M$ in $\ln(H-1)$; find $Z^*$, $G_c$ and $\operatorname{tr}J$ from \cref{eq:gc_exact,eq:trace} \State integrate \cref{eq:dynamics} until $H-1=\Kn$ (landing) or the end time (trapped)
+\end{algorithmic}
+\end{algorithm}
+
+The truncations were checked in two ways at four heights, for PSL with $ka=0.2$ and $\Kn=0.03$ (\cref{tab:convergence}). Increasing the number of rings by 30 per cent and the points per ring by 50 per cent changes the mobility functions by the relative amounts in the first row; increasing the Gauss nodes and the thermal truncation $N$ by 50 per cent changes them by the amounts in the second row. All changes are below $10^{-5}$, which is far below the differences that the figures show. The rates behind these numbers are shown in \cref{fig:convergence}. For the flow, the error of the normal drag of a no-slip sphere against Brenner's exact series \citep{brenner1961slow} falls exponentially with the number of rings, by \valRateRingNear{}, \valRateRingMid{} and \valRateRingFar{} decades per added ring at $H=1.1$, 1.5 and 3 (\cref{fig:convergence}(a)). It levels off near \valFloorRingMid{}, a floor set by the collocation and the quadrature, and the production rule places $N_r$ beyond the end of the exponential decay at every height. For the temperature, the change of the mobility functions with the truncation $N$ decays at \valRateThermNear{}, \valRateThermMid{} and \valRateThermFar{} decades per multipole at $H=1.05$, 1.2 and 2 (\cref{fig:convergence}(b)). These rates follow from the geometry. The multipoles of a sphere and of its image in a plane decay with degree as $\chi^l$, where $\chi=H-\sqrt{H^2-1}=\mathrm{e}^{-\operatorname{arccosh}H}$ is the ratio that also sets the bispherical coordinates of the pair \citep{brenner1961slow}. The truncation error of the coupled system \cref{eq:thermal_system} decays as $\chi^{2N}$, that is by $2\operatorname{arccosh}H/\ln10=\valRateThermPredNear$, \valRateThermPredMid{} and \valRateThermPredFar{} decades per multipole, close to the measured rates. The production truncation $N=\lceil23/\ln(2H-1)\rceil+10ka$ was chosen from the slower image decay $(2H-1)^{-l}$ and is therefore conservative near contact.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics{figures/c1_convergence.pdf}
+\caption{Convergence of the two truncations. (a) Relative error of the normal drag of a no-slip sphere against Brenner's exact series as the number of source rings $N_r$ grows, with the points per ring and the ring radius of the production rule. (b) Largest relative change of $f_x$, $f_z$ and $f_\Omega$ (PSL, $ka=0.2$, $\Kn=0.03$, thermal part only) as the thermal truncation $N$ grows, measured against $N=160$; the dotted lines decay as $\chi^{2N}$ with $\chi=H-\sqrt{H^2-1}$. Computed by \texttt{figure\_src/fig\_convergence.py}.}
+\label{fig:convergence}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Largest relative change of $f_x$, $f_z$ and $f_\Omega$ (PSL, $ka=0.2$, $\Kn=0.03$, $\beta=1$) when the discretisation is refined, and the production discretisation at each height: rings $N_r$, points per ring $K$, thermal truncation $N$ and Gauss nodes $N_q$. Computed by \texttt{code/convergence.py}.}
+\label{tab:convergence}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & $H=1.05$ & $H=1.2$ & $H=2$ & $H=5$ \\
+\midrule $N_r\times1.3$, $K\times1.5$ & \valConvRingA & \valConvRingB & \valConvRingC & \valConvRingD \\
+$N_q\times1.5$, $N\times1.5$ & \valConvQuadA & \valConvQuadB & \valConvQuadC & \valConvQuadD \\
+$(N_r,K)$ & (\valConvNrA, \valConvKA) & (\valConvNrB, \valConvKB) & (\valConvNrC, \valConvKC) & (\valConvNrD, \valConvKD) \\
+$(N,N_q)$ & (\valConvNtA, \valConvNqA) & (\valConvNtB, \valConvNqB) & (\valConvNtC, \valConvNqC) & (\valConvNtD, \valConvNqD) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The solver is tested against every limit the problem allows; the tests are in \texttt{tests/test\_solver.py} and run before every computation, and \texttt{code/solver\_checks.py} records the largest error found in each comparison. The translation theorem \cref{eq:image} and the expansion \cref{eq:imposed} are exact to round-off, and the computed temperature satisfies the jump and flux conditions \cref{eq:thermal_bc} to \valChkThermal{}. The drag and the settling mobility of a sphere moving normal to the wall agree with Brenner's exact series \citep{brenner1961slow} to \valChkBrenner{} (relative) for $H$ between 1.05 and 3. The parallel drag at $H=5$, far enough from the wall for Faxén's series to apply (the exact bispherical solution of Goldman et al. \citep{goldman1967slow} covers smaller gaps), agrees with that series to \valChkFaxen{}. The resistance matrix in \cref{eq:ux_omega} is symmetric to \valChkRecip{}, and the traction integrates to the force to \valChkTraction{}. Far from the wall the solver gives $f_x=-F\mathrm{e}^{-kaH}$ and $f_z=F\mathrm{e}^{-kaH}$ with $F$ from \cref{eq:brock}, including the thermal stress term, for four conductivities. For $ka\to0$ it reproduces, to \valChkKeh{}, the wall corrections to normal thermophoresis near an isothermal wall published by Keh and Chang \citep{keh2006thermophoresis} and the values of an independent solver based on Hankel transforms and boundary collocation. A sphere with $C_s=0$ carried by the creep cell alone follows Faxén's law for the creep cell, $f_x=\mathrm{e}^{-kh}[(1-kh)+(ka)^2/3]$ and $f_z=\mathrm{e}^{-kh}[kh-(ka)^2/3]$, to \valChkCreep{} at $ka=0.05$ and $H=30$. The parts of the motion that the phase structure \cref{eq:phase} requires to vanish are below \valSymMax{}, and the motion is linear in $\beta$ to \valChkLinear{}. Finally, a direct least-squares collocation of the full problem, which does not use the reciprocal theorem, agrees with \cref{eq:uz,eq:ux_omega} to \valChkDirect{} at $H=1.5$ and 3.
+
+\Cref{tab:benchmark} lists the mobility functions of a PSL sphere with $ka=0.2$ and $\Kn=0.03$ at five heights, as reference values for testing other methods; the convergence study of \cref{tab:convergence} supports all the digits given. Near the wall the settling mobility falls to about a tenth of its unbounded value at $H=1.1$, while $f_z$ keeps nearly half of its value at $H=2$, which is the contrast between force-driven and force-free motion that \cref{sec:trapping} turns into hot-line levitation. Higher up, $f_x$ changes sign between $H=3$ and $H=5$, at $H=\valBenchTrapH$, which is the trap height of a PSL sphere of this size (\cref{fig:p5}).
+
+\begin{table}[!htbp]
+\centering
+\caption{Benchmark values of the mobility functions and of the settling mobility for a PSL sphere ($\kappa=5.7$) with $ka=0.2$, $\Kn=0.03$, $\beta=1$ and the slip coefficients of \cref{sec:flow_problem}. Computed by \texttt{code/benchmark.py}.}
+\label{tab:benchmark}
+\begin{tabular}{@{}lcccc@{}}
+\toprule $H$ & $f_x$ & $f_z$ & $f_\Omega$ & $M$ \\
+\midrule 1.1 & \valBenchFxA & \valBenchFzA & \valBenchFOA & \valBenchMA \\
+1.5 & \valBenchFxB & \valBenchFzB & \valBenchFOB & \valBenchMB \\
+2 & \valBenchFxC & \valBenchFzC & \valBenchFOC & \valBenchMC \\
+3 & \valBenchFxD & \valBenchFzD & \valBenchFOD & \valBenchMD \\
+5 & \valBenchFxE & \valBenchFzE & \valBenchFOE & \valBenchME \\
+\bottomrule
+\end{tabular}
+\end{table}

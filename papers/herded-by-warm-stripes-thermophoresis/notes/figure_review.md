@@ -86,7 +86,7 @@ Verdict: consistent.
 ## Draft 2 additions
 
 ### C1 convergence (figure_src/fig_convergence.py)
-Expected before looking: exponential (spectral) convergence of the method of fundamental solutions and of the multipole truncation, slower as the gap closes; the thermal rate should follow the decay of the multipoles of a sphere and its image, ρ^l with ρ = e^{-arccosh H}, squared for the coupled pair; a round-off or collocation floor.
+Expected before looking: exponential (spectral) convergence of the method of fundamental solutions and of the multipole truncation, slower as the gap closes; the thermal rate should follow the decay of the multipoles of a sphere and its image, χ^l with χ = e^{-arccosh H}, squared for the coupled pair; a round-off or collocation floor.
 Seen: (a) the drag error against Brenner falls exponentially (0.16, 0.26, 0.30 decades per ring at H = 1.1, 1.5, 3), slower near the wall, to a floor near 1e-8; at H = 1.1 the decay is irregular between 24 and 40 rings, with a plateau near 1e-5, before it resumes. (b) the thermal change decays at 0.33, 0.55, 1.18 decades per multipole against 0.27, 0.54, 1.14 predicted, to round-off.
 Verdict: correct. The production rule lies beyond the exponential range at every height (Table 2). The H = 1.1 plateau is below the 1e-6 drag target of the ring rule (48 rings there).
 

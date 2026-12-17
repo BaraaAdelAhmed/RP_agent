@@ -49,6 +49,6 @@ for name, tag in (("kappa=0.5", "Low"), ("kappa=2", "Two"), ("kappa=5.7", "PSL")
     Z = np.interp(np.log(kam), np.log(d5[:, 0]), d5[:, h5.index(name)])
     out[f"P6_min_gap_{name}"] = Z / kam - 1
     record(f"FocMinKa{tag}", kam, fmt="{:.2f}", desc=f"ka of the fastest focus contraction (Fig. P6), {name}")
-    record(f"FocMinGap{tag}", Z / kam - 1, fmt="{:.1f}", desc=f"gap (h*-a)/a at the fastest focus contraction, {name}")
+    record(f"FocMinGap{tag}", Z / kam - 1, fmt="{:.2f}", desc=f"gap (h*-a)/a at the fastest focus contraction, {name}")
 print(json.dumps(out, indent=1))
 json.dump(out, open(os.path.join(os.path.dirname(__file__), "..", "notes", "checks", "behaviour_out.json"), "w"), indent=1)
