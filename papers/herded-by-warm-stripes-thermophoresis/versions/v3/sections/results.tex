@@ -1,0 +1,209 @@
+\section{Results and discussion}
+\label{sec:results}
+
+The results answer three questions in turn. Can the computed mobility functions be trusted down to the gaps where particles land? Where, in height and in size, do the finite particle and the wall change the motion predicted for a point? And what do these changes do to the trap of \cref{sec:trap}: its height, whether it collects particles, how heavy a particle it can hold, and where the particles it does not hold come down? Unless stated otherwise the gas is air at 300~K and 1~atm and the slip coefficients are those of \cref{sec:flow_problem}, with $C_h=3$ and $\beta=1$; the default Knudsen number $\Kn=0.03$ corresponds to $a\approx2.3$~$\mu$m.
+
+\subsection{Validation and convergence}
+\label{sec:validation}
+
+\Cref{tab:parameters} lists the parameter values of the computations; they cover the realistic range of \cref{tab:range}. Five conductivity ratios represent the materials: $\kappa=0.5$, a poorly conducting agglomerate; $\kappa=2$, a porous or composite particle; $\kappa=5.7$, polystyrene latex or an oil droplet; $\kappa=53$, silica; and $\kappa=1000$, alumina or a metal. With $C_h=3$ their Brock factors at $\Kn=0.03$ are \valFLow{}, \valTfourFTwo{}, \valFPSL{}, \valFSilica{} and $\valFAlumina$, so the set spans strong, moderate, vanishing and reversed thermophoresis. The first four, whose point trap heights $1-F$ are spread evenly between 0.2 and 1, are the families of the parametric figures; alumina, whose trap nearly coincides with that of silica, appears in the tables and in the deposition results, where the sign of its $F$ matters. The heights run from a gap of $0.03a$, which is the gap $\Kn\,a$ at which the slip-flow model ceases to hold for $\Kn=0.03$, to $H=81$.
+
+\begin{table}[!htbp]
+\centering
+\caption{Parameters of the computations.}
+\label{tab:parameters}
+\begin{tabular}{@{}lll@{}}
+\toprule Parameter & Symbol & Values \\
+\midrule radius to period & $ka$ & 0.05, 0.2, 0.5, 1 (mobility functions); 0.02 to 1 (trap) \\
+height of the centre & $H$ & $1.03$ to $81$ (114 values, $H-1$ spaced logarithmically) \\
+conductivity ratio & $\kappa$ & 0.5, 2, 5.7, 53, 1000; 0.1 to $10^4$ (\cref{fig:p4}) \\
+Knudsen number & $\Kn$ & 0.01, 0.03, 0.1; 0.005 to 0.14 (\cref{fig:p8}) \\
+slip coefficients & $C_t$, $C_m$, $C_s$, $C_h$ & 2.18, 1.14, 1.17, 3 (and $C_h=0$ in \cref{fig:p8}) \\
+wall to particle creep & $\beta$ & 1 (0 to 1.5 in \cref{fig:p4}) \\
+settling ratio & $G$ & 0 to $1.2\,G_c$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{fig:validation} compares the solution with the two limits that have independent answers. In panel (a) the particle is small compared with the heater period, $ka=10^{-6}$, and the wall creep is switched off, so the problem reduces to thermophoresis near an isothermal wall in a uniform gradient. The wall correction of the normal motion agrees with the independent Hankel-transform solver at every height compared, down to $H=\valValHankelHmin$, to \valValNormalErr{}, and the wall correction of the parallel motion agrees with the direct least-squares collocation, which does not use the reciprocal theorem, to \valValParallelErr{}, which is the accuracy of the direct method at these gaps. The normal motion is hindered far more than the parallel motion: at a gap of $0.1a$ the particle keeps about two thirds of its unbounded speed toward the wall but almost all of it along the wall. Motion toward the wall must push gas out of the gap, which motion along the wall does not, and the isothermal wall, held at the local undisturbed temperature, also weakens the part of the particle's thermal disturbance that drives the normal motion. Panel (b) shows the thermal part of the motion at finite size, divided by the isolated value $\mp F\mathrm{e}^{-kh}$ of \cref{eq:brock}. Far from the wall the ratio tends to 1 for every $ka$, as the argument after \cref{eq:brock} requires. Near the wall, small particles follow the uniform-gradient trend of panel (a), with the normal motion hindered and the lateral motion nearly unchanged; larger particles move sideways faster than an isolated sphere, by up to \valLatEnhanceOne{} per cent for $ka=1$. This excess is the coupling described in \cref{sec:thermal_problem}: the wall image of the particle's higher multipoles, which an isolated sphere would ignore, has a degree-one part about the centre and so feeds the curvature of the field into the motion. At $H=3$ the lateral motion still differs from the isolated value by \valFarDevXOne{} per cent for $ka=1$, so the wall matters well outside the lubrication region, over the height range in which the trap of \cref{sec:trap} sits. The convergence data of \cref{tab:convergence} and the tests listed in \cref{sec:algorithm} complete the error budget. The parts of the motion that the phase structure \cref{eq:phase} forbids are below \valSymMax{} in all \valNMob{} computed mobility sets, and the mobility functions change by less than $10^{-5}$ under refinement. The error of every curve shown below is therefore far smaller than the line width.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/v1_validation}
+\caption{Validation. (a) Wall corrections of normal and parallel thermophoresis for $ka\to0$ (PSL, $\Kn=0.03$, $C_h=0$, no wall creep): present solution (lines), the independent Hankel-transform solver (circles) and the direct least-squares collocation (squares). (b) Thermal part of the motion ($\beta=0$, $C_h=3$, PSL, $\Kn=0.03$) divided by the isolated-sphere value $\mp F\mathrm{e}^{-kh}$, for $f_x$ (solid) and $f_z$ (dashed).}
+\label{fig:validation}
+\end{figure}
+
+\subsection{Mobility functions: where size and wall matter}
+\label{sec:mobility}
+
+The temperature field that drives the motion is shown in \cref{fig:f1} for a sphere with $ka=0.5$ at $H=1.5$ above the line $kx=0$. Away from the particle the isotherms of the exact solution follow those of the undisturbed field \cref{eq:tinf}, arches that rise from the wall between the hot and cold stripes, and the heat-flux lines run from the hot stripe over the particle to the cold one. The particle distorts the field over about one radius. The poorly conducting sphere ($\kappa=0.5$) diverts the heat flux around itself, and its own isotherms are crowded, so that its temperature varies by \valIsoSpreadLow{}$A$ across it. The silica sphere draws the flux lines in and is nearly isothermal, with a variation of only \valIsoSpreadSilica{}$A$, and the gas isotherms bend to meet its surface. The isotherms near the gap are pinned by the isothermal wall, which is the thermal reflection that the image sum of \cref{sec:temperature} represents. Both distortions change the surface temperature gradient that drives the thermal creep on the particle, and with it the mobility functions.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/f1_isotherms}
+\caption{Thermal lines in the plane $y=0$ through the centre of a sphere with $ka=0.5$ at $H=1.5$ above the line $kx=0$ ($\Kn=0.03$), over one heater period, with the hot line at $kx=\pi/2$: (a) $\kappa=0.5$, (b) $\kappa=53$. Blue: isotherms of the exact temperature at intervals of $0.1A$ (black inside the particle, at intervals of $0.05A$); dashed grey: isotherms of the undisturbed field \cref{eq:tinf}; orange: heat-flux lines, along $-\nabla T$. The shading gives $(T-T_0)/A$, red for warm and blue for cool.}
+\label{fig:f1}
+\end{figure}
+
+\Cref{fig:p1,fig:p2} show the lateral and normal mobility functions of a PSL particle against the scaled height $kh$, the natural variable of the point model: in it the point-particle result \cref{eq:point_mobility} is a single curve for all sizes, and each exact curve starts at the contact height $kh=ka$ of its own particle. Above $kh\approx2$ all curves join the point curve, up to the Faxén corrections of order $(ka)^2$, which raise $f_x$ and lower $f_z$ by $(ka)^2/3$ times $\mathrm{e}^{-kh}$ in the creep cell. Below, the two components depart from the point curve in opposite directions. The lateral drift grows toward the wall (\cref{fig:p1}): at the smallest gap it is \valFxContactRatio{} times the point value for $ka=0.2$. Two effects add here. The particle is carried along by the wall creep, which near contact drags it at nearly the wall speed $\beta U_{\mathrm{ref}}\cos kx$, because the lubrication film couples the particle to the moving gas at the wall; and its thermophoretic drift toward the cold side, which opposes the creep, is weakened by the isothermal wall, as in \cref{fig:validation}(a). The normal mobility instead falls toward the wall (\cref{fig:p2}), to \valFzContactRatio{} of the point value at the smallest gap for $ka=0.2$, because the gas must be squeezed out of the gap for the particle to move toward or away from the wall. As $ka$ grows, the region in which the wall acts reaches the height of the trap, and the lateral zero crossing, which is the trap height, moves up. Panel (b) of each figure separates the sizes, which nearly coincide in panel (a) for $ka\leq0.2$, by plotting the departure from the point value at the same $kh$ against the gap $(h-a)/a$. Measured from the particle surface, the departure is confined to gaps below a few radii for every size and grows monotonically toward contact. The lateral departure is positive and ordered by size, so larger particles are pushed sideways harder by the wall, whereas the normal departure is negative for all sizes, with the curves for $ka=0.5$ and 1 close together.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/p1_lateral}
+\caption{Lateral mobility of a PSL particle ($\kappa=5.7$, $\Kn=0.03$) for four sizes. (a) $f_x$ against the scaled height $kh$, with the point-particle result \cref{eq:point_mobility} (dotted); the zero of $f_x$ is the trap height. (b) Departure $f_x-f_x^{\mathrm{pt}}$ from the point value at the same $kh$, against the gap $(h-a)/a$.}
+\label{fig:p1}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/p2_normal}
+\caption{Normal mobility of a PSL particle, as in \cref{fig:p1}: (a) $f_z$ against $kh$ and (b) the departure $f_z-f_z^{\mathrm{pt}}$ against the gap.}
+\label{fig:p2}
+\end{figure}
+
+The rotation (\cref{fig:p3}) is negative at almost all heights, with the sense of the creep vorticity. Far from the wall it is half the vorticity of the creep cell, $\Omega_y=-\beta U_{\mathrm{ref}}k\,\mathrm{e}^{-kh}\cos\varphi_c$, that is $f_\Omega=-\beta\,ka\,\mathrm{e}^{-kh}$, the rotation of a free sphere in a slowly varying flow; it does not depend on $\kappa$, because an isolated sphere does not rotate in a temperature gradient. Near the wall the thermal reflections add a rotation of their own, which depends on the conductivity. For $\kappa=0.5$ it reverses the sense of rotation at gaps below about $0.05a$, for $\kappa=2$ the rotation near contact is weaker than for the conductors but keeps its sign, and for better conductors the thermal part adds to the creep rotation.
+
+\Cref{fig:p4} shows how the lateral drift at $H=3$ changes with the conductivity and with the wall accommodation $\beta$. At $\beta=0$, without creep, the drift is toward the cold side for all $\kappa$ below the conductivity at which $F$ changes sign; the creep shifts every curve up by an amount close to its point value $\beta\mathrm{e}^{-kh}(1-kh)$, and for $\beta=1$ the drift reverses, toward the hot side, above $\kappa=\valKappaReversal$. At this height the exact curves lie close to the point values, so the conductivity acts on the lateral drift almost entirely through $F$. This reversal conductivity is the one at which the particle sits exactly at the trap height for this $H$ and $ka$; a wall that accommodates more ($\beta$ larger) traps poorly conducting particles higher. Panel (b) shows the small difference between the exact and point values, multiplied by $10^2$. Its part that grows with $\beta$ is the same for every $\kappa$, because the creep part of the motion does not depend on the conductivity: it is the Faxén correction of the creep cell, which raises the creep drift of the sphere to \valCreepRatioThree{} per cent of its point value. The part at $\beta=0$ is the wall reflection of the thermal disturbance. It is negative for poor conductors, whose lateral drift toward the cold side the wall strengthens, as in \cref{fig:validation}(b), and it vanishes for good conductors, whose thermophoresis nearly vanishes.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.45\linewidth]{figures/p3_rotation}
+\caption{Rotation mobility $f_\Omega$ against the gap for four conductivity ratios ($ka=0.3$, $\Kn=0.03$).}
+\label{fig:p3}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/p4_conductivity}
+\caption{Lateral mobility at $H=3$ ($ka=0.2$, $\Kn=0.03$) against the conductivity ratio, for four values of the wall to particle creep ratio $\beta$. (a) $f_x$, with point-particle values dotted; (b) difference from the point value, multiplied by $10^2$.}
+\label{fig:p4}
+\end{figure}
+
+\Cref{fig:p8} isolates the thermal stress slip. For PSL the term changes the mobility functions by a few per cent over the whole slip-flow range. For silica it changes the trend with Knudsen number: without it ($C_h=0$) the lateral mobility falls with $\Kn$ because the thermophoretic drift toward the cold side grows, while with $C_h=3$ the thermophoresis of silica nearly vanishes and the lateral mobility is set by the creep alone; at $\Kn=0.1$ the difference is \valStressSlipSilicaX{} per cent in $f_x$ and \valStressSlipSilicaZ{} per cent in $f_z$ at $H=1.5$. Whether conducting particles are trapped high or low above a heater array therefore depends on the thermal stress slip coefficient, which is known only approximately \citep{chang2012effects}; measured trap heights of silica particles would give a direct estimate of $C_h$.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/p8_stress_slip}
+\caption{Effect of the thermal stress slip: (a) $f_x$ and (b) $f_z$ at $H=1.5$ ($ka=0.2$) against the Knudsen number, for PSL and silica, with $C_h=0$ (dashed) and $C_h=3$ (solid).}
+\label{fig:p8}
+\end{figure}
+
+The trap criteria of \cref{sec:exact_structure} contain the settling mobility as much as the thermal mobilities, and \cref{fig:n1} shows both. The settling mobility (panel a) falls from 1 far from the wall to \valMContactMid{} at the smallest gap for $\Kn=0.03$, against \valMContactNoSlip{} for a no-slip sphere \citep{brenner1961slow}. The slip of the particle surface relieves the lubrication resistance only within about half a radius of the wall, and the three Knudsen numbers give \valMContactLo{}, \valMContactMid{} and \valMContactHi{} there. Panel (b) gives the ratio $f_z/M$ at the design size $ka=0.157$ used in \cref{sec:trapping}; its value at the trap height (circles) is the critical settling ratio \cref{eq:gc_exact}. For $\kappa=0.5$, 2 and 5.7 the ratio decreases monotonically with height below the trap. The normal thermal mobility falls toward the wall, but the settling mobility falls faster, because a force-free particle driven by its surface slip pushes much less gas through the gap than a particle driven by its weight. For silica, whose thermophoresis nearly vanishes, $f_z$ is almost entirely creep advection, which is hindered by the wall nearly as much as settling; the ratio is then almost flat, with weak maxima and minima. These two shapes decide the attraction of the focus and the levitation regime below.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/n1_settling}
+\caption{(a) Settling mobility $M$ against the gap for three Knudsen numbers, with Brenner's no-slip result (dotted). (b) Ratio $f_z/M$ against the gap at $ka=0.157$ for four conductivity ratios ($\Kn=0.03$); circles mark the trap height $kh^*$, where $f_z/M=G_c$.}
+\label{fig:n1}
+\end{figure}
+
+\subsection{Trapping and landing over a heater array}
+\label{sec:trapping}
+
+The trap height is the first quantity a designer needs, and \cref{fig:p5} gives it against the particle size. For small particles every exact curve starts on its point value $1-F/\beta$ (dotted), and all of them rise with $ka$. \finding{The rise follows from \cref{fig:p1}: near the wall the lateral mobility exceeds its point value, because the wall weakens the thermophoretic drift toward the cold side more than it weakens the advection by the creep, so the height at which $f_x$ changes sign moves up.} The weakening of thermophoresis near an isothermal wall agrees with the wall corrections computed by Keh and Chang \citep{keh2006thermophoresis}. The shift reaches 10 per cent of the point height at $ka=\valTrapKaTenTwo$ for $\kappa=2$, at $\valTrapKaTenPSL$ for PSL and at $\valTrapKaTenSilica$ for silica, earlier for the lower traps. For the poorly conducting particle ($\kappa=0.5$) the point trap is low, $Z_c=\valZcPointLow$, so the particle reaches the wall region already at small sizes: its trap departs by 10 per cent at $ka=\valTrapKaTenLow$ and meets the wall at $ka\approx\valTrapKaMaxLow$, beyond which no centre exists and these particles cannot be trapped at all. The design particle of the rest of this section is a PSL sphere of radius 2.5~$\mu$m above a \valPeriodDesign{}~$\mu$m array ($ka=0.157$). It sits at $kh^*=\valZsDesignPSL$, against $\valZcPointPSL$ for a point, that is \valZsDesignMicron{}~$\mu$m above the heaters; for sizes of this order the point formula \cref{eq:point_height} gives the trap height to about one per cent.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.45\linewidth]{figures/p5_trap_height}
+\caption{Height of the trap centre against $ka$ for four conductivity ratios ($\Kn=0.03$, $\beta=1$). Dotted lines: point-particle heights \cref{eq:point_height}; thin grey line: contact, $kh=ka$.}
+\label{fig:p5}
+\end{figure}
+
+Whether the trap collects particles is decided by the sign of the trace \cref{eq:trace}, shown in \cref{fig:p6} as the ratio $\operatorname{tr}J/\sqrt{\det J}$ at $G=0.2$, which is the settling ratio of the design particle at a heater amplitude of 1~K ($G=\valGDesignOneK$). The ratio is negative for all four materials and all sizes computed, so the focus attracts in every case. \finding{The reason is visible in \cref{eq:point_mobility}: the point trap sits exactly at the maximum of $f_z^{\mathrm{pt}}$, because $\dd f_z^{\mathrm{pt}}/\dd Z=f_x^{\mathrm{pt}}$ vanishes there. At finite size the dominant change near this maximum is the hindered settling, $M<1$ with $M$ increasing with height as in Brenner's solution \citep{brenner1961slow} (\cref{fig:n1}(a)), which makes $f_z/M$ decrease with height at $Z^*$ and the trace negative. The collection of particles by the trap is therefore a consequence of the wall hindrance of settling, and it holds for every material and size computed.} The amplitude of a small orbit shrinks by the factor $\exp(\pi\operatorname{tr}J/\sqrt{\det J})$ per revolution, so the design PSL particle reaches the focus after a few revolutions, one $\mathrm{e}$-fold taking about \valOrbitsEfoldPSL{} of them. Silica contracts at a similar rate, the $\kappa=2$ particle faster, by an $\mathrm{e}$-fold in about \valOrbitsEfoldTwo{} revolutions, and the $\kappa=0.5$ particle fastest, by an $\mathrm{e}$-fold in about \valOrbitsEfoldLow{} revolution, because its trap lies close to the wall, where $M$ varies fastest. The contraction also bounds the effect of Brownian motion. A particle diffusing with coefficient $D$ in a focus whose amplitude decays at the rate $|\operatorname{tr}J|kU_{\mathrm{ref}}/2$ wanders a root-mean-square distance of about $[2D/(|\operatorname{tr}J|\,kU_{\mathrm{ref}})]^{1/2}$ from it. For the design particle at $A=1$~K, where the Brownian P\'eclet number $U_{\mathrm{ref}}/(kD)$ is \valPeDesign{}, this distance is \valBrownRmsDesign{}~$\mu$m, small compared with the trap height of \valZsDesignMicron{}~$\mu$m.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.5\linewidth]{figures/p6_focus_rate}
+\caption{Focus rate $\operatorname{tr}J/\sqrt{\det J}$ at $G=0.2$ against $ka$ for four conductivity ratios ($\Kn=0.03$). Negative values mean an attracting focus.}
+\label{fig:p6}
+\end{figure}
+
+How heavy a particle can be held is shown in \cref{fig:p7}. Panel (a) gives the critical settling ratio \cref{eq:gc_exact}. It lies above the point value \cref{eq:point_gc} (dotted) for every material and grows with $ka$: at the design size the exact $G_c$ of PSL is \valGcDesignPSL{}, \valGcDesignRatio{} times the point value, because the settling mobility $M(Z^*)$ in the denominator of \cref{eq:gc_exact} is reduced by the wall more than $f_z$ is. The Knudsen number barely enters: between $\Kn=0.01$ and $0.1$ the critical settling ratio of silica at the design size changes by \valGcKnSpread{} per cent. Panel (b) gives the levitation limit \cref{eq:levitation_limit}, the heaviest particle held above the hot lines. For PSL and for the $\kappa=0.5$ and $\kappa=2$ particles $f_z/M$ decreases with height everywhere below the trap (\cref{fig:n1}(b)), so the hot-line node exists for all $G$ between $G_c$ and $G_\ell$, and $G_\ell$ is several times $G_c$: \valGlevDesignPSL{} against \valGcDesignPSL{} for the design particle. For silica the thermophoretic part of $f_z$ is nearly absent ($F\approx0$) and $f_z/M$ is not monotone; below $ka=\valLevOpenSilica$ its largest value on $[Z_{\min},Z^*]$ is the value at the trap itself, so $G_\ell=G_c$ and there is no levitation band. Above this size the band opens, and at the design size $G_\ell=\valGlevDesignSilica$ against $G_c=\valGcDesignSilica$ for silica. Because $f_z/M$ of PSL is largest at the smallest gap, its levitation limit is reached at the smallest gap admitted in \cref{eq:levitation_limit} and depends on that cut-off. The node heights at moderate $G$ do not: at $G=1.2\,G_c$ the design particle is levitated at $H=\valHeDesignPSL$, a gap larger than its radius.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/p7_critical_settling}
+\caption{(a) Critical settling ratio $G_c$ \cref{eq:gc_exact} and (b) levitation limit $G_\ell$ \cref{eq:levitation_limit} against $ka$ for four conductivity ratios ($\Kn=0.03$). Dotted lines in (a): point-particle values \cref{eq:point_gc}.}
+\label{fig:p7}
+\end{figure}
+
+The two shapes of $f_z/M$ give two kinds of transition from trapping to levitation, which \cref{fig:n2} shows as the equilibrium heights of the design-size particle against $G/G_c$. For PSL (panel a) the focus sits at $kh^*$ for every $G<G_c$, with a hot-line saddle above it. At $G=G_c$ the two foci of a period reach the hot line and merge with this saddle into a node, which then descends continuously toward the wall as $G$ grows. The hot-line branch below the trap is stable all the way to the smallest admitted gap, where it ends at $G_\ell/G_c=\valTfourGlPSL/\valTfourGcPSL$. For silica (panel b) the branch is S-shaped. The node descends from the focus height only to a fold slightly above $G_c$, where it meets a saddle; a heavier particle drops to a second stable branch close to the wall, which carries it up to $G/G_c=\valFoldSilicaG$, the lower fold, where the levitation ends. Just below $G_c$ the silica particle can be held either in the focus or at a low hot-line node, depending on where it starts.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/n2_equilibria}
+\caption{Equilibrium heights of a particle with $ka=0.157$ ($\Kn=0.03$) against the settling ratio $G/G_c$: (a) PSL, (b) silica (note the different horizontal scale). Thick black line: the focus height $kh^*$, which exists for $G<G_c$; coloured lines: equilibria on the hot line \cref{eq:hot_line}, stable nodes solid and saddles dashed. The grey band is the excluded gap below $\max(0.03,\Kn)\,a$.}
+\label{fig:n2}
+\end{figure}
+
+\Cref{tab:trap} collects the properties of the trap at the design size for all five materials, and for PSL and silica at $\Kn=0.01$ and 0.1. The exact trap height stays within a few per cent of the point value, except for $\kappa=0.5$, whose trap lies close to the wall. The orbit frequency, $\sqrt{\det J}$ at $G=0$, is within one per cent of the point value $\beta\mathrm{e}^{-Z_c}$ except again for $\kappa=0.5$, so the circulation time of \cref{tab:range} holds at finite size. The critical settling ratio, by contrast, exceeds the point value for every material, from \valTfourGcAlumina{} against \valTfourGptAlumina{} for alumina to \valTfourGcLow{} against \valTfourGptLow{} for $\kappa=0.5$, because it is a ratio of $f_z$ to the hindered settling mobility. The Knudsen number shifts $kh^*$ and $G_c$ by less than ten per cent, but it changes the levitation limit of PSL from \valTfourGlPSLKnLo{} at $\Kn=0.01$ to \valTfourGlPSLKnHi{} at $\Kn=0.1$; the limit is reached at the smallest admitted gap, $\max(0.03,\Kn)\,a$, which grows with $\Kn$.
+
+\begin{table}[!htbp]
+\centering
+\caption{Trap properties at the design size $ka=0.157$ ($\beta=1$, $C_h=3$): Brock factor, point and exact trap heights, point and exact critical settling ratios, levitation limit, focus rate at $G=0.2$, and the orbit frequency $\sqrt{\det J}$ at $G=0$ divided by its point value $\mathrm{e}^{-Z_c}$. Computed by \texttt{figure\_src/fig\_trap.py}.}
+\label{tab:trap} \small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule $\kappa$ & $\Kn$ & $F$ & $Z_c$ & $kh^*$ & $G_c^{\mathrm{pt}}$ & $G_c$ & $G_\ell$ & $\operatorname{tr}J/\sqrt{\det J}$ & $\sqrt{\det J}\,\mathrm{e}^{Z_c}$ \\
+\midrule 0.5 & 0.03 & \valTfourFLow & \valTfourZptLow & \valTfourZsLow & \valTfourGptLow & \valTfourGcLow & \valTfourGlLow & \valTfourFocLow & \valTfourFreqLow \\
+2 & 0.03 & \valTfourFTwo & \valTfourZptTwo & \valTfourZsTwo & \valTfourGptTwo & \valTfourGcTwo & \valTfourGlTwo & \valTfourFocTwo & \valTfourFreqTwo \\
+5.7 & 0.03 & \valTfourFPSL & \valTfourZptPSL & \valTfourZsPSL & \valTfourGptPSL & \valTfourGcPSL & \valTfourGlPSL & \valTfourFocPSL & \valTfourFreqPSL \\
+53 & 0.03 & \valTfourFSilica & \valTfourZptSilica & \valTfourZsSilica & \valTfourGptSilica & \valTfourGcSilica & \valTfourGlSilica & \valTfourFocSilica & \valTfourFreqSilica \\
+1000 & 0.03 & \valTfourFAlumina & \valTfourZptAlumina & \valTfourZsAlumina & \valTfourGptAlumina & \valTfourGcAlumina & \valTfourGlAlumina & \valTfourFocAlumina & \valTfourFreqAlumina \\
+5.7 & 0.01 & \valTfourFPSLKnLo & \valTfourZptPSLKnLo & \valTfourZsPSLKnLo & \valTfourGptPSLKnLo & \valTfourGcPSLKnLo & \valTfourGlPSLKnLo & \valTfourFocPSLKnLo & \valTfourFreqPSLKnLo \\
+5.7 & 0.1 & \valTfourFPSLKnHi & \valTfourZptPSLKnHi & \valTfourZsPSLKnHi & \valTfourGptPSLKnHi & \valTfourGcPSLKnHi & \valTfourGlPSLKnHi & \valTfourFocPSLKnHi & \valTfourFreqPSLKnHi \\
+53 & 0.01 & \valTfourFSilicaKnLo & \valTfourZptSilicaKnLo & \valTfourZsSilicaKnLo & \valTfourGptSilicaKnLo & \valTfourGcSilicaKnLo & \valTfourGlSilicaKnLo & \valTfourFocSilicaKnLo & \valTfourFreqSilicaKnLo \\
+53 & 0.1 & \valTfourFSilicaKnHi & \valTfourZptSilicaKnHi & \valTfourZsSilicaKnHi & \valTfourGptSilicaKnHi & \valTfourGcSilicaKnHi & \valTfourGlSilicaKnHi & \valTfourFocSilicaKnHi & \valTfourFreqSilicaKnHi \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{fig:t1} shows the particle paths that these quantities summarise, for the design PSL particle. The point particle (panel a) follows the level curves of \cref{eq:point_psi}: closed orbits around the two centres of each period, and arches that end on the cold halves of the wall. With the exact mobilities and no gravity (panel b) the contours are the level curves of the first integral \cref{eq:first_integral}, and integrated paths (orange) stay on them, with a largest relative drift of $I$ of \valFirstIntegralDrift{} along an orbit, so the orbits are closed as \cref{sec:exact_structure} requires. Finite size has lowered the separatrix and lifted the centre slightly. At $G=0.5\,G_c$ (panel c) the closed orbits are replaced by spirals into the two foci, at $\sin X^*=G/G_c$; particles released inside the basins are collected, and the others land on the cold halves. At $G=1.2\,G_c$ (panel d) the foci are gone, but particles released near the hot line converge to the levitation node at $kh=\valZeDesignPSL$ marked on it, as predicted by \cref{eq:hot_line}, while those released over the cold halves are deposited there.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/t1_trajectories}
+\caption{Particle paths of the design PSL particle ($ka=0.157$, $\Kn=0.03$) over one heater period, with the hot line at $kx=\pi/2$. (a) Point particle, $G=0$: level curves of $\Psi$. (b) Exact mobilities, $G=0$: level curves of the first integral (blue), the separatrix (black) and integrated orbits (orange). (c) $G=0.5\,G_c$ and (d) $G=1.2\,G_c$: integrated paths from the release points (dots), landing points (triangles), foci and the hot-line node ($+$).}
+\label{fig:t1}
+\end{figure}
+
+Where the particles that are not held come down is shown in \cref{fig:d1}, for particles released at $kh=2.5$, above the trap, at all phases. At $G=0.1$ (panel a) PSL and the $\kappa=0.5$ particle land only on the cold halves, $-\pi<kx_d<0$: above the hot halves both the rising creep and the thermophoretic drift ($F>0$) carry the particle away from the wall. Alumina, for which thermal stress slip makes $F$ slightly negative (\cref{tab:range}), is pushed toward the hot halves near the wall, and once it is too heavy to be trapped, \valHotAluminaFive{} per cent of it lands there at $G=0.5$. \finding{The landing side is therefore a signature of the sign of $F$, and a heater array sorts insulating from conducting particles onto different stripes.} The reversal of $F$ for conducting particles by the thermal stress slip was predicted by Chang and Keh \citep{chang2012effects}; the deposition pattern of a heater array would measure it. Panel (b) also gives the fraction held aloft at the end of the computation. For PSL it rises from almost zero to about one half between $G=0.1$ and $0.2$ (\valAloftPSLThree{} per cent at $G=0.3$), because gravity breaks the closed orbits and lets particles from outside the separatrix spiral into the foci. It stays near \valAloftPSLEight{} per cent at $G=0.8$, above $G_c$, where the particles are held at the hot-line nodes instead. Alumina has a larger trap, which reaches the release height. It is held in the foci at small $G$ (\valAloftAluminaThree{} per cent at $G=0.3$) but loses all particles above $G_c$, because at this size its $G_\ell$ hardly exceeds $G_c$.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/d1_deposition}
+\caption{Landing of particles released at $kh=2.5$ ($ka=0.157$, $\Kn=0.03$). (a) Landing phase against release phase at $G=0.1$; the shaded band is the hot half. (b) Fraction of the released particles that land on the hot halves (solid) and that are held aloft, in a focus or at a hot-line node (dashed), against $G$.}
+\label{fig:d1}
+\end{figure}
+
+\Cref{fig:s1} turns these results into a design map for a \valPeriodDesign{}~$\mu$m array in air. For each radius the settling ratio is $G=U_s/U_{\mathrm{ref}}$, with $U_s$ the settling velocity \cref{eq:settling} of the isolated particle, and $U_{\mathrm{ref}}$ is proportional to the heater amplitude $A$, so the limits $G_c$ and $G_\ell$ become the amplitudes $A_c$ above which the particle is trapped and $A_\ell$ above which it is at least levitated. A PSL particle of radius 1~$\mu$m is trapped for $A>\valAcritPslOne$~K and levitated down to $A=\valAlevPslOne$~K; at 2.5~$\mu$m the thresholds are \valAcritPslTwoHalf{} and \valAlevPslTwoHalf{}~K, and at 5~$\mu$m \valAcritPslFive{} and \valAlevPslFive{}~K. Silica, whose thermophoresis nearly vanishes, needs nearly three times more: \valAcritSilicaOne{}, \valAcritSilicaTwoHalf{} and \valAcritSilicaFive{}~K for the same radii, with a levitation band only above a radius of \valLevOpenSilicaMicron{}~$\mu$m. The thresholds grow with the radius, somewhat more slowly than the settling velocity, which scales as $a^2$, because $G_c$ itself increases with $ka$; lowering the amplitude of an array that holds a polydisperse aerosol releases the largest particles first, and the released particles land on the cold stripes. The trace stays negative over the whole map (its largest value is \valTraceMaxPsl{} for PSL and \valTraceMaxSilica{} for silica), so every trapped particle is also collected.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/s1_design}
+\caption{Design map for a \valPeriodDesign{}~$\mu$m heater array in air at 300~K: heater amplitude against particle radius for (a) PSL and (b) silica. Above the solid line ($A_c$) the particle is trapped; between the dashed line ($A_\ell$) and the solid line it is levitated above the hot lines; below the dashed line it is deposited.}
+\label{fig:s1}
+\end{figure}
+
+\Cref{tab:design} extends the map to heater periods of 50 and 200~$\mu$m, with the Knudsen number $\ell/a$ of each radius. At fixed $G$ the amplitude is proportional to the period, because $U_{\mathrm{ref}}$ is proportional to $Ak$, and the growth of $G_c$ with $ka$ lowers it further on a finer array. A PSL sphere of radius 2.5~$\mu$m needs \valTacPslFiftyTwoHalf{}~K on a 50~$\mu$m array, \valTacPslHundredTwoHalf{}~K on a \valPeriodDesign{}~$\mu$m array and \valTacPslTwoHundredTwoHalf{}~K on a 200~$\mu$m array. A finer array therefore traps with less heating, which matters most for heavy particles: a silica sphere of radius 5~$\mu$m needs \valTacSilicaFiftyFive{}~K at 50~$\mu$m but \valTacSilicaTwoHundredFive{}~K at 200~$\mu$m.
+
+\begin{table}[!htbp]
+\centering
+\caption{Heater amplitudes (K) above which a particle is trapped, $A_c$, and above which it is at least levitated, $A_\ell$, for three heater periods and three radii in air at 300~K ($\Kn=\ell/a$, $\beta=1$, $C_h=3$). Computed by \texttt{figure\_src/fig\_design.py}.}
+\label{tab:design}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+ & & \multicolumn{3}{c}{$A_c$ (K)} & \multicolumn{3}{c}{$A_\ell$ (K)} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8} Material & Period & $a=1$~$\mu$m & 2.5~$\mu$m & 5~$\mu$m & $a=1$~$\mu$m & 2.5~$\mu$m & 5~$\mu$m \\
+\midrule PSL & 50~$\mu$m & \valTacPslFiftyOne & \valTacPslFiftyTwoHalf & \valTacPslFiftyFive & \valTalPslFiftyOne & \valTalPslFiftyTwoHalf & \valTalPslFiftyFive \\
+ & \valPeriodDesign{}~$\mu$m & \valTacPslHundredOne & \valTacPslHundredTwoHalf & \valTacPslHundredFive & \valTalPslHundredOne & \valTalPslHundredTwoHalf & \valTalPslHundredFive \\
+ & 200~$\mu$m & \valTacPslTwoHundredOne & \valTacPslTwoHundredTwoHalf & \valTacPslTwoHundredFive & \valTalPslTwoHundredOne & \valTalPslTwoHundredTwoHalf & \valTalPslTwoHundredFive \\
+\addlinespace silica & 50~$\mu$m & \valTacSilicaFiftyOne & \valTacSilicaFiftyTwoHalf & \valTacSilicaFiftyFive & \valTalSilicaFiftyOne & \valTalSilicaFiftyTwoHalf & \valTalSilicaFiftyFive \\
+ & \valPeriodDesign{}~$\mu$m & \valTacSilicaHundredOne & \valTacSilicaHundredTwoHalf & \valTacSilicaHundredFive & \valTalSilicaHundredOne & \valTalSilicaHundredTwoHalf & \valTalSilicaHundredFive \\
+ & 200~$\mu$m & \valTacSilicaTwoHundredOne & \valTacSilicaTwoHundredTwoHalf & \valTacSilicaTwoHundredFive & \valTalSilicaTwoHundredOne & \valTalSilicaTwoHundredTwoHalf & \valTalSilicaTwoHundredFive \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The results rest on four approximations whose limits can be stated. The slip-flow model needs gaps larger than the mean free path; the equilibria discussed above lie at gaps of order the radius, except the levitation limit of PSL, which is attained at the smallest admitted gap and should be read as an estimate. The wall was taken isothermal with a single harmonic. A heater profile symmetric about its $T_0$ lines has only odd harmonics; the first of them, of wavenumber $3k$, decays faster than the fundamental by the factor $\mathrm{e}^{-2kz}$ and so perturbs the trap at $kz\approx0.8$ only weakly. A wall of finite conductance would mainly lower the effective amplitude, but it would also change the wall reflection of the particle's thermal disturbance, which the present solution does not include. The coefficients $C_h$ and $\beta$ are uncertain: the sign of $F$ for conductors, and with it the landing side of alumina in \cref{fig:d1}, depends on the thermal stress slip, and the trap height scales with $\beta$ through $1-F/\beta$ (\cref{fig:p4}). Finally, buoyancy-driven convection and inertia are negligible over the whole range of \cref{tab:range}: the buoyancy forcing is at most \valBuoyCreepMax{} of the creep forcing and the particle Reynolds number at most \valRepMax{}.

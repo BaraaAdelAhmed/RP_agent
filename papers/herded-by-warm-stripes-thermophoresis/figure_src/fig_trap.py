@@ -231,6 +231,22 @@ record("GDesignOneK", G_d, fmt="{:.2f}", desc="settling ratio of the design PSL 
 record("PeDesign", Uref / (k_d * D), fmt="{:.0f}", desc="Brownian Peclet number U_ref/(kD), design particle, A = 1 K")
 record("BrownRmsDesign", np.sqrt(2 * k_d * D / (abs(tr_d) * Uref)) / k_d * 1e6, fmt="{:.2f}",
        desc="rms Brownian distance (um) from the focus, design PSL particle, A = 1 K")
+# Brownian spread about the hot-line node at G = 1.2 G_c (exact model, design particle). Linearised about
+# (pi/2, Z_e): dX/dtau = -f_x(Z_e) (X - pi/2) and dZ/dtau = G m (f_z/m)'(Z_e) (Z - Z_e); in the normal direction the
+# wall reduces the diffusivity and the relaxation rate by the same factor m, which cancels, and in the lateral one the
+# unbounded diffusivity is used, which overestimates the spread.
+if eq:
+    Ze = eq[0]
+    Gn = 1.2 * Gc
+    sx = M("fx", Ze)
+    sz = Gn * M("m", Ze) * (M.dZ("fz", Ze) / M("fz", Ze) - M.dZ("m", Ze) / M("m", Ze))
+    # convert to the design array: the scaled rates are per unit k U_ref
+    rx = np.sqrt(k_d * D / (abs(sx) * Uref)) / k_d * 1e6
+    rz = np.sqrt(k_d * D / (abs(sz) * Uref / M("m", Ze))) / k_d * 1e6
+    record("NodeRmsX", rx, fmt="{:.2f}", desc="lateral rms Brownian distance (um) at the hot-line node, PSL design, A = 1 K")
+    record("NodeRmsZ", rz, fmt="{:.2f}", desc="normal rms Brownian distance (um) at the hot-line node, PSL design, A = 1 K")
+    record("NodeGapMicron", (Ze / k_d - a_d) * 1e6, fmt="{:.2f}", desc="gap (um) at the hot-line node, PSL design, G = 1.2 G_c")
+    print("node", Ze, sx, sz, rx, rz, (Ze / k_d - a_d) * 1e6)
 record("ZsDesignMicron", data[(5.7, 0.03)][int(np.argmin(abs(KA_TRAP - KA_DESIGN))), 0] / k_d * 1e6, fmt="{:.1f}",
        desc="trap height (um) of the design PSL particle above a 100 um array")
 record("ZcPointLow", point_trap(solver.brock_factor(0.5, 0.03), 1.0)["Zc"], fmt="{:.2f}", desc="point kh*, kappa = 0.5")
@@ -240,6 +256,11 @@ record("LevOpenSilica", kaf[np.argmax(opened)], fmt="{:.2f}", desc="smallest ka 
 record("LevOpenSilicaMicron", kaf[np.argmax(opened)] / k_d * 1e6, fmt="{:.1f}", desc="radius (um) at which the silica levitation band opens, 100 um array")
 Mp = mobility(KA_DESIGN, 5.7, 0.03, tag="T")
 Gl, Zl = Mp.Glev(gap_min=0.03)
+# dependence of the PSL levitation limit on the smallest admitted gap (the limit is attained at the cut-off)
+for tag, gm in (("Tenth", 0.1), ("Fifth", 0.2)):
+    record(f"GlPSLGap{tag}", Mp.Glev(gap_min=gm)[0], fmt="{:.2f}", desc=f"G_l, PSL, ka = 0.157, gaps below {gm} a excluded")
+    record(f"GlLowGap{tag}", mobility(KA_DESIGN, 0.5, 0.03, tag="T").Glev(gap_min=gm)[0], fmt="{:.2f}",
+           desc=f"G_l, kappa = 0.5, ka = 0.157, gaps below {gm} a excluded")
 
 
 # ---------------------------------------------------------------- Table 4: trap properties at the design size ka = 0.157
