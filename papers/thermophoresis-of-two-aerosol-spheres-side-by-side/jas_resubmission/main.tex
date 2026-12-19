@@ -1,0 +1,898 @@
+\documentclass[preprint,12pt]{elsarticle}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{algpseudocode}
+\usepackage{xcolor}
+\usepackage{lineno}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+
+\crefname{equation}{Eq.}{Eqs.}
+\Crefname{equation}{Eq.}{Eqs.}
+\creflabelformat{equation}{(#2#1#3)}
+\crefname{figure}{Fig.}{Figs.}
+\Crefname{figure}{Fig.}{Figs.}
+\crefname{table}{Table}{Tables}
+\crefname{section}{Sec.}{Secs.}
+\Crefname{section}{Sec.}{Secs.}
+\crefname{appendix}{Appendix}{Appendices}
+\newcounter{algo}
+\crefname{algo}{Algorithm}{Algorithms}
+\Crefname{algo}{Algorithm}{Algorithms}
+\setlength{\emergencystretch}{2em}
+
+\newcommand{\bu}{\bm{u}}
+\newcommand{\bx}{\bm{x}}
+\newcommand{\bn}{\bm{n}}
+\newcommand{\be}{\bm{e}}
+\newcommand{\bPi}{\bm{\Pi}}
+\newcommand{\bI}{\bm{I}}
+\newcommand{\Kn}{\mathrm{Kn}}
+\newcommand{\dd}{\mathrm{d}}
+
+\graphicspath{{figures/}}
+
+\biboptions{sort&compress}
+
+\journal{Journal of Aerosol Science}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Thermal-stress slip in the thermophoresis of aerosol sphere pairs}
+
+\author[alex]{M. S. Faltas}
+\author[aast]{M. El Sayed}
+\author[aast]{Baraa A. Ahmed\corref{cor1}}
+\ead{baraa@aast.edu}
+\cortext[cor1]{Corresponding author.}
+
+\affiliation[alex]{organization={Department of Mathematics and Computer Science, Faculty of Science, Alexandria University},
+  city={Alexandria},
+  country={Egypt}}
+\affiliation[aast]{organization={Institute of Basic and Applied Science, College of Engineering and Technology, Arab Academy for Science, Technology and Maritime Transport},
+  city={Alexandria},
+  country={Egypt}}
+
+\begin{abstract}
+Thermophoresis drives the deposition of aerosol particles in thermal precipitators, heat-exchanger fouling and semiconductor processing, and is controlled by heat conduction through and around the particles. In the slip-flow regime four surface effects act: the temperature jump, thermal creep, frictional slip and the thermal-stress slip, which responds to the curvature of the temperature field and can reverse the migration of a highly conducting particle. We solve the coupled heat-conduction and Stokes-flow problems for two dissimilar spheres side by side, with the gradient normal to their line of centres, by a two-frame multipole collocation method that converges exponentially and reproduces exact two-sphere solutions to four digits for gaps down to two thousandths of a radius. Perfectly insulating spheres with common surface coefficients migrate at the isolated-particle velocity without rotating, at any separation, the thermophoretic counterpart of Morrison's theorem. At large separation a closed-form law expresses the interaction through the temperature-dipole strength of each particle. The thermal-stress slip leaves this far-field interaction of identical spheres unchanged but enlarges their slowing near contact, from 7.5 to 11 percent for particles thirty times more conducting than the gas. Next to a poor conductor, a conducting sphere reverses towards the hot side at a conductivity ratio of about 32 instead of 54 for an isolated sphere, and the pair turns 56 percent faster. A temperature jump makes conductors behave as insulators, and a rigid doublet moves 4.7 percent more slowly than a free pair. The far-field law gives the leading pair correction for deposition models in terms of the conductivity ratios and temperature jumps alone.
+\end{abstract}
+
+\begin{highlights}
+\item Two-sphere thermophoresis solved with temperature jump and thermal-stress slip
+\item Insulating spheres with equal coefficients migrate without interacting
+\item Closed-form far-field law ties the interaction to the temperature-dipole strength
+\item Thermal-stress slip enlarges the near-contact slowing of conducting spheres
+\item A poor-conducting neighbour lowers the reversal conductivity from 54 to 32
+\end{highlights}
+
+\begin{keyword}
+Thermophoresis \sep Temperature jump \sep Thermal-stress slip \sep Particle thermal conductivity \sep Two-sphere interaction \sep Collocation method
+\end{keyword}
+
+\end{frontmatter}
+
+\linenumbers
+
+\section*{Nomenclature}
+\begin{longtable}{@{}lp{0.7\linewidth}@{}}
+$a_i$ & radius of particle $i$ (m)\\
+$C_t$, $C_m$, $C_s$, $C_h$ & temperature-jump, frictional-slip, thermal-creep and thermal-stress-slip coefficients\\
+$C_t^*$, $C_m^*$ & reduced coefficients $C_t\ell/a_i$ and $C_m\ell/a_i$\\
+$C_{hs}$ & ratio $C_h/C_s$\\
+$d$ & centre-to-centre distance (m)\\
+$E_\infty$ & magnitude of the imposed temperature gradient (K\,m$^{-1}$)\\
+$\bm{F}_i$, $\bm{L}_i$ & hydrodynamic force (N) and torque (N\,m) on particle $i$\\
+$k$, $k_i$ & thermal conductivities of the gas and of particle $i$ (W\,m$^{-1}$\,K$^{-1}$)\\
+$k_i^*$ & conductivity ratio $k_i/k$\\
+$\Kn$ & Knudsen number $\ell/a_1$\\
+$N$ & truncation of the multipole series\\
+$p$ & pressure (Pa)\\
+$s$ & separation parameter $(a_1+a_2)/d$\\
+$T$, $T_i$ & temperatures of the gas and of particle $i$ (K)\\
+$T_0$ & reference temperature (K)\\
+$\bu$ & gas velocity (m\,s$^{-1}$)\\
+$U_i$, $U_i^{(0)}$ & velocity of particle $i$ and of the isolated particle (m\,s$^{-1}$)\\
+$U_d$, $\Omega_d$ & translational (m\,s$^{-1}$) and angular (s$^{-1}$) velocities of a rigid doublet\\[4pt]
+\multicolumn{2}{@{}l}{\textit{Greek symbols}}\\
+$\ell$ & mean free path of the gas molecules (m)\\
+$\lambda$ & radius ratio $a_2/a_1$\\
+$\mu$, $\nu$ & dynamic (Pa\,s) and kinematic (m$^2$\,s$^{-1}$) viscosities of the gas\\
+$\rho$ & gas density (kg\,m$^{-3}$)\\
+$\sigma_j$ & temperature-dipole strength of particle $j$\\
+$\Omega_i$ & angular velocity of particle $i$ (s$^{-1}$)\\
+$\bPi$ & stress tensor (Pa)\\
+$(r_i,\theta_i,\phi)$ & spherical coordinates centred on particle $i$\\
+\end{longtable}
+
+\section{Introduction}
+\label{sec:intro}
+
+A small particle suspended in a gas that supports a temperature gradient drifts towards the colder region, because gas molecules arriving from the hot side transfer more momentum to it than those arriving from the cold side. This thermophoretic migration governs the collection of particles in thermal precipitators and sampling devices, the fouling of heat exchangers and gas-turbine passages, the deposition of particles on cold surfaces during semiconductor processing, the transport of soot in flames and combustion exhausts, and the motion of atmospheric aerosols \cite{zheng2002thermophoresis, selim2003effect, abarham2013cfd, mei2019predicting, mensch2019measurements}; Jansen et al.\ \cite{jansen2025experiments} have measured the thermophoretic force across the transition regime. Thermophoresis is also exploited to separate particles in microfluidic devices \cite{errarte2020thermophoresis}. In each of these applications the particle velocity is set by a heat-conduction problem: the temperature field around the particle, distorted by its conductivity and by the temperature jump at its surface, drives the slip flow that propels it, so that thermophoresis is as much a question of heat transfer as of hydrodynamics. When the mean free path of the gas is small compared with the particle radius, that is, at small Knudsen number, the gas obeys the continuum heat-conduction and Stokes equations and rarefaction enters only through conditions imposed at the particle surface. Three such conditions have long been retained: a jump between the temperatures of the gas and of the surface, thermal creep, which is the slip of gas along the surface from cold to hot that drives the migration, and frictional slip, which lowers the viscous resistance. With these three effects Brock \cite{brock1962theory} derived the velocity of an isolated sphere, Talbot et al.\ \cite{talbot1980thermophoresis} fixed the slip coefficients by comparison with experiment, and Young \cite{young2011thermophoresis} later reassessed the resulting formula.
+
+A fourth surface effect, the thermal-stress slip identified by Sone \cite{sone1972flow}, appears whenever the temperature field near the surface is non-uniform: thermal stresses in the Knudsen layer drive an additional slip that depends on how the normal temperature gradient varies along the surface, that is, on the curvature of the temperature field rather than on its slope alone. For an isolated sphere this contribution opposes thermal creep when the particle conducts heat much better than the gas, and Li et al.\ \cite{li2010thermophoresis} and Chang and Keh \cite{chang2012effects} showed that it can then reverse the migration, so that a highly conducting particle moves towards the hot side; Li and Keh \cite{li2017thermophoresis} extended the analysis to a particle confined in a cavity. In practice, however, aerosol particles seldom migrate in isolation: coagulation, aggregation and deposition all involve close neighbours, and a pair of particles is the elementary unit from which the mobility of agglomerates is built. How the thermal-stress slip acts when two particles distort each other's temperature and flow fields is the question addressed in this work.
+
+The thermophoretic interaction of two spheres without the thermal-stress slip is well documented. Chen and Keh \cite{chen1995axisymmetric} obtained an exact solution in bispherical coordinates for two spheres migrating along their line of centres and treated chains of spheres by boundary collocation \cite{chen1996axisymmetric}; Keh and Chen \cite{keh1995particle} treated arbitrary orientation by the method of reflections, with an error of order the inverse seventh power of the distance between the centres, and then solved arbitrary three-dimensional arrays of spheres by collocation \cite{keh1996thermophoresis}. Chen \cite{chen2002thermophoretic} considered particles held at constant temperature, and Onishi \cite{onishi1984axisymmetric} computed the thermal-creep flow around two spheres from kinetic theory. The only study that includes the thermal-stress slip for many particles is that of Chen and Keh \cite{chen2026thermophoresis}, who used a cell model of a suspension and found the normalized thermophoretic velocity to be insensitive to it. A cell model, however, replaces the neighbours by an averaged outer boundary and cannot resolve the field in the narrow gap between two nearby particles, where the curvature of the temperature field, and hence the thermal-stress slip, is largest. None of the two-body analyses above retains this effect.
+
+An instructive parallel exists in electrophoresis. Morrison \cite{morrison1970electrophoresis} showed that a particle of any shape with a thin double layer and uniform zeta potential migrates with the Smoluchowski velocity, independent of its shape, and drives an irrotational flow, and Reed and Morrison \cite{reed1976hydrodynamic} used this result to show that such particles do not interact, however close they are \cite{anderson1989colloid}. Thermal creep is formally analogous to electro-osmotic slip, with the temperature playing the role of the electric potential, but the analogy is incomplete in thermophoresis because heat may cross the particle surface, and because the temperature jump, the frictional slip and the thermal-stress slip have no electrokinetic counterpart. Whether an equivalent non-interaction theorem holds for thermophoresis, and under which conditions, has not been established.
+
+The hydrodynamic tools needed for slip spheres are available. Saad analysed two slip spheres moving side by side \cite{saad2015interactions} and along their line of centres \cite{saad2012motion}, using the representation of the axisymmetric and azimuthal flow components introduced by O'Neill et al.\ \cite{oneill1986slip}, while the exact resistance functions of Jeffrey and Onishi \cite{jeffrey1984calculation} provide a stringent no-slip check. Boundary collocation, introduced for multiparticle Stokes flow by Gluckman et al.\ \cite{gluckman1971new} and developed by Ganatos et al.\ \cite{ganatos1980strong}, solves such problems by enforcing the boundary conditions at discrete surface points, within the general framework of low-Reynolds-number hydrodynamics \cite{happel1983low}. What is missing is a solution in which the second derivatives of the temperature, which feed the thermal-stress slip, are computed accurately on both surfaces down to small gaps.
+
+In this paper we solve the thermophoresis of two dissimilar spheres placed side by side, with the imposed temperature gradient normal to their line of centres, retaining all four surface effects, for freely suspended pairs and for rigidly joined doublets. Because the two particles interact through the temperature field as well as through the flow, the analysis is organised around the thermal quantities that control the motion: the conductivity ratios, the temperature jump, the dipole strength with which each particle distorts the imposed field, and the curvature of the temperature field that feeds the thermal-stress slip. The side-by-side configuration is the one in which the thermal-stress slip is most strongly coupled to the interaction, since the two spheres distort the temperature field across the gap between them, and it has not been mapped across separation, size ratio, conductivity and Knudsen number with this effect included. Our first result is exact: perfectly insulating spheres that share the same reduced surface coefficients migrate with the isolated-particle velocity and do not rotate, at any separation and in any arrangement; the proof, given in \cref{sec:insulating}, establishes the thermophoretic counterpart of Morrison's theorem \cite{morrison1970electrophoresis}. Second, we show that the thermal-stress slip leaves the far-field interaction of identical spheres unchanged, in agreement with the cell-model finding of Chen and Keh \cite{chen2026thermophoresis}, but alters two-body thermophoresis near contact and for dissimilar pairs, where it can drive a conducting sphere and a poor conductor in opposite directions, lowers the threshold for reversal and accelerates the reorientation of the pair. Third, we derive a closed-form far-field law, \cref{eq:farfield}, whose error decays as the inverse sixth power of the distance between the centres, and explain why the rotation decays faster, as the inverse seventh power.
+
+The computations rest on a two-frame multipole least-squares collocation method, validated against the exact bispherical solution and the exact resistance of Jeffrey and Onishi \cite{jeffrey1984calculation} and converging exponentially with the number of multipoles. With it we map the influence of the reduced frictional-slip coefficient, the reduced temperature-jump coefficient and the ratio of thermal-stress to thermal-creep coefficients, in the parametrization of Faltas et al.\ \cite{faltas2025thermo}, and determine the translational and rotational mobility of a rigid doublet with thermal-stress slip. The geometry and the family of methods are those of Keh and Chen \cite{keh1996thermophoresis}, whose analysis did not include the thermal-stress slip, the non-interaction theorem, the far-field law or the doublet. The paper is organised as follows: the problem is formulated in \cref{sec:formulation}, the multipole solution is constructed in \cref{sec:analysis} and validated in \cref{sec:validation}, freely suspended pairs are examined in \cref{sec:freepairs}, the role of the surface coefficients and the rigid doublet are discussed in \cref{sec:coefficients}, and conclusions are drawn in \cref{sec:conclusion}; the boundary-condition algebra is collected in \cref{app:bc}.
+\section{Problem formulation}
+\label{sec:formulation}
+
+A particle suspended in a gas with a temperature gradient migrates because gas molecules striking its hot side carry more momentum than those striking its cold side; in the continuum description this appears as a creeping slip of gas along the particle surface. When a second particle is close by, it distorts both the temperature field that drives the slip and the flow that resists the motion. The question addressed here is how these two distortions combine for two spheres placed side by side, when the slip contains a contribution proportional to the curvature of the temperature field, the thermal-stress slip, and how strongly the answer depends on the separation, sizes and materials of the pair. This section states the boundary-value problem whose solution answers that question and isolates the parameters that control it.
+
+\subsection{Configuration, assumptions and governing equations}
+\label{sec:config}
+
+Two spherical particles of radii $a_1$ and $a_2$ are suspended in an unbounded gas of thermal conductivity $k$, viscosity $\mu$ and density $\rho$, with kinematic viscosity $\nu=\mu/\rho$ (\cref{fig:schematic}). Their centres $O_1$ and $O_2$ lie on the $z$ axis of a Cartesian system $(x,y,z)$ with unit vectors $(\be_x,\be_y,\be_z)$ and origin at $O_1$, at the centre-to-centre distance $d>a_1+a_2$. Far from the particles the gas temperature is $T_\infty=T_0-E_\infty x$, where $T_0$ is the temperature at the origin and $E_\infty>0$ is the magnitude of the imposed gradient $\nabla T_\infty=-E_\infty\be_x$, which is normal to the line of centres. Particle $i$ ($i=1,2$) has thermal conductivity $k_i$ and moves with translational velocity $\bm{U}_i$ and angular velocity $\bm{\Omega}_i$, which are to be determined. Two spherical coordinate systems $(r_i,\theta_i,\phi)$, $i=1,2$, are centred at $O_i$, with polar axis along $\be_z$ and the common azimuthal angle $\phi$ measured from the $x$ axis; their unit vectors are $(\be_{r_i},\be_{\theta_i},\be_\phi)$, and $\zeta_i=\cos\theta_i$. Because both systems share the $z$ axis, a point has the same $\phi$ in both, and its radial and polar coordinates are related by
+\begin{equation}
+  r_2^2=r_1^2+d^2-2r_1d\cos\theta_1,\qquad \cos\theta_2=\frac{r_1\cos\theta_1-d}{r_2},
+  \label{eq:geom}
+\end{equation}
+which follow from $z_2=z_1-d$ and $\varpi=r_1\sin\theta_1=r_2\sin\theta_2$, where $\varpi$ is the distance from the $z$ axis. The unit vectors of the two systems at the same point differ by a rotation through $\tau=\theta_2-\theta_1$ about $\be_\phi$,
+\begin{equation}
+  \begin{aligned}
+  \be_{r_2}&=\cos\tau\,\be_{r_1}+\sin\tau\,\be_{\theta_1},\\
+  \be_{\theta_2}&=-\sin\tau\,\be_{r_1}+\cos\tau\,\be_{\theta_1},
+  \end{aligned}
+  \label{eq:rotation}
+\end{equation}
+since $\be_{r_i}$ and $\be_{\theta_i}$ both lie in the meridian plane $\phi=\text{const}$. The geometry and the derivatives of $(r_2,\theta_2)$ with respect to $(r_1,\theta_1)$ needed below are collected in \cref{app:basis}. The imposed temperature is exactly the same function in both systems, $x=r_1\sin\theta_1\cos\phi=r_2\sin\theta_2\cos\phi$, because the gradient is normal to the line of centres; this is the property that makes the side-by-side configuration differ from the axisymmetric one studied by Chen and Keh \cite{chen1995axisymmetric}, where the far field changes by a constant between the two frames.
+
+\begin{figure*}[htbp]
+  \centering
+  \begin{minipage}[t]{0.48\textwidth}
+    \vspace{0pt}
+    \centering
+    \includegraphics[width=\linewidth]{schematic}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.50\textwidth}
+    \vspace{0pt}
+    \caption{Two aerosol spheres side by side in a gas with the imposed temperature gradient $\nabla T_\infty=-E_\infty\be_x$ (colour: hot at the bottom, cold at the top), normal to their line of centres; the spherical coordinates $(r_i,\theta_i,\phi)$ are centred at $O_i$.}
+    \label{fig:schematic}
+  \end{minipage}
+\end{figure*}
+
+The analysis rests on five physical assumptions. The P\'eclet number for heat transfer and the Reynolds number of the particle motion are of order $10^{-6}$--$10^{-4}$ for micrometre particles moving at the thermophoretic velocity. Heat is therefore conducted and momentum diffuses viscously, and the fields adjust instantaneously to the particle positions (quasi-steady state). The Knudsen number $\Kn=\ell/a_1$, where $\ell$ is the mean free path of the gas molecules, is small, of order $0.01$--$0.2$, so that the gas is a continuum away from a thin Knudsen layer (the region, a few mean free paths thick, where molecules collide more often with the wall than with each other), whose effect is represented by slip and jump conditions. The second-order thermal-stress slip is consistent with the neglected terms for $\Kn\lesssim0.1$ \cite{young2011thermophoresis, chen2026thermophoresis}. The temperature variation across a particle, $E_\infty a_i$, is small compared with $T_0$, so the gas properties are evaluated at $T_0$. The particles are neutrally buoyant, or gravity is treated as a separate problem, which is legitimate because every equation and boundary condition below is linear in the velocity and temperature disturbances, so that sedimentation and thermophoresis add. Finally, radiation and heat generation inside the particles are neglected.
+
+Under these assumptions the temperature $T$ in the gas and $T_i$ inside particle $i$ satisfy Laplace's equation,
+\begin{equation}
+  \nabla^2T=0\quad (r_1>a_1,\ r_2>a_2),\qquad \nabla^2T_i=0\quad (r_i<a_i),
+  \label{eq:laplace}
+\end{equation}
+where $\nabla^2$ is the Laplace operator. On the surface $r_i=a_i$, whose outward unit normal is $\bn=\be_{r_i}$, the gas temperature exceeds the particle temperature by a jump proportional to the normal gradient in the gas, and the normal heat flux is continuous,
+\begin{equation}
+  T-T_i=C_{ti}\,\ell\,\frac{\partial T}{\partial r_i},\quad
+  k_i\frac{\partial T_i}{\partial r_i}=k\frac{\partial T}{\partial r_i}\quad (r_i=a_i),
+  \label{eq:thermalbc}
+\end{equation}
+where $C_{ti}$ is the temperature-jump coefficient of surface $i$. The sign in the first condition is that of the Smoluchowski jump, in which the gas adjacent to a wall is hotter than the wall when heat flows from the gas into the wall \cite{brock1962theory, talbot1980thermophoresis}; it is the sign that reproduces the classical thermophoretic velocity of an isolated sphere (\cref{app:single}). The temperature is finite inside each particle, and $T\to T_0-E_\infty x$ as $r_1\to\infty$.
+
+The gas velocity $\bu$ and pressure $p$ obey the Stokes equations,
+\begin{equation}
+  \nabla\cdot\bu=0,\qquad \nabla p=\mu\nabla^2\bu,
+  \label{eq:stokes}
+\end{equation}
+with the stress tensor $\bPi=-p\bI+\mu\left[\nabla\bu+(\nabla\bu)^{\mathsf T}\right]$, where $\bI$ is the unit tensor. On the surface of particle $i$ the gas velocity equals the rigid-body velocity plus three slip contributions,
+\begin{equation}
+\begin{aligned}
+\bu={}&\bm{U}_i+\bm{\Omega}_i\times(\bx-\bx_i)
++\frac{C_{si}\,\mu}{\rho T_0}(\bI-\bn\bn)\cdot\nabla T\\
+&+\frac{C_{mi}\,\ell}{\mu}(\bI-\bn\bn)\cdot(\bn\cdot\bPi)\\
+&-\frac{C_{mi}C_{hi}\,\ell\,\mu}{\rho T_0}(\bI-\bn\bn)\cdot(\bn\cdot\nabla\nabla T)
+\quad (r_i=a_i),
+\end{aligned}
+\label{eq:slipbc}
+\end{equation}
+where $\bx$ is the position vector, $\bx_i$ the position of $O_i$, and $C_{si}$, $C_{mi}$ and $C_{hi}$ are the thermal-creep, frictional-slip and thermal-stress-slip coefficients of surface $i$. The projection $\bI-\bn\bn$ keeps only tangential components, so the normal velocity of the gas equals that of the surface. The third term is the thermal creep, which drives gas along the surface towards the hotter side, and the fourth is the Navier slip, proportional to the tangential viscous traction. The fifth is the thermal-stress slip of Sone \cite{sone1972flow}, written as in the formulations of Chang and Keh \cite{chang2012effects} and Faltas et al.\ \cite{faltas2025thermo}; it is proportional to the normal derivative of the tangential temperature gradient, that is, to the curvature of the temperature field at the surface. Far from the particles the gas is at rest, $\bu\to\bm{0}$.
+
+\subsection{Closure conditions, symmetry and the isolated sphere}
+\label{sec:closure}
+
+The velocities $\bm{U}_i$ and $\bm{\Omega}_i$ follow from the condition that the particles carry no external force or torque. For a freely suspended pair the hydrodynamic force $\bm{F}_i$ and torque $\bm{L}_i$ on each particle vanish,
+\begin{equation}
+  \begin{aligned}
+  \bm{F}_i&=\oint_{\mathcal{S}_i}\bn\cdot\bPi\,\dd S=\bm{0},\\
+  \bm{L}_i&=\oint_{\mathcal{S}_i}(\bx-\bx_i)\times(\bn\cdot\bPi)\,\dd S=\bm{0},\qquad i=1,2,
+  \end{aligned}
+  \label{eq:freepair}
+\end{equation}
+where $\mathcal{S}_i$ is the surface of particle $i$. For a rigid doublet, the two primary particles of an agglomerate held together by a contact of negligible size, the particles move as one body with velocity $\bm{U}_d$ at a reference point $\bx_c$ on the axis and angular velocity $\bm{\Omega}_d$,
+\begin{equation}
+  \bm{U}_i=\bm{U}_d+\bm{\Omega}_d\times(\bx_i-\bx_c),\qquad \bm{\Omega}_i=\bm{\Omega}_d,
+  \label{eq:doubletkin}
+\end{equation}
+and only the total force and the total torque about $\bx_c$ vanish,
+\begin{equation}
+  \begin{aligned}
+  &\bm{F}_1+\bm{F}_2=\bm{0},\\
+  &\bm{L}_1+\bm{L}_2+(\bx_1-\bx_c)\times\bm{F}_1+(\bx_2-\bx_c)\times\bm{F}_2=\bm{0}.
+  \end{aligned}
+  \label{eq:doubletbal}
+\end{equation}
+
+Two reflections reduce the number of unknowns. The geometry, the imposed temperature and every condition in \cref{eq:laplace,eq:thermalbc,eq:stokes,eq:slipbc} are unchanged by the reflection $y\to-y$, so the solution is symmetric about the plane $y=0$; a translation along $\be_y$ and rotations about $\be_x$ and $\be_z$ change sign under this reflection and therefore vanish. The reflection $x\to-x$ leaves the geometry unchanged but reverses the imposed gradient; because the problem is linear in $E_\infty$, the reflected solution must equal the original one with all fields reversed. A translation along $\be_z$ is unchanged by the reflection and must therefore vanish, whereas a translation along $\be_x$ and a rotation about $\be_y$ (an axial vector component parallel to the mirror) both reverse and are allowed. Hence
+\begin{equation}
+  \bm{U}_i=U_i\,\be_x,\qquad \bm{\Omega}_i=\Omega_i\,\be_y\qquad (i=1,2),
+  \label{eq:reduced}
+\end{equation}
+and likewise $\bm{U}_d=U_d\be_x$ and $\bm{\Omega}_d=\Omega_d\be_y$. The azimuthal dependence is also fixed. Rotations about the $z$ axis commute with the Laplace and Stokes operators and map each particle surface onto itself, so every Fourier mode in $\phi$ obeys its own problem; the imposed field $x=r_i\sin\theta_i\cos\phi$, the rigid motion $U_i\be_x$ and the rotation $\Omega_i\be_y\times(\bx-\bx_i)$ all belong to the first mode. The temperature, the radial and polar velocity components and the diagonal and $r\theta$ stress components therefore vary as $\cos\phi$, and the azimuthal velocity and the $r\phi$ and $\theta\phi$ stress components as $\sin\phi$, in both coordinate systems.
+
+The problem contains the geometric parameters $\lambda=a_2/a_1$ and $s=(a_1+a_2)/d\in(0,1)$, the conductivity ratios $k_i^*=k_i/k$, the Knudsen number $\Kn$, and the surface coefficients $C_{ti}$, $C_{mi}$, $C_{si}$ and $C_{hi}$, which enter through the reduced lengths $C_{ti}^*=C_{ti}\ell/a_i$ and $C_{mi}^*=C_{mi}\ell/a_i$. Velocities are scaled with $\nu E_\infty/T_0$, the natural speed of thermal creep. The reference velocity is that of an isolated sphere, obtained in \cref{app:single} by solving \cref{eq:laplace,eq:thermalbc,eq:stokes,eq:slipbc} for one particle,
+\begin{equation}
+  U_i^{(0)}=\frac{2\nu E_\infty}{T_0}\,\frac{\mathcal{N}_i}{\mathcal{D}_i},
+  \label{eq:U0}
+\end{equation}
+with
+\begin{align}
+  \mathcal{N}_i&=C_{si}\left(1+C_{ti}^*k_i^*\right)+C_{mi}^*C_{hi}\left(1+C_{ti}^*k_i^*-k_i^*\right),
+  \label{eq:U0N}\\
+  \mathcal{D}_i&=\left(1+2C_{mi}^*\right)\left(2+k_i^*+2C_{ti}^*k_i^*\right).\label{eq:U0D}
+\end{align}
+The thermal-stress slip adds to the creep term a contribution proportional to $1+C_{ti}^*k_i^*-k_i^*$, which is negative for highly conducting particles; when $C_{mi}^*C_{hi}(1-C_{ti}^*)>C_{si}C_{ti}^*$ the numerator $\mathcal{N}_i$ of \cref{eq:U0N} changes sign at a finite $k_i^*$ and the particle moves towards the hot side, the negative thermophoresis discussed by Sone \cite{sone1972flow} and Chang and Keh \cite{chang2012effects}. With $C_{hi}=0$, \cref{eq:U0} reduces to the velocity of Brock \cite{brock1962theory} with the frictional-slip factor $1+2C_{mi}^*$ that follows from the slip condition \cref{eq:slipbc} (\cref{app:single}); the factor $1+3C_{mi}^*$ quoted by Talbot et al.\ \cite{talbot1980thermophoresis} corresponds to a different treatment of the frictional slip.
+
+What makes the two-particle problem hard is that no separable coordinate system fits two spheres when the forcing is not axisymmetric. Bispherical coordinates separate Laplace's equation but not the Stokes equations with the first-mode azimuthal dependence and slip, so each field must be expanded about both centres, and the boundary conditions on one sphere involve the expansion about the other. The thermal-stress slip couples the two problems through second derivatives of the temperature at the surface, which converge more slowly than the temperature itself near contact. Finally, as $s\to1$ the fields vary on the gap scale, which a multipole expansion resolves only with many terms. The method of \cref{sec:analysis} is designed around these three difficulties.
+\section{Two-frame multipole solution}
+\label{sec:analysis}
+
+The particle velocities are fixed by the first moments of the surface traction, but these moments depend on the complete temperature and flow fields around both spheres. The difficulty is to represent those fields so that the boundary conditions on each sphere hold accurately when the gap is a small fraction of a radius, while the force and torque remain accessible without integrating the traction numerically; and at large separation, the question is which parts of the interaction survive, so that a closed form can replace the computation.
+
+\subsection{Multipole representation and boundary collocation}
+\label{sec:multipole}
+
+The temperature in the gas is the imposed field plus disturbances produced by the two particles. Each disturbance is a harmonic function that is regular outside its own sphere and decays at infinity; it can be written as the potential of a single layer on that sphere, which outside the sphere is a convergent series of decaying solid harmonics about its centre. With the first-mode azimuthal dependence established in \cref{sec:closure},
+\begin{equation}
+  T=T_0-E_\infty x+E_\infty a_1\cos\phi\sum_{i=1}^{2}\sum_{m=1}^{\infty}S_{im}\left(\frac{a_i}{r_i}\right)^{m+1}P_m^1(\zeta_i),
+  \label{eq:Tseries}
+\end{equation}
+where $P_m^1$ is the associated Legendre function of degree $m$ and order one and $S_{im}$ are dimensionless coefficients. Inside particle $i$ the regular solid harmonics are complete,
+\begin{equation}
+  T_i=T_0+E_\infty a_1\cos\phi\sum_{m=1}^{\infty}R_{im}\left(\frac{r_i}{a_i}\right)^{m}P_m^1(\zeta_i).
+  \label{eq:Tiseries}
+\end{equation}
+The sums start at $m=1$ because $P_0^1\equiv0$. The two expansions satisfy \cref{eq:laplace}, the regularity conditions and the far-field condition identically; the coefficients are fixed by the jump and flux conditions \cref{eq:thermalbc}. On sphere 1 the normal derivative of the frame-2 series is obtained from
+\begin{equation}
+  \frac{\partial}{\partial r_1}=\cos\tau\,\frac{\partial}{\partial r_2}-\frac{\sin\tau}{r_2}
+  \frac{\partial}{\partial\theta_2},
+  \label{eq:dr1}
+\end{equation}
+which is $\be_{r_1}\cdot\nabla$ written with \cref{eq:rotation}; on sphere 2, $\tau$ is replaced by $-\tau$.
+
+The flow is represented in the form introduced by O'Neill et al.\ \cite{oneill1986slip} and used for two slip spheres side by side by Saad \cite{saad2015interactions}. About each centre,
+\begin{equation}
+  \bu=\nabla\times\nabla\times\left(\frac{\cos\phi}{\sin\theta_i}\Psi_i\,\be_{r_i}\right)
+  +\nabla\times\left(\frac{\sin\phi}{\sin\theta_i}\Phi_i\,\be_{r_i}\right),
+  \label{eq:urep}
+\end{equation}
+which satisfies continuity identically; the Stokes equations reduce to $E^4\Psi_i=0$ and $E^2\Phi_i=0$, where $E^2=\partial_r^2+r^{-2}\sin\theta\,\partial_\theta(\sin^{-1}\theta\,\partial_\theta)$ is the axisymmetric Stokes operator \cite{oneill1986slip}. Their solutions that decay outside sphere $i$ are
+\begin{align}
+  \Psi_i&=\sum_{n=1}^{\infty}\left(A_{in}r_i^{-n}+B_{in}r_i^{-n+2}\right)\sin\theta_i\,P_n^1(\zeta_i),
+  \label{eq:Psi}\\
+  \Phi_i&=\sum_{n=1}^{\infty}C_{in}r_i^{-n}\sin\theta_i\,P_n^1(\zeta_i),
+  \label{eq:Phi}
+\end{align}
+and the total flow is the sum of the two representations. The velocity, pressure and stress of each term, derived symbolically for general $n$ with the second and higher derivatives of $P_n^1$ eliminated through Legendre's equation and checked to satisfy \cref{eq:stokes} exactly, are listed in \cref{app:basis}. On each sphere the series centred on the other sphere contributes through its own frame components, which are projected with the rotation \cref{eq:rotation} as vectors (velocity, temperature gradient) and as symmetric tensors (stress, temperature Hessian); the transfer formulas are derived in \cref{app:bc}. Inserting the series into \cref{eq:slipbc} and using \cref{eq:reduced} gives, on $r_1=a_1$, three scalar conditions. The temperature enters them through the tangential slip driven by the temperature field,
+\begin{align}
+  \frac{\rho T_0}{\mu}\mathcal{T}_{\theta}&=\frac{C_{s1}}{r_1}\frac{\partial T}{\partial\theta_1}
+  -C_{m1}C_{h1}\ell\,\frac{\partial}{\partial r_1}\left(\frac{1}{r_1}\frac{\partial T}{\partial\theta_1}\right),
+  \label{eq:Ttheta}\\
+  \frac{\rho T_0}{\mu}\mathcal{T}_{\phi}&=\frac{C_{s1}}{r_1\sin\theta_1}\frac{\partial T}{\partial\phi}-C_{m1}C_{h1}\ell\,\frac{\partial}{\partial r_1}\left(\frac{1}{r_1\sin\theta_1}\frac{\partial T}{\partial\phi}\right),\label{eq:Tphi}
+\end{align}
+evaluated at $r_1=a_1$, in which the second terms are the $r\theta$ and $r\phi$ components of $\nabla\nabla T$. The conditions are then
+\begin{subequations}\label{eq:bc1}
+\begin{align}
+  u_{r_1}&=U_1\sin\theta_1\cos\phi,\\
+  u_{\theta_1}-\frac{C_{m1}\ell}{\mu}\Pi_{r_1\theta_1}&=\left(U_1\cos\theta_1+a_1\Omega_1\right)\cos\phi
+  +\mathcal{T}_{\theta},\\
+  u_{\phi}-\frac{C_{m1}\ell}{\mu}\Pi_{r_1\phi}&=-\left(U_1+a_1\Omega_1\cos\theta_1\right)\sin\phi
+  +\mathcal{T}_{\phi},
+\end{align}
+\end{subequations}
+where every field on the left and in $\mathcal{T}_\theta$, $\mathcal{T}_\phi$ is the sum of the frame-1 series and the transferred frame-2 series. The conditions on sphere 2 have the same form with the indices exchanged. These are the conditions No.~1--6, written out with every transferred term in \cref{app:bc}, with the rigid-body terms written in each sphere's own frame.
+
+The series are truncated after $N$ terms. With the radial factors scaled by $a_i$, the temperature problem has $4N$ unknowns $(S_{im},R_{im})$ and the flow problem $6N$ unknowns $(A_{in},B_{in},C_{in})$. Imposing the conditions at exactly as many points as unknowns requires the special point sets of Gluckman et al.\ \cite{gluckman1971new} and Ganatos et al.\ \cite{ganatos1980strong} to avoid singular matrices. Here the conditions are instead imposed at $K=2N$ points per sphere, the Gauss--Legendre nodes in $\zeta_i$ on the meridian $\phi=\pi/4$, where both the $\cos\phi$ and $\sin\phi$ parts are non-zero, and the overdetermined system is solved in the least-squares sense after scaling each column to unit norm. For $s>0.98$ the nodes are clustered towards the gap by the map $\zeta\mapsto1-(1-\zeta)^2/2$ on sphere 1 and its mirror image on sphere 2. The temperature problem is solved first; the flow problem has the same matrix for every forcing, and because \cref{eq:bc1} is linear in $(U_1,U_2,\Omega_1,\Omega_2)$ and in the temperature, it is solved for five right-hand sides: the thermal forcing with the particles held fixed, and unit values of each of the four rigid-body velocities.
+
+\subsection{Forces, particle velocities and the far-field interaction}
+\label{sec:forces}
+
+Only the frame-$i$ series exerts a net force or torque on sphere $i$: the frame-$j$ series is a regular Stokes flow inside sphere $i$, so the divergence theorem applied to $\nabla\cdot\bPi=\bm{0}$ in that interior makes its traction integrate to zero. Within the frame-$i$ series, integration over the sphere with the orthogonality of the surface harmonics leaves only the Stokeslet and the rotlet, as found by Saad \cite{saad2015interactions},
+\begin{equation}
+  F_{ix}=-8\pi\mu B_{i1},\qquad L_{iy}=-8\pi\mu C_{i1},
+  \label{eq:FT}
+\end{equation}
+which were confirmed here by quadrature of the traction of each basis field. By the linearity noted above,
+\begin{equation}
+  \begin{pmatrix}F_{1x}\\F_{2x}\\L_{1y}\\L_{2y}\end{pmatrix}
+  =\bm{f}^{\mathrm{th}}+\mathsf{R}\begin{pmatrix}U_1\\U_2\\\Omega_1\\\Omega_2\end{pmatrix},
+  \label{eq:resistance}
+\end{equation}
+where $\bm{f}^{\mathrm{th}}$ collects the thermophoretic forces and torques on the fixed particles and $\mathsf{R}$ is the $4\times4$ resistance matrix of the slip spheres. The freely suspended pair follows from setting the left-hand side of \cref{eq:resistance} to zero, as required by \cref{eq:freepair}. For the rigid doublet, substituting \cref{eq:doubletkin} and imposing the two balances \cref{eq:doubletbal} gives a $2\times2$ system for $(U_d,\Omega_d)$. \Cref{alg:solve} summarises the procedure; the truncation $N$ is increased until the velocities change by less than $10^{-6}$ (\cref{sec:validation}).
+
+\begin{figure}[htbp]
+\refstepcounter{algo}\label{alg:solve}
+\hrule\smallskip
+\noindent Algorithm~\thealgo: velocities of two thermophoretic spheres side by side
+\smallskip\hrule\smallskip
+\begin{algorithmic}[1]
+\Require $\lambda$, $s$, $k_i^*$, $\Kn$, $C_{ti},C_{mi},C_{si},C_{hi}$, truncation $N$
+\State place $K=2N$ nodes per sphere on $\phi=\pi/4$ (clustered towards the gap if $s>0.98$)
+\State assemble the jump and flux conditions \cref{eq:thermalbc}; solve for $S_{im},R_{im}$ by least squares
+\State evaluate $\partial_\theta T$, $\partial_\phi T$ and the tangential part of $\bn\cdot\nabla\nabla T$ at the nodes, transferring frame-$j$ terms with \cref{eq:dr1,eq:utransfer,eq:Ptransfer1,eq:Ptransfer2}
+\State assemble \cref{eq:bc1} on both spheres for the five right-hand sides; solve for $A_{in},B_{in},C_{in}$
+\State form $\bm{f}^{\mathrm{th}}$ and $\mathsf R$ from \cref{eq:FT}
+\State solve $\bm{f}^{\mathrm{th}}+\mathsf R\,\bm{V}=\bm 0$ (free pair) or the doublet balances \cref{eq:doubletbal}
+\State repeat with larger $N$ until the velocities change by less than $10^{-6}$
+\end{algorithmic}
+\smallskip\hrule
+\end{figure}
+
+The cost is dominated by the least-squares solution of a $6K\times6N$ system, $O(N^3)$ operations; with $N=120$, sufficient for gaps down to $0.005a_1$, one configuration takes about one second on a laptop.
+
+The solver was written in Python with NumPy, SciPy and Matplotlib; the velocity, pressure, stress and temperature fields of each basis term were derived for general degree $n$ with the computer-algebra package SymPy, which also verified that each field satisfies the Stokes or Laplace equation. The code was developed with the generative-AI coding assistant Claude (Anthropic), used through its Claude Code agent in December 2026, which wrote the solver and the scripts that produce every figure and table from the governing equations, boundary conditions and solution method set out by the authors in \cref{sec:formulation} and \cref{app:bc}. The authors checked the code against the independent tests of \cref{sec:validation}: the closed-form velocity of an isolated sphere, the exact bispherical temperature field, the exact resistance functions of Jeffrey and Onishi \cite{jeffrey1984calculation} and the symmetry and negative definiteness of the resistance matrix.
+
+At large separation the interaction can be found in closed form by one reflection. Particle $j$ alone perturbs the temperature by the dipole $E_\infty\sigma_ja_j^3x/r_j^3$, with
+\begin{equation}
+  \sigma_j=\frac{k_j^*\left(1-C_{tj}^*\right)-1}{2+k_j^*\left(1+2C_{tj}^*\right)},
+  \label{eq:sigma}
+\end{equation}
+and, being force-free, it drives the potential-dipole flow
+\begin{equation*}
+  \bu=\tfrac12U_j^{(0)}a_j^3\,r_j^{-3}(3\be_{r_j}\be_{r_j}-\bI)\cdot\be_x,
+\end{equation*}
+whose amplitude is fixed by the normal velocity on its surface and is therefore independent of the slip coefficients. On the equatorial line of particle $j$, where particle $i$ sits, the dipole reduces the imposed gradient by the factor $1-\sigma_j(a_j/d)^3$ and the backflow is $-\tfrac12U_j^{(0)}(a_j/d)^3\be_x$. Particle $i$ responds to the first by the factor in its own isolated-particle velocity, \cref{eq:U0}, and is carried by the second, because a force-free slip sphere in a potential flow translates with the local fluid velocity. Hence
+\begin{equation}
+  U_i=U_i^{(0)}\left[1-\sigma_j\left(\frac{a_j}{d}\right)^3\right]-\frac12U_j^{(0)}\left(\frac{a_j}{d}\right)^3+O\left(d^{-6}\right),\qquad j\neq i.
+  \label{eq:farfield}
+\end{equation}
+Two points justify \cref{eq:farfield}. Expanded in solid harmonics about $O_i$, the incident temperature consists of the uniform part used above and of harmonics of degree $l\geq2$, of relative size $a_i/d$ and smaller; by the reciprocal theorem the force on a fixed slip sphere is the integral of its slip against the traction of the translating sphere, which is of degree one, so a slip of degree $l\geq2$ exerts no force and does not translate the particle. Similarly, a force-free slip sphere in an incident Stokes flow $\bu_\infty$ translates with $\bu_\infty(O_i)+c\,a_i^2\nabla^2\bu_\infty(O_i)$, where the constant $c$ depends on the slip length, and this Fax\'en-type correction vanishes because the potential dipole has $\nabla^2\bu_j=\bm 0$. The error of \cref{eq:farfield} is therefore $O(d^{-6})$ rather than $O(d^{-4})$: the first correction is the second reflection, in which the disturbances that particle $i$ produces in response to the incident fields return to particle $j$ and then to particle $i$, carrying a factor $(a_i/d)^3$ in addition to $(a_j/d)^3$, as observed in \cref{fig:farfield}(a).
+
+Three consequences follow. First, for identical spheres $U/U^{(0)}=1-(\sigma+\tfrac12)(a/d)^3+O(d^{-6})$, which contains neither the thermal-stress slip nor the creep and frictional-slip coefficients: at large separation the normalized interaction is purely thermal, in agreement with the insensitivity found by Chen and Keh \cite{chen2026thermophoresis} for a cell model. Second, for perfectly insulating spheres ($k^*=0$, $\sigma=-\tfrac12$) the enhanced gradient exactly cancels the backflow at this order; \cref{sec:identical} shows that the cancellation is in fact exact at every separation. Third, for dissimilar spheres the thermal-stress slip enters through the ratio $U_j^{(0)}/U_i^{(0)}$, which changes sign when one particle undergoes negative thermophoresis.
+
+The rotation is much weaker. A slip velocity that is the surface gradient of a scalar exerts no torque on a sphere, since $\oint\bn\times\nabla_sf\,\dd S=\bm 0$ for any surface function $f$; the creep term is such a gradient, and so is the thermal-stress term, because on a sphere $\partial_r(r^{-1}\partial_\theta T)=r^{-1}\partial_\theta(\partial_rT)-r^{-2}\partial_\theta T$, and similarly for the $\phi$ component. The potential-dipole backflow is irrotational and therefore does not rotate particle $i$ either. Rotation of particle $i$ therefore requires a non-potential disturbance from particle $j$. Particle $j$ produces one, a stresslet, in response to two incident fields of strength $O(d^{-4})$: the strain of the backflow of particle $i$ and the second-degree part of the thermal dipole of particle $i$, which drives a second-degree slip. The stresslet velocity decays as $d^{-2}$ and its vorticity at particle $i$ as $d^{-3}$, so that $\Omega_i=O(d^{-4}\cdot d^{-3})=O(d^{-7})$, the decay confirmed by the computations of \cref{sec:farlaws}. For identical spheres the reflection $z\to d-z$ about the mid-plane, which maps the configuration onto itself and reverses the axial component $\Omega_y$ parallel to the mirror, gives $U_1=U_2$ and $\Omega_1=-\Omega_2$.
+
+The solution reduces to known results in four limits, which serve as checks in \cref{sec:validation}. As $d\to\infty$ each particle recovers \cref{eq:U0}; with $\Kn=0$ and no thermal forcing the resistance matrix is that of two no-slip spheres, computed exactly by Jeffrey and Onishi \cite{jeffrey1984calculation}; with $C_{hi}=0$ the problem is the slip model used by Keh and Chen \cite{keh1995particle, keh1996thermophoresis}; and at large separation the velocities approach \cref{eq:farfield}.
+\section{Validation and convergence}
+\label{sec:validation}
+
+A collocation solution is only as credible as its checks, and the near-contact results of the following sections rely on resolving gaps of a fraction of a percent of a radius. Before any physics is discussed, the solution is therefore compared with exact results in three limits and its convergence with the truncation is quantified for both the temperature and the flow.
+
+The coefficients $C_t=2.18$, $C_m=1.14$ and $C_s=1.17$ are those recommended for full accommodation by Talbot et al.\ \cite{talbot1980thermophoresis} and used in the slip-flow analysis of Faltas et al.\ \cite{faltas2025thermo}; they are listed in \cref{tab:params} with the ranges of the other parameters. Values of the thermal-stress-slip coefficient between 1 and 3 have been used, following Chang and Keh \cite{chang2012effects}, as summarized by Loesche and Husmann \cite{loesche2016photophoresis}. In \cref{sec:freepairs,sec:mechanism,sec:farlaws} the upper value $C_h=3$, that is $C_{hs}=C_h/C_s=2.56$, is used, for which the negative thermophoresis of highly conducting particles occurs at $\Kn=0.05$, and it is compared throughout with $C_h=0$, the model of the earlier two-particle studies, which isolates the contribution of the thermal-stress slip. The dependence on $C_{hs}$, including the value $C_{hs}=1$ used by Faltas et al.\ \cite{faltas2025thermo}, is mapped in \cref{sec:coefstudy}. Unless stated otherwise the Knudsen number is $\Kn=\ell/a_1=0.05$, typical of particles of a few micrometres in air at atmospheric pressure, for which the mean free path is about $0.07\,\mu$m.
+
+These ranges correspond to real aerosols as follows. In air at 300~K and atmospheric pressure ($\nu\approx1.6\times 10^{-5}\,$m$^2$/s, $k\approx0.026\,$W/(m\,K)), $\Kn=0.01$--0.1 covers radii from about $7\,\mu$m down to $0.7\,\mu$m, and smaller particles at reduced pressure; the slip-flow model is accurate up to $\Kn\approx0.1$, beyond which the transition regime measured by Jansen et al.\ \cite{jansen2025experiments} begins. The conductivity ratio $k^*$ is of order 1--10 for organic and oil droplets, of order $10^1$--$10^2$ for water droplets, silica and carbonaceous particles, and $10^2$--$10^4$ for salts and metals, so the range of \cref{tab:params} spans the aerosols of thermophoretic sampling and deposition reviewed by Zheng \cite{zheng2002thermophoresis}. With gradients $E_\infty=10^3$--$10^5\,$K/m, typical of thermal precipitators and of boundary layers over cooled walls, the velocity scale $\nu E_\infty/T_0$ is $0.05$--$5\,$mm/s, so that for a particle of radius $1\,\mu$m the Reynolds and P\'eclet numbers are below $10^{-3}$ and the relative temperature variation $E_\infty a/T_0$ is below $10^{-3}$. These values satisfy the assumptions of \cref{sec:config}. The rotation time $|\Omega_d|^{-1}\approx20a_1T_0/(\nu E_\infty)$ of a dissimilar doublet found in \cref{sec:farlaws} is then of order 4--400~ms for $a_1=1\,\mu$m.
+
+\begin{table}[htbp]
+\caption{Parameters of the computations. The Knudsen number is defined with the radius of particle 1, so the reduced coefficients of particle 2 are $C_{t2}^*=C_t\ell/a_2=C_t\Kn/\lambda$ and similarly for $C_{m2}^*$.}
+\label{tab:params}
+\begin{tabular}{lll}
+\toprule
+Quantity & Symbol & Values\\
+\midrule
+Jump coefficient & $C_t$ & 2.18\\
+Frictional slip & $C_m$ & 1.14\\
+Thermal creep & $C_s$ & 1.17\\
+Thermal-stress slip & $C_h$ & 0, 3 ($C_{hs}=C_h/C_s$: 0--4)\\
+Knudsen number & $\Kn=\ell/a_1$ & 0.05 (0.01--0.2)\\
+Conductivity ratios & $k_i^*$ & 0.1--1000\\
+Radius ratio & $\lambda=a_2/a_1$ & 0.1--4\\
+Separation parameter & $s=(a_1+a_2)/d$ & 0.02--0.995 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The isolated sphere is the first check. With one particle the collocation solution reproduces \cref{eq:U0} to ten significant digits for $C_h=0$ and $C_h=3$ and for $k^*$ from 0.1 to 100, including the negative velocity $U^{(0)}T_0/(\nu E_\infty)=-0.01656$ at $k^*=100$ with $C_h=3$, and gives a zero angular velocity to round-off. The second check is the hydrodynamic resistance. \Cref{tab:validation} compares the force on sphere 1 of two no-slip spheres translating side by side without rotation, with the exact values of Jeffrey and Onishi \cite{jeffrey1984calculation} and with the collocation results of Saad \cite{saad2015interactions}. The present values agree with the exact ones to all four printed digits, down to the gap $0.002a_1$ ($s=0.999$); the point collocation of Saad \cite{saad2015interactions} drifts from the exact values for $s\ge0.9$, by 7\% at $s=0.99$ and by an order of magnitude for counter-moving spheres at $s=0.999$, which shows the benefit of the least-squares formulation with Gauss--Legendre nodes. The third check is the far-field law, discussed with \cref{fig:farfield} below, which the collocation results approach with the predicted $O(d^{-6})$ error.
+
+\begin{table*}[htbp]
+\caption{Force coefficient $F_{1t}=-F_{1x}/(6\pi\mu a_1U_1)$ of two no-slip spheres translating side by side without rotation, with $U_2/U_1=\pm1$: present results ($N=120$), the exact values of Jeffrey and Onishi \cite{jeffrey1984calculation} (JO) and the collocation results of Saad \cite{saad2015interactions} (S16).}
+\label{tab:validation}
+\begin{tabular}{llllllll}
+\toprule
+ & & \multicolumn{3}{c}{$U_2/U_1=1$} & \multicolumn{3}{c}{$U_2/U_1=-1$}\\
+$\lambda$ & $s$ & Present & JO & S16 & Present & JO & S16\\
+\midrule
+0.5 & 0.5 & 0.9006 & 0.9006 & 0.9005 & 1.1733 & 1.1733 & 1.1733 \\
+0.5 & 0.9 & 0.8562 & 0.8562 & 0.8551 & 1.5682 & 1.5682 & 1.5653 \\
+0.5 & 0.99 & 0.8513 & 0.8513 & 0.8435 & 2.1154 & 2.1154 & 3.1829 \\
+1 & 0.5 & 0.8388 & 0.8388 & 0.8386 & 1.2478 & 1.2478 & 1.2475 \\
+1 & 0.9 & 0.7431 & 0.7431 & 0.7377 & 1.8025 & 1.8025 & 1.7845 \\
+1 & 0.99 & 0.7264 & 0.7264 & 0.6747 & 2.5754 & 2.5754 & 2.1920 \\
+1 & 0.999 & 0.7248 & 0.7248 & 0.6451 & 3.3436 & 3.3435 & 21.0837 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Convergence is assessed in \cref{tab:convergence} for a demanding dissimilar pair, $\lambda=0.5$, $k_1^*=10$, $k_2^*=1$, $C_h=3$. For $s\le0.9$ twenty terms give six converged digits; at $s=0.99$ (gap $0.015a_1$) and $s=0.995$ (gap $0.0075a_1$) eighty terms give five to six digits, and the change from $N=80$ to $N=120$ is below $10^{-5}$ in every quantity. The same behaviour was found for all the parameter combinations below, and the truncation $N=40$, 80 and 120 is used for $s<0.9$, $0.9\le s<0.98$ and $s\ge0.98$.
+
+\begin{table*}[htbp]
+\caption{Convergence with the truncation $N$ for $\lambda=0.5$, $k_1^*=10$, $k_2^*=1$, $C_h=3$: normalized velocities and angular velocities $\hat\Omega_i=\Omega_ia_iT_0/(\nu E_\infty)$.}
+\label{tab:convergence}
+\begin{tabular}{llllll}
+\toprule
+$s$ & $N$ & $U_1/U_1^{(0)}$ & $U_2/U_2^{(0)}$ & $\hat\Omega_1$ & $\hat\Omega_2$\\
+\midrule
+0.5 & 20 & 0.988858 & 0.975712 & 0.000143 & -0.000101 \\
+0.5 & 40 & 0.988858 & 0.975712 & 0.000143 & -0.000101 \\
+0.5 & 80 & 0.988858 & 0.975712 & 0.000143 & -0.000101 \\
+0.5 & 120 & 0.988858 & 0.975712 & 0.000143 & -0.000101 \\
+0.9 & 20 & 0.979718 & 0.853368 & 0.014131 & -0.021617 \\
+0.9 & 40 & 0.979717 & 0.853368 & 0.014130 & -0.021617 \\
+0.9 & 80 & 0.979717 & 0.853368 & 0.014130 & -0.021617 \\
+0.9 & 120 & 0.979717 & 0.853368 & 0.014130 & -0.021617 \\
+0.99 & 20 & 1.053939 & 0.793080 & 0.043332 & -0.080235 \\
+0.99 & 40 & 1.055897 & 0.792782 & 0.044031 & -0.081982 \\
+0.99 & 80 & 1.055859 & 0.792792 & 0.044018 & -0.081951 \\
+0.99 & 120 & 1.055859 & 0.792792 & 0.044017 & -0.081951 \\
+0.995 & 20 & 1.063931 & 0.788586 & 0.046822 & -0.087707 \\
+0.995 & 40 & 1.068323 & 0.787852 & 0.048383 & -0.091529 \\
+0.995 & 80 & 1.068524 & 0.787823 & 0.048454 & -0.091702 \\
+0.995 & 120 & 1.068515 & 0.787824 & 0.048451 & -0.091694 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\Cref{tab:convergence2} extends the test to identical conducting spheres ($k^*=10$) with and without the thermal-stress slip, down to $s=0.999$ (gap $0.002a_1$), and reports the leading temperature coefficient $S_{11}$, which measures the convergence of the thermal problem alone. The temperature converges much faster than the flow: $S_{11}$ is fixed to seven digits with $N=40$ even at $s=0.999$. The velocity needs $N=120$ for five digits at $s=0.999$, and the rotation, which is a near-contact quantity, converges one digit more slowly; the thermal-stress slip, which involves second derivatives of the temperature at the surface, does not slow the convergence noticeably. The convergence is exponential (\cref{fig:convergence}): the error in $U$ decays as $e^{-0.46N}$, $e^{-0.18N}$ and $e^{-0.086N}$ at $s=0.9$, 0.99 and 0.999, so that with the truncations used the plotted velocities carry relative errors below $10^{-7}$. Two further checks are independent of the collocation. For perfectly conducting spheres without jump the temperature problem has an exact solution in bispherical coordinates, a series in $\sqrt{\cosh\eta-\cos\mu}\,P_n^1(\cos\mu)\cosh[(n+\tfrac12)\eta]$ \cite{happel1983low}, which the collocation field reproduces to $10^{-8}$ at exterior points for gaps down to $0.05a_1$ ($10^{-6}$ at the centre of the narrowest gap, where the temperature itself is small); and the resistance matrix of the slip spheres is symmetric to round-off and negative definite, as required by the Lorentz reciprocal theorem and by positive dissipation \cite{happel1983low}. Gaps below $0.002a_1$, where lubrication-type expansions would be needed, are not considered.
+
+\begin{figure*}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig_convergence}
+  \caption{Error analysis: relative error, against a reference with $N=170$, of (a) the velocity $U$ (solid) and the temperature coefficient $S_{11}$ (dotted) and (b) the angular velocity $\Omega_1$ of identical spheres ($k^*=10$, $C_h=3$) versus the truncation $N$, for $s=0.9$, 0.99, 0.995 and 0.999; dashed line: $10^{-6}$. At $s=0.999$ the errors level off near $10^{-6}$ ($U$) and $10^{-5}$ ($\Omega_1$), the accuracy of the reference.}
+  \label{fig:convergence}
+\end{figure*}
+
+\begin{table*}[htbp]
+\caption{Convergence with $N$ for identical spheres, $k^*=10$, $\Kn=0.05$: the temperature coefficient $S_{11}$ of \cref{eq:Tseries}, and the normalized velocity and angular velocity with $C_h=0$ and $C_h=3$.}
+\label{tab:convergence2}
+\begin{tabular}{lllllll}
+\toprule
+ & & & \multicolumn{2}{c}{$C_h=0$} & \multicolumn{2}{c}{$C_h=3$}\\
+$s$ & $N$ & $S_{11}$ & $U/U^{(0)}$ & $\Omega_1a_1/U^{(0)}$ & $U/U^{(0)}$ & $\Omega_1a_1/U^{(0)}$\\
+\midrule
+0.9 & 20 & 0.5317265 & 0.927293 & 0.077511 & 0.920967 & 0.048828 \\
+0.9 & 40 & 0.5317265 & 0.927293 & 0.077511 & 0.920967 & 0.048828 \\
+0.9 & 80 & 0.5317265 & 0.927293 & 0.077511 & 0.920967 & 0.048828 \\
+0.9 & 120 & 0.5317265 & 0.927293 & 0.077511 & 0.920967 & 0.048828 \\
+0.9 & 160 & 0.5317265 & 0.927293 & 0.077511 & 0.920967 & 0.048828 \\
+0.99 & 20 & 0.5243782 & 0.938624 & 0.233676 & 0.920181 & 0.162024 \\
+0.99 & 40 & 0.5243782 & 0.938677 & 0.233961 & 0.920279 & 0.162544 \\
+0.99 & 80 & 0.5243782 & 0.938675 & 0.233950 & 0.920275 & 0.162520 \\
+0.99 & 120 & 0.5243782 & 0.938675 & 0.233950 & 0.920275 & 0.162520 \\
+0.99 & 160 & 0.5243782 & 0.938675 & 0.233950 & 0.920275 & 0.162520 \\
+0.995 & 20 & 0.5239519 & 0.941262 & 0.251134 & 0.922166 & 0.178222 \\
+0.995 & 40 & 0.5239519 & 0.941606 & 0.253036 & 0.922754 & 0.181447 \\
+0.995 & 80 & 0.5239519 & 0.941604 & 0.253028 & 0.922748 & 0.181416 \\
+0.995 & 120 & 0.5239519 & 0.941604 & 0.253028 & 0.922748 & 0.181415 \\
+0.995 & 160 & 0.5239519 & 0.941604 & 0.253028 & 0.922748 & 0.181415 \\
+0.999 & 20 & 0.5236097 & 0.943154 & 0.263444 & 0.923617 & 0.189993 \\
+0.999 & 40 & 0.5236097 & 0.944236 & 0.269434 & 0.925331 & 0.199380 \\
+0.999 & 80 & 0.5236097 & 0.944657 & 0.271710 & 0.926132 & 0.203704 \\
+0.999 & 120 & 0.5236097 & 0.944676 & 0.271812 & 0.926175 & 0.203933 \\
+0.999 & 160 & 0.5236097 & 0.944676 & 0.271812 & 0.926175 & 0.203931 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+\section{Freely suspended pairs}
+\label{sec:freepairs}
+
+A neighbouring particle changes thermophoresis through three channels: it distorts the temperature gradient that drives the slip, it entrains the gas through its own motion, and it adds viscous resistance. How these channels combine for freely suspended pairs, and whether the thermal-stress slip alters their balance or merely rescales the isolated-particle velocity, depends on the materials of the two particles and on their separation.
+
+\subsection{Identical spheres and the non-interaction of insulators}
+\label{sec:identical}
+
+For identical spheres (\cref{fig:identical}) the neighbour slows the pair down at all but the smallest gaps, and the slowing grows with the conductivity: at $s=0.95$ the velocity is reduced by 0.6\%, 3.6\%, 7.2\% and 7.5\% for $k^*=0.1$, 1, 10 and 30 when $C_h=0$. The far-field law explains the ordering. The neighbour's thermal dipole lowers the local gradient in proportion to $\sigma$, which increases from $-0.43$ to $0.67$ over this range of $k^*$, while its backflow retards the particle by the fixed amount $\tfrac12(a/d)^3U^{(0)}$; for a poor conductor the two nearly cancel, $\sigma+\tfrac12=0.07$ at $k^*=0.1$, which is why that curve stays within 1\% of unity and, at contact, even rises marginally above it, once the reduced drag discussed below outweighs the weak thermal interaction. For $s\lesssim0.6$ the solid and dashed curves coincide, as \cref{eq:farfield} predicts: the normalized interaction of identical spheres is then independent of the thermal-stress slip, the result found by Chen and Keh \cite{chen2026thermophoresis} for a suspension in a cell model. Near contact this independence fails. At $s=0.95$, $C_h=3$ lowers $U/U^{(0)}$ from 0.928 to 0.916 for $k^*=10$ and from 0.925 to 0.890 for $k^*=30$, so the thermal-stress slip enlarges the near-contact reduction of the velocity of conducting spheres by about one sixth and one half, respectively. The thermal-stress slip responds to the curvature of the temperature field, which in the gap is set by the neighbour's higher multipoles rather than by its dipole, and these higher multipoles are not proportional to the isolated-particle slip; \cref{fig:slip} shows this directly. The velocity has a minimum near $s\approx0.93$--0.96, which moves to $s\approx0.99$ for $k^*=30$ with $C_h=3$, where the thermal-stress slip keeps lowering the velocity, and then rises towards contact, by about 1\% for $k^*=1$. The rise is converged (\cref{tab:convergence2}); it reflects the falling drag on two co-moving spheres near contact, visible in the $U_2/U_1=1$ column of \cref{tab:validation}, while the thermal driving saturates.
+
+\begin{figure*}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig_identical}
+  \caption{Identical spheres side by side: (a) normalized velocity $U/U^{(0)}$ and (b) normalized angular velocity $\Omega_1a_1/U^{(0)}=-\Omega_2a_2/U^{(0)}$ against the separation parameter $s$, for $k^*=0.1$, 1, 10 and 30, with $C_h=3$ (solid) and $C_h=0$ (dashed); $\Kn=0.05$. Each curve is normalized with its own isolated-sphere velocity \cref{eq:U0}.}
+  \label{fig:identical}
+\end{figure*}
+
+The angular velocity (\cref{fig:identical}b) is negligible for $s\lesssim0.6$, consistent with the $d^{-7}$ decay derived in \cref{sec:forces}, and grows steeply near contact to $\Omega a/U^{(0)}=0.06$--0.28 at $s=0.995$. Its sign, $\Omega_1>0$ and $\Omega_2<0$, means that the surfaces facing the gap move forward, in the direction of migration, faster than the outer surfaces. The thermal-stress slip reduces the normalized rotation of conducting spheres, by a factor of 1.4 for $k^*=10$ and 3.7 for $k^*=30$ at $s=0.995$, whereas it hardly changes that of poor conductors, again a near-field effect absent from the far-field analysis. The rotation is set by the difference between the slip on the gap side and on the outer side of each sphere. Without the thermal-stress slip this difference is large, because the thermal creep is halved in the gap (\cref{fig:slip}). The thermal-stress slip of a conductor opposes the creep, and it collapses in the gap while keeping its isolated value outside, so it fills much of that deficit and the net slip becomes nearly uniform around the sphere. With $C_h=3$ the rotation therefore no longer grows monotonically with the conductivity: near contact that of $k^*=30$ falls to the level of $k^*=0.1$. The mirror symmetry $\Omega_1=-\Omega_2$, $U_1=U_2$ is satisfied by the computed solution to $10^{-13}$.
+
+The weak interaction of poor conductors is the remnant of an exact result. Perfectly insulating spheres, $k^*=0$, migrate with exactly the isolated-particle velocity and do not rotate, at every separation and in any arrangement, provided that they share the reduced coefficients $C_s$, $C_h$ and $C_m^*$; this covers identical spheres with all four surface effects, and spheres of any size when $C_m=0$. The computed velocities equal $U^{(0)}$ to $10^{-10}$ down to $s=0.99$ with $C_m^*=0.3$ and $C_h=3$, and \cref{sec:insulating} proves the result. With $\partial T/\partial n=0$ the temperature disturbance is the potential of an irrotational Stokes flow, the creep slip is proportional to its surface gradient, and on a sphere the thermal-stress slip and the traction of that potential flow reduce to multiples of the same surface gradient through the identity \cref{eq:sphereid}; one constant then satisfies every condition, \cref{eq:Uins2}, and potential multipoles carry no force or torque. The result is the thermophoretic counterpart of the theorem of Morrison \cite{morrison1970electrophoresis} for electrophoresis with thin double layers, which Reed and Morrison \cite{reed1976hydrodynamic} used to show that such particles do not interact \cite{anderson1989colloid}, extended here to the temperature jump, the frictional slip and the thermal-stress slip. The theorem fails as soon as heat crosses the surfaces ($k^*>0$), and its residue is the factor $\sigma+\tfrac12$ of \cref{eq:farfield}, which vanishes at $k^*=0$ for any temperature jump.
+
+\subsubsection{Proof of the non-interaction of insulating spheres}
+\label{sec:insulating}
+
+We now prove this result: perfectly insulating spheres migrate with the isolated-particle velocity and do not rotate, whatever their number and arrangement, provided that every sphere has the same reduced coefficients $C_s$, $C_h$ and $C_m^*=C_m\ell/a_i$ (in particular when the spheres are identical, or when $C_m=0$ and the $C_s$ are equal, for any radii).
+
+Let $\Theta=T-T_0+E_\infty x$ be the temperature disturbance, harmonic in the gas, decaying at infinity, and satisfying $\partial_n\Theta=E_\infty n_x$ on every surface because $\partial_nT=0$ there ($k_i^*=0$). Consider the irrotational flow
+\begin{equation}
+  \bu=\nabla\psi,\qquad \psi=-\beta\,\Theta,
+  \label{eq:psiins}
+\end{equation}
+with $\beta$ a constant to be found, and with $\bu\to\bm 0$ at infinity since $\Theta$ decays. It satisfies $\nabla\cdot\bu=\nabla^2\psi=0$ and the Stokes equations with uniform pressure, and its stress is $\bPi=2\mu\nabla\nabla\psi$. On the surface of sphere $i$ (radius $a_i$, outward normal $\bn$), the normal velocity is $\partial_n\psi=-\beta E_\infty n_x$, which equals the normal velocity of a translation $U\be_x$ if
+\begin{equation}
+  U=-\beta E_\infty .
+  \label{eq:Uins}
+\end{equation}
+For the tangential components, write $\nabla_s$ for the surface gradient and use the identity, valid on a sphere of radius $a_i$ for any smooth $f$,
+\begin{equation}
+  (\bI-\bn\bn)\cdot(\bn\cdot\nabla\nabla f)=\nabla_s(\partial_nf)-\frac{1}{a_i}\nabla_sf,
+  \label{eq:sphereid}
+\end{equation}
+which is $\partial_r(r^{-1}\partial_\theta f)=r^{-1}\partial_\theta(\partial_rf)-r^{-2}\partial_\theta f$ and its azimuthal counterpart. Since $\partial_nT=0$, \cref{eq:sphereid} gives $(\bI-\bn\bn)\cdot(\bn\cdot\nabla\nabla T)=-a_i^{-1}\nabla_sT$; since $\partial_n\psi=Un_x$ and $\nabla_s n_x= a_i^{-1}\nabla_sx$, it gives $(\bI-\bn\bn)\cdot(\bn\cdot\bPi)=2\mu[a_i^{-1}U\nabla_sx-a_i^{-1}\nabla_s\psi]= 2\mu\beta a_i^{-1}\nabla_sT$, where $\nabla_s\psi=-\beta\nabla_s\Theta=-\beta\nabla_sT-\beta E_\infty\nabla_sx$ and $\nabla_sx$ is the tangential part of $\be_x$. The tangential velocity relative to the translation is $\nabla_s\psi-U\nabla_sx=-\beta\nabla_sT$. Every term of the tangential slip condition \cref{eq:slipbc} with $\bm{\Omega}_i=\bm 0$ is therefore proportional to the same field $\nabla_sT$, and the condition reduces to
+\begin{equation}
+  -\beta=\frac{\nu}{T_0}C_s+2C_m^*\beta+\frac{\nu}{T_0}C_m^*C_h,
+  \qquad\text{that is}\qquad
+  U=\frac{\nu E_\infty}{T_0}\,\frac{C_s+C_m^*C_h}{1+2C_m^*},
+  \label{eq:Uins2}
+\end{equation}
+which is \cref{eq:U0} at $k^*=0$, independent of $C_t$ and of the positions of the spheres. The condition is the same on every sphere when $C_s$, $C_h$ and $C_m^*$ are, which is the stated proviso. The force and torque on each sphere vanish: near sphere $i$ the potential $\psi$ is a sum of decaying harmonics about $O_i$ and of functions regular inside sphere $i$; the latter exert no force or torque (\cref{sec:forces}), and the former are potential multipoles, which contain neither a Stokeslet nor a rotlet, the only singularities that carry force and torque. The flow \cref{eq:psiins} with $U_i=U$ and $\Omega_i=0$ therefore satisfies every condition of the freely suspended problem, and by uniqueness of the Stokes problem with Navier slip (the dissipation is positive for $C_m\ge0$, so the difference of two solutions vanishes) it is the solution. For non-spherical particles the argument holds when $C_m=0$, because then neither the traction nor the curvature-dependent stress-slip term enters, which recovers the structure of the theorem of Morrison \cite{morrison1970electrophoresis} for electrophoresis.
+
+\subsection{Size and conductivity contrasts}
+\label{sec:contrasts}
+
+Unequal sizes (\cref{fig:size}) make the interaction strongly asymmetric. A small sphere next to a large one is slowed considerably, to $U_1/U_1^{(0)}=0.37$ ($C_h=0$) and 0.24 ($C_h=3$) for $\lambda=4$ at $s=0.995$, whereas the large sphere is almost unaffected by a small neighbour. In \cref{eq:farfield} the influence of particle $j$ on particle $i$ scales with $(a_j/d)^3$, which for fixed $s$ is large when particle $j$ is the larger one, and the backflow term carries the ratio $U_j^{(0)}/U_i^{(0)}$. For particles of the same material but different radii this ratio differs from one because the reduced slip and jump lengths $C_t\ell/a_i$ and $C_m\ell/a_i$ differ, and the thermal-stress slip, whose weight in \cref{eq:U0} grows with $C_m\ell/a_i$, lowers the velocity of the small sphere more than that of the large one. The ratio, and with it the interaction, therefore increases with $C_h$: for dissimilar sizes the thermal-stress slip changes the interaction at every separation, including the far field. The effect is, however, strongly asymmetric between $\lambda=4$ and $\lambda=0.25$, although in both pairs the small sphere carries the larger reduced coefficients. Because $\Kn$ is defined with $a_1$, the small sphere of the $\lambda=0.25$ pair has $\ell/a_2=0.2$, and its larger temperature jump makes it behave as a poorer conductor, which offsets its stronger stress slip: with $C_h=3$ the isolated velocities of its two spheres fall by similar factors, about 0.49 and 0.45, so that their ratio, and the backflow that it controls, hardly change, and $U_2/U_2^{(0)}$ at $s=0.995$ is almost the same with and without the thermal-stress slip. For $\lambda=4$ the factors are 0.45 for the small sphere and 0.75 for the large one, and the interaction of the small sphere grows accordingly. For $\lambda=0.25$ and 0.5 the large sphere 1 even moves up to 1.5\% faster than alone near contact (\cref{fig:size}a), and the large sphere 2 of the $\lambda=2$ pair by about 3\% (\cref{fig:size}b), the same reduction of the drag on co-moving spheres that produces the upturn in \cref{fig:identical}(a), here not offset by the weak thermal influence of the small neighbour.
+
+\begin{figure*}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig_size}
+  \caption{Spheres of different size, $k_1^*=k_2^*=10$: normalized velocities of (a) sphere 1 and (b) sphere 2 against $s$ for $\lambda=a_2/a_1=0.25$, 0.5, 2 and 4, with $C_h=3$ (solid) and $C_h=0$ (dashed). Because $\Kn=\ell/a_1=0.05$ is fixed, $\lambda=4$ and $\lambda=0.25$ are not mirror images of each other.}
+  \label{fig:size}
+\end{figure*}
+
+A conductivity contrast (\cref{fig:contrast}) produces the qualitatively new behaviour. With $C_h=3$ and $\Kn=0.05$ the numerator of \cref{eq:U0} vanishes at $k^*\approx54$, so a sphere with $k_2^*=100$ or 1000 migrates towards the hot side while its neighbour with $k_1^*=1$ migrates towards the cold side, at every separation (\cref{fig:contrast}b). Without the thermal-stress slip both particles move towards the cold side. The velocity of the poorly conducting sphere changes by less than 9\%, because the conducting neighbour's dipole, which lowers the gradient ($\sigma_2\approx0.7$), and its reversed backflow, which pushes sphere 1 forward, nearly cancel. Without the thermal-stress slip the neighbour moves towards the cold side, its backflow now retards sphere 1, and the reduction is correspondingly larger, close to 9\% at contact for $k_2^*\ge100$ against about 7\% with $C_h=3$. Only the identical pair, $k_2^*=1$, shows the near-contact upturn of \cref{fig:identical}(a): the spheres of a dissimilar pair move with different velocities, so the drag reduction of co-moving spheres does not apply to them. The conducting sphere, in contrast, feels the backflow of its neighbour, and because its own velocity is small with $C_h=3$, its normalized velocity changes by up to 140\% ($k_2^*=100$) and 66\% ($k_2^*=1000$) near contact, against 10\% without the thermal-stress slip. The difference $U_1-U_2$ is not an interaction effect, but it sets how fast the line of centres turns away from the normal to the gradient (\cref{fig:contrast}c). At $s=0.995$ it is 56\% larger with $C_h=3$ than with $C_h=0$ for $k_2^*\ge100$: the thermal-stress slip accelerates the reorientation of dissimilar pairs, after which the axisymmetric problem studied by Chen and Keh \cite{chen1995axisymmetric} applies.
+
+\begin{figure*}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig_contrast}
+  \caption{Spheres of different conductivity, $\lambda=1$, $k_1^*=1$: velocities of (a) sphere 1 and (b) sphere 2, and (c) the rate $(U_1-U_2)/d$ at which the line of centres turns, against $s$, for $k_2^*=1$, 10, 100 and 1000, with $C_h=3$ (solid) and $C_h=0$ (dashed); velocities in units of $\nu E_\infty/T_0$.}
+  \label{fig:contrast}
+\end{figure*}
+
+\subsection{Temperature and flow fields}
+\label{sec:fields}
+
+\Cref{fig:fields} shows the fields behind the results of \cref{sec:identical,sec:contrasts}. A poor conductor (panel a) is cooled on its cold side and warmed on its hot side relative to the imposed field ($\sigma<0$), so the isotherms crowd around it and the gradient in the gap is enhanced, whereas a good conductor (panel b, $\sigma>0$) equalizes its temperature and weakens the gradient between the spheres. In both cases the gas is pushed ahead of each particle and returns around it in the potential-dipole pattern of \cref{sec:forces}, and the two return flows meet in the gap; for conductors the weaker gap gradient and this backflow combine to slow the pair. In the dissimilar pair of panel (c) the sphere with $k_1^*=1$ hardly disturbs the temperature, $\sigma_1\approx0$, while the conducting sphere, moving towards the hot side, drives a reversed dipole flow whose return branch on its equatorial line points towards the cold side and pushes the poor conductor forward, the term $-\tfrac12U_2^{(0)}(a_2/d)^3>0$ of \cref{eq:farfield}. A small conducting sphere (panel d) disturbs the temperature only weakly, because its dipole strength scales with $a_2^3$. It is held back by the return flow of the larger sphere, which opposes the motion on the equatorial line, consistent with the slowing of the small sphere in \cref{fig:size}(b).
+
+\begin{figure*}[htbp]
+  \centering
+  \includegraphics[width=0.9\textwidth]{fig_fields}
+  \caption{Temperature disturbance $(T-T_\infty)/(E_\infty a_1)$ (colour), isotherms (grey) and streamlines of the gas velocity in the laboratory frame (black) in the plane $y=0$ at $s=0.9$, $C_h=3$: (a) $k^*=0.1$, (b) $k^*=10$, (c) $k_1^*=1$, $k_2^*=1000$, (d) $\lambda=0.5$, $k^*=10$. The imposed gradient points in the $-x$ direction.}
+  \label{fig:fields}
+\end{figure*}
+\section{Role of the surface coefficients and the rigid doublet}
+\label{sec:coefficients}
+
+The results so far fixed the surface coefficients and compared two values of $C_h$. The coefficients are, however, uncertain material and gas properties that depend on the accommodation of the gas molecules at the surface, and the thermal-stress slip enters through the product $C_m^*C_h$. This section explains how the thermal-stress slip acts in the near field, quantifies the influence of each normalized coefficient on the pair, and closes with the far-field laws and the rigid doublet.
+
+\subsection{How the thermal-stress slip acts near contact}
+\label{sec:mechanism}
+
+\Cref{fig:slip} shows why the thermal-stress slip ceases to be a mere rescaling of the isolated-particle velocity near contact. For the isolated sphere the thermal creep and the thermal-stress slip are both proportional to $\cos\theta$, with amplitudes $-C_s(1-\sigma)=-0.52$ and $3C_m^*C_h\sigma=0.29$; the stress slip opposes the creep because the conducting particle curves the isotherms so that the normal derivative of the tangential gradient has the opposite sign to the gradient itself (\cref{app:single}). Next to a conducting neighbour, the gap side of the particle ($\theta_1\lesssim40^\circ$) sees a weaker tangential gradient, and the creep there falls by half, to $-0.26$ at $\theta_1=0$. The thermal-stress slip falls by 80\%, to $0.05$, and overshoots its isolated value near $\theta_1\approx35^\circ$, because the curvature of the temperature field in the gap is dominated by the neighbour's quadrupole and higher multipoles, which change sign across the gap. The creep is not merely weakened either: near $\theta_1\approx35^\circ$ it exceeds its isolated magnitude, about $-0.47$ against $-0.40$, because the gradient expelled from the gap concentrates just outside it. On the outer side ($\theta_1\gtrsim90^\circ$) both distributions are unchanged. The two slip contributions are therefore redistributed differently over the surface, so that their ratio, and with it the normalized velocity, depends on $C_h$ near contact while it does not in the far field.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\linewidth]{fig_slip}
+  \caption{Amplitude of the $\theta$ component of the three slip terms of \cref{eq:slipbc} along sphere 1 (the coefficient of $\cos\phi$), for identical spheres with $k^*=10$, $C_h=3$, at $s=0.95$ (solid) and for the isolated sphere (dotted); $\theta_1=0$ faces the neighbour.}
+  \label{fig:slip}
+\end{figure}
+
+\Cref{fig:map} maps where the thermal-stress slip changes the motion. Panel (a) is the regime map of a pair of equal spheres at $s=0.95$ with $C_h=3$ over the two conductivity ratios: both spheres migrate towards the cold side when both are poor conductors, both towards the hot side when both exceed the reversal value, and in opposite directions in the two remaining quadrants. The boundaries are not the isolated-particle threshold $k^*=54$ (dashed lines): next to a poorly conducting neighbour ($k_1^*=0.1$) a sphere reverses already at $k_2^*\approx32$, next to a neighbour with $k_1^*=4.6$ at $k_2^*\approx42$, and next to a good conductor at $k_2^*\approx56$, so that the neighbour enlarges the region of opposite migration by almost a factor of two in $k^*$. The shift follows from \cref{eq:farfield}: near the threshold the particle's own velocity is small, and the backflow of a cold-ward neighbour, $-\tfrac12U_1^{(0)}(a/d)^3$, pushes it towards the hot side, whereas a conducting neighbour, itself almost at rest, exerts no such push. The isolated-particle effect underlying these thresholds speeds up poor conductors, by up to 60\% at $\Kn=0.2$, because the term $1+C_t^*k^*-k^*$ of \cref{eq:U0N} is positive for $k^*<1/(1-C_t^*)$, and slows down good conductors, reversing them only for $\Kn\lesssim0.115$ with the present coefficients (solid line in panel b). To separate the near-field effect from this rescaling, panel (b) shows
+\begin{equation}
+  \Delta_h=\frac{\left(U-U^{(0)}\right)_{C_h=3}-\left(U-U^{(0)}\right)_{C_h=0}
+  \,U^{(0)}_{C_h=3}/U^{(0)}_{C_h=0}}{U^{(0)}_{C_h=0}}
+  \label{eq:Deltah}
+\end{equation}
+at $s=0.95$, the interaction velocity with the thermal-stress slip minus the interaction it would have if it merely scaled with the isolated velocity, in units of the isolated velocity without the thermal-stress slip; by \cref{eq:farfield}, $\Delta_h$ vanishes in the far field. It is negative, an additional slowing of the pair, throughout the conducting range, with a minimum of $-1.1\%$ at $\Kn=0.01$ and $k^*\approx50$, and $-0.5\%$ at $\Kn=0.05$ and $k^*\approx10$. The largest values lie at small Knudsen number, $\Kn\lesssim0.03$, close to the reversal line, where the creep, proportional to $1-\sigma$, is weak because a good conductor almost removes the tangential gradient at its surface, while the thermal-stress slip, proportional to $\sigma$, is not; there the gap-side redistribution of \cref{fig:slip} controls the motion. For poor conductors $\Delta_h$ is small and positive. Because $\Delta_h$ is not divided by the velocity with the thermal-stress slip, it stays finite across the reversal line, where the pair keeps moving at a small velocity of order $10^{-3}\nu E_\infty/T_0$ although an isolated particle would be at rest.
+
+\begin{figure*}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig_map}
+  \caption{Effect of the thermal-stress slip on pairs: (a) regime map of the direction of migration of two equal spheres at $s=0.95$, $C_h=3$, $\Kn=0.05$, over the conductivity ratios (solid: $U_1=0$ or $U_2=0$; dashed: isolated-particle reversal $k^*=54$); (b) for identical spheres, the part of the interaction at $s=0.95$ that is not proportional to the isolated-sphere velocity, $\Delta_h$ of \cref{eq:Deltah}, in per cent (solid: reversal $U^{(0)}=0$).}
+  \label{fig:map}
+\end{figure*}
+
+\subsection{Effect of the normalized coefficients}
+\label{sec:coefstudy}
+
+The surface coefficients are reduced to the normalized lengths $C_m^*=C_m\ell/a$ and $C_t^*=C_t\ell/a$ and to the ratio $C_{hs}=C_h/C_s$, the parametrization used for an oscillating sphere by Faltas et al.\ \cite{faltas2025thermo}, and each is varied with the others held at $C_t^*=0.109$, $C_m^*=0.057$ ($\Kn=0.05$) for identical spheres at $s=0.95$. \Cref{fig:cm,fig:ct,fig:ch} show the pair velocity, the interaction velocity $U-U^{(0)}$, which remains finite where $U^{(0)}$ changes sign, and the angular velocity, for $k^*=0$, 1 and 10 as in that study.
+
+The frictional slip (\cref{fig:cm}) reduces the velocity through the factor $1+2C_m^*$ of \cref{eq:U0D}: without the thermal-stress slip the pair slows from $UT_0/(\nu E_\infty)=1.17$ to 0.73 for $k^*=0$, and from 0.33 to 0.20 for $k^*=10$, as $C_m^*$ grows from 0 to 0.3. The thermal-stress slip enters through the product $C_m^*C_h$, so its influence grows with $C_m^*$ and its sign follows $1+C_t^*k^*-k^*$. For insulating spheres it outweighs the factor $1+2C_m^*$ when $C_{hs}=2.56$, and the velocity rises with $C_m^*$; for conducting spheres it reverses the motion, at $C_m^*=0.26$ for $C_{hs}=1$ and already at $C_m^*=0.10$ for $C_{hs}=2.56$, values which agree with the zero of \cref{eq:U0N}. The interaction velocity of conducting spheres changes sign together with the motion (\cref{fig:cm}b): the neighbour always opposes the migration of the pair, slowing it when it moves to the cold side and slowing its drift to the hot side after the reversal. For insulators the interaction velocity and the rotation vanish identically for every $C_m^*$ and $C_{hs}$, the non-interaction of \cref{sec:identical}. The rotation of conducting spheres decreases with $C_m^*$ (\cref{fig:cm}c), by a factor of four between $C_m^*=0$ and 0.3 without thermal-stress slip, because a slipping surface transmits less of the tangential traction that turns it, and it changes sign at $C_m^*=0.21$ ($C_{hs}=1$) and 0.08 ($C_{hs}=2.56$), shortly before the velocity does. The sign change has the same origin as the weak rotation of conducting spheres in \cref{sec:identical}: the rotation follows the difference between the net slip on the gap side and on the outer side of each sphere. The creep alone is weaker in the gap, but the thermal-stress slip, which opposes it, collapses in the gap and keeps its isolated value outside (\cref{fig:slip}); as $C_m^*C_h$ grows it first cancels the creep deficit of the gap side and then reverses it, so that the gap-side surfaces lag behind the outer ones and the pair turns the other way.
+
+\begin{figure*}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig_cm}
+  \caption{Effect of the normalized frictional-slip coefficient $C_m^*=C_m\ell/a$ on identical spheres at $s=0.95$ with $C_t^*=0.109$: (a) velocity, (b) interaction velocity $U-U^{(0)}$ and (c) angular velocity of sphere 1, for $k^*=0$, 1, 10 and $C_h/C_s=0$ (dashed), 1 (solid) and 2.56 (dotted); units $\nu E_\infty/T_0$ and $\nu E_\infty/(T_0a)$.}
+  \label{fig:cm}
+\end{figure*}
+
+The temperature jump (\cref{fig:ct}) acts in the opposite direction to a high conductivity: a jump of $C_t^*$ in series with the particle makes it thermally more insulating, so that the tangential gradient at its surface, and with it the creep, grows with $C_t^*$. The velocity of spheres with $k^*=10$ rises from 0.16 to 0.54 (units $\nu E_\infty/T_0$) as $C_t^*$ grows from 0 to 0.5 without the thermal-stress slip, and with $C_{hs}=2.56$ a sphere that migrates to the hot side at $C_t^*=0$ is turned towards the cold side at $C_t^*\approx0.03$, while insulating spheres are unaffected because no heat crosses their surface. The interaction velocity grows in magnitude with $C_t^*$ for conductors (\cref{fig:ct}b), but only because $U^{(0)}$ grows: relative to $U^{(0)}$ the interaction falls from 10\% to 5.3\% for $k^*=10$, as the jump reduces the dipole strength $\sigma$ of \cref{eq:sigma} from 0.75 to 0.18. For $k^*=1$ the same reduction of $\sigma$ brings $\sigma+\tfrac12$ closer to zero, and the interaction weakens slightly in absolute terms as well, so that the curves for $k^*=1$ and 10 cross near $C_t^*\approx0.25$--0.3. The rotation (\cref{fig:ct}c) follows the same trend and, for $C_{hs}=2.56$, changes sign at $C_t^*\approx0.07$, by the same mechanism as in \cref{fig:cm}(c): a small jump leaves the particle most conducting and its thermal-stress slip strongest.
+
+\begin{figure*}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig_ct}
+  \caption{Effect of the normalized temperature-jump coefficient $C_t^*=C_t\ell/a$ on identical spheres at $s=0.95$ with $C_m^*=0.057$; panels and line styles as in \cref{fig:cm}.}
+  \label{fig:ct}
+\end{figure*}
+
+The thermal-stress slip itself (\cref{fig:ch}) changes the velocity linearly, since \cref{eq:U0N} and every boundary condition are linear in $C_h$. It accelerates insulators, by 23\% between $C_{hs}=0$ and 4, barely affects spheres with $k^*=1$, for which $1+C_t^*k^*-k^*\approx C_t^*$, and decelerates conductors, reversing the motion of identical spheres with $k^*=100$ at $C_{hs}=2.33$, close to the isolated-particle value 2.37. The normalized velocity $U/U^{(0)}$ (\cref{fig:ch}b) is independent of $C_{hs}$ for $k^*\le1$ but falls from 0.93 to 0.87 for $k^*=10$. Part of this fall is the near-field effect of \cref{sec:mechanism} growing with the coefficient, but its steepening beyond $C_{hs}\approx3$ comes mainly from the normalization: by \cref{eq:U0N} an isolated sphere with $k^*=10$ reverses at $C_{hs}\approx4.6$, and at $C_{hs}=4$ its velocity is only about 14\% of its value without the thermal-stress slip, so that a modest absolute interaction becomes a growing fraction of it. In a dissimilar pair (\cref{fig:ch}c) the conducting sphere reverses earlier than it would alone, at $C_{hs}=2.13$ for $k_2^*=100$ and 1.93 for $k_2^*=1000$, because the backflow of its forward-moving neighbour adds to the hot-side drift, while the poorly conducting sphere gains 5\% in velocity. At the default $C_m^*=0.057$ the value $C_{hs}=1$ used by Faltas et al.\ \cite{faltas2025thermo} therefore lies below the reversal threshold of every case shown, whereas the value $C_{hs}=2.56$ used in the rest of this paper lies above it for the conducting spheres; for larger frictional slip ($C_m^*>0.26$ with $k^*=10$, \cref{fig:cm}a) even $C_{hs}=1$ reverses the motion.
+
+\begin{figure*}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig_ch}
+  \caption{Effect of the thermal-stress-slip ratio $C_h/C_s$ at $s=0.95$, $C_t^*=0.109$, $C_m^*=0.057$: (a) velocity of identical spheres (solid) and of the isolated sphere (dotted) for $k^*=0$, 1, 10 and 100; (b) normalized velocity $U/U^{(0)}$ (not shown for $k^*=100$, where $U^{(0)}$ changes sign); (c) velocities of the two spheres of a dissimilar pair with $k_1^*=1$ and $k_2^*=100$ or 1000.}
+  \label{fig:ch}
+\end{figure*}
+
+\subsection{Far-field laws and the rigid doublet}
+\label{sec:farlaws}
+
+\Cref{fig:farfield} tests the far-field law. For both the identical and the dissimilar pair the collocation results and \cref{eq:farfield} are indistinguishable on the logarithmic scale for $d\gtrsim4a_1$, and their difference decays as $d^{-6}$ over more than four decades, as predicted in \cref{sec:forces}. For identical spheres with $k^*=10$ the error of the law, relative to the interaction $U/U^{(0)}-1$ itself, is 1.3\% at $d=4a_1$, 4\% at $d=3a_1$ and 10\% at $d=2.5a_1$ ($s=0.8$). The law therefore replaces the computation for $d\gtrsim3a_1$, and it makes the role of each parameter explicit. The angular velocity approaches the $d^{-7}$ law of \cref{sec:forces} for $d\gtrsim5a_1$, with a local exponent of $-7.5$ between $3a_1$ and $6a_1$ and $-7.02$ between $12a_1$ and $24a_1$, which confirms that the rotation is a second-reflection effect carried by the stresslet response of the neighbour.
+
+\begin{figure*}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig_farfield}
+  \caption{Approach to the far field, $C_h=3$: (a) $|U_1/U_1^{(0)}-1|$ from the collocation solution (solid), from \cref{eq:farfield} (dashed) and the difference between the two divided by $U_1^{(0)}$ (dotted), with a $d^{-6}$ reference line; (b) $|\Omega_1|a_1/U_1^{(0)}$ with a $d^{-7}$ reference line. Identical spheres with $k^*=10$, and a dissimilar pair with $\lambda=0.5$, $k_1^*=10$, $k_2^*=1$.}
+  \label{fig:farfield}
+\end{figure*}
+
+A rigid doublet (\cref{fig:doublet}) translates more slowly than the corresponding free pair, because the rigid contact suppresses the counter-rotation of the two spheres seen in \cref{fig:identical}(b) and the viscous resistance of the pair rises accordingly. For identical spheres with $k^*=10$ at $s=0.99$ the doublet moves at $U_dT_0/(\nu E_\infty)=0.277$ against 0.291 for the free pair when $C_h=0$ (a 4.7\% reduction) and 0.123 against 0.127 when $C_h=3$, and it does not rotate, as the mirror symmetry requires. A conductivity contrast makes the doublet rotate, with the more conducting sphere lagging behind, $\Omega_d<0$. Without the thermal-stress slip the rotation is modest, $\Omega_da_1T_0/(\nu E_\infty)\approx-0.03$ for $\lambda=1$ and $k_2^*\ge100$, because both spheres are driven towards the cold side. With $C_h=3$ the conducting sphere is driven towards the hot side, as in \cref{fig:contrast}, and the doublet rotates up to 65\% faster, reaching $-0.056$ at $\lambda\approx0.7$ for $k_2^*=1000$, while its translation is reduced by a factor of 2.7. The maximum of $|\Omega_d|$ at an intermediate size ratio balances the growing lever arm and thermophoretic force of the second sphere against its growing resistance to rotation. The weakly contrasted doublet with $k_2^*=10$ is the exception: for $\lambda\lesssim0.4$ the thermal-stress slip reduces its rotation, because both spheres are then conductors whose velocities it lowers by similar factors, about one half, and with them the velocity difference that turns the doublet; only when it reverses the conducting sphere, for $k_2^*\ge100$, does it enlarge that difference. Such a doublet aligns its line of centres with the temperature gradient, with the more conducting particle on the hot side. The rotation time $|\Omega_d|^{-1}$, about $20a_1T_0/(\nu E_\infty)$, is comparable to the time taken to migrate a few radii, so the side-by-side configuration of a dissimilar doublet is transient. This alignment competes with rotational Brownian motion, whose rate for a sphere of radius $a$ is $D_r=k_BT_0/(8\pi\mu a^3)$, about $9\,\mathrm{s}^{-1}$ for $a=1\,\mu$m in air at room temperature. With $|\Omega_d|\approx0.05\,\nu E_\infty/(T_0a_1)$ from \cref{fig:doublet}(b), the ratio $|\Omega_d|/D_r$ is of order one for $E_\infty$ of a few kelvin per millimetre, so the alignment is expected in the strong gradients typical of thermophoretic deposition but is masked by Brownian rotation in weak gradients; the larger rotational resistance of a doublet lowers its $D_r$, which makes this estimate conservative.
+
+\begin{figure*}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig_doublet}
+  \caption{Rigid doublet at $s=0.99$ with $k_1^*=10$: (a) velocity $U_d$ of the centre of sphere 1 and (b) angular velocity $\Omega_d$ against $\lambda$, for $k_2^*=10$, 100 and 1000, with $C_h=3$ (solid) and $C_h=0$ (dashed); units $\nu E_\infty/T_0$ and $\nu E_\infty/(T_0a_1)$. In the shaded range $\ell/a_2>0.1$.}
+  \label{fig:doublet}
+\end{figure*}
+
+The results rest on the slip-flow model, whose validity requires $\Kn\lesssim0.1$ for the thermal-stress slip to be consistent with the neglected second-order terms \cite{young2011thermophoresis, chen2026thermophoresis}; the curves for $\lambda=0.25$ in \cref{fig:size} and the shaded range of \cref{fig:doublet} reach $\ell/a_2=0.2$ and should be read as trends. A further condition applies near contact: the gap should remain larger than the mean free path, so that the Knudsen layers of the two surfaces do not overlap. For identical spheres at $\Kn=0.05$ the gap, $2a(1/s-1)$, equals $2\ell$ at $s=0.95$ and $\ell$ at $s\approx0.975$; the results at larger $s$, including those quoted at $s=0.99$ and 0.995, are therefore predictions of the slip-flow model whose confirmation would require a kinetic description of the gap, although the trends they show are already established at $s\le0.95$. The coefficients of \cref{tab:params} correspond to full accommodation; smaller accommodation typically increases $C_t$ and $C_m$ and, through $C_m^*C_h$ in \cref{eq:U0}, the weight of the thermal-stress slip, which would strengthen the near-field and dissimilar-pair effects reported here. The far-field law \cref{eq:farfield} holds for any values of the coefficients, since they enter only through $U_i^{(0)}$ and $\sigma_j$. Finally, only the gradient normal to the line of centres was considered; an arbitrary orientation follows by superposing the present solution with the axisymmetric one, because both problems are linear in $E_\infty$.
+\section{Conclusion}
+\label{sec:conclusion}
+
+We have solved the thermophoresis of two dissimilar spheres placed side by side, with the temperature gradient normal to their line of centres, retaining the temperature jump, thermal creep, frictional slip and thermal-stress slip, for freely suspended pairs and for rigidly joined doublets. The solution rests on a two-frame multipole least-squares collocation method that converges exponentially, reproduces an exact bispherical solution to $10^{-8}$ and the exact resistance of Jeffrey and Onishi to four digits down to a gap of $0.002a_1$, and yields a symmetric, negative-definite resistance matrix, so that the results reported here are accurate well into the near-contact regime where the thermal-stress slip is strongest.
+
+The central exact result is that perfectly insulating spheres sharing the same reduced coefficients $C_s$, $C_h$ and $C_m^*$ migrate with the isolated-particle velocity $(C_s+C_m^*C_h)/(1+2C_m^*)\,\nu E_\infty/T_0$ and do not rotate, at any separation and in any arrangement, and for spheres of any sizes when the frictional slip vanishes (\cref{sec:insulating}). This is the thermophoretic counterpart of the theorem of Morrison \cite{morrison1970electrophoresis} and of its consequence for interacting particles \cite{reed1976hydrodynamic}, extended to the temperature jump, the frictional slip and the thermal-stress slip. It fails as soon as heat crosses the surfaces, and its residue at large separation is captured by the closed-form far-field law \cref{eq:farfield}, whose error decays as the inverse sixth power of the separation while the rotation decays as the inverse seventh power. In this far field the normalized interaction of identical spheres is independent of the slip coefficients, consistent with the cell-model result of Chen and Keh \cite{chen2026thermophoresis}.
+
+Near contact and for dissimilar pairs this independence is lost, because the thermal-stress slip responds to the curvature of the temperature field, which in the gap is set by the neighbour's higher multipoles. On the gap side of a conducting sphere the stress slip falls by about 80\% while the creep is halved, and this redistribution has three consequences. It enlarges the near-contact slowing of identical conducting spheres by one sixth to one half, from 7.2\% to 8.4\% for $k^*=10$ and from 7.5\% to 11\% for $k^*=30$ at $s=0.95$. It evens out the slip around each sphere and thereby suppresses the rotation of conductors, which can change sign when the frictional slip or the thermal-stress coefficient is large. And, next to a poor conductor moving towards the cold side, it drives a conducting sphere towards the hot side at a lower threshold than for an isolated particle, $C_h/C_s=2.13$ instead of 2.37 for $k^*=100$ and $k^*\approx32$ instead of 54 at $C_h=3$ (\cref{fig:map}), while the line of centres turns 56\% faster. The surface coefficients act through the same mechanism (\cref{fig:cm,fig:ct,fig:ch}): the frictional slip lowers the velocity through the factor $1+2C_m^*$ but amplifies the thermal-stress slip through the product $C_m^*C_h$, reversing conducting spheres at $C_m^*=0.10$ when $C_h/C_s=2.56$ and at 0.26 when $C_h/C_s=1$, whereas the temperature jump makes conductors behave as insulators, raising the velocity of spheres with $k^*=10$ from 0.16 to 0.54. A rigid doublet (\cref{fig:doublet}) moves 4.7\% more slowly than the free pair, and with $C_h=3$ a dissimilar doublet rotates up to 65\% faster and translates 2.7 times more slowly, aligning itself with the conducting particle on the hot side within 4--400~ms for $a_1=1\,\mu$m, provided that the gradient, above a few kelvin per millimetre, is strong enough to overcome rotational Brownian motion.
+
+These conclusions are subject to the assumptions of the model. The slip-flow description requires $\Kn\lesssim0.1$, with the thermal-stress slip treated as a second-order term \cite{young2011thermophoresis}; the motion is quasi-steady at small P\'eclet number; the coefficients correspond to full accommodation with $C_h$ between 1 and 3 \cite{loesche2016photophoresis}; gaps below $0.002a_1$ are not resolved, and for gaps smaller than the mean free path, $s\gtrsim0.975$ at $\Kn=0.05$, the near-contact values are predictions of the slip-flow model that await confirmation by a kinetic description; and only the gradient normal to the line of centres has been considered. An arbitrary orientation follows by superposition with the axisymmetric problem, and natural extensions include the photophoresis of pairs, the influence of nearby walls, and chains and agglomerates of many particles, for which the non-interaction theorem provides an exact benchmark. For models of thermophoretic deposition and fouling, which usually treat each particle as isolated, the far-field law supplies the leading pair correction in terms of the conductivity ratios and temperature jumps alone, through $\sigma_j$ and $U_i^{(0)}$.
+
+\appendix
+\crefalias{section}{appendix}
+\section{The isolated sphere}
+\label{app:single}
+
+The velocity of an isolated sphere, \cref{eq:U0}, is the reference for every result and the first check of the numerical solution, so its derivation is given in full. Drop the particle index and place the sphere of radius $a$ at the origin. Only the $m=1$ terms of \cref{eq:Tseries,eq:Tiseries} are forced, with $P_1^1(\zeta)=\sin\theta$,
+\begin{equation}
+  \begin{aligned}
+  T&=T_0-E_\infty\cos\phi\sin\theta\left(r-\sigma\frac{a^3}{r^2}\right),\\
+  T_p&=T_0+E_\infty\cos\phi\sin\theta\,R_p\,r,
+  \end{aligned}
+  \label{eq:Tsingle}
+\end{equation}
+where $T_p$ is the particle temperature and $\sigma$ and $R_p$ are constants. The flux condition in \cref{eq:thermalbc} gives $k^*R_p=-(1+2\sigma)$, and the jump condition gives $-(1-\sigma)a-R_pa=-C_t\ell(1+2\sigma)$, that is $R_p=-(1-\sigma)+C_t^*(1+2\sigma)$ with $C_t^*=C_t\ell/a$. Eliminating $R_p$,
+\begin{equation}
+  \sigma=\frac{k^*(1-C_t^*)-1}{2+k^*(1+2C_t^*)},\quad 1-\sigma=\frac{3\left(1+C_t^*k^*\right)}{2+k^*(1+2C_t^*)},
+  \label{eq:sigmasingle}
+\end{equation}
+which is \cref{eq:sigma}. On the surface the tangential gradient is $(\bI-\bn\bn)\cdot\nabla T=E_\infty(1-\sigma)(\bI-\bn\bn)\cdot(-\be_x)$, and the tangential part of $\bn\cdot\nabla\nabla T$ follows from $\partial_r(r^{-1}\partial_\theta T)=-3\sigma E_\infty a^3r^{-4} \cos\theta\cos\phi$ and the corresponding $\phi$ component, $(\bI-\bn\bn)\cdot(\bn\cdot\nabla\nabla T)= (3\sigma E_\infty/a)(\bI-\bn\bn)\cdot(-\be_x)$ at $r=a$. The temperature terms of \cref{eq:slipbc} therefore form the tangential projection of a uniform vector,
+\begin{equation}
+  \begin{aligned}
+  \bu_s&=(\bI-\bn\bn)\cdot\bm{W},\\
+  \bm{W}&=-\frac{\nu E_\infty}{T_0}\left[C_s(1-\sigma)-3C_m^*C_h\sigma\right]\be_x,
+  \end{aligned}
+  \label{eq:Wslip}
+\end{equation}
+with $C_m^*=C_m\ell/a$. For a sphere translating with velocity $U\be_x$ the decaying Stokes flow of the first azimuthal mode consists of a Stokeslet and a potential dipole; the force-free condition removes the Stokeslet, and the normal condition $u_r=U\sin\theta\cos\phi$ fixes the dipole, $\bu=\tfrac12Ua^3r^{-3}(3\be_r\be_r-\bI)\cdot\be_x$. On $r=a$ this flow has $u_\theta=-\tfrac12U\cos\theta\cos\phi$ and traction $\Pi_{r\theta}=3\mu U a^{-1}\cos\theta\cos\phi$, while the rigid motion contributes $U\cos\theta\cos\phi$ and $\bu_s$ contributes $W_x\cos\theta\cos\phi$, with $W_x=\bm W\cdot\be_x$. The $\theta$ component of \cref{eq:slipbc} is then $-\tfrac12U=U+W_x+3C_m^*U$, so that $U=-\tfrac23W_x/(1+2C_m^*)$. With \cref{eq:sigmasingle},
+\begin{equation}
+  U^{(0)}=\frac{2\nu E_\infty}{T_0}\,\frac{C_s(1+C_t^*k^*)+C_m^*C_h(1+C_t^*k^*-k^*)}
+  {(1+2C_m^*)(2+k^*+2C_t^*k^*)},
+  \label{eq:U0app}
+\end{equation}
+which is \cref{eq:U0}. The $\phi$ component gives the same equation, and the torque vanishes because the slip \cref{eq:Wslip} is the surface gradient of $-\bm W\cdot\bx$. The opposite sign of the temperature jump, $T_p-T=C_t\ell\,\partial_rT$, would replace $C_t^*$ by $-C_t^*$ in \cref{eq:U0app}, contradicting the classical result of Brock \cite{brock1962theory} that the jump reduces the effective conductivity of the particle.
+
+\section{Boundary conditions in the two coordinate systems}
+\label{app:bc}
+
+This appendix writes the slip condition \cref{eq:slipbc} and the thermal conditions \cref{eq:thermalbc} on each sphere in that sphere's own coordinates, with the contributions of both multipole series made explicit; these are the equations imposed at the collocation nodes. The superscript $(j)$ marks a quantity computed from the series centred at $O_j$ and expressed in the components of frame $j$.
+
+\subsection{Unit vectors and the rigid-body velocity}
+
+In frame $i$ the Cartesian unit vectors are
+\begin{align}
+  \be_x&=\cos\phi\left(\sin\theta_i\,\be_{r_i}+\cos\theta_i\,\be_{\theta_i}\right)-\sin\phi\,\be_\phi,\\
+  \be_y&=\sin\phi\left(\sin\theta_i\,\be_{r_i}+\cos\theta_i\,\be_{\theta_i}\right)+\cos\phi\,\be_\phi,\\
+  \be_z&=\cos\theta_i\,\be_{r_i}-\sin\theta_i\,\be_{\theta_i}.
+\end{align}
+The two frames are related by \cref{eq:rotation}, whose inverse is
+\begin{equation}
+  \be_{r_1}=\cos\tau\,\be_{r_2}-\sin\tau\,\be_{\theta_2},\qquad
+  \be_{\theta_1}=\sin\tau\,\be_{r_2}+\cos\tau\,\be_{\theta_2},
+\end{equation}
+with
+\begin{equation}
+  \cos\tau=\sqrt{1-\zeta_1^2}\sqrt{1-\zeta_2^2}+\zeta_1\zeta_2,\qquad
+  \sin\tau=\zeta_1\sqrt{1-\zeta_2^2}-\zeta_2\sqrt{1-\zeta_1^2},
+\end{equation}
+which are $\cos(\theta_2-\theta_1)$ and $\sin(\theta_2-\theta_1)$. On $r_i=a_i$ the position relative to $O_i$ is $a_i\be_{r_i}$, and since $\be_y\times\be_{r_i}=\cos\phi\,\be_{\theta_i}-\cos\theta_i\sin\phi\,\be_\phi$, the rigid-body velocity is
+\begin{equation}
+  \begin{aligned}
+  U_i\be_x+\Omega_i\be_y\times a_i\be_{r_i}
+  ={}&U_i\sin\theta_i\cos\phi\,\be_{r_i}+\left(U_i\cos\theta_i+a_i\Omega_i\right)\cos\phi\,\be_{\theta_i}\\
+  &-\left(U_i+a_i\Omega_i\cos\theta_i\right)\sin\phi\,\be_\phi.
+  \end{aligned}
+\end{equation}
+
+\subsection{Tangential projections}
+
+With $\bn=\be_{r_i}$, the three slip terms of \cref{eq:slipbc} require the tangential parts of $\nabla T$, of $\bn\cdot\nabla\nabla T$ and of $\bn\cdot\bPi$. In spherical coordinates \cite{happel1983low},
+\begin{align}
+  (\bI-\be_r\be_r)\cdot\nabla T&=\frac{1}{r}\frac{\partial T}{\partial\theta}\,\be_\theta
+  +\frac{1}{r\sin\theta}\frac{\partial T}{\partial\phi}\,\be_\phi,\\
+  (\bI-\be_r\be_r)\cdot(\be_r\cdot\nabla\nabla T)&=\frac{\partial}{\partial r}\left(\frac{1}{r}
+  \frac{\partial T}{\partial\theta}\right)\be_\theta
+  +\frac{\partial}{\partial r}\left(\frac{1}{r\sin\theta}\frac{\partial T}{\partial\phi}\right)\be_\phi,\\
+  (\bI-\be_r\be_r)\cdot(\be_r\cdot\bPi)&=\Pi_{r\theta}\,\be_\theta+\Pi_{r\phi}\,\be_\phi .
+\end{align}
+The second line follows from $\be_r\cdot\nabla\nabla T=\partial_r(\nabla T)$, because $\partial_r\be_r=\partial_r\be_\theta =\partial_r\be_\phi=\bm{0}$, and it shows that the thermal-stress slip is the radial derivative of the tangential temperature gradient.
+
+\subsection{Contributions of the other series}
+
+On sphere 1 the frame-2 series contributes through its frame-2 components, which are projected with the inverse rotation. For a vector $\bm{v}^{(2)}$ (velocity, temperature gradient),
+\begin{equation}
+  \begin{gathered}
+  \bm{v}^{(2)}\cdot\be_{r_1}=\cos\tau\,v^{(2)}_{r}-\sin\tau\,v^{(2)}_{\theta},\qquad
+  \bm{v}^{(2)}\cdot\be_{\theta_1}=\sin\tau\,v^{(2)}_{r}+\cos\tau\,v^{(2)}_{\theta},\\
+  \bm{v}^{(2)}\cdot\be_{\phi}=v^{(2)}_{\phi},
+  \end{gathered}
+  \label{eq:utransfer}
+\end{equation}
+and for a symmetric tensor $\bm{M}^{(2)}$ (stress, temperature Hessian),
+\begin{align}
+  \be_{r_1}\cdot\bm{M}^{(2)}\cdot\be_{\theta_1}
+  &=\cos\tau\sin\tau\,M^{(2)}_{rr}+\cos^2\tau\,M^{(2)}_{r\theta}\nonumber\\
+  &\quad-\sin^2\tau\,M^{(2)}_{\theta r}-\sin\tau\cos\tau\,M^{(2)}_{\theta\theta}\nonumber\\
+  &=\tfrac12\sin2\tau\left(M^{(2)}_{rr}-M^{(2)}_{\theta\theta}\right)+\cos2\tau\,M^{(2)}_{r\theta},\label{eq:Ptransfer1}\\
+  \be_{r_1}\cdot\bm{M}^{(2)}\cdot\be_{\phi}&=\cos\tau\,M^{(2)}_{r\phi}-\sin\tau\,M^{(2)}_{\theta\phi}.\label{eq:Ptransfer2}
+\end{align}
+On sphere 2 the frame-1 series is projected with \cref{eq:rotation} itself, which amounts to replacing $\tau$ by $-\tau$: $\bm{v}^{(1)}\cdot\be_{r_2}=\cos\tau\,v^{(1)}_r+\sin\tau\,v^{(1)}_\theta$, $\bm{v}^{(1)}\cdot\be_{\theta_2}=-\sin\tau\,v^{(1)}_r+\cos\tau\,v^{(1)}_\theta$, $\be_{r_2}\cdot\bm{M}^{(1)}\cdot\be_{\theta_2}=-\tfrac12\sin2\tau(M^{(1)}_{rr}-M^{(1)}_{\theta\theta}) +\cos2\tau\,M^{(1)}_{r\theta}$ and $\be_{r_2}\cdot\bm{M}^{(1)}\cdot\be_\phi=\cos\tau\,M^{(1)}_{r\phi} +\sin\tau\,M^{(1)}_{\theta\phi}$. Because the Hessian transforms as a tensor, the tangential components of $\bn\cdot\nabla\nabla T$ contributed by the other series follow from the same two formulas with $\bm M=\nabla\nabla T$, whose frame components are listed in \cref{app:basis}; this replaces the lengthy chain-rule differentiation of the frame-2 series with respect to $r_1$ and $\theta_1$, and both routes were checked to agree.
+
+\subsection{The six velocity conditions}
+
+Collecting the rigid-body velocity, the projections and the transfers, the conditions on $r_1=a_1$ are
+\begin{align}
+  &\text{No.\ 1:}\quad u^{(1)}_r+\cos\tau\,u^{(2)}_r-\sin\tau\,u^{(2)}_\theta=U_1\sin\theta_1\cos\phi,\\
+  &\text{No.\ 2:}\quad u^{(1)}_\theta+\sin\tau\,u^{(2)}_r+\cos\tau\,u^{(2)}_\theta\nonumber\\
+  &\hspace{4.2em}-\frac{C_{m1}\ell}{\mu}\left[\Pi^{(1)}_{r\theta}+\tfrac12\sin2\tau\left(\Pi^{(2)}_{rr}-\Pi^{(2)}_{\theta\theta}\right)
+  +\cos2\tau\,\Pi^{(2)}_{r\theta}\right]\nonumber\\
+  &\hspace{4.2em}=\left(U_1\cos\theta_1+a_1\Omega_1\right)\cos\phi+\mathcal{T}^{(1)}_\theta,\\
+  &\text{No.\ 3:}\quad u^{(1)}_\phi+u^{(2)}_\phi
+  -\frac{C_{m1}\ell}{\mu}\left[\Pi^{(1)}_{r\phi}+\cos\tau\,\Pi^{(2)}_{r\phi}-\sin\tau\,\Pi^{(2)}_{\theta\phi}\right]\nonumber\\
+  &\hspace{4.2em}=-\left(U_1+a_1\Omega_1\cos\theta_1\right)\sin\phi+\mathcal{T}^{(1)}_\phi,
+\end{align}
+and on $r_2=a_2$
+\begin{align}
+  &\text{No.\ 4:}\quad u^{(2)}_r+\cos\tau\,u^{(1)}_r+\sin\tau\,u^{(1)}_\theta=U_2\sin\theta_2\cos\phi,\\
+  &\text{No.\ 5:}\quad u^{(2)}_\theta-\sin\tau\,u^{(1)}_r+\cos\tau\,u^{(1)}_\theta\nonumber\\
+  &\hspace{4.2em}-\frac{C_{m2}\ell}{\mu}\left[\Pi^{(2)}_{r\theta}-\tfrac12\sin2\tau\left(\Pi^{(1)}_{rr}-\Pi^{(1)}_{\theta\theta}\right)
+  +\cos2\tau\,\Pi^{(1)}_{r\theta}\right]\nonumber\\
+  &\hspace{4.2em}=\left(U_2\cos\theta_2+a_2\Omega_2\right)\cos\phi+\mathcal{T}^{(2)}_\theta,\\
+  &\text{No.\ 6:}\quad u^{(1)}_\phi+u^{(2)}_\phi
+  -\frac{C_{m2}\ell}{\mu}\left[\Pi^{(2)}_{r\phi}+\cos\tau\,\Pi^{(1)}_{r\phi}+\sin\tau\,\Pi^{(1)}_{\theta\phi}\right]\nonumber\\
+  &\hspace{4.2em}=-\left(U_2+a_2\Omega_2\cos\theta_2\right)\sin\phi+\mathcal{T}^{(2)}_\phi,
+\end{align}
+where every field is evaluated at the surface point and $\mathcal{T}^{(i)}_\theta$, $\mathcal{T}^{(i)}_\phi$ are the temperature-driven slips \cref{eq:Ttheta,eq:Tphi} on sphere $i$.
+
+\subsection{Temperature quantities required on the surfaces}
+
+The temperature-driven slips need, on each sphere, the tangential gradient and the radial derivative of the tangential gradient of the total temperature \cref{eq:Tseries}. Write $T=T_0+E_\infty a_1\cos\phi\,\vartheta$, with $\vartheta=-(r_1/a_1)\sin\theta_1+\sum_m[S_{1m}f_{1m}+S_{2m}f_{2m}]$ and $f_{im}=(a_i/r_i)^{m+1}P_m^1(\zeta_i)$, and let $P'$ denote $\dd P_m^1/\dd\theta$ at the argument indicated. The directional derivatives along $\be_{r_1}$ and $\be_{\theta_1}$ of a frame-2 function follow from the inverse rotation,
+\begin{equation}
+  \frac{\partial}{\partial r_1}=\cos\tau\,\frac{\partial}{\partial r_2}-\frac{\sin\tau}{r_2}\frac{\partial}{\partial\theta_2},
+  \qquad
+  \frac{1}{r_1}\frac{\partial}{\partial\theta_1}=\sin\tau\,\frac{\partial}{\partial r_2}
+  +\frac{\cos\tau}{r_2}\frac{\partial}{\partial\theta_2},
+\end{equation}
+so that on $r_1=a_1$
+\begin{align}
+  a_1\frac{\partial\vartheta}{\partial r_1}&=-\sin\theta_1-\sum_m(m+1)S_{1m}P_m^1(\zeta_1)\nonumber\\
+  &\quad-\sum_mS_{2m}\frac{a_1}{r_2}\left(\frac{a_2}{r_2}\right)^{m+1}\left[(m+1)\cos\tau\,P_m^1(\zeta_2)
+  +\sin\tau\,P'(\zeta_2)\right],\\
+  \frac{\partial\vartheta}{\partial\theta_1}&=-\cos\theta_1+\sum_mS_{1m}P'(\zeta_1)\nonumber\\
+  &\quad+\sum_mS_{2m}\frac{a_1}{r_2}\left(\frac{a_2}{r_2}\right)^{m+1}\left[-(m+1)\sin\tau\,P_m^1(\zeta_2)
+  +\cos\tau\,P'(\zeta_2)\right],
+\end{align}
+while the azimuthal component of the tangential gradient is
+\begin{equation*}
+  \frac{1}{r_1\sin\theta_1}\frac{\partial T}{\partial\phi}=-\frac{E_\infty a_1\sin\phi\,\vartheta}{r_1\sin\theta_1},
+\end{equation*}
+because every term varies as $\cos\phi$ and $r_1\sin\theta_1=r_2\sin\theta_2$ is the same distance from the axis in both frames, so that the azimuthal derivative needs no transfer. The geometric derivatives behind these formulas are
+\begin{equation}
+  \frac{\partial r_2}{\partial r_1}=\cos\tau,\quad \frac{\partial\theta_2}{\partial r_1}=-\frac{\sin\tau}{r_2},\quad
+  \frac{\partial r_2}{\partial\theta_1}=r_1\sin\tau,\quad \frac{\partial\theta_2}{\partial\theta_1}=
+  \frac{r_1\cos\tau}{r_2},
+\end{equation}
+obtained by differentiating \cref{eq:geom}. The radial derivatives of the tangential gradient, needed for the thermal-stress slip, are the $r\theta$ and $r\phi$ components of the Hessian; the frame-1 part is listed in \cref{app:basis} and the frame-2 part follows from the tensor rule above. On sphere 2 the same formulas hold with the indices exchanged and $\tau$ replaced by $-\tau$.
+
+\subsection{Thermal collocation equations}
+
+With these derivatives, the jump and flux conditions \cref{eq:thermalbc} on $r_1=a_1$, divided by $E_\infty a_1\cos\phi$, become
+\begin{align}
+  \vartheta-\sum_mR_{1m}P_m^1(\zeta_1)&=C_{t1}^*\,a_1\frac{\partial\vartheta}{\partial r_1},\\
+  k_1^*\sum_m m\,R_{1m}P_m^1(\zeta_1)&=a_1\frac{\partial\vartheta}{\partial r_1},
+\end{align}
+with $\vartheta$ and $a_1\partial\vartheta/\partial r_1$ evaluated at $r_1=a_1$ from the expressions above; the interior series \cref{eq:Tiseries} contributes $R_{1m}P_m^1(\zeta_1)$ to the temperature and $mR_{1m}P_m^1(\zeta_1)$ to $a_1\partial T_1/\partial r_1$. The conditions on $r_2=a_2$ follow by exchanging the indices, with the far-field term written as $-(r_2/a_1)\sin\theta_2$ (the same function $-x/a_1$) and $C_{t2}^*=C_{t2}\ell/a_2$ multiplying $a_2\partial\vartheta/\partial r_2$. Imposing the two equations at the $K$ nodes of each sphere gives the $4K\times4N$ least-squares system for $(S_{im},R_{im})$ solved in the first step of \cref{alg:solve}.
+
+\section{Basis fields, frame relations and the collocation system}
+\label{app:basis}
+
+This appendix lists the fields generated by one term of the series \cref{eq:Psi,eq:Phi} and of the temperature series, the geometric relations between the frames and the structure of the collocation system. Writing $P=P_n^1(\cos\theta)$ and $P'=\dd P/\dd\theta$ and omitting the sum over $n$ and the sphere index, the velocity components follow from \cref{eq:urep,eq:Psi,eq:Phi},
+\begin{align}
+  u_r&=n(n+1)\left(A_{n}r^{-n-2}+B_{n}r^{-n}\right)P\cos\phi,\label{eq:ur}\\
+  \frac{u_\theta}{\cos\phi}&=\left[-nA_{n}r^{-n-2}+(2-n)B_{n}r^{-n}\right]P'\nonumber\\
+  &\quad+C_{n}r^{-n-1}\frac{P}{\sin\theta},\label{eq:ut}\\
+  \frac{u_\phi}{\sin\phi}&=\left[nA_{n}r^{-n-2}+(n-2)B_{n}r^{-n}\right]\frac{P}{\sin\theta}\nonumber\\
+  &\quad-C_{n}r^{-n-1}P',\label{eq:up}
+\end{align}
+and the pressure is $p=2\mu\cos\phi\sum_n n(2n-1)B_{n}r^{-n-1}P$. The traction components on a sphere are, with the auxiliary group $Q_n=n(n+2)A_{n}r^{-n-3}+(n^2-1)B_{n}r^{-n-1}$,
+\begin{align}
+  \frac{\Pi_{r\theta}}{\mu\cos\phi}&=2Q_nP'-(n+2)C_{n}r^{-n-2}\frac{P}{\sin\theta},\label{eq:Prt}\\
+  \frac{\Pi_{r\phi}}{\mu\sin\phi}&=-2Q_n\frac{P}{\sin\theta}+(n+2)C_{n}r^{-n-2}P'.\label{eq:Prp}
+\end{align}
+
+The remaining stress components are, for a single term of degree $n$, with $P=P_n^1(\cos\theta)$, $P'=\dd P/\dd\theta$, the factor $\mu$ omitted, and the azimuthal factor $\cos\phi$ for the $rr$, $\theta\theta$, $\phi\phi$ and $r\theta$ components and $\sin\phi$ for the $r\phi$ and $\theta\phi$ components. For the term $A_nr^{-n}\sin\theta P$ in $\Psi$, whose pressure is zero,
+\begin{align}
+  \Pi_{rr}&=-2n(n+1)(n+2)r^{-n-3}P,\\
+  \Pi_{\theta\theta}&=2nr^{-n-3}\left[(n^2+2n-\cot^2\theta)P+\cot\theta\,P'\right],\\
+  \Pi_{\phi\phi}&=2nr^{-n-3}\left[(n+1+\csc^2\theta)P-\cot\theta\,P'\right],\\
+  \Pi_{\theta\phi}&=2nr^{-n-3}\csc\theta\left(P'-\cot\theta\,P\right).
+\end{align}
+For the term $B_nr^{-n+2}\sin\theta P$, with pressure $2n(2n-1)r^{-n-1}P$,
+\begin{align}
+  \Pi_{rr}&=-2n(n^2+3n-1)r^{-n-1}P,\\
+  \Pi_{\theta\theta}&=2(n-2)r^{-n-1}\left[(n^2-\csc^2\theta)P+\cot\theta\,P'\right],\\
+  \Pi_{\phi\phi}&=-2(n-2)r^{-n-1}\left[(n-\csc^2\theta)P+\cot\theta\,P'\right],\\
+  \Pi_{\theta\phi}&=2(n-2)r^{-n-1}\csc\theta\left(P'-\cot\theta\,P\right).
+\end{align}
+For the term $C_nr^{-n}\sin\theta P$ in $\Phi$, whose pressure is zero,
+\begin{align}
+  \Pi_{rr}&=0,\\
+  \Pi_{\theta\theta}&=-\Pi_{\phi\phi}=2r^{-n-2}\csc\theta\left(P'-\cot\theta\,P\right),\\
+  \Pi_{\theta\phi}&=r^{-n-2}\left[(n^2+n-2\csc^2\theta)P+2\cot\theta\,P'\right].
+\end{align}
+The $r\theta$ and $r\phi$ components are \cref{eq:Prt,eq:Prp}. Each set satisfies $\Pi_{rr}+\Pi_{\theta\theta}+\Pi_{\phi\phi}=-3p$, as required by incompressibility. The derivation, carried out with a computer-algebra system for general $n$, eliminates $P''$ and higher derivatives through Legendre's equation $P''=-\cot\theta\,P'-[n(n+1)-\csc^2\theta]P$ and verifies \cref{eq:stokes} for every basis field.
+
+For the temperature series, the term $r^{-m-1}P\cos\phi$ has the gradient components $\partial_rT=-(m+1)r^{-m-2}P$, $r^{-1}\partial_\theta T=r^{-m-2}P'$, $(r\sin\theta)^{-1}\partial_\phi T=-r^{-m-2} \csc\theta\,P$ (azimuthal factors omitted), and the Hessian components entering the thermal-stress slip and its transfer between frames,
+\begin{align}
+  (\nabla\nabla T)_{rr}&=(m+1)(m+2)r^{-m-3}P,\\
+  (\nabla\nabla T)_{r\theta}&=-(m+2)r^{-m-3}P',\\
+  (\nabla\nabla T)_{\theta\theta}&=r^{-m-3}\left[(\cot^2\theta-m^2-2m)P-\cot\theta\,P'\right],\\
+  (\nabla\nabla T)_{r\phi}&=(m+2)r^{-m-3}\csc\theta\,P,\\
+  (\nabla\nabla T)_{\theta\phi}&=r^{-m-3}\csc\theta\left(\cot\theta\,P-P'\right).
+\end{align}
+The transfer of the Hessian of the frame-2 series to frame 1 uses the same rotation as the stress, \cref{eq:Ptransfer1,eq:Ptransfer2}.
+
+The geometric relations follow from \cref{eq:geom}. Differentiating $r_2^2=r_1^2+d^2-2r_1d\cos\theta_1$ and $r_2\cos\theta_2=r_1\cos\theta_1-d$ gives
+\begin{gather}
+  \frac{\partial r_2}{\partial r_1}=\frac{r_1-d\cos\theta_1}{r_2}=\cos\tau,\qquad
+  \frac{\partial\theta_2}{\partial r_1}=-\frac{\sin\tau}{r_2},\\
+  \frac{\partial r_1}{\partial r_2}=\frac{r_2+d\cos\theta_2}{r_1}=\cos\tau,
+\end{gather}
+which confirm that the radial derivative transforms as in \cref{eq:dr1}; the angle $\tau=\theta_2-\theta_1$ satisfies $\cos\tau=(r_1-d\cos\theta_1)/r_2$ and $\sin\tau=d\sin\theta_1/r_2$. In the computation the vector and tensor fields of each frame are converted to Cartesian components, which are common to both frames because the frames differ only by a translation, and projected onto the unit vectors of the sphere on which the condition is imposed; this is algebraically identical to \cref{eq:utransfer,eq:Ptransfer1,eq:Ptransfer2} and avoids special cases at $\theta_i=0,\pi$.
+
+The collocation system for the flow has, on each sphere and at each node, the three rows of \cref{eq:bc1}; the columns are the $6N$ coefficients $(A_{in},B_{in},C_{in})$, each multiplied by $a_i^{n}$, $a_i^{n-2}$ and $a_i^{n}$ respectively so that the basis functions are of order one on their own sphere. The convergence of the resulting velocities with $N$ is reported in \cref{tab:convergence}.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Data availability}
+The Python code and the data that reproduce every figure and table are available from the corresponding author on request.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+During the preparation of this work the authors used Claude (Anthropic), through its Claude Code agent, for three purposes. The first was organization: searching the literature and checking each reference against its source, proposing the structure of the paper, and typesetting in \LaTeX{} the governing equations and boundary conditions that the authors had derived by hand. The second was software: the tool wrote the Python collocation solver and the scripts that compute all figures and tables, as described in \cref{sec:analysis}. The third was review: the tool carried out a referee-style review of the method, the numerical results and the citations, including independent checks of the solver against exact solutions, and it edited the language of the manuscript. The tool also wrote first drafts of the sections on the formulation, the solution, the results and the appendices from the authors' derivations and instructions; the authors set the problem, chose the methods and parameters, decided which results to report, and revised these drafts. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+
+\end{document}
