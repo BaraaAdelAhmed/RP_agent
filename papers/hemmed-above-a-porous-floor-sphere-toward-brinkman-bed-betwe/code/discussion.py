@@ -93,10 +93,6 @@ def main():
     record(old)
 
 
-def pick(rows, **kw):
-    return [r for r in rows if all((r['over'].get(k, r.get(k)) == v) for k, v in kw.items())]
-
-
 def record(D):
     from rp_agent.numbers import record as rec
     if 'forces' in D:
@@ -108,9 +104,10 @@ def record(D):
             rec(f'DforceNoCreep{n}', r0['F'] / F0['F'], fmt='{:.3f}', desc=f'F_T/F_T,inf, delta=0.05, alpha={a:g}, Cb=0')
             rec(f'Dres{n}', r['f'] / F0['f'], fmt='{:.2f}', desc=f'f/f_inf at delta=0.05, alpha={a:g}')
     if 'gamma_b' in D:
-        for g, n in ((0.5, 'Half'), (4.0, 'Four')):
-            rows = sorted([q for q in D['gamma_b'] if q['over']['gam'] == g], key=lambda q: q['over']['beta'])
-            rec(f'Dgam{n}Edge', rows[0]['Ustar'], fmt='{:.2f}', desc=f'U* at delta=0.2, beta=-0.95 sqrt(gamma), gamma={g:g}')
+        edge = [min((q for q in D['gamma_b'] if q['over']['gam'] == g), key=lambda q: q['over']['beta'])['Ustar']
+                for g in (0.5, 1.0, 2.0, 4.0)]
+        rec('DgamEdgeMin', min(edge), fmt='{:.2f}', desc='smallest U* at delta=0.2, beta=-0.95 sqrt(gamma), over gamma')
+        rec('DgamEdgeMax', max(edge), fmt='{:.2f}', desc='largest U* at delta=0.2, beta=-0.95 sqrt(gamma), over gamma')
         rows = [q for q in D['gamma_a'] if q['delta'] == 0.05]
         u = {q['over']['gam']: q['Ustar'] for q in rows}
         rec('DgamSpreadContact', max(u.values()) - min(u.values()), fmt='{:.2f}',

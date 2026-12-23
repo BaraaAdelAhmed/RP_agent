@@ -121,8 +121,8 @@ def all_cases():
     for n in (6, 8, 10, 12, 14, 16, 18, 20, 24, 28):                  # bed alone: convergence in N (images only)
         for d in (0.05, 0.2):
             C.append(case('CONVBED', delta=d, h1=None, h2=None, N=n))
-    for kn in (0.01, 0.1, 0.2):                                       # P9 Knudsen number (particle size)
-        C += [case('P9', Ct=round(2.18 * kn, 6), Cm=round(1.14 * kn, 6), delta=d, h1=2.0, h2=2.0) for d in DELTAS]
+    for kn in (0.01, 0.1, 0.2):                                       # P9 Knudsen number (particle size), bed alone
+        C += [case('P9', Ct=round(2.18 * kn, 6), Cm=round(1.14 * kn, 6), delta=d, h1=None, h2=None) for d in DELTAS]
     for d in DELTAS:                                                  # P8 background flow on the centre line
         C.append(case('P8', delta=d, h1=2.0, h2=2.0, bg=True))
     return C

@@ -98,7 +98,7 @@ def f5(x):
 
 def write_tables(V):
     TAB.mkdir(exist_ok=True)
-    errs = {'n': [], 'one': [], 'slit': []}
+    errs = {'n': [], 'one': [], 'slit': [], 'slitwide': []}
     L = [r'\begin{tabular}{lcccc}', r'\toprule',
          r' & \multicolumn{2}{c}{$k^*=0$} & \multicolumn{2}{c}{$k^*=10$}\\',
          r'\cmidrule(lr){2-3}\cmidrule(lr){4-5}',
@@ -130,6 +130,8 @@ def write_tables(V):
         for i, ab in enumerate(KC_AB[:len(ref[0])]):
             p0, p10 = V['parallel'][f'{geo}_{wall}_0'][i], V['parallel'][f'{geo}_{wall}_10'][i]
             errs['one' if geo == 'one' else 'slit'] += [rel(p0, ref[0][i]), rel(p10, ref[10][i])]
+            if geo == 'slit' and ab < 0.7:
+                errs['slitwide'] += [rel(p0, ref[0][i]), rel(p10, ref[10][i])]
             L.append(f'{ab:g} & {ref[0][i]:.5f} & {f5(p0)} & {ref[10][i]:.5f} & {f5(p10)}\\\\')
     L += [r'\bottomrule', r'\end{tabular}']
     (TAB / 'lit_parallel.tex').write_text('\n'.join(L) + '\n')
@@ -147,6 +149,7 @@ def main():
     from rp_agent.numbers import record
     record('LitNormalErr', E['n'], fmt='{:.0e}', desc='largest relative difference from Faltas et al. (2023), Tables I and III')
     record('LitOneWallErr', E['one'], fmt='{:.0e}', desc='largest relative difference from Keh and Chen (2003), Tables 1 and 2')
+    record('LitSlitErrWide', E['slitwide'], fmt='{:.0e}', desc='largest relative difference from Keh and Chen (2003), Table 3, a/b <= 0.6')
     record('LitSlitErr', E['slit'], fmt='{:.0e}', desc='largest relative difference from Keh and Chen (2003), Table 3')
 
 

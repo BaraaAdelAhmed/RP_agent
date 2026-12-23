@@ -22,7 +22,7 @@ def label(ax, s):
 
 def fig_knudsen(R):
     rows = {kn: pick(R, 'P9', Ct=round(2.18 * kn, 6)) for kn in (0.01, 0.1, 0.2)}
-    rows[KN_DEF] = pick(R, 'P1', alpha=10.0, h1=2.0)
+    rows[KN_DEF] = pick(R, 'P1', alpha=10.0, h1=None)
     if any(len(v) < 13 for v in rows.values()):
         print('knudsen: data missing, skipped')
         return
@@ -107,8 +107,8 @@ def fig_gamma(D):
     axs[1].axvline(-1.0, color='0.5', lw=0.6, ls='--')
     axs[1].set_xlabel(r'$\beta/\sqrt{\gamma}$')
     axs[1].set_ylabel(r'$U^*$ at $\delta=0.2$')
-    for ax, t in zip(axs, 'ab'):
-        label(ax, f'({t})')
+    label(axs[0], '(a)')
+    axs[1].text(0.10, 0.95, '(b)', transform=axs[1].transAxes, va='top')
     axs[1].legend(loc='upper right', frameon=False)
     finish(fig, 'gamma')
 
@@ -125,15 +125,18 @@ def fig_maps(D):
         Z = np.full((len(kb), len(al)), np.nan)
         for q in rr:
             Z[np.searchsorted(kb, q['over']['kb']), np.searchsorted(al, q['over']['alpha'])] = q['Ustar']
-        lev = np.arange(0.25, 1.01, 0.05)
+        lev = np.arange(0.0, 1.101, 0.05)
         cf = ax.contourf(al, kb, Z, levels=lev, cmap='viridis', extend='both')
-        cs = ax.contour(al, kb, Z, levels=lev[::2], colors='k', linewidths=0.5)
-        ax.clabel(cs, fmt='%.2f', fontsize=6.5)
+        cs = ax.contour(al, kb, Z, levels=np.arange(0.1, 1.101, 0.1), colors='k', linewidths=0.5)
+        ax.clabel(cs, fmt='%.1f', fontsize=6.5)
+        if Z.min() < 0:
+            ax.contour(al, kb, Z, levels=[0.0], colors='r', linewidths=1.0)
         ax.plot(10, 2, '*', color='w', mec='k', ms=8, mew=0.5)
         ax.set_xscale('log')
         ax.set_yscale('log')
         ax.set_xlabel(r'$\alpha=a/\sqrt{K}$')
-        ax.text(0.03, 0.95, f'({t}) $\\delta={d:g}$', transform=ax.transAxes, va='top', color='w')
+        ax.text(0.03, 0.95, f'({t}) $\\delta={d:g}$', transform=ax.transAxes, va='top',
+                bbox=dict(boxstyle='round,pad=0.2', fc='w', ec='none', alpha=0.85))
         np.savetxt(DATA / f'maps__{t}.txt', Z, header=f'U* at delta={d}; rows k_b*={list(kb)}; columns alpha={list(al)}')
     axs[0].set_ylabel(r'$k_b^*$')
     cb = fig.colorbar(cf, ax=axs, pad=0.02, fraction=0.04)

@@ -225,4 +225,52 @@ rec("PsixUmax", float(us.max()), desc="largest U* over k*, delta = 0.2")
 B, _ = PR.background(dict(PR.BASE, h1=2.0, h2=2.0))
 u, _ = B.velocity(np.array([[0.0], [0.25]]), grad=False)
 rec("BgCore", float(u[1, 0]), fmt="{:.3f}", desc="v_z^w / C_s^w on the axis at z = 0.25a, W = 4")
+# Knudsen number, bed alone (P9 and the default P1 bed-alone row): U* at delta = 0.05
+from scipy.interpolate import PchipInterpolator
+
+
+def family(fig, **kw):
+    """All (params, result) of one figure family, every gap."""
+    out = []
+    for p, r in R:
+        if p['fig'] != fig:
+            continue
+        if all((p.get(k) is None) if v is None else (p.get(k) is not None and abs(p[k] - v) < 1e-9)
+               for k, v in kw.items()):
+            out.append((p, r))
+    return out
+
+
+def u_at(rows, d):
+    r = [q for p, q in rows if abs(p['delta'] - d) < 1e-9][0]
+    return -(r['Ua'] + CB * r['Ub']) / r['U0'], -CB * r['Ub'] / r['U0']
+
+
+for kn, n in ((0.01, 'Low'), (0.2, 'High')):
+    rows = family('P9', Ct=round(2.18 * kn, 6), h1=None)
+    if rows:
+        u, c = u_at(rows, 0.05)
+        rec(f"Kn{n}U", u, fmt="{:.3f}", desc=f"U*, bed alone, delta=0.05, Kn={kn}")
+        rec(f"Kn{n}Creep", c, fmt="{:.3f}", desc=f"C_s^b U_b*, bed alone, delta=0.05, Kn={kn}")
+u, c = u_at(family('P1', alpha=10.0, h1=None), 0.05)
+rec("KnDefCreep", c, fmt="{:.3f}", desc="C_s^b U_b*, bed alone, delta=0.05, default Kn")
+
+
+def extra_time(rows, x0=10.0):
+    """(tau - tau_inf) U0/a from delta = x0 to 0.05: integral of (1/U* - 1) d delta (PCHIP in log delta)."""
+    rows = sorted(rows, key=lambda t: t[0]['delta'])
+    xs = np.array([p['delta'] for p, _ in rows])
+    ys = np.array([-(r['Ua'] + CB * r['Ub']) / r['U0'] for _, r in rows])
+    f = PchipInterpolator(np.log(xs), 1 / ys)
+    lg = np.linspace(np.log(xs[0]), np.log(x0), 2000)
+    g = (f(lg) - 1) * np.exp(lg)
+    return float(np.sum(0.5 * (g[1:] + g[:-1]) * np.diff(lg)))
+
+
+for a, n in ((1.0, 'One'), (10.0, 'Ten'), (1000.0, 'Rigid')):
+    rec(f"Time{n}", extra_time(family('P1', alpha=a, h1=2.0)), fmt="{:.2f}",
+        desc=f"(tau - tau_inf) U0/a from delta=10 to 0.05, channel h=2, alpha={a:g}")
+for kb, n in ((0.1, 'Low'), (10.0, 'High')):
+    rec(f"TimeKb{n}", extra_time(family('P2', kb=kb, h1=2.0)), fmt="{:.2f}",
+        desc=f"(tau - tau_inf) U0/a from delta=10 to 0.05, channel h=2, k_b*={kb:g}")
 print("recorded (figure quantities)")
