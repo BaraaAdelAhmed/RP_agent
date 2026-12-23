@@ -10,9 +10,14 @@ An aerosol sphere of radius $a$ and thermal conductivity $k_p$ is suspended in a
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.4\linewidth]{figures/schematic}
+\begin{minipage}[c]{0.44\linewidth}
+\centering
+\includegraphics[width=\linewidth]{figures/schematic}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.52\linewidth}
 \caption{An aerosol sphere of radius $a$ and conductivity $k_p$ between two rigid side walls at distances $d_1$ and $d_2$ from its axis, at height $z_0$ above a Brinkman bed of permeability $K$, effective viscosity $\mu_e$ and conductivity $k_b$ on which the walls rest. The gas (viscosity $\mu$, conductivity $k_g$) carries the temperature gradient $\nabla T_\infty$ normal to the bed, hot above and cold below, and the sphere drifts toward the bed with velocity $U$.}
 \label{fig:schematic}
+\end{minipage}
 \end{figure}
 
 The model rests on six assumptions, each with its range of validity. First, the gas is in the slip-flow regime: the ratio of the molecular mean free path $\ell_g$ to the radius, the Knudsen number $\Kn=\ell_g/a$, stays below about $0.1$. The gas then obeys the continuum equations with velocity slip and temperature jump at solid surfaces. The Knudsen layers, in which these jumps are established, are thin compared with $a$ and with the smallest gap considered, $0.05a$, which exceeds $\ell_g$ for $\Kn\le0.05$. Second, the motion is creeping and the temperature quasi-steady. Micrometre particles drift at thermophoretic speeds of order $\nu E/T_0$, where $T_0$ is the mean absolute temperature. The Reynolds number $Ua/\nu$ and the P\'eclet number $Ua\rho_gc_p/k_g$, with $c_p$ the specific heat of the gas at constant pressure, are then both far below unity, and heat is carried by conduction alone. Third, the temperature differences across the particle are small compared with $T_0$, so that $\mu$, $k_g$, $k_p$ and $k_b$ are constants. Fourth, the bed obeys the Brinkman equation \citep{brinkman1949calculation}, which retains the viscous stress of the seepage flow and is appropriate for high-porosity fibrous media ($\epsilon\gtrsim0.8$) \citep{nield2017convection}, and its surface is the plane $z=0$, across which the tangential stress jumps as described by \citet{ochoatapia1995momentum}. Fifth, the walls are good conductors held at the undisturbed temperature of the gas, as assumed by \citet{keh2003thermophoresis} for conducting walls, so that they do not distort the far-field gradient. Sixth, the particle moves along its vertical path without lateral drift; the consequences of this restriction are discussed in \cref{sec:arrest}.
