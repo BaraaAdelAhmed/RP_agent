@@ -235,6 +235,16 @@ class GreenTable:
         g = out[3:].reshape(3, 3, 3, P, Ns).transpose(0, 1, 3, 4, 2) if grad else None
         return u, g
 
+    def combined(self, r):
+        """Key of the source 'heat' + r 'heatf' (surface creep plus r times the fibre creep), built once by adding
+        the two tables, which share their kernel layout; one interpolation then serves both creeps."""
+        key = f'heatc{r:.12g}'
+        if key not in self.tab:
+            self.ensure_fibre()
+            self.tab[key] = self.tab['heat'] + r * self.tab['heatf']
+            self.kern[key] = self.kern['heat']
+        return key
+
     def heat_creep(self, X, S, grad=True, chunk=200000, src='heat'):
         """Bed-creep flow of unit heat sources at S (3, Ns) at points X: u (3, P, Ns), g (3, 3, P, Ns); src 'heat'
         for creep on the bed surface (coefficient self.Cb), 'heatf' for creep along the fibres (coefficient self.Cb)."""

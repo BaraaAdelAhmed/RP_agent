@@ -147,9 +147,10 @@ class Channel:
                 if grad:
                     g[:, :, idp] += gr[..., 0].real
         Sp, Sm = self._pairs()
-        for src, coef in (('heat', self.Cb), ('heatf', self.Cf)):
-            if coef == 0:
-                continue
+        srcs = [(src, coef) for src, coef in (('heat', self.Cb), ('heatf', self.Cf)) if coef != 0]
+        if len(srcs) == 2:                      # both creeps: one interpolation of the summed table
+            srcs = [(self.green.combined(self.Cf / self.Cb), self.Cb)]
+        for src, coef in srcs:
             w = self.q * self.L.src['sp'] * (coef / self.green.Cb)    # the table holds creep coefficient green.Cb
             for Sx in (Sp, Sm):
                 uu, gg = self.green.heat_creep(X, Sx, grad=grad, src=src)

@@ -146,6 +146,16 @@ def ckey(p):
     return key_of(q | dict(layout=LAYOUT, v=2))
 
 
+def wants_split(p):
+    """Channel cases whose surface and fibre bed creep are kept apart (the stress-jump family and the default
+    bed); the others store only the whole bed creep U_b."""
+    if p['fig'] == 'CONV':
+        return False
+    # by parameters, not by figure label, because identical cases of different figures share one cache entry
+    return (abs(p['alpha'] - 10.0) < 1e-9 and abs(p['kb'] - 2.0) < 1e-9 and abs(p['h1'] - 2.0) < 1e-9
+            and abs(p['h2'] - 2.0) < 1e-9)
+
+
 def wants_bg(p):
     """The wall-creep share is computed for every channel case except the convergence and k* scans."""
     return p.get('bg', p['fig'] not in ('CONV', 'P6', 'P6F'))
@@ -227,17 +237,23 @@ def run_case(p):
             ch.Cb, ch.Cf = 0.0, 0.0
             ra = ch.solve(('Uz', 'Oy'))
             fa = float(np.max(ch.f_res))
-            ch.Cb = CB_REF
-            rb = ch.solve(('Uz', 'Oy'))
-            fb = float(np.max(ch.f_res))
-            ch.Cb, ch.Cf = 0.0, CB_REF
-            rf = ch.solve(('Uz', 'Oy'))
-            ch.Cf = 0.0
-            ubs, uf = (rb['Uz'] - ra['Uz']) / CB_REF, (rf['Uz'] - ra['Uz']) / CB_REF
-            obs, of = (rb['Oy'] - ra['Oy']) / CB_REF, (rf['Oy'] - ra['Oy']) / CB_REF
-            r = dict(kp=kp, U0=brock(kp, p['Cs'], p['Ct'], p['Cm']), Ua=ra['Uz'], Ubs=ubs, Uf=uf, Ub=ubs + FC * uf,
-                     Oa=ra['Oy'], Obs=obs, Of=of, Ob=obs + FC * of, t_res=float(ch.t_res),
-                     f_res=max(fa, fb, float(np.max(ch.f_res))), wall_res=float(ch.wall_res))
+            r = dict(kp=kp, U0=brock(kp, p['Cs'], p['Ct'], p['Cm']), Ua=ra['Uz'], Oa=ra['Oy'])
+            if wants_split(p):              # surface and fibre creep separately
+                ch.Cb = CB_REF
+                rb = ch.solve(('Uz', 'Oy'))
+                fb = float(np.max(ch.f_res))
+                ch.Cb, ch.Cf = 0.0, CB_REF
+                rf = ch.solve(('Uz', 'Oy'))
+                ubs, uf = (rb['Uz'] - ra['Uz']) / CB_REF, (rf['Uz'] - ra['Uz']) / CB_REF
+                obs, of = (rb['Oy'] - ra['Oy']) / CB_REF, (rf['Oy'] - ra['Oy']) / CB_REF
+                r.update(Ubs=ubs, Uf=uf, Ub=ubs + FC * uf, Obs=obs, Of=of, Ob=obs + FC * of)
+            else:                           # the whole bed creep in one solve (exact by linearity)
+                ch.Cb, ch.Cf = CB_REF, FC * CB_REF
+                rb = ch.solve(('Uz', 'Oy'))
+                fb = float(np.max(ch.f_res))
+                r.update(Ub=(rb['Uz'] - ra['Uz']) / CB_REF, Ob=(rb['Oy'] - ra['Oy']) / CB_REF)
+            ch.Cb, ch.Cf = 0.0, 0.0
+            r.update(t_res=float(ch.t_res), f_res=max(fa, fb, float(np.max(ch.f_res))), wall_res=float(ch.wall_res))
             if wants_bg(p):
                 B, s = background(p)
                 rw = ch.solve(('Uz', 'Oy'), rhs_extra=ch.background_rhs(Shifted(B, s), 1.0))

@@ -82,3 +82,9 @@ def test_green_table_heat_sources():
                   what=f"{src} table velocity")
             close(np.abs(gt[:, :, :, k] - ge[..., 0].real).max() / np.abs(ge).max(), 0.0, atol=1e-5,
                   what=f"{src} table gradient")
+    # the summed table used when both creeps act equals the sum of the two flows
+    uc, gc = G.heat_creep(X, S, src=G.combined(1 / 3))
+    u1, g1 = G.heat_creep(X, S, src='heat')
+    u2, g2 = G.heat_creep(X, S, src='heatf')
+    close(np.abs(uc - u1 - u2 / 3).max() / np.abs(uc).max(), 0.0, atol=1e-12, what="combined table velocity")
+    close(np.abs(gc - g1 - g2 / 3).max() / np.abs(gc).max(), 0.0, atol=1e-12, what="combined table gradient")
