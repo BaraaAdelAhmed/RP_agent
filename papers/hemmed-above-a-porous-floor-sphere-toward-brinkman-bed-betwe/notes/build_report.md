@@ -1,6 +1,6 @@
 # Build report — hemmed-above-a-porous-floor-sphere-toward-brinkman-bed-betwe
 
-Run at 2026-12-24 17:35
+Run at 2026-12-24 17:43
 
 ## 1. Solver tests
 
@@ -8,22 +8,22 @@ Run at 2026-12-24 17:35
 
 ```
 PASS  test_background.py::test_brinkman_tends_to_rigid  (0.3s)
-PASS  test_background.py::test_rigid_background_flow  (19.4s)
-PASS  test_background.py::test_rigid_reflection_and_gradient  (0.1s)
-PASS  test_images.py::test_brenner_rigid_plane  (3.2s)
+PASS  test_background.py::test_rigid_background_flow  (16.3s)
+PASS  test_background.py::test_rigid_reflection_and_gradient  (0.0s)
+PASS  test_images.py::test_brenner_rigid_plane  (3.1s)
 PASS  test_images.py::test_brock_unbounded  (0.0s)
 PASS  test_images.py::test_faltas2021_far_field  (0.2s)
 PASS  test_images.py::test_floor_conditions_with_creep  (0.2s)
 PASS  test_images.py::test_floor_conditions_with_fibre_creep  (0.2s)
 PASS  test_images.py::test_harmonic_ladder  (0.0s)
-PASS  test_images.py::test_independent_solver_m0_m1  (2.4s)
-PASS  test_images.py::test_keh_chen_2003_single_wall  (33.5s)
-PASS  test_images.py::test_spectrum_equals_physical_field  (0.1s)
+PASS  test_images.py::test_independent_solver_m0_m1  (2.2s)
+PASS  test_images.py::test_keh_chen_2003_single_wall  (34.7s)
+PASS  test_images.py::test_spectrum_equals_physical_field  (0.0s)
 PASS  test_images.py::test_unbounded_slip_sphere  (0.0s)
-PASS  test_walls.py::test_blake_equals_fourier_rigid_reflection  (0.1s)
-PASS  test_walls.py::test_green_table_brinkman  (13.8s)
+PASS  test_walls.py::test_blake_equals_fourier_rigid_reflection  (0.2s)
+PASS  test_walls.py::test_green_table_brinkman  (14.0s)
 PASS  test_walls.py::test_green_table_heat_sources  (25.6s)
-PASS  test_walls.py::test_keh_chen_2003_slit  (12.6s)
+PASS  test_walls.py::test_keh_chen_2003_slit  (13.0s)
 ```
 
 ## 2. Pipeline
@@ -32,19 +32,19 @@ PASS  test_walls.py::test_keh_chen_2003_slit  (12.6s)
 |---|---|---|
 | code/production.py | 0 | 0.3 |
 | code/validation.py | 0 | 0.5 |
-| code/admissibility.py | 0 | 0.7 |
+| code/admissibility.py | 0 | 0.9 |
 | code/accuracy.py | 0 | 0.4 |
-| code/ell_sensitivity.py | 0 | 0.4 |
-| code/image_asymptote.py | 0 | 0.3 |
+| code/ell_sensitivity.py | 0 | 0.5 |
+| code/image_asymptote.py | 0 | 0.4 |
 | code/flowfields.py | 0 | 0.3 |
-| code/literature.py | 0 | 0.4 |
-| code/discussion.py | 0 | 0.4 |
-| code/record_results.py | 0 | 3.1 |
-| figure_src/fig_schematic.py | 0 | 0.8 |
-| figure_src/figures.py | 0 | 3.0 |
-| figure_src/fig_background.py | 0 | 116.3 |
-| figure_src/fig_extra.py | 0 | 2.7 |
-| figure_src/fig_further.py | 0 | 2.5 |
+| code/literature.py | 0 | 0.5 |
+| code/discussion.py | 0 | 0.5 |
+| code/record_results.py | 0 | 3.6 |
+| figure_src/fig_schematic.py | 0 | 1.5 |
+| figure_src/figures.py | 0 | 4.1 |
+| figure_src/fig_background.py | 0 | 123.7 |
+| figure_src/fig_extra.py | 0 | 2.9 |
+| figure_src/fig_further.py | 0 | 2.8 |
 
 ## 3. Figures
 
