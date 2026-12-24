@@ -104,6 +104,11 @@ def record(D):
             rec(f'Dforce{n}', r['F'] / F0['F'], fmt='{:.3f}', desc=f'F_T/F_T,inf at delta=0.05, alpha={a:g}, bed creep')
             rec(f'DforceNoCreep{n}', r0['F'] / F0['F'], fmt='{:.3f}', desc=f'F_T/F_T,inf, delta=0.05, alpha={a:g}, Cb=0')
             rec(f'Dres{n}', r['f'] / F0['f'], fmt='{:.2f}', desc=f'f/f_inf at delta=0.05, alpha={a:g}')
+            r = [q for q in D['forces'] if q['over']['alpha'] == a and q['delta'] == 0.2 and q['Cb'] == CB][0]
+            r0 = [q for q in D['forces'] if q['over']['alpha'] == a and q['delta'] == 0.2 and q['Cb'] == 0.0][0]
+            rec(f'Dforce{n}Pt', r['F'] / F0['F'], fmt='{:.3f}', desc=f'F_T/F_T,inf at delta=0.2, alpha={a:g}, bed creep')
+            rec(f'DforceNoCreep{n}Pt', r0['F'] / F0['F'], fmt='{:.3f}', desc=f'F_T/F_T,inf, delta=0.2, alpha={a:g}, Cb=0')
+            rec(f'Dres{n}Pt', r['f'] / F0['f'], fmt='{:.2f}', desc=f'f/f_inf at delta=0.2, alpha={a:g}')
     if 'gamma_b' in D:
         edge = [min((q for q in D['gamma_b'] if q['over']['gam'] == g), key=lambda q: q['over']['beta'])['Ustar']
                 for g in (0.5, 1.0, 2.0, 4.0)]
@@ -121,6 +126,11 @@ def record(D):
             u = np.array([q['Ustar'] for q in rows])
             rec(f'DmapMin{n}', u.min(), fmt='{:.2f}', desc=f'smallest U* on the alpha-kb map, delta={d}')
             rec(f'DmapMax{n}', u.max(), fmt='{:.2f}', desc=f'largest U* on the alpha-kb map, delta={d}')
+            gas = np.array([q['Ustar'] for q in rows if q['over']['kb'] >= 1 - 1e-9])
+            rec(f'DmapMinGas{n}', gas.min(), fmt='{:.2f}', desc=f'smallest U* on the map for k_b* >= 1, delta={d}')
+            neg = [q['over']['kb'] for q in rows if q['Ustar'] < 0]
+            if neg:
+                rec(f'DmapNegKb{n}', max(neg), fmt='{:.2f}', desc=f'largest k_b* with U* < 0 on the map, delta={d}')
     print('recorded')
 
 

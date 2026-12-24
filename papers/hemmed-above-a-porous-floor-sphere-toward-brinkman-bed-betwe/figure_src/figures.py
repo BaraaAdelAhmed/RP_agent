@@ -120,6 +120,7 @@ def finish(fig, stem):
 
 
 def dax(ax, xl=r'$\delta = z_0/a - 1$'):
+    ax.axvspan(0.05, 0.2, color='0.93', lw=0, zorder=0)     # gap below about four mean free paths: extrapolation
     ax.set_xscale('log')
     ax.set_xlabel(xl)
     ax.set_xlim(0.05, 10)
@@ -328,11 +329,12 @@ def fig_p8(R):
 
 
 def fig_arrest(R):
-    """(a) Wall-creep share U_w* per unit C_s^w across channels W = 4 and 6. (b) Total velocity across W = 6 for
-    increasing wall creep: where it becomes negative near the walls, wall creep arrests the particle."""
+    """(a) Wall-creep share U_w* per unit C_s^w across channels W = 4 to 10. (b) Total velocity with the kinetic
+    value C_s^w = 1.17 across W = 6, 8 and 10: where it becomes negative near the walls, wall creep arrests the
+    particle."""
     fig, axs = plt.subplots(1, 2, figsize=(TWO, 2.6))
     fam_a = []
-    for W, d in ((4.0, 0.2), (4.0, 3.0), (6.0, 0.2), (6.0, 1.0), (6.0, 3.0)):
+    for W, d in ((4.0, 0.2), (4.0, 3.0), (6.0, 3.0), (10.0, 0.2), (10.0, 1.0), (10.0, 3.0)):
             prs = [(p, r) for p, r in pick(R, 'P4', delta=d) if abs(p['h1'] + p['h2'] - W) < 1e-9]
             if not prs:
                 continue
@@ -348,14 +350,14 @@ def fig_arrest(R):
     axs[0].set_ylabel(r'$U_w^*$ (per unit $C_s^w$)')
     axs[0].text(0.03, 0.95, '(a)', transform=axs[0].transAxes, va='top')
     fam_b = []
-    for d, cw in ((3.0, 0.0), (3.0, 1.17), (3.0, 2.0), (1.0, 4.0)):
-        X, Y = xc_curves(R, 6.0, d, Cw=cw)
-        fam_b.append((rf"$\delta={d:g},\ C_s^w={cw:g}$", X / 3.0, Y))
+    for W, d in ((6.0, 3.0), (8.0, 1.0), (8.0, 3.0), (10.0, 1.0), (10.0, 3.0)):
+        X, Y = xc_curves(R, W, d, Cw=CW_DEF)
+        fam_b.append((rf"$W={W:g},\ \delta={d:g}$", X / (W / 2), Y))
     plot_family(axs[1], fam_b, log=False, stem='arrest_map', panel='b', xname='xc_over_halfwidth', xscale='linear')
     axs[1].axhline(0, color='0.5', lw=0.5)
     axs[1].set_xlabel(r'$x_c/(W/2)$')
     axs[1].set_ylabel(r'$U^*_{\mathrm{tot}}$')
-    axs[1].text(0.03, 0.95, '(b) $W=6$', transform=axs[1].transAxes, va='top')
+    axs[1].text(0.03, 0.95, '(b) $C_s^w=1.17$', transform=axs[1].transAxes, va='top')
     for ax in axs:
         ax.legend(loc='upper center', bbox_to_anchor=(0.5, -0.22), frameon=False, ncol=2)
     fig.subplots_adjust(wspace=0.3)

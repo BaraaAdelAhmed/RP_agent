@@ -10,7 +10,7 @@ from scipy.interpolate import PchipInterpolator
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from figures import (results, pick, curve, plot_family, save_csv, finish, dax, plt, COLS, STYLES, MARKS, ONE, TWO,
-                     DATA, CB_DEF, ustar)                                    # noqa: E402
+                     DATA, CB_DEF, CW_DEF, ustar)                                    # noqa: E402
 
 DISC = DATA / 'discussion.json'
 KN_DEF = 0.045
@@ -125,12 +125,13 @@ def fig_maps(D):
         Z = np.full((len(kb), len(al)), np.nan)
         for q in rr:
             Z[np.searchsorted(kb, q['over']['kb']), np.searchsorted(al, q['over']['alpha'])] = q['Ustar']
-        lev = np.arange(0.0, 1.101, 0.05)
+        lev = np.arange(-0.6, 1.101, 0.05)
         cf = ax.contourf(al, kb, Z, levels=lev, cmap='viridis', extend='both')
         cs = ax.contour(al, kb, Z, levels=np.arange(0.1, 1.101, 0.1), colors='k', linewidths=0.5)
         ax.clabel(cs, fmt='%.1f', fontsize=6.5)
         if Z.min() < 0:
             ax.contour(al, kb, Z, levels=[0.0], colors='r', linewidths=1.0)
+        ax.axhline(1.0, color='w', lw=0.8, ls='--')   # k_b* < 1 requires a nanoporous bed
         ax.plot(10, 2, '*', color='w', mec='k', ms=8, mew=0.5)
         ax.set_xscale('log')
         ax.set_yscale('log')
@@ -154,8 +155,13 @@ def tau(xs, ys, x0=10.0):
 
 
 def fig_time(R):
+    """Extra time to move from delta = 10 to delta (>= 0.2, where the continuum model holds) on the channel axis,
+    h1 = h2 = 2: (a) three beds with wall creep C_s^w = 1.17 (solid) and without it (thin dashed); (b) gas-filled
+    beds of three conductivities, with wall creep. Below delta = 0.2, U* can change sign above dense or poorly
+    conducting beds, and the time is then not defined."""
     fams = {'a': [(rf'$\alpha={a:g}$', pick(R, 'P1', alpha=a, h1=2.0)) for a in (1.0, 10.0, 1000.0)],
-            'b': [(rf'$k_b^*={k:g}$', pick(R, 'P2', kb=k, h1=2.0)) for k in (0.1, 1.0, 10.0)]}
+            'b': [(rf'$k_b^*={k:g}$', pick(R, 'P2', kb=k, h1=2.0) if k != 2.0 else pick(R, 'P1', alpha=10.0, h1=2.0))
+                  for k in (1.0, 2.0, 10.0)]}
     if any(len(r) < 13 for f in fams.values() for _, r in f):
         print('time: data missing, skipped')
         return
@@ -163,15 +169,20 @@ def fig_time(R):
     for ax, t in zip(axs, 'ab'):
         dense = []
         for k, (lab, rows) in enumerate(fams[t]):
-            xs, ys = curve(rows)
-            xg, tg = tau(xs, ys)
-            ax.plot(xg, tg - (10.0 - xg), color=COLS[k], ls=STYLES[k], label=lab)
-            dense.append((lab, xg, tg - (10.0 - xg)))
+            for cw, ls, lw, suf in ((CW_DEF, STYLES[k], 1.2, ''), (0.0, (0, (2, 1.5)), 0.7, ' no wall creep')):
+                if t == 'b' and cw == 0.0:
+                    continue
+                xs, ys = curve(rows, Cw=cw)
+                keep = xs >= 0.2 - 1e-9
+                xg, tg = tau(xs[keep], ys[keep])
+                ax.plot(xg, tg - (10.0 - xg), color=COLS[k], ls=ls, lw=lw, label=lab if not suf else None)
+                dense.append((lab + suf, xg, tg - (10.0 - xg)))
         save_csv('deposition_time', t, 'delta', dense)
+        ax.axhline(0.0, color='0.5', lw=0.5)
         dax(ax)
-        ax.set_xlim(0.05, 10)
+        ax.set_xlim(0.2, 10)
         label(ax, f'({t})')
-        ax.legend(loc='upper right', frameon=False)
+        ax.legend(loc='lower left', frameon=False)
     axs[0].set_ylabel(r'$(\tau-\tau_\infty)\,U_0/a$')
     finish(fig, 'deposition_time')
 

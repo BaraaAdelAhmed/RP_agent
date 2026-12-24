@@ -21,6 +21,10 @@ import pickle
 import sys
 import time
 from multiprocessing import get_context
+
+# one BLAS thread per worker process: several multithreaded workers on a few cores run several times slower
+for _v in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS'):
+    os.environ.setdefault(_v, '1')
 from pathlib import Path
 
 import numpy as np
@@ -168,8 +172,8 @@ _BG = {}
 def background(p):
     """Wall-creep background flow (unit C_s^w) of the centred channel of width W, shifted to the case."""
     from background import Background
-    W = p['h1'] + p['h2']
-    k = (p['alpha'], p['gam'], p['beta'], W)
+    W = round(float(p['h1'] + p['h2']), 9)           # h1 + h2 of off-centre cases can differ from W in the last bit
+    k = (float(p['alpha']), float(p['gam']), float(p['beta']), W)
     if k not in _BG:
         f = TABLES / f"BG_{key_of(dict(k=list(k), v=1))}.pkl"
         if f.exists():
@@ -292,15 +296,19 @@ def bg_worker(p):
 
 
 def load_results():
+    """Cached results of the current model version: a file whose name is not the current key of its own parameters
+    was computed by an earlier version and is skipped."""
     out = []
     for f in sorted(CACHE.glob('*.json')):
-        out.append(json.loads(f.read_text()))
+        d = json.loads(f.read_text())
+        if f.stem == ckey(d['params']):
+            out.append(d)
     return out
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--workers', type=int, default=3)
+    ap.add_argument('--workers', type=int, default=4)
     ap.add_argument('--only', default='')
     ap.add_argument('--fresh', action='store_true')
     a = ap.parse_args()
@@ -326,7 +334,7 @@ def main():
         with ProcessPoolExecutor(a.workers, mp_context=ctx) as ex:
             for f in as_completed([ex.submit(table_worker, c) for c in need]):
                 print(f"  table done ({f.result()} s)", flush=True)
-    bgs = {(c['alpha'], c['gam'], c['beta'], c['h1'] + c['h2']): c for c in todo
+    bgs = {(c['alpha'], c['gam'], c['beta'], round(float(c['h1'] + c['h2']), 9)): c for c in todo
            if c['h1'] is not None and not c.get('slit') and wants_bg(c)}
     if bgs:
         print(f"checking {len(bgs)} background flows", flush=True)
@@ -337,11 +345,22 @@ def main():
     todo.sort(key=lambda c: -((c['h1'] or 0) + (c['h2'] or 0) + c['delta']))
     t0 = time.time()
     # spawned workers, recycled every 4 cases, bound the memory of the per-worker table cache
-    with ProcessPoolExecutor(a.workers, mp_context=get_context('spawn'), max_tasks_per_child=4) as ex:
-        futs = [ex.submit(worker, c) for c in todo]
-        for i, f in enumerate(as_completed(futs)):
-            fig, st, dt = f.result()
-            print(f"[{i + 1}/{len(todo)}] {fig} {st} {dt} s (elapsed {round(time.time() - t0)} s)", flush=True)
+    # the widest channels need several GB each: one at a time with all BLAS threads, then the rest in parallel with
+    # one thread each
+    wide = [c for c in todo if (c['h1'] or 0) + (c['h2'] or 0) >= 7.9]
+    rest = [c for c in todo if (c['h1'] or 0) + (c['h2'] or 0) < 7.9]
+    i = 0
+    for group, nw, nt in ((wide, 1, os.cpu_count() or 1), (rest, a.workers, 1)):
+        if not group:
+            continue
+        for v in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS'):
+            os.environ[v] = str(nt)                   # inherited by the spawned workers
+        with ProcessPoolExecutor(nw, mp_context=get_context('spawn'), max_tasks_per_child=4) as ex:
+            futs = [ex.submit(worker, c) for c in group]
+            for f in as_completed(futs):
+                fig, st, dt = f.result()
+                i += 1
+                print(f"[{i}/{len(todo)}] {fig} {st} {dt} s (elapsed {round(time.time() - t0)} s)", flush=True)
 
 
 if __name__ == '__main__':

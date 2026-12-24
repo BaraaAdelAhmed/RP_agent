@@ -6,7 +6,7 @@
   "desc": "|difference|, delta = 1",
   "unit": "",
   "source": "code/accuracy.py",
-  "recorded_at": 1798100862.0698757
+  "recorded_at": 1798133819.4979246
  },
  "AccDiffTen": {
   "value": 0.0015001660778652948,
@@ -15,7 +15,7 @@
   "desc": "|difference|, delta = 10",
   "unit": "",
   "source": "code/accuracy.py",
-  "recorded_at": 1798100862.078899
+  "recorded_at": 1798133819.5259857
  },
  "AccDiffThree": {
   "value": 0.00010470120782102299,
@@ -24,7 +24,7 @@
   "desc": "|difference|, delta = 3",
   "unit": "",
   "source": "code/accuracy.py",
-  "recorded_at": 1798100862.0744035
+  "recorded_at": 1798133819.5072577
  },
  "AccFineOne": {
   "value": 0.9293176836488141,
@@ -33,7 +33,7 @@
   "desc": "U_a* fine layout, double patch, delta = 1",
   "unit": "",
   "source": "code/accuracy.py",
-  "recorded_at": 1798100862.068066
+  "recorded_at": 1798133819.496048
  },
  "AccFineTen": {
   "value": 0.9710449500323628,
@@ -42,7 +42,7 @@
   "desc": "U_a* fine layout, double patch, delta = 10",
   "unit": "",
   "source": "code/accuracy.py",
-  "recorded_at": 1798100862.0775447
+  "recorded_at": 1798133819.5178328
  },
  "AccFineThree": {
   "value": 0.9628063576616916,
@@ -51,7 +51,7 @@
   "desc": "U_a* fine layout, double patch, delta = 3",
   "unit": "",
   "source": "code/accuracy.py",
-  "recorded_at": 1798100862.0728626
+  "recorded_at": 1798133819.5046928
  },
  "AccProdOne": {
   "value": 0.9292326757312839,
@@ -60,7 +60,7 @@
   "desc": "U_a* production, delta = 1, h1 = h2 = 2",
   "unit": "",
   "source": "code/accuracy.py",
-  "recorded_at": 1798100862.0660233
+  "recorded_at": 1798133819.4893143
  },
  "AccProdTen": {
   "value": 0.9695447839544975,
@@ -69,7 +69,7 @@
   "desc": "U_a* production, delta = 10, h1 = h2 = 2",
   "unit": "",
   "source": "code/accuracy.py",
-  "recorded_at": 1798100862.075923
+  "recorded_at": 1798133819.512689
  },
  "AccProdThree": {
   "value": 0.9627016564538706,
@@ -78,7 +78,7 @@
   "desc": "U_a* production, delta = 3, h1 = h2 = 2",
   "unit": "",
   "source": "code/accuracy.py",
-  "recorded_at": 1798100862.071461
+  "recorded_at": 1798133819.4998965
  },
  "AdmMaxBadX": {
   "value": -1.01,
@@ -87,7 +87,7 @@
   "desc": "largest beta/sqrt(gamma) scanned with a zero",
   "unit": "",
   "source": "code/admissibility.py",
-  "recorded_at": 1798108478.0251524
+  "recorded_at": 1798133819.1116908
  },
  "AdmMinX": {
   "value": -0.999,
@@ -96,25 +96,97 @@
   "desc": "smallest beta/sqrt(gamma) scanned with no zero (alpha 1-1000, gamma 0.5-4)",
   "unit": "",
   "source": "code/admissibility.py",
-  "recorded_at": 1798108478.0228045
+  "recorded_at": 1798133819.1092656
+ },
+ "ArrWEightClose": {
+  "value": 48.417285857975806,
+  "fmt": "{:.2f}",
+  "text": "48.42",
+  "desc": "smallest arresting C_s^w over x_c, W=8, delta=0.2",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.4534981
+ },
+ "ArrWEightOne": {
+  "value": 1.7323172307897312,
+  "fmt": "{:.2f}",
+  "text": "1.73",
+  "desc": "smallest arresting C_s^w over x_c, W=8, delta=1.0",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.4602604
+ },
+ "ArrWEightThree": {
+  "value": 0.9150967207182543,
+  "fmt": "{:.2f}",
+  "text": "0.92",
+  "desc": "smallest arresting C_s^w over x_c, W=8, delta=3.0",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.4695363
+ },
+ "ArrWSixOne": {
+  "value": 3.111364481564706,
+  "fmt": "{:.2f}",
+  "text": "3.11",
+  "desc": "smallest arresting C_s^w over x_c, W=6, delta=1.0",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.4396098
+ },
+ "ArrWSixThree": {
+  "value": 1.6046583259164886,
+  "fmt": "{:.2f}",
+  "text": "1.60",
+  "desc": "smallest arresting C_s^w over x_c, W=6, delta=3.0",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.4468265
+ },
+ "ArrWTenClose": {
+  "value": 10.69922941350274,
+  "fmt": "{:.2f}",
+  "text": "10.70",
+  "desc": "smallest arresting C_s^w over x_c, W=10, delta=0.2",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.478548
+ },
+ "ArrWTenOne": {
+  "value": 1.4372404971259085,
+  "fmt": "{:.2f}",
+  "text": "1.44",
+  "desc": "smallest arresting C_s^w over x_c, W=10, delta=1.0",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.4880924
+ },
+ "ArrWTenThree": {
+  "value": 0.7380888604368558,
+  "fmt": "{:.2f}",
+  "text": "0.74",
+  "desc": "smallest arresting C_s^w over x_c, W=10, delta=3.0",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.4946883
  },
  "ArrestOne": {
-  "value": 3.2203597902336027,
+  "value": 3.111364481564706,
   "fmt": "{:.2f}",
-  "text": "3.22",
+  "text": "3.11",
   "desc": "smallest arresting C_s^w, W=6, delta=1.0",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.7242541
+  "recorded_at": 1798133823.356486
  },
  "ArrestThree": {
-  "value": 1.6074038301770446,
+  "value": 1.6046583259164886,
   "fmt": "{:.2f}",
-  "text": "1.61",
+  "text": "1.60",
   "desc": "smallest arresting C_s^w, W=6, delta=3.0",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.7262979
+  "recorded_at": 1798133823.3590574
  },
  "BgCore": {
   "value": -0.07427712237811152,
@@ -123,61 +195,169 @@
   "desc": "v_z^w / C_s^w on the axis at z = 0.25a, W = 4",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100866.4801257
+  "recorded_at": 1798133824.1117
+ },
+ "CenWEightClose": {
+  "value": 0.8938992645994335,
+  "fmt": "{:.3f}",
+  "text": "0.894",
+  "desc": "U* on the axis with C_s^w=1.17, W=8, delta=0.2",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.4578204
+ },
+ "CenWEightOne": {
+  "value": 1.8431772797764658,
+  "fmt": "{:.3f}",
+  "text": "1.843",
+  "desc": "U* on the axis with C_s^w=1.17, W=8, delta=1.0",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.4662795
+ },
+ "CenWEightThree": {
+  "value": 2.642272179098151,
+  "fmt": "{:.3f}",
+  "text": "2.642",
+  "desc": "U* on the axis with C_s^w=1.17, W=8, delta=3.0",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.4761648
+ },
+ "CenWFourClose": {
+  "value": 1.3982289563420713,
+  "fmt": "{:.3f}",
+  "text": "1.398",
+  "desc": "U* on the axis with C_s^w=1.17, W=4, delta=0.2",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.421296
+ },
+ "CenWFourOne": {
+  "value": 2.231307289600785,
+  "fmt": "{:.3f}",
+  "text": "2.231",
+  "desc": "U* on the axis with C_s^w=1.17, W=4, delta=1.0",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.4259038
+ },
+ "CenWFourThree": {
+  "value": 2.43730669483287,
+  "fmt": "{:.3f}",
+  "text": "2.437",
+  "desc": "U* on the axis with C_s^w=1.17, W=4, delta=3.0",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.4302998
+ },
+ "CenWSixClose": {
+  "value": 1.0930649123278582,
+  "fmt": "{:.3f}",
+  "text": "1.093",
+  "desc": "U* on the axis with C_s^w=1.17, W=6, delta=0.2",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.437315
+ },
+ "CenWSixOne": {
+  "value": 2.1163505246012884,
+  "fmt": "{:.3f}",
+  "text": "2.116",
+  "desc": "U* on the axis with C_s^w=1.17, W=6, delta=1.0",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.4445708
+ },
+ "CenWSixThree": {
+  "value": 2.6696581735369067,
+  "fmt": "{:.3f}",
+  "text": "2.670",
+  "desc": "U* on the axis with C_s^w=1.17, W=6, delta=3.0",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.4511404
+ },
+ "CenWTenClose": {
+  "value": 0.7786901872479541,
+  "fmt": "{:.3f}",
+  "text": "0.779",
+  "desc": "U* on the axis with C_s^w=1.17, W=10, delta=0.2",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.485732
+ },
+ "CenWTenOne": {
+  "value": 1.6183305220725228,
+  "fmt": "{:.3f}",
+  "text": "1.618",
+  "desc": "U* on the axis with C_s^w=1.17, W=10, delta=1.0",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.4925644
+ },
+ "CenWTenThree": {
+  "value": 2.5035184490269824,
+  "fmt": "{:.3f}",
+  "text": "2.504",
+  "desc": "U* on the axis with C_s^w=1.17, W=10, delta=3.0",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.4994936
  },
  "ConvLayClose": {
-  "value": 0.001210970518738641,
+  "value": 0.0011226494546693333,
   "fmt": "{:.1e}",
-  "text": "\\ensuremath{1.2\\times10^{-3}}",
+  "text": "\\ensuremath{1.1\\times10^{-3}}",
   "desc": "change of U* with the fine wall layout, delta=0.2",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.7300203
+  "recorded_at": 1798133823.364135
  },
  "ConvLayContact": {
-  "value": 0.001035389293819522,
+  "value": 0.0011225379543103875,
   "fmt": "{:.1e}",
-  "text": "\\ensuremath{10^{-3}}",
+  "text": "\\ensuremath{1.1\\times10^{-3}}",
   "desc": "change of U* with the fine wall layout, delta=0.05",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.7611833
+  "recorded_at": 1798133823.4105048
  },
  "ConvLayOne": {
-  "value": 0.0008840238328700067,
+  "value": 0.0006619697448168038,
   "fmt": "{:.1e}",
-  "text": "\\ensuremath{8.8\\times10^{-4}}",
+  "text": "\\ensuremath{6.6\\times10^{-4}}",
   "desc": "change of U* with the fine wall layout, delta=1.0",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.7338252
+  "recorded_at": 1798133823.3693094
  },
  "ConvNClose": {
-  "value": 1.5866603747749508e-05,
+  "value": 8.03099754311809e-05,
   "fmt": "{:.0e}",
-  "text": "\\ensuremath{2\\times10^{-5}}",
+  "text": "\\ensuremath{8\\times10^{-5}}",
   "desc": "spread of U* over N=8..14, delta=0.2",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.728133
+  "recorded_at": 1798133823.3616042
  },
  "ConvNContact": {
-  "value": 0.0002844442088302257,
+  "value": 7.457462613180699e-05,
   "fmt": "{:.0e}",
-  "text": "\\ensuremath{3\\times10^{-4}}",
+  "text": "\\ensuremath{7\\times10^{-5}}",
   "desc": "spread of U* over N=8..16, delta=0.05",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.7591991
+  "recorded_at": 1798133823.4054255
  },
  "ConvNOne": {
-  "value": 3.610798013253813e-06,
+  "value": 2.8195132053543404e-06,
   "fmt": "{:.0e}",
-  "text": "\\ensuremath{4\\times10^{-6}}",
+  "text": "\\ensuremath{3\\times10^{-6}}",
   "desc": "spread of U* over N=8..14, delta=1.0",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.7319088
+  "recorded_at": 1798133823.366695
  },
  "DforceNoCreepOne": {
   "value": 1.569868527118621,
@@ -186,7 +366,16 @@
   "desc": "F_T/F_T,inf, delta=0.05, alpha=1, Cb=0",
   "unit": "",
   "source": "code/discussion.py",
-  "recorded_at": 1798100863.9166853
+  "recorded_at": 1798133821.286739
+ },
+ "DforceNoCreepOnePt": {
+  "value": 1.5256108340671461,
+  "fmt": "{:.3f}",
+  "text": "1.526",
+  "desc": "F_T/F_T,inf, delta=0.2, alpha=1, Cb=0",
+  "unit": "",
+  "source": "code/discussion.py",
+  "recorded_at": 1798133821.2937205
  },
  "DforceNoCreepRigid": {
   "value": 5.9100835390684,
@@ -195,7 +384,16 @@
   "desc": "F_T/F_T,inf, delta=0.05, alpha=1000, Cb=0",
   "unit": "",
   "source": "code/discussion.py",
-  "recorded_at": 1798100863.921747
+  "recorded_at": 1798133821.304921
+ },
+ "DforceNoCreepRigidPt": {
+  "value": 3.7326170245736887,
+  "fmt": "{:.3f}",
+  "text": "3.733",
+  "desc": "F_T/F_T,inf, delta=0.2, alpha=1000, Cb=0",
+  "unit": "",
+  "source": "code/discussion.py",
+  "recorded_at": 1798133821.3126254
  },
  "DforceNoCreepTen": {
   "value": 3.5202526117701294,
@@ -204,79 +402,115 @@
   "desc": "F_T/F_T,inf, delta=0.05, alpha=10, Cb=0",
   "unit": "",
   "source": "code/discussion.py",
-  "recorded_at": 1798100863.9265373
+  "recorded_at": 1798133821.3213656
+ },
+ "DforceNoCreepTenPt": {
+  "value": 2.9862454442659234,
+  "fmt": "{:.3f}",
+  "text": "2.986",
+  "desc": "F_T/F_T,inf, delta=0.2, alpha=10, Cb=0",
+  "unit": "",
+  "source": "code/discussion.py",
+  "recorded_at": 1798133821.3329127
  },
  "DforceOne": {
-  "value": 1.5304296247632272,
+  "value": 1.4749358688173249,
   "fmt": "{:.3f}",
-  "text": "1.530",
+  "text": "1.475",
   "desc": "F_T/F_T,inf at delta=0.05, alpha=1, bed creep",
   "unit": "",
   "source": "code/discussion.py",
-  "recorded_at": 1798100863.9147072
+  "recorded_at": 1798133821.2843955
+ },
+ "DforceOnePt": {
+  "value": 1.4482703253220428,
+  "fmt": "{:.3f}",
+  "text": "1.448",
+  "desc": "F_T/F_T,inf at delta=0.2, alpha=1, bed creep",
+  "unit": "",
+  "source": "code/discussion.py",
+  "recorded_at": 1798133821.290638
  },
  "DforceRigid": {
-  "value": 4.069454468274392,
+  "value": -5.0964044412167,
   "fmt": "{:.3f}",
-  "text": "4.069",
+  "text": "\\ensuremath{-5.096}",
   "desc": "F_T/F_T,inf at delta=0.05, alpha=1000, bed creep",
   "unit": "",
   "source": "code/discussion.py",
-  "recorded_at": 1798100863.9203057
+  "recorded_at": 1798133821.3008401
+ },
+ "DforceRigidPt": {
+  "value": 1.4934078347960043,
+  "fmt": "{:.3f}",
+  "text": "1.493",
+  "desc": "F_T/F_T,inf at delta=0.2, alpha=1000, bed creep",
+  "unit": "",
+  "source": "code/discussion.py",
+  "recorded_at": 1798133821.3106217
  },
  "DforceTen": {
-  "value": 2.9904563377733386,
+  "value": 1.4597260767313753,
   "fmt": "{:.3f}",
-  "text": "2.990",
+  "text": "1.460",
   "desc": "F_T/F_T,inf at delta=0.05, alpha=10, bed creep",
   "unit": "",
   "source": "code/discussion.py",
-  "recorded_at": 1798100863.9248848
+  "recorded_at": 1798133821.3195264
+ },
+ "DforceTenPt": {
+  "value": 1.889166617023374,
+  "fmt": "{:.3f}",
+  "text": "1.889",
+  "desc": "F_T/F_T,inf at delta=0.2, alpha=10, bed creep",
+  "unit": "",
+  "source": "code/discussion.py",
+  "recorded_at": 1798133821.3295991
  },
  "DgamEdgeMax": {
-  "value": 1.7798026564316023,
+  "value": 1.4137330360140872,
   "fmt": "{:.2f}",
-  "text": "1.78",
+  "text": "1.41",
   "desc": "largest U* at delta=0.2, beta=-0.95 sqrt(gamma), over gamma",
   "unit": "",
   "source": "code/discussion.py",
-  "recorded_at": 1798100863.9317565
+  "recorded_at": 1798133821.3387172
  },
  "DgamEdgeMin": {
-  "value": 1.5449633913964698,
+  "value": 1.209249825476851,
   "fmt": "{:.2f}",
-  "text": "1.54",
+  "text": "1.21",
   "desc": "smallest U* at delta=0.2, beta=-0.95 sqrt(gamma), over gamma",
   "unit": "",
   "source": "code/discussion.py",
-  "recorded_at": 1798100863.9304118
+  "recorded_at": 1798133821.3369398
  },
  "DgamFourContact": {
-  "value": 0.7829983348123337,
+  "value": 0.48470698179592214,
   "fmt": "{:.3f}",
-  "text": "0.783",
+  "text": "0.485",
   "desc": "U*, delta=0.05, beta=-0.5, gamma=4",
   "unit": "",
   "source": "code/discussion.py",
-  "recorded_at": 1798100863.9367256
+  "recorded_at": 1798133821.3526962
  },
  "DgamHalfContact": {
-  "value": 1.1887320476419905,
+  "value": 0.7989040987679671,
   "fmt": "{:.3f}",
-  "text": "1.189",
+  "text": "0.799",
   "desc": "U*, delta=0.05, beta=-0.5, gamma=0.5",
   "unit": "",
   "source": "code/discussion.py",
-  "recorded_at": 1798100863.935316
+  "recorded_at": 1798133821.3454313
  },
  "DgamSpreadContact": {
-  "value": 0.40573371282965676,
+  "value": 0.31419711697204494,
   "fmt": "{:.2f}",
-  "text": "0.41",
+  "text": "0.31",
   "desc": "spread of U* over gamma = 0.5-4 at delta=0.05, beta=-0.5",
   "unit": "",
   "source": "code/discussion.py",
-  "recorded_at": 1798100863.9337053
+  "recorded_at": 1798133821.3419874
  },
  "DipoleA": {
   "value": -0.5714285714285715,
@@ -285,43 +519,79 @@
   "desc": "dipole coefficient A of the particle's temperature disturbance",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100864.3476417
+  "recorded_at": 1798133821.756917
  },
  "DmapMaxClose": {
-  "value": 1.0374648085788374,
+  "value": 1.0291429507523544,
   "fmt": "{:.2f}",
-  "text": "1.04",
+  "text": "1.03",
   "desc": "largest U* on the alpha-kb map, delta=0.2",
   "unit": "",
   "source": "code/discussion.py",
-  "recorded_at": 1798100863.943381
+  "recorded_at": 1798133821.3681543
  },
  "DmapMaxContact": {
-  "value": 1.0783027991872804,
+  "value": 1.0676561851350803,
   "fmt": "{:.2f}",
-  "text": "1.08",
+  "text": "1.07",
   "desc": "largest U* on the alpha-kb map, delta=0.05",
   "unit": "",
   "source": "code/discussion.py",
-  "recorded_at": 1798100863.9400206
+  "recorded_at": 1798133821.36013
  },
  "DmapMinClose": {
-  "value": 0.3404356381996898,
+  "value": -0.40674912877649927,
   "fmt": "{:.2f}",
-  "text": "0.34",
+  "text": "\\ensuremath{-0.41}",
   "desc": "smallest U* on the alpha-kb map, delta=0.2",
   "unit": "",
   "source": "code/discussion.py",
-  "recorded_at": 1798100863.9418972
+  "recorded_at": 1798133821.36614
  },
  "DmapMinContact": {
-  "value": -0.010030455282752673,
+  "value": -1.3027561350685408,
   "fmt": "{:.2f}",
-  "text": "\\ensuremath{-0.01}",
+  "text": "\\ensuremath{-1.30}",
   "desc": "smallest U* on the alpha-kb map, delta=0.05",
   "unit": "",
   "source": "code/discussion.py",
-  "recorded_at": 1798100863.938436
+  "recorded_at": 1798133821.3549016
+ },
+ "DmapMinGasClose": {
+  "value": 0.057384989901861895,
+  "fmt": "{:.2f}",
+  "text": "0.06",
+  "desc": "smallest U* on the map for k_b* >= 1, delta=0.2",
+  "unit": "",
+  "source": "code/discussion.py",
+  "recorded_at": 1798133821.3702211
+ },
+ "DmapMinGasContact": {
+  "value": -0.7044493260378056,
+  "fmt": "{:.2f}",
+  "text": "\\ensuremath{-0.70}",
+  "desc": "smallest U* on the map for k_b* >= 1, delta=0.05",
+  "unit": "",
+  "source": "code/discussion.py",
+  "recorded_at": 1798133821.362298
+ },
+ "DmapNegKbClose": {
+  "value": 0.630957,
+  "fmt": "{:.2f}",
+  "text": "0.63",
+  "desc": "largest k_b* with U* < 0 on the map, delta=0.2",
+  "unit": "",
+  "source": "code/discussion.py",
+  "recorded_at": 1798133821.3743591
+ },
+ "DmapNegKbContact": {
+  "value": 3.981072,
+  "fmt": "{:.2f}",
+  "text": "3.98",
+  "desc": "largest k_b* with U* < 0 on the map, delta=0.05",
+  "unit": "",
+  "source": "code/discussion.py",
+  "recorded_at": 1798133821.3641236
  },
  "DresOne": {
   "value": 1.563210291242596,
@@ -330,7 +600,16 @@
   "desc": "f/f_inf at delta=0.05, alpha=1",
   "unit": "",
   "source": "code/discussion.py",
-  "recorded_at": 1798100863.9181325
+  "recorded_at": 1798133821.2887044
+ },
+ "DresOnePt": {
+  "value": 1.5336346105757919,
+  "fmt": "{:.2f}",
+  "text": "1.53",
+  "desc": "f/f_inf at delta=0.2, alpha=1",
+  "unit": "",
+  "source": "code/discussion.py",
+  "recorded_at": 1798133821.2956927
  },
  "DresRigid": {
   "value": 14.069428655373377,
@@ -339,7 +618,16 @@
   "desc": "f/f_inf at delta=0.05, alpha=1000",
   "unit": "",
   "source": "code/discussion.py",
-  "recorded_at": 1798100863.923283
+  "recorded_at": 1798133821.308668
+ },
+ "DresRigidPt": {
+  "value": 5.350881966187103,
+  "fmt": "{:.2f}",
+  "text": "5.35",
+  "desc": "f/f_inf at delta=0.2, alpha=1000",
+  "unit": "",
+  "source": "code/discussion.py",
+  "recorded_at": 1798133821.316917
  },
  "DresTen": {
   "value": 4.851025708817732,
@@ -348,7 +636,16 @@
   "desc": "f/f_inf at delta=0.05, alpha=10",
   "unit": "",
   "source": "code/discussion.py",
-  "recorded_at": 1798100863.9280832
+  "recorded_at": 1798133821.3249252
+ },
+ "DresTenPt": {
+  "value": 3.714592055429395,
+  "fmt": "{:.2f}",
+  "text": "3.71",
+  "desc": "f/f_inf at delta=0.2, alpha=10",
+  "unit": "",
+  "source": "code/discussion.py",
+  "recorded_at": 1798133821.3349338
  },
  "EllSpread": {
   "value": 3.5984793133056856,
@@ -357,7 +654,7 @@
   "desc": "largest relative spread of U_w* over ell = 0.05-0.2 (per cent)",
   "unit": "",
   "source": "code/ell_sensitivity.py",
-  "recorded_at": 1798100862.4691772
+  "recorded_at": 1798133819.861733
  },
  "EllUwClose": {
   "value": 0.7306061518924715,
@@ -366,7 +663,7 @@
   "desc": "U_w* on the axis of W = 4, delta = 0.2, ell = 0.1",
   "unit": "",
   "source": "code/ell_sensitivity.py",
-  "recorded_at": 1798100862.4709141
+  "recorded_at": 1798133819.8695002
  },
  "EllUwOne": {
   "value": 1.156553060857411,
@@ -375,7 +672,7 @@
   "desc": "U_w* on the axis of W = 4, delta = 1, ell = 0.1",
   "unit": "",
   "source": "code/ell_sensitivity.py",
-  "recorded_at": 1798100862.472578
+  "recorded_at": 1798133819.8712175
  },
  "EllUwThree": {
   "value": 1.262362573171805,
@@ -384,7 +681,7 @@
   "desc": "U_w* on the axis of W = 4, delta = 3, ell = 0.1",
   "unit": "",
   "source": "code/ell_sensitivity.py",
-  "recorded_at": 1798100862.4741974
+  "recorded_at": 1798133819.873159
  },
  "FaltasTabConv": {
   "value": 7.433000881462704e-10,
@@ -393,7 +690,7 @@
   "desc": "change of present W_t from N=14 to 20",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1798111175.2957895
+  "recorded_at": 1798133818.3612876
  },
  "FaltasTabMax": {
   "value": 0.02145561333505208,
@@ -402,7 +699,7 @@
   "desc": "largest rel. diff from Faltas et al. (2021) Table 1(b)",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1798111175.2936118
+  "recorded_at": 1798133818.3595374
  },
  "FaltasTabMin": {
   "value": 0.001254908312920966,
@@ -411,7 +708,7 @@
   "desc": "smallest rel. diff from Faltas et al. (2021) Table 1(b)",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1798111175.2855985
+  "recorded_at": 1798133818.357752
  },
  "ImageErrMaxHigh": {
   "value": 0.009529784295007948,
@@ -420,7 +717,7 @@
   "desc": "largest relative error for h >= 4, k_b*=10.0",
   "unit": "",
   "source": "code/image_asymptote.py",
-  "recorded_at": 1798100862.8607738
+  "recorded_at": 1798133820.220541
  },
  "ImageErrMaxLow": {
   "value": 0.00704592396005288,
@@ -429,7 +726,7 @@
   "desc": "largest relative error for h >= 4, k_b*=0.1",
   "unit": "",
   "source": "code/image_asymptote.py",
-  "recorded_at": 1798100862.8575342
+  "recorded_at": 1798133820.2123363
  },
  "ImageErrSlopeHigh": {
   "value": -2.9719532339159813,
@@ -438,7 +735,7 @@
   "desc": "exponent of the relative error of A R/(4h^3), k_b*=10.0",
   "unit": "",
   "source": "code/image_asymptote.py",
-  "recorded_at": 1798100862.8592088
+  "recorded_at": 1798133820.2146626
  },
  "ImageErrSlopeLow": {
   "value": -2.9532332088101145,
@@ -447,7 +744,7 @@
   "desc": "exponent of the relative error of A R/(4h^3), k_b*=0.1",
   "unit": "",
   "source": "code/image_asymptote.py",
-  "recorded_at": 1798100862.8555992
+  "recorded_at": 1798133820.210194
  },
  "ImageFormulaFour": {
   "value": -0.0018262987012987015,
@@ -456,7 +753,7 @@
   "desc": "A R_T/(4h^3), k_b*=0.1, h=4.0",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.028318
+  "recorded_at": 1798133822.6662607
  },
  "ImageFormulaSix": {
   "value": -0.0005411255411255411,
@@ -465,7 +762,7 @@
   "desc": "A R_T/(4h^3), k_b*=0.1, h=6.0",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.6641772
+  "recorded_at": 1798133823.2787907
  },
  "ImageNumFour": {
   "value": -0.0018455531806513825,
@@ -474,7 +771,7 @@
   "desc": "U*(k_b*=0.1) - U*(1), bed only, h=4.0",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.0260198
+  "recorded_at": 1798133822.6634035
  },
  "ImageNumSix": {
   "value": -0.0005428729654738396,
@@ -483,79 +780,133 @@
   "desc": "U*(k_b*=0.1) - U*(1), bed only, h=6.0",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.6616426
+  "recorded_at": 1798133823.275743
+ },
+ "InsClose": {
+  "value": 0.5313232232728111,
+  "fmt": "{:.3f}",
+  "text": "0.531",
+  "desc": "U*, insulated walls, no wall creep, delta=0.2, h=2",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.405208
+ },
+ "InsCloseCreep": {
+  "value": -0.25751145382869134,
+  "fmt": "{:+.3f}",
+  "text": "\\ensuremath{-0.258}",
+  "desc": "C_s^b U_b*, insulated walls, delta=0.2",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.4074981
+ },
+ "InsOne": {
+  "value": 0.8344275141633412,
+  "fmt": "{:.3f}",
+  "text": "0.834",
+  "desc": "U*, insulated walls, no wall creep, delta=1.0, h=2",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.4125106
+ },
+ "InsOneCreep": {
+  "value": -0.059676214803425366,
+  "fmt": "{:+.3f}",
+  "text": "\\ensuremath{-0.060}",
+  "desc": "C_s^b U_b*, insulated walls, delta=1.0",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.4145987
  },
  "InteractClose": {
-  "value": 0.053397955314692935,
+  "value": 0.062157557364960314,
   "fmt": "{:+.3f}",
-  "text": "+0.053",
+  "text": "+0.062",
   "desc": "interaction term, delta=0.2, h=2",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.6862352
+  "recorded_at": 1798133823.3131452
  },
  "InteractOne": {
-  "value": 0.015782866455729905,
+  "value": 0.019677514974181576,
   "fmt": "{:+.3f}",
-  "text": "+0.016",
+  "text": "+0.020",
   "desc": "interaction term, delta=1.0, h=2",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.6883113
+  "recorded_at": 1798133823.3151536
  },
  "InteractThree": {
-  "value": -0.0007668473918074348,
+  "value": 0.003113368840885311,
   "fmt": "{:+.3f}",
-  "text": "\\ensuremath{-0.001}",
+  "text": "+0.003",
   "desc": "interaction term, delta=3.0, h=2",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.6902442
+  "recorded_at": 1798133823.3171422
+ },
+ "IsoCloseCreep": {
+  "value": -0.2697247278866367,
+  "fmt": "{:+.3f}",
+  "text": "\\ensuremath{-0.270}",
+  "desc": "C_s^b U_b*, isothermal walls, delta=0.2",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.4099245
+ },
+ "IsoOneCreep": {
+  "value": -0.051092467333991726,
+  "fmt": "{:+.3f}",
+  "text": "\\ensuremath{-0.051}",
+  "desc": "C_s^b U_b*, isothermal walls, delta=1.0",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.4167624
  },
  "KnDefCreep": {
-  "value": -0.10919865844669312,
+  "value": -0.29534301758535425,
   "fmt": "{:.3f}",
-  "text": "\\ensuremath{-0.109}",
-  "desc": "C_s^b U_b*, bed alone, delta=0.05, default Kn",
+  "text": "\\ensuremath{-0.295}",
+  "desc": "C_s^b U_b*, bed alone, delta=0.2, default Kn",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100868.449006
+  "recorded_at": 1798133824.2742128
  },
  "KnHighCreep": {
-  "value": -0.034001598917490425,
+  "value": -0.08510115108189804,
   "fmt": "{:.3f}",
-  "text": "\\ensuremath{-0.034}",
-  "desc": "C_s^b U_b*, bed alone, delta=0.05, Kn=0.2",
+  "text": "\\ensuremath{-0.085}",
+  "desc": "C_s^b U_b*, bed alone, delta=0.2, Kn=0.2",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100868.445236
+  "recorded_at": 1798133824.2717679
  },
  "KnHighU": {
-  "value": 0.6311554893062589,
+  "value": 0.686584671986042,
   "fmt": "{:.3f}",
-  "text": "0.631",
-  "desc": "U*, bed alone, delta=0.05, Kn=0.2",
+  "text": "0.687",
+  "desc": "U*, bed alone, delta=0.2, Kn=0.2",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100868.4433699
+  "recorded_at": 1798133824.2698014
  },
  "KnLowCreep": {
-  "value": -0.1778234565759905,
+  "value": -0.49989927159638986,
   "fmt": "{:.3f}",
-  "text": "\\ensuremath{-0.178}",
-  "desc": "C_s^b U_b*, bed alone, delta=0.05, Kn=0.01",
+  "text": "\\ensuremath{-0.500}",
+  "desc": "C_s^b U_b*, bed alone, delta=0.2, Kn=0.01",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100868.4414144
+  "recorded_at": 1798133824.2676408
  },
  "KnLowU": {
-  "value": 0.5663865092181908,
+  "value": 0.31250268831451505,
   "fmt": "{:.3f}",
-  "text": "0.566",
-  "desc": "U*, bed alone, delta=0.05, Kn=0.01",
+  "text": "0.313",
+  "desc": "U*, bed alone, delta=0.2, Kn=0.01",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100868.4371328
+  "recorded_at": 1798133824.2654684
  },
  "LitNormalErr": {
   "value": 2.3265187475139537e-05,
@@ -564,7 +915,7 @@
   "desc": "largest relative difference from Faltas et al. (2023), Tables I and III",
   "unit": "",
   "source": "code/literature.py",
-  "recorded_at": 1798100863.5450425
+  "recorded_at": 1798133820.8881586
  },
  "LitOneWallErr": {
   "value": 6.651244679245787e-06,
@@ -573,7 +924,7 @@
   "desc": "largest relative difference from Keh and Chen (2003), Tables 1 and 2",
   "unit": "",
   "source": "code/literature.py",
-  "recorded_at": 1798100863.5468035
+  "recorded_at": 1798133820.8900354
  },
  "LitSlitErr": {
   "value": 0.0027689599165982934,
@@ -582,7 +933,7 @@
   "desc": "largest relative difference from Keh and Chen (2003), Table 3",
   "unit": "",
   "source": "code/literature.py",
-  "recorded_at": 1798100863.550077
+  "recorded_at": 1798133820.8936312
  },
  "LitSlitErrWide": {
   "value": 0.0012292955525569362,
@@ -591,25 +942,160 @@
   "desc": "largest relative difference from Keh and Chen (2003), Table 3, a/b <= 0.6",
   "unit": "",
   "source": "code/literature.py",
-  "recorded_at": 1798100863.548498
+  "recorded_at": 1798133820.8917565
+ },
+ "MinWEightClose": {
+  "value": 0.5336268779064619,
+  "fmt": "{:+.3f}",
+  "text": "+0.534",
+  "desc": "smallest U* across the channel with C_s^w=1.17, W=8, delta=0.2",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.4556227
+ },
+ "MinWEightOne": {
+  "value": 0.2921734875311355,
+  "fmt": "{:+.3f}",
+  "text": "+0.292",
+  "desc": "smallest U* across the channel with C_s^w=1.17, W=8, delta=1.0",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.4630876
+ },
+ "MinWEightThree": {
+  "value": -0.2759451859438362,
+  "fmt": "{:+.3f}",
+  "text": "\\ensuremath{-0.276}",
+  "desc": "smallest U* across the channel with C_s^w=1.17, W=8, delta=3.0",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.4738796
+ },
+ "MinWFourClose": {
+  "value": 0.923975837511595,
+  "fmt": "{:+.3f}",
+  "text": "+0.924",
+  "desc": "smallest U* across the channel with C_s^w=1.17, W=4, delta=0.2",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.418955
+ },
+ "MinWFourOne": {
+  "value": 1.1859838800990072,
+  "fmt": "{:+.3f}",
+  "text": "+1.186",
+  "desc": "smallest U* across the channel with C_s^w=1.17, W=4, delta=1.0",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.4236953
+ },
+ "MinWFourThree": {
+  "value": 1.1763454043876087,
+  "fmt": "{:+.3f}",
+  "text": "+1.176",
+  "desc": "smallest U* across the channel with C_s^w=1.17, W=4, delta=3.0",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.428107
+ },
+ "MinWSixClose": {
+  "value": 0.6406888380884994,
+  "fmt": "{:+.3f}",
+  "text": "+0.641",
+  "desc": "smallest U* across the channel with C_s^w=1.17, W=6, delta=0.2",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.43263
+ },
+ "MinWSixOne": {
+  "value": 0.5629540658414606,
+  "fmt": "{:+.3f}",
+  "text": "+0.563",
+  "desc": "smallest U* across the channel with C_s^w=1.17, W=6, delta=1.0",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.4418569
+ },
+ "MinWSixThree": {
+  "value": 0.2677408973803024,
+  "fmt": "{:+.3f}",
+  "text": "+0.268",
+  "desc": "smallest U* across the channel with C_s^w=1.17, W=6, delta=3.0",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.4490578
+ },
+ "MinWTenClose": {
+  "value": 0.48725342166055086,
+  "fmt": "{:+.3f}",
+  "text": "+0.487",
+  "desc": "smallest U* across the channel with C_s^w=1.17, W=10, delta=0.2",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.4833727
+ },
+ "MinWTenOne": {
+  "value": 0.167531026682729,
+  "fmt": "{:+.3f}",
+  "text": "+0.168",
+  "desc": "smallest U* across the channel with C_s^w=1.17, W=10, delta=1.0",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.4903698
+ },
+ "MinWTenThree": {
+  "value": -0.5799113880375584,
+  "fmt": "{:+.3f}",
+  "text": "\\ensuremath{-0.580}",
+  "desc": "smallest U* across the channel with C_s^w=1.17, W=10, delta=3.0",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.4971867
+ },
+ "NoWcTimeOne": {
+  "value": 0.32484660604903576,
+  "fmt": "{:.2f}",
+  "text": "0.32",
+  "desc": "(tau - tau_inf) U0/a from delta=10 to 0.2 without wall creep, alpha=1",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798132519.9298763
+ },
+ "NoWcTimeRigid": {
+  "value": 0.8190628920781342,
+  "fmt": "{:.2f}",
+  "text": "0.82",
+  "desc": "(tau - tau_inf) U0/a from delta=10 to 0.2 without wall creep, alpha=1000",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798132519.9618418
+ },
+ "NoWcTimeTen": {
+  "value": 0.6196596815756188,
+  "fmt": "{:.2f}",
+  "text": "0.62",
+  "desc": "(tau - tau_inf) U0/a from delta=10 to 0.2 without wall creep, alpha=10",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798132519.9457924
  },
  "PeightTot": {
-  "value": 2.447033626023131,
+  "value": 2.453158501113486,
   "fmt": "{:.2f}",
   "text": "2.45",
   "desc": "U_tot* with C_s^w=1.17, axis, delta=10",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.7208383
+  "recorded_at": 1798133823.35118
  },
  "PeightUw": {
-  "value": 1.2636498892037964,
+  "value": 1.2636498892045125,
   "fmt": "{:.2f}",
   "text": "1.26",
   "desc": "U_w* per unit C_s^w on the axis, delta=10, h=2",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.715564
+  "recorded_at": 1798133823.348683
  },
  "PeightUwClose": {
   "value": 0.5779356014699327,
@@ -618,88 +1104,88 @@
   "desc": "U_w* per unit C_s^w on the axis, delta=0.05",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.7222798
+  "recorded_at": 1798133823.3537416
  },
  "PfiveUMinusHalf": {
-  "value": 0.9886533356770069,
+  "value": 0.6467461103378728,
   "fmt": "{:.3f}",
-  "text": "0.989",
+  "text": "0.647",
   "desc": "U*, beta=-0.5, delta=0.05",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.693877
+  "recorded_at": 1798133823.321162
  },
  "PfiveUMinusOne": {
-  "value": 1.716922915742335,
+  "value": 1.1469630958903005,
   "fmt": "{:.3f}",
-  "text": "1.717",
-  "desc": "U*, beta=-1.0, delta=0.05",
+  "text": "1.147",
+  "desc": "U*, beta=-0.95, delta=0.05",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.6921175
+  "recorded_at": 1798133823.319212
  },
  "PfiveUMinusOnePt": {
-  "value": 1.5721545640761092,
+  "value": 1.1553350085199225,
   "fmt": "{:.3f}",
-  "text": "1.572",
-  "desc": "U*, beta=-1, delta=0.2",
+  "text": "1.155",
+  "desc": "U*, beta=-0.95, delta=0.2",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.755343
+  "recorded_at": 1798133823.4010546
  },
  "PfiveUOne": {
-  "value": 0.5768173628498112,
+  "value": 0.27318614882688713,
   "fmt": "{:.3f}",
-  "text": "0.577",
+  "text": "0.273",
   "desc": "U*, beta=1.0, delta=0.05",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.6974962
+  "recorded_at": 1798133823.3250048
  },
  "PfiveUZero": {
-  "value": 0.7650108722478653,
+  "value": 0.44553082401207866,
   "fmt": "{:.3f}",
-  "text": "0.765",
+  "text": "0.446",
   "desc": "U*, beta=0.0, delta=0.05",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.6957257
+  "recorded_at": 1798133823.3231184
  },
  "PfourMaxDev": {
-  "value": 1.3267469448416058,
+  "value": 5.52034716938179,
   "fmt": "{:.1f}",
-  "text": "1.3",
+  "text": "5.5",
   "desc": "largest change of U* across the channel, per cent",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.7636096
+  "recorded_at": 1798133823.4130032
  },
  "PoneBedOne": {
-  "value": 0.9790273394452611,
+  "value": 0.9435272911123013,
   "fmt": "{:.3f}",
-  "text": "0.979",
+  "text": "0.944",
   "desc": "U*, alpha=1.0, delta=0.05, bed only",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100864.3305304
+  "recorded_at": 1798133821.73243
  },
  "PoneBedOneMin": {
-  "value": 0.972965209224397,
+  "value": 0.9429900661119532,
   "fmt": "{:.3f}",
-  "text": "0.973",
+  "text": "0.943",
   "desc": "smallest U* above the bed alone, alpha = 1 (computed grid)",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.7357903
+  "recorded_at": 1798133823.371907
  },
  "PoneBedOneMinDelta": {
-  "value": 0.35,
+  "value": 0.1,
   "fmt": "{:.2f}",
-  "text": "0.35",
+  "text": "0.10",
   "desc": "gap of the smallest U*, alpha = 1, bed alone (computed grid)",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.7376544
+  "recorded_at": 1798133823.380739
  },
  "PoneBedOneUa": {
   "value": 1.0042565980854163,
@@ -708,106 +1194,106 @@
   "desc": "U_a* above the bed alone, alpha = 1, delta = 0.05",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.7394283
+  "recorded_at": 1798133823.3833432
  },
  "PoneBedRigid": {
-  "value": 0.289781138859656,
+  "value": -0.3609660256863261,
   "fmt": "{:.3f}",
-  "text": "0.290",
+  "text": "\\ensuremath{-0.361}",
   "desc": "U*, alpha=1000.0, delta=0.05, bed only",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100864.3377063
+  "recorded_at": 1798133821.7413256
  },
  "PoneBedTen": {
-  "value": 0.6164752690969256,
+  "value": 0.3009309880886815,
   "fmt": "{:.3f}",
-  "text": "0.616",
+  "text": "0.301",
   "desc": "U*, alpha=10.0, delta=0.05, bed only",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100864.3344028
+  "recorded_at": 1798133821.736689
  },
  "PoneWallOne": {
-  "value": 0.9867979730348413,
+  "value": 0.9588693099944087,
   "fmt": "{:.3f}",
-  "text": "0.987",
+  "text": "0.959",
   "desc": "U*, alpha=1.0, delta=0.05, h=2",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100864.3285644
+  "recorded_at": 1798133821.7299514
  },
  "PoneWallOnePt": {
-  "value": 0.9781999449528309,
+  "value": 0.9562687020644995,
   "fmt": "{:.3f}",
-  "text": "0.978",
+  "text": "0.956",
   "desc": "U*, alpha=1.0, delta=0.2, h=2",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.7415948
+  "recorded_at": 1798133823.3860219
  },
  "PoneWallRigid": {
-  "value": 0.31029343563378353,
+  "value": -0.3507367720962171,
   "fmt": "{:.3f}",
-  "text": "0.310",
+  "text": "\\ensuremath{-0.351}",
   "desc": "U*, alpha=1000.0, delta=0.05, h=2",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100864.335868
+  "recorded_at": 1798133821.7388709
  },
  "PoneWallRigidPt": {
-  "value": 0.6248944321385564,
+  "value": 0.3041593482058764,
   "fmt": "{:.3f}",
-  "text": "0.625",
+  "text": "0.304",
   "desc": "U*, alpha=1000.0, delta=0.2, h=2",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.7455902
+  "recorded_at": 1798133823.389851
  },
  "PoneWallTen": {
-  "value": 0.6488607027754492,
+  "value": 0.33963306826327977,
   "fmt": "{:.3f}",
-  "text": "0.649",
+  "text": "0.340",
   "desc": "U*, alpha=10.0, delta=0.05, h=2",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100864.3327663
+  "recorded_at": 1798133821.734544
  },
  "PoneWallTenPt": {
-  "value": 0.7460394616057071,
+  "value": 0.5434197586280072,
   "fmt": "{:.3f}",
-  "text": "0.746",
+  "text": "0.543",
   "desc": "U*, alpha=10.0, delta=0.2, h=2",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.743584
+  "recorded_at": 1798133823.3879333
  },
  "PsevenArrest": {
-  "value": 9.245161842067835,
+  "value": 2.155444031338066,
   "fmt": "{:.1f}",
-  "text": "9.2",
+  "text": "2.2",
   "desc": "C_s^b that stops the particle, delta=0.05, h=2",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.7045124
+  "recorded_at": 1798133823.3359585
  },
  "PsevenArrestPt": {
-  "value": 14.1774636178614,
+  "value": 3.527222204194755,
   "fmt": "{:.1f}",
-  "text": "14.2",
+  "text": "3.5",
   "desc": "C_s^b that stops the particle, delta=0.2, h=2",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.7573295
+  "recorded_at": 1798133823.4032066
  },
  "PsevenU": {
-  "value": 0.6488607027754492,
+  "value": 0.33963306826327977,
   "fmt": "{:.3f}",
-  "text": "0.649",
+  "text": "0.340",
   "desc": "U*, C_s^b=1.17, delta=0.05, h=2",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.7010877
+  "recorded_at": 1798133823.3287396
  },
  "PsevenUa": {
   "value": 0.7428733104599625,
@@ -816,43 +1302,70 @@
   "desc": "U_a*, delta=0.05, h=2",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.6993384
+  "recorded_at": 1798133823.3269043
  },
  "PsevenUtwo": {
-  "value": 0.5821679981787431,
+  "value": 0.05357375114939367,
   "fmt": "{:.3f}",
-  "text": "0.582",
+  "text": "0.054",
   "desc": "U*, C_s^b=2, delta=0.05, h=2",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.7027957
+  "recorded_at": 1798133823.3308423
+ },
+ "PsevenUtwoPt": {
+  "value": 0.35207657559731614,
+  "fmt": "{:.3f}",
+  "text": "0.352",
+  "desc": "U*, C_s^b=2, delta=0.2, h=2",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133823.3328156
  },
  "PsixCreepHigh": {
-  "value": -0.13823658596981575,
+  "value": -0.5551912529184961,
   "fmt": "{:+.3f}",
-  "text": "\\ensuremath{-0.138}",
+  "text": "\\ensuremath{-0.555}",
   "desc": "C_s^b U_b*, k*=100, delta=0.2",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.7142084
+  "recorded_at": 1798133823.3460627
  },
  "PsixCreepLow": {
-  "value": 0.0133444163901404,
+  "value": 0.054058267023057015,
   "fmt": "{:+.3f}",
-  "text": "+0.013",
+  "text": "+0.054",
   "desc": "C_s^b U_b*, k*=0.1, delta=0.2",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.7079675
+  "recorded_at": 1798133823.3409476
  },
  "PsixKmax": {
-  "value": 2.310476633059139,
+  "value": 0.5486608314658562,
   "fmt": "{:.1f}",
-  "text": "2.3",
+  "text": "0.5",
   "desc": "k* at the maximum of U*, delta = 0.2 (refined)",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.772519
+  "recorded_at": 1798132518.615003
+ },
+ "PsixUHigh": {
+  "value": 0.27747341407999326,
+  "fmt": "{:.3f}",
+  "text": "0.277",
+  "desc": "U*, k*=100, delta=0.2",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133823.425829
+ },
+ "PsixULow": {
+  "value": 0.7852163731084989,
+  "fmt": "{:.3f}",
+  "text": "0.785",
+  "desc": "U*, k*=0.1, delta=0.2",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133823.4228017
  },
  "PsixUaHigh": {
   "value": 0.8326646669984894,
@@ -861,7 +1374,7 @@
   "desc": "U_a*, k*=100, delta=0.2",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.7128575
+  "recorded_at": 1798133823.3433855
  },
  "PsixUaLow": {
   "value": 0.7311581060854419,
@@ -870,97 +1383,97 @@
   "desc": "U_a*, k*=0.1, delta=0.2",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.7063205
+  "recorded_at": 1798133823.3385544
  },
  "PsixUmax": {
-  "value": 0.7674632472544488,
+  "value": 0.7667816249659947,
   "fmt": "{:.3f}",
   "text": "0.767",
   "desc": "largest U* over k*, delta = 0.2",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.77412
+  "recorded_at": 1798132518.6172738
  },
  "PthreeCreepNarrow": {
-  "value": -0.0704912549151319,
+  "value": -0.34968501407435504,
   "fmt": "{:.3f}",
-  "text": "\\ensuremath{-0.070}",
+  "text": "\\ensuremath{-0.350}",
   "desc": "C_s^b U_b*, h1=h2=1.5, delta=0.05",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.6680543
+  "recorded_at": 1798133823.2841382
  },
  "PthreeCreepNone": {
-  "value": -0.10919865844669312,
+  "value": -0.4247429394549372,
   "fmt": "{:.3f}",
-  "text": "\\ensuremath{-0.109}",
+  "text": "\\ensuremath{-0.425}",
   "desc": "C_s^b U_b*, no walls, delta=0.05",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.675353
+  "recorded_at": 1798133823.2945316
  },
  "PthreeCreepWide": {
-  "value": -0.10883417721655336,
+  "value": -0.4248086720901836,
   "fmt": "{:.3f}",
-  "text": "\\ensuremath{-0.109}",
+  "text": "\\ensuremath{-0.425}",
   "desc": "C_s^b U_b*, h1=h2=5.0, delta=0.05",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.6717055
+  "recorded_at": 1798133823.2884688
  },
  "PthreeCross": {
-  "value": 0.3990780350567854,
+  "value": 0.6141069497234245,
   "fmt": "{:.2f}",
-  "text": "0.40",
+  "text": "0.61",
   "desc": "delta where U*/U*_bed = 1, h1 = h2 = 1.5",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.7658439
+  "recorded_at": 1798133823.4156082
  },
  "PthreeUNarrow": {
-  "value": 0.6652071904414515,
+  "value": 0.3860134312822283,
   "fmt": "{:.3f}",
-  "text": "0.665",
+  "text": "0.386",
   "desc": "U*, h1=h2=1.5, delta=0.05",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.6663406
+  "recorded_at": 1798133823.2817194
  },
  "PthreeUNarrowPt": {
-  "value": 0.7464012676276323,
+  "value": 0.5643838668857617,
   "fmt": "{:.3f}",
-  "text": "0.746",
+  "text": "0.564",
   "desc": "U*, h1=h2=1.5, delta=0.2",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.7514462
+  "recorded_at": 1798133823.3966088
  },
  "PthreeUNone": {
-  "value": 0.6164752690969256,
+  "value": 0.3009309880886815,
   "fmt": "{:.3f}",
-  "text": "0.616",
+  "text": "0.301",
   "desc": "U*, no walls, delta=0.05",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.6736004
+  "recorded_at": 1798133823.290284
  },
  "PthreeUNonePt": {
-  "value": 0.7199591404401438,
+  "value": 0.5085798354121764,
   "fmt": "{:.3f}",
-  "text": "0.720",
+  "text": "0.509",
   "desc": "U*, no walls, delta=0.2",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.7534373
+  "recorded_at": 1798133823.3987699
  },
  "PthreeUWide": {
-  "value": 0.6186945007953262,
+  "value": 0.3027200059217213,
   "fmt": "{:.3f}",
-  "text": "0.619",
+  "text": "0.303",
   "desc": "U*, h1=h2=5.0, delta=0.05",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.66984
+  "recorded_at": 1798133823.2865877
  },
  "PthreeUaOneNarrow": {
   "value": 0.8963336766323445,
@@ -969,7 +1482,7 @@
   "desc": "U_a*, h1=h2=1.5, delta=1",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.6772282
+  "recorded_at": 1798133823.2971542
  },
  "PthreeUaOneNone": {
   "value": 0.9526895402527925,
@@ -978,61 +1491,61 @@
   "desc": "U_a*, no walls, delta=1",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.6789749
+  "recorded_at": 1798133823.2997544
  },
  "PtwoCreepHigh": {
-  "value": -0.0291886495756985,
+  "value": -0.12449850691604207,
   "fmt": "{:.3f}",
-  "text": "\\ensuremath{-0.029}",
+  "text": "\\ensuremath{-0.124}",
   "desc": "C_s^b U_b*, k_b*=10.0, delta=0.05",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100864.3463843
+  "recorded_at": 1798133821.7548642
  },
  "PtwoCreepLow": {
-  "value": -0.19879880753576523,
+  "value": -0.8607632553959703,
   "fmt": "{:.3f}",
-  "text": "\\ensuremath{-0.199}",
+  "text": "\\ensuremath{-0.861}",
   "desc": "C_s^b U_b*, k_b*=0.1, delta=0.05",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100864.342329
+  "recorded_at": 1798133821.74921
  },
  "PtwoUHigh": {
-  "value": 0.8169932579200008,
+  "value": 0.7216834005796573,
   "fmt": "{:.3f}",
-  "text": "0.817",
+  "text": "0.722",
   "desc": "U*, k_b*=10.0, delta=0.05",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100864.3436992
+  "recorded_at": 1798133821.7511127
  },
  "PtwoUHighPt": {
-  "value": 0.8526490410963634,
+  "value": 0.7937171178142686,
   "fmt": "{:.3f}",
-  "text": "0.853",
+  "text": "0.794",
   "desc": "U*, k_b*=10.0, delta=0.2",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.7494984
+  "recorded_at": 1798133823.3943582
  },
  "PtwoULow": {
-  "value": 0.37633272833593817,
+  "value": -0.2856317195242669,
   "fmt": "{:.3f}",
-  "text": "0.376",
+  "text": "\\ensuremath{-0.286}",
   "desc": "U*, k_b*=0.1, delta=0.05",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100864.3395548
+  "recorded_at": 1798133821.7454624
  },
  "PtwoULowPt": {
-  "value": 0.5401420743602334,
+  "value": 0.05842114648661234,
   "fmt": "{:.3f}",
-  "text": "0.540",
+  "text": "0.058",
   "desc": "U*, k_b*=0.1, delta=0.2",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.747529
+  "recorded_at": 1798133823.3920867
  },
  "PtwoUaHigh": {
   "value": 0.8461819074956993,
@@ -1041,7 +1554,7 @@
   "desc": "U_a*, k_b*=10.0, delta=0.05",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100864.3450718
+  "recorded_at": 1798133821.7530704
  },
  "PtwoUaLow": {
   "value": 0.5751315358717034,
@@ -1050,7 +1563,7 @@
   "desc": "U_a*, k_b*=0.1, delta=0.05",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100864.3409507
+  "recorded_at": 1798133821.7473757
  },
  "ReverseWallOne": {
   "value": 1.3323939448080013,
@@ -1059,7 +1572,7 @@
   "desc": "centre-to-wall distance of the U_w* reversal, W=6, delta=1.0",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.767828
+  "recorded_at": 1798133823.4177027
  },
  "ReverseWallThree": {
   "value": 1.4487420138449354,
@@ -1068,7 +1581,7 @@
   "desc": "centre-to-wall distance of the U_w* reversal, W=6, delta=3.0",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.7699497
+  "recorded_at": 1798133823.4205778
  },
  "SlitDefault": {
   "value": 0.9726823658508704,
@@ -1077,7 +1590,7 @@
   "desc": "U*, slit h1=h2=2.0, no bed",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.6824913
+  "recorded_at": 1798133823.304196
  },
  "SlitNarrow": {
   "value": 0.9478750742658512,
@@ -1086,16 +1599,16 @@
   "desc": "U*, slit h1=h2=1.5, no bed",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.6807272
+  "recorded_at": 1798133823.3022869
  },
  "SlitWide": {
-  "value": 0.9978113505572231,
+  "value": 0.9978113505571555,
   "fmt": "{:.4f}",
   "text": "0.9978",
   "desc": "U*, slit h1=h2=5.0, no bed",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100865.6842928
+  "recorded_at": 1798133823.3105602
  },
  "SymBedErr": {
   "value": 0.0001785116762607064,
@@ -1104,7 +1617,7 @@
   "desc": "symmetry error, symBed",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1798111175.343522
+  "recorded_at": 1798133818.390441
  },
  "SymBedErrRot": {
   "value": 0.005881962389050033,
@@ -1113,7 +1626,7 @@
   "desc": "rotation symmetry error, symBed",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1798111175.353534
+  "recorded_at": 1798133818.3964398
  },
  "SymBedFxUz": {
   "value": -1.9000452899961284,
@@ -1122,7 +1635,7 @@
   "desc": "resistance Fx(Uz), symBed",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1798111175.333476
+  "recorded_at": 1798133818.3836303
  },
  "SymBedFzOy": {
   "value": 0.6303976430083686,
@@ -1131,7 +1644,7 @@
   "desc": "resistance Fz(Oy), symBed",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1798111175.3478312
+  "recorded_at": 1798133818.3944316
  },
  "SymBedFzUx": {
   "value": -1.899706170263272,
@@ -1140,7 +1653,7 @@
   "desc": "resistance Fz(Ux), symBed",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1798111175.341484
+  "recorded_at": 1798133818.3857167
  },
  "SymBedTyUz": {
   "value": 0.6266896677820476,
@@ -1149,7 +1662,7 @@
   "desc": "resistance Ty(Uz), symBed",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1798111175.3457222
+  "recorded_at": 1798133818.3923466
  },
  "SymRigidErr": {
   "value": 0.00212744784188601,
@@ -1158,7 +1671,7 @@
   "desc": "symmetry error, symRigid",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1798111175.3121414
+  "recorded_at": 1798133818.3671222
  },
  "SymRigidErrRot": {
   "value": 0.006071477782233714,
@@ -1167,7 +1680,7 @@
   "desc": "rotation symmetry error, symRigid",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1798111175.327781
+  "recorded_at": 1798133818.3727813
  },
  "SymRigidFxUz": {
   "value": -2.2390113760652675,
@@ -1176,7 +1689,7 @@
   "desc": "resistance Fx(Uz), symRigid",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1798111175.301453
+  "recorded_at": 1798133818.362983
  },
  "SymRigidFzOy": {
   "value": 0.6086506664063902,
@@ -1185,7 +1698,7 @@
   "desc": "resistance Fz(Oy), symRigid",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1798111175.3255017
+  "recorded_at": 1798133818.370778
  },
  "SymRigidFzUx": {
   "value": -2.2342581084741777,
@@ -1194,7 +1707,7 @@
   "desc": "resistance Fz(Ux), symRigid",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1798111175.309478
+  "recorded_at": 1798133818.3647707
  },
  "SymRigidTyUz": {
   "value": 0.6123460754046184,
@@ -1203,52 +1716,61 @@
   "desc": "resistance Ty(Uz), symRigid",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1798111175.3174825
+  "recorded_at": 1798133818.3690314
  },
  "TimeKbHigh": {
-  "value": 0.4390832597855601,
+  "value": 0.44373857087867213,
   "fmt": "{:.2f}",
   "text": "0.44",
-  "desc": "(tau - tau_inf) U0/a from delta=10 to 0.05, channel h=2, k_b*=10",
+  "desc": "(tau - tau_inf) U0/a from delta=10 to 0.2, no wall creep, h=2, k_b*=10",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100868.4615932
+  "recorded_at": 1798133824.2885163
  },
  "TimeKbLow": {
-  "value": 0.7909995380043914,
+  "value": 2.5179236477789706,
   "fmt": "{:.2f}",
-  "text": "0.79",
+  "text": "2.52",
   "desc": "(tau - tau_inf) U0/a from delta=10 to 0.05, channel h=2, k_b*=0.1",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100868.4593246
+  "recorded_at": 1798132519.9148846
+ },
+ "TimeKbUnit": {
+  "value": 0.7920082810545457,
+  "fmt": "{:.2f}",
+  "text": "0.79",
+  "desc": "(tau - tau_inf) U0/a from delta=10 to 0.2, no wall creep, h=2, k_b*=1",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.2854238
  },
  "TimeOne": {
-  "value": 0.31035532130516086,
+  "value": 0.3248466060490356,
   "fmt": "{:.2f}",
-  "text": "0.31",
-  "desc": "(tau - tau_inf) U0/a from delta=10 to 0.05, channel h=2, alpha=1",
+  "text": "0.32",
+  "desc": "(tau - tau_inf) U0/a from delta=10 to 0.2, no wall creep, h=2, alpha=1",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100868.4515338
+  "recorded_at": 1798133824.2772079
  },
  "TimeRigid": {
-  "value": 0.6851090612533954,
+  "value": 0.7948823075268328,
   "fmt": "{:.2f}",
-  "text": "0.69",
-  "desc": "(tau - tau_inf) U0/a from delta=10 to 0.05, channel h=2, alpha=1000",
+  "text": "0.79",
+  "desc": "(tau - tau_inf) U0/a from delta=10 to 0.2, no wall creep, h=2, alpha=1000",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100868.4569316
+  "recorded_at": 1798133824.2826817
  },
  "TimeTen": {
-  "value": 0.5287646566949178,
+  "value": 0.6194314104847044,
   "fmt": "{:.2f}",
-  "text": "0.53",
-  "desc": "(tau - tau_inf) U0/a from delta=10 to 0.05, channel h=2, alpha=10",
+  "text": "0.62",
+  "desc": "(tau - tau_inf) U0/a from delta=10 to 0.2, no wall creep, h=2, alpha=10",
   "unit": "",
   "source": "code/record_results.py",
-  "recorded_at": 1798100868.4542613
+  "recorded_at": 1798133824.2799551
  },
  "ValBassetErr": {
   "value": 8.881784197001252e-16,
@@ -1257,7 +1779,7 @@
   "desc": "validation basset: rel. diff",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1798111175.105328
+  "recorded_at": 1798133818.2695596
  },
  "ValBassetPresent": {
   "value": 0.8750000000000008,
@@ -1266,7 +1788,7 @@
   "desc": "validation basset: present",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1798111175.090289
+  "recorded_at": 1798133818.265456
  },
  "ValBassetRef": {
   "value": 0.875,
@@ -1275,7 +1797,7 @@
   "desc": "validation basset: reference",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1798111175.0981915
+  "recorded_at": 1798133818.2675428
  },
  "ValBrennerAErr": {
   "value": 1.5543122344752192e-15,
@@ -1284,7 +1806,7 @@
   "desc": "validation brennerA: rel. diff",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1798111175.141601
+  "recorded_at": 1798133818.2947648
  },
  "ValBrennerAPresent": {
   "value": 2.669535613704068,
@@ -1293,7 +1815,7 @@
   "desc": "validation brennerA: present",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1798111175.129266
+  "recorded_at": 1798133818.2905834
  },
  "ValBrennerARef": {
   "value": 2.6695356137040633,
@@ -1302,7 +1824,7 @@
   "desc": "validation brennerA: reference",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1798111175.1334746
+  "recorded_at": 1798133818.2925048
  },
  "ValBrennerBErr": {
   "value": 3.044263570117778e-07,
@@ -1311,7 +1833,7 @@
   "desc": "validation brennerB: rel. diff",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1798111175.157405
+  "recorded_at": 1798133818.3005185
  },
  "ValBrennerBPresent": {
   "value": 10.440542906315326,
@@ -1320,7 +1842,7 @@
   "desc": "validation brennerB: present",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1798111175.145552
+  "recorded_at": 1798133818.2965567
  },
  "ValBrennerBRef": {
   "value": 10.44053972793985,
@@ -1329,7 +1851,7 @@
   "desc": "validation brennerB: reference",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1798111175.1533096
+  "recorded_at": 1798133818.298372
  },
  "ValBrockErr": {
   "value": 3.552713678800501e-15,
@@ -1338,7 +1860,7 @@
   "desc": "validation brock: rel. diff",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1798111175.1214712
+  "recorded_at": 1798133818.288714
  },
  "ValBrockPresent": {
   "value": 0.3038961038961049,
@@ -1347,7 +1869,7 @@
   "desc": "validation brock: present",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1798111175.1133184
+  "recorded_at": 1798133818.2842607
  },
  "ValBrockRef": {
   "value": 0.30389610389610383,
@@ -1356,7 +1878,7 @@
   "desc": "validation brock: reference",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1798111175.1173573
+  "recorded_at": 1798133818.2861648
  },
  "ValFaltasErr": {
   "value": 0.001321562599258197,
@@ -1365,7 +1887,7 @@
   "desc": "validation faltas: rel. diff",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1798111175.189549
+  "recorded_at": 1798133818.321084
  },
  "ValFaltasPresent": {
   "value": 1.2404111173873336,
@@ -1374,7 +1896,7 @@
   "desc": "validation faltas: present",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1798111175.1854978
+  "recorded_at": 1798133818.3150053
  },
  "ValFaltasRef": {
   "value": 1.238774,
@@ -1383,7 +1905,7 @@
   "desc": "validation faltas: reference",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1798111175.1875088
+  "recorded_at": 1798133818.3170161
  },
  "ValIndepErr": {
   "value": 5.329070518200751e-15,
@@ -1392,7 +1914,7 @@
   "desc": "validation indep: rel. diff",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1798111175.1754394
+  "recorded_at": 1798133818.3100612
  },
  "ValIndepPresent": {
   "value": 1.2270722506328617,
@@ -1401,7 +1923,7 @@
   "desc": "validation indep: present",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1798111175.165462
+  "recorded_at": 1798133818.3027883
  },
  "ValIndepRef": {
   "value": 1.227072250632855,
@@ -1410,7 +1932,7 @@
   "desc": "validation indep: reference",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1798111175.1734555
+  "recorded_at": 1798133818.3047078
  },
  "ValKehInsErr": {
   "value": 5.483144516316152e-06,
@@ -1419,7 +1941,7 @@
   "desc": "validation kehIns: rel. diff",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1798111175.2095044
+  "recorded_at": 1798133818.3270433
  },
  "ValKehInsPresent": {
   "value": 0.8684452381631449,
@@ -1428,7 +1950,7 @@
   "desc": "validation kehIns: present",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1798111175.1972656
+  "recorded_at": 1798133818.323091
  },
  "ValKehInsRef": {
   "value": 0.86845,
@@ -1437,7 +1959,7 @@
   "desc": "validation kehIns: reference",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1798111175.2014093
+  "recorded_at": 1798133818.325114
  },
  "ValKehIsoErr": {
   "value": 8.397779672764116e-07,
@@ -1446,7 +1968,7 @@
   "desc": "validation kehIso: rel. diff",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1798111175.2276947
+  "recorded_at": 1798133818.3332145
  },
  "ValKehIsoPresent": {
   "value": 1.0088991527480087,
@@ -1455,7 +1977,7 @@
   "desc": "validation kehIso: present",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1798111175.2174199
+  "recorded_at": 1798133818.3288164
  },
  "ValKehIsoRef": {
   "value": 1.0089,
@@ -1464,7 +1986,7 @@
   "desc": "validation kehIso: reference",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1798111175.2254903
+  "recorded_at": 1798133818.3306315
  },
  "ValKehSlitErr": {
   "value": 0.00014495608868192456,
@@ -1473,7 +1995,7 @@
   "desc": "validation kehSlit: rel. diff",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1798111175.245522
+  "recorded_at": 1798133818.343783
  },
  "ValKehSlitPresent": {
   "value": 0.9861129223547577,
@@ -1482,7 +2004,7 @@
   "desc": "validation kehSlit: present",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1798111175.2333055
+  "recorded_at": 1798133818.3351922
  },
  "ValKehSlitRef": {
   "value": 0.98597,
@@ -1491,7 +2013,7 @@
   "desc": "validation kehSlit: reference",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1798111175.237458
+  "recorded_at": 1798133818.337147
  },
  "ValRecipErr": {
   "value": 1.2114624192705037e-08,
@@ -1500,7 +2022,7 @@
   "desc": "validation recip: rel. diff",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1798111175.2615228
+  "recorded_at": 1798133818.3500364
  },
  "ValRecipPresent": {
   "value": 0.7394053346719116,
@@ -1509,7 +2031,7 @@
   "desc": "validation recip: present",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1798111175.2476797
+  "recorded_at": 1798133818.345947
  },
  "ValRecipRef": {
   "value": 0.739405325714294,
@@ -1518,7 +2040,7 @@
   "desc": "validation recip: reference",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1798111175.2534559
+  "recorded_at": 1798133818.3479164
  },
  "ValSlipMFSErr": {
   "value": 6.42792996607966e-08,
@@ -1527,7 +2049,7 @@
   "desc": "validation slipMFS: rel. diff",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1798111175.2775095
+  "recorded_at": 1798133818.3558888
  },
  "ValSlipMFSPresent": {
   "value": 3.8781999934210947,
@@ -1536,7 +2058,7 @@
   "desc": "validation slipMFS: present",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1798111175.2636821
+  "recorded_at": 1798133818.3520043
  },
  "ValSlipMFSRef": {
   "value": 3.8781997441331315,
@@ -1545,6 +2067,330 @@
   "desc": "validation slipMFS: reference",
   "unit": "",
   "source": "code/validation.py",
-  "recorded_at": 1798111175.2696831
+  "recorded_at": 1798133818.353919
+ },
+ "WcArrestBed": {
+  "value": 3.527222204194755,
+  "fmt": "{:.1f}",
+  "text": "3.5",
+  "desc": "C_s^b that stops it, delta=0.2, h=2, no wall creep",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.3484008
+ },
+ "WcArrestWall": {
+  "value": -0.743793023396369,
+  "fmt": "{:.2f}",
+  "text": "\\ensuremath{-0.74}",
+  "desc": "C_s^w that stops the particle on the axis, delta=0.2, h=2",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.3463185
+ },
+ "WcBed": {
+  "value": -0.2697247278866367,
+  "fmt": "{:+.3f}",
+  "text": "\\ensuremath{-0.270}",
+  "desc": "C_s^b U_b* (surface + fibre), delta=0.2, h=2",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.333217
+ },
+ "WcBedAlone": {
+  "value": 0.5085798354121764,
+  "fmt": "{:.3f}",
+  "text": "0.509",
+  "desc": "U*, bed alone, delta=0.2",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.353218
+ },
+ "WcBedAloneCreep": {
+  "value": -0.29534301758535425,
+  "fmt": "{:+.3f}",
+  "text": "\\ensuremath{-0.295}",
+  "desc": "C_s^b U_b*, bed alone, delta=0.2",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.355444
+ },
+ "WcBedAloneFibre": {
+  "value": -0.21137930502796784,
+  "fmt": "{:+.3f}",
+  "text": "\\ensuremath{-0.211}",
+  "desc": "fibre share, bed alone, delta=0.2",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.359404
+ },
+ "WcBetaMinusOneFibre": {
+  "value": -0.2846959210011294,
+  "fmt": "{:+.3f}",
+  "text": "\\ensuremath{-0.285}",
+  "desc": "fibre creep share, beta=-0.95",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.3874993
+ },
+ "WcBetaMinusOneSurf": {
+  "value": 0.5181123118139169,
+  "fmt": "{:+.3f}",
+  "text": "+0.518",
+  "desc": "surface creep share, beta=-0.95, delta=0.2",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.385449
+ },
+ "WcBetaMinusOneUa": {
+  "value": 0.921918617707135,
+  "fmt": "{:.3f}",
+  "text": "0.922",
+  "desc": "U_a*, beta=-0.95, delta=0.2",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.383266
+ },
+ "WcBetaOneFibre": {
+  "value": -0.19899954803351322,
+  "fmt": "{:+.3f}",
+  "text": "\\ensuremath{-0.199}",
+  "desc": "fibre creep share, beta=1.0",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.4029527
+ },
+ "WcBetaOneSurf": {
+  "value": -0.10761426886589052,
+  "fmt": "{:+.3f}",
+  "text": "\\ensuremath{-0.108}",
+  "desc": "surface creep share, beta=1.0, delta=0.2",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.4009235
+ },
+ "WcBetaOneUa": {
+  "value": 0.8042031122794837,
+  "fmt": "{:.3f}",
+  "text": "0.804",
+  "desc": "U_a*, beta=1.0, delta=0.2",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.398451
+ },
+ "WcBetaZeroFibre": {
+  "value": -0.21030967958422145,
+  "fmt": "{:+.3f}",
+  "text": "\\ensuremath{-0.210}",
+  "desc": "fibre creep share, beta=0.0",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.3961062
+ },
+ "WcBetaZeroSurf": {
+  "value": -0.0,
+  "fmt": "{:+.3f}",
+  "text": "\\ensuremath{-0.000}",
+  "desc": "surface creep share, beta=0.0, delta=0.2",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.391679
+ },
+ "WcBetaZeroUa": {
+  "value": 0.8274386653515985,
+  "fmt": "{:.3f}",
+  "text": "0.827",
+  "desc": "U_a*, beta=0.0, delta=0.2",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.3895361
+ },
+ "WcFibre": {
+  "value": -0.2026197029777,
+  "fmt": "{:+.3f}",
+  "text": "\\ensuremath{-0.203}",
+  "desc": "fibre bed creep share, delta=0.2, h=2",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.3375256
+ },
+ "WcKbHigh": {
+  "value": 1.6485250118372339,
+  "fmt": "{:.3f}",
+  "text": "1.649",
+  "desc": "U* with C_s^w=1.17, k_b*=10.0, delta=0.2",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.3670037
+ },
+ "WcKbHighCreep": {
+  "value": -0.07841240940970716,
+  "fmt": "{:+.3f}",
+  "text": "\\ensuremath{-0.078}",
+  "desc": "C_s^b U_b*, k_b*=10.0, delta=0.2",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.3692827
+ },
+ "WcKbUnit": {
+  "value": 1.2429748438212938,
+  "fmt": "{:.3f}",
+  "text": "1.243",
+  "desc": "U* with C_s^w=1.17, k_b*=1.0, delta=0.2",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.3615475
+ },
+ "WcKbUnitCreep": {
+  "value": -0.38845524401524345,
+  "fmt": "{:+.3f}",
+  "text": "\\ensuremath{-0.388}",
+  "desc": "C_s^b U_b*, k_b*=1.0, delta=0.2",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.3640244
+ },
+ "WcPerUnit": {
+  "value": 0.7306061518923626,
+  "fmt": "{:.3f}",
+  "text": "0.731",
+  "desc": "U_w* per unit C_s^w, delta=0.2, h=2",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.3418121
+ },
+ "WcSurf": {
+  "value": -0.06710502490893672,
+  "fmt": "{:+.4f}",
+  "text": "\\ensuremath{-0.0671}",
+  "desc": "surface bed creep share, delta=0.2, h=2",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.3354552
+ },
+ "WcTimeOne": {
+  "value": -5.77297903244693,
+  "fmt": "{:.2f}",
+  "text": "\\ensuremath{-5.77}",
+  "desc": "(tau - tau_inf) U0/a from delta=10 to 0.2 with wall creep, alpha=1",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.293914
+ },
+ "WcTimeRigid": {
+  "value": -5.612349972924424,
+  "fmt": "{:.2f}",
+  "text": "\\ensuremath{-5.61}",
+  "desc": "(tau - tau_inf) U0/a from delta=10 to 0.2 with wall creep, alpha=1000",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.3032777
+ },
+ "WcTimeTen": {
+  "value": -5.679345332451177,
+  "fmt": "{:.2f}",
+  "text": "\\ensuremath{-5.68}",
+  "desc": "(tau - tau_inf) U0/a from delta=10 to 0.2 with wall creep, alpha=10",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.2987053
+ },
+ "WcTotal": {
+  "value": 1.3982289563420713,
+  "fmt": "{:.3f}",
+  "text": "1.398",
+  "desc": "U* with all creeps, delta=0.2, h=2",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.3438735
+ },
+ "WcTotalOne": {
+  "value": 2.231307289600785,
+  "fmt": "{:.3f}",
+  "text": "2.231",
+  "desc": "U* with all creeps, delta=1, h=2",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.3505566
+ },
+ "WcUa": {
+  "value": 0.8131444865146439,
+  "fmt": "{:.3f}",
+  "text": "0.813",
+  "desc": "U_a*, alpha=10, delta=0.2, h=2",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.3302655
+ },
+ "WcWNarrow": {
+  "value": 1.4519410135622866,
+  "fmt": "{:.3f}",
+  "text": "1.452",
+  "desc": "U* with C_s^w=1.17, h=1.5, delta=0.2",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.3715482
+ },
+ "WcWNarrowUw": {
+  "value": 0.7585958518602779,
+  "fmt": "{:.3f}",
+  "text": "0.759",
+  "desc": "U_w* per unit C_s^w, h=1.5, delta=0.2",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.3737898
+ },
+ "WcWWide": {
+  "value": 0.7786901872477916,
+  "fmt": "{:.3f}",
+  "text": "0.779",
+  "desc": "U* with C_s^w=1.17, h=5.0, delta=0.2",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.3789444
+ },
+ "WcWWideUw": {
+  "value": 0.228799259494523,
+  "fmt": "{:.3f}",
+  "text": "0.229",
+  "desc": "U_w* per unit C_s^w, h=5.0, delta=0.2",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.3812182
+ },
+ "WcWall": {
+  "value": 0.8548091977140642,
+  "fmt": "{:+.3f}",
+  "text": "+0.855",
+  "desc": "C_s^w U_w*, delta=0.2, h=2",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.3397248
+ },
+ "WcWallOne": {
+  "value": 2.2561821627436505,
+  "fmt": "{:.3f}",
+  "text": "2.256",
+  "desc": "U* with C_s^w=1.17, alpha=1.0, delta=0.2, h=2",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.2911036
+ },
+ "WcWallRigid": {
+  "value": 0.9042853718236483,
+  "fmt": "{:.3f}",
+  "text": "0.904",
+  "desc": "U* with C_s^w=1.17, alpha=1000.0, delta=0.2, h=2",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.300786
+ },
+ "WcWallTen": {
+  "value": 1.3982289563420713,
+  "fmt": "{:.3f}",
+  "text": "1.398",
+  "desc": "U* with C_s^w=1.17, alpha=10.0, delta=0.2, h=2",
+  "unit": "",
+  "source": "code/record_results.py",
+  "recorded_at": 1798133824.2961612
  }
 }
