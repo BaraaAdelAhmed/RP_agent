@@ -2,7 +2,8 @@
 
 ## Inline tables
 
-- nothing to do
+- inlined tables/lit_normal into main.tex and removed tables/lit_normal.tex
+- inlined tables/lit_parallel into main.tex and removed tables/lit_parallel.tex
 
 ## Figures folder
 
@@ -10,11 +11,11 @@
 
 ## Dead code
 
-- main.tex: 4 comment line(s) removed
+- nothing to do
 
 ## Line breaks
 
-- nothing to do
+- main.tex: 9 line break(s) inside paragraphs/rows removed
 
 ## Float placement
 
@@ -23,7 +24,7 @@
 ## Margins and figure widths
 
 - main.tex: page margins set to 2cm (letterpaper)
-- sections/results.tex: 5 figure width(s) set from the figure's natural size
+- main.tex: 9 figure width(s) set from the figure's natural size
 
 ## Equation alignment
 
@@ -31,4 +32,8 @@
 
 ## Appendix equation numbers
 
-- sections/appendix.tex: 1 unnumbered appendix equation(s) numbered
+- main.tex: 1 unnumbered appendix equation(s) numbered
+
+## Numbers typed into the text
+
+- main.tex: 352 number macro(s) replaced by their values

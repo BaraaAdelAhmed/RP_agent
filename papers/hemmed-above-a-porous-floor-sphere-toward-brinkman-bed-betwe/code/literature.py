@@ -9,7 +9,7 @@ Chen (2003, AIChE J. 49, 2283), Tables 1, 2 and 3 (C_t = C_m = 0). The single wa
 the bed solver (the wall is the plane z = 0, gradient along x); the slit uses the wall collocation of the channel
 solver with no bed.
 
-The script writes the two tables to tables/*.tex (inputs of sections/results.tex), records the largest differences
+The script writes the two tables to results/tables/*.tex (their values are typed in main.tex), records the largest differences
 as \\val macros, and caches the computed values in figure_src/data/literature.json (pass --fresh to recompute).
 Run with `python3 scripts/rp.py run <slug> code/literature.py`.
 """
@@ -27,7 +27,7 @@ from solver import Thermophoresis, brock    # noqa: E402
 
 ROOT = HERE.parent
 OUT = ROOT / 'figure_src' / 'data' / 'literature.json'
-TAB = ROOT / 'tables'
+TAB = ROOT / 'results' / 'tables'  # generated copies; the tables are typed in main.tex
 
 # Faltas et al. (2023), solid plate (lambda -> inf), C_hs = 0
 ES1 = {'a_over_z': [0.1, 0.3, 0.5, 0.7, 0.9],             # Table I, C_t* = 2 C_m* = 0.02
@@ -97,7 +97,7 @@ def f5(x):
 
 
 def write_tables(V):
-    TAB.mkdir(exist_ok=True)
+    TAB.mkdir(parents=True, exist_ok=True)
     errs = {'n': [], 'one': [], 'slit': [], 'slitwide': []}
     L = [r'\begin{tabular}{lcccc}', r'\toprule',
          r' & \multicolumn{2}{c}{$k^*=0$} & \multicolumn{2}{c}{$k^*=10$}\\',
