@@ -5,7 +5,9 @@ Computed values are drawn as symbols; the lines through them are shape-preservin
 interpolated curves) is written to figure_src/data/<stem>__<panel>.csv for `rp.py curves`; the computed points are
 written to figure_src/data/points/<stem>__<panel>.csv.
 
-U* = U/U0 is positive toward the bed. U = U_a + C_s^b U_b + C_s^w U_w (exact superposition).
+U* = U/U0 is positive toward the bed. U = U_a + C_s^b U_b + C_s^w U_w (exact superposition), where U_b is the whole
+bed creep per unit C_s^b (on the surface and, with C_f = C_s^b/3, along the fibres). Channel figures include the wall
+creep C_s^w = 1.17 unless the caption says otherwise.
 """
 import sys
 from pathlib import Path
@@ -30,6 +32,7 @@ COLS = ['#0072B2', '#D55E00', '#009E73', '#CC79A7', '#E69F00', '#000000']
 STYLES = ['-', '--', '-.', (0, (1, 1)), (0, (5, 1, 1, 1)), (0, (3, 1, 1, 1, 1, 1))]
 MARKS = ['o', 's', '^', 'D', 'v', 'x']
 CB_DEF = 1.17
+CW_DEF = 1.17
 ONE = 3.4      # column width (in)
 TWO = 7.0
 
@@ -135,18 +138,15 @@ def fig_p1(R):
         for a in (1.0, 3.0, 10.0, 30.0, 1000.0):
             prs = pick(R, 'P1', alpha=a, h1=2.0) if walls else pick(R, 'P1', alpha=a, h1=None)
             if prs:
-                fam.append((rf"$\alpha={a:g}$", *curve(prs)))
+                fam.append((rf"$\alpha={a:g}$", *curve(prs, Cw=CW_DEF if walls else 0.0)))
         plot_family(ax, fam, stem='p1_permeability', panel=panel)
         dax(ax)
-        if walls:
-            s = slit_value(R, 2.0)
-            if s is not None:
-                ax.axhline(s, color='0.5', lw=0.6, ls=':')
-                ax.text(0.06, s - 0.012, 'walls only', ha='left', va='top', fontsize=7, color='0.4')
-        else:
+        if not walls:
             ax.axhline(1.0, color='0.5', lw=0.6, ls=':')
         ax.text(0.03, 0.95, f"({panel})", transform=ax.transAxes, va='top')
     axs[0].set_ylabel(r'$U^*$')
+    for ax in axs:
+        ax.axvspan(0.05, 0.2, color='0.93', lw=0, zorder=0)       # gaps below one radius-fifth: model limit
     lo, hi = axs[0].get_ylim()
     axs[0].set_ylim(lo, hi + 0.12 * (hi - lo))  # headroom for the panel labels
     axs[1].legend(loc='center left', bbox_to_anchor=(1.02, 0.5), frameon=False)
@@ -154,18 +154,28 @@ def fig_p1(R):
     finish(fig, 'p1_permeability')
 
 
-def simple_delta_fig(R, stem, fig_id, key, values, labfmt, extra=None, ylab=r'$U^*$', base=None):
+def simple_delta_fig(R, stem, fig_id, key, values, labfmt, extra=None, ylab=r'$U^*$', base=None, Cw=CW_DEF,
+                     nocreep=False):
+    """One family against delta; with nocreep, the same cases without bed creep as thin dashed lines."""
     fig, ax = plt.subplots(figsize=(ONE, 2.5))
-    fam = []
+    fam, fam0 = [], []
     for v in values:
         prs = pick(R, fig_id, **{key: v}) if fig_id else []
         if base is not None and abs(v - base[0]) < 1e-12:
             prs = base[1]
         if prs:
-            fam.append((labfmt(v), *curve(prs)))
+            fam.append((labfmt(v), *curve(prs, Cw=Cw)))
+            if nocreep:
+                fam0.append((labfmt(v) + ' no bed creep', *curve(prs, Cb=0.0, Cw=Cw)))
     if extra:
         fam += extra
     plot_family(ax, fam, stem=stem, panel='a')
+    for i, (lab, xs, ys) in enumerate(fam0):
+        xg, yg = smooth(xs, ys)
+        ax.plot(xg, yg, color=COLS[i % 6], ls=(0, (2, 1.5)), lw=0.7)
+    if fam0:
+        save_csv(stem, 'a0', 'delta', [(l, *smooth(x, y)) for l, x, y in fam0])
+    ax.axvspan(0.05, 0.2, color='0.93', lw=0, zorder=0)
     dax(ax)
     ax.set_ylabel(ylab)
     ax.legend(loc='center left', bbox_to_anchor=(1.02, 0.5), frameon=False)
@@ -180,34 +190,40 @@ def fig_p2(R):
 
 
 def fig_p3(R):
-    """(a) U* on the channel axis for three widths and without walls; (b) the wall factor U*/U*_bed (the ratio to
-    the bed-only value at the same gap), which magnifies the effect of the walls."""
+    """(a) U* on the channel axis without wall creep: two widths, insulated walls and no walls (the screening of
+    the bed creep by the walls); (b) the full velocity with wall creep C_s^w = 1.17 for four widths."""
     fig, axs = plt.subplots(1, 2, figsize=(TWO, 2.5))
     bed = pick(R, 'P1', alpha=10.0, h1=None)
     xb, yb = curve(bed)
     fam_a, fam_b = [], []
     for w in (1.5, 2.0, 3.0, 5.0):
         prs = pick(R, 'P3', h1=w) if w != 2.0 else pick(R, 'P1', alpha=10.0, h1=2.0)
-        xs, ys = curve(prs)
-        if w in (1.5, 2.0):                 # h = 3 and 5 are shown in (b), where they are distinguishable
-            fam_a.append((rf"$h_1=h_2={w:g}$", xs, ys))
-        yb_i = np.interp(np.log(xs), np.log(xb), yb)
-        fam_b.append((rf"$h_1=h_2={w:g}$", xs, ys / yb_i))
+        if w in (1.5, 2.0):
+            fam_a.append((rf"$h_1=h_2={w:g}$", *curve(prs)))
+        fam_b.append((rf"$h_1=h_2={w:g}$", *curve(prs, Cw=CW_DEF)))
+    ins = pick(R, 'INS', h1=2.0)
+    idx_a = [0, 1]
+    if ins:
+        fam_a.append((r"$h_1=h_2=2$, insulated", *curve(ins)))
+        idx_a.append(3)
     fam_a.append((r"no walls", xb, yb))
-    plot_family(axs[0], fam_a, stem='p3_channel_width', panel='a', idx=[0, 1, 4])
+    idx_a.append(4)
+    fam_b.append((r"no walls", xb, yb))
+    plot_family(axs[0], fam_a, stem='p3_channel_width', panel='a', idx=idx_a)
     for i, w in enumerate((1.5, 2.0)):
         sv = slit_value(R, w)
         if sv is not None:
             axs[0].plot([10.0], [sv], '<', color=COLS[i], ms=4, clip_on=False)
-    plot_family(axs[1], fam_b, stem='p3_channel_width', panel='b')
+    plot_family(axs[1], fam_b, stem='p3_channel_width', panel='b', idx=[0, 1, 2, 5, 4])
     axs[1].axhline(1.0, color='0.5', lw=0.5)
-    for ax, lab in ((axs[0], r'$U^*$'), (axs[1], r'$U^*/U^*_{\mathrm{bed}}$')):
+    for ax in axs:
+        ax.axvspan(0.05, 0.2, color='0.93', lw=0, zorder=0)
         dax(ax)
-        ax.set_ylabel(lab)
-    axs[0].text(0.03, 0.95, '(a)', transform=axs[0].transAxes, va='top')
-    axs[1].text(0.95, 0.95, '(b)', transform=axs[1].transAxes, va='top', ha='right')
+        ax.set_ylabel(r'$U^*$')
+    axs[0].text(0.03, 0.95, '(a) no wall creep', transform=axs[0].transAxes, va='top')
+    axs[1].text(0.03, 0.95, '(b) $C_s^w=1.17$', transform=axs[1].transAxes, va='top')
     axs[0].legend(loc='lower right', frameon=False)
-    axs[1].legend(loc='lower left', frameon=False)
+    axs[1].legend(loc='center left', bbox_to_anchor=(1.02, 0.5), frameon=False)
     fig.subplots_adjust(wspace=0.3)
     finish(fig, 'p3_channel_width')
 
@@ -246,8 +262,8 @@ def fig_p4(R):
 
 def fig_p5(R):
     base = (0.5, pick(R, 'P1', alpha=10.0, h1=2.0))
-    fig, ax = simple_delta_fig(R, 'p5_stress_jump', 'P5', 'beta', (-1.0, -0.5, 0.0, 1.0),
-                               lambda v: rf"$\beta={v:g}$", base=base)
+    fig, ax = simple_delta_fig(R, 'p5_stress_jump', 'P5', 'beta', (-0.95, -0.5, 0.0, 0.5, 1.0),
+                               lambda v: rf"$\beta={v:g}$", base=base, Cw=0.0, nocreep=True)
     lo, hi = ax.get_ylim()
     ax.set_ylim(lo, hi + 0.12 * (hi - lo))  # headroom for the panel label
     ax.text(0.03, 0.95, '(a)', transform=ax.transAxes, va='top')

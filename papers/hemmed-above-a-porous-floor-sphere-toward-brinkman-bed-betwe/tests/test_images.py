@@ -128,3 +128,33 @@ def test_keh_chen_2003_single_wall():
                 s = Thermophoresis(Floor('rigid'), 1 / d, kb, kp, N=14 if d < 0.7 else 18, mmax=4, d=(1, 0, 0))
                 r = s.solve(('Ux', 'Oy'))
                 close(-r["Ux"] / brock(kp), ref, rtol=0.0, atol=5.01e-6, what=f"Keh-Chen (5 printed digits) kb={kb} k*={kp} a/b={d}")
+
+
+def test_floor_conditions_with_fibre_creep():
+    """Creep along the fibres (fc) enters the normal stress through the modified bed pressure p~ = p - ad fc T;
+    surface creep (surf) enters the jump. Both are checked against the floor conditions on the floor."""
+    s = 1.4
+    fl = Floor('brinkman', gam=1.7, ad=60., gs=1.3, gn=2.1, S=3.2, surf=0.7, fc=0.45)
+    K = fl.kern(*nodes(s, 10, rho_max=3))
+    pts = np.array([[0.3, 0.2], [1.1, -0.4], [-0.7, 0.6], [2., 1.]]).T
+    rho, phi, z0 = np.hypot(*pts), np.arctan2(pts[1], pts[0]), np.zeros(4)
+    for kind, m, j in [('gz', 0, 0), ('pot', 1, 2), ('gd', 3, 2)]:
+        cl = np.exp(-K.k * s) * K.k ** (m + 1) * (0.3 + 0.1j) / (1 + K.k)
+        creep = Spec({(m, '+k'): (cl, 0 * cl)})
+        R, T = fl.respond(incident(kind, m, j, K, s), K, creep)
+        inc = incident(kind, m, j, K, s)
+        ui, gi, pi_ = field_values(inc, K, rho, phi, z0)
+        ur, gr, pr = field_values(R, K, rho, phi, z0)
+        ub, gb, pb = field_values(T, K, rho, phi, z0)
+        c, _, _ = field_values(Field(creep, Spec(), Spec(), Spec()), K, rho, phi, z0, grad=False)
+        th = Spec({(m, '+k'): (cl / (1j * K.k), 0 * cl)})                 # the floor temperature, cl = i k T
+        _, _, T0 = field_values(Field(Spec(), Spec(), Spec(), th), K, rho, phi, z0, grad=False)
+        u1, g1, p1 = ui + ur, gi + gr, pi_ + pr
+        t1 = np.array([g1[0, 2] + g1[2, 0], g1[1, 2] + g1[2, 1], -p1 + 2 * g1[2, 2]])
+        t2 = np.array([fl.gs * (gb[0, 2] + gb[2, 0]), fl.gs * (gb[1, 2] + gb[2, 1]),
+                       -(pb + fl.ad * fl.fc * T0) + 2 * fl.gn * gb[2, 2]])
+        su, st = np.max(abs(u1)), np.max(abs(t1))
+        close(np.max(abs(u1 - ub)) / su, 0.0, atol=1e-12, what="velocity continuity")
+        close(np.max(abs(t1[2] - t2[2])) / st, 0.0, atol=1e-12, what="normal stress with fibre creep")
+        close(np.max(abs(t1[:2] - t2[:2] - fl.S * (u1[:2] - fl.surf * c[:2]))) / st, 0.0, atol=1e-12,
+              what="stress jump with surface creep")

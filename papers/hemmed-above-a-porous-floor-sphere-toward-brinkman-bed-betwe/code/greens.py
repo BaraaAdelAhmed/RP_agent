@@ -9,7 +9,8 @@ parts (p = 1, 3). Each Kp is tabulated once per floor on a grid uniform in log R
 u = psi/psi_max(R) (psi = atan(rho/t), cos psi_max = t_min/R), multiplied by R^q to remove the decay, and
 interpolated by 4-point Lagrange polynomials in each direction.
 Sources: 'fz' (force e_z), 'fh' (horizontal force; Re -> e_x, Im -> e_y), 'heat' (bed creep flow driven by a unit
-point heat source 1/r: creep velocity Cb grad_s T on the floor, T = (1 + R_T)/r there).
+point heat source 1/r: creep velocity Cb grad_s T on the floor surface, T = (1 + R_T)/r there), 'heatf' (the flow
+driven by unit creep along the fibres inside the bed, images.Floor with fc = 1, for the same source).
 For the forces the table holds only the difference between the floor's reflection and the rigid-plane reflection;
 the rigid part is Blake's closed-form image (walls.blake_reflected), added exactly by the caller. Without this split,
 sources close to the floor nearly cancel their own image and the table error is amplified.
@@ -71,18 +72,25 @@ class GreenTable:
         self.tail, self.per_panel = tail, per_panel
         self.kern = {}              # source -> list of (output q, order n, piece p, power)
         self.tab = {}               # source -> complex array (nkern, nl, nu)
-        sources = ['fz', 'fh'] + (['heat'] if Cb != 0 else [])
+        sources = ['fz', 'fh'] + (['heat', 'heatf'] if Cb != 0 else [])
         for src in sources:
             self._build(src)
+
+    def ensure_fibre(self):
+        """Add the fibre-creep source to a table built before it existed."""
+        if 'heatf' not in self.tab:
+            self._build('heatf')
+            self._tT = {}
 
     # ---------------------------------------------------------------- spectra on given nodes
     def _spectra(self, src, kq):
         K = self.floor.kern(kq, np.ones_like(kq))
-        if src == 'heat':
+        if src in ('heat', 'heatf'):
             Hh = np.exp(0 * K.k) / (TWO_PI * K.k)
             cl = self.Cb * 1j * K.k * (1 + self.RT) * Hh
             empty = Field(Spec(), Spec(), Spec(), Spec())
-            R0, _ = self.floor.respond(empty, K, creep=Spec({(0, '+k'): (cl, 0 * cl)}))
+            fl = self.floor.variant(1.0, 0.0) if src == 'heat' else self.floor.variant(0.0, 1.0)
+            R0, _ = fl.respond(empty, K, creep=Spec({(0, '+k'): (cl, 0 * cl)}))
             parts = [(0, R0)]
         else:
             kind, m = ('gz', 0) if src == 'fz' else ('gd', 1)
@@ -227,8 +235,9 @@ class GreenTable:
         g = out[3:].reshape(3, 3, 3, P, Ns).transpose(0, 1, 3, 4, 2) if grad else None
         return u, g
 
-    def heat_creep(self, X, S, grad=True, chunk=200000):
-        """Bed-creep flow of unit heat sources at S (3, Ns) at points X: u (3, P, Ns), g (3, 3, P, Ns)."""
+    def heat_creep(self, X, S, grad=True, chunk=200000, src='heat'):
+        """Bed-creep flow of unit heat sources at S (3, Ns) at points X: u (3, P, Ns), g (3, 3, P, Ns); src 'heat'
+        for creep on the bed surface (coefficient self.Cb), 'heatf' for creep along the fibres (coefficient self.Cb)."""
         P, Ns = X.shape[1], S.shape[1]
         nout = 12 if grad else 3
         dx = (X[0][:, None] - S[0][None, :]).ravel()
@@ -238,7 +247,7 @@ class GreenTable:
         out = np.zeros((nout, P * Ns))
         for c0 in range(0, P * Ns, chunk):
             sl = slice(c0, c0 + chunk)
-            out[:, sl] = self.field('heat', dx[sl], dy[sl], z[sl], s[sl], nout).real
+            out[:, sl] = self.field(src, dx[sl], dy[sl], z[sl], s[sl], nout).real
         u = out[:3].reshape(3, P, Ns)
         g = out[3:].reshape(3, 3, P, Ns) if grad else None
         return u, g

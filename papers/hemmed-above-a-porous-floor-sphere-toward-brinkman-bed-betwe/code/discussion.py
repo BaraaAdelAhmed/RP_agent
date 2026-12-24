@@ -45,7 +45,8 @@ def nfor(d):
 def solve(over, delta, Cb=CB):
     p = dict(PR.BASE) | over
     fl = Floor('rigid') if p.get('rigid') else PR.floor_of(p)
-    s = Held(fl, 1 + delta, p['kb'], p['kp'], Ct=p['Ct'], Cm=p['Cm'], Cs=p['Cs'], Cb=Cb, N=nfor(delta), mmax=1)
+    s = Held(fl, 1 + delta, p['kb'], p['kp'], Ct=p['Ct'], Cm=p['Cm'], Cs=p['Cs'], Cb=Cb, Cf=PR.FC * Cb,
+             N=nfor(delta), mmax=1)
     U = s.solve(('Uz',))['Uz']
     return dict(U=U, Ustar=-U / brock(p['kp'], p['Cs'], p['Ct'], p['Cm']), F=s.L[1, 0], f=s.L[1, 1])
 

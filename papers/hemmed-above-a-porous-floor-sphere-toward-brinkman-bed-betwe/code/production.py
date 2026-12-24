@@ -4,10 +4,11 @@ Every case is a parameter set; its result is stored as JSON in figure_src/data/c
 script runs again (delete the file, or pass --fresh, to recompute). Green-function tables are stored in
 figure_src/data/tables/ (not committed; they are rebuilt on demand, about 8 minutes each).
 
-The velocity is linear in the bed-creep coefficient C_s^b and in the wall-creep coefficient C_s^w, so each case is
-solved with C_s^b = 0 and C_s^b = CB_REF (same flow matrix, two right-hand sides), and, where requested, for the
-wall-creep background flow per unit C_s^w:
-    U(C_s^b, C_s^w) = U_a + C_s^b U_b + C_s^w U_w.
+The velocity is linear in the creep coefficients, so each case is solved for the particle alone, for unit creep on
+the bed surface, for unit creep along the fibres inside the bed and (channel cases) for the wall-creep background
+flow per unit C_s^w, all with the same flow matrix:
+    U = U_a + C_s^b U_bs + C_f U_f + C_s^w U_w,   C_f = FC C_s^b (isotropic fibres, FC = 1/3).
+Stored: Ua, Ubs, Uf, Uw and Ub = Ubs + FC Uf, the whole bed creep per unit C_s^b.
 Reported: U* = -U_z / U0 (positive toward the bed), with U0 the unbounded (Brock) velocity.
 
 Usage: python3 production.py [--workers 3] [--only P1,P4] [--fresh]
@@ -35,6 +36,7 @@ TABLES = DATA / 'tables'
 
 BASE = dict(alpha=10.0, gam=1.0, beta=0.5, kb=2.0, kp=10.0, Ct=0.1, Cm=0.05, Cs=1.17)
 CB_REF = 1.17
+FC = 1.0 / 3.0                 # fibre creep C_f = FC C_s^b: creep along randomly oriented fibres, averaged
 DELTAS = [0.05, 0.1, 0.2, 0.35, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0, 5.0, 7.0, 10.0]
 LAYOUT = dict(d0=0.3, grow=0.35, dc=0.05, gy=0.1, zb=1.0)
 LAYOUT_FINE = dict(d0=0.22, grow=0.3, dc=0.04, gy=0.08, zb=1.0)
@@ -69,7 +71,15 @@ def get_table(p):
     f = TABLES / f"T_{table_key(p)}.pkl"
     if f.exists():
         with open(f, 'rb') as fh:
-            return pickle.load(fh)
+            G = pickle.load(fh)
+        if 'heatf' not in G.tab:                    # tables built before the fibre creep was added
+            G.floor = floor_of(p)
+            G.ensure_fibre()
+            tmp = f.with_suffix(f'.{os.getpid()}.tmp')
+            with open(tmp, 'wb') as fh:
+                pickle.dump(G, fh)
+            os.replace(tmp, f)
+        return G
     kb = p['kb']
     G = GreenTable(floor_of(p), t_min=T_MIN, R_max=r_max(p), Cb=1.0, RT=(1 - kb) / (1 + kb))
     tmp = f.with_suffix('.tmp')
@@ -96,15 +106,18 @@ def all_cases():
         C += [case('P2', kb=kb, delta=d, h1=2.0, h2=2.0) for d in DELTAS]
     for w in (1.5, 3.0, 5.0):                                         # P3 channel half-width (2 is in P1)
         C += [case('P3', delta=d, h1=w, h2=w) for d in DELTAS]
-    for W in (4.0, 6.0):                                              # P4 / P8 off-centre position
+    for W in (4.0, 6.0, 8.0, 10.0):                                   # P4 / P8 off-centre position
         xmax = W / 2 - 1.2                                            # smallest sphere-wall gap 0.2 a
-        for d in (0.2, 0.5, 1.0, 3.0):
+        for d in ((0.2, 0.5, 1.0, 3.0) if W <= 6 else (0.2, 1.0, 3.0)):
             xcs = list(np.linspace(0.0, xmax, 5))
             if W == 6.0:                                              # resolve the wall-creep reversal near the wall
                 xcs += [1.5, 1.6, 1.7]
+            if W > 6.0:
+                xcs += [xmax - 0.4, xmax - 0.2]
             for xc in xcs:
                 C.append(case('P4', delta=d, h1=round(W / 2 + xc, 6), h2=round(W / 2 - xc, 6), bg=True))
-    for b in (-1.0, -0.5, 0.0, 1.0):                                  # P5 stress-jump coefficient
+    C += [case('INS', delta=d, h1=2.0, h2=2.0, wt='insulated') for d in DELTAS]   # insulated walls
+    for b in (-0.95, -0.5, 0.0, 1.0):                                 # P5 stress-jump coefficient
         C += [case('P5', beta=b, delta=d, h1=2.0, h2=2.0) for d in DELTAS]
     for d in (0.2, 1.0, 5.0):                                         # P6 particle conductivity
         C.append(case('P6', delta=d, h1=2.0, h2=2.0, kps=list(np.round(np.logspace(-1, 2, 13), 6))))
@@ -130,7 +143,12 @@ def all_cases():
 
 def ckey(p):
     q = {k: v for k, v in p.items() if k != 'fig'}
-    return key_of(q | dict(layout=LAYOUT, v=1))
+    return key_of(q | dict(layout=LAYOUT, v=2))
+
+
+def wants_bg(p):
+    """The wall-creep share is computed for every channel case except the convergence and k* scans."""
+    return p.get('bg', p['fig'] not in ('CONV', 'P6', 'P6F'))
 
 
 # ------------------------------------------------------------------------------------------------ one case
@@ -189,10 +207,11 @@ def run_case(p):
         out.update(Ua=r['Uz'], Ub=0.0, t_res=float(ch.t_res), f_res=float(np.max(ch.f_res)), wall_res=float(ch.wall_res))
     elif p['h1'] is None:
         res = {}
-        for name, cb in (('a', 0.0), ('ref', CB_REF)):
-            s = Thermophoresis(fl, h, p['kb'], p['kp'], Ct=p['Ct'], Cm=p['Cm'], Cs=p['Cs'], Cb=cb, N=N, mmax=1)
+        for name, cb, cf in (('a', 0.0, 0.0), ('s', CB_REF, 0.0), ('f', 0.0, CB_REF)):
+            s = Thermophoresis(fl, h, p['kb'], p['kp'], Ct=p['Ct'], Cm=p['Cm'], Cs=p['Cs'], Cb=cb, Cf=cf, N=N, mmax=1)
             res[name] = s.solve(('Uz',))['Uz']
-        out.update(Ua=res['a'], Ub=(res['ref'] - res['a']) / CB_REF)
+        ubs, uf = (res['s'] - res['a']) / CB_REF, (res['f'] - res['a']) / CB_REF
+        out.update(Ua=res['a'], Ubs=ubs, Uf=uf, Ub=ubs + FC * uf)
     else:
         G = get_table(p)
         h1, h2 = p['h1'], p['h2']
@@ -203,19 +222,24 @@ def run_case(p):
         rows = []
         for kp in kps:
             ch = Channel(fl, h, h1, h2, p['kb'], kp, Ct=p['Ct'], Cm=p['Cm'], Cs=p['Cs'], Cb=0.0, N=N, mmax=4,
-                         layout=L, green=G) if not rows else ch
+                         layout=L, green=G, wall_thermal=p.get('wt', 'T0')) if not rows else ch
             ch.kp = kp
-            ch.Cb = 0.0
+            ch.Cb, ch.Cf = 0.0, 0.0
             ra = ch.solve(('Uz', 'Oy'))
             fa = float(np.max(ch.f_res))
             ch.Cb = CB_REF
             rb = ch.solve(('Uz', 'Oy'))
-            r = dict(kp=kp, U0=brock(kp, p['Cs'], p['Ct'], p['Cm']), Ua=ra['Uz'], Ub=(rb['Uz'] - ra['Uz']) / CB_REF,
-                     Oa=ra['Oy'], Ob=(rb['Oy'] - ra['Oy']) / CB_REF, t_res=float(ch.t_res), f_res=max(fa, float(
-                         np.max(ch.f_res))), wall_res=float(ch.wall_res))
-            if p.get('bg'):
+            fb = float(np.max(ch.f_res))
+            ch.Cb, ch.Cf = 0.0, CB_REF
+            rf = ch.solve(('Uz', 'Oy'))
+            ch.Cf = 0.0
+            ubs, uf = (rb['Uz'] - ra['Uz']) / CB_REF, (rf['Uz'] - ra['Uz']) / CB_REF
+            obs, of = (rb['Oy'] - ra['Oy']) / CB_REF, (rf['Oy'] - ra['Oy']) / CB_REF
+            r = dict(kp=kp, U0=brock(kp, p['Cs'], p['Ct'], p['Cm']), Ua=ra['Uz'], Ubs=ubs, Uf=uf, Ub=ubs + FC * uf,
+                     Oa=ra['Oy'], Obs=obs, Of=of, Ob=obs + FC * of, t_res=float(ch.t_res),
+                     f_res=max(fa, fb, float(np.max(ch.f_res))), wall_res=float(ch.wall_res))
+            if wants_bg(p):
                 B, s = background(p)
-                ch.Cb = 0.0
                 rw = ch.solve(('Uz', 'Oy'), rhs_extra=ch.background_rhs(Shifted(B, s), 1.0))
                 r.update(Uw=rw['Uz'] - ra['Uz'], Ow=rw['Oy'] - ra['Oy'], bg_res=float(B.res))
             rows.append(r)
@@ -242,6 +266,12 @@ def worker(p):
 def table_worker(p):
     t = time.time()
     get_table(p)
+    return round(time.time() - t, 1)
+
+
+def bg_worker(p):
+    t = time.time()
+    background(p)
     return round(time.time() - t, 1)
 
 
@@ -274,12 +304,19 @@ def main():
     from concurrent.futures import ProcessPoolExecutor, as_completed
     ctx = get_context('fork')
     tabs = {table_key(c): c for c in todo if c['h1'] is not None and not c.get('slit')}
-    need = [c for k, c in tabs.items() if not (TABLES / f"T_{k}.pkl").exists()]
+    need = list(tabs.values())                       # built, or given the fibre-creep source, where missing
     if need:
-        print(f"building {len(need)} Green tables", flush=True)
+        print(f"checking {len(need)} Green tables", flush=True)
         with ProcessPoolExecutor(a.workers, mp_context=ctx) as ex:
             for f in as_completed([ex.submit(table_worker, c) for c in need]):
                 print(f"  table done ({f.result()} s)", flush=True)
+    bgs = {(c['alpha'], c['gam'], c['beta'], c['h1'] + c['h2']): c for c in todo
+           if c['h1'] is not None and not c.get('slit') and wants_bg(c)}
+    if bgs:
+        print(f"checking {len(bgs)} background flows", flush=True)
+        with ProcessPoolExecutor(a.workers, mp_context=ctx) as ex:
+            for f in as_completed([ex.submit(bg_worker, c) for c in bgs.values()]):
+                print(f"  background done ({f.result()} s)", flush=True)
     # expensive cases first (large delta and wide channels have more sources)
     todo.sort(key=lambda c: -((c['h1'] or 0) + (c['h2'] or 0) + c['delta']))
     t0 = time.time()

@@ -27,7 +27,7 @@ def field(over, cb, xs, zs):
     p = dict(PR.BASE, h1=HW, h2=HW, delta=DELTA) | over
     h, W = 1.0 + DELTA, 2 * HW
     L = WallLayout(h, HW, HW, floor=True, Y=5 * W, Z=h + 5 * W, dmax=np.inf, **PR.LAYOUT)
-    ch = Channel(PR.floor_of(p), h, HW, HW, p['kb'], p['kp'], Ct=p['Ct'], Cm=p['Cm'], Cs=p['Cs'], Cb=cb, N=10,
+    ch = Channel(PR.floor_of(p), h, HW, HW, p['kb'], p['kp'], Ct=p['Ct'], Cm=p['Cm'], Cs=p['Cs'], Cb=cb, Cf=PR.FC * cb, N=10,
                  mmax=4, layout=L, green=PR.get_table(p))
     r = ch.solve(('Uz', 'Oy'))
     Xg, Zg = np.meshgrid(xs, zs)

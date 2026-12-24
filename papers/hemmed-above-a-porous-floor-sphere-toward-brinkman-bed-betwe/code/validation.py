@@ -14,6 +14,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from images import Floor                                     # noqa: E402
 from solver import resistance, Thermophoresis, brock          # noqa: E402
+import production as PR                                       # noqa: E402
 
 ROOT = HERE.parent
 OUT = ROOT / 'figure_src' / 'data' / 'validation.json'
@@ -76,12 +77,33 @@ def compute():
         To = ch.resistance(Om=(0, 1, 0))
         V[key] = dict(present=Fz[0], exact=Fx[1], fzz=Fz[1] / (6 * np.pi), tyuz=Fz[2], fzoy=To[1])
     # 9. reciprocal identity (eq:reciprocal), bed-only default bed with bed creep, delta = 0.5
-    from reciprocal_check import reciprocal_velocity
-    r = reciprocal_velocity(PR.floor_of(PR.BASE), 1.5, 2.0, 10.0, 0.1, 0.05, 1.17, 1.17)
-    V['recip'] = dict(present=-r['U_rec'] / r['U0'], exact=-r['U'] / r['U0'])
+    V.update(recip())
     V.update(slip_mfs())
+    V.update(faltas21_table1())
     V['time'] = round(time.time() - t, 1)
     return V
+
+
+def recip():
+    """Reciprocal identity with surface and fibre creep of the bed (C_f = FC C_s^b)."""
+    from reciprocal_check import reciprocal_velocity
+    r = reciprocal_velocity(PR.floor_of(PR.BASE), 1.5, 2.0, 10.0, 0.1, 0.05, 1.17, 1.17, Cf=PR.FC * 1.17)
+    return {'recip': dict(present=-r['U_rec'] / r['U0'], exact=-r['U'] / r['U0'], Cf=PR.FC * 1.17)}
+
+
+FALTAS21_T1B = {(0.6, 1): 1.9319, (0.6, 10): 2.19369, (0.4, 1): 1.52407, (0.4, 10): 1.60088, (0.2, 1): 1.22594}
+
+
+def faltas21_table1():
+    """Faltas et al. (2021), Table 1(b): converged drag W_t of a slip sphere (beta* = 5) moving normal to a
+    stress-jump bed, sigma = 0.3, eta = 0.4, at a/d = 0.2, 0.4, 0.6 and alpha = 1, 10 (their convention,
+    images.Floor.faltas2021), normalised by the unbounded slip drag. Present values at N = 14 and 20."""
+    out = []
+    for (dF, a), ref in FALTAS21_T1B.items():
+        w = [-resistance(Floor.faltas2021(0.4, a, 0.3), 1 / dF, n, 0, slip=0.2, U=(0, 0, 1))[1] / (6 * np.pi * 7 / 8)
+             for n in (14, 20)]
+        out.append(dict(dF=dF, alpha=a, ref=ref, present=w[1], conv=abs(w[1] / w[0] - 1)))
+    return {'faltas21': out}
 
 
 def slip_mfs():
@@ -96,8 +118,15 @@ def slip_mfs():
 def main():
     if OUT.exists() and '--fresh' not in sys.argv:
         V = json.loads(OUT.read_text())
+        new = {}
         if 'slipMFS' not in V:
-            V.update(slip_mfs())
+            new.update(slip_mfs())
+        if 'Cf' not in V.get('recip', {}):              # computed before the fibre creep was added
+            new.update(recip())
+        if 'faltas21' not in V:
+            new.update(faltas21_table1())
+        if new:
+            V.update(new)
             OUT.write_text(json.dumps(V, indent=1, default=float))
     else:
         V = compute()
@@ -112,6 +141,11 @@ def main():
         record(f"Val{n}Present", v['present'], fmt="{:.6f}", desc=f"validation {k}: present")
         record(f"Val{n}Ref", v['exact'], fmt="{:.6f}", desc=f"validation {k}: reference")
         record(f"Val{n}Err", abs(v['present'] / v['exact'] - 1), fmt="{:.1e}", desc=f"validation {k}: rel. diff")
+    F = V['faltas21']
+    d = [abs(q['present'] / q['ref'] - 1) for q in F]
+    record("FaltasTabMin", min(d), fmt="{:.1e}", desc="smallest rel. diff from Faltas et al. (2021) Table 1(b)")
+    record("FaltasTabMax", max(d), fmt="{:.1e}", desc="largest rel. diff from Faltas et al. (2021) Table 1(b)")
+    record("FaltasTabConv", max(q['conv'] for q in F), fmt="{:.0e}", desc="change of present W_t from N=14 to 20")
     for k, n in (('symRigid', 'Rigid'), ('symBed', 'Bed')):
         v = V[k]
         record(f"Sym{n}FxUz", v['present'], fmt="{:.4f}", desc=f"resistance Fx(Uz), {k}")

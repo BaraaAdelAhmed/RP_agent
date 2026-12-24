@@ -6,8 +6,12 @@ Coordinates in this module: the floor is z = 0, the clear fluid (viscosity 1) is
 Floor conditions (velocity continuous; shear stresses with the porous-side factor gs, normal stress with gn):
     v1 = v2,
     -p1 + 2 d_z v1_z = -p2 + 2 gn d_z v2_z,
-    tau1_zt - gs tau2_zt = S (v_t - c_t),   tau_zt = d_z v_t + d_t v_z   (t = x, y),
-where c is a prescribed tangential creep velocity (thermal creep along the bed) and S the stress-jump coefficient.
+    tau1_zt - gs tau2_zt = S (v_t - surf c_t),   tau_zt = d_z v_t + d_t v_z   (t = x, y),
+where c = grad_t T is the tangential temperature gradient on the floor times the creep amplitude passed to respond,
+surf the surface-creep coefficient and S the stress-jump coefficient. Creep along the fibres inside the bed, with
+coefficient fc (bed momentum gam lap v - ad (v - fc grad T_b) = grad p), is carried by the modified pressure
+p~ = p - ad fc T_b, because T_b is harmonic; the bed modes below are written with p~, and the normal-stress condition
+gains the known term ad fc T on the floor (-p1 + 2 d_z v1_z = -p~2 - ad fc T + 2 gn d_z v2_z).
 With the authors' 2021 convention (EJMB/F, eta = sqrt(mu/mu~), alpha^2 = a^2 mu/(mu~ K)): gam = gs = gn = 1/eta^2,
 ad = alpha^2/eta^2, S = sigma alpha/eta.
 
@@ -315,10 +319,15 @@ def incident(kind, m, j, K, s):
 class Floor:
     """kind: 'brinkman' (stress-jump Brinkman bed), 'rigid' (no-slip impermeable plane), 'none' (no plane)."""
 
-    def __init__(self, kind='brinkman', gam=1.0, ad=100.0, gs=None, gn=None, S=0.0):
+    def __init__(self, kind='brinkman', gam=1.0, ad=100.0, gs=None, gn=None, S=0.0, surf=1.0, fc=0.0):
         self.kind, self.gam, self.ad, self.S = kind, gam, ad, S
         self.gs = gam if gs is None else gs
         self.gn = gam if gn is None else gn
+        self.surf, self.fc = surf, fc          # creep coefficients: on the bed surface (in the jump), along fibres
+
+    def variant(self, surf, fc):
+        """The same bed with other creep coefficients (the images of the flow do not depend on them)."""
+        return Floor(self.kind, self.gam, self.ad, self.gs, self.gn, self.S, surf, fc)
 
     @classmethod
     def faltas2021(cls, eta, alpha, sigma):
@@ -374,25 +383,32 @@ class Floor:
             z = np.zeros_like(il)
             return (Psi, F, W), (z, z, z)
         g, ad, gs, gn, S = self.gam, self.ad, self.gs, self.gn, self.S
-        one = np.ones_like(k)
-        zero = np.zeros_like(k)
-        # poloidal unknowns (Psi, F, P, G)
-        M = np.zeros(k.shape[:1] + (4, 4), complex)
-        kk, ll = k[:, 0], lam[:, 0]
-        M[:, 0] = np.stack([0 * kk, 1j * kk, -1j * kk, -1j * kk * ll], -1)
-        M[:, 1] = np.stack([-1 + 0 * kk, -kk, -kk, -kk * kk], -1)
-        M[:, 2] = np.stack([2 * kk, 2 * kk * kk, -(ad + 2 * gn * kk * kk), -2 * gn * ll * kk * kk], -1)
-        M[:, 3] = np.stack([0 * kk, -2j * kk * kk, -1j * gs * kk * 2 * kk - 1j * S * kk,
-                            -1j * gs * kk * (ll * ll + kk * kk) - 1j * S * kk * ll], -1)
+        M = self.poloidal_matrix(k[:, 0], lam[:, 0])
         Ninc = -ip + 2 * dz
         Tinc = dl + 1j * k * iz
-        rhs = np.stack([-il, -iz, -Ninc, -Tinc - S * cl], 1)        # (Q, 4, nc)
+        surf, fc = getattr(self, 'surf', 1.0), getattr(self, 'fc', 0.0)
+        # creep amplitude cl = i kappa T on the floor: surface creep in the jump, fibre creep in the normal stress
+        rhs = np.stack([-il, -iz, -Ninc - ad * fc * cl / (1j * k), -Tinc - S * surf * cl], 1)   # (Q, 4, nc)
         sol = np.linalg.solve(M, rhs)
         Psi, F, P, G = sol[:, 0], sol[:, 1], sol[:, 2], sol[:, 3]
         # toroidal (W, Qt)
         Qt = (-k * it - dt) / (1j * k * k + 1j * gs * k * lam + 1j * S * k)
         W = Qt + it / (1j * k)
         return (Psi, F, W), (P, G, Qt)
+
+    def poloidal_matrix(self, kk, ll):
+        """The 4 x 4 floor system for the poloidal unknowns (Psi, F, P, G) at wavenumbers kk (lam = ll)."""
+        ad, gs, gn, S = self.ad, self.gs, self.gn, self.S
+        M = np.zeros(kk.shape + (4, 4), complex)
+        M[:, 0] = np.stack([0 * kk, 1j * kk, -1j * kk, -1j * kk * ll], -1)
+        M[:, 1] = np.stack([-1 + 0 * kk, -kk, -kk, -kk * kk], -1)
+        M[:, 2] = np.stack([2 * kk, 2 * kk * kk, -(ad + 2 * gn * kk * kk), -2 * gn * ll * kk * kk], -1)
+        M[:, 3] = np.stack([0 * kk, -2j * kk * kk, -1j * gs * kk * 2 * kk - 1j * S * kk,
+                            -1j * gs * kk * (ll * ll + kk * kk) - 1j * S * kk * ll], -1)
+        return M
+
+    def toroidal_denominator(self, kk, ll):
+        return kk * kk + self.gs * kk * ll + self.S * kk
 
     def _fields(self, R, T):
         refl = [dict(), dict(), dict(), dict()]

@@ -59,3 +59,26 @@ def test_keh_chen_2003_slit():
     ch = Channel(Floor('none'), 0.0, b, b, 1.0, 0.0, N=10, mmax=4, wall_thermal='insulated', layout=L)
     r = ch.solve(('Uz',))
     close(-r['Uz'] / brock(0.0), 0.98597, rtol=5e-4, what="Keh-Chen Table 3, insulated, k*=0, a/b=0.4")
+
+
+def test_green_table_heat_sources():
+    """Tabulated bed-creep flow of a unit point heat source (surface creep 'heat', fibre creep 'heatf') against
+    direct quadrature of images.Floor."""
+    from images import Spec, Field
+    fl = Floor('brinkman', gam=1.0, ad=100., S=5.0)
+    RT = (1 - 2.0) / (1 + 2.0)
+    G = GreenTable(fl, t_min=0.2, R_max=20., per_decade=24, nu=40, Cb=1.0, RT=RT)
+    rho, phi = np.hypot(X[0], X[1]), np.arctan2(X[1], X[0])
+    for src, var in (('heat', fl.variant(1.0, 0.0)), ('heatf', fl.variant(0.0, 1.0))):
+        ut, gt = G.heat_creep(X, S, src=src)
+        for k in range(2):
+            s = S[2, k]
+            kq, wq = nodes(s + X[2].min(), 2, rho_max=rho.max(), per_panel=16, tail=60)
+            K = var.kern(kq, wq)
+            cl = 1j * K.k * (1 + RT) * np.exp(-K.k * s) / (2 * np.pi * K.k)
+            R, _ = var.respond(Field(Spec(), Spec(), Spec(), Spec()), K, creep=Spec({(0, '+k'): (cl, 0 * cl)}))
+            ue, ge, _ = field_values(R, K, rho, phi, X[2])
+            close(np.abs(ut[:, :, k] - ue[..., 0].real).max() / np.abs(ue).max(), 0.0, atol=3e-6,
+                  what=f"{src} table velocity")
+            close(np.abs(gt[:, :, :, k] - ge[..., 0].real).max() / np.abs(ge).max(), 0.0, atol=1e-5,
+                  what=f"{src} table gradient")

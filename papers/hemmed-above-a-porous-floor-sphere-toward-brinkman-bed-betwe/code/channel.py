@@ -48,9 +48,10 @@ class LSQ:
 
 class Channel:
     def __init__(self, floor, h, h1, h2, kb, kp, Ct=0.0, Cm=0.0, Cs=1.17, Cb=0.0, N=10, mmax=None, d=(0, 0, 1),
-                 wall_thermal='T0', layout=None, nth=None, nph=None, green=None):
+                 wall_thermal='T0', layout=None, nth=None, nph=None, green=None, Cf=0.0):
         self.floor, self.h, self.h1, self.h2 = floor, h, h1, h2
         self.kp, self.Ct, self.Cm, self.Cs, self.Cb = kp, Ct, Cm, Cs, Cb
+        self.Cf = Cf                        # creep along the fibres inside the bed
         self.N = N
         self.mmax = N if mmax is None else mmax
         self.d = np.asarray(d, float)
@@ -126,9 +127,10 @@ class Channel:
         P = X.shape[1]
         u = np.zeros((3, P))
         g = np.zeros((3, 3, P))
-        if self.Cb == 0 or self.floor.kind != 'brinkman':
+        if (self.Cb == 0 and self.Cf == 0) or self.floor.kind != 'brinkman':
             return u, g
         from images import Field, Spec, field_values, Cache
+        fl = self.floor.variant(self.Cb, self.Cf)
         order = np.argsort(np.hypot(X[0], X[1]))
         for c0 in range(0, P, chunk):
             idp = order[c0:c0 + chunk]
@@ -136,21 +138,24 @@ class Channel:
             rho, phi = np.hypot(Xc[0], Xc[1]), np.arctan2(Xc[1], Xc[0])
             K = self.fl.kern(max(Xc[2].min(), 0.0), rho.max())
             cache = Cache(K, rho, phi, Xc[2])
-            for m, items in self.th.floor_creep_spec(K, self.Cb).items():
+            for m, items in self.th.floor_creep_spec(K, 1.0).items():
                 cl = sum(self.a[cc] * v for cc, v in items)
-                R, _ = self.floor.respond(Field(Spec(), Spec(), Spec(), Spec()), K,
+                R, _ = fl.respond(Field(Spec(), Spec(), Spec(), Spec()), K,
                                           creep=Spec({(m, '+k'): (cl, 0 * cl)}))
                 ur, gr, _ = field_values(R, K, rho, phi, Xc[2], grad=grad, cache=cache)
                 u[:, idp] += ur[..., 0].real
                 if grad:
                     g[:, :, idp] += gr[..., 0].real
         Sp, Sm = self._pairs()
-        w = self.q * self.L.src['sp'] * (self.Cb / self.green.Cb)     # the table holds creep coefficient green.Cb
-        for Sx in (Sp, Sm):
-            uu, gg = self.green.heat_creep(X, Sx, grad=grad)
-            u += uu @ w
-            if grad:
-                g += gg @ w
+        for src, coef in (('heat', self.Cb), ('heatf', self.Cf)):
+            if coef == 0:
+                continue
+            w = self.q * self.L.src['sp'] * (coef / self.green.Cb)    # the table holds creep coefficient green.Cb
+            for Sx in (Sp, Sm):
+                uu, gg = self.green.heat_creep(X, Sx, grad=grad, src=src)
+                u += uu @ w
+                if grad:
+                    g += gg @ w
         return u, g
 
     # ---------------------------------------------------------------- wall-condition rows
@@ -215,7 +220,7 @@ class Channel:
                                    np.einsum('ip,ip->p', V, ep), np.zeros(3 * Pw)])
         gsT = self.gradT - n * np.einsum('ip,ip->p', self.gradT, n)
         b0 = rhs_vec(self.Cs * gsT)
-        if self.Cb != 0 and self.floor.kind == 'brinkman':
+        if (self.Cb != 0 or self.Cf != 0) and self.floor.kind == 'brinkman':
             uc, gc = self.creep_flow(self.X)
             tn = np.einsum('ijp,jp->ip', gc, n) + np.einsum('jip,jp->ip', gc, n)
             wc = uc - self.Cm * tn

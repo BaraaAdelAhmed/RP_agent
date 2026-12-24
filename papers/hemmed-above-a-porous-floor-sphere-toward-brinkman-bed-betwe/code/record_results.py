@@ -45,6 +45,11 @@ def parts(r):
     return ua, ub, ua + ub
 
 
+def full(r, cw=CB):
+    """U* with the wall creep C_s^w = cw added (channel cases with a background flow)."""
+    return parts(r)[2] - cw * r['Uw'] / r['U0']
+
+
 def rec(name, v, fmt="{:.3f}", desc=""):
     record(name, float(v), fmt=fmt, desc=desc)
 
@@ -100,7 +105,7 @@ for d, n in ((0.2, 'Close'), (1.0, 'One'), (3.0, 'Three')):
     rec(f"Interact{n}", full - bed - slit + 1.0, fmt="{:+.3f}", desc=f"interaction term, delta={d}, h=2")
 
 # --- P5: stress-jump coefficient near contact
-for b, n in ((-1.0, 'MinusOne'), (-0.5, 'MinusHalf'), (0.0, 'Zero'), (1.0, 'One')):
+for b, n in ((-0.95, 'MinusOne'), (-0.5, 'MinusHalf'), (0.0, 'Zero'), (1.0, 'One')):
     try:
         rec(f"PfiveU{n}", parts(get('P5', beta=b, delta=0.05))[2], desc=f"U*, beta={b}, delta=0.05")
     except KeyError:
@@ -162,7 +167,7 @@ for kb, n in ((0.1, 'Low'), (10.0, 'High')):
     rec(f"PtwoU{n}Pt", parts(get('P2', kb=kb, delta=0.2))[2], desc=f"U*, k_b*={kb}, delta=0.2")
 rec("PthreeUNarrowPt", parts(get('P3', delta=0.2, h1=1.5))[2], desc="U*, h1=h2=1.5, delta=0.2")
 rec("PthreeUNonePt", parts(get('P1', alpha=10.0, delta=0.2, h1=None))[2], desc="U*, no walls, delta=0.2")
-rec("PfiveUMinusOnePt", parts(get('P5', beta=-1.0, delta=0.2))[2], desc="U*, beta=-1, delta=0.2")
+rec("PfiveUMinusOnePt", parts(get('P5', beta=-0.95, delta=0.2))[2], desc="U*, beta=-0.95, delta=0.2")
 ua, ub, u = parts(get('P1', alpha=10.0, delta=0.2, h1=2.0))
 rec("PsevenArrestPt", ua / (-ub / CB), fmt="{:.1f}", desc="C_s^b that stops the particle, delta=0.2, h=2")
 
@@ -273,4 +278,78 @@ for a, n in ((1.0, 'One'), (10.0, 'Ten'), (1000.0, 'Rigid')):
 for kb, n in ((0.1, 'Low'), (10.0, 'High')):
     rec(f"TimeKb{n}", extra_time(family('P2', kb=kb, h1=2.0)), fmt="{:.2f}",
         desc=f"(tau - tau_inf) U0/a from delta=10 to 0.05, channel h=2, k_b*={kb:g}")
+
+# --- revision: wall creep on (C_s^w = 1.17), the gap delta = 0.2, fibre creep, wide channels, insulated walls
+def ext_time(rows, f, x0=10.0, x1=0.2):
+    rows = sorted(rows, key=lambda t: t[0]['delta'])
+    xs = np.array([p['delta'] for p, _ in rows])
+    ys = np.array([f(r) for _, r in rows])
+    g_ = PchipInterpolator(np.log(xs), 1 / ys)
+    lg = np.linspace(np.log(x1), np.log(x0), 2000)
+    g = (g_(lg) - 1) * np.exp(lg)
+    return float(np.sum(0.5 * (g[1:] + g[:-1]) * np.diff(lg)))
+
+
+for a, n in ((1.0, 'One'), (10.0, 'Ten'), (1000.0, 'Rigid')):
+    r = get('P1', alpha=a, delta=0.2, h1=2.0)
+    rec(f"WcWall{n}", full(r), desc=f"U* with C_s^w=1.17, alpha={a}, delta=0.2, h=2")
+    rec(f"WcTime{n}", ext_time(family('P1', alpha=a, h1=2.0), full), fmt="{:.2f}",
+        desc=f"(tau - tau_inf) U0/a from delta=10 to 0.2 with wall creep, alpha={a:g}")
+    rec(f"NoWcTime{n}", ext_time(family('P1', alpha=a, h1=2.0), lambda q: parts(q)[2]), fmt="{:.2f}",
+        desc=f"(tau - tau_inf) U0/a from delta=10 to 0.2 without wall creep, alpha={a:g}")
+r = get('P1', alpha=10.0, delta=0.2, h1=2.0)
+ua, ub, u = parts(r)
+uw = -r['Uw'] / r['U0']
+rec("WcUa", ua, desc="U_a*, alpha=10, delta=0.2, h=2")
+rec("WcBed", ub, fmt="{:+.3f}", desc="C_s^b U_b* (surface + fibre), delta=0.2, h=2")
+rec("WcSurf", -CB * r['Ubs'] / r['U0'], fmt="{:+.4f}", desc="surface bed creep share, delta=0.2, h=2")
+rec("WcFibre", -CB * PR.FC * r['Uf'] / r['U0'], fmt="{:+.3f}", desc="fibre bed creep share, delta=0.2, h=2")
+rec("WcWall", CB * uw, fmt="{:+.3f}", desc="C_s^w U_w*, delta=0.2, h=2")
+rec("WcPerUnit", uw, desc="U_w* per unit C_s^w, delta=0.2, h=2")
+rec("WcTotal", u + CB * uw, desc="U* with all creeps, delta=0.2, h=2")
+rec("WcArrestWall", u / (-uw), fmt="{:.2f}", desc="C_s^w that stops the particle on the axis, delta=0.2, h=2")
+rec("WcArrestBed", ua / (-ub / CB), fmt="{:.1f}", desc="C_s^b that stops it, delta=0.2, h=2, no wall creep")
+r1 = get('P1', alpha=10.0, delta=1.0, h1=2.0)
+rec("WcTotalOne", full(r1), desc="U* with all creeps, delta=1, h=2")
+r0 = get('P1', alpha=10.0, delta=0.2, h1=None)
+rec("WcBedAlone", parts(r0)[2], desc="U*, bed alone, delta=0.2")
+rec("WcBedAloneCreep", parts(r0)[1], fmt="{:+.3f}", desc="C_s^b U_b*, bed alone, delta=0.2")
+rec("WcBedAloneFibre", -CB * PR.FC * r0['Uf'] / r0['U0'], fmt="{:+.3f}", desc="fibre share, bed alone, delta=0.2")
+for kb, n in ((1.0, 'Unit'), (10.0, 'High')):
+    r = get('P2', kb=kb, delta=0.2)
+    rec(f"WcKb{n}", full(r), desc=f"U* with C_s^w=1.17, k_b*={kb}, delta=0.2")
+    rec(f"WcKb{n}Creep", parts(r)[1], fmt="{:+.3f}", desc=f"C_s^b U_b*, k_b*={kb}, delta=0.2")
+for w, n in ((1.5, 'Narrow'), (5.0, 'Wide')):
+    r = get('P3', delta=0.2, h1=w)
+    rec(f"WcW{n}", full(r), desc=f"U* with C_s^w=1.17, h={w}, delta=0.2")
+    rec(f"WcW{n}Uw", -r['Uw'] / r['U0'], desc=f"U_w* per unit C_s^w, h={w}, delta=0.2")
+# P5 at delta = 0.2: friction and the two creep shares
+for b, n in ((-0.95, 'MinusOne'), (0.0, 'Zero'), (1.0, 'One')):
+    r = get('P5', beta=b, delta=0.2)
+    rec(f"WcBeta{n}Ua", parts(r)[0], desc=f"U_a*, beta={b}, delta=0.2")
+    rec(f"WcBeta{n}Surf", -CB * r['Ubs'] / r['U0'], fmt="{:+.3f}", desc=f"surface creep share, beta={b}, delta=0.2")
+    rec(f"WcBeta{n}Fibre", -CB * PR.FC * r['Uf'] / r['U0'], fmt="{:+.3f}", desc=f"fibre creep share, beta={b}")
+# insulated walls (no bed creep difference in U_w: same walls)
+for d, n in ((0.2, 'Close'), (1.0, 'One')):
+    ri = get('INS', delta=d, h1=2.0)
+    rt = get('P1', alpha=10.0, delta=d, h1=2.0)
+    rec(f"Ins{n}", parts(ri)[2], desc=f"U*, insulated walls, no wall creep, delta={d}, h=2")
+    rec(f"Ins{n}Creep", parts(ri)[1], fmt="{:+.3f}", desc=f"C_s^b U_b*, insulated walls, delta={d}")
+    rec(f"Iso{n}Creep", parts(rt)[1], fmt="{:+.3f}", desc=f"C_s^b U_b*, isothermal walls, delta={d}")
+# wall-creep arrest in wide channels: does C_s^w = 1.17 stop the particle somewhere? smallest arresting C_s^w
+for W, n in ((4.0, 'Four'), (6.0, 'Six'), (8.0, 'Eight'), (10.0, 'Ten')):
+    for d, m in ((0.2, 'Close'), (1.0, 'One'), (3.0, 'Three')):
+        prs = [(p_, r_) for p_, r_ in R if p_['fig'] == 'P4' and abs(p_['delta'] - d) < 1e-9
+               and abs(p_['h1'] + p_['h2'] - W) < 1e-9]
+        if not prs:
+            continue
+        cs = [parts(r_)[2] / (r_['Uw'] / r_['U0']) for _, r_ in prs if r_['Uw'] / r_['U0'] > 0]
+        best = min(cs) if cs else float('nan')
+        if np.isfinite(best):
+            rec(f"ArrW{n}{m}", best, fmt="{:.2f}", desc=f"smallest arresting C_s^w over x_c, W={W:g}, delta={d}")
+        umin = min(full(r_) for _, r_ in prs)
+        rec(f"MinW{n}{m}", umin, fmt="{:+.3f}", desc=f"smallest U* across the channel with C_s^w=1.17, W={W:g}, delta={d}")
+        cen = [full(r_) for p_, r_ in prs if abs(p_['h1'] - W / 2) < 1e-9]
+        if cen:
+            rec(f"CenW{n}{m}", cen[0], desc=f"U* on the axis with C_s^w=1.17, W={W:g}, delta={d}")
 print("recorded (figure quantities)")

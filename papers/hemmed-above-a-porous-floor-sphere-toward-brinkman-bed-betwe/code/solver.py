@@ -19,8 +19,9 @@ def brock(kp, Cs=1.17, Ct=0.0, Cm=0.0):
 
 class Thermophoresis:
     def __init__(self, floor, h, kb, kp, Ct=0.0, Cm=0.0, Cs=1.17, Cb=0.0, N=12, mmax=None, d=(0, 0, 1),
-                 nth=None, nph=None):
+                 nth=None, nph=None, Cf=0.0):
         self.floor, self.h, self.kp, self.Ct, self.Cm, self.Cs, self.Cb = floor, h, kp, Ct, Cm, Cs, Cb
+        self.Cf = Cf                        # creep along the fibres inside the bed
         self.N = N
         self.mmax = N if mmax is None else mmax
         self.d = np.asarray(d, float)
@@ -54,12 +55,13 @@ class Thermophoresis:
     def creep_field(self, X, K=None, grad=True):
         """Velocity (and gradient) of the flow driven by the bed creep, at floor-coordinate points X."""
         P = X.shape[1]
-        if self.Cb == 0 or self.floor.kind != 'brinkman':
+        if (self.Cb == 0 and self.Cf == 0) or self.floor.kind != 'brinkman':
             return np.zeros((3, P)), np.zeros((3, 3, P)), np.zeros(P)
         rho = np.hypot(X[0], X[1])
         phi = np.arctan2(X[1], X[0])
         K = K or self.fl.kern(max(X[2].min(), 0.0), rho.max())
-        cs = self.th.floor_creep_spec(K, self.Cb)
+        cs = self.th.floor_creep_spec(K, 1.0)
+        fl = self.floor.variant(self.Cb, self.Cf)
         u = np.zeros((3, P), complex)
         g = np.zeros((3, 3, P), complex)
         p = np.zeros(P, complex)
@@ -67,7 +69,7 @@ class Thermophoresis:
         for m, items in cs.items():
             cl = sum(self.a[c] * v for c, v in items)
             empty = Field(Spec(), Spec(), Spec(), Spec())
-            R, _ = self.floor.respond(empty, K, creep=Spec({(m, '+k'): (cl, 0 * cl)}))
+            R, _ = fl.respond(empty, K, creep=Spec({(m, '+k'): (cl, 0 * cl)}))
             ur, gr, pr = field_values(R, K, rho, phi, X[2], grad=grad, cache=cache)
             u += ur[..., 0]
             p += pr[:, 0]
